@@ -1,0 +1,685 @@
+{
+  "title": "Spherical Lenses, Angular Magnification",
+  "unitSlug": "lenses",
+  "topicSlug": "spherical-lenses-angular-magnification",
+  "topicTitle": "Spherical lenses, angular magnification",
+  "relevance": 100,
+  "notes": [
+    "## 1. Topic Introduction — The Lens Formula\n\nA lens bends light twice — once entering, once leaving — and the combined effect focuses rays to an image. The lens formula $\\frac{1}{v} - \\frac{1}{u} = \\frac{1}{f}$, its magnification $m = v/u$, and the angular magnification of a magnifier make up the working toolkit of all simple optics.",
+    "## 2. Fundamental Concepts (NEB 2023, 2024)\n\n### 2.1 Spherical lenses\n\nA **spherical lens** has two spherical refracting surfaces. **Convex (converging)** lenses are thicker in the middle; **concave (diverging)** lenses thinner. Key points: optical centre O, principal foci F and F′, focal length f (positive for convex, negative for concave).\n\n### 2.2 Lens formula and magnification\n\n$$\\frac{1}{v} - \\frac{1}{u} = \\frac{1}{f} \\qquad m = \\frac{v}{u} = \\frac{h'}{h}$$\n(Cartesian convention: distances measured from the lens; real object u negative, real image v positive for a convex lens; f positive for convex.)\n\n### 2.3 Angular magnification\n\n**Angular magnification** = angle subtended at the eye with the instrument ÷ angle subtended by the unaided eye. A **simple microscope** (single short-focus convex lens, object just inside F) with the image at the near point D gives:\n$$m = 1 + \\frac{D}{f} \\quad (D ≈ 25 \\text{ cm})$$\nand for relaxed viewing at infinity, m ≈ D/f (NEB 2024, 2m).\n\n### 2.4 Worked numericals\n\n**Q (3m, 2024):** An object is placed 30 cm from a convex lens of focal length 20 cm. Find the image distance and magnification.\n$$\\frac{1}{v} = \\frac{1}{f} + \\frac{1}{u}\\text{-form: } \\frac{1}{v} = \\frac{1}{20} - \\frac{1}{-30} = \\frac{1}{20} + \\frac{1}{30} = \\frac{5}{60} \\Rightarrow v = 60 \\text{ cm}$$\n$$m = \\frac{v}{u} = \\frac{60}{-30} = -2$$\n— real image 60 cm behind the lens, inverted and twice as large.\n\n**Q (4m, 2023):** A convex lens of focal length 15 cm forms a real image twice the size of the object. Find the positions of the object and the image.\n- Real image → inverted → m = −2 → v = 2u (with signs: u = −x, v = +2x)\n- $\\frac{1}{2x} + \\frac{1}{x} = \\frac{1}{15}$ → $\\frac{3}{2x} = \\frac{1}{15}$ → x = 22.5 cm\n- Object 22.5 cm in front; image 45 cm behind the lens.\n\n**Q (2m, 2024):** A simple microscope has f = 5 cm; find its magnifying power with the image at the near point.\n$m = 1 + \\frac{D}{f} = 1 + \\frac{25}{5} = 6$.",
+    "## 3. Conceptual Relationships\n\n- **To Topic 78:** the lens maker's formula predicts f from the surfaces' radii.\n- **To Topic 79:** P = 1/f in dioptres; lens combinations add powers.\n- **To the mirror formula (Topic 69):** same algebra, different signs — minus in the lens formula, plus in the mirror formula.",
+    "## 4. Exam Orientation and Previous Year Questions (NEB)\n\n### 4.1 Verified PYQs from the solved-paper bank\n\n| Year | Unit | Topic | Question | Marks | Type |\n|---|---|---|---|---|---|\n| 2079/2023 | Optics | Lenses | A convex lens of focal length 15 cm forms a real image which is twice the size of the object. Find the positions of the object and the image. | 4 | Numerical |\n| 2080/2024 | Optics | Lenses | An object is placed 30 cm from a convex lens of focal length 20 cm. Find the image distance and magnification. | 3 | Numerical |\n| 2080/2024 | Optics | Lenses | What is a simple microscope? Write its magnifying power when the image forms at the near point. | 2 | Definition |\n\n### 4.2 Common examination mistakes\n\n1. Sign chaos: the lens formula has **1/v − 1/u**, not 1/v + 1/u.\n2. Forgetting that a real image in a lens is on the *opposite* side from the object.\n3. Using m = v/u without the sign — inverted images need m < 0.",
+    "```svg Simple microscope: object inside f gives a magnified virtual image\n<svg viewBox=\"0 0 640 240\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"240\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><ellipse cx=\"320\" cy=\"120\" rx=\"16\" ry=\"80\" fill=\"#fefce8\" stroke=\"#a16207\"/><path d=\"M260 160 L 310 160\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><circle cx=\"255\" cy=\"160\" r=\"8\" fill=\"#1d4ed8\"/><path d=\"M330 160 L 440 100\" stroke=\"#991b1b\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><circle cx=\"450\" cy=\"95\" r=\"12\" fill=\"#991b1b\"/><text x=\"480\" y=\"90\" fill=\"#991b1b\">enlarged virtual image</text><text x=\"230\" y=\"190\" fill=\"#1d4ed8\">object &lt; f</text></g></svg>\n```",
+    "**Lenses — behaviour classified**\n\n| Lens | Focal sign | Image of object at infinity |\n|---|---|---|\n| Converging | Positive | Real, at focus |\n| Diverging | Negative | Virtual, at focus |",
+    "## Lenses",
+    "A convex (converging) lens focuses parallel rays at the real focus; a concave lens diverges them. Lens formula: 1/f = 1/v − 1/u, magnification m = v/u, and power P = 1/f (dioptre, m⁻¹). Convex lenses form real or virtual images depending on object distance; concave lenses always give virtual, upright, diminished images. Combinations add powers.",
+    "### Diagram: Spherical lenses angular magnification - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Spherical lenses angular magnification - figure 2 axes sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">independent quantity</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">dependent quantity</text>\n  <polyline points=\"80,220 180,190 280,120 380,90 460,60\" fill=\"none\" stroke=\"#2b6cb0\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">typical relation</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Spherical lenses angular magnification - figure 2</text>\n</svg>\n```",
+    "### Diagram: Spherical lenses angular magnification - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Spherical lenses angular magnification - figure 3 cause and effect\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">law</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">equation</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">result</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Spherical lenses angular magnification - figure 3</text>\n</svg>\n```",
+    "### Diagram: Spherical lenses angular magnification - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Spherical lenses angular magnification - figure 4 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">quantity</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">symbol</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">SI unit</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">force</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">F</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">newton</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">E</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">joule</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">power</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">P</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">watt</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Spherical lenses angular magnification - figure 4</text>\n</svg>\n```",
+    "### Diagram: Spherical lenses angular magnification - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Spherical lenses angular magnification - figure 5 labelled sketch\">\n<ellipse cx=\"300\" cy=\"150\" rx=\"55\" ry=\"55\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"154\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">system</text>\n  <line x1=\"300.0\" y1=\"95.0\" x2=\"300.0\" y2=\"20.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"300.0\" cy=\"95.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"300.0\" y=\"24.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">direction</text>\n  <line x1=\"355.0\" y1=\"150.0\" x2=\"430.0\" y2=\"150.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"355.0\" cy=\"150.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"430.0\" y=\"154.0\" text-anchor=\"start\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">magnitude</text>\n  <line x1=\"300.0\" y1=\"205.0\" x2=\"300.0\" y2=\"280.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"300.0\" cy=\"205.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"300.0\" y=\"284.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">surface</text>\n  <line x1=\"245.0\" y1=\"150.0\" x2=\"170.0\" y2=\"150.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"245.0\" cy=\"150.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"170.0\" y=\"154.0\" text-anchor=\"end\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observer</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Spherical lenses angular magnification - figure 5</text>\n</svg>\n```"
+  ],
+  "specificConditions": [
+    "Sign Convention: Light travels left to right. Distances measured from optical centre. Object distance u is negative (object on left), focal length f positive for convex, negative for concave.",
+    "Thin Lens Approximation: Lens formulas assume thin lens (thickness negligible compared to radii and object/image distances).",
+    "Paraxial Rays: Formulas valid for rays close to principal axis making small angles."
+  ],
+  "formulas": [
+    "- 1/v − 1/u = 1/f\n- m = v/u = h'/h\n- Simple microscope: m = 1 + D/f (near point); m ≈ D/f (relaxed)"
+  ],
+  "keyPoints": [
+    "1/v − 1/u = 1/f; m = v/u; angular magnification m = 1 + D/f (near point)."
+  ],
+  "importantStatements": [
+    "\"The angular magnification of a simple microscope is 1 + D/f with the image at the near point.\""
+  ],
+  "importantNotes": [
+    "Verified PYQs: lens numerical 2023 4m and 2024 3m; simple microscope 2024 2m."
+  ],
+  "examShortTricks": [
+    "\"1/v = 1/f + 1/u with signs; m = v/u carries the sign of the image.\""
+  ],
+  "examNotes": [
+    "State image nature (real/virtual, erect/inverted) after every lens numerical."
+  ],
+  "examples": [
+    "***NEB 2024*** — u = 30 cm, f = 20 cm → v = 60 cm, m = −2."
+  ],
+  "practiceQuestions": [
+    "**Numerical (4m): A convex lens of f = 12 cm forms a real image 3× the object's size. Find u and v.** — m = −3 → v = 3u (signs: u = −x, v = 3x). 1/(3x) + 1/x = 1/12 → 4/(3x) = 1/12 → x = 16 cm. Object 16 cm in front, image 48 cm behind."
+  ],
+  "practice": [
+    "Why does a magnifying glass work better with the object just inside the focus?"
+  ],
+  "universalFacts": [
+    "The eye's own lens changes focal length (accommodation) to keep images on the retina — a variable-focus lens."
+  ],
+  "confusion": [
+    "**Lens vs mirror formula:** 1/v − 1/u = 1/f for lenses; 1/v + 1/u = 1/f for mirrors — a minus-sign apart.",
+    "**Real image through a lens forms on the far side** — light actually passes through the lens."
+  ],
+  "mcs": [
+    {
+      "question": "Power of a lens of focal length 50 cm is:",
+      "options": [
+        "2 D",
+        "0.5 D",
+        "5 D",
+        "0.2 D"
+      ],
+      "answer": "A",
+      "explanation": "P = 1/f = 1/0.5 m = 2 D."
+    },
+    {
+      "question": "Lens maker's formula depends on:",
+      "options": [
+        "Refractive index only",
+        "Radii of curvature only",
+        "Refractive index and radii of curvature",
+        "Focal length only"
+      ],
+      "answer": "C",
+      "explanation": "1/f = (μ-1)(1/R₁ - 1/R₂) — depends on μ, R₁, R₂."
+    },
+    {
+      "question": "Angular magnification of simple magnifier when image at near point:",
+      "options": [
+        "D/f",
+        "1 + D/f",
+        "f/D",
+        "1 - D/f"
+      ],
+      "answer": "B",
+      "explanation": "M = 1 + D/f when final image at least distance of distinct vision D."
+    },
+    {
+      "question": "Astronomical telescope magnification in normal adjustment:",
+      "options": [
+        "fₑ/fₒ",
+        "fₒ/fₑ",
+        "fₒ + fₑ",
+        "fₒ × fₑ"
+      ],
+      "answer": "B",
+      "explanation": "M = fₒ/fₑ for telescope in normal adjustment (final image at infinity)."
+    },
+    {
+      "question": "For two lenses in contact, equivalent power:",
+      "options": [
+        "P₁ × P₂",
+        "P₁ + P₂",
+        "P₁ - P₂",
+        "P₁/P₂"
+      ],
+      "answer": "B",
+      "explanation": "Powers add for lenses in contact: P = P₁ + P₂."
+    }
+  ],
+  "animation3D": "lenses",
+  "motionGraphics": "ray-diagrams-lens",
+  "visualType": "spherical-lens",
+  "summary": "**Spherical lenses** refract light twice: convex lenses converge (f > 0), concave lenses diverge (f < 0). The **lens formula** $\\frac{1}{v} - \\frac{1}{u} = \\frac{1}{f}$ with $m = v/u$ locates and sizes images; real images form on the far side and are inverted. NEB 2024's case (u = 30 cm, f = 20 cm) gives v = 60 cm, m = −2 (3m); NEB 2023's real image twice the size with f = 15 cm puts the object at 22.5 cm and the image at 45 cm (4m). **Angular magnification** — the ratio of angles subtended with and without the instrument — for a simple microscope at the near point is $m = 1 + D/f$ with D ≈ 25 cm (NEB 2024, 2m): a 5 cm lens magnifies ×6.",
+  "source": "skeleton-v2",
+  "enrichedContent": {
+    "notes": [
+      "## 1. Topic Introduction — The Lens Formula\n\nA lens bends light twice — once entering, once leaving — and the combined effect focuses rays to an image. The lens formula $\\frac{1}{v} - \\frac{1}{u} = \\frac{1}{f}$, its magnification $m = v/u$, and the angular magnification of a magnifier make up the working toolkit of all simple optics.",
+      "## 2. Fundamental Concepts (NEB 2023, 2024)\n\n### 2.1 Spherical lenses\n\nA **spherical lens** has two spherical refracting surfaces. **Convex (converging)** lenses are thicker in the middle; **concave (diverging)** lenses thinner. Key points: optical centre O, principal foci F and F′, focal length f (positive for convex, negative for concave).\n\n### 2.2 Lens formula and magnification\n\n$$\\frac{1}{v} - \\frac{1}{u} = \\frac{1}{f} \\qquad m = \\frac{v}{u} = \\frac{h'}{h}$$\n(Cartesian convention: distances measured from the lens; real object u negative, real image v positive for a convex lens; f positive for convex.)\n\n### 2.3 Angular magnification\n\n**Angular magnification** = angle subtended at the eye with the instrument ÷ angle subtended by the unaided eye. A **simple microscope** (single short-focus convex lens, object just inside F) with the image at the near point D gives:\n$$m = 1 + \\frac{D}{f} \\quad (D ≈ 25 \\text{ cm})$$\nand for relaxed viewing at infinity, m ≈ D/f (NEB 2024, 2m).\n\n### 2.4 Worked numericals\n\n**Q (3m, 2024):** An object is placed 30 cm from a convex lens of focal length 20 cm. Find the image distance and magnification.\n$$\\frac{1}{v} = \\frac{1}{f} + \\frac{1}{u}\\text{-form: } \\frac{1}{v} = \\frac{1}{20} - \\frac{1}{-30} = \\frac{1}{20} + \\frac{1}{30} = \\frac{5}{60} \\Rightarrow v = 60 \\text{ cm}$$\n$$m = \\frac{v}{u} = \\frac{60}{-30} = -2$$\n— real image 60 cm behind the lens, inverted and twice as large.\n\n**Q (4m, 2023):** A convex lens of focal length 15 cm forms a real image twice the size of the object. Find the positions of the object and the image.\n- Real image → inverted → m = −2 → v = 2u (with signs: u = −x, v = +2x)\n- $\\frac{1}{2x} + \\frac{1}{x} = \\frac{1}{15}$ → $\\frac{3}{2x} = \\frac{1}{15}$ → x = 22.5 cm\n- Object 22.5 cm in front; image 45 cm behind the lens.\n\n**Q (2m, 2024):** A simple microscope has f = 5 cm; find its magnifying power with the image at the near point.\n$m = 1 + \\frac{D}{f} = 1 + \\frac{25}{5} = 6$.",
+      "## 3. Conceptual Relationships\n\n- **To Topic 78:** the lens maker's formula predicts f from the surfaces' radii.\n- **To Topic 79:** P = 1/f in dioptres; lens combinations add powers.\n- **To the mirror formula (Topic 69):** same algebra, different signs — minus in the lens formula, plus in the mirror formula.",
+      "## 4. Exam Orientation and Previous Year Questions (NEB)\n\n### 4.1 Verified PYQs from the solved-paper bank\n\n| Year | Unit | Topic | Question | Marks | Type |\n|---|---|---|---|---|---|\n| 2079/2023 | Optics | Lenses | A convex lens of focal length 15 cm forms a real image which is twice the size of the object. Find the positions of the object and the image. | 4 | Numerical |\n| 2080/2024 | Optics | Lenses | An object is placed 30 cm from a convex lens of focal length 20 cm. Find the image distance and magnification. | 3 | Numerical |\n| 2080/2024 | Optics | Lenses | What is a simple microscope? Write its magnifying power when the image forms at the near point. | 2 | Definition |\n\n### 4.2 Common examination mistakes\n\n1. Sign chaos: the lens formula has **1/v − 1/u**, not 1/v + 1/u.\n2. Forgetting that a real image in a lens is on the *opposite* side from the object.\n3. Using m = v/u without the sign — inverted images need m < 0.",
+      "```svg Simple microscope: object inside f gives a magnified virtual image\n<svg viewBox=\"0 0 640 240\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"240\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><ellipse cx=\"320\" cy=\"120\" rx=\"16\" ry=\"80\" fill=\"#fefce8\" stroke=\"#a16207\"/><path d=\"M260 160 L 310 160\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><circle cx=\"255\" cy=\"160\" r=\"8\" fill=\"#1d4ed8\"/><path d=\"M330 160 L 440 100\" stroke=\"#991b1b\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><circle cx=\"450\" cy=\"95\" r=\"12\" fill=\"#991b1b\"/><text x=\"480\" y=\"90\" fill=\"#991b1b\">enlarged virtual image</text><text x=\"230\" y=\"190\" fill=\"#1d4ed8\">object &lt; f</text></g></svg>\n```",
+      "**Lenses — behaviour classified**\n\n| Lens | Focal sign | Image of object at infinity |\n|---|---|---|\n| Converging | Positive | Real, at focus |\n| Diverging | Negative | Virtual, at focus |"
+    ],
+    "confusion": [
+      "**Lens vs mirror formula:** 1/v − 1/u = 1/f for lenses; 1/v + 1/u = 1/f for mirrors — a minus-sign apart.",
+      "**Real image through a lens forms on the far side** — light actually passes through the lens."
+    ],
+    "keyPoints": [
+      "1/v − 1/u = 1/f; m = v/u; angular magnification m = 1 + D/f (near point)."
+    ],
+    "importantConcepts": [
+      "**A lens refracts twice** — the formula sums the two surface effects."
+    ],
+    "examples": [
+      "***NEB 2024*** — u = 30 cm, f = 20 cm → v = 60 cm, m = −2."
+    ],
+    "universalFacts": [
+      "The eye's own lens changes focal length (accommodation) to keep images on the retina — a variable-focus lens."
+    ],
+    "importantStatements": [
+      "\"The angular magnification of a simple microscope is 1 + D/f with the image at the near point.\""
+    ],
+    "importantNotes": [
+      "Verified PYQs: lens numerical 2023 4m and 2024 3m; simple microscope 2024 2m."
+    ],
+    "examShortTricks": [
+      "\"1/v = 1/f + 1/u with signs; m = v/u carries the sign of the image.\""
+    ],
+    "examNotes": [
+      "State image nature (real/virtual, erect/inverted) after every lens numerical."
+    ],
+    "formulas": [
+      "- 1/v − 1/u = 1/f\n- m = v/u = h'/h\n- Simple microscope: m = 1 + D/f (near point); m ≈ D/f (relaxed)"
+    ],
+    "practice": [
+      "Why does a magnifying glass work better with the object just inside the focus?"
+    ],
+    "practiceQuestions": [
+      "**Numerical (4m): A convex lens of f = 12 cm forms a real image 3× the object's size. Find u and v.** — m = −3 → v = 3u (signs: u = −x, v = 3x). 1/(3x) + 1/x = 1/12 → 4/(3x) = 1/12 → x = 16 cm. Object 16 cm in front, image 48 cm behind."
+    ]
+  },
+  "importantConcepts": [
+    "**A lens refracts twice** — the formula sums the two surface effects."
+  ],
+  "mcqs": [
+    {
+      "question": "The lens formula is:",
+      "options": [
+        "1/v + 1/u = 1/f",
+        "1/v − 1/u = 1/f",
+        "v + u = f",
+        "vu = f"
+      ],
+      "answer": "B",
+      "explanation": "Thin-lens equation."
+    },
+    {
+      "question": "NEB 2024: u = 30 cm, f = 20 cm ⇒ v =",
+      "options": [
+        "12 cm",
+        "60 cm",
+        "50 cm",
+        "10 cm"
+      ],
+      "answer": "B",
+      "explanation": "1/v = 1/20 + 1/30."
+    },
+    {
+      "question": "NEB 2023: f = 15 cm, real image 2× object. Object at:",
+      "options": [
+        "15 cm",
+        "22.5 cm",
+        "30 cm",
+        "45 cm"
+      ],
+      "answer": "B",
+      "explanation": "3/(2x) = 1/15."
+    },
+    {
+      "question": "A convex lens has focal length:",
+      "options": [
+        "Negative",
+        "Positive",
+        "Zero",
+        "Infinite"
+      ],
+      "answer": "B",
+      "explanation": "Converging convention."
+    },
+    {
+      "question": "A real image formed by a convex lens is:",
+      "options": [
+        "Erect",
+        "Inverted",
+        "Always virtual",
+        "Same size always"
+      ],
+      "answer": "B",
+      "explanation": "m negative."
+    },
+    {
+      "question": "The magnifying power of a simple microscope at the near point is:",
+      "options": [
+        "D/f",
+        "1 + D/f",
+        "f/D",
+        "1 − D/f"
+      ],
+      "answer": "B",
+      "explanation": "NEB 2024."
+    },
+    {
+      "question": "With D = 25 cm and f = 5 cm, magnifying power is:",
+      "options": [
+        "5",
+        "6",
+        "20",
+        "30"
+      ],
+      "answer": "B",
+      "explanation": "1 + 25/5."
+    },
+    {
+      "question": "Angular magnification compares:",
+      "options": [
+        "Image heights",
+        "Angles subtended at the eye",
+        "Focal lengths",
+        "Apertures"
+      ],
+      "answer": "B",
+      "explanation": "Angle ratio."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Apply the lens formula and lens-maker's equation.",
+      "steps": [
+        "1/f = 1/v − 1/u (real-is-positive convention); m = v/u",
+        "Lens maker: 1/f = (n−1)(1/R₁ − 1/R₂)",
+        "Power P = 1/f (dioptre, f in metres); combination P = P₁ + P₂",
+        "Angular magnification for simple magnifier: 1 + D/f"
+      ],
+      "answer": "Lens behaviour follows from the lens formula; power adds for contacting lenses."
+    }
+  ],
+  "specialNotes": [
+    "Concave lens always forms virtual diminished images; convex depends on object position — tabulate."
+  ],
+  "numericals": [
+    "Problem: A convex lens of f = 20 cm forms an image of an object at 30 cm — find v and m.",
+    "Problem: A biconvex lens (n = 1.5, R = 20 cm each) — find f and power."
+  ],
+  "importantTasks": [
+    "Solve one lens problem and one lens-maker's calculation."
+  ],
+  "diagrams": [
+    {
+      "title": "Spherical lenses, angular magnification — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Spherical lenses, angular magnification Lenses diagram",
+      "schematic": true,
+      "nodes": [
+        "Lenses",
+        "Spherical lenses, angular magnification",
+        "1. Topic Introduction — The Lens Formula",
+        "2. Fundamental Concepts (NEB 2023, 2024)",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Spherical lenses, angular magnification — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Spherical lenses, angular magnification labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "1/v − 1/u = 1/f; m = v/u; angular magnification m = 1 + D/f (near point).",
+        "- 1/v − 1/u = 1/f\n- m = v/u = h'/h\n- Simple microscope: m = 1 + D/f (near point); m ≈ D/f (relaxed)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "lenses",
+    "syllabusIndex": 80,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [
+      "Lens maker's formula",
+      "Power of a lens"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Lenses",
+    "nebPriorityScore": 54,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 80,
+    "nebQuestionNumbers": "Group B SAQ (5 marks)",
+    "askingPattern": "Group B SAQ (5 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Lenses), \"Spherical lenses, angular magnification\" is a quantitative concept topic. It is an entry concept of this unit. It prepares the learner for: Lens maker's formula; Power of a lens. NEB asks it through Group B SAQ (5 marks).",
+    "coreConcept": "A lens refracts twice — the formula sums the two surface effects.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: Lenses."
+      },
+      {
+        "stage": "Core concept",
+        "content": "A lens refracts twice — the formula sums the two surface effects."
+      },
+      {
+        "stage": "Key principles",
+        "content": "1/v − 1/u = 1/f; m = v/u; angular magnification m = 1 + D/f (near point). · A lens refracts twice — the formula sums the two surface effects."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- 1/v − 1/u = 1/f\n- m = v/u = h'/h\n- Simple microscope: m = 1 + D/f (near point); m ≈ D/f (relaxed) · Sign Convention: Light travels left to right. Distances measured from optical centre. Object distance u is negative (object on left), focal length f positive for convex, negative for concave. · Thin Lens Approximation: Lens formulas assume thin lens (thickness negligible compared to radii and object/image distances). · Paraxial Rays: Formulas valid for rays close to principal axis making small angles."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — The Lens Formula → 2. Fundamental Concepts (NEB 2023, 2024) → 3. Conceptual Relationships → 4. Exam Orientation and Previous Year Questions (NEB)"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Sign Convention: Light travels left to right. Distances measured from optical centre. Object distance u is negative (object on left), focal length f positive for convex, negative for concave. · Thin Lens Approximation: Lens formulas assume thin lens (thickness negligible compared to radii and object/image distances). · Paraxial Rays: Formulas valid for rays close to principal axis making small angles."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "NEB 2024 — u = 30 cm, f = 20 cm → v = 60 cm, m = −2. · Why does a magnifying glass work better with the object just inside the focus?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "State image nature (real/virtual, erect/inverted) after every lens numerical. · \"1/v = 1/f + 1/u with signs; m = v/u carries the sign of the image.\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Lenses",
+      "Read the core definition: A lens refracts twice — the formula sums the two surface effects.",
+      "Study 1. Topic Introduction — The Lens Formula",
+      "Study 2. Fundamental Concepts (NEB 2023, 2024)",
+      "Study 3. Conceptual Relationships",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — The Lens Formula",
+        "2. Fundamental Concepts (NEB 2023, 2024)",
+        "3. Conceptual Relationships",
+        "4. Exam Orientation and Previous Year Questions (NEB)"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "S…",
+        "Th…",
+        "Par…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "T…",
+        "Pa…"
+      ],
+      "applications": [
+        "…",
+        "W…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "A…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "**Spherical lenses** refract light twice: convex lenses converge (f > 0), concave lenses diverge (f < 0). The **lens formula** $\\frac{1}{v} - \\frac{1}{u} = \\frac{1}{f}$ with $m = v/u$ locates and sizes images; real images form on the far side and are inverted. NEB 2024's case (u = 30 cm, f = 20 cm) gives v = 60 cm, m = −2 (3m); NEB 2023's real image twice the size with f = 15 cm puts the object at 22.5 cm and the image at 45 cm (4m). **Angular magnification** — the ratio of angles subtended with and without the instrument — for a simple microscope at the near point is $m = 1 + D/f$ with D ≈ 25 cm (NEB 2024, 2m): a 5 cm lens magnifies ×6."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**Numerical (4m): A convex lens of f = 12 cm forms a real image 3× the object's size. Find u and v.** — m = −3 → v = 3u (signs: u = −x, v = 3x). 1/(3x) + 1/x = 1/12 → 4/(3x) = 1/12 → x = 16 cm. Object 16 cm in front, image 48 cm behind.",
+      "***NEB 2024*** — u = 30 cm, f = 20 cm → v = 60 cm, m = −2.",
+      "Explain: 1/v − 1/u = 1/f; m = v/u; angular magnification m = 1 + D/f (near point)."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Spherical lenses, angular magnification\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Spherical lenses, angular magnification — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "1/v − 1/u = 1/f; m = v/u; angular magnification m = 1 + D/f (near point).",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- 1/v − 1/u = 1/f\n- m = v/u = h'/h\n- Simple microscope: m = 1 + D/f (near point); m ≈ D/f (relaxed)",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "A lens refracts twice — the formula sums the two surface effects.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Lens vs mirror formula",
+          "1/v − 1/u = 1/f for lenses; 1/v + 1/u = 1/f for mirrors — a minus-sign apart."
+        ],
+        [
+          "Real image through a lens forms on the far side",
+          "light actually passes through the lens."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- 1/v − 1/u = 1/f\n- m = v/u = h'/h\n- Simple microscope: m = 1 + D/f (near point); m ≈ D/f (relaxed)",
+          "State symbols and conditions"
+        ],
+        [
+          "Condition / bound",
+          "Sign Convention: Light travels left to right. Distances measured from optical centre. Object distance u is negative (object on left), focal length f positive for convex, negative for concave.",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Thin Lens Approximation: Lens formulas assume thin lens (thickness negligible compared to radii and object/image distances).",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Paraxial Rays: Formulas valid for rays close to principal axis making small angles.",
+          "Check before applying"
+        ],
+        [
+          "Exam shortcut",
+          "\"1/v = 1/f + 1/u with signs; m = v/u carries the sign of the image.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Power of a lens of focal length 50 cm is:",
+          "A",
+          "P = 1/f = 1/0.5 m = 2 D."
+        ],
+        [
+          "Q2",
+          "Lens maker's formula depends on:",
+          "C",
+          "1/f = (μ-1)(1/R₁ - 1/R₂) — depends on μ, R₁, R₂."
+        ],
+        [
+          "Q3",
+          "Angular magnification of simple magnifier when image at near point:",
+          "B",
+          "M = 1 + D/f when final image at least distance of distinct vision D."
+        ],
+        [
+          "Q4",
+          "Astronomical telescope magnification in normal adjustment:",
+          "B",
+          "M = fₒ/fₑ for telescope in normal adjustment (final image at infinity)."
+        ],
+        [
+          "Q5",
+          "For two lenses in contact, equivalent power:",
+          "B",
+          "Powers add for lenses in contact: P = P₁ + P₂."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Spherical lenses, angular magnification — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Spherical lenses, angular magnification Lenses diagram",
+      "schematic": true,
+      "nodes": [
+        "Lenses",
+        "Spherical lenses, angular magnification",
+        "1. Topic Introduction — The Lens Formula",
+        "2. Fundamental Concepts (NEB 2023, 2024)",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Spherical lenses, angular magnification — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Spherical lenses, angular magnification labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "1/v − 1/u = 1/f; m = v/u; angular magnification m = 1 + D/f (near point).",
+        "- 1/v − 1/u = 1/f\n- m = v/u = h'/h\n- Simple microscope: m = 1 + D/f (near point); m ≈ D/f (relaxed)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Spherical lenses, angular magnification",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "**Spherical lenses** refract light twice: convex lenses converge (f > 0), concave lenses diverge (f < 0). The **lens formula** $\\frac{1}{v} - \\frac{1}{u} = \\frac{1}{f}$ with $m = v/u$ locates and sizes images; real images form on the far side and are inverted. NEB 2024's case (u = 30 cm, f = 20 cm) gives v = 60 cm, m = −2 (3m); NEB 2023's real image twice the size with f = 15 cm puts the object at 22.5 cm and the image at 45 cm (4m). **Angular magnification** — the ratio of angles subtended with and without the instrument — for a simple microscope at the near point is $m = 1 + D/f$ with D ≈ 25 cm (NEB 2024, 2m): a 5 cm lens magnifies ×6.",
+          "**A lens refracts twice** — the formula sums the two surface effects.",
+          "1/v − 1/u = 1/f; m = v/u; angular magnification m = 1 + D/f (near point)."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — The Lens Formula",
+          "2. Fundamental Concepts (NEB 2023, 2024)",
+          "3. Conceptual Relationships",
+          "4. Exam Orientation and Previous Year Questions (NEB)",
+          "\"The angular magnification of a simple microscope is 1 + D/f with the image at the near point.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- 1/v − 1/u = 1/f\n- m = v/u = h'/h\n- Simple microscope: m = 1 + D/f (near point); m ≈ D/f (relaxed)",
+          "Sign Convention: Light travels left to right. Distances measured from optical centre. Object distance u is negative (object on left), focal length f positive for convex, negative for concave.",
+          "Thin Lens Approximation: Lens formulas assume thin lens (thickness negligible compared to radii and object/image distances).",
+          "Paraxial Rays: Formulas valid for rays close to principal axis making small angles."
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***NEB 2024*** — u = 30 cm, f = 20 cm → v = 60 cm, m = −2."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**Lens vs mirror formula:** 1/v − 1/u = 1/f for lenses; 1/v + 1/u = 1/f for mirrors — a minus-sign apart.",
+          "**Real image through a lens forms on the far side** — light actually passes through the lens."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"1/v = 1/f + 1/u with signs; m = v/u carries the sign of the image.\"",
+          "State image nature (real/virtual, erect/inverted) after every lens numerical."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks)",
+          "**Numerical (4m): A convex lens of f = 12 cm forms a real image 3× the object's size. Find u and v.** — m = −3 → v = 3u (signs: u = −x, v = 3x). 1/(3x) + 1/x = 1/12 → 4/(3x) = 1/12 → x = 16 cm. Object 16 cm in front, image 48 cm behind."
+        ]
+      }
+    ]
+  }
+}

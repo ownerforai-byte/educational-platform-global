@@ -1,0 +1,534 @@
+{
+  "title": "Heat Capacity (Thermal Capacity, C')",
+  "unitSlug": "quantity-of-heat",
+  "topicSlug": "heat-capacity",
+  "topicTitle": "Heat capacity (thermal capacity, C')",
+  "relevance": 95,
+  "notes": [
+    "**Definition:** Heat capacity (also called thermal capacity), denoted $C'$ or simply $C$, is the amount of heat energy required to raise the temperature of an **entire object** (not a unit mass) by 1 K (or 1°C).",
+    "**Formula:** $C' = m \\cdot c$, where $m$ is the mass of the object and $c$ is the specific heat capacity of the material. Alternatively, $C' = H/\\Delta\\theta$ - heat required per degree of temperature rise.",
+    "**Heat exchanged using C':** $H = C' \\cdot \\Delta\\theta$. This is simpler than $H = mc\\Delta\\theta$ when you already know the heat capacity of the object.",
+    "**SI unit:** $\\text{J/K}$ (joule per kelvin) or $\\text{J/°C}$. Since a kelvin and a degree Celsius have the same size, $\\text{J/K} = \\text{J/°C}$ numerically.",
+    "**CGS unit:** $\\text{cal/°C}$ (calorie per degree Celsius). Water's heat capacity is $1\\text{ cal/°C}$ per gram, or $4.186\\text{ J/°C}$ per gram.",
+    "**Key distinction - C' vs c:** $c$ (specific heat) is an INTENSIVE property - it depends only on the MATERIAL (e.g., copper always has $c = 390\\text{ J/kg·K}$). $C'$ (heat capacity) is an EXTENSIVE property - it depends on both the material AND the mass of the object. A 2 kg copper block has $C' = 2 \\times 390 = 780\\text{ J/K}$.",
+    "**Dimensional formula:** $[C'] = [M] \\cdot [L^2T^{-2}\\Theta^{-1}] = [ML^2T^{-2}\\Theta^{-1}]$. Unlike $c$, the mass dimension $[M]$ does NOT cancel.",
+    "**Water equivalent connection:** Heat capacity is directly related to water equivalent: $C' = W \\cdot c_w$, where $W$ is the water equivalent mass and $c_w$ is water's specific heat. So $C' = W \\times 4186\\text{ J/K}$.",
+    "**Calorimeter heat capacity:** A calorimeter has its own heat capacity $C'_{cal} = m_{cal} \\cdot c_{cal}$. In calorimetry problems, this must be included: $H_{gained} = (m_{liquid}c_{liquid} + C'_{cal})\\Delta\\theta_{liquid}$.",
+    "**Practical examples:** A 500 g aluminum pot ($c = 900$): $C' = 0.5 \\times 900 = 450\\text{ J/K}$. A 2 kg iron pan ($c = 450$): $C' = 2 \\times 450 = 900\\text{ J/K}$. The iron pan needs more heat for the same temperature rise - despite iron's lower $c$, its larger mass wins.",
+    "**Why it matters in experiments:** When measuring specific heat using the method of mixtures, you must account for the heat capacity of the container. Neglecting $C'_{cal}$ is a common source of error.",
+    "**Thermal mass:** In building physics",
+    "thermal mass\" is the aggregate heat capacity of a building's materials (walls, floors, furniture). High thermal mass means the building heats and cools slowly - beneficial for passive solar design.",
+    "**Comparison table:** Substance | Mass | c (J/kg·K) | C' (J/K)\nWater (1 L) | 1 kg | 4200 | 4200\nAluminum pot (0.5 kg) | 0.5 kg | 900 | 450\nIron pan (2 kg) | 2 kg | 450 | 900\nLead weight (1 kg) | 1 kg | 130 | 130",
+    "**NEB exam tip:** Distinguish clearly between $c$ (specific heat, per kg) and $C'$ (heat capacity, for the whole object). Many exam questions give $C'$ directly and ask you to find $c$, or vice versa. Remember: $C' = mc$ and $c = C'/m$.",
+    "**Relationship to Newton's law of cooling:** In Newton's law, the cooling constant $K$ is often written as $K = hA/C'$, where $h$ is the surface heat transfer coefficient and $A$ is the surface area. A larger $C'$ means slower cooling.",
+    "**Thermal capacity — relations classified**\n\n| Quantity | Relation | Note |\n|---|---|---|\n| Thermal capacity | C' = mc | Whole object |\n| Water equivalent | W = mc / 4186 (kg) | Water that stores the same heat |",
+    "## Quantity of heat",
+    "Heat Q changes temperature: Q = mcΔT, where c is specific heat capacity (water ≈ 4200 J/kg·K). During a phase change temperature stays constant while latent heat is absorbed or released: Q = mL (ice melting, water boiling). Calorimetry mixes hot and cold bodies in an insulated container and uses heat lost = heat gained to find unknown c or L.",
+    "### Diagram: Heat capacity - figure 1\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Heat capacity - figure 1 axes sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">independent quantity</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">dependent quantity</text>\n  <polyline points=\"80,220 180,190 280,120 380,90 460,60\" fill=\"none\" stroke=\"#2b6cb0\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">typical relation</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Heat capacity - figure 1</text>\n</svg>\n```",
+    "### Diagram: Heat capacity - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Heat capacity - figure 2 cause and effect\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">law</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">equation</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">result</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Heat capacity - figure 2</text>\n</svg>\n```",
+    "### Diagram: Heat capacity - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Heat capacity - figure 3 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">quantity</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">symbol</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">SI unit</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">force</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">F</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">newton</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">E</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">joule</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">power</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">P</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">watt</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Heat capacity - figure 3</text>\n</svg>\n```",
+    "### Diagram: Heat capacity - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Heat capacity - figure 4 labelled sketch\">\n<ellipse cx=\"300\" cy=\"150\" rx=\"55\" ry=\"55\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"154\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">system</text>\n  <line x1=\"300.0\" y1=\"95.0\" x2=\"300.0\" y2=\"20.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"300.0\" cy=\"95.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"300.0\" y=\"24.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">direction</text>\n  <line x1=\"355.0\" y1=\"150.0\" x2=\"430.0\" y2=\"150.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"355.0\" cy=\"150.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"430.0\" y=\"154.0\" text-anchor=\"start\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">magnitude</text>\n  <line x1=\"300.0\" y1=\"205.0\" x2=\"300.0\" y2=\"280.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"300.0\" cy=\"205.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"300.0\" y=\"284.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">surface</text>\n  <line x1=\"245.0\" y1=\"150.0\" x2=\"170.0\" y2=\"150.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"245.0\" cy=\"150.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"170.0\" y=\"154.0\" text-anchor=\"end\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observer</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Heat capacity - figure 4</text>\n</svg>\n```",
+    "### Diagram: Heat capacity - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Heat capacity - figure 5 process order\">\n<line x1=\"40\" y1=\"150\" x2=\"560\" y2=\"150\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"566,150 554,145 554,155\" fill=\"#4a5568\"/>\n  <circle cx=\"60\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"60\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">setup</text>\n  <text x=\"60\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">define</text>\n  <circle cx=\"180\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"180\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observe</text>\n  <text x=\"180\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">measure</text>\n  <circle cx=\"300\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"300\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">apply</text>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">formula</text>\n  <circle cx=\"420\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"420\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">check</text>\n  <text x=\"420\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">units</text>\n  <circle cx=\"540\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"540\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">conclude</text>\n  <text x=\"540\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">answer</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Heat capacity - figure 5</text>\n</svg>\n```"
+  ],
+  "confusion": [
+    "❌ Heat capacity and specific heat are the same thing. ✅ Heat capacity ($C'$) depends on the object's mass; specific heat ($c$) is a property of the material alone. $C' = mc$ - they are related but not identical.",
+    "❌ A larger object always has a larger heat capacity. ✅ For the SAME material, yes. But a small lead weight ($c=130$) may have a smaller $C'$ than a large aluminum block ($c=900$) even if the lead is more massive.",
+    "❌ Heat capacity has no units. ✅ Heat capacity has units: J/K (SI) or cal/°C (CGS). Specific heat has units J/kg·K or cal/g·°C. The units are different by a factor of mass.",
+    "❌ Heat capacity is the same for all objects of the same material. ✅ Heat capacity depends on BOTH material and mass. Two copper objects have the same $c$ but different $C'$ if their masses differ.",
+    "❌ The dimensional formula of heat capacity is $[M^0L^2T^{-2}\\Theta^{-1}]$. ✅ Heat capacity includes mass: $[C'] = [ML^2T^{-2}\\Theta^{-1}]$. The $[M]$ does NOT cancel because $C'$ depends on the amount of substance.",
+    "❌ You can use $C'$ in place of $c$ in all formulas. ✅ In $H = mc\\Delta\\theta$, replace $mc$ with $C'$: $H = C'\\Delta\\theta$. But if you need $c$ itself (e.g., to identify the material), you must divide: $c = C'/m$.",
+    "❌ Water equivalent has units of J/K. ✅ Water equivalent ($W$) has units of MASS (kg or g). Heat capacity has units of J/K. They are related by $C' = W \\cdot c_w$, where $c_w = 4186\\text{ J/kg·K}$."
+  ],
+  "practice": [
+    "A 2 kg iron block ($c = 450\\text{ J/kg·K}$) is heated from 20°C to 80°C. Find its heat capacity and the heat required. $C' = 2 \\times 450 = 900\\text{ J/K}$. $H = 900 \\times 60 = 54{,}000\\text{ J} = 54\\text{ kJ}$.",
+    "An object has heat capacity 840 J/K. How much heat raises its temperature by 15°C? $H = C'\\Delta\\theta = 840 \\times 15 = 12{,}600\\text{ J} = 12.6\\text{ kJ}$.",
+    "A calorimeter has mass 0.05 kg and $c = 400\\text{ J/kg·K}$. Find its heat capacity and water equivalent. $C' = 0.05 \\times 400 = 20\\text{ J/K}$. $W = C'/c_w = 20/4186 = 0.00478\\text{ kg} = 4.78\\text{ g}$.",
+    "Two objects A and B have the same heat capacity. Object A is 0.5 kg of aluminum ($c=900$). Object B is 1.0 kg of an unknown material. Find B's specific heat. $C'_A = 0.5 \\times 900 = 450\\text{ J/K}$. Since $C'_B = C'_A$: $1.0 \\times c_B = 450 \\Rightarrow c_B = 450\\text{ J/kg·K}$ (iron).",
+    "A copper calorimeter ($m = 0.1\\text{ kg}$, $c = 390$) contains 0.2 kg of water. Find the total heat capacity of the system. $C'_{cal} = 0.1 \\times 390 = 39\\text{ J/K}$. $C'_{water} = 0.2 \\times 4200 = 840\\text{ J/K}$. $C'_{total} = 39 + 840 = 879\\text{ J/K}$.",
+    "An object's temperature rises by 10 K when 2000 J of heat is supplied. Find its heat capacity, water equivalent, and the mass if it's made of copper ($c=390$). $C' = 2000/10 = 200\\text{ J/K}$. $W = 200/4186 = 0.0478\\text{ kg} = 47.8\\text{ g}$. $m = C'/c = 200/390 = 0.513\\text{ kg}$."
+  ],
+  "universalFacts": [
+    "Heat capacity is sometimes called \"thermal mass\" in engineering. A brick wall has high thermal mass - it absorbs heat during the day and releases it at night, moderating indoor temperatures.",
+    "He realised that heat content — what he called the \"quantity of heat\" — is different from temperature: two objects at the same temperature can store different amounts of heat.",
+    "In chemistry, the molar heat capacity ($C_m$) is more useful than mass heat capacity. For gases, $C_p$ (constant pressure) and $C_v$ (constant volume) are both molar heat capacities and differ by $R = 8.314\\text{ J/mol·K}$.",
+    "Phase changes involve enormous heat capacities in a sense - during melting, temperature doesn't change despite continuous heat input, so $C' = H/\\Delta\\theta \\to \\infty$. This is why the concept of heat capacity breaks down at phase transitions.",
+    "The heat capacity of the Earth's oceans ($\\sim 1.4 \\times 10^{21}\\text{ J/K}$) is so large that absorbing 1 W per square meter of ocean surface raises the ocean temperature by only about 0.02 K per century - yet this small change drives global sea level rise through thermal expansion."
+  ],
+  "animation3D": "quantity-of-heat",
+  "motionGraphics": "quantity-of-heat",
+  "visualType": "specific-heat",
+  "keyPoints": [],
+  "importantStatements": [
+    "The thermal capacity of a body is the heat required to raise its temperature by one kelvin, equal to the product of its mass and specific heat.",
+    "The water equivalent of a body is the mass of water requiring the same heat for the same temperature rise."
+  ],
+  "importantNotes": [],
+  "examShortTricks": [],
+  "importantConcepts": [],
+  "examples": [
+    "Heat capacity in practice: a 2 kg cast-iron pan (C = 2 × 450 = 900 J/K) stays hot long after leaving the stove — its large C means a small ΔT per joule lost; the same reason oil-filled radiators warm rooms steadily."
+  ],
+  "practiceQuestions": [],
+  "summary": "Heat Capacity (Thermal Capacity, C′) covers essential principles and applications.",
+  "specialNotes": [
+    "Coastal climates are milder because of water's high c — a favourite application."
+  ],
+  "examNotes": [
+    "Quote water's c = 4200 J/kgK in every solution — it is expected."
+  ],
+  "importantTasks": [
+    "Determine one unknown specific heat by the method of mixtures."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define heat capacity, specific heat capacity and their relation.",
+      "steps": [
+        "Heat capacity C = Q/ΔT (J/K) — whole object",
+        "Specific heat c = C/m (J/kg·K) — per unit mass",
+        "Q = mcΔT",
+        "Water's high c — climate and cooling relevance"
+      ],
+      "answer": "Specific heat is the per-mass heat capacity; water's large value moderates climate and cooling."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "The substance with the highest specific heat is:",
+      "options": [
+        "Iron",
+        "Water",
+        "Copper",
+        "Mercury"
+      ],
+      "answer": "B",
+      "explanation": "Climate moderator."
+    },
+    {
+      "question": "Heat capacity depends on:",
+      "options": [
+        "Material only",
+        "Mass and material",
+        "Temperature only",
+        "Shape"
+      ],
+      "answer": "B",
+      "explanation": "C = mc."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "The substance with the highest specific heat is:",
+      "options": [
+        "Iron",
+        "Water",
+        "Copper",
+        "Mercury"
+      ],
+      "answer": "B",
+      "explanation": "Climate moderator."
+    },
+    {
+      "question": "Heat capacity depends on:",
+      "options": [
+        "Material only",
+        "Mass and material",
+        "Temperature only",
+        "Shape"
+      ],
+      "answer": "B",
+      "explanation": "C = mc."
+    }
+  ],
+  "numericals": [
+    "Problem: How much heat raises 2 kg of water from 20 °C to 80 °C? (c = 4200 J/kgK)",
+    "Problem: A 0.5 kg metal at 100 °C dropped into 0.4 kg water at 20 °C raises it to 25 °C — find the metal's c (neglect calorimeter)."
+  ],
+  "formulas": [
+    "Thermal capacity C' = mc (J/K) — heat per kelvin for the WHOLE body",
+    "Water equivalent W = mc/4200 (kg of water with the same capacity)",
+    "Water equivalent: W = C′/4200 — a body with C′ = 8,400 J/K behaves thermally like 2 kg of water; expressing heat capacity as 'water equivalent kg' makes mixture problems one-step."
+  ],
+  "diagrams": [
+    {
+      "title": "Heat capacity (thermal capacity, C') — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Heat capacity (thermal capacity, C')  diagram",
+      "schematic": true,
+      "nodes": [
+        "Heat capacity (thermal capacity, C')",
+        "Quantity of heat",
+        "Diagram: Heat capacity - figure 1",
+        "Diagram: Heat capacity - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Heat capacity (thermal capacity, C') — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Heat capacity (thermal capacity, C') labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Thermal capacity C' = mc (J/K) — heat per kelvin for the WHOLE body",
+        "Water equivalent W = mc/4200 (kg of water with the same capacity)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "quantity-of-heat",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (), \"Heat capacity (thermal capacity, C')\" is a quantitative concept topic. It is an entry concept of this unit. It completes the unit's conceptual chain.",
+    "coreConcept": "Definition and significance of Heat Capacity (Thermal Capacity, C′).",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: ."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Definition and significance of Heat Capacity (Thermal Capacity, C′)."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Connection of Heat Capacity (Thermal Capacity, C′) to other topics · Definition and significance of Heat Capacity (Thermal Capacity, C′)."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Thermal capacity C' = mc (J/K) — heat per kelvin for the WHOLE body · Water equivalent W = mc/4200 (kg of water with the same capacity) · Water equivalent: W = C′/4200 — a body with C′ = 8,400 J/K behaves thermally like 2 kg of water; expressing heat capacity as 'water equivalent kg' makes mixture problems one-step."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Quantity of heat → Diagram: Heat capacity - figure 1 → Diagram: Heat capacity - figure 2 → Diagram: Heat capacity - figure 3"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Heat capacity in practice: a 2 kg cast-iron pan (C = 2 × 450 = 900 J/K) stays hot long after leaving the stove — its large C means a small ΔT per joule lost; the same reason oil-filled radiators warm rooms steadily. · A 2 kg iron block ($c = 450\\text{ J/kg·K}$) is heated from 20°C to 80°C. Find its heat capacity and the heat required. $C' = 2 \\times 450 = 900\\text{ J/K}$. $H = 900 \\times 60 = 54{,}000\\text{ J} = 54\\text{ kJ}$. · An object has heat capacity 840 J/K. How much heat raises its temperature by 15°C? $H = C'\\Delta\\theta = 840 \\times 15 = 12{,}600\\text{ J} = 12.6\\text{ kJ}$."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Quote water's c = 4200 J/kgK in every solution — it is expected. · Recall the formula for Heat Capacity (Thermal Capacity, C′)."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite:",
+      "Read the core definition: Definition and significance of Heat Capacity (Thermal Capacity, C′).",
+      "Study Quantity of heat",
+      "Study Diagram: Heat capacity - figure 1",
+      "Study Diagram: Heat capacity - figure 2",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "D…"
+      ],
+      "mechanism": [
+        "Quantity of heat",
+        "Diagram: Heat capacity - figure 1",
+        "Diagram: Heat capacity - figure 2",
+        "Diagram: Heat capacity - figure 3"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "W…",
+        "Wa…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "A…",
+        "An…",
+        "A c…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…",
+        "❌ H…"
+      ],
+      "workedPractice": [
+        "…",
+        "Q…",
+        "De…"
+      ],
+      "examFocus": [
+        "…",
+        "R…"
+      ]
+    },
+    "summary": "Heat Capacity (Thermal Capacity, C′) covers essential principles and applications."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "Heat capacity in practice: a 2 kg cast-iron pan (C = 2 × 450 = 900 J/K) stays hot long after leaving the stove — its large C means a small ΔT per joule lost; the same reason oil-filled radiators warm rooms steadily.",
+      "Explain: Connection of Heat Capacity (Thermal Capacity, C′) to other topics"
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Heat capacity (thermal capacity, C')\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Heat capacity (thermal capacity, C') — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Thermal capacity C' = mc (J/K) — heat per kelvin for the WHOLE body",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Water equivalent W = mc/4200 (kg of water with the same capacity)",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Water equivalent: W = C′/4200 — a body with C′ = 8,400 J/K behaves thermally like 2 kg of water; expressing heat capacity as 'water equivalent kg' makes mixture problems one-step.",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ Heat capacity and specific heat are the same thing. ✅ Heat capacity ($C'$) depends on the object's mass; specific heat ($c$) is a property of the material alone. $C' = mc$ - they are related but not identical."
+        ],
+        [
+          "Common error",
+          "❌ A larger object always has a larger heat capacity. ✅ For the SAME material, yes. But a small lead weight ($c=130$) may have a smaller $C'$ than a large aluminum block ($c=900$) even if the lead is more massive."
+        ],
+        [
+          "❌ Heat capacity has no units. ✅ Heat capacity has units",
+          "J/K (SI) or cal/°C (CGS). Specific heat has units J/kg·K or cal/g·°C. The units are different by a factor of mass."
+        ],
+        [
+          "Common error",
+          "❌ Heat capacity is the same for all objects of the same material. ✅ Heat capacity depends on BOTH material and mass. Two copper objects have the same $c$ but different $C'$ if their masses differ."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Thermal capacity C' = mc (J/K) — heat per kelvin for the WHOLE body",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Water equivalent W = mc/4200 (kg of water with the same capacity)",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Water equivalent: W = C′/4200 — a body with C′ = 8,400 J/K behaves thermally like 2 kg of water; expressing heat capacity as 'water equivalent kg' makes mixture problems one-step.",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The substance with the highest specific heat is:",
+          "B",
+          "Climate moderator."
+        ],
+        [
+          "Q2",
+          "Heat capacity depends on:",
+          "B",
+          "C = mc."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Temperature–time heating curve",
+      "type": "line-graph",
+      "xAxis": "Time (with constant heat input)",
+      "yAxis": "Temperature (°C)",
+      "relation": "Flat plateaus occur during phase change (latent heat)",
+      "shapeDescription": "Rising line, horizontal plateau, rising line again",
+      "examUse": "Distinguish specific heat from latent heat",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Heat capacity (thermal capacity, C') — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Heat capacity (thermal capacity, C')  diagram",
+      "schematic": true,
+      "nodes": [
+        "Heat capacity (thermal capacity, C')",
+        "Quantity of heat",
+        "Diagram: Heat capacity - figure 1",
+        "Diagram: Heat capacity - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Heat capacity (thermal capacity, C') — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Heat capacity (thermal capacity, C') labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Thermal capacity C' = mc (J/K) — heat per kelvin for the WHOLE body",
+        "Water equivalent W = mc/4200 (kg of water with the same capacity)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Heat capacity (thermal capacity, C')",
+    "classification": "Syllabus topic",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Heat Capacity (Thermal Capacity, C′) covers essential principles and applications."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Quantity of heat",
+          "Diagram: Heat capacity - figure 1",
+          "Diagram: Heat capacity - figure 2",
+          "Diagram: Heat capacity - figure 3",
+          "The thermal capacity of a body is the heat required to raise its temperature by one kelvin, equal to the product of its mass and specific heat.",
+          "The water equivalent of a body is the mass of water requiring the same heat for the same temperature rise."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Thermal capacity C' = mc (J/K) — heat per kelvin for the WHOLE body",
+          "Water equivalent W = mc/4200 (kg of water with the same capacity)",
+          "Water equivalent: W = C′/4200 — a body with C′ = 8,400 J/K behaves thermally like 2 kg of water; expressing heat capacity as 'water equivalent kg' makes mixture problems one-step."
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Heat capacity in practice: a 2 kg cast-iron pan (C = 2 × 450 = 900 J/K) stays hot long after leaving the stove — its large C means a small ΔT per joule lost; the same reason oil-filled radiators warm rooms steadily."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ Heat capacity and specific heat are the same thing. ✅ Heat capacity ($C'$) depends on the object's mass; specific heat ($c$) is a property of the material alone. $C' = mc$ - they are related but not identical.",
+          "❌ A larger object always has a larger heat capacity. ✅ For the SAME material, yes. But a small lead weight ($c=130$) may have a smaller $C'$ than a large aluminum block ($c=900$) even if the lead is more massive.",
+          "❌ Heat capacity has no units. ✅ Heat capacity has units: J/K (SI) or cal/°C (CGS). Specific heat has units J/kg·K or cal/g·°C. The units are different by a factor of mass.",
+          "❌ Heat capacity is the same for all objects of the same material. ✅ Heat capacity depends on BOTH material and mass. Two copper objects have the same $c$ but different $C'$ if their masses differ."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Quote water's c = 4200 J/kgK in every solution — it is expected."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": []
+      }
+    ]
+  }
+}

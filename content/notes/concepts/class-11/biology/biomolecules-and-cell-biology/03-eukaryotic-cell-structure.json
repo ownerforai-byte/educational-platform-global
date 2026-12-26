@@ -385,21 +385,19 @@
     }
   },
   "notes": [
-    "Eukaryotic cells are defined by a true nucleus enclosed by a nuclear envelope and by membrane-bound organelles. They occur in protists, fungi, plants and animals, are generally 10–100 µm in diameter, have linear DNA associated with histones, possess 80S cytoplasmic ribosomes, and show extensive internal membrane compartmentalisation.",
-    "Plasma membrane: a phospholipid bilayer with integral and peripheral proteins, described by the fluid-mosaic model (Singer and Nicolson, 1972). It is selectively permeable and performs transport, receptor, recognition and cell-adhesion functions. Animal cells also contain cholesterol, which modulates membrane fluidity, and many cells have a glycocalyx outside the membrane.",
-    "Nucleus: bounded by a double-membrane nuclear envelope perforated by nuclear pores. It contains chromatin (DNA plus histones), nucleoplasm and one or more nucleoli. The nucleolus is not membrane-bound; it is the site of rRNA synthesis and assembly of ribosome subunits. The nucleus stores genetic information and controls cell activities through transcription and mRNA export.",
-    "Endomembrane system: includes the nuclear envelope, rough and smooth endoplasmic reticulum, Golgi apparatus, lysosomes, peroxisomes and vesicles. Rough ER has ribosomes and is important in protein synthesis and folding; smooth ER performs lipid synthesis, detoxification and calcium storage. The Golgi modifies, sorts and packages proteins and lipids; lysosomes contain hydrolytic enzymes for intracellular digestion.",
-    "Mitochondria: double-membrane organelles with an outer membrane and an inner membrane folded into cristae, enclosing a matrix. They carry out aerobic respiration and ATP production, contain their own circular DNA and 70S ribosomes, and divide independently. Chloroplasts, found in plants and algae, are also double-membrane organelles with thylakoids, grana and stroma; they perform photosynthesis and also contain DNA and 70S ribosomes.",
-    "Ribosomes and cytoskeleton: cytoplasmic eukaryotic ribosomes are 80S (60S large plus 40S small subunits), whereas mitochondrial and chloroplast ribosomes are 70S. The cytoskeleton consists of microtubules (tubulin), microfilaments (actin) and intermediate filaments; it maintains shape, supports organelle movement, and forms the spindle and cilia/flagella. Centrosomes organise microtubules and are typical of animal cells and some lower plant cells.",
-    "Vacuoles, vesicles and walls: plant cells usually have a large central vacuole bounded by the tonoplast, used for storage, waste handling and turgor pressure. Animal cells typically have smaller vacuoles and prominent lysosomes. The plant cell wall is mainly cellulose; fungal walls contain chitin, and many protists have other wall materials. Plasmodesmata connect plant cells through their walls.",
-    "Plant versus animal eukaryotic cells: typical plant cells have a cellulose cell wall, a large central vacuole, chloroplasts and plasmodesmata, and usually lack centrioles. Typical animal cells lack a cell wall and chloroplasts, have small vacuoles, prominent lysosomes, cholesterol in the membrane and centrioles. Both have a nucleus, mitochondria, ER, Golgi, ribosomes and cytoskeleton.",
-    "Cell size and microscopy: magnification enlarges an image, while resolution is the ability to distinguish two close objects. Light microscopes resolve to about 0.2 µm; electron microscopes resolve much finer detail. As a cell becomes larger, its surface-area-to-volume ratio falls, so exchange of materials across the membrane becomes less efficient; this helps explain why most cells are small."
+    "Eukaryotic cells are distinguished by a true nucleus bounded by a double‑membrane nuclear envelope, with nuclear pores that regulate transport of RNA and proteins between the nucleus and cytoplasm.",
+    "The plasma membrane of eukaryotic cells follows the fluid‑mosaic model, consisting of a phospholipid bilayer in which integral proteins (channels, carriers) and peripheral proteins (enzymes, receptors) are embedded and can move laterally.",
+    "Cytoplasmic organelles such as mitochondria, endoplasmic reticulum, Golgi apparatus, lysosomes and peroxisomes are bounded by phospholipid membranes, providing specialized compartments for metabolic pathways.",
+    "The cytoskeleton is a dynamic network of microfilaments (actin), intermediate filaments and microtubules that supports cell shape, intracellular transport and facilitates mitosis.",
+    "Linear DNA in eukaryotes is tightly packaged with histone proteins into nucleosomes, which further coil into chromatin fibers that occupy distinct nuclear territories.",
+    "Eukaryotic cells typically measure 10–100 µm in diameter, giving a surface‑to‑volume ratio that influences the efficiency of diffusion and the need for organelle compartmentalisation.",
+    "Ribosomes in the cytoplasm of eukaryotes are 80 S (composed of a 60 S large subunit and a 40 S small subunit), whereas prokaryotic ribosomes are 70 S, reflecting differences in subunit size and RNA content."
   ],
   "confusion": [
-    "Common mistake: treating 'S' in 80S or 70S as mass or as an additive number. Fix: S is the Svedberg unit for sedimentation coefficient; 60S + 40S form an 80S ribosome because the values are not additive.",
-    "Common mistake: saying mitochondria and chloroplasts have 80S ribosomes like the cytoplasm. Fix: they have 70S ribosomes, one line of evidence for endosymbiosis.",
-    "Common mistake: calling the nucleolus a membrane-bound organelle. Fix: it is a dense region within the nucleus where rRNA is made and ribosome subunits are assembled.",
-    "Common mistake: assuming every eukaryotic cell has centrioles. Fix: typical higher plant cells lack centrioles, though some lower plants have centriole-like structures."
+    "Mistake: Assuming all organelles are membrane‑bound; fix: recall that ribosomes and the cytoskeleton are not membrane‑bound.",
+    "Mistake: Confusing 80 S (eukaryotic) with 70 S (prokaryotic) ribosomes; fix: note the subunit composition (60 S+40 S vs 50 S+20 S) and sedimentation coefficients.",
+    "Mistake: Describing the plasma membrane as a static structure; fix: emphasize its fluidity and protein mobility per the fluid‑mosaic model.",
+    "Mistake: Overlooking nuclear pores in the nuclear envelope description; fix: include that pores are large protein complexes regulating nucleocytoplasmic transport."
   ],
   "practice": [
     "Label all organelles on a plant cell diagram.",
@@ -414,10 +412,9 @@
     "The nuclear envelope is continuous with the outer membrane of the endoplasmic reticulum."
   ],
   "examples": [
-    "A cell 40 µm long is drawn 20 mm long. Convert 20 mm to 20,000 µm; magnification = 20,000/40 = 500×.",
-    "A mitochondrion appears 15 mm long at 15,000×. Convert 15 mm to 15,000 µm; actual length = 15,000/15,000 = 1 µm.",
-    "For a cube-shaped cell of side 5 µm, SA:V = 6/5 = 1.2 µm⁻¹; for side 20 µm, SA:V = 6/20 = 0.3 µm⁻¹. The smaller cell has the greater relative surface area.",
-    "With a 10× ocular lens and a 40× objective, total magnification is 400×. A 10 µm cell would appear 10 × 400 = 4,000 µm, or 4 mm, across."
+    "For a spherical eukaryotic cell with a diameter of 20 µm, the radius is 10 µm; its surface area‑to‑volume ratio is \\( \\frac{SA}{V}= \\frac{3}{10}=0.3\\ \\mu m^{-1}\\), indicating efficient diffusion.",
+    "The 80 S cytoplasmic ribosome consists of a 60 S large subunit (≈ 25 S rRNA) and a 40 S small subunit (≈ 18 S rRNA), whereas a prokaryotic 70 S ribosome has a 50 S large and a 20 S small subunit, showing the size difference between eukaryotic and prokaryotic ribosomes.",
+    "The nuclear envelope comprises an inner membrane lined with lamin proteins forming the nuclear lamina, an outer membrane continuous with the rough endoplasmic reticulum, and nuclear pores that are large protein complexes allowing selective transport of molecules between nucleus and cytoplasm."
   ],
   "practiceQuestions": [
     "Why are the mitochondria and chloroplast called \"semi-autonomous\" organelles?",
@@ -427,19 +424,16 @@
     "State the role of the nucleolus."
   ],
   "formulas": [
-    "$M = \\frac{\\text{image size}}{\\text{actual size}}$",
-    "$\\text{actual size} = \\frac{\\text{image size}}{M}$",
-    "$\\text{Total magnification} = M_{\\text{ocular}} \\times M_{\\text{objective}}$",
-    "$\\frac{SA}{V} = \\frac{6}{a}$ for a cube of side $a$",
-    "$SA_{\\text{sphere}} = 4\\pi r^2$ and $V_{\\text{sphere}} = \\frac{4}{3}\\pi r^3$"
+    "$\\frac{SA}{V}= \\frac{3}{r}$",
+    "$\\frac{4}{3}\\pi r^{3}$"
   ],
   "keyPoints": [
-    "Eukaryotic cells have a true nucleus bounded by a nuclear envelope and many membrane-bound organelles.",
-    "Cytoplasmic ribosomes are 80S; mitochondrial and chloroplast ribosomes are 70S.",
-    "The plasma membrane is a selectively permeable fluid mosaic of phospholipids and proteins.",
-    "The endomembrane system includes ER, Golgi, lysosomes, vesicles and the nuclear envelope.",
-    "Plant cells typically have a cellulose wall, a large central vacuole and chloroplasts; animal cells typically have centrioles and no cell wall.",
-    "Magnification and resolution are different: good microscopy needs both."
+    "True nucleus with double‑membrane envelope and nuclear pores.",
+    "Fluid‑mosaic plasma membrane with integral and peripheral proteins.",
+    "Membrane‑bound organelles provide compartmentalisation of metabolism.",
+    "Cytoskeleton composed of actin, intermediate filaments and microtubules.",
+    "DNA is linear and associated with histone proteins forming nucleosomes.",
+    "Cytoplasmic ribosomes are 80 S, distinct from prokaryotic 70 S ribosomes."
   ],
   "summary": "The internal architecture of a eukaryotic cell is defined by membrane-bound organelles. Each has a specialised role: the plasma membrane controls transport; mitochondria and chloroplasts convert energy; RER/SER synthesise proteins and lipids; the Golgi, lysosomes and vacuoles process and store material; the nucleus controls inheritance; cilia, flagella and inclusions complete the picture. The endosymbiotic origin of the two double-membrane organelles is a common exam application.",
   "specialNotes": [
@@ -466,11 +460,11 @@
     "Plant = Wall + Chloroplast + big Vacuole; Animal = Centrioles + Lysosomes + small vacuoles."
   ],
   "examNotes": [
-    "Practise labelled diagrams of a plant cell, an animal cell, the nucleus, mitochondrion and chloroplast; incorrect labels lose marks.",
-    "Be ready to compare prokaryotic and eukaryotic cells, and plant and animal cells, in tabular form.",
-    "Learn the functions of each organelle and the evidence for the endosymbiotic origin of mitochondria and chloroplasts.",
-    "Explain the fluid-mosaic model with a diagram showing phospholipid bilayer, integral and peripheral proteins, and cholesterol in animal membranes.",
-    "Show units clearly in magnification and actual-size numericals; convert mm to µm before calculating."
+    "Always label the nuclear envelope, plasma membrane, and organelle membranes in diagrams.",
+    "Remember that eukaryotic DNA is linear and wrapped around histones, unlike the circular DNA of prokaryotes.",
+    "The fluid‑mosaic model emphasizes the fluid nature of the lipid bilayer and the lateral mobility of proteins.",
+    "Distinguish between membrane‑bound organelles (e.g., mitochondria, ER) and non‑membrane‑bound structures (e.g., ribosomes, cytoskeleton).",
+    "In numerical questions, use the surface area‑to‑volume ratio formula \\( \\frac{SA}{V}= \\frac{3}{r}\\) for spherical cells."
   ],
   "mcs": [
     {

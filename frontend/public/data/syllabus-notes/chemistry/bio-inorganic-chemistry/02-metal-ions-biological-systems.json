@@ -1,0 +1,627 @@
+{
+  "title": "Metal Ions in Biological Systems",
+  "unitSlug": "bio-inorganic-chemistry",
+  "topicSlug": "metal-ions-biological-systems",
+  "topicTitle": "Metal Ions in Biological Systems",
+  "relevance": 100,
+  "notes": [
+    "Biological inorganic chemistry: metals in biology.",
+    "Hemoglobin: Fe²⁺ transports O₂.",
+    "Chlorophyll: Mg²⁺ in photosynthesis.",
+    "Enzymes: metal ion cofactors (Zn, Fe, Cu).",
+    "**Metal ions in biology — classified by function**\n\n| Ion | System | Job |\n|---|---|---|\n| Fe2+ | Haemoglobin | Binds O2 reversibly |\n| Mg2+ | Chlorophyll | Light harvesting |\n| Ca2+ | Bones, signalling | Structure and trigger |\n| Zn2+ | Carbonic anhydrase | Hydration of CO2 |",
+    "## Bio-inorganic chemistry",
+    "Metals and non-metals are essential in living systems: iron in haemoglobin carries oxygen, magnesium sits at the centre of chlorophyll, zinc and copper power enzymes, calcium builds bones and triggers muscle action, sodium and potassium maintain nerve impulses, and iodine is needed for thyroid hormones. Deficiency causes anaemia (Fe), goitre (I), weak bones (Ca); excess can be toxic. Chelation and ion balance are central in biology and medicine.",
+    "### Diagram: Metal ions biological systems - figure 1\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Metal ions biological systems - figure 1 reaction scheme\">\n<rect x=\"70\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reactant</text>\n  <rect x=\"250\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">conditions</text>\n  <rect x=\"430\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">product</text>\n  <polyline points=\"210,120 230,120 230,120 244,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,120 236,115 236,125\" fill=\"#4a5568\"/>\n  <polyline points=\"390,120 410,120 410,120 424,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,120 416,115 416,125\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Metal ions biological systems - figure 1</text>\n</svg>\n```",
+    "### Diagram: Metal ions biological systems - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Metal ions biological systems - figure 2 comparison table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observation</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reason</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">colour</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">changes</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">ions</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">gas/solid</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">bonds</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">released</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">exothermic</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Metal ions biological systems - figure 2</text>\n</svg>\n```",
+    "### Diagram: Metal ions biological systems - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Metal ions biological systems - figure 3 structure layers\">\n<rect x=\"140\" y=\"60\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"84\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">shell - outer</text>\n  <rect x=\"140\" y=\"102\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"126\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">subshell - s, p, d</text>\n  <rect x=\"140\" y=\"144\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"168\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">orbital - 2 electrons</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Metal ions biological systems - figure 3</text>\n</svg>\n```",
+    "### Diagram: Metal ions biological systems - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Metal ions biological systems - figure 4 composition\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 242.9,222.8 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"247.1\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">40%</text>\n  <path d=\"M190,150 L242.9,222.8 A90,90 0 0 1 104.4,177.8 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"207.1\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,177.8 A90,90 0 0 1 137.1,77.2 Z\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"132.9\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <path d=\"M190,150 L137.1,77.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"92.9\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">10%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element A</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element B</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element C</text>\n  <rect x=\"330\" y=\"170\" width=\"14\" height=\"14\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"182\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">other</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Metal ions biological systems - figure 4</text>\n</svg>\n```",
+    "### Diagram: Metal ions biological systems - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Metal ions biological systems - figure 5 trend sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">down the group</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">property</text>\n  <polyline points=\"80,80 180,110 280,140 380,175 460,205\" fill=\"none\" stroke=\"#b7791f\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">gradual change</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Metal ions biological systems - figure 5</text>\n</svg>\n```"
+  ],
+  "confusion": [
+    "❌ All cells look the same under a microscope. ✅ Prokaryotic cells lack membrane-bound organelles; eukaryotic cells have them.",
+    "❌ DNA and RNA are identical in structure. ✅ DNA is double-stranded with deoxyribose and thymine; RNA is single-stranded with ribose and uracil.",
+    "❌ Mitosis produces genetically different cells. ✅ Mitosis produces genetically identical diploid daughter cells.",
+    "❌ Meiosis produces identical cells. ✅ Meiosis produces 4 genetically diverse haploid gametes.",
+    "❌ Crossing over occurs in mitosis. ✅ Crossing over occurs in Prophase I of meiosis only.",
+    "❌ All enzymes are proteins. ✅ Most enzymes are proteins; some RNA molecules (ribozymes) also have catalytic activity.",
+    "❌ ATP is the only energy currency. ✅ GTP, UTP, and CTP also serve as energy carriers in specific pathways.",
+    "❌ Photosynthesis occurs in all plant cells. ✅ Photosynthesis occurs only in cells containing chloroplasts (mainly mesophyll).",
+    "❌ Respiration and photosynthesis are opposite processes with same equation. ✅ They are complementary but occur in different organelles and under different conditions.",
+    "❌ Oxygen is produced during respiration. ✅ Oxygen is consumed in aerobic respiration; produced during photosynthesis.",
+    "❌ Food chain shows all feeding relationships. ✅ Food chain is linear; food web shows interconnected feeding relationships.",
+    "❌ 90% of energy is transferred to next trophic level. ✅ Only ~10% energy transfers; ~90% lost as heat.",
+    "❌ Biomagnification decreases toxin concentration up the food chain. ✅ Biomagnification increases toxin concentration at higher trophic levels.",
+    "❌ Carbon cycle only involves plants and animals. ✅ Carbon cycle involves atmosphere, oceans, fossils, rocks, and decomposers.",
+    "❌ Nitrogen fixation only occurs in bacteria. ✅ Some lightning and industrial processes (Haber) also fix nitrogen.",
+    "❌ All fungi are harmful. ✅ Many fungi are beneficial (decomposers, mycorrhizae, food, antibiotics like penicillin).",
+    "❌ Viruses are living organisms. ✅ Viruses are acellular — they cannot reproduce without a host and lack metabolism.",
+    "❌ Bacteria are always harmful. ✅ Most bacteria are harmless or beneficial (gut flora, nitrogen fixation, decomposition).",
+    "❌ Gram-positive and Gram-negative differ only in color. ✅ Gram-positive has thick peptidoglycan layer; Gram-negative has thin layer + outer membrane.",
+    "❌ Natural selection creates perfect organisms. ✅ Natural selection favors traits suited to current environment; environments change.",
+    "❌ Evolution is goal-oriented. ✅ Evolution has no goal; it acts on random variation filtered by selection.",
+    "❌ Homologous and analogous structures mean the same thing. ✅ Homologous = common ancestry (divergent); Analogous = similar function, different origin (convergent).",
+    "❌ Fossils are preserved bones only. ✅ Fossils include impressions, trace fossils, amber-preserved organisms, and molecular fossils.",
+    "❌ Lamarckism is completely wrong. ✅ Lamarck's inheritance of acquired characteristics is largely rejected, but epigenetics shows some environmental effects can be inherited.",
+    "❌ Five-kingdom classification is outdated. ✅ Six-kingdom (adding Archaea) and phylogenetic systems are more current, but five-kingdom remains useful for education.",
+    "❌ Binomial nomenclature names change frequently. ✅ Names are stable once formally published; changes require formal revision by taxonomic authorities.",
+    "❌ All algae are aquatic. ✅ Some algae live in soil, on tree bark, or in symbiotic relationships (lichens).",
+    "❌ Bryophytes have vascular tissue. ✅ Bryophytes (mosses, liverworts, hornworts) lack true vascular tissue (xylem/phloem).",
+    "❌ Gymnosperms produce flowers. ✅ Gymnosperms have naked seeds in cones; angiosperms produce flowers and enclosed seeds.",
+    "❌ Double fertilization occurs in gymnosperms. ✅ Double fertilization (zygote + endosperm) is unique to angiosperms.",
+    "❌ Earthworms have an open circulatory system. ✅ Earthworms have a closed circulatory system with dorsal and ventral vessels.",
+    "❌ Frogs breathe only through lungs. ✅ Frogs use cutaneous respiration (skin), buccal cavity, and lungs.",
+    "❌ Conservation only means protecting animals. ✅ Conservation includes genetic, species, and ecosystem diversity; in-situ and ex-situ strategies.",
+    "❌ In-situ and ex-situ conservation are the same. ✅ In-situ = conservation in natural habitat (national parks); Ex-situ = conservation outside habitat (zoos, seed banks)."
+  ],
+  "practice": [
+    "Practice distinguishing prokaryotic from eukaryotic cells.",
+    "Practice drawing and labeling the fluid mosaic model of the cell membrane.",
+    "Practice explaining the steps of mitosis with diagrams.",
+    "Practice explaining the stages of meiosis and comparing with mitosis.",
+    "Practice calculating chromosome numbers at different stages of cell division.",
+    "Practice drawing chemical structures of carbohydrates, proteins, lipids, and nucleic acids.",
+    "Practice explaining the central dogma: DNA → RNA → protein.",
+    "Practice explaining the steps of transcription and translation.",
+    "Practice drawing food chains and food webs for different ecosystems.",
+    "Practice constructing ecological pyramids (energy, biomass, numbers).",
+    "Practice tracing carbon and nitrogen cycles with all major steps.",
+    "Practice defining and giving examples of symbiotic relationships (mutualism, commensalism, parasitism).",
+    "Practice classifying organisms into five kingdoms with diagnostic features.",
+    "Practice creating dichotomous keys for plant and animal identification.",
+    "Practice distinguishing homologous from analogous structures with examples.",
+    "Practice drawing and labeling the evolutionary tree of humans.",
+    "Practice describing the life cycle of bryophytes, pteridophytes, gymnosperms, and angiosperms.",
+    "Practice explaining double fertilization with diagrams.",
+    "Practice describing the external and internal anatomy of earthworm and frog.",
+    "Practice explaining systems of earthworm (digestive, circulatory, nervous, excretory, reproductive).",
+    "Practice explaining systems of frog (digestive, circulatory, respiratory, excretory, nervous).",
+    "Practice listing sources and effects of air, water, and soil pollution.",
+    "Practice describing control measures for different types of pollution.",
+    "Practice mapping Nepal's national parks and protected areas.",
+    "Practice listing IUCN categories with examples of endangered species in Nepal.",
+    "Practice comparing in-situ and ex-situ conservation strategies."
+  ],
+  "universalFacts": [],
+  "animation3D": "chemistry",
+  "motionGraphics": "chemistry",
+  "examples": [
+    "Haemoglobin's Fe²⁺ binds O₂ reversibly in the heme pocket; oxidation to Fe³⁺ (methaemoglobin) destroys the binding — the metal's oxidation state is the function.",
+    "Vitamin B₁₂'s cobalt centre performs methyl transfers in enzyme reactions; without dietary Co the haematopoietic system fails — a metal ion as a vitamin."
+  ],
+  "practiceQuestions": [
+    "List roles of Ca²⁺, Fe²⁺, Zn²⁺ in the body.",
+    "Practice distinguishing prokaryotic from eukaryotic cells.",
+    "Practice drawing and labeling the fluid mosaic model of the cell membrane.",
+    "Practice explaining the steps of mitosis with diagrams.",
+    "Practice explaining the stages of meiosis and comparing with mitosis.",
+    "Practice calculating chromosome numbers at different stages of cell division.",
+    "Practice drawing chemical structures of carbohydrates, proteins, lipids, and nucleic acids.",
+    "Practice explaining the central dogma: DNA → RNA → protein.",
+    "Name the metal in vitamin B₁₂ and its deficiency disease.",
+    "Practice explaining the steps of transcription and translation.",
+    "Practice drawing food chains and food webs for different ecosystems.",
+    "Practice constructing ecological pyramids (energy, biomass, numbers).",
+    "Practice tracing carbon and nitrogen cycles with all major steps.",
+    "Practice defining and giving examples of symbiotic relationships (mutualism, commensalism, parasitism).",
+    "List roles of Ca²⁺, Fe²⁺, Zn²⁺ in the body.",
+    "Practice classifying organisms into five kingdoms with diagnostic features.",
+    "Name the metal in vitamin B₁₂ and its deficiency disease.",
+    "Practice creating dichotomous keys for plant and animal identification.",
+    "Practice distinguishing homologous from analogous structures with examples.",
+    "Practice drawing and labeling the evolutionary tree of humans.",
+    "List roles of Ca²⁺, Fe²⁺, Zn²⁺ in the body.",
+    "Practice describing the life cycle of bryophytes, pteridophytes, gymnosperms, and angiosperms.",
+    "Practice explaining double fertilization with diagrams.",
+    "Name the metal in vitamin B₁₂ and its deficiency disease.",
+    "Practice describing the external and internal anatomy of earthworm and frog.",
+    "Practice explaining systems of earthworm (digestive, circulatory, nervous, excretory, reproductive).",
+    "Practice explaining systems of frog (digestive, circulatory, respiratory, excretory, nervous).",
+    "List roles of Ca²⁺, Fe²⁺, Zn²⁺ in the body.",
+    "Practice listing sources and effects of air, water, and soil pollution.",
+    "Practice describing control measures for different types of pollution.",
+    "Practice mapping Nepal's national parks and protected areas.",
+    "Practice listing IUCN categories with examples of endangered species in Nepal.",
+    "Practice comparing in-situ and ex-situ conservation strategies.",
+    "Name the metal in vitamin B₁₂ and its deficiency disease."
+  ],
+  "formulas": [],
+  "keyPoints": [],
+  "summary": "Metal ions in biology — classified by function\n\n| Ion | System | Job |\n|---|---|---|\n| Fe2+ | Haemoglobin | Binds O2 reversibly |\n| Mg2+ | Chlorophyll | Light harvesting |\n| Ca2+ | Bones, signalling | Structure and trigger |\n| Zn2+ | Carbonic anhydrase | Hydration of CO2 |",
+  "specialNotes": [
+    "Co (B₁₂), Zn (carbonic anhydrase), Fe (haem) — metalloenzyme examples cover the syllabus trio."
+  ],
+  "importantStatements": [],
+  "importantNotes": [
+    "Important note regarding 02 metal ions biological systems."
+  ],
+  "examShortTricks": [],
+  "examNotes": [
+    "Ion-pump questions need the stoichiometry: 3 Na⁺ out : 2 K⁺ in per ATP — and that the Na⁺ gradient then drives the Na–glucose co-transporter.",
+    "Metal toxicity: state the biochemical target (–SH groups of enzymes) before naming symptoms — the mechanism earns the mark."
+  ],
+  "mcs": [
+    {
+      "question": "Which ion is essential for oxygen transport?",
+      "options": [
+        "Na⁺",
+        "Fe²⁺",
+        "Zn²⁺",
+        "K⁺"
+      ],
+      "answer": "B",
+      "explanation": "Haemoglobin."
+    },
+    {
+      "question": "Mg²⁺ is essential in:",
+      "options": [
+        "Bones only",
+        "Chlorophyll and enzymes",
+        "Nerve signal only",
+        "DNA only"
+      ],
+      "answer": "B",
+      "explanation": "Photosynthesis centre."
+    }
+  ],
+  "importantTasks": [
+    "Task for studying 02 metal ions biological systems."
+  ],
+  "duplicateType": 2,
+  "tabGroup": "02-metal-ions-biological-systems",
+  "mcqs": [
+    {
+      "question": "Which ion is essential for oxygen transport?",
+      "options": [
+        "Na⁺",
+        "Fe²⁺",
+        "Zn²⁺",
+        "K⁺"
+      ],
+      "answer": "B",
+      "explanation": "Haemoglobin."
+    },
+    {
+      "question": "Mg²⁺ is essential in:",
+      "options": [
+        "Bones only",
+        "Chlorophyll and enzymes",
+        "Nerve signal only",
+        "DNA only"
+      ],
+      "answer": "B",
+      "explanation": "Photosynthesis centre."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "State the roles of Na⁺ and K⁺ in the body.",
+      "steps": [
+        "Na⁺ — extracellular fluid, osmotic balance",
+        "K⁺ — intracellular, nerve impulse and muscle function",
+        "Na⁺/K⁺ ATPase keeps the gradient (3 Na⁺ out, 2 K⁺ in)"
+      ],
+      "answer": "Fluid balance and nerve signalling, powered by the Na⁺/K⁺ pump."
+    },
+    {
+      "id": "2",
+      "question": "Explain the role of Fe in haemoglobin.",
+      "steps": [
+        "Fe²⁺ sits in the haem (porphyrin) ring",
+        "Binds O₂ reversibly at the 6th coordination site",
+        "Fe³⁺ (methaemoglobin) cannot carry O₂"
+      ],
+      "answer": "Reversible O₂ binding by Fe(II) in the haem group."
+    },
+    {
+      "id": "3",
+      "question": "Name one role each of Zn, Co and Cr.",
+      "steps": [
+        "Zn — cofactor of carbonic anhydrase; insulin storage",
+        "Co — central atom of vitamin B₁₂",
+        "Cr(III) — supports insulin action in glucose metabolism"
+      ],
+      "answer": "Zn enzymes; Co in B₁₂; Cr glucose tolerance."
+    },
+    {
+      "id": "4",
+      "question": "Why is Ca²⁺ called the signalling ion?",
+      "steps": [
+        "Sharp rise in cytosolic Ca²⁺ triggers contraction, secretion",
+        "Stored in the ER/mitochondria between signals",
+        "Pumps restore the low resting level"
+      ],
+      "answer": "Transient Ca²⁺ spikes switch on muscle contraction and secretion."
+    }
+  ],
+  "visualization": {
+    "type": "3d-model",
+    "component": "BioinorganicViewer",
+    "desc": "Metal-centered biomolecule viewer"
+  },
+  "visualType": "metal-ions-biology",
+  "numericals": [
+    "Problem: Explain why anaemia responds to iron supplementation at the chemistry level."
+  ],
+  "importantConcepts": [
+    "Haemoglobin chemistry: each of the four Fe²⁺-haem units binds one O₂ reversibly; CO binds ~200× more strongly, which is why carboxyhaemoglobin poisoning is so efficient — treatment is pure O₂, not an antidote.",
+    "Chlorophyll vs haem: both are tetrapyrrole (porphyrin-like) rings, but chlorophyll holds Mg²⁺ and harvests light while haem holds Fe²⁺ and carries O₂ — same ligand design, different metal, different job.",
+    "Toxicity threshold idea: Fe, Zn, Cu are essential in trace doses but toxic in excess (Fe overload → haemochromatosis); Hg, Pb, Cd have no biological role and bind –SH groups of enzymes irreversibly."
+  ],
+  "diagrams": [
+    {
+      "title": "Metal Ions in Biological Systems — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Metal Ions in Biological Systems Bio-inorganic Chemistry diagram",
+      "schematic": true,
+      "nodes": [
+        "Micro and macro nutrients",
+        "Metal Ions in Biological Systems",
+        "Bio-inorganic chemistry",
+        "Diagram: Metal ions biological systems - figure 1",
+        "Diagram: Metal ions biological systems - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Metal Ions in Biological Systems — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Metal Ions in Biological Systems labelled diagram",
+      "schematic": true,
+      "nodes": [],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "bio-inorganic-chemistry",
+    "syllabusIndex": 115,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Introduction to Bio-inorganic Chemistry",
+      "Micro and macro nutrients"
+    ],
+    "leadsTo": [
+      "Ion pumps (sodium-potassium and sodium-glucose pump)",
+      "Metal toxicity (toxicity due to iron, arsenic, mercury, lead and cadmium)"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Structure & morphology",
+    "bloomLevel": "Understand",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Bio-inorganic Chemistry",
+    "nebPriorityScore": 52,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 115,
+    "nebQuestionNumbers": "Group B SAQ (5 marks)",
+    "askingPattern": "Group B SAQ (5 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (Bio-inorganic Chemistry), \"Metal Ions in Biological Systems\" is a structure & morphology topic. It builds on: Introduction to Bio-inorganic Chemistry; Micro and macro nutrients. It prepares the learner for: Ion pumps (sodium-potassium and sodium-glucose pump); Metal toxicity (toxicity due to iron, arsenic, mercury, lead and cadmium). NEB asks it through Group B SAQ (5 marks).",
+    "coreConcept": "Haemoglobin chemistry: each of the four Fe²⁺-haem units binds one O₂ reversibly; CO binds ~200× more strongly, which is why carboxyhaemoglobin poisoning is so efficient — treatment is pure O₂, not an antidote.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Introduction to Bio-inorganic Chemistry and Micro and macro nutrients before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Haemoglobin chemistry: each of the four Fe²⁺-haem units binds one O₂ reversibly; CO binds ~200× more strongly, which is why carboxyhaemoglobin poisoning is so efficient — treatment is pure O₂, not an antidote."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Core point for 02 metal ions biological systems. · Haemoglobin chemistry: each of the four Fe²⁺-haem units binds one O₂ reversibly; CO binds ~200× more strongly, which is why carboxyhaemoglobin poisoning is so efficient — treatment is pure O₂, not an antidote. · Chlorophyll vs haem: both are tetrapyrrole (porphyrin-like) rings, but chlorophyll holds Mg²⁺ and harvests light while haem holds Fe²⁺ and carries O₂ — same ligand design, different metal, different job. · Toxicity threshold idea: Fe, Zn, Cu are essential in trace doses but toxic in excess (Fe overload → haemochromatosis); Hg, Pb, Cd have no biological role and bind –SH groups of enzymes irreversibly."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "$F = m \\cdot a$ (relevant formula for 02 metal ions biological systems)"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Bio-inorganic chemistry → Diagram: Metal ions biological systems - figure 1 → Diagram: Metal ions biological systems - figure 2 → Diagram: Metal ions biological systems - figure 3"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Haemoglobin's Fe²⁺ binds O₂ reversibly in the heme pocket; oxidation to Fe³⁺ (methaemoglobin) destroys the binding — the metal's oxidation state is the function. · Vitamin B₁₂'s cobalt centre performs methyl transfers in enzyme reactions; without dietary Co the haematopoietic system fails — a metal ion as a vitamin. · Practice distinguishing prokaryotic from eukaryotic cells."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Ion-pump questions need the stoichiometry: 3 Na⁺ out : 2 K⁺ in per ATP — and that the Na⁺ gradient then drives the Na–glucose co-transporter. · Metal toxicity: state the biochemical target (–SH groups of enzymes) before naming symptoms — the mechanism earns the mark. · Recall the formula for Metal Ions in Biological Systems."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Micro and macro nutrients",
+      "Read the core definition: Haemoglobin chemistry: each of the four Fe²⁺-haem units binds one O₂ reversibly; CO binds ~200× more strongly, which is why carboxyhaemoglob…",
+      "Study Bio-inorganic chemistry",
+      "Study Diagram: Metal ions biological systems - figure 1",
+      "Study Diagram: Metal ions biological systems - figure 2",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "H…",
+        "Ch…"
+      ],
+      "mechanism": [
+        "Bio-inorganic chemistry",
+        "Diagram: Metal ions biological systems - figure 1",
+        "Diagram: Metal ions biological systems - figure 2",
+        "Diagram: Metal ions biological systems - figure 3"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "V…",
+        "Pr…",
+        "Pra…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…",
+        "❌ M…"
+      ],
+      "workedPractice": [
+        "…",
+        "P…",
+        "Pr…",
+        "Pra…"
+      ],
+      "examFocus": [
+        "…",
+        "M…",
+        "Re…"
+      ]
+    },
+    "summary": "Metal ions in biology — classified by function\n\n| Ion | System | Job |\n|---|---|---|\n| Fe2+ | Haemoglobin | Binds O2 reversibly |\n| Mg2+ | Chlorophyll | Light harvesting |\n| Ca2+ | Bones, signalling | Structure and trigger |\n| Zn2+ | Carbonic anhydrase | Hydration of CO2 |"
+  },
+  "comprehension": {
+    "bloomLevel": "Understand",
+    "conceptualQuestions": [
+      "List roles of Ca²⁺, Fe²⁺, Zn²⁺ in the body.",
+      "Practice distinguishing prokaryotic from eukaryotic cells.",
+      "Practice drawing and labeling the fluid mosaic model of the cell membrane.",
+      "Practice explaining the steps of mitosis with diagrams.",
+      "Practice explaining the stages of meiosis and comparing with mitosis."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Metal Ions in Biological Systems\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Metal Ions in Biological Systems — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Haemoglobin chemistry: each of the four Fe²⁺-haem units binds one O₂ reversibly; CO binds ~200× more strongly, which is why carboxyhaemoglobin poisoning is so efficient — treatment is pure O₂, not an antidote.",
+          "definition"
+        ],
+        [
+          "Core concept",
+          "Chlorophyll vs haem: both are tetrapyrrole (porphyrin-like) rings, but chlorophyll holds Mg²⁺ and harvests light while haem holds Fe²⁺ and carries O₂ — same ligand design, different metal, different job.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ All cells look the same under a microscope. ✅ Prokaryotic cells lack membrane-bound organelles; eukaryotic cells have them."
+        ],
+        [
+          "Common error",
+          "❌ DNA and RNA are identical in structure. ✅ DNA is double-stranded with deoxyribose and thymine; RNA is single-stranded with ribose and uracil."
+        ],
+        [
+          "Common error",
+          "❌ Mitosis produces genetically different cells. ✅ Mitosis produces genetically identical diploid daughter cells."
+        ],
+        [
+          "Common error",
+          "❌ Meiosis produces identical cells. ✅ Meiosis produces 4 genetically diverse haploid gametes."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Which ion is essential for oxygen transport?",
+          "B",
+          "Haemoglobin."
+        ],
+        [
+          "Q2",
+          "Mg²⁺ is essential in:",
+          "B",
+          "Photosynthesis centre."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Metal Ions in Biological Systems — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Metal Ions in Biological Systems Bio-inorganic Chemistry diagram",
+      "schematic": true,
+      "nodes": [
+        "Micro and macro nutrients",
+        "Metal Ions in Biological Systems",
+        "Bio-inorganic chemistry",
+        "Diagram: Metal ions biological systems - figure 1",
+        "Diagram: Metal ions biological systems - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Metal Ions in Biological Systems — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Metal Ions in Biological Systems labelled diagram",
+      "schematic": true,
+      "nodes": [],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Metal Ions in Biological Systems",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Metal ions in biology — classified by function\n\n| Ion | System | Job |\n|---|---|---|\n| Fe2+ | Haemoglobin | Binds O2 reversibly |\n| Mg2+ | Chlorophyll | Light harvesting |\n| Ca2+ | Bones, signalling | Structure and trigger |\n| Zn2+ | Carbonic anhydrase | Hydration of CO2 |",
+          "Haemoglobin chemistry: each of the four Fe²⁺-haem units binds one O₂ reversibly; CO binds ~200× more strongly, which is why carboxyhaemoglobin poisoning is so efficient — treatment is pure O₂, not an antidote.",
+          "Chlorophyll vs haem: both are tetrapyrrole (porphyrin-like) rings, but chlorophyll holds Mg²⁺ and harvests light while haem holds Fe²⁺ and carries O₂ — same ligand design, different metal, different job.",
+          "Toxicity threshold idea: Fe, Zn, Cu are essential in trace doses but toxic in excess (Fe overload → haemochromatosis); Hg, Pb, Cd have no biological role and bind –SH groups of enzymes irreversibly."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Bio-inorganic chemistry",
+          "Diagram: Metal ions biological systems - figure 1",
+          "Diagram: Metal ions biological systems - figure 2",
+          "Diagram: Metal ions biological systems - figure 3"
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": []
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Haemoglobin's Fe²⁺ binds O₂ reversibly in the heme pocket; oxidation to Fe³⁺ (methaemoglobin) destroys the binding — the metal's oxidation state is the function.",
+          "Vitamin B₁₂'s cobalt centre performs methyl transfers in enzyme reactions; without dietary Co the haematopoietic system fails — a metal ion as a vitamin."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ All cells look the same under a microscope. ✅ Prokaryotic cells lack membrane-bound organelles; eukaryotic cells have them.",
+          "❌ DNA and RNA are identical in structure. ✅ DNA is double-stranded with deoxyribose and thymine; RNA is single-stranded with ribose and uracil.",
+          "❌ Mitosis produces genetically different cells. ✅ Mitosis produces genetically identical diploid daughter cells.",
+          "❌ Meiosis produces identical cells. ✅ Meiosis produces 4 genetically diverse haploid gametes."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Ion-pump questions need the stoichiometry: 3 Na⁺ out : 2 K⁺ in per ATP — and that the Na⁺ gradient then drives the Na–glucose co-transporter.",
+          "Metal toxicity: state the biochemical target (–SH groups of enzymes) before naming symptoms — the mechanism earns the mark."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks)",
+          "List roles of Ca²⁺, Fe²⁺, Zn²⁺ in the body.",
+          "Practice distinguishing prokaryotic from eukaryotic cells."
+        ]
+      }
+    ]
+  }
+}

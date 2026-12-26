@@ -1,0 +1,642 @@
+{
+  "title": "Specific latent heat of fusion and vaporization",
+  "unitSlug": "quantity-of-heat",
+  "topicSlug": "specific-latent-heat-of-fusion-and-vaporization",
+  "topicTitle": "Specific latent heat of fusion and vaporization",
+  "relevance": 100,
+  "source": "generated",
+  "generatedAt": "2026-09-10T13:48:26.104Z",
+  "notes": [
+    "Specific latent heat L is the heat absorbed or released when 1 kg of a substance changes state at constant temperature. The heat is Q = m L, and there is no Δθ term while the change of state is going on.",
+    "The specific latent heat of fusion, L_f, is for melting or freezing. For ice at 0°C it is about 3.34 × 10^5 J/kg. Melting absorbs this heat. Freezing releases it.",
+    "The specific latent heat of vaporization, L_v, is for boiling or condensation. For water at 100°C it is about 2.26 × 10^6 J/kg, several times larger than L_f, because the molecules must be separated much further.",
+    "During melting the temperature stays at the melting point until all the solid has changed. The supplied energy increases the potential energy of the molecules, not the average kinetic energy that temperature tracks.",
+    "A warming problem that crosses a change of state is done in pieces: mc Δθ up to the change point, then m L, then mc Δθ in the new state. Leaving out m L is the usual error.",
+    "The same L applies to the reverse change. Condensing 1 kg of steam at 100°C releases m L_v, which is why a steam burn is severe compared with a burn from water at the same temperature.",
+    "# Specific latent heat of fusion and vaporization\n\n## 1. Introduction\nPhysical picture of **Specific latent heat of fusion and vaporization** — what the phenomenon is, a real-world hook (Nepal where possible), the map of what follows, and the learning outcomes (physics-plan.md §3, block I). Prose depth is written in the Quantity of Heat fill pass.\n\n## 2. Concepts and laws\n### Specific latent heat of fusion and vaporization\n\nEach law is stated in words plus its equation, symbols, SI units, sign convention and limits of validity (§3, block II).",
+    "## 3. Derivation block\nAssumptions box first; numbered steps each with the reason it follows; final boxed equation with units and validity condition (block III — the flagship). Syllabi verbs \"derive / establish / show that\" are answered here, not elsewhere.",
+    "## 4. Formula and units table\n\nEvery formula of the topic with symbol meanings, SI units and condition of validity; each table is referenced from the body text (§3.1).",
+    "## 5. Diagrams and figures\n- **D1** — Specific latent heat of fusion and vaporization — free-body and field picture (authored SVG — English labels, viewBox 900×640)\n- **D2** — Specific latent heat of fusion and vaporization — graph or second construction (authored SVG — axes, units and labels)\n- **D3** — Specific latent heat of fusion and vaporization — detailed reference plate (curated external — English labels; source, author and license recorded at fill)\n- **D4** — Specific latent heat of fusion and vaporization — apparatus or application figure (curated external — license recorded at fill)\n\nSlots declared up front (§3.2): ≥ 2 authored SVG + ≥ 2 curated external per topic, English labels, numbered captions (Fig. x.y); graphs are plotted from numbers the note provides.",
+    "## 6. Worked numericals\n≥ 5 on calculation topics, Pioneer and Jha style: Given → Formula → Substitution → Answer with unit and significant figures, difficulty ladder (block V) — written in the unit fill pass.\n\n## 7. Key terms, signs and traps\nSign conventions, common mistakes and validity conditions gathered where the derivation points to them (block VIII part).",
+    "## 8. Exam Zone and self-check\nNEB derivation list plus typical numericals, topic MCQs with explanations, short tricks (block VII). Existing entrance-exam (CEE) material stays where it is; this zone grows around it — see the seeded exam fields of this file when present.\n\nKey-result table, self-check problems and the common-mistakes list (block VIII) — completed in the unit fill pass.",
+    "```svg Heating curve: temperature pauses at the phase changes\n<svg viewBox=\"0 0 640 280\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"280\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><line x1=\"80\" y1=\"220\" x2=\"580\" y2=\"220\" stroke=\"#9ca3af\" stroke-width=\"1.5\"/><line x1=\"80\" y1=\"220\" x2=\"80\" y2=\"50\" stroke=\"#9ca3af\" stroke-width=\"1.5\"/><path d=\"M100 200 L 180 160 L 300 160 L 380 90 L 480 90 L 540 60\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><text x=\"240\" y=\"145\" fill=\"#166534\">melting: L_f</text><text x=\"430\" y=\"75\" fill=\"#a16207\">boiling: L_v</text><text x=\"90\" y=\"45\" fill=\"#111827\">T</text><text x=\"590\" y=\"240\" fill=\"#111827\">heat added</text></g></svg>\n```",
+    "**Latent heat — the two classified**\n\n| Change | Symbol | Value note |\n|---|---|---|\n| Fusion | Lf | Ice: 334 kJ/kg |\n| Vaporisation | Lv | Water: 2260 kJ/kg |\n| Both | Q = mL | Temperature constant |",
+    "## Quantity of heat",
+    "Heat Q changes temperature: Q = mcΔT, where c is specific heat capacity (water ≈ 4200 J/kg·K). During a phase change temperature stays constant while latent heat is absorbed or released: Q = mL (ice melting, water boiling). Calorimetry mixes hot and cold bodies in an insulated container and uses heat lost = heat gained to find unknown c or L.",
+    "### Diagram: Specific latent heat of fusion and vaporization - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Specific latent heat of fusion and vaporization - figure 2 axes sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">independent quantity</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">dependent quantity</text>\n  <polyline points=\"80,220 180,190 280,120 380,90 460,60\" fill=\"none\" stroke=\"#2b6cb0\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">typical relation</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Specific latent heat of fusion and vaporization - figure 2</text>\n</svg>\n```",
+    "### Diagram: Specific latent heat of fusion and vaporization - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Specific latent heat of fusion and vaporization - figure 3 cause and effect\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">law</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">equation</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">result</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Specific latent heat of fusion and vaporization - figure 3</text>\n</svg>\n```",
+    "### Diagram: Specific latent heat of fusion and vaporization - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Specific latent heat of fusion and vaporization - figure 4 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">quantity</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">symbol</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">SI unit</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">force</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">F</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">newton</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">E</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">joule</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">power</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">P</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">watt</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Specific latent heat of fusion and vaporization - figure 4</text>\n</svg>\n```",
+    "### Diagram: Specific latent heat of fusion and vaporization - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Specific latent heat of fusion and vaporization - figure 5 labelled sketch\">\n<ellipse cx=\"300\" cy=\"150\" rx=\"55\" ry=\"55\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"154\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">system</text>\n  <line x1=\"300.0\" y1=\"95.0\" x2=\"300.0\" y2=\"20.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"300.0\" cy=\"95.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"300.0\" y=\"24.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">direction</text>\n  <line x1=\"355.0\" y1=\"150.0\" x2=\"430.0\" y2=\"150.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"355.0\" cy=\"150.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"430.0\" y=\"154.0\" text-anchor=\"start\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">magnitude</text>\n  <line x1=\"300.0\" y1=\"205.0\" x2=\"300.0\" y2=\"280.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"300.0\" cy=\"205.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"300.0\" y=\"284.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">surface</text>\n  <line x1=\"245.0\" y1=\"150.0\" x2=\"170.0\" y2=\"150.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"245.0\" cy=\"150.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"170.0\" y=\"154.0\" text-anchor=\"end\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observer</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Specific latent heat of fusion and vaporization - figure 5</text>\n</svg>\n```"
+  ],
+  "confusion": [
+    "❌ skip the key fact → ✅ heat q = mcδt; specific heat c, thermal capacity c = mc, heat capacity per mole = c. molar..",
+    "Latent heat is not specific heat. One happens at constant temperature.",
+    "Steam at 100°C carries extra energy m L_v that water at 100°C does not.",
+    "L_f and L_v are properties of the substance and the change, not of the mass. The mass sits outside, in Q = m L.",
+    "The temperature does not rise while ice is still melting in the mixture."
+  ],
+  "bounds": [
+    "Limit to remember: heat q = mcδt; specific heat c, thermal capacity c = mc, heat capacity per mole = c. molar."
+  ],
+  "practice": [
+    "Write Q = m L and say what each symbol means.",
+    "Mark the known values, then substitute one step at a time.",
+    "Finish with the number, the unit, and the direction when the quantity has one."
+  ],
+  "universalFacts": [
+    "Heat Q = mcΔT; specific heat c, thermal capacity C = mc, heat capacity per mole = C. molar.",
+    "Latent heat L: Q = mL (change of state at constant T). Calorimetry: heat lost = heat gained.",
+    "Newton's law of cooling: rate of heat loss ∝ (T − T₀); dθ/dt = −k(θ − θ₀)."
+  ],
+  "examples": [
+    "Specific latent heat L is the heat absorbed or released when 1 kg of a substance changes state at constant temperature. The heat is Q = m L, and there is no Δθ term while the change of state is going on.",
+    "The specific latent heat of fusion, L_f, is for melting or freezing. For ice at 0°C it is about 3.34 × 10^5 J/kg. Melting absorbs this heat. Freezing releases it.",
+    "How much heat melts 0.20 kg of ice at 0°C and then warms the water to 20°C? Take L_f = 3.34 × 10^5 J/kg and c = 4200 J kg^-1 K^-1."
+  ],
+  "practiceQuestions": [
+    "Write Q for a change of state.",
+    "Why is a steam burn worse than a hot-water burn at 100°C?",
+    "What stays constant during boiling?"
+  ],
+  "formulas": [
+    "Sensible heat before/after the phase change: Q = mcΔT — ice warming from −20 to 0 °C takes 0.2 × 2100 × 20 = 8.4 kJ BEFORE any melting starts.",
+    "Latent heat: Q = mL — then 0.2 kg ice melts for 0.2 × 334,000 = 66.8 kJ at constant 0 °C; the plateau consumes forty times the preceding warming.",
+    "cp = 1.5×cv + R (Mayer, for ideal gas)"
+  ],
+  "numericals": [
+    "How much heat melts 0.20 kg of ice at 0°C and then warms the water to 20°C? Take L_f = 3.34 × 10^5 J/kg and c = 4200 J kg^-1 K^-1."
+  ],
+  "keyPoints": [
+    "Fusion is solid to liquid: Q = mL_f with L_f = 334 kJ/kg — the bond-loosening cost, absorbed on melting and released identically on freezing.",
+    "Vaporisation is liquid to gas: Q = mL_v with L_v = 2,260 kJ/kg — the bond-breaking cost, ~7× fusion; steam burns are this number applied to skin.",
+    "L is heat per unit mass (J/kg), measured at constant temperature — the plateau on the heating curve; convert grams to kg before multiplying."
+  ],
+  "summary": "Specific latent heat is the heat per unit mass for a change of state at constant temperature, Q = m L. Fusion covers melting and freezing. Vaporization covers boiling and condensation. A path that both changes state and changes temperature needs an m L term and an mc Δθ term.",
+  "mcqs": [
+    {
+      "question": "During melting, the temperature",
+      "options": [
+        "Rises steadily",
+        "Stays at the melting point until the solid is gone",
+        "Falls",
+        "Becomes the boiling point at once"
+      ],
+      "answer": "B"
+    },
+    {
+      "question": "Q for vaporizing a mass m is",
+      "options": [
+        "mc Δθ",
+        "m L_v",
+        "L_v / m",
+        "m c L"
+      ],
+      "answer": "B"
+    },
+    {
+      "question": "L_v for water is larger than L_f mainly because",
+      "options": [
+        "Steam is colder",
+        "Molecules must be separated further",
+        "Mass changes",
+        "c is zero"
+      ],
+      "answer": "B"
+    },
+    {
+      "question": "Condensing steam releases",
+      "options": [
+        "No energy",
+        "m L_v",
+        "Only mc",
+        "A temperature of 0 K"
+      ],
+      "answer": "B"
+    }
+  ],
+  "importantStatements": [
+    "Specific latent heat L is the heat absorbed or released when 1 kg of a substance changes state at constant temperature. The heat is Q = m L, and there is no Δθ term while the change of state is going on.",
+    "The specific latent heat of fusion, L_f, is for melting or freezing. For ice at 0°C it is about 3.34 × 10^5 J/kg. Melting absorbs this heat. Freezing releases it.",
+    "The specific latent heat of vaporization, L_v, is for boiling or condensation. For water at 100°C it is about 2.26 × 10^6 J/kg, several times larger than L_f, because the molecules must be separated much further."
+  ],
+  "examNotes": [
+    "Definition, then formula, then substitution.",
+    "A vector answer is incomplete without its direction."
+  ],
+  "examShortTricks": [
+    "Change of state: m L. Change of temperature: mc Δθ.",
+    "Do the journey in order: −20 °C ice → 0 °C ice (sensible) → water at 0 °C (fusion) → 100 °C water (sensible) → steam (vaporisation) → 110 °C steam (sensible) — five Q terms, summed in sequence; skipping a segment is the standard lost mark."
+  ],
+  "specialNotes": [
+    "Values of L depend on the pressure. The quoted values are for standard atmospheric pressure.",
+    "Sublimation, solid to gas, has its own latent heat."
+  ],
+  "importantNotes": [
+    "Do not multiply L by a temperature change.",
+    "Keep ice at 0°C and steam at 100°C unless the question moves them further."
+  ],
+  "importantConcepts": [
+    "Latent heat of fusion — energy to melt without temperature change: L_f = 334 kJ/kg for ice; the crystal loosens, molecular speeds stay. Example: 0.2 kg ice at 0 °C absorbing 66.8 kJ becomes water STILL at 0 °C.",
+    "Latent heat of vaporisation — energy to vaporise: L_v = 2,260 kJ/kg for water, ~7× L_f because ALL intermolecular bonds must break, not just loosen. Example: 0.2 kg steam condensing releases 452 kJ — more than twice what the same mass of boiling water releases cooling to 0 °C (84 kJ).",
+    "Q = mL at constant temperature — the heating curve's plateau: melting and boiling both hold temperature while energy flows. Example: heating ice from −20 to +110 °C needs five terms: sensible(ice) + fusion + sensible(water) + vaporisation + sensible(steam), added in journey order."
+  ],
+  "importantTasks": [
+    "Copy the worked example and hide the result until the last step.",
+    "Name the unit of every term in the formula."
+  ],
+  "mcs": [
+    {
+      "question": "During melting, the temperature",
+      "options": [
+        "Rises steadily",
+        "Stays at the melting point until the solid is gone",
+        "Falls",
+        "Becomes the boiling point at once"
+      ],
+      "answer": "B"
+    },
+    {
+      "question": "Q for vaporizing a mass m is",
+      "options": [
+        "mc Δθ",
+        "m L_v",
+        "L_v / m",
+        "m c L"
+      ],
+      "answer": "B"
+    },
+    {
+      "question": "L_v for water is larger than L_f mainly because",
+      "options": [
+        "Steam is colder",
+        "Molecules must be separated further",
+        "Mass changes",
+        "c is zero"
+      ],
+      "answer": "B"
+    },
+    {
+      "question": "Condensing steam releases",
+      "options": [
+        "No energy",
+        "m L_v",
+        "Only mc",
+        "A temperature of 0 K"
+      ],
+      "answer": "B"
+    }
+  ],
+  "exercises": [
+    {
+      "question": "How much heat melts 0.20 kg of ice at 0°C and then warms the water to 20°C? Take L_f = 3.34 × 10^5 J/kg and c = 4200 J kg^-1 K^-1.",
+      "steps": [
+        "First change the state: Q1 = m L_f = 0.20 × 3.34 × 10^5 = 6.68 × 10^4 J.",
+        "The result is water at 0°C.",
+        "Then warm it: Q2 = mc Δθ = 0.20 × 4200 × 20 = 1.68 × 10^4 J.",
+        "Total heat is Q1 + Q2.",
+        "Q = 8.36 × 10^4 J."
+      ],
+      "answer": "8.36 × 10^4 J."
+    }
+  ],
+  "diagrams": [
+    {
+      "title": "Specific latent heat of fusion and vaporization — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Specific latent heat of fusion and vaporization Quantity of Heat diagram",
+      "schematic": true,
+      "nodes": [
+        "Change of phases: latent heat",
+        "Specific latent heat of fusion and vaporization",
+        "Specific latent heat of fusion and vaporization",
+        "3. Derivation block",
+        "4. Formula and units table",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Specific latent heat of fusion and vaporization — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Specific latent heat of fusion and vaporization labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Fusion is solid to liquid: Q = mL_f with L_f = 334 kJ/kg — the bond-loosening cost, absorbed on melting and released identically on freezing.",
+        "Vaporisation is liquid to gas: Q = mL_v with L_v = 2,260 kJ/kg — the bond-breaking cost, ~7× fusion; steam burns are this number applied to skin.",
+        "L is heat per unit mass (J/kg), measured at constant temperature — the plateau on the heating curve; convert grams to kg before multiplying.",
+        "Sensible heat before/after the phase change: Q = mcΔT — ice warming from −20 to 0 °C takes 0.2 × 2100 × 20 = 8.4 kJ BEFORE any melting starts.",
+        "Latent heat: Q = mL — then 0.2 kg ice melts for 0.2 × 334,000 = 66.8 kJ at constant 0 °C; the plateau consumes forty times the preceding warming."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "quantity-of-heat",
+    "syllabusIndex": 92,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Newton's law of cooling",
+      "Measurement of specific heat capacity of solids and liquids",
+      "Change of phases: latent heat"
+    ],
+    "leadsTo": [
+      "Measurement of specific latent heat of fusion and vaporization",
+      "Triple point"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Quantity of Heat",
+    "nebPriorityScore": 52,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 92,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Quantity of Heat), \"Specific latent heat of fusion and vaporization\" is a quantitative concept topic. It builds on: Measurement of specific heat capacity of solids and liquids; Change of phases: latent heat. It prepares the learner for: Measurement of specific latent heat of fusion and vaporization; Triple point. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Latent heat of fusion — energy to melt without temperature change: L_f = 334 kJ/kg for ice; the crystal loosens, molecular speeds stay. Example: 0.2 kg ice at 0 °C absorbing 66.8 kJ becomes water STILL at 0 °C.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Measurement of specific heat capacity of solids and liquids and Change of phases: latent heat before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Latent heat of fusion — energy to melt without temperature change: L_f = 334 kJ/kg for ice; the crystal loosens, molecular speeds stay. Example: 0.2 kg ice at 0 °C absorbing 66.8 kJ becomes water STILL at 0 °C."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Fusion is solid to liquid: Q = mL_f with L_f = 334 kJ/kg — the bond-loosening cost, absorbed on melting and released identically on freezing. · Vaporisation is liquid to gas: Q = mL_v with L_v = 2,260 kJ/kg — the bond-breaking cost, ~7× fusion; steam burns are this number applied to skin. · L is heat per unit mass (J/kg), measured at constant temperature — the plateau on the heating curve; convert grams to kg before multiplying. · Latent heat of fusion — energy to melt without temperature change: L_f = 334 kJ/kg for ice; the crystal loosens, molecular speeds stay. Example: 0.2 kg ice at 0 °C absorbing 66.8 kJ becomes water STILL at 0 °C."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Sensible heat before/after the phase change: Q = mcΔT — ice warming from −20 to 0 °C takes 0.2 × 2100 × 20 = 8.4 kJ BEFORE any melting starts. · Latent heat: Q = mL — then 0.2 kg ice melts for 0.2 × 334,000 = 66.8 kJ at constant 0 °C; the plateau consumes forty times the preceding warming. · cp = 1.5×cv + R (Mayer, for ideal gas)"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Specific latent heat of fusion and vaporization → 3. Derivation block → 4. Formula and units table → 5. Diagrams and figures"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Covers only: specific latent heat of fusion, vaporization (within Quantity of Heat). · Out of scope here: topics of neighbouring units in Physics — don't mix them. · State the limit / condition where a formula or rule stops being valid before applying it."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Specific latent heat L is the heat absorbed or released when 1 kg of a substance changes state at constant temperature. The heat is Q = m L, and there is no Δθ term while the change of state is going on. · The specific latent heat of fusion, L_f, is for melting or freezing. For ice at 0°C it is about 3.34 × 10^5 J/kg. Melting absorbs this heat. Freezing releases it. · How much heat melts 0.20 kg of ice at 0°C and then warms the water to 20°C? Take L_f = 3.34 × 10^5 J/kg and c = 4200 J kg^-1 K^-1."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Definition, then formula, then substitution. · A vector answer is incomplete without its direction. · Change of state: m L. Change of temperature: mc Δθ."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Change of phases: latent heat",
+      "Read the core definition: Latent heat of fusion — energy to melt without temperature change: L_f = 334 kJ/kg for ice; the crystal loosens, molecular speeds stay. Exam…",
+      "Study Specific latent heat of fusion and vaporization",
+      "Study 3. Derivation block",
+      "Study 4. Formula and units table",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "L…",
+        "La…"
+      ],
+      "mechanism": [
+        "Specific latent heat of fusion and vaporization",
+        "3. Derivation block",
+        "4. Formula and units table",
+        "5. Diagrams and figures"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "L…",
+        "cp…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "O…",
+        "St…",
+        "Lim…"
+      ],
+      "applications": [
+        "…",
+        "T…",
+        "Ho…",
+        "Wri…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…",
+        "Lat…"
+      ],
+      "workedPractice": [
+        "…",
+        "W…",
+        "Wh…",
+        "How…"
+      ],
+      "examFocus": [
+        "…",
+        "A…",
+        "Ch…",
+        "Do…"
+      ]
+    },
+    "summary": "Specific latent heat is the heat per unit mass for a change of state at constant temperature, Q = m L. Fusion covers melting and freezing. Vaporization covers boiling and condensation. A path that both changes state and changes temperature needs an m L term and an mc Δθ term."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "Write Q for a change of state.",
+      "Why is a steam burn worse than a hot-water burn at 100°C?",
+      "What stays constant during boiling?",
+      "Specific latent heat L is the heat absorbed or released when 1 kg of a substance changes state at constant temperature. The heat is Q = m L, and there is no Δθ term while the change of state is going on.",
+      "The specific latent heat of fusion, L_f, is for melting or freezing. For ice at 0°C it is about 3.34 × 10^5 J/kg. Melting absorbs this heat. Freezing releases it."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Specific latent heat of fusion and vaporization\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Specific latent heat of fusion and vaporization — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Fusion is solid to liquid: Q = mL_f with L_f = 334 kJ/kg — the bond-loosening cost, absorbed on melting and released identically on freezing.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Vaporisation is liquid to gas: Q = mL_v with L_v = 2,260 kJ/kg — the bond-breaking cost, ~7× fusion; steam burns are this number applied to skin.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "L is heat per unit mass (J/kg), measured at constant temperature — the plateau on the heating curve; convert grams to kg before multiplying.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Sensible heat before/after the phase change: Q = mcΔT — ice warming from −20 to 0 °C takes 0.2 × 2100 × 20 = 8.4 kJ BEFORE any melting starts.",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Latent heat: Q = mL — then 0.2 kg ice melts for 0.2 × 334,000 = 66.8 kJ at constant 0 °C; the plateau consumes forty times the preceding warming.",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "cp = 1.5×cv + R (Mayer, for ideal gas)",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error"
+        ],
+        [
+          "Common error"
+        ],
+        [
+          "Common error",
+          "❌ skip the key fact → ✅ heat q = mcδt; specific heat c, thermal capacity c = mc, heat capacity per mole = c. molar.."
+        ],
+        [
+          "Common error",
+          "Latent heat is not specific heat. One happens at constant temperature."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Sensible heat before/after the phase change: Q = mcΔT — ice warming from −20 to 0 °C takes 0.2 × 2100 × 20 = 8.4 kJ BEFORE any melting starts.",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Latent heat: Q = mL — then 0.2 kg ice melts for 0.2 × 334,000 = 66.8 kJ at constant 0 °C; the plateau consumes forty times the preceding warming.",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "cp = 1.5×cv + R (Mayer, for ideal gas)",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Change of state: m L. Change of temperature: mc Δθ.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Do the journey in order: −20 °C ice → 0 °C ice (sensible) → water at 0 °C (fusion) → 100 °C water (sensible) → steam (vaporisation) → 110 °C steam (sensible) — five Q terms, summed in sequence; skipping a segment is the…",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "During melting, the temperature",
+          "B"
+        ],
+        [
+          "Q2",
+          "Q for vaporizing a mass m is",
+          "B"
+        ],
+        [
+          "Q3",
+          "L_v for water is larger than L_f mainly because",
+          "B"
+        ],
+        [
+          "Q4",
+          "Condensing steam releases",
+          "B"
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Pressure–volume relation",
+      "type": "curve-graph",
+      "xAxis": "Volume (V)",
+      "yAxis": "Pressure (P)",
+      "relation": "PV = constant at fixed temperature (Boyle's law)",
+      "shapeDescription": "Rectangular hyperbola; shifts outward at higher temperature",
+      "examUse": "Explain gas-law numericals and graph-based MCQs",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Specific latent heat of fusion and vaporization — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Specific latent heat of fusion and vaporization Quantity of Heat diagram",
+      "schematic": true,
+      "nodes": [
+        "Change of phases: latent heat",
+        "Specific latent heat of fusion and vaporization",
+        "Specific latent heat of fusion and vaporization",
+        "3. Derivation block",
+        "4. Formula and units table",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Specific latent heat of fusion and vaporization — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Specific latent heat of fusion and vaporization labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Fusion is solid to liquid: Q = mL_f with L_f = 334 kJ/kg — the bond-loosening cost, absorbed on melting and released identically on freezing.",
+        "Vaporisation is liquid to gas: Q = mL_v with L_v = 2,260 kJ/kg — the bond-breaking cost, ~7× fusion; steam burns are this number applied to skin.",
+        "L is heat per unit mass (J/kg), measured at constant temperature — the plateau on the heating curve; convert grams to kg before multiplying.",
+        "Sensible heat before/after the phase change: Q = mcΔT — ice warming from −20 to 0 °C takes 0.2 × 2100 × 20 = 8.4 kJ BEFORE any melting starts.",
+        "Latent heat: Q = mL — then 0.2 kg ice melts for 0.2 × 334,000 = 66.8 kJ at constant 0 °C; the plateau consumes forty times the preceding warming."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Specific latent heat of fusion and vaporization",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Specific latent heat is the heat per unit mass for a change of state at constant temperature, Q = m L. Fusion covers melting and freezing. Vaporization covers boiling and condensation. A path that both changes state and changes temperature needs an m L term and an mc Δθ term.",
+          "Latent heat of fusion — energy to melt without temperature change: L_f = 334 kJ/kg for ice; the crystal loosens, molecular speeds stay. Example: 0.2 kg ice at 0 °C absorbing 66.8 kJ becomes water STILL at 0 °C.",
+          "Latent heat of vaporisation — energy to vaporise: L_v = 2,260 kJ/kg for water, ~7× L_f because ALL intermolecular bonds must break, not just loosen. Example: 0.2 kg steam condensing releases 452 kJ — more than twice what the same mass of boiling water releases cooling to 0 °C (84 kJ).",
+          "Q = mL at constant temperature — the heating curve's plateau: melting and boiling both hold temperature while energy flows. Example: heating ice from −20 to +110 °C needs five terms: sensible(ice) + fusion + sensible(water) + vaporisation + sensible(steam), added in journey order.",
+          "Fusion is solid to liquid: Q = mL_f with L_f = 334 kJ/kg — the bond-loosening cost, absorbed on melting and released identically on freezing.",
+          "Vaporisation is liquid to gas: Q = mL_v with L_v = 2,260 kJ/kg — the bond-breaking cost, ~7× fusion; steam burns are this number applied to skin."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Specific latent heat of fusion and vaporization",
+          "3. Derivation block",
+          "4. Formula and units table",
+          "5. Diagrams and figures",
+          "Specific latent heat L is the heat absorbed or released when 1 kg of a substance changes state at constant temperature. The heat is Q = m L, and there is no Δθ term while the change of state is going on.",
+          "The specific latent heat of fusion, L_f, is for melting or freezing. For ice at 0°C it is about 3.34 × 10^5 J/kg. Melting absorbs this heat. Freezing releases it."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Sensible heat before/after the phase change: Q = mcΔT — ice warming from −20 to 0 °C takes 0.2 × 2100 × 20 = 8.4 kJ BEFORE any melting starts.",
+          "Latent heat: Q = mL — then 0.2 kg ice melts for 0.2 × 334,000 = 66.8 kJ at constant 0 °C; the plateau consumes forty times the preceding warming.",
+          "cp = 1.5×cv + R (Mayer, for ideal gas)"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Specific latent heat L is the heat absorbed or released when 1 kg of a substance changes state at constant temperature. The heat is Q = m L, and there is no Δθ term while the change of state is going on.",
+          "The specific latent heat of fusion, L_f, is for melting or freezing. For ice at 0°C it is about 3.34 × 10^5 J/kg. Melting absorbs this heat. Freezing releases it.",
+          "How much heat melts 0.20 kg of ice at 0°C and then warms the water to 20°C? Take L_f = 3.34 × 10^5 J/kg and c = 4200 J kg^-1 K^-1."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ skip the key fact → ✅ heat q = mcδt; specific heat c, thermal capacity c = mc, heat capacity per mole = c. molar..",
+          "Latent heat is not specific heat. One happens at constant temperature."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Change of state: m L. Change of temperature: mc Δθ.",
+          "Do the journey in order: −20 °C ice → 0 °C ice (sensible) → water at 0 °C (fusion) → 100 °C water (sensible) → steam (vaporisation) → 110 °C steam (sensible) — five Q terms, summed in sequence; skipping a segment is the standard lost mark.",
+          "Definition, then formula, then substitution.",
+          "A vector answer is incomplete without its direction."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "Write Q for a change of state.",
+          "Why is a steam burn worse than a hot-water burn at 100°C?"
+        ]
+      }
+    ]
+  }
+}

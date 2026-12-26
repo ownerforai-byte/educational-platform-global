@@ -403,18 +403,19 @@
     }
   },
   "notes": [
-    "Animal behavior refers to the sum of coordinated actions and responses displayed by an organism in reaction to internal physiological states and external environmental cues, encompassing both innate and learned responses.",
-    "Ethology, the scientific study of behavior, was founded by Konrad Lorenz, Niko Tinbergen, and Karl von Frisch, whose observations of instinctive patterns laid the groundwork for modern behavioral biology.",
-    "Behaviors are adaptive because they increase an animal’s survival probability and reproductive fitness by facilitating resource acquisition, predator avoidance, mate selection, territorial defense, and offspring rearing.",
-    "Tinbergen’s four complementary questions—causation (how the behavior occurs), development (when it develops), function (why it exists), and evolution (how it arose)—provide a framework for analyzing any behavior.",
-    "Proximate explanations describe immediate triggers and mechanisms, while ultimate explanations address the adaptive significance and evolutionary pressures shaping the behavior.",
-    "Behavioral plasticity allows organisms to modify their actions in response to changing conditions, ranging from simple learned adjustments to complex cultural transmission in social species.",
-    "Optimal foraging theory models foraging decisions as a trade‑off between energy intake and cost, often expressed as maximizing net energy gain per unit time."
+    "Animal behavior is the sum of coordinated actions and responses displayed by an organism in reaction to internal physiological states and external environmental cues, encompassing both innate (instinctive) and learned responses.",
+    "Innate behaviors are present without prior experience, often genetically fixed, and involve fixed action patterns (FAPs) such as mating dances, imprinting, and fixed foraging sequences; they are triggered by specific stimuli (sign stimuli).",
+    "Learned behaviors develop through experience, can be modified across the lifetime, and include classical conditioning, operant conditioning, habituation, and social learning; they rely on neural plasticity and reinforcement mechanisms.",
+    "Ethology, founded by Konrad Lorenz, Nikolaas Tinbergen, and Karl von Frisch, studies behavior in natural contexts, emphasizing the adaptive significance of actions, the role of proximate vs ultimate causation, and the use of comparative approaches to infer evolutionary origins.",
+    "Adaptive behavior increases an individual’s inclusive fitness by enhancing survival, reproductive success, or both; this is evaluated through cost‑benefit analyses where benefits (e.g., food acquisition, mate attraction) must outweigh costs (energy expenditure, predation risk).",
+    "Types of behavior include foraging (search for food), mating (courtship and competition), territoriality (defense of space), migration (seasonal movement), and social organization (cooperative breeding, group living), each with specific ecological and evolutionary functions.",
+    "Proximate explanations focus on immediate triggers (e.g., hormonal changes, sensory cues) and mechanisms (neural pathways), while ultimate explanations consider the behavior’s evolutionary significance (e.g., increased reproductive output, predator avoidance).",
+    "Optimal foraging theory models foraging decisions as maximizing energy intake per unit time, often expressed as the marginal value theorem: a forager should leave a patch when the rate of gain in the current patch falls below the average rate across all patches."
   ],
   "confusion": [
-    "Mistake: Treating all behaviors as either innate or learned; fix: recognize that most behaviors arise from a combination of genetic predisposition and environmental influence.",
-    "Mistake: Confusing proximate with ultimate explanations; fix: remember proximate addresses 'how' (mechanism), ultimate addresses 'why' (function/evolution).",
-    "Mistake: Ignoring costs in fitness calculations; fix: always subtract energetic or time costs from benefits when evaluating adaptive value."
+    "Mistake: equating innate behavior with learned behavior; fix: remember innate behaviors appear without prior experience, while learned behaviors require exposure.",
+    "Mistake: confusing proximate cause with ultimate cause; fix: proximate = immediate trigger/mechanism, ultimate = evolutionary significance.",
+    "Mistake: omitting cost‑benefit reasoning in adaptive behavior answers; fix: explicitly state benefits and costs and how they affect fitness."
   ],
   "practice": [
     "Explain a reflex action with a reflex arc diagram.",
@@ -430,9 +431,9 @@
     "Migration is one of the most spectacular animal behaviours; some birds fly >10,000 km per year."
   ],
   "examples": [
-    "Example 1: A honeybee worker collects nectar (energy gain 10 kJ) while expending 4 kJ to fly, resulting in a net energy gain of 6 kJ and a positive contribution to colony fitness.",
-    "Example 2: A ground squirrel adjusts its foraging time from dawn to dusk after detecting increased predator activity, reducing predation risk by 30 % while maintaining comparable energy intake.",
-    "Example 3: A male peacock displays its tail feathers (cost 8 kJ) to attract a mate; the resulting increase in mating success yields an estimated fitness benefit of 12 kJ, giving a net fitness gain of 4 kJ."
+    "Given an animal consumes 500 kcal of food and expends 300 kcal through activity, the net energy gain is $E_{net}=500-300=200$ kcal.",
+    "If a forager obtains 6 kcal per minute in a patch and the average gain rate across all patches is 7 kcal per minute, the marginal value theorem predicts the forager should leave the patch because the current rate (6) is less than the average (7).",
+    "A bird builds 3 nests, each with 4 eggs, and the probability that each egg survives to fledging is 0.5. The expected reproductive success is $RS = 3 \\times 4 \\times 0.5 = 6$ fledglings."
   ],
   "practiceQuestions": [
     "Explain a reflex action with a reflex arc diagram.",
@@ -442,16 +443,16 @@
     "Describe fish and bird migration with Nepali examples."
   ],
   "formulas": [
-    "$F = B - C$ where $F$ is net fitness, $B$ is reproductive benefit, and $C$ is cost.",
-    "$E_{\\text{intake}} = \\sum_{i=1}^{n} \\text{Energy}_{i}$ representing total energy acquired from foraging.",
-    "$R = \\frac{\\text{Number of offspring reaching maturity}}{\\text{Total number of offspring born}}$ as a measure of reproductive success."
+    "$E_{net}=E_{intake}-E_{expenditure}$",
+    "Marginal value theorem: leave a patch when $\\frac{dI}{dt}_{current}<\\frac{I_{total}}{T_{total}}$",
+    "$RS=\\sum_{i=1}^{n} b_i \\times s_i$"
   ],
   "keyPoints": [
-    "Behavior is an adaptive trait that enhances survival and reproductive success.",
-    "Ethology investigates behavior through the four Tinbergen questions: causation, development, function, evolution.",
-    "Proximate causes explain immediate mechanisms; ultimate causes explain evolutionary significance.",
-    "Innate behaviors are genetically fixed, whereas learned behaviors acquire through experience.",
-    "Social behaviors such as cooperation, altruism, and competition are central to animal ecology and fitness."
+    "Animal behavior integrates innate and learned responses to internal and external stimuli.",
+    "Ethology emphasizes adaptive significance and evolutionary origins of behavior.",
+    "Behaviors are classified as fixed action patterns (innate) or learned through experience.",
+    "Cost‑benefit analysis underlies the adaptive value of any behavior.",
+    "Proximate (mechanistic) and ultimate (evolutionary) explanations differentiate immediate triggers from long‑term significance."
   ],
   "summary": "Animal behaviour includes reflex actions (automatic, spinal-level responses via a reflex arc), taxes (directional movements: photo-, chemo-, thigmo-, geotaxis), and kinesis (non-directional movement). Social animals form dominance hierarchies (leadership). Fish and birds migrate seasonally to feeding or breeding grounds — a behavioural adaptation. Nepali examples include mackerel migration in Terai rivers and Himalayan bird migration to the Terai. NEB focuses on reflex action, taxes, dominance, and migration.",
   "specialNotes": [
@@ -481,22 +482,22 @@
     "Fish migrate upstream (salmon) or to Terai (mackerel); Birds migrate Himalaya → Terai."
   ],
   "examNotes": [
-    "When answering questions on proximate vs ultimate causes, explicitly state the immediate trigger and the evolutionary significance.",
-    "Use Tinbergen’s four questions as a checklist to structure your explanation of any described behavior.",
-    "Link adaptive behaviors to specific fitness components (survival, mating, offspring) to justify their relevance.",
-    "In calculations of energy balance or fitness, show each step (e.g., compute net gain before concluding)."
+    "Distinguish proximate (mechanistic) from ultimate (evolutionary) explanations in definition or explanation questions.",
+    "Mention the names Konrad Lorenz, Nikolaas Tinbergen, and Karl von Frisch when discussing the origins of ethology.",
+    "Show all units and the specific formula used when calculating energy budgets or fitness metrics.",
+    "Link every behavior to its adaptive advantage (survival or reproductive success) to maximize marks."
   ],
   "mcs": [
     {
-      "question": "Which of the following best describes a proximate cause of a behavior?",
+      "question": "Which of the following scientists is NOT traditionally associated with the founding of ethology?",
       "options": [
-        "The evolutionary advantage that the behavior provides to the species.",
-        "The immediate environmental stimulus that triggers the behavior.",
-        "The genetic basis that determines the behavior's development.",
-        "The long‑term fitness consequence of the behavior."
+        "Konrad Lorenz",
+        "Nikolaas Tinbergen",
+        "Charles Darwin",
+        "Karl von Frisch"
       ],
-      "answer": "B",
-      "explanation": "Proximate cause refers to the immediate trigger or mechanism, whereas ultimate cause refers to evolutionary significance."
+      "answer": "C",
+      "explanation": "Lorenz, Tinbergen, and von Frisch are the three Nobel laureates who established ethology; Darwin, although influential on evolution, did not found ethology."
     }
   ],
   "importantConcepts": [

@@ -1,0 +1,690 @@
+{
+  "title": "Continuity at a Point (Formal Definition)",
+  "unitSlug": "calculus",
+  "topicSlug": "continuity-formal",
+  "topicTitle": "Continuity at a Point",
+  "relevance": 100,
+  "simulation": "limits-and-continuity-formal",
+  "notes": [
+    "## 1. Topic Introduction — Continuity With Precision\n\nThe **formal (ε–δ-free at this level: sequential/interval) definition** of continuity replaces the pen picture with quantified statements. This topic states the precise definition, works the algebra of continuity, and frames the Intermediate and Extreme Value theorems.",
+    "## 2. Fundamental Concepts\n\n### 2.1 The precise statement\n\n- **f is continuous at a** ⟺ for every ε > 0 there exists δ > 0 such that **|x − a| < δ ⟹ |f(x) − f(a)| < ε** (x in the domain).\n- Reading: however small a tolerance ε you demand of the output, a window δ of the input delivers it — the stability contract with numbers attached.\n\n### 2.2 Sequential characterisation\n\n- **Theorem:** f continuous at a ⟺ for every sequence xₙ → a (in the domain), **f(xₙ) → f(a)**.\n- This converts continuity into sequence bookkeeping — and gives the fastest **discontinuity proofs**: find one sequence xₙ → a with f(xₙ) escaping f(a).\n\n### 2.3 Algebra of continuity\n\n- Sums, products, quotients (non-zero denominator), compositions: continuous — the closure theorems proved once, used everywhere. Polynomials continuous everywhere; |f| continuous when f is.\n\n### 2.4 The big interval theorems (statements)\n\n- **Intermediate Value Theorem (IVT):** f continuous on [a, b], u between f(a) and f(b) ⟹ some c ∈ (a, b) has f(c) = u — continuous functions cannot skip values.\n- **Extreme Value Theorem (EVT):** f continuous on a closed bounded [a, b] attains a maximum and a minimum.\n- Both need **closed + bounded + continuous** — drop any and counterexamples appear.",
+    "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Example |\n|---|---|---|\n| **ε–δ continuity** | ∀ε ∃δ: \\|x−a\\| < δ ⟹ \\|f(x)−f(a)\\| < ε | the precise contract |\n| **Sequential continuity** | xₙ → a ⟹ f(xₙ) → f(a) | proof tool |\n| **IVT** | No skipped values on [a, b] | root-finding licence |\n| **EVT** | Max and min attained on [a, b] | optimisation licence |",
+    "## 4. Detailed Explanation\n\n### 4.1 What ε–δ buys\n\n- The pen picture cannot say *how* continuous; ε–δ quantifies it. Uniform continuity, approximation rates and numerical analysis all live downstream of this precision.\n\n### 4.2 The IVT as a root-finding licence\n\n- If f(a) and f(b) have opposite signs, u = 0 lies between ⟹ a root exists in (a, b). Bisection methods are IVT turned into an algorithm.\n\n### 4.3 Why EVT needs closed and bounded\n\n- On (0, 1], f(x) = 1/x has no maximum; on [0, 1], f(x) = x for x < 1, f(1) = 0 (discontinuous) has no maximum. Closed + bounded + continuous is exactly the insurance EVT demands.",
+    "## 5. Comparison Tables\n\n**Continuity hypotheses at work**\n\n| Theorem | Needs | Gives |\n|---|---|---|\n| IVT | continuous on [a, b] | every intermediate value hit |\n| EVT | continuous on closed bounded [a, b] | max and min attained |\n| sequential test | f at a | xₙ → a ⟹ f(xₙ) → f(a) |",
+    "## 6. Common Confusions\n\n**IVT needs continuity on the whole interval:** a single break can let f skip the target value.",
+    "**EVT fails on open intervals:** (0, 1) with f(x) = x has sup 1 but no maximum — \"attained\" is the operative word.",
+    "**Sequential discontinuity proofs need only one bad sequence:** a single xₙ → a with f(xₙ) ↛ f(a) kills continuity.",
+    "## 7. Exam Application\n\n**NEB-style (3m): Show that f(x) = x³ − 4x + 1 has a root between 0 and 1.** — f is a polynomial ⟹ **continuous on [0, 1]**. f(0) = 1 > 0; f(1) = 1 − 4 + 1 = −2 < 0. Since 0 lies between f(1) = −2 and f(0) = 1, the **IVT** supplies c ∈ (0, 1) with f(c) = 0 ∎ — sign change plus continuity equals existence of a root.",
+    "**NEB-style (2m): Prove f(x) = 1/x is discontinuous at 0 using sequences.** — Take xₙ = 1/n → 0 (each xₙ in the domain's punctured neighbourhood). Then f(xₙ) = n → **∞**, so f(xₙ) does not converge to any finite value, let alone f(0) (undefined). By the sequential characterisation, **f is not continuous at 0** — one escaping sequence suffices.",
+    "**NEB-style (2m): State the Extreme Value Theorem and give a counterexample when the interval is open.** — **EVT:** a function continuous on a **closed, bounded** interval [a, b] attains an absolute maximum and an absolute minimum on it. **Counterexample on (0, 1):** f(x) = x is continuous on the open interval but attains neither 0 nor 1 — for every x ∈ (0, 1) there are larger and smaller values; the sup 1 and inf 0 are never reached. Closedness is the hypothesis that turns \"sup\" into \"max\".",
+    "## 8. Deep Conceptual — Epsilon as a Challenge, Delta as the Answer\n\n- The definition is a **game**: the skeptic names any tolerance ε > 0 (however tiny); the prover must produce a window δ > 0 so that staying within δ of a keeps f within ε of L. Continuity at a = winning this game for *every* ε.\n- **Why \"for every ε\" matters:** one ε is an accident, finitely many is a lucky stretch — only all-of-them-at-once pins the approach. The order of quantifiers ( ∀ε ∃δ ) is the definition's engine; swapping it ( ∃ε ∀δ ) describes a function stuck at a distance — a jump.\n- **Delta may depend on epsilon:** smaller ε demands smaller δ — the working recipe (preliminary window, then refine) exists precisely because δ is *chosen after* seeing ε. A single δ working for all ε would force f to be constant near a.",
+    "## 9. Deep Conceptual — The Algebra of Continuity Is Inherited, Not Re-proved\n\n- Once the base functions are certified continuous (polynomials by limit laws, sin/cos by the stars, roots on their domains), the **closure theorems** do the rest: sums, products, quotients (where defined), and compositions of continuous functions are continuous — no new ε–δ proofs needed.\n- **Why composition transmits continuity:** f continuous at b, g continuous at b's preimage a ⟹ x near a sends g(x) near b, which sends f(g(x)) near f(b). Continuity chains through machines — this is the licence behind every \"evaluate the inner limit, apply the outer function\" step.\n- **Rational functions:** continuous on their whole domain — the domain's holes are *exclusions*, not discontinuities. 1/x is continuous on ℝ \\ {0}; saying \"1/x is discontinuous at 0\" confuses \"not defined\" with \"defined but broken.\"",
+    "## 10. Deep Conceptual — Formal Continuity Locates the Theorems' Power\n\n- The EVT and IVT are stated for continuous functions on **closed bounded intervals** — the ε–δ definition is what makes \"continuous\" precise enough for their proofs, and compactness (closed + bounded) is what makes the guarantees unconditional.\n- **Continuity is local, theorems are global:** the definition speaks of a single point; the big theorems harvest whole intervals of points. The bridge is that continuity at *every* point of [a, b] — a local property held universally — yields global conclusions (boundedness, attained extrema, intermediate values).\n- **Failure modes map to missing hypotheses:** drop closedness (f = 1/x on (0,1]) and boundedness fails; drop continuity (a step function) and IVT fails. Each theorem's hypotheses are exactly the guards against a named counterexample.",
+    "## Limits and continuity",
+    "lim(x→a) f(x) = L means f gets arbitrarily close to L as x approaches a, regardless of f(a). Limits evaluate by substitution, factoring, or standard forms like lim(sin x)/x = 1 and lim(1 + 1/n)ⁿ = e. A function is continuous at a when the limit equals f(a) - no jumps, holes or vertical asymptotes. L'Hôpital's rule resolves 0/0 and ∞/∞ indeterminate forms using derivatives.",
+    "### Diagram: Continuity formal - figure 1\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Continuity formal - figure 1 graph sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">x</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">f(x)</text>\n  <polyline points=\"80,220 160,160 240,90 320,70 400,110 480,200\" fill=\"none\" stroke=\"#6b46c1\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">function shape</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Continuity formal - figure 1</text>\n</svg>\n```",
+    "### Diagram: Continuity formal - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Continuity formal - figure 2 reasoning steps\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">formula</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">substitute</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">simplify</text>\n  <rect x=\"250\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">answer</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <polyline points=\"210,190 230,190 230,190 244,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,190 236,185 236,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Continuity formal - figure 2</text>\n</svg>\n```",
+    "### Diagram: Continuity formal - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Continuity formal - figure 3 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">idea</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">rule</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">example</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">definition</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state it</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">a² − b²</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">apply it</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">(a − b)(a + b)</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">check</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">substitute</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">x = 1</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Continuity formal - figure 3</text>\n</svg>\n```",
+    "### Diagram: Continuity formal - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Continuity formal - figure 4 parts sketch\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 190.0,240.0 Z\" fill=\"#6b46c1\" opacity=\"0.85\"/>\n  <text x=\"250.0\" y=\"150.0\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">50%</text>\n  <path d=\"M190,150 L190.0,240.0 A90,90 0 0 1 104.4,122.2 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"141.5\" y=\"185.3\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,122.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"154.7\" y=\"101.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#6b46c1\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 1</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 2</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 3</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Continuity formal - figure 4</text>\n</svg>\n```",
+    "### Diagram: Continuity formal - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Continuity formal - figure 5 method order\">\n<line x1=\"40\" y1=\"150\" x2=\"560\" y2=\"150\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"566,150 554,145 554,155\" fill=\"#4a5568\"/>\n  <circle cx=\"60\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"60\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">read</text>\n  <text x=\"60\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">question</text>\n  <circle cx=\"180\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"180\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">plan</text>\n  <text x=\"180\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">method</text>\n  <circle cx=\"300\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"300\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">solve</text>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">steps</text>\n  <circle cx=\"420\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"420\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">check</text>\n  <text x=\"420\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">verify</text>\n  <circle cx=\"540\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"540\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state</text>\n  <text x=\"540\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">answer</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Continuity formal - figure 5</text>\n</svg>\n```"
+  ],
+  "confusion": [
+    "❌ Continuity means the limit exists. ✅ It means limit = f(a) AND both exist — the value condition is the third leg."
+  ],
+  "practice": [
+    "Show x³ − 4x + 1 has a root in (0, 1) via the IVT.",
+    "Disprove continuity of 1/x at 0 with a sequence.",
+    "State the EVT and break it on (0, 1)."
+  ],
+  "universalFacts": [
+    "Elevation maps are continuous: walking from 100 m to 200 m must cross every height between - no teleporting terrain, IVT on the trail."
+  ],
+  "animation3D": "limits-and-continuity-formal",
+  "motionGraphics": "limits-and-continuity-formal",
+  "examples": [
+    "***The bisection engine*** - IVT + sign change is the root-finding theorem: bracket, halve, repeat - every numerical root-finder is IVT with a loop."
+  ],
+  "practiceQuestions": [
+    "**NEB-style (3m): Show that the equation x³ − 4x + 1 = 0 has a root between 0 and 1.** — **Hypothesis check:** f(x) = x³ − 4x + 1 is a polynomial, hence **continuous on the closed interval [0, 1]** — the IVT's standing requirement. **Endpoint values:** f(0) = 0 − 0 + 1 = **1 > 0**; f(1) = 1 − 4 + 1 = **−2 < 0**. **Sign change:** 0 lies between f(1) = −2 and f(0) = 1. **Conclusion (IVT):** there exists c ∈ (0, 1) with f(c) = 0 — the equation has a root between 0 and 1. ∎ (Bisection would localise it: f(0.25) ≈ 0.016 > 0, f(0.26) ≈ −0.058 < 0 — the root is near 0.254, but existence needed only the two endpoint signs.)",
+    "**NEB-style (2m): Using sequences, prove that f(x) = 1/x is discontinuous at x = 0.** — **Sequential characterisation:** f is continuous at a iff every sequence xₙ → a (with xₙ in the domain) satisfies f(xₙ) → f(a); **one** counterexample sequence disproves continuity. **The sequence:** xₙ = 1/n → 0, and every xₙ ≠ 0 (so each is in the domain). **Its images:** f(xₙ) = 1/(1/n) = n → **∞** — the image sequence diverges to infinity, hence converges to no real number, and in particular cannot converge to f(0) (which does not even exist). **Conclusion:** f is **not continuous at 0** ∎. (Note the pattern: to disprove continuity, one escaping sequence is enough; to prove it, *all* sequences must cooperate — asymmetry worth remembering.)",
+    "**NEB-style (2m): State the Extreme Value Theorem and show it fails on the open interval (0, 1).** — **Theorem (EVT):** if f is continuous on a **closed and bounded** interval [a, b], then f attains an absolute maximum value and an absolute minimum value at points of [a, b]. **Counterexample on (0, 1):** take f(x) = x, continuous on the open interval (0, 1). For any x ∈ (0, 1), the value (x + 1)/2 ∈ (0, 1) satisfies f((x+1)/2) > f(x) — so no point achieves a maximum; similarly (x/2) beats every candidate for the minimum downward. The supremum 1 and infimum 0 exist as **bounds** but are **never attained**. **Moral:** closedness is exactly the hypothesis that converts \"least upper bound\" into \"maximum\" — drop it and EVT collapses.",
+    "**NEB-style (6m): Prove that f(x) = 3x + 1 is continuous at x = 2 using the epsilon–delta definition.** — **Target:** for every ε > 0, find δ > 0 with |x − 2| < δ ⟹ |f(x) − 5| < ε (note L = f(2) = 7? — compute: f(2) = 7, so target |f(x) − 7| < ε). **Compute the gap:** |f(x) − 7| = |3x + 1 − 7| = |3x − 6| = **3|x − 2|** — the gap is a constant multiple of the input distance. **Choose δ:** require 3|x − 2| < ε, i.e. |x − 2| < ε/3 ⟹ **δ = ε/3** works. **Verify:** if |x − 2| < δ = ε/3, then |f(x) − 7| = 3|x − 2| < 3(ε/3) = ε ✓ — for every ε, a δ exists ⟹ continuous at 2. **Deep point:** the proof's whole structure is visible in the gap computation — for linear functions the gap factors into (slope)·(input distance), so δ = ε/|slope| always; the ε–δ game is solved by expressing the output distance in terms of the input distance and reversing the inequality.",
+    "**NEB-style (6m): Prove that f(x) = x² is continuous at x = 2 using the epsilon–delta definition.** — **Target:** for every ε > 0, find δ > 0 with |x − 2| < δ ⟹ |x² − 4| < ε. **Factor the gap:** |x² − 4| = |x − 2||x + 2| — the |x + 2| factor is the complication (it depends on x). **Preliminary window:** first restrict |x − 2| < 1, so 1 < x < 3 ⟹ 3 < x + 2 < 5 ⟹ |x + 2| < 5. **Bound the gap inside the window:** |x² − 4| < 5|x − 2|. **Choose δ:** require 5|x − 2| < ε ⟹ δ = min(1, ε/5). **Verify:** if |x − 2| < δ, then |x + 2| < 5 (window holds) and |x² − 4| = |x−2||x+2| < 5·(ε/5) = ε ✓. **Deep point:** the **preliminary window trick** — cap δ by a constant first to bound the awkward factor, then shrink δ further for the ε demand — is the universal recipe for nonlinear gaps; δ = min(1, ε/5) encodes both constraints in one choice.",
+    "**NEB-style (5m): Using the formal definition's logic, show that f(x) = 1/x is continuous at x = 3, identifying the gap factor and the δ choice.** — **Target:** for every ε > 0, find δ > 0 with |x − 3| < δ ⟹ |1/x − 1/3| < ε. **Compute the gap:** |1/x − 1/3| = |(3 − x)/(3x)| = **|x − 3|/(3|x|)**. **Preliminary window:** restrict |x − 3| < 1 ⟹ 2 < x < 4 ⟹ |x| > 2 ⟹ 1/(3|x|) < 1/6. **Bound:** |1/x − 1/3| < (1/6)|x − 3|. **Choose δ = min(1, 6ε):** then |1/x − 1/3| < (1/6)(6ε) = ε ✓. **Deep points:** (1) the gap factored into (input distance) × (a bounded factor), reproducing the linear-function recipe once the window tamed 1/|x|; (2) the continuity holds **at x = 3 only because x ≠ 0 nearby** — the same function at 0 has no value and no continuity claim; the domain exclusion is what keeps the preliminary window's lower bound |x| > 2 possible.",
+    "**NEB-style (6m): For f(x) = x² for x ≤ 1, f(x) = ax + b for x > 1, find a and b so that f is continuous at 1, and justify via the three-part test.** — **Left side:** the first piece is a polynomial ⟹ LHL = 1² = **1**, and f(1) = 1 (≤ puts 1 in the first piece). **Right side:** RHL = lim_{x→1⁺} (ax + b) = **a + b** (polynomial ⟹ substitution). **Continuity demands:** RHL = LHL = f(1) ⟹ a + b = 1. **One equation, two unknowns:** continuity at this single joint constrains only the *sum* — e.g. a = 2, b = −1; or a = 0, b = 1 (flat right piece); or a = 3, b = −2. **Verify one choice (a = 2, b = −1):** RHL = 2 − 1 = 1 = LHL = f(1) ✓ — all three parts pass. **Deep point:** one joint imposes one equation; the family of continuous weldings is a line in (a, b)-space. Extra demands (differentiability at the joint, another joint's continuity) add equations — continuity conditions are always *linear constraints on the parameters*, which is why \"find the constants\" questions are systems of equations in disguise."
+  ],
+  "formulas": [
+    "∀ε > 0 ∃δ > 0: |x − a| < δ ⟹ |f(x) − f(a)| < ε",
+    "IVT: f ∈ C[a,b], u ∈ [f(a), f(b)] ⟹ ∃c: f(c) = u",
+    "EVT: f ∈ C[a,b] ⟹ max and min attained",
+    "sequential: xₙ → a ⟹ f(xₙ) → f(a)"
+  ],
+  "keyPoints": [
+    "Precise continuity: for every eps > 0 there is delta > 0 with |x - a| < delta => |f(x) - f(a)| < eps. Sequential theorem: f continuous at a iff x_n -> a implies f(x_n) -> f(a); one escaping sequence disproves continuity. Closure theorems: sums, products, quotients (denominator != 0), compositions continuous. IVT: f continuous on [a, b], u between f(a) and f(b) => f(c) = u for some c in (a, b) - sign change gives roots. EVT: continuous on closed bounded [a, b] attains max and min; open intervals or discontinuities break it (x on (0,1), 1/x blow-up)."
+  ],
+  "summary": "**Formal continuity** quantifies the pen test: for every ε > 0 there is δ > 0 with **|x − a| < δ ⟹ |f(x) − f(a)| < ε** — a stability contract with numbers. The **sequential characterisation** (xₙ → a ⟹ f(xₙ) → f(a)) turns checks into bookkeeping and gives the fastest refutations: one escaping sequence (1/n for 1/x at 0) kills continuity. **Closure theorems** — sums, products, quotients, compositions — build continuous expressions from continuous parts. The interval theorems need **closed + bounded + continuous**: the **IVT** guarantees every intermediate value (sign change ⟹ root — the bisection engine; x³ − 4x + 1 crosses zero in (0, 1)), and the **EVT** guarantees attained max and min (f(x) = x on (0, 1) reaches neither 0 nor 1 — openness breaks it). Precision, sequences, closure, IVT, EVT: continuity's full formal wardrobe.",
+  "specialNotes": [
+    "Unknown-constant continuity problems: set LHL = RHL at the joint — one linear equation per joint.",
+    "The ε–δ frame also defines limits; continuity is the special case L = f(a)."
+  ],
+  "importantStatements": [
+    "\"Continuity at a: for every eps there is delta with |x - a| < delta => |f(x) - f(a)| < eps; IVT and EVT hold on closed bounded intervals.\""
+  ],
+  "importantNotes": [
+    "No verified PYQ on this row exists in the bank; all items here are NEB-style practice."
+  ],
+  "examShortTricks": [
+    "Root existence: sign change + continuity = IVT. Discontinuity proof: one bad sequence. EVT counterexamples: open intervals or jumps."
+  ],
+  "examNotes": [
+    "State the theorem's hypotheses explicitly before applying - missing \"continuous on the closed interval\" is the classic lost mark."
+  ],
+  "mcs": [
+    {
+      "question": "Continuity at a needs:",
+      "options": [
+        "Limit exists",
+        "f(a) exists",
+        "limit = f(a)",
+        "All three"
+      ],
+      "answer": "D",
+      "explanation": "The three-part definition."
+    },
+    {
+      "question": "Making a piecewise function continuous means:",
+      "options": [
+        "Matching slopes",
+        "Matching one-sided limits at joints",
+        "Equal values everywhere",
+        "Differentiability"
+      ],
+      "answer": "B",
+      "explanation": "LHL = RHL = shared value at each joint."
+    },
+    {
+      "question": "A function continuous on a closed interval [a,b]:",
+      "options": [
+        "May be unbounded",
+        "Attains max and min (Extreme Value Theorem)",
+        "Is constant",
+        "Is differentiable"
+      ],
+      "answer": "B",
+      "explanation": "EVT — bounded and achieves its extremes."
+    }
+  ],
+  "importantConcepts": [
+    "Epsilon-delta turns \"small change, small response\" into a quantified contract - and the sequence test turns continuity checks into sequence bookkeeping."
+  ],
+  "importantTasks": [
+    "Solve three unknown-constant continuity problems.",
+    "Restate the ε–δ definition for f(x) = x² at x = 2 with concrete ε, δ."
+  ],
+  "duplicateType": 1,
+  "enrichedContent": {
+    "notes": [
+      "## 1. Topic Introduction — Continuity With Precision\n\nThe **formal (ε–δ-free at this level: sequential/interval) definition** of continuity replaces the pen picture with quantified statements. This topic states the precise definition, works the algebra of continuity, and frames the Intermediate and Extreme Value theorems.",
+      "## 2. Fundamental Concepts\n\n### 2.1 The precise statement\n\n- **f is continuous at a** ⟺ for every ε > 0 there exists δ > 0 such that **|x − a| < δ ⟹ |f(x) − f(a)| < ε** (x in the domain).\n- Reading: however small a tolerance ε you demand of the output, a window δ of the input delivers it — the stability contract with numbers attached.\n\n### 2.2 Sequential characterisation\n\n- **Theorem:** f continuous at a ⟺ for every sequence xₙ → a (in the domain), **f(xₙ) → f(a)**.\n- This converts continuity into sequence bookkeeping — and gives the fastest **discontinuity proofs**: find one sequence xₙ → a with f(xₙ) escaping f(a).\n\n### 2.3 Algebra of continuity\n\n- Sums, products, quotients (non-zero denominator), compositions: continuous — the closure theorems proved once, used everywhere. Polynomials continuous everywhere; |f| continuous when f is.\n\n### 2.4 The big interval theorems (statements)\n\n- **Intermediate Value Theorem (IVT):** f continuous on [a, b], u between f(a) and f(b) ⟹ some c ∈ (a, b) has f(c) = u — continuous functions cannot skip values.\n- **Extreme Value Theorem (EVT):** f continuous on a closed bounded [a, b] attains a maximum and a minimum.\n- Both need **closed + bounded + continuous** — drop any and counterexamples appear.",
+      "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Example |\n|---|---|---|\n| **ε–δ continuity** | ∀ε ∃δ: \\|x−a\\| < δ ⟹ \\|f(x)−f(a)\\| < ε | the precise contract |\n| **Sequential continuity** | xₙ → a ⟹ f(xₙ) → f(a) | proof tool |\n| **IVT** | No skipped values on [a, b] | root-finding licence |\n| **EVT** | Max and min attained on [a, b] | optimisation licence |",
+      "## 4. Detailed Explanation\n\n### 4.1 What ε–δ buys\n\n- The pen picture cannot say *how* continuous; ε–δ quantifies it. Uniform continuity, approximation rates and numerical analysis all live downstream of this precision.\n\n### 4.2 The IVT as a root-finding licence\n\n- If f(a) and f(b) have opposite signs, u = 0 lies between ⟹ a root exists in (a, b). Bisection methods are IVT turned into an algorithm.\n\n### 4.3 Why EVT needs closed and bounded\n\n- On (0, 1], f(x) = 1/x has no maximum; on [0, 1], f(x) = x for x < 1, f(1) = 0 (discontinuous) has no maximum. Closed + bounded + continuous is exactly the insurance EVT demands.",
+      "## 5. Comparison Tables\n\n**Continuity hypotheses at work**\n\n| Theorem | Needs | Gives |\n|---|---|---|\n| IVT | continuous on [a, b] | every intermediate value hit |\n| EVT | continuous on closed bounded [a, b] | max and min attained |\n| sequential test | f at a | xₙ → a ⟹ f(xₙ) → f(a) |",
+      "## 6. Common Confusions\n\n**IVT needs continuity on the whole interval:** a single break can let f skip the target value.",
+      "**EVT fails on open intervals:** (0, 1) with f(x) = x has sup 1 but no maximum — \"attained\" is the operative word.",
+      "**Sequential discontinuity proofs need only one bad sequence:** a single xₙ → a with f(xₙ) ↛ f(a) kills continuity.",
+      "## 7. Exam Application\n\n**NEB-style (3m): Show that f(x) = x³ − 4x + 1 has a root between 0 and 1.** — f is a polynomial ⟹ **continuous on [0, 1]**. f(0) = 1 > 0; f(1) = 1 − 4 + 1 = −2 < 0. Since 0 lies between f(1) = −2 and f(0) = 1, the **IVT** supplies c ∈ (0, 1) with f(c) = 0 ∎ — sign change plus continuity equals existence of a root.",
+      "**NEB-style (2m): Prove f(x) = 1/x is discontinuous at 0 using sequences.** — Take xₙ = 1/n → 0 (each xₙ in the domain's punctured neighbourhood). Then f(xₙ) = n → **∞**, so f(xₙ) does not converge to any finite value, let alone f(0) (undefined). By the sequential characterisation, **f is not continuous at 0** — one escaping sequence suffices.",
+      "**NEB-style (2m): State the Extreme Value Theorem and give a counterexample when the interval is open.** — **EVT:** a function continuous on a **closed, bounded** interval [a, b] attains an absolute maximum and an absolute minimum on it. **Counterexample on (0, 1):** f(x) = x is continuous on the open interval but attains neither 0 nor 1 — for every x ∈ (0, 1) there are larger and smaller values; the sup 1 and inf 0 are never reached. Closedness is the hypothesis that turns \"sup\" into \"max\".",
+      "## 8. Deep Conceptual — Epsilon as a Challenge, Delta as the Answer\n\n- The definition is a **game**: the skeptic names any tolerance ε > 0 (however tiny); the prover must produce a window δ > 0 so that staying within δ of a keeps f within ε of L. Continuity at a = winning this game for *every* ε.\n- **Why \"for every ε\" matters:** one ε is an accident, finitely many is a lucky stretch — only all-of-them-at-once pins the approach. The order of quantifiers ( ∀ε ∃δ ) is the definition's engine; swapping it ( ∃ε ∀δ ) describes a function stuck at a distance — a jump.\n- **Delta may depend on epsilon:** smaller ε demands smaller δ — the working recipe (preliminary window, then refine) exists precisely because δ is *chosen after* seeing ε. A single δ working for all ε would force f to be constant near a.",
+      "## 9. Deep Conceptual — The Algebra of Continuity Is Inherited, Not Re-proved\n\n- Once the base functions are certified continuous (polynomials by limit laws, sin/cos by the stars, roots on their domains), the **closure theorems** do the rest: sums, products, quotients (where defined), and compositions of continuous functions are continuous — no new ε–δ proofs needed.\n- **Why composition transmits continuity:** f continuous at b, g continuous at b's preimage a ⟹ x near a sends g(x) near b, which sends f(g(x)) near f(b). Continuity chains through machines — this is the licence behind every \"evaluate the inner limit, apply the outer function\" step.\n- **Rational functions:** continuous on their whole domain — the domain's holes are *exclusions*, not discontinuities. 1/x is continuous on ℝ \\ {0}; saying \"1/x is discontinuous at 0\" confuses \"not defined\" with \"defined but broken.\"",
+      "## 10. Deep Conceptual — Formal Continuity Locates the Theorems' Power\n\n- The EVT and IVT are stated for continuous functions on **closed bounded intervals** — the ε–δ definition is what makes \"continuous\" precise enough for their proofs, and compactness (closed + bounded) is what makes the guarantees unconditional.\n- **Continuity is local, theorems are global:** the definition speaks of a single point; the big theorems harvest whole intervals of points. The bridge is that continuity at *every* point of [a, b] — a local property held universally — yields global conclusions (boundedness, attained extrema, intermediate values).\n- **Failure modes map to missing hypotheses:** drop closedness (f = 1/x on (0,1]) and boundedness fails; drop continuity (a step function) and IVT fails. Each theorem's hypotheses are exactly the guards against a named counterexample."
+    ],
+    "keyPoints": [
+      "Precise continuity: for every eps > 0 there is delta > 0 with |x - a| < delta => |f(x) - f(a)| < eps. Sequential theorem: f continuous at a iff x_n -> a implies f(x_n) -> f(a); one escaping sequence disproves continuity. Closure theorems: sums, products, quotients (denominator != 0), compositions continuous. IVT: f continuous on [a, b], u between f(a) and f(b) => f(c) = u for some c in (a, b) - sign change gives roots. EVT: continuous on closed bounded [a, b] attains max and min; open intervals or discontinuities break it (x on (0,1), 1/x blow-up)."
+    ],
+    "importantConcepts": [
+      "Epsilon-delta turns \"small change, small response\" into a quantified contract - and the sequence test turns continuity checks into sequence bookkeeping."
+    ],
+    "examples": [
+      "***The bisection engine*** - IVT + sign change is the root-finding theorem: bracket, halve, repeat - every numerical root-finder is IVT with a loop."
+    ],
+    "universalFacts": [
+      "Elevation maps are continuous: walking from 100 m to 200 m must cross every height between - no teleporting terrain, IVT on the trail."
+    ],
+    "importantStatements": [
+      "\"Continuity at a: for every eps there is delta with |x - a| < delta => |f(x) - f(a)| < eps; IVT and EVT hold on closed bounded intervals.\""
+    ],
+    "importantNotes": [
+      "No verified PYQ on this row exists in the bank; all items here are NEB-style practice."
+    ],
+    "examShortTricks": [
+      "Root existence: sign change + continuity = IVT. Discontinuity proof: one bad sequence. EVT counterexamples: open intervals or jumps."
+    ],
+    "examNotes": [
+      "State the theorem's hypotheses explicitly before applying - missing \"continuous on the closed interval\" is the classic lost mark."
+    ],
+    "formulas": [
+      "- ∀ε > 0 ∃δ > 0: |x − a| < δ ⟹ |f(x) − f(a)| < ε\n- IVT: f ∈ C[a,b], u ∈ [f(a), f(b)] ⟹ ∃c: f(c) = u\n- EVT: f ∈ C[a,b] ⟹ max and min attained\n- sequential: xₙ → a ⟹ f(xₙ) → f(a)"
+    ],
+    "practice": [
+      "Show x³ − 4x + 1 has a root in (0, 1) via the IVT.",
+      "Disprove continuity of 1/x at 0 with a sequence.",
+      "State the EVT and break it on (0, 1)."
+    ],
+    "practiceQuestions": [
+      "**NEB-style (3m): Show that the equation x³ − 4x + 1 = 0 has a root between 0 and 1.** — **Hypothesis check:** f(x) = x³ − 4x + 1 is a polynomial, hence **continuous on the closed interval [0, 1]** — the IVT's standing requirement. **Endpoint values:** f(0) = 0 − 0 + 1 = **1 > 0**; f(1) = 1 − 4 + 1 = **−2 < 0**. **Sign change:** 0 lies between f(1) = −2 and f(0) = 1. **Conclusion (IVT):** there exists c ∈ (0, 1) with f(c) = 0 — the equation has a root between 0 and 1. ∎ (Bisection would localise it: f(0.25) ≈ 0.016 > 0, f(0.26) ≈ −0.058 < 0 — the root is near 0.254, but existence needed only the two endpoint signs.)",
+      "**NEB-style (2m): Using sequences, prove that f(x) = 1/x is discontinuous at x = 0.** — **Sequential characterisation:** f is continuous at a iff every sequence xₙ → a (with xₙ in the domain) satisfies f(xₙ) → f(a); **one** counterexample sequence disproves continuity. **The sequence:** xₙ = 1/n → 0, and every xₙ ≠ 0 (so each is in the domain). **Its images:** f(xₙ) = 1/(1/n) = n → **∞** — the image sequence diverges to infinity, hence converges to no real number, and in particular cannot converge to f(0) (which does not even exist). **Conclusion:** f is **not continuous at 0** ∎. (Note the pattern: to disprove continuity, one escaping sequence is enough; to prove it, *all* sequences must cooperate — asymmetry worth remembering.)",
+      "**NEB-style (2m): State the Extreme Value Theorem and show it fails on the open interval (0, 1).** — **Theorem (EVT):** if f is continuous on a **closed and bounded** interval [a, b], then f attains an absolute maximum value and an absolute minimum value at points of [a, b]. **Counterexample on (0, 1):** take f(x) = x, continuous on the open interval (0, 1). For any x ∈ (0, 1), the value (x + 1)/2 ∈ (0, 1) satisfies f((x+1)/2) > f(x) — so no point achieves a maximum; similarly (x/2) beats every candidate for the minimum downward. The supremum 1 and infimum 0 exist as **bounds** but are **never attained**. **Moral:** closedness is exactly the hypothesis that converts \"least upper bound\" into \"maximum\" — drop it and EVT collapses.",
+      "**NEB-style (6m): Prove that f(x) = 3x + 1 is continuous at x = 2 using the epsilon–delta definition.** — **Target:** for every ε > 0, find δ > 0 with |x − 2| < δ ⟹ |f(x) − 5| < ε (note L = f(2) = 7? — compute: f(2) = 7, so target |f(x) − 7| < ε). **Compute the gap:** |f(x) − 7| = |3x + 1 − 7| = |3x − 6| = **3|x − 2|** — the gap is a constant multiple of the input distance. **Choose δ:** require 3|x − 2| < ε, i.e. |x − 2| < ε/3 ⟹ **δ = ε/3** works. **Verify:** if |x − 2| < δ = ε/3, then |f(x) − 7| = 3|x − 2| < 3(ε/3) = ε ✓ — for every ε, a δ exists ⟹ continuous at 2. **Deep point:** the proof's whole structure is visible in the gap computation — for linear functions the gap factors into (slope)·(input distance), so δ = ε/|slope| always; the ε–δ game is solved by expressing the output distance in terms of the input distance and reversing the inequality.",
+      "**NEB-style (6m): Prove that f(x) = x² is continuous at x = 2 using the epsilon–delta definition.** — **Target:** for every ε > 0, find δ > 0 with |x − 2| < δ ⟹ |x² − 4| < ε. **Factor the gap:** |x² − 4| = |x − 2||x + 2| — the |x + 2| factor is the complication (it depends on x). **Preliminary window:** first restrict |x − 2| < 1, so 1 < x < 3 ⟹ 3 < x + 2 < 5 ⟹ |x + 2| < 5. **Bound the gap inside the window:** |x² − 4| < 5|x − 2|. **Choose δ:** require 5|x − 2| < ε ⟹ δ = min(1, ε/5). **Verify:** if |x − 2| < δ, then |x + 2| < 5 (window holds) and |x² − 4| = |x−2||x+2| < 5·(ε/5) = ε ✓. **Deep point:** the **preliminary window trick** — cap δ by a constant first to bound the awkward factor, then shrink δ further for the ε demand — is the universal recipe for nonlinear gaps; δ = min(1, ε/5) encodes both constraints in one choice.",
+      "**NEB-style (5m): Using the formal definition's logic, show that f(x) = 1/x is continuous at x = 3, identifying the gap factor and the δ choice.** — **Target:** for every ε > 0, find δ > 0 with |x − 3| < δ ⟹ |1/x − 1/3| < ε. **Compute the gap:** |1/x − 1/3| = |(3 − x)/(3x)| = **|x − 3|/(3|x|)**. **Preliminary window:** restrict |x − 3| < 1 ⟹ 2 < x < 4 ⟹ |x| > 2 ⟹ 1/(3|x|) < 1/6. **Bound:** |1/x − 1/3| < (1/6)|x − 3|. **Choose δ = min(1, 6ε):** then |1/x − 1/3| < (1/6)(6ε) = ε ✓. **Deep points:** (1) the gap factored into (input distance) × (a bounded factor), reproducing the linear-function recipe once the window tamed 1/|x|; (2) the continuity holds **at x = 3 only because x ≠ 0 nearby** — the same function at 0 has no value and no continuity claim; the domain exclusion is what keeps the preliminary window's lower bound |x| > 2 possible.",
+      "**NEB-style (6m): For f(x) = x² for x ≤ 1, f(x) = ax + b for x > 1, find a and b so that f is continuous at 1, and justify via the three-part test.** — **Left side:** the first piece is a polynomial ⟹ LHL = 1² = **1**, and f(1) = 1 (≤ puts 1 in the first piece). **Right side:** RHL = lim_{x→1⁺} (ax + b) = **a + b** (polynomial ⟹ substitution). **Continuity demands:** RHL = LHL = f(1) ⟹ a + b = 1. **One equation, two unknowns:** continuity at this single joint constrains only the *sum* — e.g. a = 2, b = −1; or a = 0, b = 1 (flat right piece); or a = 3, b = −2. **Verify one choice (a = 2, b = −1):** RHL = 2 − 1 = 1 = LHL = f(1) ✓ — all three parts pass. **Deep point:** one joint imposes one equation; the family of continuous weldings is a line in (a, b)-space. Extra demands (differentiability at the joint, another joint's continuity) add equations — continuity conditions are always *linear constraints on the parameters*, which is why \"find the constants\" questions are systems of equations in disguise."
+    ]
+  },
+  "exercises": [
+    {
+      "id": "1",
+      "question": "State the ε–δ definition of continuity (in words).",
+      "steps": [
+        "For every tolerance ε > 0 around f(a)",
+        "There is a window δ > 0 around a",
+        "|x − a| < δ ⇒ |f(x) − f(a)| < ε"
+      ],
+      "answer": "Inputs within δ keep outputs within ε of f(a)."
+    },
+    {
+      "id": "2",
+      "question": "Prove f(x) = 2x + 1 is continuous at x = 1.",
+      "steps": [
+        "lim(x→1) (2x+1) = 3",
+        "f(1) = 3",
+        "Limit = value"
+      ],
+      "answer": "Continuous — limit 3 equals f(1) = 3."
+    },
+    {
+      "id": "3",
+      "question": "Find k making f(x) = {x², x ≤ 2; kx + 1, x > 2} continuous.",
+      "steps": [
+        "Match at the joint",
+        "4 = 2k + 1 → k = 3/2"
+      ],
+      "answer": "k = 3/2."
+    }
+  ],
+  "numericals": [
+    "Continuity of f(x) = (x²−4)/(x−2) at x = 2 after defining f(2) = 4: limit 4 = value → continuous now.",
+    "Piecewise with two unknowns: match both joints to get two equations — solve the small system."
+  ],
+  "mcqs": [
+    {
+      "question": "Continuity at a needs:",
+      "options": [
+        "Limit exists",
+        "f(a) exists",
+        "limit = f(a)",
+        "All three"
+      ],
+      "answer": "D",
+      "explanation": "The three-part definition."
+    },
+    {
+      "question": "Making a piecewise function continuous means:",
+      "options": [
+        "Matching slopes",
+        "Matching one-sided limits at joints",
+        "Equal values everywhere",
+        "Differentiability"
+      ],
+      "answer": "B",
+      "explanation": "LHL = RHL = shared value at each joint."
+    },
+    {
+      "question": "A function continuous on a closed interval [a,b]:",
+      "options": [
+        "May be unbounded",
+        "Attains max and min (Extreme Value Theorem)",
+        "Is constant",
+        "Is differentiable"
+      ],
+      "answer": "B",
+      "explanation": "EVT — bounded and achieves its extremes."
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "Limit approaching from left and right",
+      "imageUrl": null,
+      "searchQuery": "limit left right approach graph function continuity"
+    },
+    {
+      "caption": "Epsilon-delta definition of limit",
+      "imageUrl": null,
+      "searchQuery": "epsilon delta definition limit graph diagram"
+    },
+    {
+      "caption": "Discontinuity types (removable, jump, infinite)",
+      "imageUrl": null,
+      "searchQuery": "types discontinuity removable jump infinite graph"
+    },
+    {
+      "caption": "Continuity at a point graph",
+      "imageUrl": null,
+      "searchQuery": "continuous function graph point continuity diagram"
+    },
+    {
+      "caption": "Squeeze theorem illustration",
+      "imageUrl": null,
+      "searchQuery": "squeeze sandwich theorem limits graph"
+    },
+    {
+      "caption": "Trigonometric limit sin(x)/x",
+      "imageUrl": null,
+      "searchQuery": "sinx over x limit approaches 1 graph diagram"
+    },
+    {
+      "caption": "Infinite limits and asymptotes",
+      "imageUrl": null,
+      "searchQuery": "vertical horizontal asymptote limit infinity graph"
+    },
+    {
+      "caption": "Piecewise function graph",
+      "imageUrl": null,
+      "searchQuery": "piecewise function graph continuity discontinuity"
+    },
+    {
+      "caption": "One-sided limits graph",
+      "imageUrl": null,
+      "searchQuery": "one sided limit left right function graph diagram"
+    },
+    {
+      "caption": "L'Hôpital's rule application",
+      "imageUrl": null,
+      "searchQuery": "L Hopital rule 0/0 infinity form graph diagram"
+    },
+    {
+      "title": "Continuity at a Point — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Continuity at a Point  diagram",
+      "schematic": true,
+      "nodes": [
+        "Continuity at a Point",
+        "1. Topic Introduction — Continuity With Precision",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Continuity at a Point — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Continuity at a Point labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Precise continuity: for every eps > 0 there is delta > 0 with |x - a| < delta => |f(x) - f(a)| < eps. Sequential theorem: f continuous at a iff x_n -> a implies f(x_n) -> f(a); one escaping sequence disproves continuity. Closure theorems: sums, products, quotients (denominator != 0), compositions continuous. IVT: f continuous on [a, b], u between f(a) and f(b) => f(c) = u for some c in (a, b) - sign change gives roots. EVT: continuous on closed bounded [a, b] attains max and min; open intervals or discontinuities break it (x on (0,1), 1/x blow-up).",
+        "∀ε > 0 ∃δ > 0: |x − a| < δ ⟹ |f(x) − f(a)| < ε",
+        "IVT: f ∈ C[a,b], u ∈ [f(a), f(b)] ⟹ ∃c: f(c) = u"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "mathematics",
+    "unitId": "calculus",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "mathematics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Mathematics (), \"Continuity at a Point\" is a quantitative concept topic. It is an entry concept of this unit. It completes the unit's conceptual chain.",
+    "coreConcept": "Epsilon-delta turns \"small change, small response\" into a quantified contract - and the sequence test turns continuity checks into sequence bookkeeping.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: ."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Epsilon-delta turns \"small change, small response\" into a quantified contract - and the sequence test turns continuity checks into sequence bookkeeping."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Precise continuity: for every eps > 0 there is delta > 0 with |x - a| < delta => |f(x) - f(a)| < eps. Sequential theorem: f continuous at a iff x_n -> a implies f(x_n) -> f(a); one escaping sequence disproves continuity. Closure theorems: sums, products, quotients (denominator != 0), compositions continuous. IVT: f continuous on [a, b], u between f(a) and f(b) => f(c) = u for some c in (a, b) - sign change gives roots. EVT: continuous on closed bounded [a, b] attains max and min; open intervals or discontinuities break it (x on (0,1), 1/x blow-up). · Epsilon-delta turns \"small change, small response\" into a quantified contract - and the sequence test turns continuity checks into sequence bookkeeping."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "∀ε > 0 ∃δ > 0: |x − a| < δ ⟹ |f(x) − f(a)| < ε · IVT: f ∈ C[a,b], u ∈ [f(a), f(b)] ⟹ ∃c: f(c) = u · EVT: f ∈ C[a,b] ⟹ max and min attained · sequential: xₙ → a ⟹ f(xₙ) → f(a)"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Continuity With Precision → 2. Fundamental Concepts → 3. Scientific Definitions → 4. Detailed Explanation"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "The bisection engine - IVT + sign change is the root-finding theorem: bracket, halve, repeat - every numerical root-finder is IVT with a loop. · Show x³ − 4x + 1 has a root in (0, 1) via the IVT. · Disprove continuity of 1/x at 0 with a sequence."
+      },
+      {
+        "stage": "Exam link",
+        "content": "State the theorem's hypotheses explicitly before applying - missing \"continuous on the closed interval\" is the classic lost mark. · Root existence: sign change + continuity = IVT. Discontinuity proof: one bad sequence. EVT counterexamples: open intervals or jumps."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite:",
+      "Read the core definition: Epsilon-delta turns \"small change, small response\" into a quantified contract - and the sequence test turns continuity checks into sequence…",
+      "Study 1. Topic Introduction — Continuity With Precision",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Scientific Definitions",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "E…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Continuity With Precision",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "4. Detailed Explanation"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "I…",
+        "EV…",
+        "seq…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "S…",
+        "Di…",
+        "Sta…"
+      ],
+      "commonErrors": [
+        "…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "**N…"
+      ],
+      "examFocus": [
+        "…",
+        "R…"
+      ]
+    },
+    "summary": "**Formal continuity** quantifies the pen test: for every ε > 0 there is δ > 0 with **|x − a| < δ ⟹ |f(x) − f(a)| < ε** — a stability contract with numbers. The **sequential characterisation** (xₙ → a ⟹ f(xₙ) → f(a)) turns checks into bookkeeping and gives the fastest refutations: one escaping sequence (1/n for 1/x at 0) kills continuity. **Closure theorems** — sums, products, quotients, compositions — build continuous expressions from continuous parts. The interval theorems need **closed + bounded + continuous**: the **IVT** guarantees every intermediate value (sign change ⟹ root — the bisection engine; x³ − 4x + 1 crosses zero in (0, 1)), and the **EVT** guarantees attained max and min (f(x) = x on (0, 1) reaches neither 0 nor 1 — openness breaks it). Precision, sequences, closure, IVT, EVT: continuity's full formal wardrobe."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB-style (3m): Show that the equation x³ − 4x + 1 = 0 has a root between 0 and 1.** — **Hypothesis check:** f(x) = x³ − 4x + 1 is a polynomial, hence **continuous on the closed interval [0, 1]** — the IVT's standing requirement. **Endpoint values:** f(0) = 0 − 0 + 1 = **1 > 0**; f(1) = 1 − 4 + 1 = **−2 < 0**. **Sign change:** 0 lies between f(1) = −2 and f(0) = 1. **Conclusion (IVT):** there exists c ∈ (0, 1) with f(c) = 0 — the equation has a root between 0 and 1. ∎ (Bisection would localise it: f(0.25) ≈ 0.016 > 0, f(0.26) ≈ −0.058 < 0 — the root is near 0.254, but existence needed only the two endpoint signs.)",
+      "**NEB-style (2m): Using sequences, prove that f(x) = 1/x is discontinuous at x = 0.** — **Sequential characterisation:** f is continuous at a iff every sequence xₙ → a (with xₙ in the domain) satisfies f(xₙ) → f(a); **one** counterexample sequence disproves continuity. **The sequence:** xₙ = 1/n → 0, and every xₙ ≠ 0 (so each is in the domain). **Its images:** f(xₙ) = 1/(1/n) = n → **∞** — the image sequence diverges to infinity, hence converges to no real number, and in particular cannot converge to f(0) (which does not even exist). **Conclusion:** f is **not continuous at 0** ∎. (Note the pattern: to disprove continuity, one escaping sequence is enough; to prove it, *all* sequences must cooperate — asymmetry worth remembering.)",
+      "**NEB-style (2m): State the Extreme Value Theorem and show it fails on the open interval (0, 1).** — **Theorem (EVT):** if f is continuous on a **closed and bounded** interval [a, b], then f attains an absolute maximum value and an absolute minimum value at points of [a, b]. **Counterexample on (0, 1):** take f(x) = x, continuous on the open interval (0, 1). For any x ∈ (0, 1), the value (x + 1)/2 ∈ (0, 1) satisfies f((x+1)/2) > f(x) — so no point achieves a maximum; similarly (x/2) beats every candidate for the minimum downward. The supremum 1 and infimum 0 exist as **bounds** but are **never attained**. **Moral:** closedness is exactly the hypothesis that converts \"least upper bound\" into \"maximum\" — drop it and EVT collapses.",
+      "**NEB-style (6m): Prove that f(x) = 3x + 1 is continuous at x = 2 using the epsilon–delta definition.** — **Target:** for every ε > 0, find δ > 0 with |x − 2| < δ ⟹ |f(x) − 5| < ε (note L = f(2) = 7? — compute: f(2) = 7, so target |f(x) − 7| < ε). **Compute the gap:** |f(x) − 7| = |3x + 1 − 7| = |3x − 6| = **3|x − 2|** — the gap is a constant multiple of the input distance. **Choose δ:** require 3|x − 2| < ε, i.e. |x − 2| < ε/3 ⟹ **δ = ε/3** works. **Verify:** if |x − 2| < δ = ε/3, then |f(x) − 7| = 3|x − 2| < 3(ε/3) = ε ✓ — for every ε, a δ exists ⟹ continuous at 2. **Deep point:** the proof's whole structure is visible in the gap computation — for linear functions the gap factors into (slope)·(input distance), so δ = ε/|slope| always; the ε–δ game is solved by expressing the output distance in terms of the input distance and reversing the inequality.",
+      "**NEB-style (6m): Prove that f(x) = x² is continuous at x = 2 using the epsilon–delta definition.** — **Target:** for every ε > 0, find δ > 0 with |x − 2| < δ ⟹ |x² − 4| < ε. **Factor the gap:** |x² − 4| = |x − 2||x + 2| — the |x + 2| factor is the complication (it depends on x). **Preliminary window:** first restrict |x − 2| < 1, so 1 < x < 3 ⟹ 3 < x + 2 < 5 ⟹ |x + 2| < 5. **Bound the gap inside the window:** |x² − 4| < 5|x − 2|. **Choose δ:** require 5|x − 2| < ε ⟹ δ = min(1, ε/5). **Verify:** if |x − 2| < δ, then |x + 2| < 5 (window holds) and |x² − 4| = |x−2||x+2| < 5·(ε/5) = ε ✓. **Deep point:** the **preliminary window trick** — cap δ by a constant first to bound the awkward factor, then shrink δ further for the ε demand — is the universal recipe for nonlinear gaps; δ = min(1, ε/5) encodes both constraints in one choice."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Continuity at a Point\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Continuity at a Point — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Precise continuity: for every eps > 0 there is delta > 0 with |x - a| < delta => |f(x) - f(a)| < eps. Sequential theorem: f continuous at a iff x_n -> a implies f(x_n) -> f(a); one escaping sequence disproves continuity.…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "∀ε > 0 ∃δ > 0: |x − a| < δ ⟹ |f(x) − f(a)| < ε",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "IVT: f ∈ C[a,b], u ∈ [f(a), f(b)] ⟹ ∃c: f(c) = u",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "EVT: f ∈ C[a,b] ⟹ max and min attained",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Epsilon-delta turns \"small change, small response\" into a quantified contract - and the sequence test turns continuity checks into sequence bookkeeping.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "❌ Continuity means the limit exists. ✅ It means limit = f(a) AND both exist",
+          "the value condition is the third leg."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "∀ε > 0 ∃δ > 0: |x − a| < δ ⟹ |f(x) − f(a)| < ε",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "IVT: f ∈ C[a,b], u ∈ [f(a), f(b)] ⟹ ∃c: f(c) = u",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "EVT: f ∈ C[a,b] ⟹ max and min attained",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Root existence: sign change + continuity = IVT. Discontinuity proof: one bad sequence. EVT counterexamples: open intervals or jumps.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Continuity at a needs:",
+          "D",
+          "The three-part definition."
+        ],
+        [
+          "Q2",
+          "Making a piecewise function continuous means:",
+          "B",
+          "LHL = RHL = shared value at each joint."
+        ],
+        [
+          "Q3",
+          "A function continuous on a closed interval [a,b]:",
+          "B",
+          "EVT — bounded and achieves its extremes."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Function and tangent slope",
+      "type": "line-graph",
+      "xAxis": "x",
+      "yAxis": "f(x) and f'(x)",
+      "relation": "Derivative at a point equals slope of tangent to f(x)",
+      "shapeDescription": "Tangent line touches curve at one point; slope changes with x",
+      "examUse": "Interpret max/min and monotonicity in 8-mark LAQ",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Continuity at a Point — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Continuity at a Point  diagram",
+      "schematic": true,
+      "nodes": [
+        "Continuity at a Point",
+        "1. Topic Introduction — Continuity With Precision",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Continuity at a Point — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Continuity at a Point labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Precise continuity: for every eps > 0 there is delta > 0 with |x - a| < delta => |f(x) - f(a)| < eps. Sequential theorem: f continuous at a iff x_n -> a implies f(x_n) -> f(a); one escaping sequence disproves continuity. Closure theorems: sums, products, quotients (denominator != 0), compositions continuous. IVT: f continuous on [a, b], u between f(a) and f(b) => f(c) = u for some c in (a, b) - sign change gives roots. EVT: continuous on closed bounded [a, b] attains max and min; open intervals or discontinuities break it (x on (0,1), 1/x blow-up).",
+        "∀ε > 0 ∃δ > 0: |x − a| < δ ⟹ |f(x) − f(a)| < ε",
+        "IVT: f ∈ C[a,b], u ∈ [f(a), f(b)] ⟹ ∃c: f(c) = u"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Continuity at a Point",
+    "classification": "Syllabus topic",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "**Formal continuity** quantifies the pen test: for every ε > 0 there is δ > 0 with **|x − a| < δ ⟹ |f(x) − f(a)| < ε** — a stability contract with numbers. The **sequential characterisation** (xₙ → a ⟹ f(xₙ) → f(a)) turns checks into bookkeeping and gives the fastest refutations: one escaping sequence (1/n for 1/x at 0) kills continuity. **Closure theorems** — sums, products, quotients, compositions — build continuous expressions from continuous parts. The interval theorems need **closed + bounded + continuous**: the **IVT** guarantees every intermediate value (sign change ⟹ root — the bisection engine; x³ − 4x + 1 crosses zero in (0, 1)), and the **EVT** guarantees attained max and min (f(x) = x on (0, 1) reaches neither 0 nor 1 — openness breaks it). Precision, sequences, closure, IVT, EVT: continuity's full formal wardrobe.",
+          "Epsilon-delta turns \"small change, small response\" into a quantified contract - and the sequence test turns continuity checks into sequence bookkeeping.",
+          "Precise continuity: for every eps > 0 there is delta > 0 with |x - a| < delta => |f(x) - f(a)| < eps. Sequential theorem: f continuous at a iff x_n -> a implies f(x_n) -> f(a); one escaping sequence disproves continuity. Closure theorems: sums, products, quotients (denominator != 0), compositions continuous. IVT: f continuous on [a, b], u between f(a) and f(b) => f(c) = u for some c in (a, b) - sign change gives roots. EVT: continuous on closed bounded [a, b] attains max and min; open intervals or discontinuities break it (x on (0,1), 1/x blow-up)."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Continuity With Precision",
+          "2. Fundamental Concepts",
+          "3. Scientific Definitions",
+          "4. Detailed Explanation",
+          "\"Continuity at a: for every eps there is delta with |x - a| < delta => |f(x) - f(a)| < eps; IVT and EVT hold on closed bounded intervals.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "∀ε > 0 ∃δ > 0: |x − a| < δ ⟹ |f(x) − f(a)| < ε",
+          "IVT: f ∈ C[a,b], u ∈ [f(a), f(b)] ⟹ ∃c: f(c) = u",
+          "EVT: f ∈ C[a,b] ⟹ max and min attained",
+          "sequential: xₙ → a ⟹ f(xₙ) → f(a)"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***The bisection engine*** - IVT + sign change is the root-finding theorem: bracket, halve, repeat - every numerical root-finder is IVT with a loop."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ Continuity means the limit exists. ✅ It means limit = f(a) AND both exist — the value condition is the third leg."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Root existence: sign change + continuity = IVT. Discontinuity proof: one bad sequence. EVT counterexamples: open intervals or jumps.",
+          "State the theorem's hypotheses explicitly before applying - missing \"continuous on the closed interval\" is the classic lost mark."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "**NEB-style (3m): Show that the equation x³ − 4x + 1 = 0 has a root between 0 and 1.** — **Hypothesis check:** f(x) = x³ − 4x + 1 is a polynomial, hence **continuous on the closed interval [0, 1]** — the IVT's standing requirement. **Endpoint values:** f(0) = 0 − 0 + 1 = **1 > 0**; f(1) = 1 − 4 + 1 = **−2 < 0**. **Sign change:** 0 lies between f(1) = −2 and f(0) = 1. **Conclusion (IVT):** there exists c ∈ (0, 1) with f(c) = 0 — the equation has a root between 0 and 1. ∎ (Bisection would localise it: f(0.25) ≈ 0.016 > 0, f(0.26) ≈ −0.058 < 0 — the root is near 0.254, but existence needed only the two endpoint signs.)",
+          "**NEB-style (2m): Using sequences, prove that f(x) = 1/x is discontinuous at x = 0.** — **Sequential characterisation:** f is continuous at a iff every sequence xₙ → a (with xₙ in the domain) satisfies f(xₙ) → f(a); **one** counterexample sequence disproves continuity. **The sequence:** xₙ = 1/n → 0, and every xₙ ≠ 0 (so each is in the domain). **Its images:** f(xₙ) = 1/(1/n) = n → **∞** — the image sequence diverges to infinity, hence converges to no real number, and in particular cannot converge to f(0) (which does not even exist). **Conclusion:** f is **not continuous at 0** ∎. (Note the pattern: to disprove continuity, one escaping sequence is enough; to prove it, *all* sequences must cooperate — asymmetry worth remembering.)"
+        ]
+      }
+    ]
+  }
+}

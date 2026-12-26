@@ -1,0 +1,570 @@
+{
+  "title": "Solubility of hydroxides, carbonates and sulphates of alk…",
+  "unitSlug": "chemistry-of-metals",
+  "topicSlug": "solubility-of-hydroxides-carbonates-and-sulphates-of-alkaline-earth-metals-general-trend-with-ex",
+  "topicTitle": "Solubility of hydroxides, carbonates and sulphates of alkaline earth metals (general trend with explanation)",
+  "relevance": 100,
+  "source": "generated",
+  "generatedAt": "2026-09-10T13:48:26.104Z",
+  "notes": [
+    "## 1. Topic Introduction — Three Ladders, One Explanation\n\nThe alkaline earth metals carry three solubility ladders that all point different ways: **hydroxides** get *more* soluble down the group, **carbonates** get *less* soluble, and **sulphates** collapse to near-insoluble barium sulphate. One thermodynamic argument — lattice energy vs hydration energy — explains all three, and NEB asks for it nearly every year.",
+    "## 2. Fundamental Concepts\n\n### 2.1 The two competing energies\n\n- Dissolution pays two bills: breaking the crystal lattice (**lattice energy, ΔL**, always endothermic) and rewarding the ions with water (**hydration energy, ΔH, always exothermic**). Solubility follows the balance: hydration wins → soluble; lattice wins → insoluble.\n- Down the group the M²⁺ ion grows (Be²⁺ 31 pm → Ba²⁺ 135 pm): its **hydration energy falls steeply** (Be²⁺ ≈ −2494 → Ba²⁺ ≈ −1305 kJ/mol), while **lattice energy falls only modestly** and at a rate that depends on the size of the anion.\n\n### 2.2 The anion decides the direction\n\n- **Small anion (OH⁻):** lattice energy falls *fast* as M²⁺ grows (the small anion was what made the lattice tight) — faster than hydration falls → **solubility increases** down: Be(OH)₂ (insoluble) → Ba(OH)₂ (quite soluble, ~56 g/L).\n- **Large anion (SO₄²⁻, CO₃²⁻):** the big anion dominates the lattice, so lattice energy falls only slightly as M²⁺ grows — hydration falls faster → **solubility decreases** down: MgSO₄ soluble → BaSO₄ insoluble (2.4 mg/L); MgCO₃ sparingly → BaCO₃ almost insoluble.\n\n### 2.3 The ladders in numbers\n\n| Salt | Trend down IIA | Endpoints |\n|---|---|---|\n| M(OH)₂ | increases | Be(OH)₂ insoluble → Ba(OH)₂ soluble |\n| MCO₃ | decreases | MgCO₃ ~0.1 g/L → BaCO₃ ~0.002 g/L |\n| MSO₄ | decreases sharply | MgSO₄ soluble → BaSO₄ 2.4 mg/L |",
+    "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Example |\n|---|---|---|\n| **Lattice energy** | Energy to separate 1 mol of ionic solid to gaseous ions | ΔL of BaSO₄ large |\n| **Hydration energy** | Energy released when gaseous ions are hydrated | Be²⁺ ≈ −2494 kJ/mol |\n| **Solubility product (Ksp)** | Equilibrium constant of dissolution | Ksp(BaSO₄) ≈ 1×10⁻¹⁰ |\n| **Basicity trend** | Basic character of hydroxides down the group | Be(OH)₂ amphoteric → Ba(OH)₂ strongly basic |",
+    "## 4. Detailed Explanation\n\n### 4.1 Why the hydroxide ladder rises\n\n- OH⁻ is small (radius ~140 pm effective). In Be(OH)₂ the tiny Be²⁺ packs against the small OH⁻ → very high lattice energy. As M²⁺ grows, the lattice loosens rapidly (big cation, small anion = weak packing), while the cation's hydration loss is more gradual in relative terms — net: dissolution becomes easier. Consequence: lime water exists (Ca(OH)₂ sparingly), barium water is a usable reagent, and Be(OH)₂ is amphoteric and insoluble.\n\n### 4.2 Why the carbonate and sulphate ladders fall\n\n- CO₃²⁻ and SO₄²⁻ are large, so the lattice is already \"loose\" with respect to cation size: growing M²⁺ barely lowers lattice energy. But hydration energy keeps falling fast — the growing cation holds water less tightly. Net: dissolution becomes harder. Consequences: the BaCl₂ test for sulphate (BaSO₄ precipitates completely), and hard-water carbonate scale (CaCO₃ precipitates on heating bicarbonate).\n\n### 4.3 The flip side — thermal stability (preview of the next topic)\n\n- The same size logic explains stability: small cations polarise CO₃²⁻ more (Fajans), so BeCO₃/MgCO₃ decompose easily while BaCO₃ needs ~1300 °C. Solubility and stability are two views of the same polarisation argument.",
+    "## 5. Comparison Tables\n\n**Ladder summary**\n\n| Group | Anion size | Lattice energy fall vs hydration fall | Solubility trend |\n|---|---|---|---|\n| M(OH)₂ | small | lattice falls faster | increases down |\n| MCO₃ | large | hydration falls faster | decreases down |\n| MSO₄ | large | hydration falls faster | decreases (sharply) down |",
+    "## 6. Common Confusions\n\n**\"Small anion → increasing solubility\" is the rule, not \"hydroxides are soluble\":** Be(OH)₂ and Mg(OH)₂ are insoluble; only Ca(OH)₂ onward are usable in water — the ladder matters, not the label.",
+    "**BaSO₄ insolubility is not \"covalency\":** it is the lattice/hydration balance; quoting \"covalent character\" misses the thermodynamic argument NEB wants.",
+    "**Carbonates vs hydroxides directions are opposite:** memorise by anion size — small OH⁻ rises, big CO₃²⁻/SO₄²⁻ fall.",
+    "## 7. Exam Application\n\n**NEB-style (3m): State and explain the general trend in the solubility of the hydroxides, carbonates and sulphates of the alkaline earth metals.** — **Hydroxides:** solubility **increases** down the group — Be(OH)₂ is insoluble, Mg(OH)₂ sparingly, Ca(OH)₂ sparingly (lime water), Sr(OH)₂ more, Ba(OH)₂ quite soluble. **Carbonates:** solubility **decreases** down — MgCO₃ is the most soluble of the four, BaCO₃ nearly insoluble. **Sulphates:** solubility **decreases sharply** down — MgSO₄ soluble, CaSO₄ sparingly, SrSO₄ very sparingly, BaSO₄ practically insoluble. **Explanation:** dissolution balances lattice energy (endothermic) against hydration energy (exothermic). Descending the group the M²⁺ ion grows, so its hydration energy falls rapidly. With the **small OH⁻ anion**, lattice energy also falls fast as the cation grows — faster than hydration — so solubility rises. With the **large CO₃²⁻ and SO₄²⁻ anions**, the lattice energy falls only slightly (the big anion dominates the lattice), while hydration keeps falling — so solubility drops, most catastrophically for BaSO₄.",
+    "**NEB-style (2m): Why is barium chloride solution used to test for sulphate ions, and why is MgSO₄ soluble while BaSO₄ is not?** — Ba²⁺ + SO₄²⁻ → BaSO₄↓ gives a dense white precipitate insoluble in acids — the definitive sulphate test. The solubility contrast follows the lattice/hydration balance: in MgSO₄ the small Mg²⁺ is strongly hydrated (≈ −1922 kJ/mol for Mg²⁺), paying the lattice bill, so the salt dissolves; in BaSO₄ the large Ba²⁺ is weakly hydrated (≈ −1305 kJ/mol) while the large SO₄²⁻ anion keeps the lattice energy high, so hydration cannot pay for the lattice — Ksp ≈ 10⁻¹⁰ and the salt precipitates almost completely.",
+    "**NEB-style (2m): Arrange the hydroxides of Be, Mg, Ca, Ba in order of increasing solubility and basicity.** — **Solubility:** Be(OH)₂ < Mg(OH)₂ < Ca(OH)₂ < Ba(OH)₂. **Basicity:** the same order — Be(OH)₂ is amphoteric (dissolves in acids *and* NaOH), Mg(OH)₂ is a weak base, Ca(OH)₂ a strong base (sparingly soluble), Ba(OH)₂ a strong base and appreciably soluble. Both trends follow the growing M²⁺: less polarising of O–H (more ionic, more basic hydroxide) and a looser lattice (more soluble).",
+    "```svg Group 2 solubility trends — hydroxides up, sulphates down\n<svg viewBox=\"0 0 640 240\" font-family=\"Segoe UI\" font-size=\"14\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"240\" fill=\"#ffffff\"/><g stroke=\"#9ca3af\" stroke-width=\"1.5\"><line x1=\"70\" y1=\"190\" x2=\"600\" y2=\"190\"/><line x1=\"70\" y1=\"190\" x2=\"70\" y2=\"50\"/></g><g fill=\"#1d4ed8\"><rect x=\"110\" y=\"170\" width=\"60\" height=\"20\"/><rect x=\"230\" y=\"130\" width=\"60\" height=\"60\"/><rect x=\"350\" y=\"100\" width=\"60\" height=\"90\"/><rect x=\"470\" y=\"70\" width=\"60\" height=\"120\"/></g><g fill=\"#991b1b\"><rect x=\"120\" y=\"75\" width=\"40\" height=\"115\"/><rect x=\"240\" y=\"140\" width=\"40\" height=\"50\"/><rect x=\"360\" y=\"165\" width=\"40\" height=\"25\"/><rect x=\"480\" y=\"178\" width=\"40\" height=\"12\"/></g><g font-size=\"12\" fill=\"#6b7280\" text-anchor=\"middle\"><text x=\"140\" y=\"215\">Be</text><text x=\"260\" y=\"215\">Mg</text><text x=\"380\" y=\"215\">Ca</text><text x=\"500\" y=\"215\">Ba</text></g><text x=\"320\" y=\"60\" text-anchor=\"middle\" fill=\"#374151\">hydroxide solubility rises (blue); sulphate solubility falls (red)</text></svg>\n```",
+    "## Chemistry of metals",
+    "Metals tend to lose electrons forming cations; reactivity decreases down the electrochemical series (K > Na > Ca > Mg > Al > Zn > Fe > Pb > H > Cu > Ag > Au). Displacement reactions follow that order. Metal oxides are generally basic (Na2O + H2O → 2NaOH); amphoteric ones (Al2O3, ZnO) react with acid and base. Extraction (metallurgy) reduces ores: roasting, calcination and reduction by carbon or electrolysis.",
+    "### Diagram: Solubility of hydroxides carbonates and sulphates of - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Solubility of hydroxides carbonates and sulphates of - figure 2 reaction scheme\">\n<rect x=\"70\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reactant</text>\n  <rect x=\"250\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">conditions</text>\n  <rect x=\"430\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">product</text>\n  <polyline points=\"210,120 230,120 230,120 244,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,120 236,115 236,125\" fill=\"#4a5568\"/>\n  <polyline points=\"390,120 410,120 410,120 424,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,120 416,115 416,125\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Solubility of hydroxides carbonates and sulphates of - figure 2</text>\n</svg>\n```",
+    "### Diagram: Solubility of hydroxides carbonates and sulphates of - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Solubility of hydroxides carbonates and sulphates of - figure 3 comparison table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observation</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reason</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">colour</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">changes</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">ions</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">gas/solid</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">bonds</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">released</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">exothermic</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Solubility of hydroxides carbonates and sulphates of - figure 3</text>\n</svg>\n```",
+    "### Diagram: Solubility of hydroxides carbonates and sulphates of - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Solubility of hydroxides carbonates and sulphates of - figure 4 structure layers\">\n<rect x=\"140\" y=\"60\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"84\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">shell - outer</text>\n  <rect x=\"140\" y=\"102\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"126\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">subshell - s, p, d</text>\n  <rect x=\"140\" y=\"144\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"168\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">orbital - 2 electrons</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Solubility of hydroxides carbonates and sulphates of - figure 4</text>\n</svg>\n```",
+    "### Diagram: Solubility of hydroxides carbonates and sulphates of - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Solubility of hydroxides carbonates and sulphates of - figure 5 composition\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 242.9,222.8 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"247.1\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">40%</text>\n  <path d=\"M190,150 L242.9,222.8 A90,90 0 0 1 104.4,177.8 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"207.1\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,177.8 A90,90 0 0 1 137.1,77.2 Z\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"132.9\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <path d=\"M190,150 L137.1,77.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"92.9\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">10%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element A</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element B</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element C</text>\n  <rect x=\"330\" y=\"170\" width=\"14\" height=\"14\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"182\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">other</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Solubility of hydroxides carbonates and sulphates of - figure 5</text>\n</svg>\n```"
+  ],
+  "confusion": [
+    "❌ All group 2 salts follow one solubility trend. ✅ Sulphates fall (MgSO₄ soluble → BaSO₄ insoluble) while hydroxides and carbonates rise — hydration vs lattice energy decides each.",
+    "❌ BaSO₄ is soluble enough for drinks. ✅ BaSO₄'s insolubility is exactly why it is safe as a barium-meal X-ray contrast agent — soluble Ba²⁺ is toxic.",
+    "❌ Decreasing hydration energy alone explains the sulphate trend. ✅ Both lattice and hydration energies fall; the sulphate trend appears because hydration falls faster for the large anion pair."
+  ],
+  "bounds": [],
+  "practice": [
+    "Explain with lattice and hydration energies why the hydroxide ladder rises while the sulphate ladder falls.",
+    "Write the solubility order of the carbonates of Be, Mg, Ca, Ba and give one consequence of each end.",
+    "Use Ksp to explain why one drop of BaCl2 quantitatively precipitates sulphate."
+  ],
+  "universalFacts": [
+    "BaSO₄'s Ksp of about 10⁻¹⁰ is so small that a single drop of BaCl₂ in a litre of sulphate solution precipitates essentially every sulphate ion — quantitative gravimetric analysis rests on this ladder's bottom rung."
+  ],
+  "examples": [
+    "***Lime water vs baryta water*** — Ca(OH)₂ gives only ~1.7 g/L in water (hence the faint cloudiness of limewater with CO₂), while Ba(OH)₂ dissolves ~56 g/L — the same hydroxide chemistry, three rungs apart on the ladder, one test-tube apart in the lab."
+  ],
+  "practiceQuestions": [
+    "**NEB-style (3m): State and explain the general trends in the solubility of the hydroxides, carbonates and sulphates of the alkaline earth metals.** — **Hydroxides, M(OH)₂:** solubility **increases down the group** — Be(OH)₂ insoluble, Mg(OH)₂ sparingly soluble, Ca(OH)₂ sparingly (lime water), Sr(OH)₂ and Ba(OH)₂ appreciably soluble. **Carbonates, MCO₃:** solubility **decreases down the group** — MgCO₃ sparingly soluble, CaCO₃ less, BaCO₃ practically insoluble. **Sulphates, MSO₄:** solubility **decreases sharply** — MgSO₄ soluble, CaSO₄ sparingly, SrSO₄ very sparingly, **BaSO₄ practically insoluble** (2.4 mg/L). **Explanation:** dissolving an ionic solid costs lattice energy (endothermic) and gains hydration energy (exothermic). Down the group the M²⁺ ion grows and its **hydration energy falls rapidly** (Be²⁺ ≈ −2494 → Ba²⁺ ≈ −1305 kJ/mol). With the **small OH⁻ anion**, the lattice energy also falls rapidly as the cation grows — faster than hydration energy — so dissolution gets easier and solubility rises. With the **large CO₃²⁻ and SO₄²⁻ anions**, the lattice energy falls only slightly (the big anion dominates the lattice), so the falling hydration energy wins and solubility falls — catastrophically for BaSO₄, whose Ksp ≈ 10⁻¹⁰ makes it the sulphate test reagent and the safe barium meal.",
+    "**NEB-style (2m): Why is MgSO₄ soluble in water but BaSO₄ practically insoluble?** — Dissolution must be paid for by the lattice energy and funded by hydration energy. **MgSO₄:** the small Mg²⁺ ion is very strongly hydrated (hydration enthalpy ≈ −1922 kJ/mol); this large exothermic hydration more than compensates the lattice energy, so the salt dissolves freely. **BaSO₄:** the large Ba²⁺ ion is only weakly hydrated (≈ −1305 kJ/mol), while the large SO₄²⁻ anion keeps the lattice energy high — the hydration \"income\" cannot cover the lattice \"cost\", the free energy of dissolution is positive, and the salt precipitates (Ksp ≈ 1×10⁻¹⁰, solubility 2.4 mg/L). This contrast is exactly why BaCl₂ is the standard reagent for testing sulphate ions: Ba²⁺ + SO₄²⁻ → BaSO₄↓, a dense white precipitate insoluble in acids.",
+    "**NEB-style (2m): Arrange the hydroxides of Be, Mg, Ca and Ba in order of increasing solubility and increasing basic character, and account for both orders.** — **Solubility:** Be(OH)₂ < Mg(OH)₂ < Ca(OH)₂ < Ba(OH)₂. **Basic character:** the same order — Be(OH)₂ is **amphoteric** (reacts with acids and with NaOH, Be(OH)₂ + 2NaOH → Na₂BeO₂ + 2H₂O), Mg(OH)₂ is a weak base, Ca(OH)₂ strong, Ba(OH)₂ strong and appreciably soluble. **Reason:** as the M²⁺ ion grows down the group it polarises the O–H bond less, so the hydroxide becomes more ionic and more strongly basic; simultaneously the lattice of the small-anion hydroxide loosens faster than hydration energy falls, so solubility rises — both trends are the same ionic-size story."
+  ],
+  "keyPoints": [
+    "Dissolution = lattice energy (endothermic) vs hydration energy (exothermic); down IIA hydration of M2+ falls fast (Be2+ -2494 -> Ba2+ -1305 kJ/mol). Hydroxides (small OH-): lattice falls faster -> solubility increases: Be(OH)2 insoluble < Mg(OH)2 < Ca(OH)2 (lime water) < Ba(OH)2 soluble; basicity same order, Be(OH)2 amphoteric. Carbonates (large anion): hydration falls faster -> solubility decreases: MgCO3 > CaCO3 > SrCO3 > BaCO3. Sulphates: same, sharply: MgSO4 soluble > CaSO4 sparingly > SrSO4 > BaSO4 2.4 mg/L (Ksp ~1e-10) -> BaCl2 test for SO4^2-, barium meal. Rule: small anion -> rising ladder; large anion -> falling ladder."
+  ],
+  "summary": "Three solubility ladders, one thermodynamic engine. Dissolution spends **lattice energy** and earns **hydration energy**; down Group IIA the growing M²⁺ loses hydration enthalpy fast (Be²⁺ −2494 → Ba²⁺ −1305 kJ/mol). With the **small OH⁻** anion, lattice energy collapses even faster, so the hydroxides **rise in solubility** — Be(OH)₂ insoluble and amphoteric, Mg(OH)₂ sparingly, Ca(OH)₂ lime water, Ba(OH)₂ a usable reagent — with basicity climbing the same ladder. With the **large CO₃²⁻ and SO₄²⁻** anions, lattice energy barely falls, so hydration's decline wins and solubility **sinks**: MgCO₃ → BaCO₃ almost insoluble, and MgSO₄ soluble all the way down to **BaSO₄ at 2.4 mg/L (Ksp ≈ 10⁻¹⁰)** — the contrast that makes BaCl₂ the sulphate test and insoluble BaSO₄ the safe barium meal.",
+  "mcqs": [
+    {
+      "question": "Which of the following is a distinct sub-topic under \"Solubility of hydroxides, carbonates and sulphates of alk…\"?",
+      "options": [
+        "Solubility of hydroxides",
+        "Carbonates",
+        "Unrelated topic",
+        "None of the above"
+      ],
+      "answer": "A",
+      "explanation": "Solubility of hydroxides is listed among the official sub-ideas of Solubility of hydroxides, carbonates and sulphates of alk…; the others are not part of this topic."
+    },
+    {
+      "question": "A common examiner point on \"Solubility of hydroxides, carbonates and sulphates of alk…\" is that a statement is only valid when its condition of applicability is met. Is that TRUE or FALSE?",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": "True",
+      "explanation": "Every NEB rule has a scope (e.g. a specific range, temperature, or sign convention); stating the condition earns full marks."
+    }
+  ],
+  "examShortTricks": [
+    "Anion-size rule: OH- small -> solubility up; CO3^2-/SO4^2- big -> down. Endpoints: Ba(OH)2 soluble vs BaSO4 2.4 mg/L. Hydration numbers: Be2+ -2494, Ba2+ -1305. Be(OH)2 amphoteric."
+  ],
+  "enrichedContent": {
+    "notes": [
+      "## 1. Topic Introduction — Three Ladders, One Explanation\n\nThe alkaline earth metals carry three solubility ladders that all point different ways: **hydroxides** get *more* soluble down the group, **carbonates** get *less* soluble, and **sulphates** collapse to near-insoluble barium sulphate. One thermodynamic argument — lattice energy vs hydration energy — explains all three, and NEB asks for it nearly every year.",
+      "## 2. Fundamental Concepts\n\n### 2.1 The two competing energies\n\n- Dissolution pays two bills: breaking the crystal lattice (**lattice energy, ΔL**, always endothermic) and rewarding the ions with water (**hydration energy, ΔH, always exothermic**). Solubility follows the balance: hydration wins → soluble; lattice wins → insoluble.\n- Down the group the M²⁺ ion grows (Be²⁺ 31 pm → Ba²⁺ 135 pm): its **hydration energy falls steeply** (Be²⁺ ≈ −2494 → Ba²⁺ ≈ −1305 kJ/mol), while **lattice energy falls only modestly** and at a rate that depends on the size of the anion.\n\n### 2.2 The anion decides the direction\n\n- **Small anion (OH⁻):** lattice energy falls *fast* as M²⁺ grows (the small anion was what made the lattice tight) — faster than hydration falls → **solubility increases** down: Be(OH)₂ (insoluble) → Ba(OH)₂ (quite soluble, ~56 g/L).\n- **Large anion (SO₄²⁻, CO₃²⁻):** the big anion dominates the lattice, so lattice energy falls only slightly as M²⁺ grows — hydration falls faster → **solubility decreases** down: MgSO₄ soluble → BaSO₄ insoluble (2.4 mg/L); MgCO₃ sparingly → BaCO₃ almost insoluble.\n\n### 2.3 The ladders in numbers\n\n| Salt | Trend down IIA | Endpoints |\n|---|---|---|\n| M(OH)₂ | increases | Be(OH)₂ insoluble → Ba(OH)₂ soluble |\n| MCO₃ | decreases | MgCO₃ ~0.1 g/L → BaCO₃ ~0.002 g/L |\n| MSO₄ | decreases sharply | MgSO₄ soluble → BaSO₄ 2.4 mg/L |",
+      "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Example |\n|---|---|---|\n| **Lattice energy** | Energy to separate 1 mol of ionic solid to gaseous ions | ΔL of BaSO₄ large |\n| **Hydration energy** | Energy released when gaseous ions are hydrated | Be²⁺ ≈ −2494 kJ/mol |\n| **Solubility product (Ksp)** | Equilibrium constant of dissolution | Ksp(BaSO₄) ≈ 1×10⁻¹⁰ |\n| **Basicity trend** | Basic character of hydroxides down the group | Be(OH)₂ amphoteric → Ba(OH)₂ strongly basic |",
+      "## 4. Detailed Explanation\n\n### 4.1 Why the hydroxide ladder rises\n\n- OH⁻ is small (radius ~140 pm effective). In Be(OH)₂ the tiny Be²⁺ packs against the small OH⁻ → very high lattice energy. As M²⁺ grows, the lattice loosens rapidly (big cation, small anion = weak packing), while the cation's hydration loss is more gradual in relative terms — net: dissolution becomes easier. Consequence: lime water exists (Ca(OH)₂ sparingly), barium water is a usable reagent, and Be(OH)₂ is amphoteric and insoluble.\n\n### 4.2 Why the carbonate and sulphate ladders fall\n\n- CO₃²⁻ and SO₄²⁻ are large, so the lattice is already \"loose\" with respect to cation size: growing M²⁺ barely lowers lattice energy. But hydration energy keeps falling fast — the growing cation holds water less tightly. Net: dissolution becomes harder. Consequences: the BaCl₂ test for sulphate (BaSO₄ precipitates completely), and hard-water carbonate scale (CaCO₃ precipitates on heating bicarbonate).\n\n### 4.3 The flip side — thermal stability (preview of the next topic)\n\n- The same size logic explains stability: small cations polarise CO₃²⁻ more (Fajans), so BeCO₃/MgCO₃ decompose easily while BaCO₃ needs ~1300 °C. Solubility and stability are two views of the same polarisation argument.",
+      "## 5. Comparison Tables\n\n**Ladder summary**\n\n| Group | Anion size | Lattice energy fall vs hydration fall | Solubility trend |\n|---|---|---|---|\n| M(OH)₂ | small | lattice falls faster | increases down |\n| MCO₃ | large | hydration falls faster | decreases down |\n| MSO₄ | large | hydration falls faster | decreases (sharply) down |",
+      "## 6. Common Confusions\n\n**\"Small anion → increasing solubility\" is the rule, not \"hydroxides are soluble\":** Be(OH)₂ and Mg(OH)₂ are insoluble; only Ca(OH)₂ onward are usable in water — the ladder matters, not the label.",
+      "**BaSO₄ insolubility is not \"covalency\":** it is the lattice/hydration balance; quoting \"covalent character\" misses the thermodynamic argument NEB wants.",
+      "**Carbonates vs hydroxides directions are opposite:** memorise by anion size — small OH⁻ rises, big CO₃²⁻/SO₄²⁻ fall.",
+      "## 7. Exam Application\n\n**NEB-style (3m): State and explain the general trend in the solubility of the hydroxides, carbonates and sulphates of the alkaline earth metals.** — **Hydroxides:** solubility **increases** down the group — Be(OH)₂ is insoluble, Mg(OH)₂ sparingly, Ca(OH)₂ sparingly (lime water), Sr(OH)₂ more, Ba(OH)₂ quite soluble. **Carbonates:** solubility **decreases** down — MgCO₃ is the most soluble of the four, BaCO₃ nearly insoluble. **Sulphates:** solubility **decreases sharply** down — MgSO₄ soluble, CaSO₄ sparingly, SrSO₄ very sparingly, BaSO₄ practically insoluble. **Explanation:** dissolution balances lattice energy (endothermic) against hydration energy (exothermic). Descending the group the M²⁺ ion grows, so its hydration energy falls rapidly. With the **small OH⁻ anion**, lattice energy also falls fast as the cation grows — faster than hydration — so solubility rises. With the **large CO₃²⁻ and SO₄²⁻ anions**, the lattice energy falls only slightly (the big anion dominates the lattice), while hydration keeps falling — so solubility drops, most catastrophically for BaSO₄.",
+      "**NEB-style (2m): Why is barium chloride solution used to test for sulphate ions, and why is MgSO₄ soluble while BaSO₄ is not?** — Ba²⁺ + SO₄²⁻ → BaSO₄↓ gives a dense white precipitate insoluble in acids — the definitive sulphate test. The solubility contrast follows the lattice/hydration balance: in MgSO₄ the small Mg²⁺ is strongly hydrated (≈ −1922 kJ/mol for Mg²⁺), paying the lattice bill, so the salt dissolves; in BaSO₄ the large Ba²⁺ is weakly hydrated (≈ −1305 kJ/mol) while the large SO₄²⁻ anion keeps the lattice energy high, so hydration cannot pay for the lattice — Ksp ≈ 10⁻¹⁰ and the salt precipitates almost completely.",
+      "**NEB-style (2m): Arrange the hydroxides of Be, Mg, Ca, Ba in order of increasing solubility and basicity.** — **Solubility:** Be(OH)₂ < Mg(OH)₂ < Ca(OH)₂ < Ba(OH)₂. **Basicity:** the same order — Be(OH)₂ is amphoteric (dissolves in acids *and* NaOH), Mg(OH)₂ is a weak base, Ca(OH)₂ a strong base (sparingly soluble), Ba(OH)₂ a strong base and appreciably soluble. Both trends follow the growing M²⁺: less polarising of O–H (more ionic, more basic hydroxide) and a looser lattice (more soluble).",
+      "```svg Group 2 solubility trends — hydroxides up, sulphates down\n<svg viewBox=\"0 0 640 240\" font-family=\"Segoe UI\" font-size=\"14\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"240\" fill=\"#ffffff\"/><g stroke=\"#9ca3af\" stroke-width=\"1.5\"><line x1=\"70\" y1=\"190\" x2=\"600\" y2=\"190\"/><line x1=\"70\" y1=\"190\" x2=\"70\" y2=\"50\"/></g><g fill=\"#1d4ed8\"><rect x=\"110\" y=\"170\" width=\"60\" height=\"20\"/><rect x=\"230\" y=\"130\" width=\"60\" height=\"60\"/><rect x=\"350\" y=\"100\" width=\"60\" height=\"90\"/><rect x=\"470\" y=\"70\" width=\"60\" height=\"120\"/></g><g fill=\"#991b1b\"><rect x=\"120\" y=\"75\" width=\"40\" height=\"115\"/><rect x=\"240\" y=\"140\" width=\"40\" height=\"50\"/><rect x=\"360\" y=\"165\" width=\"40\" height=\"25\"/><rect x=\"480\" y=\"178\" width=\"40\" height=\"12\"/></g><g font-size=\"12\" fill=\"#6b7280\" text-anchor=\"middle\"><text x=\"140\" y=\"215\">Be</text><text x=\"260\" y=\"215\">Mg</text><text x=\"380\" y=\"215\">Ca</text><text x=\"500\" y=\"215\">Ba</text></g><text x=\"320\" y=\"60\" text-anchor=\"middle\" fill=\"#374151\">hydroxide solubility rises (blue); sulphate solubility falls (red)</text></svg>\n```"
+    ],
+    "keyPoints": [
+      "Dissolution = lattice energy (endothermic) vs hydration energy (exothermic); down IIA hydration of M2+ falls fast (Be2+ -2494 -> Ba2+ -1305 kJ/mol). Hydroxides (small OH-): lattice falls faster -> solubility increases: Be(OH)2 insoluble < Mg(OH)2 < Ca(OH)2 (lime water) < Ba(OH)2 soluble; basicity same order, Be(OH)2 amphoteric. Carbonates (large anion): hydration falls faster -> solubility decreases: MgCO3 > CaCO3 > SrCO3 > BaCO3. Sulphates: same, sharply: MgSO4 soluble > CaSO4 sparingly > SrSO4 > BaSO4 2.4 mg/L (Ksp ~1e-10) -> BaCl2 test for SO4^2-, barium meal. Rule: small anion -> rising ladder; large anion -> falling ladder."
+    ],
+    "importantConcepts": [
+      "One competition, three ladders: hydration energy is the engine that falls at a fixed rate down the group, and the anion's size decides whether lattice energy falls faster (hydroxides rise) or slower (carbonates and sulphates sink)."
+    ],
+    "examples": [
+      "***Lime water vs baryta water*** — Ca(OH)₂ gives only ~1.7 g/L in water (hence the faint cloudiness of limewater with CO₂), while Ba(OH)₂ dissolves ~56 g/L — the same hydroxide chemistry, three rungs apart on the ladder, one test-tube apart in the lab."
+    ],
+    "universalFacts": [
+      "BaSO₄'s Ksp of about 10⁻¹⁰ is so small that a single drop of BaCl₂ in a litre of sulphate solution precipitates essentially every sulphate ion — quantitative gravimetric analysis rests on this ladder's bottom rung."
+    ],
+    "importantStatements": [
+      "\"The solubilities of the hydroxides of the alkaline earth metals increase, while those of their carbonates and sulphates decrease, with increasing atomic number of the metal.\""
+    ],
+    "importantNotes": [
+      "No verified PYQ on solubility trends exists in the bank; all items here are NEB-style practice."
+    ],
+    "examShortTricks": [
+      "Anion-size rule: OH- small -> solubility up; CO3^2-/SO4^2- big -> down. Endpoints: Ba(OH)2 soluble vs BaSO4 2.4 mg/L. Hydration numbers: Be2+ -2494, Ba2+ -1305. Be(OH)2 amphoteric."
+    ],
+    "examNotes": [
+      "The explanation must name both energies and say which falls faster for which anion — \"hydration decreases\" alone is half an answer."
+    ],
+    "formulas": [
+      "- ΔH(hydration): Be²⁺ ≈ −2494 → Ba²⁺ ≈ −1305 kJ/mol\n- Ksp(BaSO₄) ≈ 1×10⁻¹⁰; solubility 2.4 mg/L\n- Ba²⁺ + SO₄²⁻ → BaSO₄↓\n- Ca(OH)₂ ≈ 1.7 g/L; Ba(OH)₂ ≈ 56 g/L (20 °C)\n- Be(OH)₂ + 2NaOH → Na₂BeO₂ + 2H₂O (amphoteric)"
+    ],
+    "practice": [
+      "Explain with lattice and hydration energies why the hydroxide ladder rises while the sulphate ladder falls.",
+      "Write the solubility order of the carbonates of Be, Mg, Ca, Ba and give one consequence of each end.",
+      "Use Ksp to explain why one drop of BaCl2 quantitatively precipitates sulphate."
+    ],
+    "practiceQuestions": [
+      "**NEB-style (3m): State and explain the general trends in the solubility of the hydroxides, carbonates and sulphates of the alkaline earth metals.** — **Hydroxides, M(OH)₂:** solubility **increases down the group** — Be(OH)₂ insoluble, Mg(OH)₂ sparingly soluble, Ca(OH)₂ sparingly (lime water), Sr(OH)₂ and Ba(OH)₂ appreciably soluble. **Carbonates, MCO₃:** solubility **decreases down the group** — MgCO₃ sparingly soluble, CaCO₃ less, BaCO₃ practically insoluble. **Sulphates, MSO₄:** solubility **decreases sharply** — MgSO₄ soluble, CaSO₄ sparingly, SrSO₄ very sparingly, **BaSO₄ practically insoluble** (2.4 mg/L). **Explanation:** dissolving an ionic solid costs lattice energy (endothermic) and gains hydration energy (exothermic). Down the group the M²⁺ ion grows and its **hydration energy falls rapidly** (Be²⁺ ≈ −2494 → Ba²⁺ ≈ −1305 kJ/mol). With the **small OH⁻ anion**, the lattice energy also falls rapidly as the cation grows — faster than hydration energy — so dissolution gets easier and solubility rises. With the **large CO₃²⁻ and SO₄²⁻ anions**, the lattice energy falls only slightly (the big anion dominates the lattice), so the falling hydration energy wins and solubility falls — catastrophically for BaSO₄, whose Ksp ≈ 10⁻¹⁰ makes it the sulphate test reagent and the safe barium meal.",
+      "**NEB-style (2m): Why is MgSO₄ soluble in water but BaSO₄ practically insoluble?** — Dissolution must be paid for by the lattice energy and funded by hydration energy. **MgSO₄:** the small Mg²⁺ ion is very strongly hydrated (hydration enthalpy ≈ −1922 kJ/mol); this large exothermic hydration more than compensates the lattice energy, so the salt dissolves freely. **BaSO₄:** the large Ba²⁺ ion is only weakly hydrated (≈ −1305 kJ/mol), while the large SO₄²⁻ anion keeps the lattice energy high — the hydration \"income\" cannot cover the lattice \"cost\", the free energy of dissolution is positive, and the salt precipitates (Ksp ≈ 1×10⁻¹⁰, solubility 2.4 mg/L). This contrast is exactly why BaCl₂ is the standard reagent for testing sulphate ions: Ba²⁺ + SO₄²⁻ → BaSO₄↓, a dense white precipitate insoluble in acids.",
+      "**NEB-style (2m): Arrange the hydroxides of Be, Mg, Ca and Ba in order of increasing solubility and increasing basic character, and account for both orders.** — **Solubility:** Be(OH)₂ < Mg(OH)₂ < Ca(OH)₂ < Ba(OH)₂. **Basic character:** the same order — Be(OH)₂ is **amphoteric** (reacts with acids and with NaOH, Be(OH)₂ + 2NaOH → Na₂BeO₂ + 2H₂O), Mg(OH)₂ is a weak base, Ca(OH)₂ strong, Ba(OH)₂ strong and appreciably soluble. **Reason:** as the M²⁺ ion grows down the group it polarises the O–H bond less, so the hydroxide becomes more ionic and more strongly basic; simultaneously the lattice of the small-anion hydroxide loosens faster than hydration energy falls, so solubility rises — both trends are the same ionic-size story."
+    ]
+  },
+  "importantConcepts": [
+    "One competition, three ladders: hydration energy is the engine that falls at a fixed rate down the group, and the anion's size decides whether lattice energy falls faster (hydroxides rise) or slower (carbonates and sulphates sink)."
+  ],
+  "importantStatements": [
+    "\"The solubilities of the hydroxides of the alkaline earth metals increase, while those of their carbonates and sulphates decrease, with increasing atomic number of the metal.\""
+  ],
+  "importantNotes": [
+    "No verified PYQ on solubility trends exists in the bank; all items here are NEB-style practice."
+  ],
+  "examNotes": [
+    "The explanation must name both energies and say which falls faster for which anion — \"hydration decreases\" alone is half an answer."
+  ],
+  "formulas": [
+    "- ΔH(hydration): Be²⁺ ≈ −2494 → Ba²⁺ ≈ −1305 kJ/mol\n- Ksp(BaSO₄) ≈ 1×10⁻¹⁰; solubility 2.4 mg/L\n- Ba²⁺ + SO₄²⁻ → BaSO₄↓\n- Ca(OH)₂ ≈ 1.7 g/L; Ba(OH)₂ ≈ 56 g/L (20 °C)\n- Be(OH)₂ + 2NaOH → Na₂BeO₂ + 2H₂O (amphoteric)"
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Explain the solubility trends of alkaline-earth hydroxides, carbonates and sulphates.",
+      "steps": [
+        "Hydroxides: more soluble down the group",
+        "Carbonates and sulphates: less soluble down the group",
+        "Hydration energy vs lattice energy decides each"
+      ],
+      "answer": "Opposite trends in hydroxides vs sulphates/carbonates follow from hydration-energy decay."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "The least soluble Group 2 sulphate is:",
+      "options": [
+        "MgSO₄",
+        "CaSO₄",
+        "SrSO₄",
+        "BaSO₄"
+      ],
+      "answer": "D",
+      "explanation": "Bottom of the group."
+    },
+    {
+      "question": "The most soluble Group 2 hydroxide is:",
+      "options": [
+        "Mg(OH)₂",
+        "Ca(OH)₂",
+        "Sr(OH)₂",
+        "Ba(OH)₂"
+      ],
+      "answer": "D",
+      "explanation": "Increases down."
+    }
+  ],
+  "specialNotes": [
+    "Use the hydration vs lattice energy argument — one sentence for each trend."
+  ],
+  "importantTasks": [
+    "Draw one solubility-trend table across the three anion families."
+  ],
+  "numericals": [
+    "Problem: Explain why BaSO₄ is used for X-ray imaging while BaCl₂ is poisonous."
+  ],
+  "diagrams": [
+    {
+      "title": "Solubility of hydroxides, carbonates and sulphates of alkaline earth metals (general trend with explanation) — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Solubility of hydroxides, carbonates and sulphates of alkaline earth metals (general trend with explanation) Chemistry of Metals diagram",
+      "schematic": true,
+      "nodes": [
+        "Molecular formula and uses of quick lime, bleaching powder, magnesia, plaster of paris and epsom salt",
+        "Solubility of hydroxides, carbonates and sulphates of alkaline earth metals (general trend with explanation)",
+        "1. Topic Introduction — Three Ladders, One Explanation",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Solubility of hydroxides, carbonates and sulphates of alkaline earth metals (general trend with explanation) — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Solubility of hydroxides, carbonates and sulphates of alkaline earth metals (general trend with explanation) labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Dissolution = lattice energy (endothermic) vs hydration energy (exothermic); down IIA hydration of M2+ falls fast (Be2+ -2494 -> Ba2+ -1305 kJ/mol). Hydroxides (small OH-): lattice falls faster -> solubility increases: Be(OH)2 insoluble < Mg(OH)2 < Ca(OH)2 (lime water) < Ba(OH)2 soluble; basicity same order, Be(OH)2 amphoteric. Carbonates (large anion): hydration falls faster -> solubility decreases: MgCO3 > CaCO3 > SrCO3 > BaCO3. Sulphates: same, sharply: MgSO4 soluble > CaSO4 sparingly > SrSO4 > BaSO4 2.4 mg/L (Ksp ~1e-10) -> BaCl2 test for SO4^2-, barium meal. Rule: small anion -> rising ladder; large anion -> falling ladder.",
+        "- ΔH(hydration): Be²⁺ ≈ −2494 → Ba²⁺ ≈ −1305 kJ/mol\n- Ksp(BaSO₄) ≈ 1×10⁻¹⁰; solubility 2.4 mg/L\n- Ba²⁺ + SO₄²⁻ → BaSO₄↓\n- Ca(OH)₂ ≈ 1.7 g/L; Ba(OH)₂ ≈ 56 g/L (20 °C)\n- Be(OH)₂ + 2NaOH → Na₂BeO₂ + 2H₂O (amphoteric)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "chemistry-of-metals",
+    "syllabusIndex": 66,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Sodium carbonate: properties (action with CO2, SO2, water, precipitation reactions) and uses",
+      "Alkaline earth metals: general characteristics of alkaline earth metals",
+      "Molecular formula and uses of quick lime, bleaching powder, magnesia, plaster of paris and epsom salt"
+    ],
+    "leadsTo": [
+      "Stability of carbonate and nitrate of alkaline earth metals (general trend with explanation)"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Chemistry of Metals",
+    "nebPriorityScore": 65,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 66,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (Chemistry of Metals), \"Solubility of hydroxides, carbonates and sulphates of alkaline earth metals (general trend with explanation)\" is a quantitative concept topic. It builds on: Alkaline earth metals: general characteristics of alkaline earth metals; Molecular formula and uses of quick lime, bleaching powder, magnesia, plaster of paris and epsom salt. It prepares the learner for: Stability of carbonate and nitrate of alkaline earth metals (general trend with explanation). NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "One competition, three ladders: hydration energy is the engine that falls at a fixed rate down the group, and the anion's size decides whether lattice energy falls faster (hydroxides rise) or slower (carbonates and sulphates sink).",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Alkaline earth metals: general characteristics of alkaline earth metals and Molecular formula and uses of quick lime, bleaching powder, magnesia, plaster of paris and epsom salt before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "One competition, three ladders: hydration energy is the engine that falls at a fixed rate down the group, and the anion's size decides whether lattice energy falls faster (hydroxides rise) or slower (carbonates and sulphates sink)."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Dissolution = lattice energy (endothermic) vs hydration energy (exothermic); down IIA hydration of M2+ falls fast (Be2+ -2494 -> Ba2+ -1305 kJ/mol). Hydroxides (small OH-): lattice falls faster -> solubility increases: Be(OH)2 insoluble < Mg(OH)2 < Ca(OH)2 (lime water) < Ba(OH)2 soluble; basicity same order, Be(OH)2 amphoteric. Carbonates (large anion): hydration falls faster -> solubility decreases: MgCO3 > CaCO3 > SrCO3 > BaCO3. Sulphates: same, sharply: MgSO4 soluble > CaSO4 sparingly > SrSO4 > BaSO4 2.4 mg/L (Ksp ~1e-10) -> BaCl2 test for SO4^2-, barium meal. Rule: small anion -> rising ladder; large anion -> falling ladder. · One competition, three ladders: hydration energy is the engine that falls at a fixed rate down the group, and the anion's size decides whether lattice energy falls faster (hydroxides rise) or slower (carbonates and sulphates sink)."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- ΔH(hydration): Be²⁺ ≈ −2494 → Ba²⁺ ≈ −1305 kJ/mol\n- Ksp(BaSO₄) ≈ 1×10⁻¹⁰; solubility 2.4 mg/L\n- Ba²⁺ + SO₄²⁻ → BaSO₄↓\n- Ca(OH)₂ ≈ 1.7 g/L; Ba(OH)₂ ≈ 56 g/L (20 °C)\n- Be(OH)₂ + 2NaOH → Na₂BeO₂ + 2H₂O (amphoteric)"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Three Ladders, One Explanation → 2. Fundamental Concepts → 3. Scientific Definitions → 4. Detailed Explanation"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Covers only: solubility of hydroxides, carbonates, sulphates of alkaline earth metals, general trend with explanation (within Chemistry of Metals). · Out of scope here: topics of neighbouring units in Chemistry — don't mix them. · State the limit / condition where a formula or rule stops being valid before applying it."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Lime water vs baryta water — Ca(OH)₂ gives only ~1.7 g/L in water (hence the faint cloudiness of limewater with CO₂), while Ba(OH)₂ dissolves ~56 g/L — the same hydroxide chemistry, three rungs apart on the ladder, one test-tube apart in the lab. · Explain with lattice and hydration energies why the hydroxide ladder rises while the sulphate ladder falls. · Write the solubility order of the carbonates of Be, Mg, Ca, Ba and give one consequence of each end."
+      },
+      {
+        "stage": "Exam link",
+        "content": "The explanation must name both energies and say which falls faster for which anion — \"hydration decreases\" alone is half an answer. · Anion-size rule: OH- small -> solubility up; CO3^2-/SO4^2- big -> down. Endpoints: Ba(OH)2 soluble vs BaSO4 2.4 mg/L. Hydration numbers: Be2+ -2494, Ba2+ -1305. Be(OH)2 amphoteric."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Molecular formula and uses of quick lime, bleaching powder, magnesia, plaster of paris and epsom salt",
+      "Read the core definition: One competition, three ladders: hydration energy is the engine that falls at a fixed rate down the group, and the anion's size decides wheth…",
+      "Study 1. Topic Introduction — Three Ladders, One Explanation",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Scientific Definitions",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "O…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Three Ladders, One Explanation",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "4. Detailed Explanation"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "O…",
+        "St…"
+      ],
+      "applications": [
+        "…",
+        "E…",
+        "Wr…",
+        "Use…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "Exp…"
+      ],
+      "examFocus": [
+        "…",
+        "A…"
+      ]
+    },
+    "summary": "Three solubility ladders, one thermodynamic engine. Dissolution spends **lattice energy** and earns **hydration energy**; down Group IIA the growing M²⁺ loses hydration enthalpy fast (Be²⁺ −2494 → Ba²⁺ −1305 kJ/mol). With the **small OH⁻** anion, lattice energy collapses even faster, so the hydroxides **rise in solubility** — Be(OH)₂ insoluble and amphoteric, Mg(OH)₂ sparingly, Ca(OH)₂ lime water, Ba(OH)₂ a usable reagent — with basicity climbing the same ladder. With the **large CO₃²⁻ and SO₄²⁻** anions, lattice energy barely falls, so hydration's decline wins and solubility **sinks**: MgCO₃ → BaCO₃ almost insoluble, and MgSO₄ soluble all the way down to **BaSO₄ at 2.4 mg/L (Ksp ≈ 10⁻¹⁰)** — the contrast that makes BaCl₂ the sulphate test and insoluble BaSO₄ the safe barium meal."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB-style (3m): State and explain the general trends in the solubility of the hydroxides, carbonates and sulphates of the alkaline earth metals.** — **Hydroxides, M(OH)₂:** solubility **increases down the group** — Be(OH)₂ insoluble, Mg(OH)₂ sparingly soluble, Ca(OH)₂ sparingly (lime water), Sr(OH)₂ and Ba(OH)₂ appreciably soluble. **Carbonates, MCO₃:** solubility **decreases down the group** — MgCO₃ sparingly soluble, CaCO₃ less, BaCO₃ practically insoluble. **Sulphates, MSO₄:** solubility **decreases sharply** — MgSO₄ soluble, CaSO₄ sparingly, SrSO₄ very sparingly, **BaSO₄ practically insoluble** (2.4 mg/L). **Explanation:** dissolving an ionic solid costs lattice energy (endothermic) and gains hydration energy (exothermic). Down the group the M²⁺ ion grows and its **hydration energy falls rapidly** (Be²⁺ ≈ −2494 → Ba²⁺ ≈ −1305 kJ/mol). With the **small OH⁻ anion**, the lattice energy also falls rapidly as the cation grows — faster than hydration energy — so dissolution gets easier and solubility rises. With the **large CO₃²⁻ and SO₄²⁻ anions**, the lattice energy falls only slightly (the big anion dominates the lattice), so the falling hydration energy wins and solubility falls — catastrophically for BaSO₄, whose Ksp ≈ 10⁻¹⁰ makes it the sulphate test reagent and the safe barium meal.",
+      "**NEB-style (2m): Why is MgSO₄ soluble in water but BaSO₄ practically insoluble?** — Dissolution must be paid for by the lattice energy and funded by hydration energy. **MgSO₄:** the small Mg²⁺ ion is very strongly hydrated (hydration enthalpy ≈ −1922 kJ/mol); this large exothermic hydration more than compensates the lattice energy, so the salt dissolves freely. **BaSO₄:** the large Ba²⁺ ion is only weakly hydrated (≈ −1305 kJ/mol), while the large SO₄²⁻ anion keeps the lattice energy high — the hydration \"income\" cannot cover the lattice \"cost\", the free energy of dissolution is positive, and the salt precipitates (Ksp ≈ 1×10⁻¹⁰, solubility 2.4 mg/L). This contrast is exactly why BaCl₂ is the standard reagent for testing sulphate ions: Ba²⁺ + SO₄²⁻ → BaSO₄↓, a dense white precipitate insoluble in acids.",
+      "**NEB-style (2m): Arrange the hydroxides of Be, Mg, Ca and Ba in order of increasing solubility and increasing basic character, and account for both orders.** — **Solubility:** Be(OH)₂ < Mg(OH)₂ < Ca(OH)₂ < Ba(OH)₂. **Basic character:** the same order — Be(OH)₂ is **amphoteric** (reacts with acids and with NaOH, Be(OH)₂ + 2NaOH → Na₂BeO₂ + 2H₂O), Mg(OH)₂ is a weak base, Ca(OH)₂ strong, Ba(OH)₂ strong and appreciably soluble. **Reason:** as the M²⁺ ion grows down the group it polarises the O–H bond less, so the hydroxide becomes more ionic and more strongly basic; simultaneously the lattice of the small-anion hydroxide loosens faster than hydration energy falls, so solubility rises — both trends are the same ionic-size story.",
+      "***Lime water vs baryta water*** — Ca(OH)₂ gives only ~1.7 g/L in water (hence the faint cloudiness of limewater with CO₂), while Ba(OH)₂ dissolves ~56 g/L — the same hydroxide chemistry, three rungs apart on the ladder, one test-tube apart in the lab.",
+      "Explain: Dissolution = lattice energy (endothermic) vs hydration energy (exothermic); down IIA hydration of M2+ falls fast (Be2+ -2494 -> Ba2+ -1305 kJ/mol). Hydroxides (small OH-): lattice falls faster -> solubility increases: Be(OH)2 insoluble < Mg(OH)2 < Ca(OH)2 (lime water) < Ba(OH)2 soluble; basicity same order, Be(OH)2 amphoteric. Carbonates (large anion): hydration falls faster -> solubility decreases: MgCO3 > CaCO3 > SrCO3 > BaCO3. Sulphates: same, sharply: MgSO4 soluble > CaSO4 sparingly > SrSO4 > BaSO4 2.4 mg/L (Ksp ~1e-10) -> BaCl2 test for SO4^2-, barium meal. Rule: small anion -> rising ladder; large anion -> falling ladder."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Solubility of hydroxides, carbonates and sulphates of alkaline earth metals (general trend with explanation)\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Solubility of hydroxides, carbonates and sulphates of alkaline earth metals (general trend with explanation) — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Dissolution = lattice energy (endothermic) vs hydration energy (exothermic); down IIA hydration of M2+ falls fast (Be2+ -2494 -> Ba2+ -1305 kJ/mol). Hydroxides (small OH-): lattice falls faster -> solubility increases: B…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- ΔH(hydration): Be²⁺ ≈ −2494 → Ba²⁺ ≈ −1305 kJ/mol\n- Ksp(BaSO₄) ≈ 1×10⁻¹⁰; solubility 2.4 mg/L\n- Ba²⁺ + SO₄²⁻ → BaSO₄↓\n- Ca(OH)₂ ≈ 1.7 g/L; Ba(OH)₂ ≈ 56 g/L (20 °C)\n- Be(OH)₂ + 2NaOH → Na₂BeO₂ + 2H₂O (amphoteric)",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "One competition, three ladders: hydration energy is the engine that falls at a fixed rate down the group, and the anion's size decides whether lattice energy falls faster (hydroxides rise) or slower (carbonates and sulph…",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "❌ All group 2 salts follow one solubility trend. ✅ Sulphates fall (MgSO₄ soluble → BaSO₄ insoluble) while hydroxides and carbonates rise",
+          "hydration vs lattice energy decides each."
+        ],
+        [
+          "❌ BaSO₄ is soluble enough for drinks. ✅ BaSO₄'s insolubility is exactly why it is safe as a barium-meal X-ray contrast agent",
+          "soluble Ba²⁺ is toxic."
+        ],
+        [
+          "Common error",
+          "❌ Decreasing hydration energy alone explains the sulphate trend. ✅ Both lattice and hydration energies fall; the sulphate trend appears because hydration falls faster for the large anion pair."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- ΔH(hydration): Be²⁺ ≈ −2494 → Ba²⁺ ≈ −1305 kJ/mol\n- Ksp(BaSO₄) ≈ 1×10⁻¹⁰; solubility 2.4 mg/L\n- Ba²⁺ + SO₄²⁻ → BaSO₄↓\n- Ca(OH)₂ ≈ 1.7 g/L; Ba(OH)₂ ≈ 56 g/L (20 °C)\n- Be(OH)₂ + 2NaOH → Na₂BeO₂ + 2H₂O (amphoteric)",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Anion-size rule: OH- small -> solubility up; CO3^2-/SO4^2- big -> down. Endpoints: Ba(OH)2 soluble vs BaSO4 2.4 mg/L. Hydration numbers: Be2+ -2494, Ba2+ -1305. Be(OH)2 amphoteric.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The least soluble Group 2 sulphate is:",
+          "D",
+          "Bottom of the group."
+        ],
+        [
+          "Q2",
+          "The most soluble Group 2 hydroxide is:",
+          "D",
+          "Increases down."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Titration pH curve",
+      "type": "sigmoid-curve",
+      "xAxis": "Volume of titrant added",
+      "yAxis": "pH",
+      "relation": "Sharp pH jump near the equivalence point",
+      "shapeDescription": "Flat buffer region followed by steep inflection at endpoint",
+      "examUse": "Select indicator and identify equivalence point",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Solubility of hydroxides, carbonates and sulphates of alkaline earth metals (general trend with explanation) — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Solubility of hydroxides, carbonates and sulphates of alkaline earth metals (general trend with explanation) Chemistry of Metals diagram",
+      "schematic": true,
+      "nodes": [
+        "Molecular formula and uses of quick lime, bleaching powder, magnesia, plaster of paris and epsom salt",
+        "Solubility of hydroxides, carbonates and sulphates of alkaline earth metals (general trend with explanation)",
+        "1. Topic Introduction — Three Ladders, One Explanation",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Solubility of hydroxides, carbonates and sulphates of alkaline earth metals (general trend with explanation) — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Solubility of hydroxides, carbonates and sulphates of alkaline earth metals (general trend with explanation) labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Dissolution = lattice energy (endothermic) vs hydration energy (exothermic); down IIA hydration of M2+ falls fast (Be2+ -2494 -> Ba2+ -1305 kJ/mol). Hydroxides (small OH-): lattice falls faster -> solubility increases: Be(OH)2 insoluble < Mg(OH)2 < Ca(OH)2 (lime water) < Ba(OH)2 soluble; basicity same order, Be(OH)2 amphoteric. Carbonates (large anion): hydration falls faster -> solubility decreases: MgCO3 > CaCO3 > SrCO3 > BaCO3. Sulphates: same, sharply: MgSO4 soluble > CaSO4 sparingly > SrSO4 > BaSO4 2.4 mg/L (Ksp ~1e-10) -> BaCl2 test for SO4^2-, barium meal. Rule: small anion -> rising ladder; large anion -> falling ladder.",
+        "- ΔH(hydration): Be²⁺ ≈ −2494 → Ba²⁺ ≈ −1305 kJ/mol\n- Ksp(BaSO₄) ≈ 1×10⁻¹⁰; solubility 2.4 mg/L\n- Ba²⁺ + SO₄²⁻ → BaSO₄↓\n- Ca(OH)₂ ≈ 1.7 g/L; Ba(OH)₂ ≈ 56 g/L (20 °C)\n- Be(OH)₂ + 2NaOH → Na₂BeO₂ + 2H₂O (amphoteric)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Solubility of hydroxides, carbonates and sulphates of alkaline earth metals (general trend with explanation)",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Three solubility ladders, one thermodynamic engine. Dissolution spends **lattice energy** and earns **hydration energy**; down Group IIA the growing M²⁺ loses hydration enthalpy fast (Be²⁺ −2494 → Ba²⁺ −1305 kJ/mol). With the **small OH⁻** anion, lattice energy collapses even faster, so the hydroxides **rise in solubility** — Be(OH)₂ insoluble and amphoteric, Mg(OH)₂ sparingly, Ca(OH)₂ lime water, Ba(OH)₂ a usable reagent — with basicity climbing the same ladder. With the **large CO₃²⁻ and SO₄²⁻** anions, lattice energy barely falls, so hydration's decline wins and solubility **sinks**: MgCO₃ → BaCO₃ almost insoluble, and MgSO₄ soluble all the way down to **BaSO₄ at 2.4 mg/L (Ksp ≈ 10⁻¹⁰)** — the contrast that makes BaCl₂ the sulphate test and insoluble BaSO₄ the safe barium meal.",
+          "One competition, three ladders: hydration energy is the engine that falls at a fixed rate down the group, and the anion's size decides whether lattice energy falls faster (hydroxides rise) or slower (carbonates and sulphates sink).",
+          "Dissolution = lattice energy (endothermic) vs hydration energy (exothermic); down IIA hydration of M2+ falls fast (Be2+ -2494 -> Ba2+ -1305 kJ/mol). Hydroxides (small OH-): lattice falls faster -> solubility increases: Be(OH)2 insoluble < Mg(OH)2 < Ca(OH)2 (lime water) < Ba(OH)2 soluble; basicity same order, Be(OH)2 amphoteric. Carbonates (large anion): hydration falls faster -> solubility decreases: MgCO3 > CaCO3 > SrCO3 > BaCO3. Sulphates: same, sharply: MgSO4 soluble > CaSO4 sparingly > SrSO4 > BaSO4 2.4 mg/L (Ksp ~1e-10) -> BaCl2 test for SO4^2-, barium meal. Rule: small anion -> rising ladder; large anion -> falling ladder."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Three Ladders, One Explanation",
+          "2. Fundamental Concepts",
+          "3. Scientific Definitions",
+          "4. Detailed Explanation",
+          "\"The solubilities of the hydroxides of the alkaline earth metals increase, while those of their carbonates and sulphates decrease, with increasing atomic number of the metal.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- ΔH(hydration): Be²⁺ ≈ −2494 → Ba²⁺ ≈ −1305 kJ/mol\n- Ksp(BaSO₄) ≈ 1×10⁻¹⁰; solubility 2.4 mg/L\n- Ba²⁺ + SO₄²⁻ → BaSO₄↓\n- Ca(OH)₂ ≈ 1.7 g/L; Ba(OH)₂ ≈ 56 g/L (20 °C)\n- Be(OH)₂ + 2NaOH → Na₂BeO₂ + 2H₂O (amphoteric)"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***Lime water vs baryta water*** — Ca(OH)₂ gives only ~1.7 g/L in water (hence the faint cloudiness of limewater with CO₂), while Ba(OH)₂ dissolves ~56 g/L — the same hydroxide chemistry, three rungs apart on the ladder, one test-tube apart in the lab."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ All group 2 salts follow one solubility trend. ✅ Sulphates fall (MgSO₄ soluble → BaSO₄ insoluble) while hydroxides and carbonates rise — hydration vs lattice energy decides each.",
+          "❌ BaSO₄ is soluble enough for drinks. ✅ BaSO₄'s insolubility is exactly why it is safe as a barium-meal X-ray contrast agent — soluble Ba²⁺ is toxic.",
+          "❌ Decreasing hydration energy alone explains the sulphate trend. ✅ Both lattice and hydration energies fall; the sulphate trend appears because hydration falls faster for the large anion pair."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Anion-size rule: OH- small -> solubility up; CO3^2-/SO4^2- big -> down. Endpoints: Ba(OH)2 soluble vs BaSO4 2.4 mg/L. Hydration numbers: Be2+ -2494, Ba2+ -1305. Be(OH)2 amphoteric.",
+          "The explanation must name both energies and say which falls faster for which anion — \"hydration decreases\" alone is half an answer."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**NEB-style (3m): State and explain the general trends in the solubility of the hydroxides, carbonates and sulphates of the alkaline earth metals.** — **Hydroxides, M(OH)₂:** solubility **increases down the group** — Be(OH)₂ insoluble, Mg(OH)₂ sparingly soluble, Ca(OH)₂ sparingly (lime water), Sr(OH)₂ and Ba(OH)₂ appreciably soluble. **Carbonates, MCO₃:** solubility **decreases down the group** — MgCO₃ sparingly soluble, CaCO₃ less, BaCO₃ practically insoluble. **Sulphates, MSO₄:** solubility **decreases sharply** — MgSO₄ soluble, CaSO₄ sparingly, SrSO₄ very sparingly, **BaSO₄ practically insoluble** (2.4 mg/L). **Explanation:** dissolving an ionic solid costs lattice energy (endothermic) and gains hydration energy (exothermic). Down the group the M²⁺ ion grows and its **hydration energy falls rapidly** (Be²⁺ ≈ −2494 → Ba²⁺ ≈ −1305 kJ/mol). With the **small OH⁻ anion**, the lattice energy also falls rapidly as the cation grows — faster than hydration energy — so dissolution gets easier and solubility rises. With the **large CO₃²⁻ and SO₄²⁻ anions**, the lattice energy falls only slightly (the big anion dominates the lattice), so the falling hydration energy wins and solubility falls — catastrophically for BaSO₄, whose Ksp ≈ 10⁻¹⁰ makes it the sulphate test reagent and the safe barium meal.",
+          "**NEB-style (2m): Why is MgSO₄ soluble in water but BaSO₄ practically insoluble?** — Dissolution must be paid for by the lattice energy and funded by hydration energy. **MgSO₄:** the small Mg²⁺ ion is very strongly hydrated (hydration enthalpy ≈ −1922 kJ/mol); this large exothermic hydration more than compensates the lattice energy, so the salt dissolves freely. **BaSO₄:** the large Ba²⁺ ion is only weakly hydrated (≈ −1305 kJ/mol), while the large SO₄²⁻ anion keeps the lattice energy high — the hydration \"income\" cannot cover the lattice \"cost\", the free energy of dissolution is positive, and the salt precipitates (Ksp ≈ 1×10⁻¹⁰, solubility 2.4 mg/L). This contrast is exactly why BaCl₂ is the standard reagent for testing sulphate ions: Ba²⁺ + SO₄²⁻ → BaSO₄↓, a dense white precipitate insoluble in acids."
+        ]
+      }
+    ]
+  }
+}

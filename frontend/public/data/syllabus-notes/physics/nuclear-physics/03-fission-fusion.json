@@ -1,0 +1,658 @@
+{
+  "title": "Nuclear Fission and Fusion",
+  "unitSlug": "nuclear-physics",
+  "topicSlug": "fission-fusion",
+  "topicTitle": "Nuclear Fission and Fusion",
+  "relevance": 100,
+  "notes": [
+    "Fission splits a heavy nucleus into medium-mass fragments, often after neutron absorption. Fusion combines light nuclei. Either can release energy when products have greater total binding energy than reactants.",
+    "Reaction energy follows mass-energy conservation: Q=(mi−mf)c². Positive Q means the final rest mass is lower and the difference appears as kinetic energy, radiation or excitation.",
+    "Uranium-235 fission can release several neutrons. A sustained chain reaction requires, on average, enough neutrons to induce further fissions; a reactor controls this multiplication with neutron absorbers and moderators.",
+    "Deuterium–tritium fusion can form helium-4 and a neutron, releasing about 17.6 MeV. The positively charged nuclei must approach closely despite Coulomb repulsion, requiring high temperature and adequate confinement.",
+    "Fission is used in nuclear power stations; fusion powers stars. Practical fusion requires maintaining a hot dense plasma long enough for reaction energy to exceed losses.",
+    "Fission and fusion release energy for the same structural reason: the products sit higher on the curve of binding energy per nucleon. Fission starts from a very heavy nucleus. Fusion starts from very light ones. A typical fission releases about 200 MeV, carried by the fragments, neutrons and radiation.",
+    "**Fission vs fusion — classified**\n\n| Feature | Fission | Fusion |\n|---|---|---|\n| Process | Heavy nucleus splits | Light nuclei merge |\n| Fuel | U-235, Pu-239 | Hydrogen isotopes |\n| Conditions | Neutron capture | Million-kelvin temperatures |\n| Waste | Radioactive | Minimal |",
+    "## Nuclear physics",
+    "The nucleus holds protons and neutrons bound by the strong force; mass defect Δm = Zmp + Nmn − M converts to binding energy E = Δmc². Radioactivity: alpha (helium nucleus), beta (electron/positron), gamma (photon) decay with half-life T½ (N = N0(1/2)^(t/T½)). Fission splits heavy nuclei releasing energy (reactors); fusion joins light ones (stars, and the sun's proton-proton chain). Radiation harms cells, so shielding and distance are safeguards.",
+    "### Diagram: Fission fusion - figure 1\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Fission fusion - figure 1 axes sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">independent quantity</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">dependent quantity</text>\n  <polyline points=\"80,220 180,190 280,120 380,90 460,60\" fill=\"none\" stroke=\"#2b6cb0\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">typical relation</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Fission fusion - figure 1</text>\n</svg>\n```",
+    "### Diagram: Fission fusion - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Fission fusion - figure 2 cause and effect\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">law</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">equation</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">result</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Fission fusion - figure 2</text>\n</svg>\n```",
+    "### Diagram: Fission fusion - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Fission fusion - figure 3 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">quantity</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">symbol</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">SI unit</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">force</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">F</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">newton</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">E</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">joule</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">power</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">P</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">watt</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Fission fusion - figure 3</text>\n</svg>\n```",
+    "### Diagram: Fission fusion - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Fission fusion - figure 4 labelled sketch\">\n<ellipse cx=\"300\" cy=\"150\" rx=\"55\" ry=\"55\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"154\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">system</text>\n  <line x1=\"300.0\" y1=\"95.0\" x2=\"300.0\" y2=\"20.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"300.0\" cy=\"95.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"300.0\" y=\"24.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">direction</text>\n  <line x1=\"355.0\" y1=\"150.0\" x2=\"430.0\" y2=\"150.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"355.0\" cy=\"150.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"430.0\" y=\"154.0\" text-anchor=\"start\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">magnitude</text>\n  <line x1=\"300.0\" y1=\"205.0\" x2=\"300.0\" y2=\"280.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"300.0\" cy=\"205.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"300.0\" y=\"284.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">surface</text>\n  <line x1=\"245.0\" y1=\"150.0\" x2=\"170.0\" y2=\"150.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"245.0\" cy=\"150.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"170.0\" y=\"154.0\" text-anchor=\"end\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observer</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Fission fusion - figure 4</text>\n</svg>\n```",
+    "### Diagram: Fission fusion - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Fission fusion - figure 5 process order\">\n<line x1=\"40\" y1=\"150\" x2=\"560\" y2=\"150\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"566,150 554,145 554,155\" fill=\"#4a5568\"/>\n  <circle cx=\"60\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"60\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">setup</text>\n  <text x=\"60\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">define</text>\n  <circle cx=\"180\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"180\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observe</text>\n  <text x=\"180\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">measure</text>\n  <circle cx=\"300\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"300\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">apply</text>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">formula</text>\n  <circle cx=\"420\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"420\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">check</text>\n  <text x=\"420\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">units</text>\n  <circle cx=\"540\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"540\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">conclude</text>\n  <text x=\"540\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">answer</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Fission fusion - figure 5</text>\n</svg>\n```"
+  ],
+  "confusion": [
+    "Mass is converted to other forms of energy; total energy is conserved.",
+    "High temperature alone does not guarantee useful fusion; confinement matters.",
+    "A symbol is not a number until the unit is named.",
+    "A proportional relation is not an equality until the constant is included.",
+    "A vector answer needs a direction as well as a magnitude.",
+    "A special case, such as a right angle or a steady temperature, has to be stated before it is used."
+  ],
+  "practice": [
+    "Contrast fission and fusion by reactant mass and mechanism.",
+    "A reaction has mass defect 0.020 u. Estimate released energy in MeV.",
+    "What does k=0.95 imply for a chain reaction?"
+  ],
+  "universalFacts": [
+    "Energy comes from reduced total rest mass.",
+    "Fission splits heavy nuclei; fusion combines light nuclei.",
+    "Fusion must overcome or tunnel through Coulomb repulsion."
+  ],
+  "animation3D": "nuclear-physics",
+  "motionGraphics": "nuclear-physics",
+  "examples": [
+    "D+T→⁴He+n releases approximately 17.6 MeV.",
+    "A fission chain is sustained only when enough emitted neutrons cause later fissions.",
+    "Fission and fusion release energy for the same structural reason: the products sit higher on the curve of binding energy per nucleon. Fission starts from a very heavy nucleus. Fusion starts from very light ones. A typical fission releases about 200 MeV, carried by the fragments, neutrons and radiation.",
+    "The working relations are Fission splits a heavy nucleus and Fusion joins light nuclei. Both can release energy. Name each symbol, convert the data into SI units, and only then substitute.",
+    "One fission releases 200 MeV. Express that energy in joules. Use 1 eV = 1.6 × 10^−19 J."
+  ],
+  "practiceQuestions": [
+    "Contrast fission and fusion by reactant mass and mechanism.",
+    "A reaction has mass defect 0.020 u. Estimate released energy in MeV.",
+    "What does k=0.95 imply for a chain reaction?"
+  ],
+  "formulas": [
+    "Q-value: Q = (m_initial − m_final)c² with 1 u·c² ≈ 931.5 MeV — a 0.215 u defect in U-235 fission gives ~200 MeV; the conversion constant is the topic's centrepiece.",
+    "Chain factor k<1 subcritical, k=1 critical, k>1 supercritical."
+  ],
+  "keyPoints": [
+    "Fission splits a heavy nucleus into two mid-weight fragments plus neutrons — mass converts to energy because the fragments bind tighter per nucleon.",
+    "Convert units before substituting: mass defects in u, energies in MeV via 1 u ↔ 931.5 MeV — mixing kg and joules here buries the answer in exponents.",
+    "Quote the unit with the result: 'Q ≈ 200 MeV per fission' — MeV per event, J per kilogram; state which accounting you are using."
+  ],
+  "summary": "Fission and fusion release energy when products are more tightly bound, with Q=(mi−mf)c². Fission can multiply neutrons; fusion needs extreme conditions.",
+  "specialNotes": [
+    "Mass is converted to other forms of energy; total energy is conserved.",
+    "High temperature alone does not guarantee useful fusion; confinement matters."
+  ],
+  "importantStatements": [
+    "Energy comes from reduced total rest mass.",
+    "Fission splits heavy nuclei; fusion combines light nuclei.",
+    "Fusion must overcome or tunnel through Coulomb repulsion."
+  ],
+  "importantNotes": [
+    "Energy comes from reduced total rest mass.",
+    "Fission splits heavy nuclei; fusion combines light nuclei.",
+    "Fusion must overcome or tunnel through Coulomb repulsion."
+  ],
+  "examShortTricks": [
+    "Q = Δm·c² with 1 u → 931.5 MeV: count nucleons before and after, subtract masses, multiply by 931.5 — three lines from reaction to MeV, no kg or J needed.",
+    "Chain factor k<1 subcritical, k=1 critical, k>1 supercritical."
+  ],
+  "examNotes": [
+    "Contrast fission and fusion by reactant mass and mechanism.",
+    "A reaction has mass defect 0.020 u. Estimate released energy in MeV.",
+    "What does k=0.95 imply for a chain reaction?"
+  ],
+  "importantConcepts": [
+    "Fission — a heavy nucleus splits (U-235 + n → Ba-141 + Kr-92 + 3n + ~200 MeV): the fragments' binding energy per nucleon exceeds the parent's, and the difference is released. Example: 1 kg of U-235 fissioning releases ~8 × 10¹³ J — two million times the burning of 1 kg of coal.",
+    "Fusion — light nuclei merge (D + T → He-4 + n + 17.6 MeV): the curve of binding energy rises steeply at the light end. Example: the Sun converts 4 million tonnes of mass to energy every second by fusing hydrogen; a fusion gram outshines a fission kilogram per gram.",
+    "Chain reaction and criticality — each fission's 2-3 neutrons can trigger more: subcritical (dies out), critical (steady), supercritical (exponential). Example: reactors hold k = 1 with control rods absorbing the excess neutrons; bombs run k ≫ 1 — the same physics with a dial between them.",
+    "Energy accounting — Q = (m_initial − m_final)c² with 1 u c² = 931.5 MeV. Example: the U-235 fission's mass defect of ~0.215 u gives 0.215 × 931.5 ≈ 200 MeV per fission — the arithmetic every reactor design starts from."
+  ],
+  "importantTasks": [
+    "Contrast fission and fusion by reactant mass and mechanism.",
+    "A reaction has mass defect 0.020 u. Estimate released energy in MeV.",
+    "What does k=0.95 imply for a chain reaction?"
+  ],
+  "duplicateType": 2,
+  "tabGroup": "creation-and-annihilation-nuclear-fission-and-fusion",
+  "visualType": "nuclear-reactions",
+  "specificConditions": [
+    "**Fission vs Fusion Energy Release:** Both release energy by moving toward higher $BE/A$ (iron peak). Fission splits heavy nuclei ($A > 56$) into medium fragments. Fusion combines light nuclei ($A < 56$) into heavier ones. Both increase the average $BE/A$ of the system.",
+    "**Chain Reaction Requirement:** Fission of $^{235}$U by thermal neutrons produces ~2.4 fast neutrons/fission. A sustained chain reaction requires at least 1 neutron to cause another fission ($k \\ge 1$). Critical mass is the minimum mass where neutron losses are balanced by productions. Moderators (graphite, water) slow neutrons to thermal energies to increase capture probability.",
+    "**Fusion Conditions:** Requires extreme temperature ($T \\sim 10^7-10^8$ K) for nuclei to overcome Coulomb barrier ($kT \\sim 1$ keV vs barrier $\\sim 1$ MeV). Quantum tunneling allows fusion at lower energies. Plasma confinement (magnetic/inertial) is needed to maintain density and temperature long enough for significant fusion (Lawson criterion: $n\\tau > 10^{20}$ m⁻³·s)."
+  ],
+  "mcs": [
+    {
+      "question": "Fission is the splitting of",
+      "options": [
+        "A very light nucleus as the usual fuel",
+        "A very heavy nucleus",
+        "An electron",
+        "A molecule only"
+      ],
+      "answer": "B"
+    },
+    {
+      "question": "Fusion joins",
+      "options": [
+        "Light nuclei",
+        "Only nuclei heavier than iron",
+        "Electrons into a nucleus",
+        "Nothing, and absorbs energy always"
+      ],
+      "answer": "A"
+    },
+    {
+      "question": "200 MeV is",
+      "options": [
+        "3.2 × 10^−11 J",
+        "200 J",
+        "1.6 × 10^−19 J",
+        "931 J"
+      ],
+      "answer": "A"
+    },
+    {
+      "question": "Both processes can release energy because the products have",
+      "options": [
+        "Lower binding energy per nucleon",
+        "Higher binding energy per nucleon",
+        "Zero mass",
+        "No neutrons"
+      ],
+      "answer": "B"
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "Fission is the splitting of",
+      "options": [
+        "A very light nucleus as the usual fuel",
+        "A very heavy nucleus",
+        "An electron",
+        "A molecule only"
+      ],
+      "answer": "B"
+    },
+    {
+      "question": "Fusion joins",
+      "options": [
+        "Light nuclei",
+        "Only nuclei heavier than iron",
+        "Electrons into a nucleus",
+        "Nothing, and absorbs energy always"
+      ],
+      "answer": "A"
+    },
+    {
+      "question": "200 MeV is",
+      "options": [
+        "3.2 × 10^−11 J",
+        "200 J",
+        "1.6 × 10^−19 J",
+        "931 J"
+      ],
+      "answer": "A"
+    },
+    {
+      "question": "Both processes can release energy because the products have",
+      "options": [
+        "Lower binding energy per nucleon",
+        "Higher binding energy per nucleon",
+        "Zero mass",
+        "No neutrons"
+      ],
+      "answer": "B"
+    }
+  ],
+  "exercises": [
+    {
+      "question": "One fission releases 200 MeV. Express that energy in joules. Use 1 eV = 1.6 × 10^−19 J.",
+      "steps": [
+        "200 MeV = 2.00 × 10^8 eV.",
+        "Energy = 2.00 × 10^8 × 1.6 × 10^−19.",
+        "That product is 3.2 × 10^−11 J.",
+        "This is one nucleus, not one gram.",
+        "Fusion of light nuclei releases energy per nucleon for a different mass number, but the joule conversion is the same."
+      ],
+      "answer": "3.2 × 10^−11 J."
+    }
+  ],
+  "numericals": [
+    "Problem: Explain why both fission and fusion release energy using the BE/nucleon curve.",
+    "Problem: Estimate the energy from 1 g of U-235 fissioning (~2.6×10¹⁰ J) — outline the calculation."
+  ],
+  "diagrams": [
+    {
+      "title": "Nuclear Fission and Fusion — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Nuclear Fission and Fusion Nuclear Physics diagram",
+      "schematic": true,
+      "nodes": [
+        "Creation and annihilation",
+        "Nuclear Fission and Fusion",
+        "Nuclear physics",
+        "Diagram: Fission fusion - figure 1",
+        "Diagram: Fission fusion - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Nuclear Fission and Fusion — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Nuclear Fission and Fusion labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Fission splits a heavy nucleus into two mid-weight fragments plus neutrons — mass converts to energy because the fragments bind tighter per nucleon.",
+        "Convert units before substituting: mass defects in u, energies in MeV via 1 u ↔ 931.5 MeV — mixing kg and joules here buries the answer in exponents.",
+        "Quote the unit with the result: 'Q ≈ 200 MeV per fission' — MeV per event, J per kilogram; state which accounting you are using.",
+        "Q-value: Q = (m_initial − m_final)c² with 1 u·c² ≈ 931.5 MeV — a 0.215 u defect in U-235 fission gives ~200 MeV; the conversion constant is the topic's centrepiece.",
+        "Chain factor k<1 subcritical, k=1 critical, k>1 supercritical."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "nuclear-physics",
+    "syllabusIndex": 75,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Einstein's mass-energy relation",
+      "Mass defect, packing fraction, binding energy per nucleon",
+      "Creation and annihilation"
+    ],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Nuclear Physics",
+    "nebPriorityScore": 58,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 75,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Nuclear Physics), \"Nuclear Fission and Fusion\" is a quantitative concept topic. It builds on: Mass defect, packing fraction, binding energy per nucleon; Creation and annihilation. It completes the unit's conceptual chain. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Fission — a heavy nucleus splits (U-235 + n → Ba-141 + Kr-92 + 3n + ~200 MeV): the fragments' binding energy per nucleon exceeds the parent's, and the difference is released. Example: 1 kg of U-235 fissioning releases ~8 × 10¹³ J — two million times the burning of 1 kg of coal.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Mass defect, packing fraction, binding energy per nucleon and Creation and annihilation before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Fission — a heavy nucleus splits (U-235 + n → Ba-141 + Kr-92 + 3n + ~200 MeV): the fragments' binding energy per nucleon exceeds the parent's, and the difference is released. Example: 1 kg of U-235 fissioning releases ~8 × 10¹³ J — two million times the burning of 1 kg of coal."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Fission splits a heavy nucleus into two mid-weight fragments plus neutrons — mass converts to energy because the fragments bind tighter per nucleon. · Convert units before substituting: mass defects in u, energies in MeV via 1 u ↔ 931.5 MeV — mixing kg and joules here buries the answer in exponents. · Quote the unit with the result: 'Q ≈ 200 MeV per fission' — MeV per event, J per kilogram; state which accounting you are using. · Fission — a heavy nucleus splits (U-235 + n → Ba-141 + Kr-92 + 3n + ~200 MeV): the fragments' binding energy per nucleon exceeds the parent's, and the difference is released. Example: 1 kg of U-235 fissioning releases ~8 × 10¹³ J — two million times the burning of 1 kg of coal."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Q-value: Q = (m_initial − m_final)c² with 1 u·c² ≈ 931.5 MeV — a 0.215 u defect in U-235 fission gives ~200 MeV; the conversion constant is the topic's centrepiece. · Chain factor k<1 subcritical, k=1 critical, k>1 supercritical. · Fission vs Fusion Energy Release: Both release energy by moving toward higher $BE/A$ (iron peak). Fission splits heavy nuclei ($A > 56$) into medium fragments. Fusion combines light nuclei ($A < 56$) into heavier ones. Both increase the average $BE/A$ of the system. · Chain Reaction Requirement: Fission of $^{235}$U by thermal neutrons produces ~2.4 fast neutrons/fission. A sustained chain reaction requires at least 1 neutron to cause another fission ($k \\ge 1$). Critical mass is the minimum mass where neutron losses are balanced by productions. Moderators (graphite, water) slow neutrons to thermal energies to increase capture probability."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Nuclear physics → Diagram: Fission fusion - figure 1 → Diagram: Fission fusion - figure 2 → Diagram: Fission fusion - figure 3"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Fission vs Fusion Energy Release: Both release energy by moving toward higher $BE/A$ (iron peak). Fission splits heavy nuclei ($A > 56$) into medium fragments. Fusion combines light nuclei ($A < 56$) into heavier ones. Both increase the average $BE/A$ of the system. · Chain Reaction Requirement: Fission of $^{235}$U by thermal neutrons produces ~2.4 fast neutrons/fission. A sustained chain reaction requires at least 1 neutron to cause another fission ($k \\ge 1$). Critical mass is the minimum mass where neutron losses are balanced by productions. Moderators (graphite, water) slow neutrons to thermal energies to increase capture probability. · Fusion Conditions: Requires extreme temperature ($T \\sim 10^7-10^8$ K) for nuclei to overcome Coulomb barrier ($kT \\sim 1$ keV vs barrier $\\sim 1$ MeV). Quantum tunneling allows fusion at lower energies. Plasma confinement (magnetic/inertial) is needed to maintain density and temperature long enough for significant fusion (Lawson criterion: $n\\tau > 10^{20}$ m⁻³·s)."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "D+T→⁴He+n releases approximately 17.6 MeV. · A fission chain is sustained only when enough emitted neutrons cause later fissions. · Fission and fusion release energy for the same structural reason: the products sit higher on the curve of binding energy per nucleon. Fission starts from a very heavy nucleus. Fusion starts from very light ones. A typical fission releases about 200 MeV, carried by the fragments, neutrons and radiation."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Contrast fission and fusion by reactant mass and mechanism. · A reaction has mass defect 0.020 u. Estimate released energy in MeV. · What does k=0.95 imply for a chain reaction?"
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Creation and annihilation",
+      "Read the core definition: Fission — a heavy nucleus splits (U-235 + n → Ba-141 + Kr-92 + 3n + ~200 MeV): the fragments' binding energy per nucleon exceeds the parent'…",
+      "Study Nuclear physics",
+      "Study Diagram: Fission fusion - figure 1",
+      "Study Diagram: Fission fusion - figure 2",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "F…",
+        "Fu…"
+      ],
+      "mechanism": [
+        "Nuclear physics",
+        "Diagram: Fission fusion - figure 1",
+        "Diagram: Fission fusion - figure 2",
+        "Diagram: Fission fusion - figure 3"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "C…",
+        "**…",
+        "**C…",
+        "**Fu…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "*…",
+        "**…"
+      ],
+      "applications": [
+        "…",
+        "A…",
+        "Fi…",
+        "The…"
+      ],
+      "commonErrors": [
+        "…",
+        "H…",
+        "A…",
+        "A p…"
+      ],
+      "workedPractice": [
+        "…",
+        "A…",
+        "Wh…",
+        "One…"
+      ],
+      "examFocus": [
+        "…",
+        "A…",
+        "Wh…",
+        "Q =…"
+      ]
+    },
+    "summary": "Fission and fusion release energy when products are more tightly bound, with Q=(mi−mf)c². Fission can multiply neutrons; fusion needs extreme conditions."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "Contrast fission and fusion by reactant mass and mechanism.",
+      "A reaction has mass defect 0.020 u. Estimate released energy in MeV.",
+      "What does k=0.95 imply for a chain reaction?",
+      "D+T→⁴He+n releases approximately 17.6 MeV.",
+      "A fission chain is sustained only when enough emitted neutrons cause later fissions."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Nuclear Fission and Fusion\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Nuclear Fission and Fusion — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Fission splits a heavy nucleus into two mid-weight fragments plus neutrons — mass converts to energy because the fragments bind tighter per nucleon.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Convert units before substituting: mass defects in u, energies in MeV via 1 u ↔ 931.5 MeV — mixing kg and joules here buries the answer in exponents.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "Quote the unit with the result: 'Q ≈ 200 MeV per fission' — MeV per event, J per kilogram; state which accounting you are using.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Q-value: Q = (m_initial − m_final)c² with 1 u·c² ≈ 931.5 MeV — a 0.215 u defect in U-235 fission gives ~200 MeV; the conversion constant is the topic's centrepiece.",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Chain factor k<1 subcritical, k=1 critical, k>1 supercritical.",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Fission — a heavy nucleus splits (U-235 + n → Ba-141 + Kr-92 + 3n + ~200 MeV): the fragments' binding energy per nucleon exceeds the parent's, and the difference is released. Example: 1 kg of U-235 fissioning releases ~8…",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "Mass is converted to other forms of energy; total energy is conserved."
+        ],
+        [
+          "Common error",
+          "High temperature alone does not guarantee useful fusion; confinement matters."
+        ],
+        [
+          "Common error",
+          "A symbol is not a number until the unit is named."
+        ],
+        [
+          "Common error",
+          "A proportional relation is not an equality until the constant is included."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Q-value: Q = (m_initial − m_final)c² with 1 u·c² ≈ 931.5 MeV — a 0.215 u defect in U-235 fission gives ~200 MeV; the conversion constant is the topic's centrepiece.",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Chain factor k<1 subcritical, k=1 critical, k>1 supercritical.",
+          "State symbols and conditions"
+        ],
+        [
+          "Condition / bound",
+          "Fission vs Fusion Energy Release: Both release energy by moving toward higher $BE/A$ (iron peak). Fission splits heavy nuclei ($A > 56$) into medium fragments. Fusion combines light nuclei ($A < 56$) into heavier ones. B…",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Chain Reaction Requirement: Fission of $^{235}$U by thermal neutrons produces ~2.4 fast neutrons/fission. A sustained chain reaction requires at least 1 neutron to cause another fission ($k \\ge 1$). Critical mass is the…",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Fusion Conditions: Requires extreme temperature ($T \\sim 10^7-10^8$ K) for nuclei to overcome Coulomb barrier ($kT \\sim 1$ keV vs barrier $\\sim 1$ MeV). Quantum tunneling allows fusion at lower energies. Plasma confineme…",
+          "Check before applying"
+        ],
+        [
+          "Exam shortcut",
+          "Q = Δm·c² with 1 u → 931.5 MeV: count nucleons before and after, subtract masses, multiply by 931.5 — three lines from reaction to MeV, no kg or J needed.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Fission is the splitting of",
+          "B"
+        ],
+        [
+          "Q2",
+          "Fusion joins",
+          "A"
+        ],
+        [
+          "Q3",
+          "200 MeV is",
+          "A"
+        ],
+        [
+          "Q4",
+          "Both processes can release energy because the products have",
+          "B"
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Nuclear Fission and Fusion — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Nuclear Fission and Fusion Nuclear Physics diagram",
+      "schematic": true,
+      "nodes": [
+        "Creation and annihilation",
+        "Nuclear Fission and Fusion",
+        "Nuclear physics",
+        "Diagram: Fission fusion - figure 1",
+        "Diagram: Fission fusion - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Nuclear Fission and Fusion — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Nuclear Fission and Fusion labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Fission splits a heavy nucleus into two mid-weight fragments plus neutrons — mass converts to energy because the fragments bind tighter per nucleon.",
+        "Convert units before substituting: mass defects in u, energies in MeV via 1 u ↔ 931.5 MeV — mixing kg and joules here buries the answer in exponents.",
+        "Quote the unit with the result: 'Q ≈ 200 MeV per fission' — MeV per event, J per kilogram; state which accounting you are using.",
+        "Q-value: Q = (m_initial − m_final)c² with 1 u·c² ≈ 931.5 MeV — a 0.215 u defect in U-235 fission gives ~200 MeV; the conversion constant is the topic's centrepiece.",
+        "Chain factor k<1 subcritical, k=1 critical, k>1 supercritical."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Nuclear Fission and Fusion",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Fission and fusion release energy when products are more tightly bound, with Q=(mi−mf)c². Fission can multiply neutrons; fusion needs extreme conditions.",
+          "Fission — a heavy nucleus splits (U-235 + n → Ba-141 + Kr-92 + 3n + ~200 MeV): the fragments' binding energy per nucleon exceeds the parent's, and the difference is released. Example: 1 kg of U-235 fissioning releases ~8 × 10¹³ J — two million times the burning of 1 kg of coal.",
+          "Fusion — light nuclei merge (D + T → He-4 + n + 17.6 MeV): the curve of binding energy rises steeply at the light end. Example: the Sun converts 4 million tonnes of mass to energy every second by fusing hydrogen; a fusion gram outshines a fission kilogram per gram.",
+          "Chain reaction and criticality — each fission's 2-3 neutrons can trigger more: subcritical (dies out), critical (steady), supercritical (exponential). Example: reactors hold k = 1 with control rods absorbing the excess neutrons; bombs run k ≫ 1 — the same physics with a dial between them.",
+          "Fission splits a heavy nucleus into two mid-weight fragments plus neutrons — mass converts to energy because the fragments bind tighter per nucleon.",
+          "Convert units before substituting: mass defects in u, energies in MeV via 1 u ↔ 931.5 MeV — mixing kg and joules here buries the answer in exponents."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Nuclear physics",
+          "Diagram: Fission fusion - figure 1",
+          "Diagram: Fission fusion - figure 2",
+          "Diagram: Fission fusion - figure 3",
+          "Energy comes from reduced total rest mass.",
+          "Fission splits heavy nuclei; fusion combines light nuclei."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Q-value: Q = (m_initial − m_final)c² with 1 u·c² ≈ 931.5 MeV — a 0.215 u defect in U-235 fission gives ~200 MeV; the conversion constant is the topic's centrepiece.",
+          "Chain factor k<1 subcritical, k=1 critical, k>1 supercritical.",
+          "**Fission vs Fusion Energy Release:** Both release energy by moving toward higher $BE/A$ (iron peak). Fission splits heavy nuclei ($A > 56$) into medium fragments. Fusion combines light nuclei ($A < 56$) into heavier ones. Both increase the average $BE/A$ of the system.",
+          "**Chain Reaction Requirement:** Fission of $^{235}$U by thermal neutrons produces ~2.4 fast neutrons/fission. A sustained chain reaction requires at least 1 neutron to cause another fission ($k \\ge 1$). Critical mass is the minimum mass where neutron losses are balanced by productions. Moderators (graphite, water) slow neutrons to thermal energies to increase capture probability.",
+          "**Fusion Conditions:** Requires extreme temperature ($T \\sim 10^7-10^8$ K) for nuclei to overcome Coulomb barrier ($kT \\sim 1$ keV vs barrier $\\sim 1$ MeV). Quantum tunneling allows fusion at lower energies. Plasma confinement (magnetic/inertial) is needed to maintain density and temperature long enough for significant fusion (Lawson criterion: $n\\tau > 10^{20}$ m⁻³·s)."
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "D+T→⁴He+n releases approximately 17.6 MeV.",
+          "A fission chain is sustained only when enough emitted neutrons cause later fissions.",
+          "Fission and fusion release energy for the same structural reason: the products sit higher on the curve of binding energy per nucleon. Fission starts from a very heavy nucleus. Fusion starts from very light ones. A typical fission releases about 200 MeV, carried by the fragments, neutrons and radiation.",
+          "The working relations are Fission splits a heavy nucleus and Fusion joins light nuclei. Both can release energy. Name each symbol, convert the data into SI units, and only then substitute."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "Mass is converted to other forms of energy; total energy is conserved.",
+          "High temperature alone does not guarantee useful fusion; confinement matters.",
+          "A symbol is not a number until the unit is named.",
+          "A proportional relation is not an equality until the constant is included."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Q = Δm·c² with 1 u → 931.5 MeV: count nucleons before and after, subtract masses, multiply by 931.5 — three lines from reaction to MeV, no kg or J needed.",
+          "Chain factor k<1 subcritical, k=1 critical, k>1 supercritical.",
+          "Contrast fission and fusion by reactant mass and mechanism.",
+          "A reaction has mass defect 0.020 u. Estimate released energy in MeV."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "Contrast fission and fusion by reactant mass and mechanism.",
+          "A reaction has mass defect 0.020 u. Estimate released energy in MeV."
+        ]
+      }
+    ]
+  }
+}

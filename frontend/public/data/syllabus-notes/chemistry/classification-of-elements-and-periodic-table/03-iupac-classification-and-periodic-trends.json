@@ -1,0 +1,757 @@
+{
+  "title": "IUPAC Classification of Elements",
+  "unitSlug": "classification-of-elements-and-periodic-table",
+  "topicSlug": "iupac-classification-of-elements",
+  "topicTitle": "IUPAC classification of elements",
+  "relevance": 100,
+  "notes": [
+    "## 1. Topic Introduction — Naming the Table's Empty Seats\n\nNew superheavy elements spend years with only an atomic number and no agreed name. IUPAC's solution: a **systematic temporary name built from the digits of Z**, so every element — named or not — has an unambiguous label and a definite place in the table. The scheme also fixes the group-numbering system (1–18) that replaced the old IA/VIIIA maze.",
+    "## 2. Fundamental Concepts\n\n### 2.1 IUPAC group numbering (1–18)\n\n- The old split notation (IA, IIA, IIIB… VIIIB, zero group) is replaced by **consecutive numbering 1 to 18**.\n- Mapping: old IA → 1, IIA → 2, IIIB → 3 … VIIIB (iron family) → 8, 9, 10, IB → 11, IIB → 12, IIIA → 13 … VIIA → 17, zero → 18.\n- Advantage: one number per column, no A/B ambiguity between national conventions (old US vs European labels differed).\n\n### 2.2 Systematic naming of elements with Z > 100\n\nDigits → roots:\n\n| Digit | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |\n|---|---|---|---|---|---|---|---|---|---|---|\n| Root | **nil** | **un** | **bi** | **tri** | **quad** | **pent** | **hex** | **sept** | **oct** | **enn** |\n\n- Name = roots of the digits (in order) + **-ium**.\n- Symbol = first letters of the roots (first letter capital), two or three letters.\n- When two 'n' sounds meet, drop one: **enn + nil → ennil** (not enn-nil).\n\n### 2.3 Worked names (the exam's stock examples)\n\n| Z | Roots | Temporary name | Symbol | Permanent name |\n|---|---|---|---|---|\n| 104 | 1-0-4 | **Unnilquadium** | Unq | Rutherfordium (Rf) |\n| 105 | 1-0-5 | **Unnilpentium** | Unp | Dubnium (Db) |\n| 106 | 1-0-6 | **Unnilhexium** | Unh | Seaborgium (Sg) |\n| 107 | 1-0-7 | **Unnilseptium** | Uns | Bohrium (Bh) |\n| 108 | 1-0-8 | **Unniloctium** | Uno | Hassium (Hs) |\n| 109 | 1-0-9 | **Unnilennium** | Une | Meitnerium (Mt) |\n| 110 | 1-1-0 | **Ununnilium** | Uun | Darmstadtium (Ds) |\n| 111 | 1-1-1 | **Unununium** | Uuu | Roentgenium (Rg) |\n| 112 | 1-1-2 | **Ununbium** | Uub | Copernicium (Cn) |\n| 118 | 1-1-8 | **Ununoctium** | Uuo | Oganesson (Og) |\n\n### 2.4 Why the scheme exists\n\nDiscoveries from rival labs (e.g. 104–107: Dubna vs Berkeley) produced competing names that stalled for decades. IUPAC's digit-name is **automatic and neutral** — no scientist's name, no nationality — and lasts only until the confirmed permanent name is ratified.",
+    "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Example |\n|---|---|---|\n| **IUPAC** | International Union of Pure and Applied Chemistry — the naming authority | Ratifies element names |\n| **Systematic temporary name** | Digit-root name for an element awaiting confirmation | Unnilquadium for Z = 104 |\n| **Element 118 (Og)** | Oganesson — completes period 7 | Named 2016 |\n| **Group number (IUPAC)** | Consecutive 1–18 column label | Group 17 = halogens |",
+    "## 4. Detailed Explanation\n\n### 4.1 Building a name — the 3m drill\n\n**Q: Derive the IUPAC temporary name and symbol for Z = 117.**\nDigits: 1, 1, 7 → un, un, sept → **Ununseptium**, symbol **Uus** (now permanently Tennessine, Ts). The method: split Z into digits, translate each to its root, append -ium, take initials for the symbol.\n\n### 4.2 The special rules (where marks are lost)\n\n1. **enn + nil → ennil:** Z = 190 → un-enn-nil-ium = **Unennilium** (not Unennnilium).\n2. **enn + oct keeps both n's? No — the rule applies only before nil:** Z = 139 → un-tri-enn-ium = **Untriennium** (enn before ium keeps its n).\n3. All names end in **-ium**, even for elements expected to be gases — they are temporary stand-in names, not chemistry.\n\n### 4.3 The completed seventh period\n\nWith the naming of Nh (113), Mc (115), Lv (116), Ts (117) and Og (118) in 2016, **period 7 is complete with 118 elements** — the f-block actinoids and the final p-block row are filled. Any future element (Z = 119, 120) opens **period 8** and would start with 8s.",
+    "**The four blocks — what fills, where they sit, who they are**\n\n| Block | Subshell filling | Groups | Character |\n|---|---|---|---|\n| s | ns&#185;&#8211;&#178; | 1&#8211;2 (+He) | Very reactive metals; low IE; form +1/+2 ions |\n| p | np&#185;&#8211;&#8310; | 13&#8211;18 | Spread of properties: metals &#8594; metalloids &#8594; non-metals &#8594; noble gases |\n| d | (n&#8722;1)d&#185;&#8211;&#185;&#8304; | 3&#8211;12 | Transition metals; variable oxidation states; coloured ions |\n| f | (n&#8722;2)f&#185;&#8211;&#185;&#8308; | La/Ac series | Lanthanides, actinides; mostly +3; placed below |",
+    "## 5. Comparison Tables\n\n**Old group notation vs IUPAC numbering**\n\n| Old (US) | IUPAC | Family |\n|---|---|---|\n| IA | 1 | Alkali metals |\n| IIA | 2 | Alkaline earth metals |\n| IIIB–VIIIB | 3–10 | Transition series |\n| IB, IIB | 11, 12 | Coinage / zinc families |\n| IIIA–VA | 13–15 | Pnicogens, chalcogens… |\n| VIA, VIIA | 16, 17 | Chalcogens, halogens |\n| 0 | 18 | Noble gases |\n\n**Similarity:** both label the same columns; IUPAC numbering simply counts consecutively and removes the A/B clash.\n\n**Temporary vs permanent names**\n\n| Basis | Temporary (systematic) | Permanent |\n|---|---|---|\n| Basis of name | Digits of Z | Person/place/lab honour |\n| Given by | Automatic IUPAC rule | Discovery priority + IUPAC ratification |\n| Lifetime | Until ratification | Permanent |\n| Example | Uuo (Z = 118) | Oganesson (Og) |",
+    "## 6. Common Confusions\n\n**Symbol vs name initials:** the symbol comes from the **root initials in order** — Z = 107 → Un-nil-Septium → **Uus**; taking 'U' + element meaning loses the mark.",
+    "**enn before nil vs before oct:** drop the duplicate n only before **nil** (ennil); before other roots and before -ium the full \"enn\" stays.",
+    "**Temporary names never use capital roots:** Unnilquadium — only the first letter is capital; \"unNilquadium\" is wrong.",
+    "## 7. Exam Application\n\n**NEB-style (2m): Write the IUPAC name and symbol for the element with Z = 121.** — Digits 1, 2, 1 → un, bi, un → **Unbiunium**, symbol **Ubu** (a hypothetical period-8 element).",
+    "```svg The periodic table as four blocks — sorted by the subshell being filled\n<svg viewBox=\"0 0 640 340\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"340\" fill=\"#ffffff\"/><g fill=\"#eff6ff\" stroke=\"#1d4ed8\"><rect x=\"60\" y=\"50\" width=\"90\" height=\"30\"/><rect x=\"60\" y=\"85\" width=\"90\" height=\"30\"/><rect x=\"60\" y=\"120\" width=\"90\" height=\"30\"/><rect x=\"60\" y=\"155\" width=\"90\" height=\"30\"/><rect x=\"60\" y=\"190\" width=\"90\" height=\"30\"/><rect x=\"60\" y=\"225\" width=\"90\" height=\"30\"/><rect x=\"60\" y=\"260\" width=\"90\" height=\"30\"/></g><text x=\"105\" y=\"180\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"15\">s-block</text><g fill=\"#f0fdf4\" stroke=\"#166534\"><rect x=\"160\" y=\"120\" width=\"380\" height=\"30\"/><rect x=\"160\" y=\"155\" width=\"380\" height=\"30\"/><rect x=\"160\" y=\"190\" width=\"380\" height=\"30\"/><rect x=\"160\" y=\"225\" width=\"380\" height=\"30\"/><rect x=\"160\" y=\"260\" width=\"380\" height=\"30\"/><rect x=\"160\" y=\"50\" width=\"380\" height=\"60\"/></g><text x=\"350\" y=\"180\" text-anchor=\"middle\" fill=\"#166534\" font-size=\"15\">d-block (transition metals)</text><g fill=\"#fefce8\" stroke=\"#a16207\"><rect x=\"460\" y=\"50\" width=\"60\" height=\"240\"/></g><text x=\"490\" y=\"180\" text-anchor=\"middle\" fill=\"#a16207\" font-size=\"14\">p-block</text><g fill=\"#fdf2f8\" stroke=\"#be185d\"><rect x=\"160\" y=\"300\" width=\"230\" height=\"26\"/><rect x=\"160\" y=\"300\" width=\"0\" height=\"0\"/></g><text x=\"275\" y=\"318\" text-anchor=\"middle\" fill=\"#be185d\" font-size=\"12\">f-block (lanthanides, actinides)</text><text x=\"320\" y=\"30\" text-anchor=\"middle\" fill=\"#374151\" font-size=\"14\">periods = highest n in use; groups = outer electrons; blocks = subshell being filled</text></svg>\n```",
+    "**NEB-style (2m): Why did IUPAC introduce systematic nomenclature?** — Rival discovery claims (Z = 104–109) created naming disputes; a rule-based name derived from Z is neutral and unambiguous until priority is settled and a permanent name ratified.",
+    "**NEB-style (2m): Convert old group VIIA and group 0 to IUPAC numbering.** — VIIA → **group 17** (halogens); group 0 → **group 18** (noble gases).",
+    "## Periodic classification",
+    "Mendeleev ordered elements by atomic mass and predicted gaps; the modern periodic law orders by atomic number, which fixes his errors. Periods are horizontal (shell number), groups vertical (valence electrons). Across a period, size decreases, ionisation energy and electronegativity rise, metallic character falls; down a group, size rises and metallic character increases. Blocks s, p, d, f group elements by subshell being filled, and anomalies (e.g. Cr, Cu) follow from extra stability of half/full subshells.",
+    "### Diagram: Iupac classification of elements - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Iupac classification of elements - figure 2 reaction scheme\">\n<rect x=\"70\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reactant</text>\n  <rect x=\"250\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">conditions</text>\n  <rect x=\"430\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">product</text>\n  <polyline points=\"210,120 230,120 230,120 244,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,120 236,115 236,125\" fill=\"#4a5568\"/>\n  <polyline points=\"390,120 410,120 410,120 424,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,120 416,115 416,125\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Iupac classification of elements - figure 2</text>\n</svg>\n```",
+    "### Diagram: Iupac classification of elements - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Iupac classification of elements - figure 3 comparison table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observation</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reason</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">colour</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">changes</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">ions</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">gas/solid</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">bonds</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">released</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">exothermic</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Iupac classification of elements - figure 3</text>\n</svg>\n```",
+    "### Diagram: Iupac classification of elements - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Iupac classification of elements - figure 4 structure layers\">\n<rect x=\"140\" y=\"60\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"84\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">shell - outer</text>\n  <rect x=\"140\" y=\"102\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"126\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">subshell - s, p, d</text>\n  <rect x=\"140\" y=\"144\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"168\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">orbital - 2 electrons</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Iupac classification of elements - figure 4</text>\n</svg>\n```",
+    "### Diagram: Iupac classification of elements - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Iupac classification of elements - figure 5 composition\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 242.9,222.8 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"247.1\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">40%</text>\n  <path d=\"M190,150 L242.9,222.8 A90,90 0 0 1 104.4,177.8 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"207.1\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,177.8 A90,90 0 0 1 137.1,77.2 Z\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"132.9\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <path d=\"M190,150 L137.1,77.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"92.9\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">10%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element A</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element B</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element C</text>\n  <rect x=\"330\" y=\"170\" width=\"14\" height=\"14\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"182\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">other</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Iupac classification of elements - figure 5</text>\n</svg>\n```"
+  ],
+  "formulas": [
+    "- Name = root(Z₁) + root(Z₂) + root(Z₃) + ium\n- Symbol = first letter of each root (capital first letter only)\n- enn + nil → ennil (single n)"
+  ],
+  "universalFacts": [
+    "Oganesson (Og, Z = 118) honours Yuri Oganessian — only the second element named after a living scientist (after Seaborgium)."
+  ],
+  "examples": [
+    "***Z = 104 → Un-nil-quad-ium → Unnilquadium (Unq)*** — the template derivation; repeat the same three steps for any Z."
+  ],
+  "importantNotes": [
+    "No verified PYQ located for this topic; all items are NEB-style practice (derive name/symbol 2m; old→IUPAC groups 2m; special-rule items 1–2m)."
+  ],
+  "visualType": "periodic-table",
+  "confusion": [
+    "**Unnilquadium vs unnilquadium:** the symbol Unq capitalises only its first letter; the name capitalises only its first letter too — \"UNQ\"/\"UNNILQUADIUM\" are wrong.",
+    "**Z = 118 is Og, not Uuo, today:** the temporary name served 2002–2016; examiners accept either but the permanent name earns the mark."
+  ],
+  "practice": [
+    "Derive the temporary name and symbol for Z = 126.",
+    "Why can a temporary name be generated for an element that has not yet been synthesised?",
+    "Map the old groups IA, IIIB and VIIA onto IUPAC numbers."
+  ],
+  "keyPoints": [
+    "IUPAC groups: 1–18 consecutive (old IA→1 … zero→18). Temporary names for unnamed elements: digits → roots (0 nil, 1 un, 2 bi, 3 tri, 4 quad, 5 pent, 6 hex, 7 sept, 8 oct, 9 enn) + -ium; symbol = root initials. Special: enn+nil → ennil. Stock pairs: 104 Unq/Rf, 105 Unp/Db, 110 Uun/Ds, 111 Uuu/Rg, 118 Uuo/Og. Period 7 complete at Z = 118."
+  ],
+  "practiceQuestions": [
+    "**NEB-style (3m): State the IUPAC systematic nomenclature rules for elements with Z > 100 and derive the name for Z = 108.** — Rules: (1) split Z into digits and use the roots 0 nil, 1 un, 2 bi, 3 tri, 4 quad, 5 pent, 6 hex, 7 sept, 8 oct, 9 enn; (2) add the suffix **-ium**; (3) the symbol is formed from the roots' initials (first letter capital); (4) 'enn' before 'nil' becomes 'ennil'. **Z = 108:** 1, 0, 8 → un, nil, oct → **Unniloctium, symbol Uno** (permanent name: Hassium, Hs).",
+    "**NEB-style (2m): Write the temporary IUPAC name and symbol for Z = 111, and give its permanent name.** — 1, 1, 1 → un, un, un → **Unununium, Uuu**; permanent name **Roentgenium (Rg)**, honouring Röntgen.",
+    "**NEB-style (2m): Convert the old notations IIA, VIIA and 0 into IUPAC group numbers.** — IIA → **group 2** (alkaline earths); VIIA → **group 17** (halogens); 0 → **group 18** (noble gases). IUPAC numbers the 18 columns consecutively.",
+    "**NEB-style (2m): Apply the 'enn' rule: write the temporary name for Z = 190.** — 1, 9, 0 → un, enn, nil → the duplicate n is dropped before nil → **Unennilium**, symbol **Ueo**."
+  ],
+  "numericals": [
+    "Problem: Arrange Na⁺, Mg²⁺, Al³⁺ by radius and justify."
+  ],
+  "mcqs": [
+    {
+      "question": "The IUPAC temporary name for Z = 104 is:",
+      "options": [
+        "Unnilquadium",
+        "Unquadnilium",
+        "Ununquadium",
+        "Quadunnilium"
+      ],
+      "answer": "A",
+      "explanation": "1-0-4 → un-nil-quad + ium."
+    },
+    {
+      "question": "The root for the digit 9 is:",
+      "options": [
+        "non",
+        "enn",
+        "nov",
+        "nin"
+      ],
+      "answer": "B",
+      "explanation": "IUPAC uses 'enn', not 'non'."
+    },
+    {
+      "question": "The symbol of Ununseptium (Z = 117) was:",
+      "options": [
+        "Uus",
+        "Uus",
+        "Uusep",
+        "Usep"
+      ],
+      "answer": "A",
+      "explanation": "Un-un-sept → Uus (now Ts, Tennessine)."
+    },
+    {
+      "question": "In IUPAC numbering, the halogens are group:",
+      "options": [
+        "7",
+        "17",
+        "1",
+        "15"
+      ],
+      "answer": "B",
+      "explanation": "Old VIIA → group 17."
+    },
+    {
+      "question": "The temporary name for Z = 190 applies the rule:",
+      "options": [
+        "enn + nil → ennil",
+        "bi + nil → binil",
+        "un + un → un",
+        "oct + enn → octenn"
+      ],
+      "answer": "A",
+      "explanation": "Duplicate n dropped before nil."
+    },
+    {
+      "question": "Element 118 is permanently named:",
+      "options": [
+        "Oganesson",
+        "Oganeson",
+        "Ununoctium only",
+        "Roentgenium"
+      ],
+      "answer": "A",
+      "explanation": "Og — named 2016, honours Oganessian."
+    },
+    {
+      "question": "All IUPAC temporary names end in:",
+      "options": [
+        "-ide",
+        "-ium",
+        "-on",
+        "-ine"
+      ],
+      "answer": "B",
+      "explanation": "-ium, regardless of expected chemistry."
+    },
+    {
+      "question": "The old 'zero group' corresponds to IUPAC group:",
+      "options": [
+        "8",
+        "0",
+        "18",
+        "2"
+      ],
+      "answer": "C",
+      "explanation": "Noble gases are group 18."
+    }
+  ],
+  "source": "generated",
+  "generatedAt": "2026-09-10T13:48:26.104Z",
+  "bounds": [
+    "Limit to remember: v = v₀ sin ωt; i = i₀ sin(ωt + φ); rms v_rms = v₀/√2."
+  ],
+  "summary": "IUPAC replaced the tangled IA/VIIIB/zero labels with **consecutive group numbers 1–18** and gave every not-yet-named element a mechanical stand-in name: split the atomic number into digits, translate each through the roots nil-un-bi-tri-quad-pent-hex-sept-oct-enn, append **-ium**, and take the roots' initials as the symbol (Unnilquadium, Unq, for Z = 104; Ununoctium, Uuo, for Z = 118). One special rule — enn + nil → ennil — prevents double n's. The scheme is neutral in discovery disputes and works for elements that do not yet exist (Unbiunium for Z = 121). With Nh, Mc, Lv, Ts and Og ratified in 2016, period 7 is complete at 118 elements; the next element will open period 8.",
+  "enrichedContent": {
+    "notes": [
+      "## 1. Topic Introduction — Naming the Table's Empty Seats\n\nNew superheavy elements spend years with only an atomic number and no agreed name. IUPAC's solution: a **systematic temporary name built from the digits of Z**, so every element — named or not — has an unambiguous label and a definite place in the table. The scheme also fixes the group-numbering system (1–18) that replaced the old IA/VIIIA maze.",
+      "## 2. Fundamental Concepts\n\n### 2.1 IUPAC group numbering (1–18)\n\n- The old split notation (IA, IIA, IIIB… VIIIB, zero group) is replaced by **consecutive numbering 1 to 18**.\n- Mapping: old IA → 1, IIA → 2, IIIB → 3 … VIIIB (iron family) → 8, 9, 10, IB → 11, IIB → 12, IIIA → 13 … VIIA → 17, zero → 18.\n- Advantage: one number per column, no A/B ambiguity between national conventions (old US vs European labels differed).\n\n### 2.2 Systematic naming of elements with Z > 100\n\nDigits → roots:\n\n| Digit | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |\n|---|---|---|---|---|---|---|---|---|---|---|\n| Root | **nil** | **un** | **bi** | **tri** | **quad** | **pent** | **hex** | **sept** | **oct** | **enn** |\n\n- Name = roots of the digits (in order) + **-ium**.\n- Symbol = first letters of the roots (first letter capital), two or three letters.\n- When two 'n' sounds meet, drop one: **enn + nil → ennil** (not enn-nil).\n\n### 2.3 Worked names (the exam's stock examples)\n\n| Z | Roots | Temporary name | Symbol | Permanent name |\n|---|---|---|---|---|\n| 104 | 1-0-4 | **Unnilquadium** | Unq | Rutherfordium (Rf) |\n| 105 | 1-0-5 | **Unnilpentium** | Unp | Dubnium (Db) |\n| 106 | 1-0-6 | **Unnilhexium** | Unh | Seaborgium (Sg) |\n| 107 | 1-0-7 | **Unnilseptium** | Uns | Bohrium (Bh) |\n| 108 | 1-0-8 | **Unniloctium** | Uno | Hassium (Hs) |\n| 109 | 1-0-9 | **Unnilennium** | Une | Meitnerium (Mt) |\n| 110 | 1-1-0 | **Ununnilium** | Uun | Darmstadtium (Ds) |\n| 111 | 1-1-1 | **Unununium** | Uuu | Roentgenium (Rg) |\n| 112 | 1-1-2 | **Ununbium** | Uub | Copernicium (Cn) |\n| 118 | 1-1-8 | **Ununoctium** | Uuo | Oganesson (Og) |\n\n### 2.4 Why the scheme exists\n\nDiscoveries from rival labs (e.g. 104–107: Dubna vs Berkeley) produced competing names that stalled for decades. IUPAC's digit-name is **automatic and neutral** — no scientist's name, no nationality — and lasts only until the confirmed permanent name is ratified.",
+      "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Example |\n|---|---|---|\n| **IUPAC** | International Union of Pure and Applied Chemistry — the naming authority | Ratifies element names |\n| **Systematic temporary name** | Digit-root name for an element awaiting confirmation | Unnilquadium for Z = 104 |\n| **Element 118 (Og)** | Oganesson — completes period 7 | Named 2016 |\n| **Group number (IUPAC)** | Consecutive 1–18 column label | Group 17 = halogens |",
+      "## 4. Detailed Explanation\n\n### 4.1 Building a name — the 3m drill\n\n**Q: Derive the IUPAC temporary name and symbol for Z = 117.**\nDigits: 1, 1, 7 → un, un, sept → **Ununseptium**, symbol **Uus** (now permanently Tennessine, Ts). The method: split Z into digits, translate each to its root, append -ium, take initials for the symbol.\n\n### 4.2 The special rules (where marks are lost)\n\n1. **enn + nil → ennil:** Z = 190 → un-enn-nil-ium = **Unennilium** (not Unennnilium).\n2. **enn + oct keeps both n's? No — the rule applies only before nil:** Z = 139 → un-tri-enn-ium = **Untriennium** (enn before ium keeps its n).\n3. All names end in **-ium**, even for elements expected to be gases — they are temporary stand-in names, not chemistry.\n\n### 4.3 The completed seventh period\n\nWith the naming of Nh (113), Mc (115), Lv (116), Ts (117) and Og (118) in 2016, **period 7 is complete with 118 elements** — the f-block actinoids and the final p-block row are filled. Any future element (Z = 119, 120) opens **period 8** and would start with 8s.",
+      "**The four blocks — what fills, where they sit, who they are**\n\n| Block | Subshell filling | Groups | Character |\n|---|---|---|---|\n| s | ns&#185;&#8211;&#178; | 1&#8211;2 (+He) | Very reactive metals; low IE; form +1/+2 ions |\n| p | np&#185;&#8211;&#8310; | 13&#8211;18 | Spread of properties: metals &#8594; metalloids &#8594; non-metals &#8594; noble gases |\n| d | (n&#8722;1)d&#185;&#8211;&#185;&#8304; | 3&#8211;12 | Transition metals; variable oxidation states; coloured ions |\n| f | (n&#8722;2)f&#185;&#8211;&#185;&#8308; | La/Ac series | Lanthanides, actinides; mostly +3; placed below |",
+      "## 5. Comparison Tables\n\n**Old group notation vs IUPAC numbering**\n\n| Old (US) | IUPAC | Family |\n|---|---|---|\n| IA | 1 | Alkali metals |\n| IIA | 2 | Alkaline earth metals |\n| IIIB–VIIIB | 3–10 | Transition series |\n| IB, IIB | 11, 12 | Coinage / zinc families |\n| IIIA–VA | 13–15 | Pnicogens, chalcogens… |\n| VIA, VIIA | 16, 17 | Chalcogens, halogens |\n| 0 | 18 | Noble gases |\n\n**Similarity:** both label the same columns; IUPAC numbering simply counts consecutively and removes the A/B clash.\n\n**Temporary vs permanent names**\n\n| Basis | Temporary (systematic) | Permanent |\n|---|---|---|\n| Basis of name | Digits of Z | Person/place/lab honour |\n| Given by | Automatic IUPAC rule | Discovery priority + IUPAC ratification |\n| Lifetime | Until ratification | Permanent |\n| Example | Uuo (Z = 118) | Oganesson (Og) |",
+      "## 6. Common Confusions\n\n**Symbol vs name initials:** the symbol comes from the **root initials in order** — Z = 107 → Un-nil-Septium → **Uus**; taking 'U' + element meaning loses the mark.",
+      "**enn before nil vs before oct:** drop the duplicate n only before **nil** (ennil); before other roots and before -ium the full \"enn\" stays.",
+      "**Temporary names never use capital roots:** Unnilquadium — only the first letter is capital; \"unNilquadium\" is wrong.",
+      "## 7. Exam Application\n\n**NEB-style (2m): Write the IUPAC name and symbol for the element with Z = 121.** — Digits 1, 2, 1 → un, bi, un → **Unbiunium**, symbol **Ubu** (a hypothetical period-8 element).",
+      "```svg The periodic table as four blocks — sorted by the subshell being filled\n<svg viewBox=\"0 0 640 340\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"340\" fill=\"#ffffff\"/><g fill=\"#eff6ff\" stroke=\"#1d4ed8\"><rect x=\"60\" y=\"50\" width=\"90\" height=\"30\"/><rect x=\"60\" y=\"85\" width=\"90\" height=\"30\"/><rect x=\"60\" y=\"120\" width=\"90\" height=\"30\"/><rect x=\"60\" y=\"155\" width=\"90\" height=\"30\"/><rect x=\"60\" y=\"190\" width=\"90\" height=\"30\"/><rect x=\"60\" y=\"225\" width=\"90\" height=\"30\"/><rect x=\"60\" y=\"260\" width=\"90\" height=\"30\"/></g><text x=\"105\" y=\"180\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"15\">s-block</text><g fill=\"#f0fdf4\" stroke=\"#166534\"><rect x=\"160\" y=\"120\" width=\"380\" height=\"30\"/><rect x=\"160\" y=\"155\" width=\"380\" height=\"30\"/><rect x=\"160\" y=\"190\" width=\"380\" height=\"30\"/><rect x=\"160\" y=\"225\" width=\"380\" height=\"30\"/><rect x=\"160\" y=\"260\" width=\"380\" height=\"30\"/><rect x=\"160\" y=\"50\" width=\"380\" height=\"60\"/></g><text x=\"350\" y=\"180\" text-anchor=\"middle\" fill=\"#166534\" font-size=\"15\">d-block (transition metals)</text><g fill=\"#fefce8\" stroke=\"#a16207\"><rect x=\"460\" y=\"50\" width=\"60\" height=\"240\"/></g><text x=\"490\" y=\"180\" text-anchor=\"middle\" fill=\"#a16207\" font-size=\"14\">p-block</text><g fill=\"#fdf2f8\" stroke=\"#be185d\"><rect x=\"160\" y=\"300\" width=\"230\" height=\"26\"/><rect x=\"160\" y=\"300\" width=\"0\" height=\"0\"/></g><text x=\"275\" y=\"318\" text-anchor=\"middle\" fill=\"#be185d\" font-size=\"12\">f-block (lanthanides, actinides)</text><text x=\"320\" y=\"30\" text-anchor=\"middle\" fill=\"#374151\" font-size=\"14\">periods = highest n in use; groups = outer electrons; blocks = subshell being filled</text></svg>\n```",
+      "**NEB-style (2m): Why did IUPAC introduce systematic nomenclature?** — Rival discovery claims (Z = 104–109) created naming disputes; a rule-based name derived from Z is neutral and unambiguous until priority is settled and a permanent name ratified.",
+      "**NEB-style (2m): Convert old group VIIA and group 0 to IUPAC numbering.** — VIIA → **group 17** (halogens); group 0 → **group 18** (noble gases)."
+    ],
+    "confusion": [
+      "**Unnilquadium vs unnilquadium:** the symbol Unq capitalises only its first letter; the name capitalises only its first letter too — \"UNQ\"/\"UNNILQUADIUM\" are wrong.",
+      "**Z = 118 is Og, not Uuo, today:** the temporary name served 2002–2016; examiners accept either but the permanent name earns the mark."
+    ],
+    "keyPoints": [
+      "IUPAC groups: 1–18 consecutive (old IA→1 … zero→18). Temporary names for unnamed elements: digits → roots (0 nil, 1 un, 2 bi, 3 tri, 4 quad, 5 pent, 6 hex, 7 sept, 8 oct, 9 enn) + -ium; symbol = root initials. Special: enn+nil → ennil. Stock pairs: 104 Unq/Rf, 105 Unp/Db, 110 Uun/Ds, 111 Uuu/Rg, 118 Uuo/Og. Period 7 complete at Z = 118."
+    ],
+    "importantConcepts": [
+      "**Name = digits of Z:** the temporary name is a mechanical translation of the atomic number — no chemistry needed, so it works for elements not yet discovered."
+    ],
+    "examples": [
+      "***Z = 104 → Un-nil-quad-ium → Unnilquadium (Unq)*** — the template derivation; repeat the same three steps for any Z."
+    ],
+    "universalFacts": [
+      "Oganesson (Og, Z = 118) honours Yuri Oganessian — only the second element named after a living scientist (after Seaborgium)."
+    ],
+    "importantStatements": [
+      "\"The name of an element awaiting permanent ratification is built from the digits of its atomic number plus the suffix -ium.\""
+    ],
+    "importantNotes": [
+      "No verified PYQ located for this topic; all items are NEB-style practice (derive name/symbol 2m; old→IUPAC groups 2m; special-rule items 1–2m)."
+    ],
+    "examShortTricks": [
+      "Digit chant: \"nil-un-bi-tri-quad-pent-hex-sept-oct-enn.\" Symbol = initials in order. Only rule to memorise: enn + nil → ennil."
+    ],
+    "examNotes": [
+      "Show the digit split (e.g. 117 → 1·1·7) before writing the name — the marker checks the working. Quote at least one permanent counterpart (Rf, Db, Og) for presentation credit."
+    ],
+    "formulas": [
+      "- Name = root(Z₁) + root(Z₂) + root(Z₃) + ium\n- Symbol = first letter of each root (capital first letter only)\n- enn + nil → ennil (single n)"
+    ],
+    "practice": [
+      "Derive the temporary name and symbol for Z = 126.",
+      "Why can a temporary name be generated for an element that has not yet been synthesised?",
+      "Map the old groups IA, IIIB and VIIA onto IUPAC numbers."
+    ],
+    "practiceQuestions": [
+      "**NEB-style (3m): State the IUPAC systematic nomenclature rules for elements with Z > 100 and derive the name for Z = 108.** — Rules: (1) split Z into digits and use the roots 0 nil, 1 un, 2 bi, 3 tri, 4 quad, 5 pent, 6 hex, 7 sept, 8 oct, 9 enn; (2) add the suffix **-ium**; (3) the symbol is formed from the roots' initials (first letter capital); (4) 'enn' before 'nil' becomes 'ennil'. **Z = 108:** 1, 0, 8 → un, nil, oct → **Unniloctium, symbol Uno** (permanent name: Hassium, Hs).",
+      "**NEB-style (2m): Write the temporary IUPAC name and symbol for Z = 111, and give its permanent name.** — 1, 1, 1 → un, un, un → **Unununium, Uuu**; permanent name **Roentgenium (Rg)**, honouring Röntgen.",
+      "**NEB-style (2m): Convert the old notations IIA, VIIA and 0 into IUPAC group numbers.** — IIA → **group 2** (alkaline earths); VIIA → **group 17** (halogens); 0 → **group 18** (noble gases). IUPAC numbers the 18 columns consecutively.",
+      "**NEB-style (2m): Apply the 'enn' rule: write the temporary name for Z = 190.** — 1, 9, 0 → un, enn, nil → the duplicate n is dropped before nil → **Unennilium**, symbol **Ueo**."
+    ]
+  },
+  "importantConcepts": [
+    "**Name = digits of Z:** the temporary name is a mechanical translation of the atomic number — no chemistry needed, so it works for elements not yet discovered."
+  ],
+  "importantStatements": [
+    "\"The name of an element awaiting permanent ratification is built from the digits of its atomic number plus the suffix -ium.\""
+  ],
+  "examShortTricks": [
+    "Digit chant: \"nil-un-bi-tri-quad-pent-hex-sept-oct-enn.\" Symbol = initials in order. Only rule to memorise: enn + nil → ennil."
+  ],
+  "examNotes": [
+    "Show the digit split (e.g. 117 → 1·1·7) before writing the name — the marker checks the working. Quote at least one permanent counterpart (Rf, Db, Og) for presentation credit."
+  ],
+  "mcs": [
+    {
+      "question": "The IUPAC temporary name for Z = 104 is:",
+      "options": [
+        "Unnilquadium",
+        "Unquadnilium",
+        "Ununquadium",
+        "Quadunnilium"
+      ],
+      "answer": "A",
+      "explanation": "1-0-4 → un-nil-quad + ium."
+    },
+    {
+      "question": "The root for the digit 9 is:",
+      "options": [
+        "non",
+        "enn",
+        "nov",
+        "nin"
+      ],
+      "answer": "B",
+      "explanation": "IUPAC uses 'enn', not 'non'."
+    },
+    {
+      "question": "The symbol of Ununseptium (Z = 117) was:",
+      "options": [
+        "Uus",
+        "Uus",
+        "Uusep",
+        "Usep"
+      ],
+      "answer": "A",
+      "explanation": "Un-un-sept → Uus (now Ts, Tennessine)."
+    },
+    {
+      "question": "In IUPAC numbering, the halogens are group:",
+      "options": [
+        "7",
+        "17",
+        "1",
+        "15"
+      ],
+      "answer": "B",
+      "explanation": "Old VIIA → group 17."
+    },
+    {
+      "question": "The temporary name for Z = 190 applies the rule:",
+      "options": [
+        "enn + nil → ennil",
+        "bi + nil → binil",
+        "un + un → un",
+        "oct + enn → octenn"
+      ],
+      "answer": "A",
+      "explanation": "Duplicate n dropped before nil."
+    },
+    {
+      "question": "Element 118 is permanently named:",
+      "options": [
+        "Oganesson",
+        "Oganeson",
+        "Ununoctium only",
+        "Roentgenium"
+      ],
+      "answer": "A",
+      "explanation": "Og — named 2016, honours Oganessian."
+    },
+    {
+      "question": "All IUPAC temporary names end in:",
+      "options": [
+        "-ide",
+        "-ium",
+        "-on",
+        "-ine"
+      ],
+      "answer": "B",
+      "explanation": "-ium, regardless of expected chemistry."
+    },
+    {
+      "question": "The old 'zero group' corresponds to IUPAC group:",
+      "options": [
+        "8",
+        "0",
+        "18",
+        "2"
+      ],
+      "answer": "C",
+      "explanation": "Noble gases are group 18."
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "IUPAC classification of elements",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "IUPAC replaced the tangled IA/VIIIB/zero labels with **consecutive group numbers 1–18** and gave every not-yet-named element a mechanical stand-in name: split the atomic number into digits, translate each through the roots nil-un-bi-tri-quad-pent-hex-sept-oct-enn, append **-ium**, and take the roots' initials as the symbol (Unnilquadium, Unq, for Z = 104; Ununoctium, Uuo, for Z = 118). One special rule — enn + nil → ennil — prevents double n's. The scheme is neutral in discovery disputes and works for elements that do not yet exist (Unbiunium for Z = 121). With Nh, Mc, Lv, Ts and Og ratified in 2016, period 7 is complete at 118 elements; the next element will open period 8.",
+          "**Name = digits of Z:** the temporary name is a mechanical translation of the atomic number — no chemistry needed, so it works for elements not yet discovered.",
+          "IUPAC groups: 1–18 consecutive (old IA→1 … zero→18). Temporary names for unnamed elements: digits → roots (0 nil, 1 un, 2 bi, 3 tri, 4 quad, 5 pent, 6 hex, 7 sept, 8 oct, 9 enn) + -ium; symbol = root initials. Special: enn+nil → ennil. Stock pairs: 104 Unq/Rf, 105 Unp/Db, 110 Uun/Ds, 111 Uuu/Rg, 118 Uuo/Og. Period 7 complete at Z = 118."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Naming the Table's Empty Seats",
+          "2. Fundamental Concepts",
+          "3. Scientific Definitions",
+          "4. Detailed Explanation",
+          "\"The name of an element awaiting permanent ratification is built from the digits of its atomic number plus the suffix -ium.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- Name = root(Z₁) + root(Z₂) + root(Z₃) + ium\n- Symbol = first letter of each root (capital first letter only)\n- enn + nil → ennil (single n)"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***Z = 104 → Un-nil-quad-ium → Unnilquadium (Unq)*** — the template derivation; repeat the same three steps for any Z."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**Unnilquadium vs unnilquadium:** the symbol Unq capitalises only its first letter; the name capitalises only its first letter too — \"UNQ\"/\"UNNILQUADIUM\" are wrong.",
+          "**Z = 118 is Og, not Uuo, today:** the temporary name served 2002–2016; examiners accept either but the permanent name earns the mark."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Digit chant: \"nil-un-bi-tri-quad-pent-hex-sept-oct-enn.\" Symbol = initials in order. Only rule to memorise: enn + nil → ennil.",
+          "Show the digit split (e.g. 117 → 1·1·7) before writing the name — the marker checks the working. Quote at least one permanent counterpart (Rf, Db, Og) for presentation credit."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks)",
+          "**NEB-style (3m): State the IUPAC systematic nomenclature rules for elements with Z > 100 and derive the name for Z = 108.** — Rules: (1) split Z into digits and use the roots 0 nil, 1 un, 2 bi, 3 tri, 4 quad, 5 pent, 6 hex, 7 sept, 8 oct, 9 enn; (2) add the suffix **-ium**; (3) the symbol is formed from the roots' initials (first letter capital); (4) 'enn' before 'nil' becomes 'ennil'. **Z = 108:** 1, 0, 8 → un, nil, oct → **Unniloctium, symbol Uno** (permanent name: Hassium, Hs).",
+          "**NEB-style (2m): Write the temporary IUPAC name and symbol for Z = 111, and give its permanent name.** — 1, 1, 1 → un, un, un → **Unununium, Uuu**; permanent name **Roentgenium (Rg)**, honouring Röntgen."
+        ]
+      }
+    ]
+  },
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Explain the trend of atomic radius across period 3 (Na → Cl).",
+      "steps": [
+        "Same shell (n = 3) filled across the period",
+        "Z_eff = Z − σ rises as Z grows",
+        "Greater pull contracts the shell"
+      ],
+      "answer": "Radius falls from Na (186 pm) to Cl (99 pm)."
+    },
+    {
+      "id": "2",
+      "question": "Why does ionization energy fall down group 1?",
+      "steps": [
+        "Each step adds a shell",
+        "Outer electron farther from nucleus",
+        "Inner shells shield (σ rises) → easier removal"
+      ],
+      "answer": "Size and shielding increase; IE decreases Li > Na > K > Rb > Cs."
+    },
+    {
+      "id": "3",
+      "question": "Why is the electron affinity of Cl higher than F?",
+      "steps": [
+        "F's compact 2p shell forces the incoming electron next to existing pairs",
+        "Repulsion reduces the energy released",
+        "Cl's larger 3p shell relieves repulsion"
+      ],
+      "answer": "Inter-electronic repulsion in small F lowers its EA below Cl."
+    },
+    {
+      "id": "4",
+      "question": "Arrange Na, Mg, Al by metallic character and justify.",
+      "steps": [
+        "Metallic character = ease of losing electrons",
+        "IE₁ rises Na < Mg < Al",
+        "Loss becomes harder across the period"
+      ],
+      "answer": "Na > Mg > Al (decreasing metallic character)."
+    }
+  ],
+  "specialNotes": [
+    "Cl > F in electron affinity (small F interelectronic repulsion) is the classic anomaly."
+  ],
+  "importantTasks": [
+    "Draw the trend arrows on a blank periodic table for IE and radius."
+  ],
+  "diagrams": [
+    {
+      "title": "IUPAC classification of elements — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "IUPAC classification of elements Classification of Elements and Periodic Table diagram",
+      "schematic": true,
+      "nodes": [
+        "Classification of elements into different groups, periods and blocks",
+        "IUPAC classification of elements",
+        "1. Topic Introduction — Naming the Table's Empty Seats",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "IUPAC classification of elements — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "IUPAC classification of elements labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "IUPAC groups: 1–18 consecutive (old IA→1 … zero→18). Temporary names for unnamed elements: digits → roots (0 nil, 1 un, 2 bi, 3 tri, 4 quad, 5 pent, 6 hex, 7 sept, 8 oct, 9 enn) + -ium; symbol = root initials. Special: enn+nil → ennil. Stock pairs: 104 Unq/Rf, 105 Unp/Db, 110 Uun/Ds, 111 Uuu/Rg, 118 Uuo/Og. Period 7 complete at Z = 118.",
+        "- Name = root(Z₁) + root(Z₂) + root(Z₃) + ium\n- Symbol = first letter of each root (capital first letter only)\n- enn + nil → ennil (single n)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "classification-of-elements-and-periodic-table",
+    "syllabusIndex": 89,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Modern periodic law and modern periodic table",
+      "Classification of elements into different groups, periods and blocks"
+    ],
+    "leadsTo": [
+      "Nuclear charge and effective nuclear charge",
+      "Periodic trend and periodicity: atomic radii, ionic radii, ionization energy, electron affinity, electronegativity, metallic characters (general trend and explanation only)"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Classification & comparison",
+    "bloomLevel": "Analyze",
+    "difficulty": "Foundation",
+    "nebContentArea": "Classification of Elements and Periodic Table",
+    "nebPriorityScore": 57,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 89,
+    "nebQuestionNumbers": "Group B SAQ (5 marks)",
+    "askingPattern": "Group B SAQ (5 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (Classification of Elements and Periodic Table), \"IUPAC classification of elements\" is a classification & comparison topic. It builds on: Modern periodic law and modern periodic table; Classification of elements into different groups, periods and blocks. It prepares the learner for: Nuclear charge and effective nuclear charge; Periodic trend and periodicity: atomic radii, ionic radii, ionization energy, electron affinity, electronegativity, metallic characters (general trend and explanation only). NEB asks it through Group B SAQ (5 marks).",
+    "coreConcept": "Name = digits of Z: the temporary name is a mechanical translation of the atomic number — no chemistry needed, so it works for elements not yet discovered.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Modern periodic law and modern periodic table and Classification of elements into different groups, periods and blocks before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Name = digits of Z: the temporary name is a mechanical translation of the atomic number — no chemistry needed, so it works for elements not yet discovered."
+      },
+      {
+        "stage": "Key principles",
+        "content": "IUPAC groups: 1–18 consecutive (old IA→1 … zero→18). Temporary names for unnamed elements: digits → roots (0 nil, 1 un, 2 bi, 3 tri, 4 quad, 5 pent, 6 hex, 7 sept, 8 oct, 9 enn) + -ium; symbol = root initials. Special: enn+nil → ennil. Stock pairs: 104 Unq/Rf, 105 Unp/Db, 110 Uun/Ds, 111 Uuu/Rg, 118 Uuo/Og. Period 7 complete at Z = 118. · Name = digits of Z: the temporary name is a mechanical translation of the atomic number — no chemistry needed, so it works for elements not yet discovered."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- Name = root(Z₁) + root(Z₂) + root(Z₃) + ium\n- Symbol = first letter of each root (capital first letter only)\n- enn + nil → ennil (single n)"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Naming the Table's Empty Seats → 2. Fundamental Concepts → 3. Scientific Definitions → 4. Detailed Explanation"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Covers only: iupac classification of elements (within Classification of Elements and Periodic Table). · Out of scope here: topics of neighbouring units in Chemistry — don't mix them. · State the limit / condition where a formula or rule stops being valid before applying it."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Z = 104 → Un-nil-quad-ium → Unnilquadium (Unq) — the template derivation; repeat the same three steps for any Z. · Derive the temporary name and symbol for Z = 126. · Why can a temporary name be generated for an element that has not yet been synthesised?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "Show the digit split (e.g. 117 → 1·1·7) before writing the name — the marker checks the working. Quote at least one permanent counterpart (Rf, Db, Og) for presentation credit. · Digit chant: \"nil-un-bi-tri-quad-pent-hex-sept-oct-enn.\" Symbol = initials in order. Only rule to memorise: enn + nil → ennil."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Classification of elements into different groups, periods and blocks",
+      "Read the core definition: Name = digits of Z: the temporary name is a mechanical translation of the atomic number — no chemistry needed, so it works for elements not…",
+      "Study 1. Topic Introduction — Naming the Table's Empty Seats",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Scientific Definitions",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Naming the Table's Empty Seats",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "4. Detailed Explanation"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "O…",
+        "St…",
+        "Lim…"
+      ],
+      "applications": [
+        "…",
+        "D…",
+        "Wh…",
+        "Map…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "**N…"
+      ],
+      "examFocus": [
+        "…",
+        "D…"
+      ]
+    },
+    "summary": "IUPAC replaced the tangled IA/VIIIB/zero labels with **consecutive group numbers 1–18** and gave every not-yet-named element a mechanical stand-in name: split the atomic number into digits, translate each through the roots nil-un-bi-tri-quad-pent-hex-sept-oct-enn, append **-ium**, and take the roots' initials as the symbol (Unnilquadium, Unq, for Z = 104; Ununoctium, Uuo, for Z = 118). One special rule — enn + nil → ennil — prevents double n's. The scheme is neutral in discovery disputes and works for elements that do not yet exist (Unbiunium for Z = 121). With Nh, Mc, Lv, Ts and Og ratified in 2016, period 7 is complete at 118 elements; the next element will open period 8."
+  },
+  "comprehension": {
+    "bloomLevel": "Analyze",
+    "conceptualQuestions": [
+      "**NEB-style (3m): State the IUPAC systematic nomenclature rules for elements with Z > 100 and derive the name for Z = 108.** — Rules: (1) split Z into digits and use the roots 0 nil, 1 un, 2 bi, 3 tri, 4 quad, 5 pent, 6 hex, 7 sept, 8 oct, 9 enn; (2) add the suffix **-ium**; (3) the symbol is formed from the roots' initials (first letter capital); (4) 'enn' before 'nil' becomes 'ennil'. **Z = 108:** 1, 0, 8 → un, nil, oct → **Unniloctium, symbol Uno** (permanent name: Hassium, Hs).",
+      "**NEB-style (2m): Write the temporary IUPAC name and symbol for Z = 111, and give its permanent name.** — 1, 1, 1 → un, un, un → **Unununium, Uuu**; permanent name **Roentgenium (Rg)**, honouring Röntgen.",
+      "**NEB-style (2m): Convert the old notations IIA, VIIA and 0 into IUPAC group numbers.** — IIA → **group 2** (alkaline earths); VIIA → **group 17** (halogens); 0 → **group 18** (noble gases). IUPAC numbers the 18 columns consecutively.",
+      "**NEB-style (2m): Apply the 'enn' rule: write the temporary name for Z = 190.** — 1, 9, 0 → un, enn, nil → the duplicate n is dropped before nil → **Unennilium**, symbol **Ueo**.",
+      "***Z = 104 → Un-nil-quad-ium → Unnilquadium (Unq)*** — the template derivation; repeat the same three steps for any Z."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"IUPAC classification of elements\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "IUPAC classification of elements — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "IUPAC groups: 1–18 consecutive (old IA→1 … zero→18). Temporary names for unnamed elements: digits → roots (0 nil, 1 un, 2 bi, 3 tri, 4 quad, 5 pent, 6 hex, 7 sept, 8 oct, 9 enn) + -ium; symbol = root initials. Special: e…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- Name = root(Z₁) + root(Z₂) + root(Z₃) + ium\n- Symbol = first letter of each root (capital first letter only)\n- enn + nil → ennil (single n)",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Name = digits of Z: the temporary name is a mechanical translation of the atomic number — no chemistry needed, so it works for elements not yet discovered.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Unnilquadium vs unnilquadium",
+          "the symbol Unq capitalises only its first letter; the name capitalises only its first letter too — \"UNQ\"/\"UNNILQUADIUM\" are wrong."
+        ],
+        [
+          "Z = 118 is Og, not Uuo, today",
+          "the temporary name served 2002–2016; examiners accept either but the permanent name earns the mark."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- Name = root(Z₁) + root(Z₂) + root(Z₃) + ium\n- Symbol = first letter of each root (capital first letter only)\n- enn + nil → ennil (single n)",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Digit chant: \"nil-un-bi-tri-quad-pent-hex-sept-oct-enn.\" Symbol = initials in order. Only rule to memorise: enn + nil → ennil.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The IUPAC temporary name for Z = 104 is:",
+          "A",
+          "1-0-4 → un-nil-quad + ium."
+        ],
+        [
+          "Q2",
+          "The root for the digit 9 is:",
+          "B",
+          "IUPAC uses 'enn', not 'non'."
+        ],
+        [
+          "Q3",
+          "The symbol of Ununseptium (Z = 117) was:",
+          "A",
+          "Un-un-sept → Uus (now Ts, Tennessine)."
+        ],
+        [
+          "Q4",
+          "In IUPAC numbering, the halogens are group:",
+          "B",
+          "Old VIIA → group 17."
+        ],
+        [
+          "Q5",
+          "The temporary name for Z = 190 applies the rule:",
+          "A",
+          "Duplicate n dropped before nil."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "IUPAC classification of elements — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "IUPAC classification of elements Classification of Elements and Periodic Table diagram",
+      "schematic": true,
+      "nodes": [
+        "Classification of elements into different groups, periods and blocks",
+        "IUPAC classification of elements",
+        "1. Topic Introduction — Naming the Table's Empty Seats",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "IUPAC classification of elements — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "IUPAC classification of elements labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "IUPAC groups: 1–18 consecutive (old IA→1 … zero→18). Temporary names for unnamed elements: digits → roots (0 nil, 1 un, 2 bi, 3 tri, 4 quad, 5 pent, 6 hex, 7 sept, 8 oct, 9 enn) + -ium; symbol = root initials. Special: enn+nil → ennil. Stock pairs: 104 Unq/Rf, 105 Unp/Db, 110 Uun/Ds, 111 Uuu/Rg, 118 Uuo/Og. Period 7 complete at Z = 118.",
+        "- Name = root(Z₁) + root(Z₂) + root(Z₃) + ium\n- Symbol = first letter of each root (capital first letter only)\n- enn + nil → ennil (single n)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ]
+}

@@ -1,0 +1,610 @@
+{
+  "title": "Mechanics — Statics and Dynamics",
+  "unitSlug": "computational-methods-or-mechanics",
+  "topicSlug": "mechanics-statics-and-dynamics",
+  "topicTitle": "Mechanics (optional): Statics — forces and resultant forces, parallelogram law of forces, composition and resolution of forces, resultant of coplanar forces acting on a point; Dynamics — motion of particle in a straight line, motion with uniform acceleration, motion under gravity, motion down a smooth inclined plane",
+  "relevance": 100,
+  "notes": [
+    "## 1. Topic Introduction — Statics and Dynamics: The Two Halves of Mechanics\n\nMechanics splits by one question: is the body accelerating? **Statics** studies bodies at rest or in uniform motion — forces in balance; **dynamics** studies accelerated motion — forces causing change. This canonical is the overview that anchors both halves in Newton's three laws.",
+    "## 2. Theorem Mirror\n\n- **First law (inertia):** a body remains at rest or in uniform straight-line motion unless a net external force acts — rest and uniform motion are the same state, distinguished by frame only.\n- **Second law:** net force = rate of change of momentum = ma (for constant mass) — the quantitative engine of dynamics.\n- **Third law:** forces occur in mutual pairs, equal and opposite, acting on *different* bodies — never cancelling on one body.\n- **Statics' condition:** equilibrium ⟺ ΣF = 0 (and Σmoment = 0 for extended bodies); dynamics' condition: ΣF = ma.\n- **Kinematics toolkit:** v = u + at, s = ut + ½at², v² = u² + 2as — the three equations of uniformly accelerated motion.",
+    "## 3. Deep Conceptual — Statics as the Degenerate Case of Dynamics\n\n- Setting a = 0 in ΣF = ma collapses dynamics into statics: the second law doesn't retire at equilibrium — it reads \"the forces sum to zero.\" Every statics problem is a dynamics problem whose acceleration is known to be zero.\n- **Why the third law never cancels forces:** action and reaction act on *different* bodies, so they never appear together in one body's ΣF — the common misconception that they \"balance\" confuses the bookkeeping of two bodies with the balance of one. Equilibrium is about *one* body's force inventory; the third law is about *pairs* of bodies.\n- **Inertia as the zero-force behaviour:** the first law is not a preamble to the second but its a = 0 reading plus a claim about frames — it defines the inertial frames in which ΣF = ma is even true.",
+    "## 4. Deep Conceptual — The Three Equations as a Complete System\n\n- For uniform acceleration, the three kinematic equations connect the five quantities (u, v, a, t, s); any problem supplies three and asks for the others. **Choosing the equation that omits the unknown you don't care about** is the whole solution strategy: no t ⟹ v² = u² + 2as; no s ⟹ v = u + at; no v ⟹ s = ut + ½at².\n- **Sign discipline is the hidden content:** gravity down, initial velocity up — the equations are vector statements along one axis; every \"tricky\" projectile-style answer error is a sign error, not a physics error. Declaring the positive direction first is the discipline that makes the algebra mechanical.",
+    "## 5. Worked Example Types\n\n- **Type A — statics identification:** decide equilibrium versus acceleration from ΣF.\n- **Type B — equation selection:** pick the kinematic equation omitting the irrelevant quantity.\n- **Type C — sign discipline:** motion under gravity with declared positive direction.\n- **Type D — law application:** identify which Newton law answers a given scenario.",
+    "## 6. Common Confusions\n\n**\"Action–reaction cancel\":** they act on different bodies — only forces on the *same* body can cancel. **\"An object at rest has no forces\":** it has forces in balance — ΣF = 0, not F = 0 on each.",
+    "**Mechanics — statics vs dynamics, classified**\n\n| Branch | Defining condition | Core law | Typical question |\n|---|---|---|---|\n| Statics | a = 0 (equilibrium) | Sum F = 0, sum torque = 0 | Will this structure hold? |\n| Dynamics | a != 0 | Sum F = ma | How does motion evolve? |\n| Kinematics | Forces ignored | v = u + at family | Describe the motion first |\n| Bridge law | First law = statics inside dynamics | Inertia | Why no force can mean no change |",
+    "## Computational methods / mechanics",
+    "Computational thinking breaks a method into steps a machine can follow - input, process, output - useful for numerical solving (iteration, approximation) of problems without closed-form answers. Mechanics applies mathematics to motion: position, velocity, acceleration, Newton's laws and energy. Both show mathematics as a toolkit for modelling and solving, not only proving.",
+    "### Diagram: Mechanics statics and dynamics - figure 1\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Mechanics statics and dynamics - figure 1 graph sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">x</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">f(x)</text>\n  <polyline points=\"80,220 160,160 240,90 320,70 400,110 480,200\" fill=\"none\" stroke=\"#6b46c1\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">function shape</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Mechanics statics and dynamics - figure 1</text>\n</svg>\n```",
+    "### Diagram: Mechanics statics and dynamics - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Mechanics statics and dynamics - figure 2 reasoning steps\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">formula</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">substitute</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">simplify</text>\n  <rect x=\"250\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">answer</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <polyline points=\"210,190 230,190 230,190 244,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,190 236,185 236,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Mechanics statics and dynamics - figure 2</text>\n</svg>\n```",
+    "### Diagram: Mechanics statics and dynamics - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Mechanics statics and dynamics - figure 3 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">idea</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">rule</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">example</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">definition</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state it</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">a² − b²</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">apply it</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">(a − b)(a + b)</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">check</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">substitute</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">x = 1</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Mechanics statics and dynamics - figure 3</text>\n</svg>\n```",
+    "### Diagram: Mechanics statics and dynamics - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Mechanics statics and dynamics - figure 4 parts sketch\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 190.0,240.0 Z\" fill=\"#6b46c1\" opacity=\"0.85\"/>\n  <text x=\"250.0\" y=\"150.0\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">50%</text>\n  <path d=\"M190,150 L190.0,240.0 A90,90 0 0 1 104.4,122.2 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"141.5\" y=\"185.3\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,122.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"154.7\" y=\"101.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#6b46c1\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 1</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 2</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 3</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Mechanics statics and dynamics - figure 4</text>\n</svg>\n```",
+    "### Diagram: Mechanics statics and dynamics - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Mechanics statics and dynamics - figure 5 method order\">\n<line x1=\"40\" y1=\"150\" x2=\"560\" y2=\"150\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"566,150 554,145 554,155\" fill=\"#4a5568\"/>\n  <circle cx=\"60\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"60\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">read</text>\n  <text x=\"60\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">question</text>\n  <circle cx=\"180\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"180\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">plan</text>\n  <text x=\"180\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">method</text>\n  <circle cx=\"300\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"300\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">solve</text>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">steps</text>\n  <circle cx=\"420\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"420\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">check</text>\n  <text x=\"420\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">verify</text>\n  <circle cx=\"540\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"540\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state</text>\n  <text x=\"540\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">answer</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Mechanics statics and dynamics - figure 5</text>\n</svg>\n```"
+  ],
+  "confusion": [
+    "❌ Resultant of two forces is always their sum. ✅ R = √(P²+Q²+2PQcosθ) — it ranges from |P−Q| to P+Q depending on the angle.",
+    "❌ Equilibrium means no forces act. ✅ Forces balance: the resultant (and total torque) is zero — forces act, they cancel."
+  ],
+  "practice": [
+    "A body at rest on a table: identify the forces and show they balance.",
+    "Choose the right kinematic equation for \"find distance without knowing the final velocity\".",
+    "State Newton's third law and explain why its pair never cancels."
+  ],
+  "universalFacts": [
+    "Any three of (u, v, a, t, s) determine the other two through the kinematic system."
+  ],
+  "animation3D": "computational-methods-or-mechanics",
+  "motionGraphics": "computational-methods-or-mechanics",
+  "examples": [
+    "***The third law's bookkeeping*** - action and reaction act on different bodies, so they never meet in one body's force sum; equilibrium is one body's inventory."
+  ],
+  "practiceQuestions": [
+    "**NEB-style (5m): A book rests on a table. Identify all forces acting on it and show they balance; explain why the book's weight and its reaction on the table do not cancel.** — **Forces on the book:** weight W (down, the Earth's pull) and the table's normal reaction N (up). **Balance:** no acceleration ⟹ ΣF = 0 ⟹ N = W. **The non-cancellation:** the book's weight and the book's reaction on the table (equal to N by the third law) act on *different* bodies — table and book — so they never enter the same force sum; the book is in equilibrium because *its own two* forces (W and N) cancel, not because of any action–reaction pair. **Deep point:** equilibrium is one body's ledger; the third law is a two-body pairing rule — confusing them produces the classic \"everything cancels so nothing moves\" paradox, dissolved by asking \"forces on *whom*?\"",
+    "**NEB-style (6m): A particle starts from rest with uniform acceleration 4 m/s². Find its velocity and displacement after 3 s, and verify with a third equation.** — **Data:** u = 0, a = 4, t = 3. **Velocity:** v = u + at = 0 + 12 = **12 m/s**. **Displacement:** s = ut + ½at² = 0 + ½·4·9 = **18 m**. **Cross-check via v² = u² + 2as:** 144 = 0 + 2·4·s ⟹ s = 144/8 = **18 m** ✓ — two independent routes agree. **Deep point:** the verification used the equation that omits t — the one quantity already consumed; a three-equation system on three knowns is overdetermined, and the spare equation is a free correctness check worth one line.",
+    "**NEB-style (6m): A stone is dropped from a height of 80 m (take g = 10 m/s²). Find the time of fall and the impact speed, declaring your positive direction.** — **Positive direction: downward** (the motion's direction). **Data:** u = 0, a = g = 10, s = 80. **Time (omitting v):** s = ut + ½at² ⟹ 80 = 5t² ⟹ t² = 16 ⟹ **t = 4 s**. **Impact speed (omitting t):** v² = u² + 2as = 0 + 2·10·80 = 1600 ⟹ **v = 40 m/s**. **Consistency:** v = u + at = 0 + 10·4 = 40 ✓ — all three equations agree. **Deep point:** declaring \"downward positive\" before computing is what lets g enter as +10 and every sign follow mechanically; the same problem with \"upward positive\" works identically with g = −10 — the physics never depended on the choice, only the signs did.",
+    "**NEB-style (6m): A ball is thrown vertically upward at 20 m/s (g = 10 m/s²). Find the maximum height, the time to reach it, and the total flight time — and explain the symmetry.** — **Positive direction: upward.** **At the top v = 0:** v² = u² + 2as ⟹ 0 = 400 − 20s ⟹ **h = 20 m**. **Time up:** v = u + at ⟹ 0 = 20 − 10t ⟹ **t = 2 s**. **Total flight:** by symmetry the fall from 20 m takes the same 2 s ⟹ **4 s** total; algebraically s = ut + ½at² with s = 0 (return to start): 0 = 20t − 5t² ⟹ t = 4 (the non-zero root). **Symmetry explained:** with constant g and no air resistance, the upward and downward legs traverse the same height profile with accelerations equal in magnitude — time up = time down, and the impact speed equals the launch speed (energy conservation's kinematic face). **Deep point:** the s = 0 root of the displacement equation is where the \"total flight\" answer hides — reading a quadratic's roots as physical events (launch and return) is the sign-disciplined way to see symmetry instead of assuming it."
+  ],
+  "formulas": [
+    "ΣF = 0 (equilibrium); ΣF = ma (dynamics)",
+    "v = u + at; s = ut + ½at²; v² = u² + 2as"
+  ],
+  "keyPoints": [
+    "Statics: equilibrium, sum F = 0. Dynamics: acceleration, sum F = ma - the second law covers both, statics is the a = 0 case. Three laws: inertia (and inertial frames), F = dp/dt = ma, mutual pairs on different bodies. Kinematics: v = u + at, s = ut + at^2/2, v^2 = u^2 + 2as - choose the equation omitting the unneeded quantity. Sign discipline first: declare the positive direction, then the algebra is mechanical."
+  ],
+  "summary": "Mechanics' two halves share one law: statics is ΣF = ma with a = 0, dynamics is the full equation. Newton's three laws supply the frame (inertia), the engine (F = ma), and the bookkeeping rule (pairs on different bodies — never cancelling within one body's ledger). The kinematic system v = u + at, s = ut + ½at², v² = u² + 2as is complete: three knowns of (u, v, a, t, s) fix the rest, the choice of equation omits the irrelevant quantity, and the spare equation verifies. Declare the positive direction first; the signs then do the physics for you.",
+  "specialNotes": [
+    "Resolve-then-add beats the parallelogram formula for 3+ forces — components along chosen axes.",
+    "Lami's theorem (P/sinα = Q/sinβ = R/sinγ) handles three-force equilibrium directly — quote for three concurrent forces."
+  ],
+  "importantStatements": [
+    "Rest and uniform motion are the same state - the first law says so."
+  ],
+  "importantNotes": [
+    "NEB-style practice beyond the verified PYQs recorded on the parent canonicals."
+  ],
+  "examShortTricks": [
+    "List knowns against (u, v, a, t, s) - the missing two pick the equation before any algebra."
+  ],
+  "examNotes": [
+    "State the positive direction explicitly in every motion answer - markers award the discipline."
+  ],
+  "mcs": [
+    {
+      "question": "Maximum resultant of P and Q occurs when they are:",
+      "options": [
+        "Opposite",
+        "Perpendicular",
+        "Parallel (same direction)",
+        "At 120°"
+      ],
+      "answer": "C",
+      "explanation": "R = P + Q when θ = 0."
+    },
+    {
+      "question": "Minimum resultant of two forces:",
+      "options": [
+        "P + Q",
+        "P − Q (|difference|)",
+        "0 always",
+        "√(PQ)"
+      ],
+      "answer": "B",
+      "explanation": "Opposite directions give |P − Q|."
+    },
+    {
+      "question": "A body in equilibrium has resultant:",
+      "options": [
+        "Maximum",
+        "Zero",
+        "Unity",
+        "Along motion"
+      ],
+      "answer": "B",
+      "explanation": "Zero net force (and torque) for equilibrium."
+    }
+  ],
+  "importantConcepts": [
+    "Statics is dynamics with a = 0 - one law, two subjects."
+  ],
+  "importantTasks": [
+    "Compute the resultant of two forces at 0°, 60°, 90°, 180° and tabulate.",
+    "Solve one three-force equilibrium with Lami's theorem."
+  ],
+  "duplicateType": 1,
+  "enrichedContent": {
+    "notes": [
+      "## 1. Topic Introduction — Statics and Dynamics: The Two Halves of Mechanics\n\nMechanics splits by one question: is the body accelerating? **Statics** studies bodies at rest or in uniform motion — forces in balance; **dynamics** studies accelerated motion — forces causing change. This canonical is the overview that anchors both halves in Newton's three laws.",
+      "## 2. Theorem Mirror\n\n- **First law (inertia):** a body remains at rest or in uniform straight-line motion unless a net external force acts — rest and uniform motion are the same state, distinguished by frame only.\n- **Second law:** net force = rate of change of momentum = ma (for constant mass) — the quantitative engine of dynamics.\n- **Third law:** forces occur in mutual pairs, equal and opposite, acting on *different* bodies — never cancelling on one body.\n- **Statics' condition:** equilibrium ⟺ ΣF = 0 (and Σmoment = 0 for extended bodies); dynamics' condition: ΣF = ma.\n- **Kinematics toolkit:** v = u + at, s = ut + ½at², v² = u² + 2as — the three equations of uniformly accelerated motion.",
+      "## 3. Deep Conceptual — Statics as the Degenerate Case of Dynamics\n\n- Setting a = 0 in ΣF = ma collapses dynamics into statics: the second law doesn't retire at equilibrium — it reads \"the forces sum to zero.\" Every statics problem is a dynamics problem whose acceleration is known to be zero.\n- **Why the third law never cancels forces:** action and reaction act on *different* bodies, so they never appear together in one body's ΣF — the common misconception that they \"balance\" confuses the bookkeeping of two bodies with the balance of one. Equilibrium is about *one* body's force inventory; the third law is about *pairs* of bodies.\n- **Inertia as the zero-force behaviour:** the first law is not a preamble to the second but its a = 0 reading plus a claim about frames — it defines the inertial frames in which ΣF = ma is even true.",
+      "## 4. Deep Conceptual — The Three Equations as a Complete System\n\n- For uniform acceleration, the three kinematic equations connect the five quantities (u, v, a, t, s); any problem supplies three and asks for the others. **Choosing the equation that omits the unknown you don't care about** is the whole solution strategy: no t ⟹ v² = u² + 2as; no s ⟹ v = u + at; no v ⟹ s = ut + ½at².\n- **Sign discipline is the hidden content:** gravity down, initial velocity up — the equations are vector statements along one axis; every \"tricky\" projectile-style answer error is a sign error, not a physics error. Declaring the positive direction first is the discipline that makes the algebra mechanical.",
+      "## 5. Worked Example Types\n\n- **Type A — statics identification:** decide equilibrium versus acceleration from ΣF.\n- **Type B — equation selection:** pick the kinematic equation omitting the irrelevant quantity.\n- **Type C — sign discipline:** motion under gravity with declared positive direction.\n- **Type D — law application:** identify which Newton law answers a given scenario.",
+      "## 6. Common Confusions\n\n**\"Action–reaction cancel\":** they act on different bodies — only forces on the *same* body can cancel. **\"An object at rest has no forces\":** it has forces in balance — ΣF = 0, not F = 0 on each.",
+      "**Mechanics — statics vs dynamics, classified**\n\n| Branch | Defining condition | Core law | Typical question |\n|---|---|---|---|\n| Statics | a = 0 (equilibrium) | Sum F = 0, sum torque = 0 | Will this structure hold? |\n| Dynamics | a != 0 | Sum F = ma | How does motion evolve? |\n| Kinematics | Forces ignored | v = u + at family | Describe the motion first |\n| Bridge law | First law = statics inside dynamics | Inertia | Why no force can mean no change |"
+    ],
+    "keyPoints": [
+      "Statics: equilibrium, sum F = 0. Dynamics: acceleration, sum F = ma - the second law covers both, statics is the a = 0 case. Three laws: inertia (and inertial frames), F = dp/dt = ma, mutual pairs on different bodies. Kinematics: v = u + at, s = ut + at^2/2, v^2 = u^2 + 2as - choose the equation omitting the unneeded quantity. Sign discipline first: declare the positive direction, then the algebra is mechanical."
+    ],
+    "importantConcepts": [
+      "Statics is dynamics with a = 0 - one law, two subjects."
+    ],
+    "examples": [
+      "***The third law's bookkeeping*** - action and reaction act on different bodies, so they never meet in one body's force sum; equilibrium is one body's inventory."
+    ],
+    "universalFacts": [
+      "Any three of (u, v, a, t, s) determine the other two through the kinematic system."
+    ],
+    "importantStatements": [
+      "Rest and uniform motion are the same state - the first law says so."
+    ],
+    "importantNotes": [
+      "NEB-style practice beyond the verified PYQs recorded on the parent canonicals."
+    ],
+    "examShortTricks": [
+      "List knowns against (u, v, a, t, s) - the missing two pick the equation before any algebra."
+    ],
+    "examNotes": [
+      "State the positive direction explicitly in every motion answer - markers award the discipline."
+    ],
+    "formulas": [
+      "- ΣF = 0 (equilibrium); ΣF = ma (dynamics)\n- v = u + at; s = ut + ½at²; v² = u² + 2as"
+    ],
+    "practice": [
+      "A body at rest on a table: identify the forces and show they balance.",
+      "Choose the right kinematic equation for \"find distance without knowing the final velocity\".",
+      "State Newton's third law and explain why its pair never cancels."
+    ],
+    "practiceQuestions": [
+      "**NEB-style (5m): A book rests on a table. Identify all forces acting on it and show they balance; explain why the book's weight and its reaction on the table do not cancel.** — **Forces on the book:** weight W (down, the Earth's pull) and the table's normal reaction N (up). **Balance:** no acceleration ⟹ ΣF = 0 ⟹ N = W. **The non-cancellation:** the book's weight and the book's reaction on the table (equal to N by the third law) act on *different* bodies — table and book — so they never enter the same force sum; the book is in equilibrium because *its own two* forces (W and N) cancel, not because of any action–reaction pair. **Deep point:** equilibrium is one body's ledger; the third law is a two-body pairing rule — confusing them produces the classic \"everything cancels so nothing moves\" paradox, dissolved by asking \"forces on *whom*?\"",
+      "**NEB-style (6m): A particle starts from rest with uniform acceleration 4 m/s². Find its velocity and displacement after 3 s, and verify with a third equation.** — **Data:** u = 0, a = 4, t = 3. **Velocity:** v = u + at = 0 + 12 = **12 m/s**. **Displacement:** s = ut + ½at² = 0 + ½·4·9 = **18 m**. **Cross-check via v² = u² + 2as:** 144 = 0 + 2·4·s ⟹ s = 144/8 = **18 m** ✓ — two independent routes agree. **Deep point:** the verification used the equation that omits t — the one quantity already consumed; a three-equation system on three knowns is overdetermined, and the spare equation is a free correctness check worth one line.",
+      "**NEB-style (6m): A stone is dropped from a height of 80 m (take g = 10 m/s²). Find the time of fall and the impact speed, declaring your positive direction.** — **Positive direction: downward** (the motion's direction). **Data:** u = 0, a = g = 10, s = 80. **Time (omitting v):** s = ut + ½at² ⟹ 80 = 5t² ⟹ t² = 16 ⟹ **t = 4 s**. **Impact speed (omitting t):** v² = u² + 2as = 0 + 2·10·80 = 1600 ⟹ **v = 40 m/s**. **Consistency:** v = u + at = 0 + 10·4 = 40 ✓ — all three equations agree. **Deep point:** declaring \"downward positive\" before computing is what lets g enter as +10 and every sign follow mechanically; the same problem with \"upward positive\" works identically with g = −10 — the physics never depended on the choice, only the signs did.",
+      "**NEB-style (6m): A ball is thrown vertically upward at 20 m/s (g = 10 m/s²). Find the maximum height, the time to reach it, and the total flight time — and explain the symmetry.** — **Positive direction: upward.** **At the top v = 0:** v² = u² + 2as ⟹ 0 = 400 − 20s ⟹ **h = 20 m**. **Time up:** v = u + at ⟹ 0 = 20 − 10t ⟹ **t = 2 s**. **Total flight:** by symmetry the fall from 20 m takes the same 2 s ⟹ **4 s** total; algebraically s = ut + ½at² with s = 0 (return to start): 0 = 20t − 5t² ⟹ t = 4 (the non-zero root). **Symmetry explained:** with constant g and no air resistance, the upward and downward legs traverse the same height profile with accelerations equal in magnitude — time up = time down, and the impact speed equals the launch speed (energy conservation's kinematic face). **Deep point:** the s = 0 root of the displacement equation is where the \"total flight\" answer hides — reading a quadratic's roots as physical events (launch and return) is the sign-disciplined way to see symmetry instead of assuming it."
+    ]
+  },
+  "exercises": [
+    {
+      "id": "1",
+      "question": "State the parallelogram law of forces.",
+      "steps": [
+        "Two forces from a point → diagonal of the completed parallelogram",
+        "R = √(P² + Q² + 2PQ cosθ)",
+        "θ = angle between P and Q"
+      ],
+      "answer": "R = √(P² + Q² + 2PQ cosθ)."
+    },
+    {
+      "id": "2",
+      "question": "Find the resultant of 3 N and 4 N at right angles.",
+      "steps": [
+        "θ = 90° → cosθ = 0",
+        "R = √(9 + 16) = 5"
+      ],
+      "answer": "5 N (at tan⁻¹(4/3) to the 3 N force)."
+    },
+    {
+      "id": "3",
+      "question": "State the conditions of equilibrium of concurrent forces.",
+      "steps": [
+        "ΣFx = 0 and ΣFy = 0",
+        "Resultant zero → no acceleration",
+        "Closed force triangle"
+      ],
+      "answer": "Sum of components along two perpendicular axes is zero."
+    }
+  ],
+  "numericals": [
+    "Two equal forces P at angle 120°: R = √(P² + P² + 2P²cos120) = √(P²) = P — resultant equals each force.",
+    "Resolve 10 N at 30° to horizontal: Fx = 10cos30 = 8.66 N, Fy = 5 N."
+  ],
+  "mcqs": [
+    {
+      "question": "Maximum resultant of P and Q occurs when they are:",
+      "options": [
+        "Opposite",
+        "Perpendicular",
+        "Parallel (same direction)",
+        "At 120°"
+      ],
+      "answer": "C",
+      "explanation": "R = P + Q when θ = 0."
+    },
+    {
+      "question": "Minimum resultant of two forces:",
+      "options": [
+        "P + Q",
+        "P − Q (|difference|)",
+        "0 always",
+        "√(PQ)"
+      ],
+      "answer": "B",
+      "explanation": "Opposite directions give |P − Q|."
+    },
+    {
+      "question": "A body in equilibrium has resultant:",
+      "options": [
+        "Maximum",
+        "Zero",
+        "Unity",
+        "Along motion"
+      ],
+      "answer": "B",
+      "explanation": "Zero net force (and torque) for equilibrium."
+    }
+  ],
+  "diagrams": [
+    {
+      "title": "Mechanics (optional): Statics — forces and resultant forces, parallelogram law of forces, composition and resolution of forces, resultant of coplanar forces acting on a point; Dynamics — motion of particle in a straight line, motion with uniform acceleration, motion under gravity, motion down a smooth inclined plane — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Mechanics (optional): Statics — forces and resultant forces, parallelogram law of forces, composition and resolution of forces, resultant of coplanar forces acting on a point; Dynamics — motion of particle in a straight line, motion with uniform acceleration, motion under gravity, motion down a smooth inclined plane  diagram",
+      "schematic": true,
+      "nodes": [
+        "Mechanics (optional): Statics — forces and resultant forces, parallelogram law of forces, composition and resolution of forces, resultant of coplanar forces acting on a point; Dynamics — motion of particle in a straight line, motion with uniform acceleration, motion under gravity, motion down a smooth inclined plane",
+        "1. Topic Introduction — Statics and Dynamics: The Two Halves of Mechanics",
+        "2. Theorem Mirror",
+        "3. Deep Conceptual — Statics as the Degenerate Case of Dynamics",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Mechanics (optional): Statics — forces and resultant forces, parallelogram law of forces, composition and resolution of forces, resultant of coplanar forces acting on a point; Dynamics — motion of particle in a straight line, motion with uniform acceleration, motion under gravity, motion down a smooth inclined plane — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Mechanics (optional): Statics — forces and resultant forces, parallelogram law of forces, composition and resolution of forces, resultant of coplanar forces acting on a point; Dynamics — motion of particle in a straight line, motion with uniform acceleration, motion under gravity, motion down a smooth inclined plane labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Statics: equilibrium, sum F = 0. Dynamics: acceleration, sum F = ma - the second law covers both, statics is the a = 0 case. Three laws: inertia (and inertial frames), F = dp/dt = ma, mutual pairs on different bodies. Kinematics: v = u + at, s = ut + at^2/2, v^2 = u^2 + 2as - choose the equation omitting the unneeded quantity. Sign discipline first: declare the positive direction, then the algebra is mechanical.",
+        "ΣF = 0 (equilibrium); ΣF = ma (dynamics)",
+        "v = u + at; s = ut + ½at²; v² = u² + 2as"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "mathematics",
+    "unitId": "computational-methods-or-mechanics",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "mathematics",
+    "category": "Law & principle",
+    "bloomLevel": "Understand",
+    "difficulty": "Intermediate",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Mathematics (), \"Mechanics (optional): Statics — forces and resultant forces, parallelogram law of forces, composition and resolution of forces, resultant of coplanar forces acting on a point; Dynamics — motion of particle in a straight line, motion with uniform acceleration, motion under gravity, motion down a smooth inclined plane\" is a law & principle topic. It is an entry concept of this unit. It completes the unit's conceptual chain.",
+    "coreConcept": "Statics is dynamics with a = 0 - one law, two subjects.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: ."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Statics is dynamics with a = 0 - one law, two subjects."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Statics: equilibrium, sum F = 0. Dynamics: acceleration, sum F = ma - the second law covers both, statics is the a = 0 case. Three laws: inertia (and inertial frames), F = dp/dt = ma, mutual pairs on different bodies. Kinematics: v = u + at, s = ut + at^2/2, v^2 = u^2 + 2as - choose the equation omitting the unneeded quantity. Sign discipline first: declare the positive direction, then the algebra is mechanical. · Statics is dynamics with a = 0 - one law, two subjects."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "ΣF = 0 (equilibrium); ΣF = ma (dynamics) · v = u + at; s = ut + ½at²; v² = u² + 2as"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Statics and Dynamics: The Two Halves of Mechanics → 2. Theorem Mirror → 3. Deep Conceptual — Statics as the Degenerate Case of Dynamics → 4. Deep Conceptual — The Three Equations as a Complete System"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "The third law's bookkeeping - action and reaction act on different bodies, so they never meet in one body's force sum; equilibrium is one body's inventory. · A body at rest on a table: identify the forces and show they balance. · Choose the right kinematic equation for \"find distance without knowing the final velocity\"."
+      },
+      {
+        "stage": "Exam link",
+        "content": "State the positive direction explicitly in every motion answer - markers award the discipline. · List knowns against (u, v, a, t, s) - the missing two pick the equation before any algebra."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite:",
+      "Read the core definition: Statics is dynamics with a = 0 - one law, two subjects.",
+      "Study 1. Topic Introduction — Statics and Dynamics: The Two Halves of Mechanics",
+      "Study 2. Theorem Mirror",
+      "Study 3. Deep Conceptual — Statics as the Degenerate Case of Dynamics",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "S…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Statics and Dynamics: The Two Halves of Mechanics",
+        "2. Theorem Mirror",
+        "3. Deep Conceptual — Statics as the Degenerate Case of Dynamics",
+        "4. Deep Conceptual — The Three Equations as a Complete System"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "v…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "A…",
+        "Ch…",
+        "Sta…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "**N…"
+      ],
+      "examFocus": [
+        "…",
+        "L…"
+      ]
+    },
+    "summary": "Mechanics' two halves share one law: statics is ΣF = ma with a = 0, dynamics is the full equation. Newton's three laws supply the frame (inertia), the engine (F = ma), and the bookkeeping rule (pairs on different bodies — never cancelling within one body's ledger). The kinematic system v = u + at, s = ut + ½at², v² = u² + 2as is complete: three knowns of (u, v, a, t, s) fix the rest, the choice of equation omits the irrelevant quantity, and the spare equation verifies. Declare the positive direction first; the signs then do the physics for you."
+  },
+  "comprehension": {
+    "bloomLevel": "Understand",
+    "conceptualQuestions": [
+      "**NEB-style (5m): A book rests on a table. Identify all forces acting on it and show they balance; explain why the book's weight and its reaction on the table do not cancel.** — **Forces on the book:** weight W (down, the Earth's pull) and the table's normal reaction N (up). **Balance:** no acceleration ⟹ ΣF = 0 ⟹ N = W. **The non-cancellation:** the book's weight and the book's reaction on the table (equal to N by the third law) act on *different* bodies — table and book — so they never enter the same force sum; the book is in equilibrium because *its own two* forces (W and N) cancel, not because of any action–reaction pair. **Deep point:** equilibrium is one body's ledger; the third law is a two-body pairing rule — confusing them produces the classic \"everything cancels so nothing moves\" paradox, dissolved by asking \"forces on *whom*?\"",
+      "**NEB-style (6m): A particle starts from rest with uniform acceleration 4 m/s². Find its velocity and displacement after 3 s, and verify with a third equation.** — **Data:** u = 0, a = 4, t = 3. **Velocity:** v = u + at = 0 + 12 = **12 m/s**. **Displacement:** s = ut + ½at² = 0 + ½·4·9 = **18 m**. **Cross-check via v² = u² + 2as:** 144 = 0 + 2·4·s ⟹ s = 144/8 = **18 m** ✓ — two independent routes agree. **Deep point:** the verification used the equation that omits t — the one quantity already consumed; a three-equation system on three knowns is overdetermined, and the spare equation is a free correctness check worth one line.",
+      "**NEB-style (6m): A stone is dropped from a height of 80 m (take g = 10 m/s²). Find the time of fall and the impact speed, declaring your positive direction.** — **Positive direction: downward** (the motion's direction). **Data:** u = 0, a = g = 10, s = 80. **Time (omitting v):** s = ut + ½at² ⟹ 80 = 5t² ⟹ t² = 16 ⟹ **t = 4 s**. **Impact speed (omitting t):** v² = u² + 2as = 0 + 2·10·80 = 1600 ⟹ **v = 40 m/s**. **Consistency:** v = u + at = 0 + 10·4 = 40 ✓ — all three equations agree. **Deep point:** declaring \"downward positive\" before computing is what lets g enter as +10 and every sign follow mechanically; the same problem with \"upward positive\" works identically with g = −10 — the physics never depended on the choice, only the signs did.",
+      "**NEB-style (6m): A ball is thrown vertically upward at 20 m/s (g = 10 m/s²). Find the maximum height, the time to reach it, and the total flight time — and explain the symmetry.** — **Positive direction: upward.** **At the top v = 0:** v² = u² + 2as ⟹ 0 = 400 − 20s ⟹ **h = 20 m**. **Time up:** v = u + at ⟹ 0 = 20 − 10t ⟹ **t = 2 s**. **Total flight:** by symmetry the fall from 20 m takes the same 2 s ⟹ **4 s** total; algebraically s = ut + ½at² with s = 0 (return to start): 0 = 20t − 5t² ⟹ t = 4 (the non-zero root). **Symmetry explained:** with constant g and no air resistance, the upward and downward legs traverse the same height profile with accelerations equal in magnitude — time up = time down, and the impact speed equals the launch speed (energy conservation's kinematic face). **Deep point:** the s = 0 root of the displacement equation is where the \"total flight\" answer hides — reading a quadratic's roots as physical events (launch and return) is the sign-disciplined way to see symmetry instead of assuming it.",
+      "***The third law's bookkeeping*** - action and reaction act on different bodies, so they never meet in one body's force sum; equilibrium is one body's inventory."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Mechanics (optional): Statics — forces and resultant forces, parallelogram law of forces, composition and resolution of forces, resultant of coplanar forces acting on a point; Dynamics — motion of particle in a straight line, motion with uniform acceleration, motion under gravity, motion down a smooth inclined plane\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Mechanics (optional): Statics — forces and resultant forces, parallelogram law of forces, composition and resolution of forces, resultant of coplanar forces acting on a point; Dynamics — motion of particle in a straight line, motion with uniform acceleration, motion under gravity, motion down a smooth inclined plane — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Statics: equilibrium, sum F = 0. Dynamics: acceleration, sum F = ma - the second law covers both, statics is the a = 0 case. Three laws: inertia (and inertial frames), F = dp/dt = ma, mutual pairs on different bodies. Ki…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "ΣF = 0 (equilibrium); ΣF = ma (dynamics)",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "v = u + at; s = ut + ½at²; v² = u² + 2as",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Statics is dynamics with a = 0 - one law, two subjects.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "❌ Resultant of two forces is always their sum. ✅ R = √(P²+Q²+2PQcosθ)",
+          "it ranges from |P−Q| to P+Q depending on the angle."
+        ],
+        [
+          "❌ Equilibrium means no forces act. ✅ Forces balance",
+          "the resultant (and total torque) is zero — forces act, they cancel."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "ΣF = 0 (equilibrium); ΣF = ma (dynamics)",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "v = u + at; s = ut + ½at²; v² = u² + 2as",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "List knowns against (u, v, a, t, s) - the missing two pick the equation before any algebra.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Maximum resultant of P and Q occurs when they are:",
+          "C",
+          "R = P + Q when θ = 0."
+        ],
+        [
+          "Q2",
+          "Minimum resultant of two forces:",
+          "B",
+          "Opposite directions give |P − Q|."
+        ],
+        [
+          "Q3",
+          "A body in equilibrium has resultant:",
+          "B",
+          "Zero net force (and torque) for equilibrium."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Velocity–time relation",
+      "type": "line-graph",
+      "xAxis": "Time (s)",
+      "yAxis": "Velocity (m/s)",
+      "relation": "Slope gives acceleration; area under curve gives displacement",
+      "shapeDescription": "Straight line for uniform acceleration; curved for non-uniform acceleration",
+      "examUse": "Read slope and area in 5-mark SAQ / 8-mark LAQ",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Mechanics (optional): Statics — forces and resultant forces, parallelogram law of forces, composition and resolution of forces, resultant of coplanar forces acting on a point; Dynamics — motion of particle in a straight line, motion with uniform acceleration, motion under gravity, motion down a smooth inclined plane — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Mechanics (optional): Statics — forces and resultant forces, parallelogram law of forces, composition and resolution of forces, resultant of coplanar forces acting on a point; Dynamics — motion of particle in a straight line, motion with uniform acceleration, motion under gravity, motion down a smooth inclined plane  diagram",
+      "schematic": true,
+      "nodes": [
+        "Mechanics (optional): Statics — forces and resultant forces, parallelogram law of forces, composition and resolution of forces, resultant of coplanar forces acting on a point; Dynamics — motion of particle in a straight line, motion with uniform acceleration, motion under gravity, motion down a smooth inclined plane",
+        "1. Topic Introduction — Statics and Dynamics: The Two Halves of Mechanics",
+        "2. Theorem Mirror",
+        "3. Deep Conceptual — Statics as the Degenerate Case of Dynamics",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Mechanics (optional): Statics — forces and resultant forces, parallelogram law of forces, composition and resolution of forces, resultant of coplanar forces acting on a point; Dynamics — motion of particle in a straight line, motion with uniform acceleration, motion under gravity, motion down a smooth inclined plane — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Mechanics (optional): Statics — forces and resultant forces, parallelogram law of forces, composition and resolution of forces, resultant of coplanar forces acting on a point; Dynamics — motion of particle in a straight line, motion with uniform acceleration, motion under gravity, motion down a smooth inclined plane labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Statics: equilibrium, sum F = 0. Dynamics: acceleration, sum F = ma - the second law covers both, statics is the a = 0 case. Three laws: inertia (and inertial frames), F = dp/dt = ma, mutual pairs on different bodies. Kinematics: v = u + at, s = ut + at^2/2, v^2 = u^2 + 2as - choose the equation omitting the unneeded quantity. Sign discipline first: declare the positive direction, then the algebra is mechanical.",
+        "ΣF = 0 (equilibrium); ΣF = ma (dynamics)",
+        "v = u + at; s = ut + ½at²; v² = u² + 2as"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Mechanics (optional): Statics — forces and resultant forces, parallelogram law of forces, composition and resolution of forces, resultant of coplanar forces acting on a point; Dynamics — motion of particle in a straight line, motion with uniform acceleration, motion under gravity, motion down a smooth inclined plane",
+    "classification": "Syllabus topic",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Mechanics' two halves share one law: statics is ΣF = ma with a = 0, dynamics is the full equation. Newton's three laws supply the frame (inertia), the engine (F = ma), and the bookkeeping rule (pairs on different bodies — never cancelling within one body's ledger). The kinematic system v = u + at, s = ut + ½at², v² = u² + 2as is complete: three knowns of (u, v, a, t, s) fix the rest, the choice of equation omits the irrelevant quantity, and the spare equation verifies. Declare the positive direction first; the signs then do the physics for you.",
+          "Statics is dynamics with a = 0 - one law, two subjects.",
+          "Statics: equilibrium, sum F = 0. Dynamics: acceleration, sum F = ma - the second law covers both, statics is the a = 0 case. Three laws: inertia (and inertial frames), F = dp/dt = ma, mutual pairs on different bodies. Kinematics: v = u + at, s = ut + at^2/2, v^2 = u^2 + 2as - choose the equation omitting the unneeded quantity. Sign discipline first: declare the positive direction, then the algebra is mechanical."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Statics and Dynamics: The Two Halves of Mechanics",
+          "2. Theorem Mirror",
+          "3. Deep Conceptual — Statics as the Degenerate Case of Dynamics",
+          "4. Deep Conceptual — The Three Equations as a Complete System",
+          "Rest and uniform motion are the same state - the first law says so."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "ΣF = 0 (equilibrium); ΣF = ma (dynamics)",
+          "v = u + at; s = ut + ½at²; v² = u² + 2as"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***The third law's bookkeeping*** - action and reaction act on different bodies, so they never meet in one body's force sum; equilibrium is one body's inventory."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ Resultant of two forces is always their sum. ✅ R = √(P²+Q²+2PQcosθ) — it ranges from |P−Q| to P+Q depending on the angle.",
+          "❌ Equilibrium means no forces act. ✅ Forces balance: the resultant (and total torque) is zero — forces act, they cancel."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "List knowns against (u, v, a, t, s) - the missing two pick the equation before any algebra.",
+          "State the positive direction explicitly in every motion answer - markers award the discipline."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "**NEB-style (5m): A book rests on a table. Identify all forces acting on it and show they balance; explain why the book's weight and its reaction on the table do not cancel.** — **Forces on the book:** weight W (down, the Earth's pull) and the table's normal reaction N (up). **Balance:** no acceleration ⟹ ΣF = 0 ⟹ N = W. **The non-cancellation:** the book's weight and the book's reaction on the table (equal to N by the third law) act on *different* bodies — table and book — so they never enter the same force sum; the book is in equilibrium because *its own two* forces (W and N) cancel, not because of any action–reaction pair. **Deep point:** equilibrium is one body's ledger; the third law is a two-body pairing rule — confusing them produces the classic \"everything cancels so nothing moves\" paradox, dissolved by asking \"forces on *whom*?\"",
+          "**NEB-style (6m): A particle starts from rest with uniform acceleration 4 m/s². Find its velocity and displacement after 3 s, and verify with a third equation.** — **Data:** u = 0, a = 4, t = 3. **Velocity:** v = u + at = 0 + 12 = **12 m/s**. **Displacement:** s = ut + ½at² = 0 + ½·4·9 = **18 m**. **Cross-check via v² = u² + 2as:** 144 = 0 + 2·4·s ⟹ s = 144/8 = **18 m** ✓ — two independent routes agree. **Deep point:** the verification used the equation that omits t — the one quantity already consumed; a three-equation system on three knowns is overdetermined, and the spare equation is a free correctness check worth one line."
+        ]
+      }
+    ]
+  }
+}

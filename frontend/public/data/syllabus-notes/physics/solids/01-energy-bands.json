@@ -1,0 +1,621 @@
+{
+  "title": "Energy Bands in Solids",
+  "unitSlug": "solids",
+  "topicSlug": "energy-bands",
+  "topicTitle": "Energy Bands in Solids",
+  "relevance": 100,
+  "notes": [
+    "When many atoms form a solid, interactions split atomic energy levels into closely spaced allowed bands separated by forbidden energy gaps. Electrons cannot occupy energies in an ideal band gap.",
+    "The valence band contains bonding electrons; the conduction band contains mobile carriers. The gap Eg=Ec−Ev and the band filling help explain conductivity.",
+    "Metals have partially filled bands or overlapping bands. Insulators have a large gap and very few room-temperature carriers. Semiconductors have a smaller gap, so thermal or optical excitation can promote electrons into the conduction band.",
+    "In an intrinsic semiconductor, promoting an electron leaves a hole in the valence band. Both the electron and the hole can carry current; heating can therefore increase carrier concentration.",
+    "A photon can excite an electron across the gap if hν≥Eg. This underlies photoconductivity and semiconductor photodetectors.",
+    "The valence band is built from the outer occupied levels. In an insulator at low temperature it is full, and a full band carries no current because every electron that could move is matched by one moving the other way. The conduction band is the next higher band. The gap between them is the energy an electron must gain before it can drift.",
+    "**Energy bands — materials classified**\n\n| Material | Gap | Behaviour |\n|---|---|---|\n| Conductor | No gap (overlap) | Free electrons |\n| Semiconductor | ~1 eV | Conduction at room temp |\n| Insulator | > 3 eV | No conduction |",
+    "## Solids",
+    "Amorphous solids (glass, plastic) have no long-range order; crystalline solids do, with unit cells repeated in lattices (simple cubic, BCC, FCC). Density depends on packing; anisotropy (different behaviour in different directions) distinguishes crystals from amorphous solids. Elasticity, thermal expansion and electrical conductivity are all explained from the lattice of atoms bonded in position.",
+    "### Diagram: Energy bands - figure 1\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Energy bands - figure 1 axes sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">independent quantity</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">dependent quantity</text>\n  <polyline points=\"80,220 180,190 280,120 380,90 460,60\" fill=\"none\" stroke=\"#2b6cb0\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">typical relation</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Energy bands - figure 1</text>\n</svg>\n```",
+    "### Diagram: Energy bands - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Energy bands - figure 2 cause and effect\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">law</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">equation</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">result</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Energy bands - figure 2</text>\n</svg>\n```",
+    "### Diagram: Energy bands - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Energy bands - figure 3 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">quantity</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">symbol</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">SI unit</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">force</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">F</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">newton</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">E</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">joule</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">power</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">P</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">watt</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Energy bands - figure 3</text>\n</svg>\n```",
+    "### Diagram: Energy bands - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Energy bands - figure 4 labelled sketch\">\n<ellipse cx=\"300\" cy=\"150\" rx=\"55\" ry=\"55\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"154\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">system</text>\n  <line x1=\"300.0\" y1=\"95.0\" x2=\"300.0\" y2=\"20.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"300.0\" cy=\"95.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"300.0\" y=\"24.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">direction</text>\n  <line x1=\"355.0\" y1=\"150.0\" x2=\"430.0\" y2=\"150.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"355.0\" cy=\"150.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"430.0\" y=\"154.0\" text-anchor=\"start\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">magnitude</text>\n  <line x1=\"300.0\" y1=\"205.0\" x2=\"300.0\" y2=\"280.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"300.0\" cy=\"205.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"300.0\" y=\"284.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">surface</text>\n  <line x1=\"245.0\" y1=\"150.0\" x2=\"170.0\" y2=\"150.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"245.0\" cy=\"150.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"170.0\" y=\"154.0\" text-anchor=\"end\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observer</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Energy bands - figure 4</text>\n</svg>\n```",
+    "### Diagram: Energy bands - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Energy bands - figure 5 process order\">\n<line x1=\"40\" y1=\"150\" x2=\"560\" y2=\"150\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"566,150 554,145 554,155\" fill=\"#4a5568\"/>\n  <circle cx=\"60\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"60\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">setup</text>\n  <text x=\"60\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">define</text>\n  <circle cx=\"180\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"180\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observe</text>\n  <text x=\"180\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">measure</text>\n  <circle cx=\"300\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"300\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">apply</text>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">formula</text>\n  <circle cx=\"420\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"420\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">check</text>\n  <text x=\"420\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">units</text>\n  <circle cx=\"540\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"540\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">conclude</text>\n  <text x=\"540\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">answer</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Energy bands - figure 5</text>\n</svg>\n```"
+  ],
+  "confusion": [
+    "A band gap is a forbidden energy range, not a physical gap in the material.",
+    "Band gap alone does not determine conductivity without carrier concentration and mobility.",
+    "A symbol is not a number until the unit is named.",
+    "A proportional relation is not an equality until the constant is included.",
+    "A vector answer needs a direction as well as a magnitude.",
+    "A special case, such as a right angle or a steady temperature, has to be stated before it is used."
+  ],
+  "practice": [
+    "Compare band diagrams for metal, semiconductor and insulator.",
+    "Find threshold wavelength for Eg=1.5 eV using hc≈1240 eV·nm.",
+    "Why can heating an intrinsic semiconductor increase conductivity?"
+  ],
+  "universalFacts": [
+    "Allowed bands and forbidden gaps arise in the periodic solid.",
+    "Carrier concentration and mobility jointly determine conductivity.",
+    "An electron promoted to conduction leaves a hole."
+  ],
+  "examples": [
+    "For Eg=2.0 eV, λthreshold≈1240/2.0=620 nm.",
+    "Thermal promotion across the gap creates one conduction electron and one valence-band hole.",
+    "The valence band is built from the outer occupied levels. In an insulator at low temperature it is full, and a full band carries no current because every electron that could move is matched by one moving the other way. The conduction band is the next higher band. The gap between them is the energy an electron must gain before it can drift.",
+    "The working relations are The valence band is full in an insulator at zero temperature and The conduction band is the next band, where electrons can drift. Name each symbol, convert the data into SI units, and only then substitute.",
+    "An insulator gap is 6 eV and a semiconductor gap is 1 eV. Which needs less energy to free a carrier, and by what factor?"
+  ],
+  "practiceQuestions": [
+    "Compare band diagrams for metal, semiconductor and insulator.",
+    "Find threshold wavelength for Eg=1.5 eV using hc≈1240 eV·nm.",
+    "Why can heating an intrinsic semiconductor increase conductivity?"
+  ],
+  "formulas": [
+    "Band gap: Eg = Ec − Ev — conduction-band minimum minus valence-band maximum; Si 1.1 eV, Ge 0.7 eV, diamond 5.5 eV — the single number that sorts conductors from insulators.",
+    "Photon excitation: hν≥Eg; threshold wavelength λ≤hc/Eg."
+  ],
+  "keyPoints": [
+    "Convert units before substituting: band gaps quoted in eV convert to joules (1 eV = 1.6 × 10⁻¹⁹ J) before entering kT comparisons — Si's 1.1 eV is 1.76 × 10⁻¹⁹ J.",
+    "Quote the unit with the result: 'Eg = 1.1 eV' or '1.76 × 10⁻¹⁹ J' — electron-volts for band diagrams, joules for thermal comparisons."
+  ],
+  "summary": "Band theory explains conductivity through allowed energy bands, gaps and carrier availability. Thermal and optical excitation can create mobile electron–hole pairs.",
+  "specialNotes": [
+    "A band gap is a forbidden energy range, not a physical gap in the material.",
+    "Band gap alone does not determine conductivity without carrier concentration and mobility."
+  ],
+  "importantStatements": [
+    "Allowed bands and forbidden gaps arise in the periodic solid.",
+    "Carrier concentration and mobility jointly determine conductivity.",
+    "An electron promoted to conduction leaves a hole."
+  ],
+  "importantNotes": [
+    "Allowed bands and forbidden gaps arise in the periodic solid.",
+    "Carrier concentration and mobility jointly determine conductivity.",
+    "An electron promoted to conduction leaves a hole."
+  ],
+  "examShortTricks": [
+    "Band gap Eg = Ec − Ev: compare it with kT (0.026 eV at room temperature) — gap ≫ kT means insulator, gap a few eV means semiconductor whose carriers thermally appear in small numbers.",
+    "Photon excitation: hν≥Eg; threshold wavelength λ≤hc/Eg."
+  ],
+  "examNotes": [
+    "Compare band diagrams for metal, semiconductor and insulator.",
+    "Find threshold wavelength for Eg=1.5 eV using hc≈1240 eV·nm.",
+    "Why can heating an intrinsic semiconductor increase conductivity?"
+  ],
+  "importantConcepts": [
+    "Band formation — bringing N atoms together splits each atomic level into N closely-spaced levels forming continuous bands: valence band (filled, bonding states) and conduction band (empty, free-electron states). Example: silicon's 4 valence electrons fill its valence band completely, leaving the conduction band empty — the band picture behind every semiconductor statement.",
+    "Band gap Eg = Ec − Ev — the forbidden zone between bands; conductors have overlapping bands (no gap), semiconductors a small gap (Si 1.1 eV), insulators a large one (diamond 5.5 eV). Example: 1.1 eV is the photon energy threshold for silicon — visible light (1.6–3 eV) can excite carriers, infrared cannot, which is why silicon is opaque to visible and transparent to IR.",
+    "Classification by gap — conductor (bands overlap or partially filled), semiconductor (small gap, thermally excitable), insulator (large gap, thermally unreachable). Example: at room temperature kT ≈ 0.026 eV, far below silicon's 1.1 eV gap — yet ~10¹⁰ thermal carriers per cm³ still appear, enough to conduct measurably."
+  ],
+  "importantTasks": [
+    "Compare band diagrams for metal, semiconductor and insulator.",
+    "Find threshold wavelength for Eg=1.5 eV using hc≈1240 eV·nm.",
+    "Why can heating an intrinsic semiconductor increase conductivity?"
+  ],
+  "duplicateType": 2,
+  "tabGroup": "energy-bands-in-solids",
+  "animation3D": "physics",
+  "motionGraphics": "physics",
+  "visualType": "energy-bands-semiconductor",
+  "mcs": [
+    {
+      "question": "A full band carries",
+      "options": [
+        "A large current",
+        "No current",
+        "The gap",
+        "Protons"
+      ],
+      "answer": "B"
+    },
+    {
+      "question": "The conduction band is",
+      "options": [
+        "The next band, where freed electrons can drift",
+        "Always full",
+        "The nucleus",
+        "A hole by itself"
+      ],
+      "answer": "A"
+    },
+    {
+      "question": "Compared with a 6 eV gap, a 1 eV gap needs",
+      "options": [
+        "More energy",
+        "Less energy, by about six times",
+        "The same energy",
+        "No energy difference"
+      ],
+      "answer": "B"
+    },
+    {
+      "question": "A metal differs because",
+      "options": [
+        "Its highest band is partly filled or the bands overlap",
+        "Its gap is 6 eV",
+        "It has no electrons",
+        "It is an insulator at every temperature"
+      ],
+      "answer": "A"
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "A full band carries",
+      "options": [
+        "A large current",
+        "No current",
+        "The gap",
+        "Protons"
+      ],
+      "answer": "B"
+    },
+    {
+      "question": "The conduction band is",
+      "options": [
+        "The next band, where freed electrons can drift",
+        "Always full",
+        "The nucleus",
+        "A hole by itself"
+      ],
+      "answer": "A"
+    },
+    {
+      "question": "Compared with a 6 eV gap, a 1 eV gap needs",
+      "options": [
+        "More energy",
+        "Less energy, by about six times",
+        "The same energy",
+        "No energy difference"
+      ],
+      "answer": "B"
+    },
+    {
+      "question": "A metal differs because",
+      "options": [
+        "Its highest band is partly filled or the bands overlap",
+        "Its gap is 6 eV",
+        "It has no electrons",
+        "It is an insulator at every temperature"
+      ],
+      "answer": "A"
+    }
+  ],
+  "exercises": [
+    {
+      "question": "An insulator gap is 6 eV and a semiconductor gap is 1 eV. Which needs less energy to free a carrier, and by what factor?",
+      "steps": [
+        "The semiconductor gap is smaller.",
+        "6 / 1 = 6.",
+        "The insulator needs about six times as much energy to lift an electron.",
+        "At room temperature the semiconductor therefore has far more thermally freed carriers.",
+        "Both still have a gap, unlike a metal."
+      ],
+      "answer": "The semiconductor, by a factor of about 6."
+    }
+  ],
+  "numericals": [
+    "Conceptual: explain why a semiconductor's resistance falls with temperature while a metal's rises."
+  ],
+  "diagrams": [
+    {
+      "title": "Energy Bands in Solids — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Energy Bands in Solids  diagram",
+      "schematic": true,
+      "nodes": [
+        "Energy Bands in Solids",
+        "Solids",
+        "Diagram: Energy bands - figure 1",
+        "Diagram: Energy bands - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Energy Bands in Solids — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Energy Bands in Solids labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Convert units before substituting: band gaps quoted in eV convert to joules (1 eV = 1.6 × 10⁻¹⁹ J) before entering kT comparisons — Si's 1.1 eV is 1.76 × 10⁻¹⁹ J.",
+        "Quote the unit with the result: 'Eg = 1.1 eV' or '1.76 × 10⁻¹⁹ J' — electron-volts for band diagrams, joules for thermal comparisons.",
+        "Band gap: Eg = Ec − Ev — conduction-band minimum minus valence-band maximum; Si 1.1 eV, Ge 0.7 eV, diamond 5.5 eV — the single number that sorts conductors from insulators.",
+        "Photon excitation: hν≥Eg; threshold wavelength λ≤hc/Eg."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "solids",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (), \"Energy Bands in Solids\" is a quantitative concept topic. It is an entry concept of this unit. It completes the unit's conceptual chain.",
+    "coreConcept": "Band formation — bringing N atoms together splits each atomic level into N closely-spaced levels forming continuous bands: valence band (filled, bonding states) and conduction band (empty, free-electron states). Example: silicon's 4 valence electrons fill its valence band completely, leaving the conduction band empty — the band picture behind every semiconductor statement.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: ."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Band formation — bringing N atoms together splits each atomic level into N closely-spaced levels forming continuous bands: valence band (filled, bonding states) and conduction band (empty, free-electron states). Example: silicon's 4 valence electrons fill its valence band completely, leaving the conduction band empty — the band picture behind every semiconductor statement."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Convert units before substituting: band gaps quoted in eV convert to joules (1 eV = 1.6 × 10⁻¹⁹ J) before entering kT comparisons — Si's 1.1 eV is 1.76 × 10⁻¹⁹ J. · Quote the unit with the result: 'Eg = 1.1 eV' or '1.76 × 10⁻¹⁹ J' — electron-volts for band diagrams, joules for thermal comparisons. · Band formation — bringing N atoms together splits each atomic level into N closely-spaced levels forming continuous bands: valence band (filled, bonding states) and conduction band (empty, free-electron states). Example: silicon's 4 valence electrons fill its valence band completely, leaving the conduction band empty — the band picture behind every semiconductor statement. · Band gap Eg = Ec − Ev — the forbidden zone between bands; conductors have overlapping bands (no gap), semiconductors a small gap (Si 1.1 eV), insulators a large one (diamond 5.5 eV). Example: 1.1 eV is the photon energy threshold for silicon — visible light (1.6–3 eV) can excite carriers, infrared cannot, which is why silicon is opaque to visible and transparent to IR."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Band gap: Eg = Ec − Ev — conduction-band minimum minus valence-band maximum; Si 1.1 eV, Ge 0.7 eV, diamond 5.5 eV — the single number that sorts conductors from insulators. · Photon excitation: hν≥Eg; threshold wavelength λ≤hc/Eg."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Solids → Diagram: Energy bands - figure 1 → Diagram: Energy bands - figure 2 → Diagram: Energy bands - figure 3"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "For Eg=2.0 eV, λthreshold≈1240/2.0=620 nm. · Thermal promotion across the gap creates one conduction electron and one valence-band hole. · The valence band is built from the outer occupied levels. In an insulator at low temperature it is full, and a full band carries no current because every electron that could move is matched by one moving the other way. The conduction band is the next higher band. The gap between them is the energy an electron must gain before it can drift."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Compare band diagrams for metal, semiconductor and insulator. · Find threshold wavelength for Eg=1.5 eV using hc≈1240 eV·nm. · Why can heating an intrinsic semiconductor increase conductivity?"
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite:",
+      "Read the core definition: Band formation — bringing N atoms together splits each atomic level into N closely-spaced levels forming continuous bands: valence band (fil…",
+      "Study Solids",
+      "Study Diagram: Energy bands - figure 1",
+      "Study Diagram: Energy bands - figure 2",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "B…",
+        "Ba…"
+      ],
+      "mechanism": [
+        "Solids",
+        "Diagram: Energy bands - figure 1",
+        "Diagram: Energy bands - figure 2",
+        "Diagram: Energy bands - figure 3"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "P…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "T…",
+        "Th…",
+        "The…"
+      ],
+      "commonErrors": [
+        "…",
+        "B…",
+        "A…",
+        "A p…"
+      ],
+      "workedPractice": [
+        "…",
+        "F…",
+        "Wh…",
+        "An…"
+      ],
+      "examFocus": [
+        "…",
+        "F…",
+        "Wh…",
+        "Ban…"
+      ]
+    },
+    "summary": "Band theory explains conductivity through allowed energy bands, gaps and carrier availability. Thermal and optical excitation can create mobile electron–hole pairs."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "Compare band diagrams for metal, semiconductor and insulator.",
+      "Find threshold wavelength for Eg=1.5 eV using hc≈1240 eV·nm.",
+      "Why can heating an intrinsic semiconductor increase conductivity?",
+      "For Eg=2.0 eV, λthreshold≈1240/2.0=620 nm.",
+      "Thermal promotion across the gap creates one conduction electron and one valence-band hole."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Energy Bands in Solids\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Energy Bands in Solids — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Convert units before substituting: band gaps quoted in eV convert to joules (1 eV = 1.6 × 10⁻¹⁹ J) before entering kT comparisons — Si's 1.1 eV is 1.76 × 10⁻¹⁹ J.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Quote the unit with the result: 'Eg = 1.1 eV' or '1.76 × 10⁻¹⁹ J' — electron-volts for band diagrams, joules for thermal comparisons.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Band gap: Eg = Ec − Ev — conduction-band minimum minus valence-band maximum; Si 1.1 eV, Ge 0.7 eV, diamond 5.5 eV — the single number that sorts conductors from insulators.",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Photon excitation: hν≥Eg; threshold wavelength λ≤hc/Eg.",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Band formation — bringing N atoms together splits each atomic level into N closely-spaced levels forming continuous bands: valence band (filled, bonding states) and conduction band (empty, free-electron states). Example:…",
+          "definition"
+        ],
+        [
+          "Core concept",
+          "Band gap Eg = Ec − Ev — the forbidden zone between bands; conductors have overlapping bands (no gap), semiconductors a small gap (Si 1.1 eV), insulators a large one (diamond 5.5 eV). Example: 1.1 eV is the photon energy…",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "A band gap is a forbidden energy range, not a physical gap in the material."
+        ],
+        [
+          "Common error",
+          "Band gap alone does not determine conductivity without carrier concentration and mobility."
+        ],
+        [
+          "Common error",
+          "A symbol is not a number until the unit is named."
+        ],
+        [
+          "Common error",
+          "A proportional relation is not an equality until the constant is included."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Band gap: Eg = Ec − Ev — conduction-band minimum minus valence-band maximum; Si 1.1 eV, Ge 0.7 eV, diamond 5.5 eV — the single number that sorts conductors from insulators.",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Photon excitation: hν≥Eg; threshold wavelength λ≤hc/Eg.",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Band gap Eg = Ec − Ev: compare it with kT (0.026 eV at room temperature) — gap ≫ kT means insulator, gap a few eV means semiconductor whose carriers thermally appear in small numbers.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Photon excitation: hν≥Eg; threshold wavelength λ≤hc/Eg.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "A full band carries",
+          "B"
+        ],
+        [
+          "Q2",
+          "The conduction band is",
+          "A"
+        ],
+        [
+          "Q3",
+          "Compared with a 6 eV gap, a 1 eV gap needs",
+          "B"
+        ],
+        [
+          "Q4",
+          "A metal differs because",
+          "A"
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Periodic wave relation",
+      "type": "sine-wave",
+      "xAxis": "Angle or time",
+      "yAxis": "Displacement or trigonometric ratio",
+      "relation": "Periodic oscillation with amplitude A and period T = 2π/ω",
+      "shapeDescription": "Smooth sinusoidal curve repeating every 2π radians",
+      "examUse": "Read amplitude, period and phase",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Energy Bands in Solids — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Energy Bands in Solids  diagram",
+      "schematic": true,
+      "nodes": [
+        "Energy Bands in Solids",
+        "Solids",
+        "Diagram: Energy bands - figure 1",
+        "Diagram: Energy bands - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Energy Bands in Solids — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Energy Bands in Solids labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Convert units before substituting: band gaps quoted in eV convert to joules (1 eV = 1.6 × 10⁻¹⁹ J) before entering kT comparisons — Si's 1.1 eV is 1.76 × 10⁻¹⁹ J.",
+        "Quote the unit with the result: 'Eg = 1.1 eV' or '1.76 × 10⁻¹⁹ J' — electron-volts for band diagrams, joules for thermal comparisons.",
+        "Band gap: Eg = Ec − Ev — conduction-band minimum minus valence-band maximum; Si 1.1 eV, Ge 0.7 eV, diamond 5.5 eV — the single number that sorts conductors from insulators.",
+        "Photon excitation: hν≥Eg; threshold wavelength λ≤hc/Eg."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Energy Bands in Solids",
+    "classification": "Syllabus topic",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Band theory explains conductivity through allowed energy bands, gaps and carrier availability. Thermal and optical excitation can create mobile electron–hole pairs.",
+          "Band formation — bringing N atoms together splits each atomic level into N closely-spaced levels forming continuous bands: valence band (filled, bonding states) and conduction band (empty, free-electron states). Example: silicon's 4 valence electrons fill its valence band completely, leaving the conduction band empty — the band picture behind every semiconductor statement.",
+          "Band gap Eg = Ec − Ev — the forbidden zone between bands; conductors have overlapping bands (no gap), semiconductors a small gap (Si 1.1 eV), insulators a large one (diamond 5.5 eV). Example: 1.1 eV is the photon energy threshold for silicon — visible light (1.6–3 eV) can excite carriers, infrared cannot, which is why silicon is opaque to visible and transparent to IR.",
+          "Classification by gap — conductor (bands overlap or partially filled), semiconductor (small gap, thermally excitable), insulator (large gap, thermally unreachable). Example: at room temperature kT ≈ 0.026 eV, far below silicon's 1.1 eV gap — yet ~10¹⁰ thermal carriers per cm³ still appear, enough to conduct measurably.",
+          "Convert units before substituting: band gaps quoted in eV convert to joules (1 eV = 1.6 × 10⁻¹⁹ J) before entering kT comparisons — Si's 1.1 eV is 1.76 × 10⁻¹⁹ J.",
+          "Quote the unit with the result: 'Eg = 1.1 eV' or '1.76 × 10⁻¹⁹ J' — electron-volts for band diagrams, joules for thermal comparisons."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Solids",
+          "Diagram: Energy bands - figure 1",
+          "Diagram: Energy bands - figure 2",
+          "Diagram: Energy bands - figure 3",
+          "Allowed bands and forbidden gaps arise in the periodic solid.",
+          "Carrier concentration and mobility jointly determine conductivity."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Band gap: Eg = Ec − Ev — conduction-band minimum minus valence-band maximum; Si 1.1 eV, Ge 0.7 eV, diamond 5.5 eV — the single number that sorts conductors from insulators.",
+          "Photon excitation: hν≥Eg; threshold wavelength λ≤hc/Eg."
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "For Eg=2.0 eV, λthreshold≈1240/2.0=620 nm.",
+          "Thermal promotion across the gap creates one conduction electron and one valence-band hole.",
+          "The valence band is built from the outer occupied levels. In an insulator at low temperature it is full, and a full band carries no current because every electron that could move is matched by one moving the other way. The conduction band is the next higher band. The gap between them is the energy an electron must gain before it can drift.",
+          "The working relations are The valence band is full in an insulator at zero temperature and The conduction band is the next band, where electrons can drift. Name each symbol, convert the data into SI units, and only then substitute."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "A band gap is a forbidden energy range, not a physical gap in the material.",
+          "Band gap alone does not determine conductivity without carrier concentration and mobility.",
+          "A symbol is not a number until the unit is named.",
+          "A proportional relation is not an equality until the constant is included."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Band gap Eg = Ec − Ev: compare it with kT (0.026 eV at room temperature) — gap ≫ kT means insulator, gap a few eV means semiconductor whose carriers thermally appear in small numbers.",
+          "Photon excitation: hν≥Eg; threshold wavelength λ≤hc/Eg.",
+          "Compare band diagrams for metal, semiconductor and insulator.",
+          "Find threshold wavelength for Eg=1.5 eV using hc≈1240 eV·nm."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Compare band diagrams for metal, semiconductor and insulator.",
+          "Find threshold wavelength for Eg=1.5 eV using hc≈1240 eV·nm."
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,501 @@
+{
+  "title": "Atomic mass; isotopes",
+  "unitSlug": "nuclear-physics",
+  "topicSlug": "atomic-mass-isotopes",
+  "topicTitle": "Atomic mass; isotopes",
+  "source": "skeleton-v2",
+  "generatedAt": "2026-10-29T07:20:15.303Z",
+  "notes": [
+    "# Atomic mass; isotopes\n\n## 1. Introduction\nPhysical picture of **Atomic mass; isotopes** — what the phenomenon is, a real-world hook (Nepal where possible), the map of what follows, and the learning outcomes (physics-plan.md §3, block I). Prose depth is written in the Nuclear Physics fill pass.\n\n## 2. Concepts and laws\n### Atomic mass\n### isotopes\n\nEach law is stated in words plus its equation, symbols, SI units, sign convention and limits of validity (§3, block II).",
+    "## 3. Derivation block\nAssumptions box first; numbered steps each with the reason it follows; final boxed equation with units and validity condition (block III — the flagship). Syllabi verbs \"derive / establish / show that\" are answered here, not elsewhere.",
+    "## 4. Formula and units table\n\nEvery formula of the topic with symbol meanings, SI units and condition of validity; each table is referenced from the body text (§3.1).",
+    "## 5. Diagrams and figures\n- **D1** — Atomic mass; isotopes — free-body and field picture (authored SVG — English labels, viewBox 900×640)\n- **D2** — Atomic mass; isotopes — graph or second construction (authored SVG — axes, units and labels)\n- **D3** — Atomic mass; isotopes — detailed reference plate (curated external — English labels; source, author and license recorded at fill)\n- **D4** — Atomic mass; isotopes — apparatus or application figure (curated external — license recorded at fill)\n\nSlots declared up front (§3.2): ≥ 2 authored SVG + ≥ 2 curated external per topic, English labels, numbered captions (Fig. x.y); graphs are plotted from numbers the note provides.",
+    "## 6. Worked numericals\n≥ 5 on calculation topics, Pioneer and Jha style: Given → Formula → Substitution → Answer with unit and significant figures, difficulty ladder (block V) — written in the unit fill pass.\n\n## 7. Key terms, signs and traps\nSign conventions, common mistakes and validity conditions gathered where the derivation points to them (block VIII part).",
+    "## 8. Exam Zone and self-check\nNEB derivation list plus typical numericals, topic MCQs with explanations, short tricks (block VII). Existing entrance-exam (CEE) material stays where it is; this zone grows around it — see the seeded exam fields of this file when present.\n\nKey-result table, self-check problems and the common-mistakes list (block VIII) — completed in the unit fill pass.",
+    "```svg Mass spectrometer separates isotopes by path radius\n<svg viewBox=\"0 0 640 240\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"240\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><path d=\"M120 120 L 260 120\" stroke=\"#374151\" stroke-width=\"2\"/><path d=\"M260 120 C 300 60, 380 60, 430 100\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><path d=\"M260 120 C 300 180, 380 180, 430 140\" fill=\"none\" stroke=\"#a16207\" stroke-width=\"2\"/><text x=\"470\" y=\"100\" fill=\"#1d4ed8\">light isotope</text><text x=\"470\" y=\"150\" fill=\"#a16207\">heavy isotope</text><text x=\"320\" y=\"225\" fill=\"#6b7280\" font-size=\"12\">r = mv/qB: heavier ions curve wider</text></g></svg>\n```",
+    "**Isotopes — applications classified**\n\n| Isotope | Use | Field |\n|---|---|---|\n| C-14 | Dating | Archaeology |\n| Co-60 | Cancer therapy | Medicine |\n| U-235 | Fission fuel | Energy |",
+    "## Nuclear physics",
+    "The nucleus holds protons and neutrons bound by the strong force; mass defect Δm = Zmp + Nmn − M converts to binding energy E = Δmc². Radioactivity: alpha (helium nucleus), beta (electron/positron), gamma (photon) decay with half-life T½ (N = N0(1/2)^(t/T½)). Fission splits heavy nuclei releasing energy (reactors); fusion joins light ones (stars, and the sun's proton-proton chain). Radiation harms cells, so shielding and distance are safeguards.",
+    "### Diagram: Atomic mass isotopes - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Atomic mass isotopes - figure 2 axes sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">independent quantity</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">dependent quantity</text>\n  <polyline points=\"80,220 180,190 280,120 380,90 460,60\" fill=\"none\" stroke=\"#2b6cb0\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">typical relation</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Atomic mass isotopes - figure 2</text>\n</svg>\n```",
+    "### Diagram: Atomic mass isotopes - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Atomic mass isotopes - figure 3 cause and effect\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">law</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">equation</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">result</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Atomic mass isotopes - figure 3</text>\n</svg>\n```",
+    "### Diagram: Atomic mass isotopes - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Atomic mass isotopes - figure 4 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">quantity</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">symbol</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">SI unit</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">force</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">F</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">newton</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">E</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">joule</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">power</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">P</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">watt</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Atomic mass isotopes - figure 4</text>\n</svg>\n```",
+    "### Diagram: Atomic mass isotopes - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Atomic mass isotopes - figure 5 labelled sketch\">\n<ellipse cx=\"300\" cy=\"150\" rx=\"55\" ry=\"55\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"154\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">system</text>\n  <line x1=\"300.0\" y1=\"95.0\" x2=\"300.0\" y2=\"20.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"300.0\" cy=\"95.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"300.0\" y=\"24.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">direction</text>\n  <line x1=\"355.0\" y1=\"150.0\" x2=\"430.0\" y2=\"150.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"355.0\" cy=\"150.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"430.0\" y=\"154.0\" text-anchor=\"start\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">magnitude</text>\n  <line x1=\"300.0\" y1=\"205.0\" x2=\"300.0\" y2=\"280.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"300.0\" cy=\"205.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"300.0\" y=\"284.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">surface</text>\n  <line x1=\"245.0\" y1=\"150.0\" x2=\"170.0\" y2=\"150.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"245.0\" cy=\"150.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"170.0\" y=\"154.0\" text-anchor=\"end\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observer</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Atomic mass isotopes - figure 5</text>\n</svg>\n```"
+  ],
+  "practiceQuestions": [
+    "state + explain the main idea of \"Atomic mass; isotopes\" with one example.",
+    "compare \"Atomic mass\" with the related idea from a neighbouring unit.",
+    "solve / apply for \"Atomic mass; isotopes\" and verify the answer is plausible."
+  ],
+  "practice": [
+    "Problem: Chlorine has two isotopes: $^{35}\\\\text{Cl}$ (75.78%, exact mass $34.96885\\\\\\\\,\\\\text{u}$) and $^{37}\\\\text{Cl}$ (24.22%, exact mass $36.96590\\\\\\\\,\\\\text{u}$). Calculate the standard atomic weight of chlorine in u. [Solution: $\\bar{A} = 0.7578 \\\\times 34.96885 + 0.2422 \\\\times 36.96590 = 26.495 + 8.953 = 35.448 \\\\\\\\approx 35.45\\\\\\\\,\\\\text{u}$, matching the periodic table value.]",
+    "Problem: The mass of a $^{4}\\\\text{He}$ nucleus is $4.002603\\\\\\\\,\\\\text{u}$. Given $m_p = 1.007276\\\\\\\\,\\\\text{u}$ and $m_n = 1.008665\\\\\\\\,\\\\text{u}$, find the mass defect and binding energy in MeV. [Solution: $\\\\\\Delta m = 2(1.007276) + 2(1.008665) - 4.002603 = 4.031882 - 4.002603 = 0.029279\\\\\\\\,\\\\text{u}$; $BE = 0.029279 \\\\times 931.494 \\\\\\\\approx 27.27\\\\\\\\,\\\\text{MeV}$; $BE/A = 27.27/4 \\\\\\\\approx 6.82\\\\\\\\,\\\\text{MeV/nucleon}$.]",
+    "Problem: A $^{238}\\\\text{U}$ sample contains $2.5\\\\\\\\,\\\\text{mg}$ of uranium. How many $^{238}\\\\text{U}$ atoms are present? (Molar mass $\\\\\\approx 238\\\\\\\\,\\\\text{g/mol}$.) [Solution: $n = 2.5\\\\times 10^{-3}\\\\\\\\,\\\\text{g} / 238\\\\\\\\,\\\\text{g/mol} = 1.050 \\\\times 10^{-5}\\\\\\\\,\\\\text{mol}$; $N = 1.050\\\\times 10^{-5} \\\\times 6.022\\\\times 10^{23} \\\\\\\\approx 6.32\\\\times 10^{18}$ atoms.]",
+    "Problem: A $^{14}\\\\text{C}$ sample decays to $12.5\\\\\\\\%$ of its original activity in $17{,}190\\\\\\\\,\\\\text{years}$. Calculate the half-life of $^{14}\\\\text{C}$ and verify it against the known value of $5730\\\\\\\\,\\\\text{years}$. [Solution: $12.5\\\\\\\\% = (1/2)^3$, so 3 half-lives have elapsed. $T_{1/2} = 17{,}190 / 3 = 5730\\\\\\\\,\\\\text{years}$, which exactly matches the known value.]",
+    "Problem: For the reaction $^{14}\\\\text{N} + n \\\\rightarrow ^{14}\\\\text{C} + p$, use masses $m(^{14}\\\\text{N}) = 14.003074\\\\\\\\,\\\\text{u}$, $m(^{14}\\\\text{C}) = 14.003242\\\\\\\\,\\\\text{u}$, $m_n = 1.008665\\\\\\\\,\\\\text{u}$, $m_p = 1.007276\\\\\\\\,\\\\text{u}$ to determine if the reaction is exothermic or endothermic, and calculate the Q-value. [Solution: Initial mass $= 14.003074 + 1.008665 = 15.011739\\\\\\\\,\\\\text{u}$; final mass $= 14.003242 + 1.007276 = 15.010518\\\\\\\\,\\\\text{u}$; $\\\\\\Delta m = 15.011739 - 15.010518 = 0.001221\\\\\\\\,\\\\text{u} > 0$, so energy is released. $Q = 0.001221 \\\\times 931.494 \\\\\\\\approx 1.14\\\\\\\\,\\\\text{MeV}$; exothermic.]",
+    "one worked example for \"Atomic mass; isotopes\" — check units / edge cases.",
+    "recall card: definition → formula → limit → one error to avoid."
+  ],
+  "mcqs": [
+    {
+      "question": "A common examiner point on \"Atomic mass; isotopes\" is that a statement is only valid when its condition of applicability is met. Is that TRUE or FALSE?",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": "True",
+      "explanation": "Every NEB rule has a scope (e.g. a specific range, temperature, or sign convention); stating the condition earns full marks."
+    }
+  ],
+  "confusion": [
+    "❌ Isotopes have different chemical properties. ✅ Chemistry depends on electrons (Z); isotopes differ only in nuclear mass/stability."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Describe the nucleus, nuclear density and isotopes.",
+      "steps": [
+        "Rutherford's scattering → tiny dense nucleus; R = R₀A^(1/3)",
+        "Nuclear density ≈ 2.3×10¹⁷ kg/m³ — same for all nuclei",
+        "Isotopes — same Z, different A; isobars — same A",
+        "Mass number and atomic number notation"
+      ],
+      "answer": "The nucleus packs nearly all mass into a tiny radius; isotopes share chemistry but differ in nuclear properties."
+    },
+    {
+      "id": "2",
+      "question": "Explain Einstein's mass–energy relation, mass defect and binding energy.",
+      "steps": [
+        "E = mc² — mass-energy equivalence",
+        "Mass defect Δm = Zm_p + Nm_n − M_nucleus",
+        "BE = Δm·c²; BE/nucleon — stability curve peaks near Fe-56",
+        "Creation/annihilation — pair production and gamma annihilation"
+      ],
+      "answer": "Missing mass appears as binding energy; binding energy per nucleon measures nuclear stability."
+    }
+  ],
+  "examNotes": [
+    "The BE/nucleon curve explains fission (heavy → mid) and fusion (light → mid) — draw it."
+  ],
+  "mcs": [
+    {
+      "question": "Nuclear radius scales as:",
+      "options": [
+        "A",
+        "A^(1/3)",
+        "A²",
+        "A^(1/2)"
+      ],
+      "answer": "B",
+      "explanation": "Constant density."
+    },
+    {
+      "question": "1 u of mass equals about:",
+      "options": [
+        "931.5 MeV",
+        "1.6×10⁻¹⁹ J",
+        "9×10⁹ J",
+        "3×10⁸ J"
+      ],
+      "answer": "A",
+      "explanation": "Mass-energy conversion."
+    }
+  ],
+  "specialNotes": [
+    "Nuclear density being constant explains R ∝ A^(1/3) — connect the two facts."
+  ],
+  "importantNotes": [
+    "R = R₀A^(1/3); constant nuclear density.",
+    "BE = Δmc²; stability curve peak at Fe."
+  ],
+  "numericals": [
+    "Problem: Find the radius of an A = 125 nucleus (R₀ = 1.2 fm).",
+    "Problem: A mass defect of 0.2 u — find the binding energy in MeV (1 u = 931.5 MeV)."
+  ],
+  "importantTasks": [
+    "Compute one nuclear radius and one binding energy."
+  ],
+  "formulas": [
+    "- N = N₀e^(−λt)\n- T₁/₂ = 0.693/λ; τ = 1/λ\n- Fraction after n half-lives: (1/2)ⁿ\n- 1 u = 1.66×10⁻²⁷ kg"
+  ],
+  "keyPoints": [
+    "1 u = 1.66×10⁻²⁷ kg; T₁/₂ = 0.693/λ; fraction left after n half-lives = (1/2)ⁿ."
+  ],
+  "importantConcepts": [
+    "**Activity decays by the same factor as the atom count** — both ∝ N."
+  ],
+  "examples": [
+    "***NEB 2023*** — 8-day half-life: after 24 days, 1/8 remains; 800 Bq → 100 Bq."
+  ],
+  "examShortTricks": [
+    "\"n = t/T₁/₂; fraction = (1/2)ⁿ; multiply the initial activity by the same fraction.\""
+  ],
+  "universalFacts": [
+    "Carbon-14's half-life of 5730 years dates organic remains up to ~50,000 years old."
+  ],
+  "importantStatements": [
+    "\"The decay constant is the probability per unit time that a nucleus will decay.\""
+  ],
+  "summary": "Atomic mass; isotopes\n\n## 1. Introduction\nPhysical picture of Atomic mass; isotopes — what the phenomenon is, a real-world hook (Nepal where possible), the map of what follows, and the learning outcomes (physics-plan.md §3, block I). Prose depth is written in the Nuclear Physics fill pass.\n\n## 2. Concepts and laws\n###…",
+  "diagrams": [
+    {
+      "title": "Atomic mass; isotopes — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Atomic mass; isotopes Nuclear Physics diagram",
+      "schematic": true,
+      "nodes": [
+        "Nuclear density; mass number; atomic number",
+        "Atomic mass; isotopes",
+        "Atomic mass; isotopes",
+        "3. Derivation block",
+        "4. Formula and units table",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Atomic mass; isotopes — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Atomic mass; isotopes labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "1 u = 1.66×10⁻²⁷ kg; T₁/₂ = 0.693/λ; fraction left after n half-lives = (1/2)ⁿ.",
+        "- N = N₀e^(−λt)\n- T₁/₂ = 0.693/λ; τ = 1/λ\n- Fraction after n half-lives: (1/2)ⁿ\n- 1 u = 1.66×10⁻²⁷ kg"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "nuclear-physics",
+    "syllabusIndex": 74,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Nucleus: discovery of nucleus",
+      "Nuclear density; mass number; atomic number"
+    ],
+    "leadsTo": [
+      "Einstein's mass-energy relation",
+      "Mass defect, packing fraction, binding energy per nucleon",
+      "Creation and annihilation"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Nuclear Physics",
+    "nebPriorityScore": 58,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 74,
+    "nebQuestionNumbers": "Group B SAQ (5 marks)",
+    "askingPattern": "Group B SAQ (5 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Nuclear Physics), \"Atomic mass; isotopes\" is a quantitative concept topic. It builds on: Nucleus: discovery of nucleus; Nuclear density; mass number; atomic number. It prepares the learner for: Einstein's mass-energy relation; Mass defect, packing fraction, binding energy per nucleon. NEB asks it through Group B SAQ (5 marks).",
+    "coreConcept": "Activity decays by the same factor as the atom count — both ∝ N.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Nucleus: discovery of nucleus and Nuclear density; mass number; atomic number before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Activity decays by the same factor as the atom count — both ∝ N."
+      },
+      {
+        "stage": "Key principles",
+        "content": "1 u = 1.66×10⁻²⁷ kg; T₁/₂ = 0.693/λ; fraction left after n half-lives = (1/2)ⁿ. · Activity decays by the same factor as the atom count — both ∝ N."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- N = N₀e^(−λt)\n- T₁/₂ = 0.693/λ; τ = 1/λ\n- Fraction after n half-lives: (1/2)ⁿ\n- 1 u = 1.66×10⁻²⁷ kg"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Atomic mass; isotopes → 3. Derivation block → 4. Formula and units table → 5. Diagrams and figures"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "NEB 2023 — 8-day half-life: after 24 days, 1/8 remains; 800 Bq → 100 Bq. · Problem: Chlorine has two isotopes: $^{35}\\\\text{Cl}$ (75.78%, exact mass $34.96885\\\\\\\\,\\\\text{u}$) and $^{37}\\\\text{Cl}$ (24.22%, exact mass $36.96590\\\\\\\\,\\\\text{u}$). Calculate the standard atomic weight of chlorine in u. [Solution: $\\bar{A} = 0.7578 \\\\times 34.96885 + 0.2422 \\\\times 36.96590 = 26.495 + 8.953 = 35.448 \\\\\\\\approx 35.45\\\\\\\\,\\\\text{u}$, matching the periodic table value.] · Problem: The mass of a $^{4}\\\\text{He}$ nucleus is $4.002603\\\\\\\\,\\\\text{u}$. Given $m_p = 1.007276\\\\\\\\,\\\\text{u}$ and $m_n = 1.008665\\\\\\\\,\\\\text{u}$, find the mass defect and binding energy in MeV. [Solution: $\\\\\\Delta m = 2(1.007276) + 2(1.008665) - 4.002603 = 4.031882 - 4.002603 = 0.029279\\\\\\\\,\\\\text{u}$; $BE = 0.029279 \\\\times 931.494 \\\\\\\\approx 27.27\\\\\\\\,\\\\text{MeV}$; $BE/A = 27.27/4 \\\\\\\\approx 6.82\\\\\\\\,\\\\text{MeV/nucleon}$.]"
+      },
+      {
+        "stage": "Exam link",
+        "content": "The BE/nucleon curve explains fission (heavy → mid) and fusion (light → mid) — draw it. · \"n = t/T₁/₂; fraction = (1/2)ⁿ; multiply the initial activity by the same fraction.\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Nuclear density; mass number; atomic number",
+      "Read the core definition: Activity decays by the same factor as the atom count — both ∝ N.",
+      "Study Atomic mass; isotopes",
+      "Study 3. Derivation block",
+      "Study 4. Formula and units table",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "Atomic mass; isotopes",
+        "3. Derivation block",
+        "4. Formula and units table",
+        "5. Diagrams and figures"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "P…",
+        "Pr…",
+        "Pro…"
+      ],
+      "commonErrors": [
+        "…"
+      ],
+      "workedPractice": [
+        "…",
+        "c…",
+        "so…",
+        "Des…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "Atomic mass; isotopes\n\n## 1. Introduction\nPhysical picture of Atomic mass; isotopes — what the phenomenon is, a real-world hook (Nepal where possible), the map of what follows, and the learning outcomes (physics-plan.md §3, block I). Prose depth is written in the Nuclear Physics fill pass.\n\n## 2. Concepts and laws\n###…"
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "state + explain the main idea of \"Atomic mass; isotopes\" with one example.",
+      "compare \"Atomic mass\" with the related idea from a neighbouring unit.",
+      "solve / apply for \"Atomic mass; isotopes\" and verify the answer is plausible.",
+      "***NEB 2023*** — 8-day half-life: after 24 days, 1/8 remains; 800 Bq → 100 Bq.",
+      "Explain: 1 u = 1.66×10⁻²⁷ kg; T₁/₂ = 0.693/λ; fraction left after n half-lives = (1/2)ⁿ."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Atomic mass; isotopes\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Atomic mass; isotopes — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "1 u = 1.66×10⁻²⁷ kg; T₁/₂ = 0.693/λ; fraction left after n half-lives = (1/2)ⁿ.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- N = N₀e^(−λt)\n- T₁/₂ = 0.693/λ; τ = 1/λ\n- Fraction after n half-lives: (1/2)ⁿ\n- 1 u = 1.66×10⁻²⁷ kg",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Activity decays by the same factor as the atom count — both ∝ N.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ Isotopes have different chemical properties. ✅ Chemistry depends on electrons (Z); isotopes differ only in nuclear mass/stability."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- N = N₀e^(−λt)\n- T₁/₂ = 0.693/λ; τ = 1/λ\n- Fraction after n half-lives: (1/2)ⁿ\n- 1 u = 1.66×10⁻²⁷ kg",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "\"n = t/T₁/₂; fraction = (1/2)ⁿ; multiply the initial activity by the same fraction.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Nuclear radius scales as:",
+          "B",
+          "Constant density."
+        ],
+        [
+          "Q2",
+          "1 u of mass equals about:",
+          "A",
+          "Mass-energy conversion."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Atomic mass; isotopes — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Atomic mass; isotopes Nuclear Physics diagram",
+      "schematic": true,
+      "nodes": [
+        "Nuclear density; mass number; atomic number",
+        "Atomic mass; isotopes",
+        "Atomic mass; isotopes",
+        "3. Derivation block",
+        "4. Formula and units table",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Atomic mass; isotopes — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Atomic mass; isotopes labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "1 u = 1.66×10⁻²⁷ kg; T₁/₂ = 0.693/λ; fraction left after n half-lives = (1/2)ⁿ.",
+        "- N = N₀e^(−λt)\n- T₁/₂ = 0.693/λ; τ = 1/λ\n- Fraction after n half-lives: (1/2)ⁿ\n- 1 u = 1.66×10⁻²⁷ kg"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Atomic mass; isotopes",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Atomic mass; isotopes\n\n## 1. Introduction\nPhysical picture of Atomic mass; isotopes — what the phenomenon is, a real-world hook (Nepal where possible), the map of what follows, and the learning outcomes (physics-plan.md §3, block I). Prose depth is written in the Nuclear Physics fill pass.\n\n## 2. Concepts and laws\n###…",
+          "**Activity decays by the same factor as the atom count** — both ∝ N.",
+          "1 u = 1.66×10⁻²⁷ kg; T₁/₂ = 0.693/λ; fraction left after n half-lives = (1/2)ⁿ."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Atomic mass; isotopes",
+          "3. Derivation block",
+          "4. Formula and units table",
+          "5. Diagrams and figures",
+          "\"The decay constant is the probability per unit time that a nucleus will decay.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- N = N₀e^(−λt)\n- T₁/₂ = 0.693/λ; τ = 1/λ\n- Fraction after n half-lives: (1/2)ⁿ\n- 1 u = 1.66×10⁻²⁷ kg"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***NEB 2023*** — 8-day half-life: after 24 days, 1/8 remains; 800 Bq → 100 Bq."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ Isotopes have different chemical properties. ✅ Chemistry depends on electrons (Z); isotopes differ only in nuclear mass/stability."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"n = t/T₁/₂; fraction = (1/2)ⁿ; multiply the initial activity by the same fraction.\"",
+          "The BE/nucleon curve explains fission (heavy → mid) and fusion (light → mid) — draw it."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks)",
+          "state + explain the main idea of \"Atomic mass; isotopes\" with one example.",
+          "compare \"Atomic mass\" with the related idea from a neighbouring unit."
+        ]
+      }
+    ]
+  }
+}

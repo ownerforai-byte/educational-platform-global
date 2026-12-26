@@ -1,0 +1,739 @@
+{
+  "title": "Food chain, food web, trophic level, ecological pyramids, productivity",
+  "unitSlug": "ecology",
+  "topicSlug": "food-chain-food-web-trophic-level-ecological-pyramids-productivity",
+  "topicTitle": "Food chain, food web, trophic level, ecological pyramids, productivity",
+  "source": "skeleton-v2",
+  "generatedAt": "2026-10-28T17:20:36.692Z",
+  "notes": [
+    "# Food chain, food web, trophic level, ecological pyramids, productivity\n\n## 1. Introduction\nOpening frame for **Food chain** — what the topic is, why it matters, a real-world hook (Nepal where possible), the map of what follows, and the learning outcomes (biology-plan.md §3.1, block I). Prose depth is written in the Ecology fill pass.\n\n## 2. Hierarchy body — every syllabus sub-point\n### Food chain\n### food web\n### trophic level\n### ecological pyramids\n### productivity\n\nFill order per concept: definition → structure → process → significance (§3.2). Step-by-step numbered points, Pioneer style.",
+    "## 3. Classified tables\n\nTables carry examples in every classification and characteristics row, ≤ 12 rows, and each is referenced from the body text (§3.3).",
+    "**Trophic structure — the master table**\n\n| Trophic level | Who | Energy share | Example (grassland) |\n|---|---|---|---|\n| T1 producers | Green plants | 100% of captured energy | Grass |\n| T2 primary consumers | Herbivores | ~10% | Rabbit, grasshopper |\n| T3 secondary consumers | Carnivores | ~1% | Frog, snake |\n| T4 tertiary consumers | Top carnivores | ~0.1% | Hawk |\n| Decomposers | Bacteria, fungi | Operate at ALL levels | Return nutrients to soil |",
+    "## 4. Diagrams and figures\n- **D1** — Food chain/web and trophic-pyramid diagrams (authored SVG — English labels, viewBox 900×640)\n- **D2** — Food chain — process or life-cycle flow (authored SVG — English labels)\n- **D3** — Food chain — detailed reference plate (curated external — English labels; source, author and license recorded at fill)\n- **D4** — Food chain — comparison or application figure (curated external — license recorded at fill)\n\nFigure slots are declared up front (§3.4): ≥ 2 authored SVG + ≥ 2 curated external per topic, English labels, numbered captions (Fig. x.y), every external figure license-recorded at fill.",
+    "```svg Food web — why interconnection means stability\n<svg viewBox=\"0 0 640 380\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"380\" fill=\"#ffffff\"/><text x=\"320\" y=\"28\" text-anchor=\"middle\" font-size=\"19\" font-weight=\"bold\" fill=\"#14161a\">A food web: many chains woven together</text><rect x=\"270\" y=\"300\" width=\"100\" height=\"40\" rx=\"8\" fill=\"#bbf7d0\" stroke=\"#16a34a\" stroke-width=\"2.5\"/><text x=\"320\" y=\"325\" text-anchor=\"middle\" font-size=\"12\" fill=\"#14532d\">grass</text><rect x=\"90\" y=\"200\" width=\"90\" height=\"36\" rx=\"8\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2.5\"/><text x=\"135\" y=\"223\" text-anchor=\"middle\" font-size=\"12\" fill=\"#854d0e\">grasshopper</text><rect x=\"280\" y=\"200\" width=\"80\" height=\"36\" rx=\"8\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2.5\"/><text x=\"320\" y=\"223\" text-anchor=\"middle\" font-size=\"12\" fill=\"#854d0e\">rabbit</text><rect x=\"470\" y=\"200\" width=\"80\" height=\"36\" rx=\"8\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2.5\"/><text x=\"510\" y=\"223\" text-anchor=\"middle\" font-size=\"12\" fill=\"#854d0e\">deer</text><rect x=\"90\" y=\"100\" width=\"90\" height=\"36\" rx=\"8\" fill=\"#f9a8d4\" stroke=\"#db2777\" stroke-width=\"2.5\"/><text x=\"135\" y=\"123\" text-anchor=\"middle\" font-size=\"12\" fill=\"#831843\">frog</text><rect x=\"280\" y=\"100\" width=\"80\" height=\"36\" rx=\"8\" fill=\"#f9a8d4\" stroke=\"#db2777\" stroke-width=\"2.5\"/><text x=\"320\" y=\"123\" text-anchor=\"middle\" font-size=\"12\" fill=\"#831843\">fox</text><rect x=\"470\" y=\"100\" width=\"80\" height=\"36\" rx=\"8\" fill=\"#f9a8d4\" stroke=\"#db2777\" stroke-width=\"2.5\"/><text x=\"510\" y=\"123\" text-anchor=\"middle\" font-size=\"12\" fill=\"#831843\">hawk</text><line x1=\"150\" y1=\"298\" x2=\"135\" y2=\"238\" stroke=\"#475569\" stroke-width=\"2\"/><line x1=\"300\" y1=\"298\" x2=\"320\" y2=\"238\" stroke=\"#475569\" stroke-width=\"2\"/><line x1=\"345\" y1=\"298\" x2=\"505\" y2=\"238\" stroke=\"#475569\" stroke-width=\"2\"/><line x1=\"135\" y1=\"198\" x2=\"135\" y2=\"138\" stroke=\"#475569\" stroke-width=\"2\"/><line x1=\"320\" y1=\"198\" x2=\"320\" y2=\"138\" stroke=\"#475569\" stroke-width=\"2\"/><line x1=\"510\" y1=\"198\" x2=\"510\" y2=\"138\" stroke=\"#475569\" stroke-width=\"2\"/><line x1=\"135\" y1=\"118\" x2=\"278\" y2=\"112\" stroke=\"#475569\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"320\" y=\"360\" text-anchor=\"middle\" font-size=\"13\" fill=\"#4b5563\">If one prey fails, its predators fall back on alternatives — webs buffer shocks that would break a single chain.</text></svg>\n```",
+    "## 5. Worked examples and applications\n≥ 6 worked examples with solved steps, live examples and Nepal-context applications (biology-plan.md §3.1, block V) — written in the unit fill pass.\n\n## 6. Key terms and statements\nEvery new term defined once; exam-grade definitions live here and in keyPoints (block VI).",
+    "## 7. Exam Zone\nNEB past-question map (long/short), topic-wise MCQs with explanations, and short tricks (block VII). Existing entrance-exam (CEE) material stays where it is; this zone grows around it — see the seeded exam fields of this file when present.",
+    "## 8. Summary and self-check\n5–10 line chapter summary, self-check questions and the common-confusions list (block VIII) — completed in the unit fill pass.",
+    "## Trophic levels and productivity",
+    "A food chain arranges organisms by trophic level: producers (T1) → primary consumers (T2) → secondary (T3) → tertiary (T4). Many chains interlink into a food web, which is more stable than a single chain. Energy transfer is only ~10% per level (10% law), so pyramids of number, biomass and energy are widest at the base. Productivity is gross (GPP, all fixed) versus net (NPP = GPP − respiration, what remains for consumers).",
+    "## Diagrams",
+    "### Diagram: Ecological pyramid (Wikimedia Commons)\n\n![Ecological pyramid (Wikimedia Commons)](https://commons.wikimedia.org/wiki/Special:FilePath/Ecological_pyramid.svg)"
+  ],
+  "examNotes": [
+    "Food Chain and Food Web is frequently tested.",
+    "Draw the energy pyramid with figures — numeric pyramids demonstrate the 10% law convincingly.",
+    "Differentiate a food chain from a food web.",
+    "Explain the three ecological pyramids.",
+    "Explain why the pyramid of energy is always upright.",
+    "Draw a food chain and a food web with examples."
+  ],
+  "examShortTricks": [
+    "Focus on definitions and classifications.",
+    "Use diagrams to understand Food Chain and Food Web.",
+    "Energy pyramid = always upright (E-up).",
+    "Number and biomass pyramids = CAN be inverted.",
+    "10% rule = 1 in 10 energy moves up.",
+    "NPP = GPP − R: gross primary production minus respiration is the energy actually stored and available to consumers; e.g. GPP 20,000 kJ/m²/yr − R 8,000 = NPP 12,000."
+  ],
+  "practiceQuestions": [
+    "Practice question for 02 food chain food web trophic level ecological pyramids productivity.",
+    "state + explain the main idea of \"Food chain, food web, trophic level, ecological pyramids,…\" with one example.",
+    "compare \"Food chain\" with the related idea from a neighbouring unit.",
+    "solve / apply for \"Food chain, food web, trophic level, ecological pyramids,…\" and verify the answer is plausible.",
+    "Differentiate a food chain from a food web.",
+    "Explain the three types of ecological pyramids.",
+    "Explain why the pyramid of energy is always upright.",
+    "Calculate NPP from GPP and respiration (given values).",
+    "Describe the key features of Food Chain and Food Web."
+  ],
+  "practice": [
+    "Practice exercise for 02 food chain food web trophic level ecological pyramids productivity.",
+    "one worked example for \"Food chain, food web, trophic level, ecological pyramids,…\" — check units / edge cases.",
+    "recall card: definition → formula → limit → one error to avoid.",
+    "Draw a food chain for a grassland ecosystem (4 trophic levels).",
+    "Draw a food web for a pond ecosystem.",
+    "Explain the three types of ecological pyramids.",
+    "Calculate NPP from GPP and plant respiration.",
+    "Explain why the pyramid of energy is always upright.",
+    "Review the main points from Food Chain and Food Web.",
+    "Practice answering questions from this topic.",
+    "Connect concepts to other topics in the chapter."
+  ],
+  "mcs": [
+    {
+      "question": "The 10% law was proposed by:",
+      "options": [
+        "Odum",
+        "Lindeman",
+        "Tansley",
+        "Darwin"
+      ],
+      "answer": "B",
+      "explanation": "Lindeman's trophic-dynamics."
+    },
+    {
+      "question": "Which ecological pyramid is ALWAYS upright?",
+      "options": [
+        "Number",
+        "Biomass",
+        "Energy",
+        "All three"
+      ],
+      "answer": "C"
+    },
+    {
+      "question": "Approximately what percentage of energy transfers between trophic levels?",
+      "options": [
+        "1%",
+        "10%",
+        "50%",
+        "90%"
+      ],
+      "answer": "B"
+    },
+    {
+      "question": "NPP is calculated as:",
+      "options": [
+        "GPP + Respiration",
+        "GPP − Respiration",
+        "GPP × Respiration",
+        "GPP / Respiration"
+      ],
+      "answer": "B"
+    },
+    {
+      "question": "An inverted pyramid of numbers occurs when:",
+      "options": [
+        "Producers are small",
+        "One large producer supports many small consumers",
+        "There are no producers",
+        "Energy is high"
+      ],
+      "answer": "B"
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "The 10% law was proposed by:",
+      "options": [
+        "Odum",
+        "Lindeman",
+        "Tansley",
+        "Darwin"
+      ],
+      "answer": "B",
+      "explanation": "Lindeman's trophic-dynamics."
+    },
+    {
+      "question": "Which of the following is a distinct sub-topic under \"Food chain, food web, trophic level, ecological pyramids,…\"?",
+      "options": [
+        "Food chain",
+        "Food web",
+        "Unrelated topic",
+        "None of the above"
+      ],
+      "answer": "Food chain",
+      "explanation": "Food chain is listed among the official sub-ideas of Food chain, food web, trophic level, ecological pyramids,…; the others are not part of this topic."
+    },
+    {
+      "question": "A common examiner point on \"Food chain, food web, trophic level, ecological pyramids,…\" is that a statement is only valid when its condition of applicability is met. Is that TRUE or FALSE?",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": "True",
+      "explanation": "Every NEB rule has a scope (e.g. a specific range, temperature, or sign convention); stating the condition earns full marks."
+    },
+    {
+      "question": "Which ecological pyramid is ALWAYS upright?",
+      "options": [
+        "Number",
+        "Biomass",
+        "Energy",
+        "All three"
+      ],
+      "answer": "C"
+    },
+    {
+      "question": "Approximately what percentage of energy transfers between trophic levels?",
+      "options": [
+        "1%",
+        "10%",
+        "50%",
+        "90%"
+      ],
+      "answer": "B"
+    },
+    {
+      "question": "NPP is calculated as:",
+      "options": [
+        "GPP + Respiration",
+        "GPP − Respiration",
+        "GPP × Respiration",
+        "GPP / Respiration"
+      ],
+      "answer": "B"
+    },
+    {
+      "question": "An inverted pyramid of numbers occurs when:",
+      "options": [
+        "Producers are small",
+        "One large producer supports many small consumers",
+        "There are no producers",
+        "Energy is high"
+      ],
+      "answer": "B"
+    }
+  ],
+  "confusion": [
+    "❌ Food webs are less stable than chains. ✅ Webs buffer species loss — more pathways, more stability."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Explain food chains, food webs, trophic levels and ecological pyramids.",
+      "steps": [
+        "Food chain — linear energy path (grass → deer → tiger)",
+        "Food web — interconnected chains, stability",
+        "Trophic levels — T1 producers to T4+ consumers",
+        "Pyramids — number, biomass, energy; energy always upright"
+      ],
+      "answer": "Energy moves through trophic levels, branching into webs and obeying pyramid rules."
+    },
+    {
+      "id": "2",
+      "question": "Define productivity (GPP, NPP) and give the 10% law.",
+      "steps": [
+        "GPP — gross photosynthetic capture",
+        "NPP — GPP minus respiration = stored energy",
+        "10% law (Lindeman) — energy transfer between levels",
+        "Consequence — short chains, few top predators"
+      ],
+      "answer": "Productivity metrics plus the 10% transfer law explain pyramid shape."
+    }
+  ],
+  "specialNotes": [
+    "Energy pyramids are always upright — explain via the 10% law; number pyramids can invert."
+  ],
+  "importantNotes": [
+    "Trophic structure: chains, webs, levels, pyramids.",
+    "NPP = GPP − respiration; 10% transfer law."
+  ],
+  "numericals": [
+    "Energy-flow drill: if producers fix 10,000 kJ, compute energy at T2, T3, T4."
+  ],
+  "importantTasks": [
+    "Compute a three-step energy transfer from 10,000 kJ at producers."
+  ],
+  "formulas": [
+    "Food chain: Producer (TL1) → Primary consumer (TL2) → Secondary consumer (TL3) → Tertiary consumer (TL4)",
+    "10% rule: only ~10% of energy transfers between trophic levels",
+    "GPP = total photosynthesis; NPP = GPP − plant respiration (R)",
+    "Pyramid of energy: always upright; each level < the one below"
+  ],
+  "keyPoints": [
+    "Food chain: linear energy path; grazing vs detritus; trophic levels T1–T5; 10% law (Lindeman) → chains short, top predators rare.",
+    "Food web: interlocking chains — stable, realistic.",
+    "Pyramids: numbers (invert: tree-insects), biomass (invert: ocean phytoplankton), energy (always upright — heat lost one-way).",
+    "NPP = GPP − R; units kcal m⁻² yr⁻¹. 2022 numerical: 4800 − 1200 = 3600."
+  ],
+  "importantConcepts": [
+    "**Energy flows, matter cycles:** energy enters once and leaves as heat (one-way); nutrients cycle indefinitely — the fundamental asymmetry that makes ecosystems depend on constant solar input."
+  ],
+  "examples": [
+    "***Grassland chain*** — grass → grasshopper → frog → snake → hawk.",
+    "***Banyan-inversion*** — one tree, many insects: inverted number pyramid."
+  ],
+  "universalFacts": [
+    "Roughly 1% of sunlight reaching Earth is converted to biomass by photosynthesis."
+  ],
+  "importantStatements": [
+    "\"Every meal is ten percent of the last one — the tax of thermodynamics.\""
+  ],
+  "diagrams": [
+    {
+      "caption": "Food chain in grassland",
+      "imageUrl": null,
+      "searchQuery": "grassland food chain producer consumer decomposer diagram"
+    },
+    {
+      "caption": "Food web in aquatic ecosystem",
+      "imageUrl": null,
+      "searchQuery": "aquatic ecosystem food web diagram"
+    },
+    {
+      "caption": "Energy flow pyramid",
+      "imageUrl": null,
+      "searchQuery": "ecological pyramid energy biomass number diagram"
+    },
+    {
+      "caption": "Nitrogen cycle",
+      "imageUrl": null,
+      "searchQuery": "nitrogen cycle fixation nitrification denitrification diagram"
+    },
+    {
+      "caption": "Carbon cycle",
+      "imageUrl": null,
+      "searchQuery": "carbon cycle photosynthesis respiration diagram"
+    },
+    {
+      "caption": "Water (hydrological) cycle",
+      "imageUrl": null,
+      "searchQuery": "water cycle evaporation transpiration precipitation diagram"
+    },
+    {
+      "caption": "Ecosystem components (biotic/abiotic)",
+      "imageUrl": null,
+      "searchQuery": "ecosystem biotic abiotic components diagram"
+    },
+    {
+      "caption": "Ecological succession",
+      "imageUrl": null,
+      "searchQuery": "ecological succession primary secondary seral stages"
+    },
+    {
+      "caption": "Population growth curves (J and S)",
+      "imageUrl": null,
+      "searchQuery": "population growth J curve S curve logistic exponential"
+    },
+    {
+      "caption": "Biomes of the world map",
+      "imageUrl": null,
+      "searchQuery": "world biomes map tundra desert rainforest"
+    },
+    {
+      "caption": "Ozone layer and depletion",
+      "imageUrl": null,
+      "searchQuery": "ozone layer depletion CFCs UV radiation diagram"
+    },
+    {
+      "title": "Food chain, food web, trophic level, ecological pyramids, productivity — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Food chain, food web, trophic level, ecological pyramids, productivity Ecology diagram",
+      "schematic": true,
+      "nodes": [
+        "Concept of ecosystem, structural and functional aspects of pond and forest ecosystem",
+        "Food chain, food web, trophic level, ecological pyramids, productivity",
+        "Food chain, food web, trophic level, ecological pyramids, productivity",
+        "3. Classified tables",
+        "4. Diagrams and figures",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Food chain, food web, trophic level, ecological pyramids, productivity — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Food chain, food web, trophic level, ecological pyramids, productivity labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Food chain: linear energy path; grazing vs detritus; trophic levels T1–T5; 10% law (Lindeman) → chains short, top predators rare.",
+        "Food web: interlocking chains — stable, realistic.",
+        "Pyramids: numbers (invert: tree-insects), biomass (invert: ocean phytoplankton), energy (always upright — heat lost one-way).",
+        "Food chain: Producer (TL1) → Primary consumer (TL2) → Secondary consumer (TL3) → Tertiary consumer (TL4)",
+        "10% rule: only ~10% of energy transfers between trophic levels"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "summary": "Food chain, food web, trophic level, ecological pyramids, productivity\n\n## 1. Introduction\nOpening frame for Food chain — what the topic is, why it matters, a real-world hook (Nepal where possible), the map of what follows, and the learning outcomes (biology-plan.md §3.1, block I). Prose depth is written in the Ecology…",
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "biology",
+    "unitId": "ecology",
+    "syllabusIndex": 29,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Ecosystem ecology: Concept of ecology, biotic and abiotic factors, species interactions",
+      "Concept of ecosystem, structural and functional aspects of pond and forest ecosystem"
+    ],
+    "leadsTo": [
+      "Biogeochemical cycles: carbon and nitrogen cycles; concept of succession",
+      "Ecological adaptation: Concept of adaptation, hydrophytes and xerophytes",
+      "Ecological imbalances: Greenhouse effects and climate change, depletion of ozone layer, acid rain and biological invasion"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "biology",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Ecology",
+    "nebPriorityScore": 64,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 29,
+    "nebQuestionNumbers": "Group B SAQ (5 marks)",
+    "askingPattern": "Group B SAQ (5 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Biology (Ecology), \"Food chain, food web, trophic level, ecological pyramids, productivity\" is a quantitative concept topic. It builds on: Ecosystem ecology: Concept of ecology, biotic and abiotic factors, species interactions; Concept of ecosystem, structural and functional aspects of pond and forest ecosystem. It prepares the learner for: Biogeochemical cycles: carbon and nitrogen cycles; concept of succession; Ecological adaptation: Concept of adaptation, hydrophytes and xerophytes. NEB asks it through Group B SAQ (5 marks).",
+    "coreConcept": "Energy flows, matter cycles: energy enters once and leaves as heat (one-way); nutrients cycle indefinitely — the fundamental asymmetry that makes ecosystems depend on constant solar input.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Ecosystem ecology: Concept of ecology, biotic and abiotic factors, species interactions and Concept of ecosystem, structural and functional aspects of pond and forest ecosystem before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Energy flows, matter cycles: energy enters once and leaves as heat (one-way); nutrients cycle indefinitely — the fundamental asymmetry that makes ecosystems depend on constant solar input."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Food chain: linear energy path; grazing vs detritus; trophic levels T1–T5; 10% law (Lindeman) → chains short, top predators rare. · Food web: interlocking chains — stable, realistic. · Pyramids: numbers (invert: tree-insects), biomass (invert: ocean phytoplankton), energy (always upright — heat lost one-way). · NPP = GPP − R; units kcal m⁻² yr⁻¹. 2022 numerical: 4800 − 1200 = 3600."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Food chain: Producer (TL1) → Primary consumer (TL2) → Secondary consumer (TL3) → Tertiary consumer (TL4) · 10% rule: only ~10% of energy transfers between trophic levels · GPP = total photosynthesis; NPP = GPP − plant respiration (R) · Pyramid of energy: always upright; each level < the one below"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Food chain, food web, trophic level, ecological pyramids, productivity → 3. Classified tables → 4. Diagrams and figures → 5. Worked examples and applications"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Grassland chain — grass → grasshopper → frog → snake → hawk. · Banyan-inversion — one tree, many insects: inverted number pyramid. · Practice exercise for 02 food chain food web trophic level ecological pyramids productivity."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Food Chain and Food Web is frequently tested. · Draw the energy pyramid with figures — numeric pyramids demonstrate the 10% law convincingly. · Differentiate a food chain from a food web."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Concept of ecosystem, structural and functional aspects of pond and forest ecosystem",
+      "Read the core definition: Energy flows, matter cycles: energy enters once and leaves as heat (one-way); nutrients cycle indefinitely — the fundamental asymmetry that…",
+      "Study Food chain, food web, trophic level, ecological pyramids, productivity",
+      "Study 3. Classified tables",
+      "Study 4. Diagrams and figures",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "Food chain, food web, trophic level, ecological pyramids, productivity",
+        "3. Classified tables",
+        "4. Diagrams and figures",
+        "5. Worked examples and applications"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "1…",
+        "GP…",
+        "Pyr…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "*…",
+        "Pr…",
+        "one…"
+      ],
+      "commonErrors": [
+        "…"
+      ],
+      "workedPractice": [
+        "…",
+        "s…",
+        "co…",
+        "sol…"
+      ],
+      "examFocus": [
+        "…",
+        "D…",
+        "Di…",
+        "Exp…"
+      ]
+    },
+    "summary": "Food chain, food web, trophic level, ecological pyramids, productivity\n\n## 1. Introduction\nOpening frame for Food chain — what the topic is, why it matters, a real-world hook (Nepal where possible), the map of what follows, and the learning outcomes (biology-plan.md §3.1, block I). Prose depth is written in the Ecology…"
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "Practice question for 02 food chain food web trophic level ecological pyramids productivity.",
+      "state + explain the main idea of \"Food chain, food web, trophic level, ecological pyramids,…\" with one example.",
+      "compare \"Food chain\" with the related idea from a neighbouring unit.",
+      "solve / apply for \"Food chain, food web, trophic level, ecological pyramids,…\" and verify the answer is plausible.",
+      "Differentiate a food chain from a food web."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Food chain, food web, trophic level, ecological pyramids, productivity\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Food chain, food web, trophic level, ecological pyramids, productivity — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Food chain: linear energy path; grazing vs detritus; trophic levels T1–T5; 10% law (Lindeman) → chains short, top predators rare.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Food web: interlocking chains — stable, realistic.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "Pyramids: numbers (invert: tree-insects), biomass (invert: ocean phytoplankton), energy (always upright — heat lost one-way).",
+          "concept"
+        ],
+        [
+          "Key point 4",
+          "NPP = GPP − R; units kcal m⁻² yr⁻¹. 2022 numerical: 4800 − 1200 = 3600.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Food chain: Producer (TL1) → Primary consumer (TL2) → Secondary consumer (TL3) → Tertiary consumer (TL4)",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "10% rule: only ~10% of energy transfers between trophic levels",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "❌ Food webs are less stable than chains. ✅ Webs buffer species loss",
+          "more pathways, more stability."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Food chain: Producer (TL1) → Primary consumer (TL2) → Secondary consumer (TL3) → Tertiary consumer (TL4)",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "10% rule: only ~10% of energy transfers between trophic levels",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "GPP = total photosynthesis; NPP = GPP − plant respiration (R)",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Focus on definitions and classifications.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Use diagrams to understand Food Chain and Food Web.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Energy pyramid = always upright (E-up).",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The 10% law was proposed by:",
+          "B",
+          "Lindeman's trophic-dynamics."
+        ],
+        [
+          "Q2",
+          "Which ecological pyramid is ALWAYS upright?",
+          "C"
+        ],
+        [
+          "Q3",
+          "Approximately what percentage of energy transfers between trophic levels?",
+          "B"
+        ],
+        [
+          "Q4",
+          "NPP is calculated as:",
+          "B"
+        ],
+        [
+          "Q5",
+          "An inverted pyramid of numbers occurs when:",
+          "B"
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Food chain, food web, trophic level, ecological pyramids, productivity — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Food chain, food web, trophic level, ecological pyramids, productivity Ecology diagram",
+      "schematic": true,
+      "nodes": [
+        "Concept of ecosystem, structural and functional aspects of pond and forest ecosystem",
+        "Food chain, food web, trophic level, ecological pyramids, productivity",
+        "Food chain, food web, trophic level, ecological pyramids, productivity",
+        "3. Classified tables",
+        "4. Diagrams and figures",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Food chain, food web, trophic level, ecological pyramids, productivity — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Food chain, food web, trophic level, ecological pyramids, productivity labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Food chain: linear energy path; grazing vs detritus; trophic levels T1–T5; 10% law (Lindeman) → chains short, top predators rare.",
+        "Food web: interlocking chains — stable, realistic.",
+        "Pyramids: numbers (invert: tree-insects), biomass (invert: ocean phytoplankton), energy (always upright — heat lost one-way).",
+        "Food chain: Producer (TL1) → Primary consumer (TL2) → Secondary consumer (TL3) → Tertiary consumer (TL4)",
+        "10% rule: only ~10% of energy transfers between trophic levels"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Food chain, food web, trophic level, ecological pyramids, productivity",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Food chain, food web, trophic level, ecological pyramids, productivity\n\n## 1. Introduction\nOpening frame for Food chain — what the topic is, why it matters, a real-world hook (Nepal where possible), the map of what follows, and the learning outcomes (biology-plan.md §3.1, block I). Prose depth is written in the Ecology…",
+          "**Energy flows, matter cycles:** energy enters once and leaves as heat (one-way); nutrients cycle indefinitely — the fundamental asymmetry that makes ecosystems depend on constant solar input.",
+          "Food chain: linear energy path; grazing vs detritus; trophic levels T1–T5; 10% law (Lindeman) → chains short, top predators rare.",
+          "Food web: interlocking chains — stable, realistic."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Food chain, food web, trophic level, ecological pyramids, productivity",
+          "3. Classified tables",
+          "4. Diagrams and figures",
+          "5. Worked examples and applications",
+          "\"Every meal is ten percent of the last one — the tax of thermodynamics.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Food chain: Producer (TL1) → Primary consumer (TL2) → Secondary consumer (TL3) → Tertiary consumer (TL4)",
+          "10% rule: only ~10% of energy transfers between trophic levels",
+          "GPP = total photosynthesis; NPP = GPP − plant respiration (R)",
+          "Pyramid of energy: always upright; each level < the one below"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***Grassland chain*** — grass → grasshopper → frog → snake → hawk.",
+          "***Banyan-inversion*** — one tree, many insects: inverted number pyramid."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ Food webs are less stable than chains. ✅ Webs buffer species loss — more pathways, more stability."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Focus on definitions and classifications.",
+          "Use diagrams to understand Food Chain and Food Web.",
+          "Energy pyramid = always upright (E-up).",
+          "Food Chain and Food Web is frequently tested.",
+          "Draw the energy pyramid with figures — numeric pyramids demonstrate the 10% law convincingly."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks)",
+          "Practice question for 02 food chain food web trophic level ecological pyramids productivity.",
+          "state + explain the main idea of \"Food chain, food web, trophic level, ecological pyramids,…\" with one example."
+        ]
+      }
+    ]
+  }
+}

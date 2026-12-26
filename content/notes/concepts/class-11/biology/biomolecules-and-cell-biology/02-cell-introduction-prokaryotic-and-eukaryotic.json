@@ -406,18 +406,20 @@
     }
   },
   "notes": [
-    "Cell theory, formulated by Matthias Schleiden, Theodor Schwann and Rudolf Virchow, states that (i) all living organisms are composed of one or more cells, (ii) the cell is the basic structural and functional unit of life, and (iii) every cell originates from a pre‑existing cell; this principle underlies all biological observations.",
-    "The plasma membrane is a selectively permeable barrier composed of a phospholipid bilayer with embedded proteins; it regulates the entry and exit of ions, nutrients, waste products and signaling molecules, maintaining homeostasis and enabling communication with the external environment.",
-    "Cell dimensions vary from 1 µm to 100 µm in diameter; prokaryotic cells typically measure 1–10 µm, while eukaryotic cells range from 10–100 µm, reflecting the complexity of internal structures.",
-    "Prokaryotic cells lack a membrane‑bound nucleus and other membrane‑bound organelles; their genetic material resides in a nucleoid region, and they possess a rigid cell wall (often peptidoglycan in bacteria), a cell membrane, and may have flagella, pili or fimbriae for motility and adhesion.",
-    "Eukaryotic cells contain a true nucleus surrounded by a nuclear envelope, linear chromosomes, and numerous membrane‑bound organelles such as mitochondria, endoplasmic reticulum, Golgi apparatus, lysosomes and peroxisomes, which together enable compartmentalized metabolic processes.",
-    "A comparative summary shows that prokaryotes have no nucleus, no organelles, a simpler cell wall, and a smaller size, whereas eukaryotes possess a nucleus, diverse organelles, a more elaborate cell wall or no wall (in animal cells), and a larger size, reflecting greater functional complexity.",
-    "Understanding the distinctions between prokaryotic and eukaryotic cells is essential for teaching cellular biology, explaining evolutionary divergence, and applying knowledge in biotechnology, medicine and environmental microbiology."
+    "The cell is the smallest structural and functional unit capable of independent life, encompassing all known living organisms from unicellular bacteria to complex multicellular plants and animals.",
+    "Cell theory, established by Matthias Schleiden, Theodor Schwann, and Rudolf Virchow, provides the foundational biological principle that all organisms are composed of cells, the cell is the basic unit of life, and all cells arise from pre-existing cells through division.",
+    "Prokaryotic cells are typically smaller (0.1–5.0 μm), lack a membrane-bound nucleus, and contain a single circular DNA molecule located in a nucleoid region; they possess a peptidoglycan cell wall, plasma membrane, 70S ribosomes, and may contain flagella, pili, or plasmids.",
+    "Eukaryotic cells are larger (10–100 μm), contain a true nucleus enclosed by a double nuclear membrane with linear DNA complexed with histone proteins, and harbor numerous membrane-bound organelles such as mitochondria, endoplasmic reticulum, Golgi apparatus, lysosomes, and chloroplasts (in plants).",
+    "The plasma membrane follows the fluid mosaic model, consisting of a phospholipid bilayer with embedded integral and peripheral proteins, cholesterol molecules, and carbohydrate chains that collectively regulate selective permeability, cell recognition, and signal transduction.",
+    "Cell size and shape are functionally adapted; the surface-area-to-volume ratio critically limits maximum cell size because diffusion becomes inefficient as volume increases faster than surface area, driving the evolution of specialized shapes and internal compartmentalization.",
+    "Endosymbiotic theory explains the evolutionary origin of mitochondria and chloroplasts, proposing that these eukaryotic organelles originated from free-living prokaryotes that were engulfed by an ancestral eukaryotic cell and established a mutually beneficial relationship.",
+    "Cellular compartmentalization in eukaryotes allows incompatible metabolic pathways to occur simultaneously without interference, significantly increasing biochemical efficiency and enabling multicellular differentiation and complex physiological regulation."
   ],
   "confusion": [
-    "Mistake: Assuming all cells have a nucleus; fix by recalling that prokaryotes have a nucleoid, not a membrane‑bound nucleus.",
-    "Mistake: Confusing cell wall composition (peptidoglycan in bacteria vs cellulose in plants); fix by noting that animal cells lack a cell wall altogether.",
-    "Mistake: Using the wrong size range for prokaryotes (e.g., 10–100 µm); fix by remembering prokaryotes are 1–10 µm, eukaryotes 10–100 µm."
+    "Mistake: Confusing the nucleoid with a true nucleus. Fix: The nucleoid lacks a nuclear envelope and histone proteins, whereas the nucleus is membrane-bound and contains linear DNA-histone complexes.",
+    "Mistake: Assuming all cells possess a cell wall. Fix: Animal cells and most protists lack cell walls; only plants (cellulose), fungi (chitin), and prokaryotes (peptidoglycan) possess them.",
+    "Mistake: Believing ribosomes are membrane-bound organelles. Fix: Ribosomes are non-membranous macromolecular complexes of rRNA and proteins, present in both prokaryotes (70S) and eukaryotes (80S).",
+    "Mistake: Thinking prokaryotes cannot perform aerobic respiration. Fix: Many prokaryotes embed electron transport chain proteins directly in their plasma membrane, enabling aerobic metabolism without mitochondria."
   ],
   "practice": [
     "Tabulate 6 differences between a prokaryotic and a eukaryotic cell.",
@@ -441,9 +443,9 @@
     "Cell: Introduction connects to other areas of science."
   ],
   "examples": [
-    "Example 1: For a spherical prokaryotic cell with radius 2 µm, the surface area to volume ratio is SA:V = 3/2 = 1.5 µm⁻¹, indicating a high surface area relative to volume that supports rapid nutrient exchange.",
-    "Example 2: A typical eukaryotic cell with diameter 20 µm has a radius of 10 µm; its volume is V = (4/3)π(10)^3 ≈ 4189 µm³ and its surface area is 4π(10)^2 ≈ 1257 µm², giving an SA:V ≈ 0.30 µm⁻¹, lower than that of a prokaryote.",
-    "Example 3: If a bacterial culture starts with N₀ = 10³ cells and doubles every 20 min (k = ln2/20 min⁻¹), after 2 h (120 min) the number of cells is N = 10³ e^{(ln2/20)·120} ≈ 10³ · 2^{6} = 64,000 cells."
+    "Example 1: A microscope image of a cell measures 15 mm in diameter. If the actual cell diameter is 15 μm, calculate the magnification. Solution: Convert units to match: 15 mm = 15,000 μm. M = 15,000 μm / 15 μm = 1,000× magnification.",
+    "Example 2: Compare the SA:V ratios of two spherical cells: Cell A (radius = 1 μm) and Cell B (radius = 5 μm). Solution: Using SA:V = 3/r, Cell A = 3/1 = 3.0 μm⁻¹; Cell B = 3/5 = 0.6 μm⁻¹. Cell A has a higher ratio, allowing more efficient nutrient exchange per unit volume.",
+    "Example 3: Calculate the osmotic pressure of a 0.1 M NaCl solution at 27°C. Solution: i = 2 (NaCl dissociates into Na⁺ and Cl⁻), C = 0.1 mol/L, R = 0.0821 L·atm·K⁻¹·mol⁻¹, T = 27 + 273 = 300 K. π = (2)(0.1)(0.0821)(300) = 4.926 atm."
   ],
   "practiceQuestions": [
     "Why are prokaryotes called \"lower\" organisms?",
@@ -457,16 +459,17 @@
     "Describe the key features of Cell: Introduction."
   ],
   "formulas": [
-    "$SA:V = \\frac{Surface\\ Area}{Volume} = \\frac{4\\pi r^2}{\\frac{4}{3}\\pi r^3} = \\frac{3}{r}$",
-    "$V = \\frac{4}{3}\\pi r^3$ (volume of a spherical cell)",
-    "$N(t) = N_0 e^{kt}$ (exponential growth of cell population under ideal conditions)"
+    "$M = \\frac{I}{A}$ (Magnification = Image size / Actual size)",
+    "$SA:V = \\frac{4\\pi r^2}{\\frac{4}{3}\\pi r^3} = \\frac{3}{r}$ (Surface Area to Volume Ratio for a sphere)",
+    "$\\pi = iCRT$ (van't Hoff equation for osmotic pressure, where i = van't Hoff factor, C = molar concentration, R = gas constant, T = temperature in Kelvin)",
+    "$T_d = \\frac{t}{n}$ (Generation time = Total time / Number of generations)"
   ],
   "keyPoints": [
-    "Cell theory defines the cell as the fundamental unit of life and its origin from pre‑existing cells.",
-    "Plasma membrane functions as a selective barrier via the fluid‑mosaic phospholipid bilayer.",
-    "Prokaryotes are 1–10 µm, lack membrane‑bound organelles, and have a nucleoid; eukaryotes are 10–100 µm, possess a nucleus and organelles.",
-    "Surface area to volume ratio influences metabolic rate and is inversely proportional to cell radius (SA:V = 3/r for a sphere).",
-    "Genetic material location (nucleoid vs nucleus) is a key distinguishing feature between prokaryotic and eukaryotic cells."
+    "Cells are the fundamental units of structure, function, and reproduction in all living organisms.",
+    "Prokaryotes lack a nucleus and membrane-bound organelles; eukaryotes possess both structural features.",
+    "The plasma membrane regulates material exchange and maintains cellular homeostasis via selective permeability.",
+    "Surface-area-to-volume ratio constrains cell size and dictates functional morphological adaptations.",
+    "Endosymbiosis accounts for the evolutionary origin of mitochondria and chloroplasts in eukaryotes."
   ],
   "summary": "The cell is the basic structural and functional unit of life. Cell theory (Schleiden, Schwann, Virchow) unifies all organisms. Cells are grouped into prokaryotes (no true nucleus; bacteria, cyanobacteria) and eukaryotes (true nucleus and membrane-bound organelles; plants, animals). Mastering their structural differences — nucleus, ribosome type, cell wall, organelles — is a core NEB examination point. Cell: Introduction of cell, concepts of prokaryotic and e… (Biomolecules and Cell Biology, Biology, class-11-notes) covers Cell, Introduction of cell, concepts of prokaryotic. Master the standard form, the sub-ideas and one worked example; most exam questions on this topic are built from exactly these. Fig: 1.2.1 Structure of (a) Eukaryotic Cell  (b) Prokaryotic Cell\n\nDougherty (1957) recognized two types of cellular organization based on the nature of nucleus\nand cell organelles, and complexity  of genetic material  cells can be classified  into two types:\nprokaryotic and eukaryotic cell.\n1. Prokaryotic Cell:\nA prokaryotic cell is a primitive cell that lacks organized nucleus and membrane-bound cell\norganelles. They have following properties:\n\n1.2\n\nCELL\n\n\n\n\ni. It la The cell is the basic structural and functional unit of life. Cell theory (Schleiden, Schwann, Virchow) unifies all organisms. Cells are grouped into prokaryotes (no true nucleus; bacteria, cyanobacteria) and eukaryotes (true nucleus and membrane-bound organelles; plants, animals). Mastering their structural differences — nucleus, ribosome type, cell wall, organelles — is a core NEB examination point.",
   "specialNotes": [
@@ -504,51 +507,45 @@
     "Use diagrams to understand Cell: Introduction."
   ],
   "examNotes": [
-    "When interpreting cell size data, remember that larger cells have lower SA:V ratios, which may limit diffusion rates and affect functional capacity.",
-    "In MCQs, distinguish prokaryotic from eukaryotic features by checking for a nucleus, membrane‑bound organelles, and cell wall composition.",
-    "Label diagrams carefully: indicate the nuclear envelope, mitochondria, cell wall (peptidoglycan vs cellulose), and plasma membrane to avoid losing marks.",
-    "Apply the exponential growth formula only when conditions are ideal (no limiting nutrients, constant k); otherwise consider logistic growth."
+    "Draw and label both prokaryotic and eukaryotic cell diagrams neatly; NEB awards marks for accurate organelle placement and structural completeness in 5-mark questions.",
+    "Memorize exact organelle functions and be prepared to match them in 2-mark objective or short-answer sections; avoid vague terms like 'helps with' in favor of precise verbs like 'synthesizes', 'modifies', or 'degrades'.",
+    "Practice magnification and SA:V ratio numericals, as they frequently appear in Section B and require clear unit conversion steps for full credit.",
+    "Use precise terminology: distinguish nucleoid from nucleus, peptidoglycan from cellulose, and 70S from 80S ribosomes to secure terminology-based marks.",
+    "Revise the three key pieces of evidence supporting endosymbiotic theory (double membranes, independent circular DNA, 70S ribosomes) for essay-type questions."
   ],
   "mcs": [
     {
-      "question": "Which feature is present only in eukaryotic cells?",
+      "question": "Which scientist completed cell theory with the statement that all cells arise from pre-existing cells?",
       "options": [
-        "Ribosomes",
+        "Matthias Schleiden",
+        "Theodor Schwann",
+        "Rudolf Virchow",
+        "Robert Hooke"
+      ],
+      "answer": "C",
+      "explanation": "Rudolf Virchow proposed 'Omnis cellula e cellula', establishing that cells originate only from pre-existing cells, completing the classical cell theory."
+    },
+    {
+      "question": "Which structural feature is present in eukaryotic cells but absent in prokaryotic cells?",
+      "options": [
         "Plasma membrane",
-        "Nuclear membrane",
-        "Genetic material"
+        "70S ribosomes",
+        "Nuclear envelope",
+        "Peptidoglycan cell wall"
       ],
-      "answer": "C"
+      "answer": "C",
+      "explanation": "Eukaryotic cells are defined by a membrane-bound nucleus enclosed by a nuclear envelope; prokaryotes lack this membrane and possess a nucleoid instead."
     },
     {
-      "question": "The smallest known living cell is:",
+      "question": "If a cell increases its radius from 2 μm to 4 μm, what happens to its surface-area-to-volume ratio?",
       "options": [
-        "Mycoplasma",
-        "Rickettsia",
-        "Neurospora",
-        "Chlamydia"
+        "It doubles",
+        "It remains the same",
+        "It is halved",
+        "It quadruples"
       ],
-      "answer": "A"
-    },
-    {
-      "question": "The cell wall of bacteria is made of:",
-      "options": [
-        "Cellulose",
-        "Chitin",
-        "Peptidoglycan",
-        "Silica"
-      ],
-      "answer": "C"
-    },
-    {
-      "question": "The scientist who proposed that \"all cells arise from pre-existing cells\" was:",
-      "options": [
-        "Schleiden",
-        "Schwann",
-        "Virchow",
-        "Hooke"
-      ],
-      "answer": "C"
+      "answer": "C",
+      "explanation": "SA:V ratio is inversely proportional to radius (SA:V = 3/r). Doubling the radius from 2 to 4 μm reduces the ratio from 1.5 to 0.75, effectively halving it."
     }
   ],
   "importantConcepts": [

@@ -1,0 +1,658 @@
+{
+  "title": "Scalar and Vector Products",
+  "unitSlug": "vectors",
+  "topicSlug": "scalar-vector-products",
+  "topicTitle": "Scalar and Vector Products",
+  "relevance": 100,
+  "notes": [
+    "**Scalars and vectors:** a scalar has only magnitude (mass, time, speed, energy, temperature); a vector has magnitude AND direction (displacement, velocity, force, momentum, electric field). Vectors are written $\\vec{A}$ or bold **A**, with magnitude $|\\vec{A}| = A$.",
+    "**The three addition laws** answer one question — 'what is the single vector that has the same effect as several together?' (1) **Triangle law** (two vectors): place them head-to-tail; the resultant runs from the free tail to the free head. (2) **Parallelogram law** (two vectors from one point): draw both from a common origin; the diagonal through that origin is the resultant. (3) **Polygon law** (three or more): place all head-to-tail in order; the closing side taken in reverse is the resultant.",
+    "**The master formula** (obtained from either the triangle or parallelogram derivation): $R = \\sqrt{P^2 + Q^2 + 2PQ\\cos\\theta}$ with direction $\\alpha = \\tan^{-1}\\!\\left(\\dfrac{Q\\sin\\theta}{P + Q\\cos\\theta}\\right)$ from $\\vec{P}$. Every special case follows from it.",
+    "**Special cases from the master formula:** $\\theta = 0°$: $R_{max} = P + Q$; $\\theta = 90°$: $R = \\sqrt{P^2+Q^2}$ (Pythagoras); $\\theta = 180°$: $R_{min} = |P - Q|$; $P = Q$: $R = 2P\\cos(\\theta/2)$ and the resultant bisects the angle; $P = Q$, $\\theta = 120°$: $R = P$ — three equal forces at 120° are in equilibrium.",
+    "**Equilibrium:** vectors placed head-to-tail that close into a polygon give $\\vec{R} = \\vec{0}$ — the body is in equilibrium. For three concurrent forces this is the triangle of forces; quantitatively, **Lami's theorem**: $\\frac{F_1}{\\sin\\alpha} = \\frac{F_2}{\\sin\\beta} = \\frac{F_3}{\\sin\\gamma}$ (each force over the sine of the angle between the other two).",
+    "**Resultant vs equilibrant:** the resultant $\\vec{R}$ replaces all vectors; the equilibrant $\\vec{E} = -\\vec{R}$ balances them. Equal magnitude, opposite direction — a favourite 2-mark definition pair in NEB.",
+    "**Resolution connects the laws:** for many vectors the fastest route is resolving each into $x$ and $y$ components, then $R_x = \\sum F_{ix}$, $R_y = \\sum F_{iy}$, $R = \\sqrt{R_x^2 + R_y^2}$. The polygon law is the graphical twin of this algebraic method.",
+    "**Bounds on the resultant:** $|P - Q| \\le R \\le P + Q$ for any angle — a quick sanity check and a frequent MCQ. For three vectors, $R$ lies between the sum and appropriate differences; a closed triangle guarantees $R = 0$.",
+    "**Choosing a method:** (1) two vectors with a known angle → master formula; (2) perpendicular components → Pythagoras; (3) three or more vectors, roughly at right angles → component method; (4) checking equilibrium → closed polygon / Lami's theorem; (5) graphical answer required → scale drawing (parallelogram or polygon).",
+    "**NEB exam focus:** state and prove the triangle/parallelogram law; derive $R$ and $\\alpha$; solve numericals on resultant and equilibrium; state Lami's theorem; define equilibrant; find the angle between two equal vectors whose resultant equals either vector ($120°$).",
+    "**Dot vs cross product (classified)**\n\n| Property | Dot product (A·B) | Cross product (A×B) |\n|---|---|---|\n| Result | Scalar | Vector |\n| Magnitude | AB cosθ | AB sinθ |\n| Zero when | Perpendicular | Parallel |\n| Max when | Parallel | Perpendicular |\n| Use | Work, power | Torque, magnetic force |",
+    "**Product identities**\n\n| Identity | Statement | Use |\n|---|---|---|\n| Commutativity | A·B = B·A; A×B = −B×A | Order matters in cross |\n| Distribution | Over addition for both | Expanding |\n| |A×B|² + (A·B)² = A²B² | Lagrange identity | Angle derivation |\n| Unit vectors | î·î = 1, î×î = 0 | Component algebra |",
+    "```svg Dot projects; cross rotates out of the plane\n<svg viewBox=\"0 0 640 200\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"200\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><path d=\"M140 140 L 300 140\" stroke=\"#1d4ed8\" stroke-width=\"3\"/><path d=\"M140 140 L 260 80\" stroke=\"#a16207\" stroke-width=\"3\"/><path d=\"M140 140 L 260 140\" stroke=\"#166534\" stroke-width=\"2.5\" stroke-dasharray=\"6 4\"/><text x=\"230\" y=\"165\" fill=\"#166534\" font-size=\"12\">projection (dot)</text><circle cx=\"450\" cy=\"110\" r=\"14\" fill=\"none\" stroke=\"#991b1b\" stroke-width=\"2.5\"/><circle cx=\"450\" cy=\"110\" r=\"3\" fill=\"#991b1b\"/><text x=\"450\" y=\"150\" fill=\"#991b1b\" font-size=\"12\">cross: out of plane</text></g></svg>\n```",
+    "**Two products — classified side by side**\n\n| Feature | Dot product | Cross product |\n|---|---|---|\n| Result | Scalar | Vector (perpendicular) |\n| Formula | AB cos(theta) | AB sin(theta) n-hat |\n| Zero when | Perpendicular | Parallel |\n| Commutative | Yes | No (anti) |",
+    "## Vectors",
+    "A vector has magnitude and direction (displacement, velocity, force); a scalar has magnitude only (mass, time). Vectors add by the triangle, parallelogram or polygon law. Any vector splits into perpendicular components (Ax = A cos θ, Ay = A sin θ) which is how projectile problems are solved. The scalar (dot) product gives work; the vector (cross) product gives torque and magnetic force.",
+    "## Diagrams",
+    "### Diagram: Vector addition (Wikimedia Commons)\n\n![Vector addition (Wikimedia Commons)](https://commons.wikimedia.org/wiki/Special:FilePath/Vector_addition.svg)",
+    "### Diagram: Scalar vector products - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Scalar vector products - figure 3 axes sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">independent quantity</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">dependent quantity</text>\n  <polyline points=\"80,220 180,190 280,120 380,90 460,60\" fill=\"none\" stroke=\"#2b6cb0\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">typical relation</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Scalar vector products - figure 3</text>\n</svg>\n```",
+    "### Diagram: Scalar vector products - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Scalar vector products - figure 4 cause and effect\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">law</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">equation</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">result</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Scalar vector products - figure 4</text>\n</svg>\n```",
+    "### Diagram: Scalar vector products - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Scalar vector products - figure 5 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">quantity</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">symbol</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">SI unit</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">force</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">F</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">newton</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">E</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">joule</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">power</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">P</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">watt</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Scalar vector products - figure 5</text>\n</svg>\n```"
+  ],
+  "confusion": [
+    "❌ 'The triangle law and parallelogram law give different resultants.' ✅ They are mathematically EQUIVALENT — the triangle is half the parallelogram, so the same diagonal/resultant appears in both.",
+    "❌ Measuring the angle between the two sides INSIDE the parallelogram. ✅ $\\theta$ is the angle between the vectors placed TAIL-TO-TAIL at the common origin — not the parallelogram's obtuse interior angle.",
+    "❌ 'The resultant of three vectors is always bigger than each.' ✅ Not necessarily — vectors can partially or fully cancel; a closed polygon gives $\\vec{R} = \\vec{0}$, smaller than every individual magnitude.",
+    "❌ 'The equilibrant is another name for the resultant.' ✅ They are OPPOSITE: equilibrant $\\vec{E} = -\\vec{R}$. Same magnitude, opposite direction — the force that balances the system.",
+    "❌ Applying Lami's theorem to any three forces. ✅ Lami's theorem applies ONLY to three CONCURRENT forces IN EQUILIBRIUM; each force is divided by the sine of the angle between the OTHER two.",
+    "❌ 'Adding vectors means adding magnitudes.' ✅ $|\\vec{P} + \\vec{Q}| \\ne P + Q$ in general; only the cross-term $2PQ\\cos\\theta$ distinguishes vector addition from arithmetic addition."
+  ],
+  "practice": [
+    "Two forces 5 N and 12 N act at right angles. Find the resultant (magnitude and direction). — $R = \\sqrt{25+144} = 13$ N; $\\alpha = \\tan^{-1}(12/5) \\approx 67.4°$ from the 5 N force.",
+    "Two equal forces of 10 N have a resultant of 10 N. Find the angle between them. — $R = 2P\\cos(\\theta/2) \\Rightarrow 10 = 20\\cos(\\theta/2) \\Rightarrow \\theta = 120°$.",
+    "Forces of 3 N, 4 N and 5 N keep a particle in equilibrium. Verify with a closed 3-4-5 force triangle and find the angle between the 3 N and 4 N forces. — Since 3² + 4² = 5², the triangle of forces is right-angled: the 5 N force (the equilibrant direction) balances 3 N and 4 N acting at **90°** to each other.",
+    "A 100 N weight is hung from two strings making 30° and 60° with the horizontal (on opposite sides). Find the tension in each using Lami's theorem. — Angles between the forces: between $T_1$ and $T_2$ is 90°, between $T_1$ and $W$ is 150°, between $T_2$ and $W$ is 120°. $\\frac{T_1}{\\sin120°} = \\frac{T_2}{\\sin150°} = \\frac{100}{\\sin90°}$ → $T_1 = 86.6$ N, $T_2 = 50$ N (string closer to vertical carries more).",
+    "Graphically, add three displacements: 6 km east, 8 km north, 10 km at 37° south of west, using the polygon method; verify with components that the resultant closes near zero if the data is designed so."
+  ],
+  "universalFacts": [
+    "The parallelogram of forces was stated by Isaac Newton in the *Principia* (1687); Simon Stevin had already used the triangle of forces for inclined-plane problems a century earlier.",
+    "Surveyors' 'traverse closure' is the polygon law in action: after measuring a circuit of angles and distances, the failure of the final polygon to close (closure error) quantifies the survey's accuracy.",
+    "Structural engineers analyse every truss joint with the polygon law (method of joints) — if the force polygon at a joint doesn't close, the structure fails.",
+    "Three mutually perpendicular unit vectors $\\hat{i}, \\hat{j}, \\hat{k}$ plus the polygon law let any 3D force system be reduced to three scalar equations — the basis of all statics software."
+  ],
+  "animation3D": "vectors",
+  "motionGraphics": "vectors",
+  "examples": [
+    "Example 1 (Pythagoras case): a boat is rowed at 4 m/s across a river flowing at 3 m/s — resultant speed $= \\sqrt{4^2+3^2} = 5$ m/s at $\\tan^{-1}(3/4) \\approx 36.9°$ from the boat's heading.",
+    "Example 2 (equal vectors): two ropes each pull with 200 N at 60° apart — resultant $= 2(200)\\cos30° = 346$ N along the bisector; this is why wide angles waste pulling force.",
+    "Example 3 (equilibrium): a picture hung on a nail by two strings — each string tension found via the triangle of forces; as the strings become horizontal, tension grows without limit ($T = W/2\\cos\\theta$).",
+    "Example 4 (120° result): three equal forces F acting at 120° around a point give zero resultant — the geometry behind symmetric three-leg stands and tripod stability.",
+    "Example 5 (component check): forces 10 N east, 10 N north, $10\\sqrt{2}$ N south-west: $R_x = 10 - 10 = 0$, $R_y = 10 - 10 = 0$ → equilibrium confirmed by the closed polygon."
+  ],
+  "practiceQuestions": [
+    "Q1. State the triangle law of vector addition and derive $R = \\sqrt{P^2+Q^2+2PQ\\cos\\theta}$.",
+    "Q2. Show that the parallelogram law and the triangle law are equivalent.",
+    "Q3. Two forces of 7 N and 5 N act at 60°. Find the magnitude and direction of the resultant.",
+    "Q4. State Lami's theorem and use it to find the tensions in two strings supporting a 50 N weight at 45° each."
+  ],
+  "formulas": [
+    "Master formula: $R = \\sqrt{P^2 + Q^2 + 2PQ\\cos\\theta}$",
+    "Direction: $\\alpha = \\tan^{-1}\\!\\left(\\frac{Q\\sin\\theta}{P + Q\\cos\\theta}\\right)$ from $\\vec{P}$",
+    "Equal vectors: $R = 2P\\cos(\\theta/2)$; $R = P$ when $\\theta = 120°$",
+    "Resultant bounds: |P − Q| ≤ R ≤ P + Q — 5 N and 3 N give 2 to 8 N; the bounds come straight from cos θ = ±1.",
+    "Lami's theorem (equilibrium of 3 concurrent forces): $\\frac{F_1}{\\sin\\alpha} = \\frac{F_2}{\\sin\\beta} = \\frac{F_3}{\\sin\\gamma}$",
+    "Equilibrant: E = −R — if two forces give 5 N at 53°, a third force of 5 N at 233° holds equilibrium; the equilibrant is the missing force."
+  ],
+  "keyPoints": [
+    "Triangle, parallelogram and polygon laws are three views of the same addition rule — use whichever suits the number of vectors.",
+    "The cross-term $2PQ\\cos\\theta$ is what makes vector addition different from ordinary addition.",
+    "A closed polygon of vectors ⇒ zero resultant ⇒ equilibrium.",
+    "Lami's theorem works only for three concurrent forces in equilibrium.",
+    "The equilibrant equals the resultant in magnitude but points the opposite way.",
+    "For three or more vectors, the component method is usually faster than the graphical polygon."
+  ],
+  "summary": "The triangle, parallelogram and polygon laws are the graphical and analytical foundations of vector addition. All three lead to the master resultant formula $R = \\sqrt{P^2+Q^2+2PQ\\cos\\theta}$ with direction $\\alpha = \\tan^{-1}(Q\\sin\\theta/(P+Q\\cos\\theta))$. Special cases ($0°$, $90°$, $180°$, equal vectors, 120°) cover most NEB numericals, while equilibrium problems use the closed polygon and Lami's theorem. The equilibrant ($-\\vec{R}$) balances the system. These laws are the working tools behind statics, navigation, and force analysis throughout physics.",
+  "specialNotes": [
+    "Right-hand rule for cross-product direction — describe it in words in exam answers."
+  ],
+  "importantStatements": [],
+  "importantNotes": [
+    "Dot: AB cosθ (scalar); cross: AB sinθ n̂ (vector).",
+    "Applications: work (dot), torque (cross)."
+  ],
+  "examShortTricks": [
+    "Trick 1: 'Resultant equals either vector' + 'equal vectors' ⇒ angle 120° instantly.",
+    "Trick 2: For max/min resultant MCQs: $R_{max} = P+Q$ at 0°, $R_{min} = |P-Q|$ at 180°.",
+    "Trick 3: Perpendicular vectors ⇒ drop straight to Pythagoras; don't write the full formula.",
+    "Trick 4: In Lami's theorem problems, compute the three angles as 180° minus the geometry angles first — the sine values then fall out.",
+    "Trick 5: To test equilibrium quickly, resolve into components: both $\\sum F_x = 0$ and $\\sum F_y = 0$ must hold."
+  ],
+  "examNotes": [
+    "Exam Tip 1: The parallelogram-law derivation (with figure, perpendicular drop, and the $\\sin^2+\\cos^2=1$ step) is a guaranteed derivation question — rehearse it in full written form.",
+    "Exam Tip 2: Numericals often combine resolution with the polygon law: resolve first, add components, only then quote $R$ and $\\alpha$.",
+    "Exam Tip 3: In 'show that the system is in equilibrium' questions, demonstrate the closed polygon OR both component sums equal to zero.",
+    "Exam Tip 4: Always state the direction of the resultant (angle with a named vector) — magnitude alone loses a mark."
+  ],
+  "mcs": [
+    {
+      "question": "Two equal vectors have a resultant equal to either vector. The angle between them is:",
+      "options": [
+        "60°",
+        "90°",
+        "120°",
+        "180°"
+      ],
+      "answer": "C"
+    },
+    {
+      "question": "The magnitude of the resultant of two forces P and Q is ALWAYS:",
+      "options": [
+        "Greater than P + Q",
+        "Between |P − Q| and P + Q",
+        "Equal to P + Q",
+        "Less than |P − Q|"
+      ],
+      "answer": "B"
+    },
+    {
+      "question": "If a number of vectors are represented head-to-tail by the sides of a polygon, the resultant is represented by:",
+      "options": [
+        "The longest side",
+        "Any diagonal",
+        "The closing side taken in the opposite order",
+        "The sum of all sides' lengths"
+      ],
+      "answer": "C"
+    },
+    {
+      "question": "Three concurrent forces in equilibrium satisfy:",
+      "options": [
+        "F₁ + F₂ = F₃ always",
+        "Lami's theorem",
+        "F₁F₂ = F₃",
+        "The polygon law cannot apply"
+      ],
+      "answer": "B"
+    },
+    {
+      "question": "The equilibrant of a force system has magnitude equal to the resultant and direction:",
+      "options": [
+        "The same as the resultant",
+        "Opposite to the resultant",
+        "Perpendicular to the resultant",
+        "Undetermined"
+      ],
+      "answer": "B"
+    }
+  ],
+  "importantConcepts": [
+    "Concept 1: Triangle law — head-to-tail addition; resultant is the closing vector.",
+    "Concept 2: Parallelogram law — diagonal through the common origin; analytically identical to the triangle law.",
+    "Concept 3: Polygon law — generalisation to any number of coplanar vectors; closure ⇒ equilibrium.",
+    "Concept 4: Resultant formula and its special cases ($0°$, $90°$, $180°$, equal vectors, 120°).",
+    "Concept 5: Lami's theorem and the equilibrant — the quantitative and graphical language of equilibrium."
+  ],
+  "importantTasks": [
+    "Compute one dot and one cross product with directions stated."
+  ],
+  "duplicateType": 2,
+  "tabGroup": "triangle-parallelogram-polygon-laws",
+  "visualType": "dot-cross-product",
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Distinguish scalar (dot) and vector (cross) products.",
+      "steps": [
+        "Dot: A·B = AB cosθ — scalar, work = F·d",
+        "Cross: A×B = AB sinθ n̂ — vector, perpendicular by right-hand rule; torque = r×F",
+        "Properties: A·A = A²; A×A = 0; anticommutativity of cross"
+      ],
+      "answer": "Dot products measure parallelism; cross products measure perpendicularity with direction."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "A×A equals:",
+      "options": [
+        "A²",
+        "0",
+        "A",
+        "1"
+      ],
+      "answer": "B",
+      "explanation": "sin0 = 0."
+    },
+    {
+      "question": "Work is an example of:",
+      "options": [
+        "Cross product",
+        "Dot product",
+        "Tensor",
+        "Gradient"
+      ],
+      "answer": "B",
+      "explanation": "F·d scalar."
+    }
+  ],
+  "numericals": [
+    "Problem: A = 2î + 3ĵ, B = 4î − ĵ. Compute A·B and the angle between them.",
+    "Problem: Compute |A×B| for A = 3 N east, B = 4 N north, and state the direction."
+  ],
+  "diagrams": [
+    {
+      "title": "Scalar and Vector Products — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Scalar and Vector Products Vectors diagram",
+      "schematic": true,
+      "nodes": [
+        "Resolution of vectors; unit vectors",
+        "Scalar and Vector Products",
+        "Vectors",
+        "Diagrams",
+        "Diagram: Vector addition (Wikimedia Commons)",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Scalar and Vector Products — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Scalar and Vector Products labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Triangle, parallelogram and polygon laws are three views of the same addition rule — use whichever suits the number of vectors.",
+        "The cross-term $2PQ\\cos\\theta$ is what makes vector addition different from ordinary addition.",
+        "A closed polygon of vectors ⇒ zero resultant ⇒ equilibrium.",
+        "Master formula: $R = \\sqrt{P^2 + Q^2 + 2PQ\\cos\\theta}$",
+        "Direction: $\\alpha = \\tan^{-1}\\!\\left(\\frac{Q\\sin\\theta}{P + Q\\cos\\theta}\\right)$ from $\\vec{P}$"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "vectors",
+    "syllabusIndex": 99,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Triangle, parallelogram and polygon laws of vectors",
+      "Resolution of vectors; unit vectors"
+    ],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Vectors",
+    "nebPriorityScore": 46,
+    "nebPriorityTier": "low",
+    "nebPriorityRank": 99,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Vectors), \"Scalar and Vector Products\" is a quantitative concept topic. It builds on: Triangle, parallelogram and polygon laws of vectors; Resolution of vectors; unit vectors. It completes the unit's conceptual chain. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Concept 1: Triangle law — head-to-tail addition; resultant is the closing vector.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Triangle, parallelogram and polygon laws of vectors and Resolution of vectors; unit vectors before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Concept 1: Triangle law — head-to-tail addition; resultant is the closing vector."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Triangle, parallelogram and polygon laws are three views of the same addition rule — use whichever suits the number of vectors. · The cross-term $2PQ\\cos\\theta$ is what makes vector addition different from ordinary addition. · A closed polygon of vectors ⇒ zero resultant ⇒ equilibrium. · Lami's theorem works only for three concurrent forces in equilibrium."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Master formula: $R = \\sqrt{P^2 + Q^2 + 2PQ\\cos\\theta}$ · Direction: $\\alpha = \\tan^{-1}\\!\\left(\\frac{Q\\sin\\theta}{P + Q\\cos\\theta}\\right)$ from $\\vec{P}$ · Equal vectors: $R = 2P\\cos(\\theta/2)$; $R = P$ when $\\theta = 120°$ · Resultant bounds: |P − Q| ≤ R ≤ P + Q — 5 N and 3 N give 2 to 8 N; the bounds come straight from cos θ = ±1."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Vectors → Diagrams → Diagram: Vector addition (Wikimedia Commons) → Diagram: Scalar vector products - figure 3"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Example 1 (Pythagoras case): a boat is rowed at 4 m/s across a river flowing at 3 m/s — resultant speed $= \\sqrt{4^2+3^2} = 5$ m/s at $\\tan^{-1}(3/4) \\approx 36.9°$ from the boat's heading. · Example 2 (equal vectors): two ropes each pull with 200 N at 60° apart — resultant $= 2(200)\\cos30° = 346$ N along the bisector; this is why wide angles waste pulling force. · Example 3 (equilibrium): a picture hung on a nail by two strings — each string tension found via the triangle of forces; as the strings become horizontal, tension grows without limit ($T = W/2\\cos\\theta$)."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Exam Tip 1: The parallelogram-law derivation (with figure, perpendicular drop, and the $\\sin^2+\\cos^2=1$ step) is a guaranteed derivation question — rehearse it in full written form. · Exam Tip 2: Numericals often combine resolution with the polygon law: resolve first, add components, only then quote $R$ and $\\alpha$. · Exam Tip 3: In 'show that the system is in equilibrium' questions, demonstrate the closed polygon OR both component sums equal to zero."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Resolution of vectors; unit vectors",
+      "Read the core definition: Concept 1: Triangle law — head-to-tail addition; resultant is the closing vector.",
+      "Study Vectors",
+      "Study Diagrams",
+      "Study Diagram: Vector addition (Wikimedia Commons)",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "C…",
+        "Co…"
+      ],
+      "mechanism": [
+        "Vectors",
+        "Diagrams",
+        "Diagram: Vector addition (Wikimedia Commons)",
+        "Diagram: Scalar vector products - figure 3"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "D…",
+        "Eq…",
+        "Res…",
+        "Lami…",
+        "Equil…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "E…",
+        "Ex…",
+        "Exa…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…",
+        "❌ '…"
+      ],
+      "workedPractice": [
+        "…",
+        "Q…",
+        "Q3…",
+        "Q4.…"
+      ],
+      "examFocus": [
+        "…",
+        "E…",
+        "Ex…",
+        "Exa…"
+      ]
+    },
+    "summary": "The triangle, parallelogram and polygon laws are the graphical and analytical foundations of vector addition. All three lead to the master resultant formula $R = \\sqrt{P^2+Q^2+2PQ\\cos\\theta}$ with direction $\\alpha = \\tan^{-1}(Q\\sin\\theta/(P+Q\\cos\\theta))$. Special cases ($0°$, $90°$, $180°$, equal vectors, 120°) cover most NEB numericals, while equilibrium problems use the closed polygon and Lami's theorem. The equilibrant ($-\\vec{R}$) balances the system. These laws are the working tools behind statics, navigation, and force analysis throughout physics."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "Q1. State the triangle law of vector addition and derive $R = \\sqrt{P^2+Q^2+2PQ\\cos\\theta}$.",
+      "Q2. Show that the parallelogram law and the triangle law are equivalent.",
+      "Q3. Two forces of 7 N and 5 N act at 60°. Find the magnitude and direction of the resultant.",
+      "Q4. State Lami's theorem and use it to find the tensions in two strings supporting a 50 N weight at 45° each."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Scalar and Vector Products\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Scalar and Vector Products — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Triangle, parallelogram and polygon laws are three views of the same addition rule — use whichever suits the number of vectors.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "The cross-term $2PQ\\cos\\theta$ is what makes vector addition different from ordinary addition.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "A closed polygon of vectors ⇒ zero resultant ⇒ equilibrium.",
+          "concept"
+        ],
+        [
+          "Key point 4",
+          "Lami's theorem works only for three concurrent forces in equilibrium.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Master formula: $R = \\sqrt{P^2 + Q^2 + 2PQ\\cos\\theta}$",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Direction: $\\alpha = \\tan^{-1}\\!\\left(\\frac{Q\\sin\\theta}{P + Q\\cos\\theta}\\right)$ from $\\vec{P}$",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "❌ 'The triangle law and parallelogram law give different resultants.' ✅ They are mathematically EQUIVALENT",
+          "the triangle is half the parallelogram, so the same diagonal/resultant appears in both."
+        ],
+        [
+          "❌ Measuring the angle between the two sides INSIDE the parallelogram. ✅ $\\theta$ is the angle between the vectors placed TAIL-TO-TAIL at the common origin",
+          "not the parallelogram's obtuse interior angle."
+        ],
+        [
+          "❌ 'The resultant of three vectors is always bigger than each.' ✅ Not necessarily",
+          "vectors can partially or fully cancel; a closed polygon gives $\\vec{R} = \\vec{0}$, smaller than every individual magnitude."
+        ],
+        [
+          "❌ 'The equilibrant is another name for the resultant.' ✅ They are OPPOSITE",
+          "equilibrant $\\vec{E} = -\\vec{R}$. Same magnitude, opposite direction — the force that balances the system."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Master formula: $R = \\sqrt{P^2 + Q^2 + 2PQ\\cos\\theta}$",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Direction: $\\alpha = \\tan^{-1}\\!\\left(\\frac{Q\\sin\\theta}{P + Q\\cos\\theta}\\right)$ from $\\vec{P}$",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Equal vectors: $R = 2P\\cos(\\theta/2)$; $R = P$ when $\\theta = 120°$",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Trick 1: 'Resultant equals either vector' + 'equal vectors' ⇒ angle 120° instantly.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Trick 2: For max/min resultant MCQs: $R_{max} = P+Q$ at 0°, $R_{min} = |P-Q|$ at 180°.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Trick 3: Perpendicular vectors ⇒ drop straight to Pythagoras; don't write the full formula.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Two equal vectors have a resultant equal to either vector. The angle between them is:",
+          "C"
+        ],
+        [
+          "Q2",
+          "The magnitude of the resultant of two forces P and Q is ALWAYS:",
+          "B"
+        ],
+        [
+          "Q3",
+          "If a number of vectors are represented head-to-tail by the sides of a polygon, the resultant is represented by:",
+          "C"
+        ],
+        [
+          "Q4",
+          "Three concurrent forces in equilibrium satisfy:",
+          "B"
+        ],
+        [
+          "Q5",
+          "The equilibrant of a force system has magnitude equal to the resultant and direction:",
+          "B"
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Scalar and Vector Products — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Scalar and Vector Products Vectors diagram",
+      "schematic": true,
+      "nodes": [
+        "Resolution of vectors; unit vectors",
+        "Scalar and Vector Products",
+        "Vectors",
+        "Diagrams",
+        "Diagram: Vector addition (Wikimedia Commons)",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Scalar and Vector Products — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Scalar and Vector Products labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Triangle, parallelogram and polygon laws are three views of the same addition rule — use whichever suits the number of vectors.",
+        "The cross-term $2PQ\\cos\\theta$ is what makes vector addition different from ordinary addition.",
+        "A closed polygon of vectors ⇒ zero resultant ⇒ equilibrium.",
+        "Master formula: $R = \\sqrt{P^2 + Q^2 + 2PQ\\cos\\theta}$",
+        "Direction: $\\alpha = \\tan^{-1}\\!\\left(\\frac{Q\\sin\\theta}{P + Q\\cos\\theta}\\right)$ from $\\vec{P}$"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Scalar and Vector Products",
+    "classification": "NEB low priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "The triangle, parallelogram and polygon laws are the graphical and analytical foundations of vector addition. All three lead to the master resultant formula $R = \\sqrt{P^2+Q^2+2PQ\\cos\\theta}$ with direction $\\alpha = \\tan^{-1}(Q\\sin\\theta/(P+Q\\cos\\theta))$. Special cases ($0°$, $90°$, $180°$, equal vectors, 120°) cover most NEB numericals, while equilibrium problems use the closed polygon and Lami's theorem. The equilibrant ($-\\vec{R}$) balances the system. These laws are the working tools behind statics, navigation, and force analysis throughout physics.",
+          "Concept 1: Triangle law — head-to-tail addition; resultant is the closing vector.",
+          "Concept 2: Parallelogram law — diagonal through the common origin; analytically identical to the triangle law.",
+          "Concept 3: Polygon law — generalisation to any number of coplanar vectors; closure ⇒ equilibrium.",
+          "Triangle, parallelogram and polygon laws are three views of the same addition rule — use whichever suits the number of vectors.",
+          "The cross-term $2PQ\\cos\\theta$ is what makes vector addition different from ordinary addition."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Vectors",
+          "Diagrams",
+          "Diagram: Vector addition (Wikimedia Commons)",
+          "Diagram: Scalar vector products - figure 3"
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Master formula: $R = \\sqrt{P^2 + Q^2 + 2PQ\\cos\\theta}$",
+          "Direction: $\\alpha = \\tan^{-1}\\!\\left(\\frac{Q\\sin\\theta}{P + Q\\cos\\theta}\\right)$ from $\\vec{P}$",
+          "Equal vectors: $R = 2P\\cos(\\theta/2)$; $R = P$ when $\\theta = 120°$",
+          "Resultant bounds: |P − Q| ≤ R ≤ P + Q — 5 N and 3 N give 2 to 8 N; the bounds come straight from cos θ = ±1.",
+          "Lami's theorem (equilibrium of 3 concurrent forces): $\\frac{F_1}{\\sin\\alpha} = \\frac{F_2}{\\sin\\beta} = \\frac{F_3}{\\sin\\gamma}$"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Example 1 (Pythagoras case): a boat is rowed at 4 m/s across a river flowing at 3 m/s — resultant speed $= \\sqrt{4^2+3^2} = 5$ m/s at $\\tan^{-1}(3/4) \\approx 36.9°$ from the boat's heading.",
+          "Example 2 (equal vectors): two ropes each pull with 200 N at 60° apart — resultant $= 2(200)\\cos30° = 346$ N along the bisector; this is why wide angles waste pulling force.",
+          "Example 3 (equilibrium): a picture hung on a nail by two strings — each string tension found via the triangle of forces; as the strings become horizontal, tension grows without limit ($T = W/2\\cos\\theta$).",
+          "Example 4 (120° result): three equal forces F acting at 120° around a point give zero resultant — the geometry behind symmetric three-leg stands and tripod stability."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ 'The triangle law and parallelogram law give different resultants.' ✅ They are mathematically EQUIVALENT — the triangle is half the parallelogram, so the same diagonal/resultant appears in both.",
+          "❌ Measuring the angle between the two sides INSIDE the parallelogram. ✅ $\\theta$ is the angle between the vectors placed TAIL-TO-TAIL at the common origin — not the parallelogram's obtuse interior angle.",
+          "❌ 'The resultant of three vectors is always bigger than each.' ✅ Not necessarily — vectors can partially or fully cancel; a closed polygon gives $\\vec{R} = \\vec{0}$, smaller than every individual magnitude.",
+          "❌ 'The equilibrant is another name for the resultant.' ✅ They are OPPOSITE: equilibrant $\\vec{E} = -\\vec{R}$. Same magnitude, opposite direction — the force that balances the system."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Trick 1: 'Resultant equals either vector' + 'equal vectors' ⇒ angle 120° instantly.",
+          "Trick 2: For max/min resultant MCQs: $R_{max} = P+Q$ at 0°, $R_{min} = |P-Q|$ at 180°.",
+          "Trick 3: Perpendicular vectors ⇒ drop straight to Pythagoras; don't write the full formula.",
+          "Exam Tip 1: The parallelogram-law derivation (with figure, perpendicular drop, and the $\\sin^2+\\cos^2=1$ step) is a guaranteed derivation question — rehearse it in full written form.",
+          "Exam Tip 2: Numericals often combine resolution with the polygon law: resolve first, add components, only then quote $R$ and $\\alpha$."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "Q1. State the triangle law of vector addition and derive $R = \\sqrt{P^2+Q^2+2PQ\\cos\\theta}$.",
+          "Q2. Show that the parallelogram law and the triangle law are equivalent."
+        ]
+      }
+    ]
+  }
+}

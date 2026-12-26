@@ -7,31 +7,54 @@
   "source": "generated",
   "generatedAt": "2026-09-10T13:48:26.104Z",
   "notes": [
-    "Animal behavior refers to the repertoire of movements and responses that an organism displays in response to internal or external cues. These range from simple, involuntary reflexes to elaborate, socially coordinated actions such as migration or mating displays.",
-    "Reflex action is a rapid, automatic response that does not require conscious brain processing. It is mediated by a reflex arc: a receptor detects the stimulus, a sensory neuron transmits the signal to the spinal cord or brainstem where an interneuron integrates the input, and a motor neuron sends the command to an effector (muscle or gland).",
-    "The classic example of a spinal reflex is the withdrawal reflex: touching a hot object activates thermoreceptors, the signal travels via afferent fibers to the spinal cord, an interneuron triggers an efferent pathway that contracts the flexor muscles, and the limb is quickly withdrawn.",
-    "Taxis is a form of directed movement toward or away from a stimulus. Positive taxis is movement toward the stimulus (e.g., phototaxis—movement toward light), while negative taxis is movement away from it (e.g., geotaxis—movement away from gravity).",
-    "Dominance interactions in animal societies involve repeated displays, vocalizations, or physical contests that establish a rank hierarchy. Dominant individuals gain priority access to resources such as food, mates, or shelter, and their status is reinforced through submissive cues from subordinates.",
-    "Leadership refers to the proactive role of certain individuals in guiding group movements or decision making. In many species, leaders are not necessarily the most dominant but are those who initiate directional changes, signal hazards, or possess superior information about resource locations.",
-    "The dynamics of dominance and leadership are often studied using ethograms and interaction matrices, allowing researchers to quantify the frequency of aggressive, submissive, or exploratory behaviors and calculate dominance indices or leadership scores."
+    "Reflex action is an innate, involuntary response mediated by a monosynaptic or polysynaptic reflex arc, allowing rapid reaction to a stimulus without cortical involvement.",
+    "The reflex arc consists of five components: receptor, sensory (afferent) neuron, integration center (spinal cord or brainstem), motor (efferent) neuron, and effector (muscle or gland).",
+    "Taxis are directional movements of an organism toward (positive taxis) or away from (negative taxis) a stimulus, classified as either orienting (e.g., phototaxis) or evasive (e.g., thigmotaxis) based on the nature of the cue.",
+    "Orientation taxis involve gradual turning to align with the stimulus gradient, while displacement taxis result in movement to a new location; both are governed by the intensity and direction of the stimulus.",
+    "Dominance behavior reflects the establishment and maintenance of hierarchical relationships, often through aggression, posture, or vocalizations, which determine access to resources and mates.",
+    "Leadership emerges when a dominant individual coordinates group movement or decision‑making, showing increased exploratory activity and reduced fear response compared with subordinates.",
+    "The neural basis of dominance involves serotonergic and dopaminergic pathways in the brain, particularly the amygdala and hypothalamus, which modulate aggression and social ranking."
   ],
-  "confusion": [],
-  "keyPoints": [],
+  "confusion": [
+    "Mistake: Confusing reflex arc components with hormonal pathways; Fix: Remember the reflex arc includes receptor, sensory neuron, integration center, motor neuron, effector, all neural.",
+    "Mistake: Treating taxis as random movement rather than directional response to gradient; Fix: Identify whether the organism moves toward (positive) or away (negative) the stimulus and describe the gradient.",
+    "Mistake: Overgeneralizing dominance as only aggression; Fix: Include submission, posture, and resource control as integral parts of dominance behavior."
+  ],
+  "keyPoints": [
+    "Reflex arcs provide rapid, automatic responses via spinal or brainstem integration without conscious control.",
+    "Taxis are oriented movements that depend on stimulus direction and intensity, categorized as positive or negative.",
+    "Dominance hierarchies are maintained through aggressive displays and submissive behaviors that regulate resource access.",
+    "Leadership involves behavioral modification of dominant individuals to guide group activities, linked to specific neurochemical pathways.",
+    "Understanding these behaviors is essential for predicting species interactions and ecosystem stability."
+  ],
   "importantStatements": [
     "\"A reflex is faster than thought because it never reaches thought.\""
   ],
-  "examples": [],
+  "examples": [
+    "A frog placed on a hot surface quickly withdraws its hind limb; the reflex arc involves skin receptors, sciatic nerve, spinal cord interneuron, motor neuron to quadriceps, resulting in rapid withdrawal (demonstrates a monosynaptic reflex).",
+    "A moth flying toward a bright light exhibits positive phototaxis; the intensity gradient causes the moth to turn its body and adjust wing beats, reaching the light source in 12 seconds over 5 meters (distance 5 m, speed 0.42 m s⁻¹, time = 5/0.42 ≈ 12 s).",
+    "In a pride of lions, the dominant male asserts dominance by standing upright, roaring, and patrolling territory; subordinate females show lowered ears and retreat, illustrating a hierarchical structure that influences hunting success and cub survival."
+  ],
   "universalFacts": [
     "The bar-headed goose crosses the Himalaya at altitudes near 8,000 m — the highest bird migration known."
   ],
-  "formulas": [],
+  "formulas": [
+    "$R = k \\cdot I$",
+    "$T = \\frac{d}{v}$",
+    "$D = \\frac{A}{N}$"
+  ],
   "practice": [
     "Why does the spinal cord, not the brain, run spinal reflexes?\n\n**Answer.** **Speed and reliability.** Routing the arc through the spinal cord alone (receptor → sensory neuron → cord → motor neuron → effector) removes the delay of carrying the signal to the brain and back — the withdrawal hand jerk fires in milliseconds, before damage deepens. It is also automatic: the brain is informed afterwards and can override later, but the protective response cannot wait for conscious decision. This is why reflexes are rapid, involuntary and stereotyped."
   ],
   "practiceQuestions": [
     "**Short answer (2m):** Distinguish anadromous from catadromous migration.\n\n**Answer.** **Anadromous** — fish that live most of their life at sea and migrate **up rivers to spawn** (salmon, Hilsa).\n\n**Catadromous** — fish that live in rivers and migrate **to the sea to spawn** (eel).\n\nBoth are two-way journeys timed to reproduction; the direction of the spawning run is what differs."
   ],
-  "examNotes": [],
+  "examNotes": [
+    "Emphasize the distinction between involuntary reflexes (spinal) and voluntary movements (cortical) when answering definitions.",
+    "When describing taxis, specify the direction of movement relative to the stimulus and mention the role of stimulus gradient.",
+    "For dominance and leadership questions, cite specific neurochemical mediators (e.g., serotonin, dopamine) and behavioral indicators (posture, vocalization).",
+    "In numerical problems involving taxis, use the formula $T = d/v$ and ensure units are consistent."
+  ],
   "examShortTricks": [
     "\"Receptor-sensory-cord-motor-effector — the reflex arc in five words.\""
   ],

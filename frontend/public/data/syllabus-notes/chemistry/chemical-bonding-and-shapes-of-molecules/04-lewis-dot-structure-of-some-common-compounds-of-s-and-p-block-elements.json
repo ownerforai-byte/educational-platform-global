@@ -1,0 +1,730 @@
+{
+  "title": "Lewis Dot Structures of Common Compounds",
+  "unitSlug": "chemical-bonding-and-shapes-of-molecules",
+  "topicSlug": "lewis-dot-structure-of-some-common-compounds-of-s-and-p-block-elements",
+  "topicTitle": "Lewis dot structure of some common compounds of s and p block elements",
+  "relevance": 100,
+  "notes": [
+    "## 1. Topic Introduction — Chemistry in Dots and Lines\n\nA Lewis dot structure is a molecule's electron budget made visible: every valence electron accounted for, either as a bonding pair (a line) or a lone pair (dots). Draw it correctly and the shape, polarity and reactivity of the molecule follow almost mechanically. NEB has asked the CO₂ dot structure directly (2022, 2024) and the H₂O/NH₃ structures with their shapes (2024) — this topic is the drawing manual.",
+    "## 2. Fundamental Concepts\n\n### 2.1 The drawing procedure\n\n1. **Count** total valence electrons (adjust for charge: add for anions, subtract for cations).\n2. **Choose the skeleton** — least electronegative atom central (H is always terminal).\n3. **Place one bond pair** between every connected pair; complete the octets (duets for H) of outer atoms with lone pairs.\n4. **Park leftovers on the central atom**; if its octet is short, convert outer lone pairs into double/triple bonds.\n5. **Verify:** electrons used = electrons counted; every atom at its octet (or a known exception: Be, B, expanded P/S).\n\n### 2.2 The standard gallery (s and p block)\n\n- **H₂O:** 8 e⁻ → two O–H bonds + **two lone pairs** on O (bent, 104.5°).\n- **NH₃:** 8 e⁻ → three N–H bonds + **one lone pair** (pyramidal, 107°).\n- **CH₄:** 8 e⁻ → four C–H bonds, no lone pairs (tetrahedral, 109.5°).\n- **CO₂:** 16 e⁻ → two C=O double bonds, two lone pairs per O (linear, 180°).\n- **BF₃:** 24 e⁻ → three B–F bonds, no lone pair on B — **incomplete octet (6 e⁻)** (trigonal planar, 120°).\n- **PCl₅:** 40 e⁻ → five P–Cl bonds — **expanded octet (10 e⁻)** (trigonal bipyramidal).\n- **SF₆:** 48 e⁻ → six S–F bonds — **expanded octet (12 e⁻)** (octahedral).\n- **H₂S:** 8 e⁻ → two S–H bonds + two lone pairs (bent, 92°).\n\n### 2.3 Formal charge — choosing between rival structures\n\n- **FC = valence e⁻ − (non-bonding e⁻ + ½ bonding e⁻).**\n- The best structure minimises formal charges and puts negative FC on the more electronegative atom.\n- Example O₃: the two resonance forms each carry FC +1 on central O and −1 on one terminal O — formal charge bookkeeping justifies resonance (topic 31).\n\n### 2.4 Polyatomic ions\n\n- **NH₄⁺:** 5 + 4 − 1 = 8 e⁻ → four N–H bonds; formal charge +1 on N.\n- **OH⁻:** 6 + 1 + 1 = 8 e⁻ → one O–H bond, three lone pairs, FC −1 on O.\n- **CO₃²⁻:** 4 + 18 + 2 = 24 e⁻ → one C=O, two C–O⁻, one lone pair on C — and resonance spreads the double bond (topic 31).",
+    "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Value to quote |\n|---|---|---|\n| **Lewis structure** | Diagram of valence electrons as dots/lines showing bonding and lone pairs | CO₂: O=C=O |\n| **Lone pair** | Valence pair not shared between atoms | H₂O: 2 LP |\n| **Bonding pair** | Electron pair shared between two atoms | CH₄: 4 BP |\n| **Formal charge** | FC = valence e⁻ − (non-bonding e⁻ + ½ bonding e⁻) | O₃: +1/−1/0 |\n| **Expanded octet** | More than 8 e⁻ around central atom (period ≥ 3) | SF₆: 12 e⁻ |",
+    "## 4. Detailed Explanation\n\n### 4.1 Verified PYQ (NEB 2022 & 2024): Lewis dot structure of CO₂ and its shape\n\n- Count: 4 + 2(6) = **16 electrons**.\n- Skeleton O–C–O; place one pair in each C–O bond (4 e⁻), complete O octets with lone pairs (12 e⁻) — carbon has only 4 e⁻.\n- Convert one lone pair from each O into a bonding pair → **O=C=O**, two double bonds.\n- Each atom reaches an octet; all 16 electrons placed. **Shape: linear, 180°** (two electron domains around C).\n\n### 4.2 Verified PYQ (NEB 2024): Lewis structures of H₂O and NH₃ with VSEPR shapes\n\n- **H₂O:** 6 + 2(1) = 8 e⁻ → two O–H bonds + two lone pairs on O. Four electron domains → tetrahedral electron geometry, but **molecular shape bent (V-shaped), ≈104.5°** — lone pairs compress the angle.\n- **NH₃:** 5 + 3(1) = 8 e⁻ → three N–H bonds + one lone pair. Four domains → **pyramidal shape, ≈107°** — one lone pair compresses 109.5° to 107°.\n\n### 4.3 Reading the exceptions straight off the dots\n\n- BF₃'s drawing forces 6 electrons onto B — the structure itself announces the incomplete octet and the Lewis-acid character.\n- PCl₅/SF₆ demand 10/12 electrons on the central atom — only legal for period ≥ 3.\n- The dot count is also the raw material for VSEPR: **bonding pairs + lone pairs = electron domains**, and domains set the shape (topic 32).",
+    "### Deep dive — a reliable procedure for any Lewis structure\n\nWork the same five steps every time: (1) count **total valence electrons** (add for anions, subtract for cations); (2) pick the least electronegative atom (never H) as central; (3) draw single bonds and complete octets of outer atoms; (4) put leftover electrons on the central atom; (5) if the central atom falls short of an octet, convert lone pairs into double/triple bonds, and check formal charges to pick the best structure.\n\nFormal charge = valence e⁻ − (nonbonding e⁻ + ½ bonding e⁻). The best structure minimises formal charges and puts negative charge on the more electronegative atom — which is why the CO₃²⁻ three-form resonance set and the O₃ structure (central O = +1, terminal O = −1) are the exam standards. Watch the two traps: total electrons ≠ dots on one atom (CO₂ has 16), and BF₃ is *correctly* drawn with 6 electrons on boron — forcing a double bond would put formal charges the wrong way.",
+    "**Lewis structures of the standard exam set**\n\n| Species | Total valence e&#8315; | Structure (skeleton) | Note |\n|---|---|---|---|\n| H&#8322;O | 8 | H&#8211;O&#8211;H with 2 lone pairs on O | Bent, 104.5&#176; |\n| NH&#8323; | 8 | N with 3 N&#8211;H + 1 lone pair | Pyramidal, 107&#176; |\n| CH&#8324; | 8 | C with 4 C&#8211;H bonds | Tetrahedral, 109.5&#176; |\n| CO&#8322; | 16 | O=C=O, two double bonds | Linear, no lone pairs on C |\n| CO&#8323;&#178;&#8722; | 24 | One C=O + two C&#8211;O&#8315;, resonance over 3 forms | All C&#8211;O equal (129 pm) |\n| BF&#8323; | 24 | B with 3 B&#8211;F, 6 e&#8315; on B | Electron-deficient Lewis acid |",
+    "## 5. Comparison Tables\n\n**Molecule-by-molecule dot audit**\n\n| Molecule | Total e⁻ | Bonds | Lone pairs (central) | Shape |\n|---|---|---|---|---|\n| H₂O | 8 | 2 O–H | 2 | Bent 104.5° |\n| NH₃ | 8 | 3 N–H | 1 | Pyramidal 107° |\n| CH₄ | 8 | 4 C–H | 0 | Tetrahedral 109.5° |\n| CO₂ | 16 | 2 C=O | 0 | Linear 180° |\n| BF₃ | 24 | 3 B–F | 0 | Trigonal planar 120° |\n| PCl₅ | 40 | 5 P–Cl | 0 | Trigonal bipyramidal |\n| SF₆ | 48 | 6 S–F | 0 | Octahedral |\n| H₂S | 8 | 2 S–H | 2 | Bent ≈92° |\n\n**Formal charge worked: O₃**\n\n| Atom | valence e⁻ | non-bonding | ½ bonding | FC |\n|---|---|---|---|---|\n| Central O | 6 | 2 | 3 | +1 |\n| Double-bond O | 6 | 4 | 2 | 0 |\n| Single-bond O | 6 | 6 | 1 | −1 |",
+    "## 6. Common Confusions\n\n**Lone pairs are not optional decoration:** omitting them changes the VSEPR count and hence the predicted shape — H₂O without its lone pairs would be drawn \"linear\" and lose all the marks.",
+    "**Total electrons ≠ electrons shown as dots around one atom:** in CO₂ the 16 electrons distribute over three atoms; the audit line \"used = counted\" is the safety check.",
+    "**Formal charge ≠ real charge:** it is a bookkeeping index for choosing among structures; the molecule's real charge distribution comes from electronegativity (partial charges), not FC.",
+    "## 7. Exam Application\n\n**Verified PYQ (NEB 2022/2024): Write the Lewis dot structure of CO₂. What is its molecular shape?** — 16 valence electrons; O=C=O with two lone pairs on each oxygen; carbon's octet completed by two double bonds. Two electron domains, no lone pairs on C → **linear, 180°**, and the two C=O bond dipoles cancel, making the molecule non-polar.",
+    "```svg Lewis workflow — five steps from formula to structure\n<svg viewBox=\"0 0 640 320\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"320\" fill=\"#ffffff\"/><g font-size=\"13\" fill=\"#111827\"><rect x=\"40\" y=\"40\" width=\"170\" height=\"44\" rx=\"8\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/><text x=\"125\" y=\"60\" text-anchor=\"middle\">1. count valence e&#8315;</text><text x=\"125\" y=\"76\" text-anchor=\"middle\" fill=\"#6b7280\">add for anions, cut for cations</text><rect x=\"40\" y=\"110\" width=\"170\" height=\"44\" rx=\"8\" fill=\"#f9fafb\" stroke=\"#9ca3af\"/><text x=\"125\" y=\"130\" text-anchor=\"middle\">2. least electronegative = central</text><text x=\"125\" y=\"146\" text-anchor=\"middle\" fill=\"#6b7280\">(never H)</text><rect x=\"40\" y=\"180\" width=\"170\" height=\"44\" rx=\"8\" fill=\"#f9fafb\" stroke=\"#9ca3af\"/><text x=\"125\" y=\"200\" text-anchor=\"middle\">3. single bonds + outer octets</text><rect x=\"40\" y=\"250\" width=\"170\" height=\"44\" rx=\"8\" fill=\"#f9fafb\" stroke=\"#9ca3af\"/><text x=\"125\" y=\"270\" text-anchor=\"middle\">4. leftover e&#8315; on central atom</text><rect x=\"430\" y=\"110\" width=\"170\" height=\"60\" rx=\"8\" fill=\"#f0fdf4\" stroke=\"#166534\"/><text x=\"515\" y=\"132\" text-anchor=\"middle\" fill=\"#166534\">5. short of octet?</text><text x=\"515\" y=\"152\" text-anchor=\"middle\" fill=\"#374151\">turn lone pairs into &#960; bonds</text><rect x=\"430\" y=\"200\" width=\"170\" height=\"60\" rx=\"8\" fill=\"#fefce8\" stroke=\"#a16207\"/><text x=\"515\" y=\"222\" text-anchor=\"middle\" fill=\"#a16207\">check formal charges</text><text x=\"515\" y=\"242\" text-anchor=\"middle\" fill=\"#374151\">FC = V &#8722; (N + B/2)</text></g><g stroke=\"#1d4ed8\" stroke-width=\"2\"><line x1=\"210\" y1=\"62\" x2=\"240\" y2=\"62\"/><line x1=\"240\" y1=\"62\" x2=\"240\" y2=\"132\"/><line x1=\"240\" y1=\"132\" x2=\"210\" y2=\"132\"/><line x1=\"210\" y1=\"132\" x2=\"240\" y2=\"132\"/><line x1=\"240\" y1=\"132\" x2=\"240\" y2=\"202\"/><line x1=\"240\" y1=\"202\" x2=\"210\" y2=\"202\"/><line x1=\"210\" y1=\"272\" x2=\"300\" y2=\"272\"/><line x1=\"300\" y1=\"272\" x2=\"300\" y2=\"230\"/><line x1=\"300\" y1=\"230\" x2=\"430\" y2=\"140\"/><line x1=\"430\" y1=\"140\" x2=\"430\" y2=\"230\"/><line x1=\"430\" y1=\"230\" x2=\"300\" y2=\"272\"/></g><text x=\"320\" y=\"305\" text-anchor=\"middle\" fill=\"#6b7280\" font-size=\"13\">CO&#8322;: 16 e&#8315; total &#8594; O=C=O &#183; BF&#8323;: 6 e&#8315; on B is correct — do not force an octet</text></svg>\n```",
+    "**Verified PYQ (NEB 2024): Draw the Lewis structures of H₂O and NH₃ and predict their shapes using VSEPR theory.** — H₂O: two bonds + two lone pairs → bent, ≈104.5°. NH₃: three bonds + one lone pair → pyramidal, ≈107°. Both angles sit below 109.5° because lone pair–bond pair repulsion exceeds bond pair–bond pair repulsion.",
+    "**NEB-style (2m): Draw the Lewis structure of BF₃ and comment on boron's octet.** — 24 valence electrons; three B–F single bonds, three lone pairs on each F; boron holds only 6 electrons — an incomplete octet, making BF₃ a strong Lewis acid that completes its octet by accepting a pair (e.g. from NH₃).",
+    "## Chemical bonding and shape",
+    "Atoms bond to gain a stable electron arrangement. Ionic bonds transfer electrons (metal + non-metal, e.g. NaCl) giving high melting points and conductivity when dissolved. Covalent bonds share electrons (H2, O2); polar covalent occurs between different electronegativities (HCl). Coordinate bonds donate a lone pair (NH4+). VSEPR predicts shapes from electron-pair repulsion (linear, trigonal planar, tetrahedral, trigonal pyramidal, bent), while hybridisation (sp, sp2, sp3) explains the geometry. Bond order, bond length and bond energy correlate: more bonds → shorter, stronger. Metallic and hydrogen bonds complete the picture.",
+    "### Diagram: Lewis dot structure of some common compounds - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Lewis dot structure of some common compounds - figure 2 reaction scheme\">\n<rect x=\"70\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reactant</text>\n  <rect x=\"250\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">conditions</text>\n  <rect x=\"430\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">product</text>\n  <polyline points=\"210,120 230,120 230,120 244,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,120 236,115 236,125\" fill=\"#4a5568\"/>\n  <polyline points=\"390,120 410,120 410,120 424,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,120 416,115 416,125\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Lewis dot structure of some common compounds - figure 2</text>\n</svg>\n```",
+    "### Diagram: Lewis dot structure of some common compounds - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Lewis dot structure of some common compounds - figure 3 comparison table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observation</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reason</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">colour</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">changes</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">ions</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">gas/solid</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">bonds</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">released</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">exothermic</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Lewis dot structure of some common compounds - figure 3</text>\n</svg>\n```",
+    "### Diagram: Lewis dot structure of some common compounds - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Lewis dot structure of some common compounds - figure 4 structure layers\">\n<rect x=\"140\" y=\"60\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"84\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">shell - outer</text>\n  <rect x=\"140\" y=\"102\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"126\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">subshell - s, p, d</text>\n  <rect x=\"140\" y=\"144\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"168\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">orbital - 2 electrons</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Lewis dot structure of some common compounds - figure 4</text>\n</svg>\n```",
+    "### Diagram: Lewis dot structure of some common compounds - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Lewis dot structure of some common compounds - figure 5 composition\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 242.9,222.8 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"247.1\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">40%</text>\n  <path d=\"M190,150 L242.9,222.8 A90,90 0 0 1 104.4,177.8 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"207.1\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,177.8 A90,90 0 0 1 137.1,77.2 Z\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"132.9\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <path d=\"M190,150 L137.1,77.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"92.9\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">10%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element A</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element B</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element C</text>\n  <rect x=\"330\" y=\"170\" width=\"14\" height=\"14\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"182\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">other</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Lewis dot structure of some common compounds - figure 5</text>\n</svg>\n```"
+  ],
+  "confusion": [
+    "**Draw lone pairs first, shapes later:** every VSEPR answer begins with the completed Lewis structure — lone pairs included — or the domain count collapses.",
+    "**Formal charge vs oxidation state:** FC assigns bonding electrons equally; oxidation state assigns them to the more electronegative atom — the two bookkeeping systems give different numbers on purpose."
+  ],
+  "practice": [
+    "Draw the Lewis structure of the carbonate ion and identify the formal charges.",
+    "Why must hydrogen always occupy a terminal position in a Lewis structure?",
+    "Draw SO₂ and explain why sulphur carries a lone pair despite two S=O-style links."
+  ],
+  "animation3D": "chemistry",
+  "motionGraphics": "chemistry",
+  "examples": [
+    "***CO₂'s 16 electrons: 8 in two double bonds, 8 in four lone pairs*** — the full audit, quoted in NEB 2022 and 2024."
+  ],
+  "practiceQuestions": [
+    "**NEB 2022 & 2024 (2m): Write the Lewis dot structure of CO₂. What is its molecular shape?** — Carbon dioxide has 4 + 2(6) = **16 valence electrons**. Skeleton O–C–O: one pair in each C–O link, six electrons (three lone pairs) on each oxygen complete their octets but leave carbon with only four. Moving one lone pair from each oxygen into bonding gives **O=C=O** — two double bonds, two lone pairs per oxygen, every atom at an octet. Carbon carries two electron domains and no lone pairs, so VSEPR gives a **linear molecule, 180°**; the equal, opposite C=O dipoles cancel and CO₂ is non-polar.",
+    "**NEB 2024 (3m): Draw the Lewis structures of H₂O and NH₃ and predict their shapes using VSEPR theory.** — **H₂O:** 8 valence electrons → two O–H bonding pairs plus **two lone pairs** on oxygen. Four electron domains give tetrahedral electron geometry; the two lone pairs push the bonds together, so the molecular shape is **bent (V-shaped) with H–O–H ≈ 104.5°**. **NH₃:** 8 valence electrons → three N–H bonds plus **one lone pair** on nitrogen. Four domains again, but one lone pair compresses the angle less: **pyramidal shape, H–N–H ≈ 107°**. Both angles fall below the ideal 109.5° because lone pair–bond pair repulsion exceeds bond pair–bond pair repulsion.",
+    "**NEB-style (2m): Compute the formal charges in the ozone molecule and state what they imply.** — For O₃ (central O double-bonded to one O, single-bonded to the other): central O = 6 − (2 + 3) = **+1**; double-bond terminal O = 6 − (4 + 2) = **0**; single-bond terminal O = 6 − (6 + 1) = **−1**. The mirror-image structure carries the −1 on the other terminal oxygen. Neither structure alone is real — the charges and the two different O–O lengths (128 and 136 pm) show the true molecule is a **resonance hybrid** of the two forms."
+  ],
+  "formulas": [
+    "- Total valence e⁻ = Σ(valence e⁻) ± charge\n- FC = V − (N + ½B)\n- Domains = bonding pairs + lone pairs (central atom)"
+  ],
+  "keyPoints": [
+    "Procedure: count valence e⁻ (± charge) → skeleton (least EN central) → bonds → outer octets → leftovers on central atom → double/triple bonds if short → verify. Gallery: H₂O (2 LP, bent), NH₃ (1 LP, pyramidal), CH₄ (tetrahedral), CO₂ (2 C=O, linear), BF₃ (6 e⁻, trigonal planar), PCl₅ (10 e⁻, TBP), SF₆ (12 e⁻, octahedral), H₂S (bent ≈92°). Formal charge = valence − (non-bonding + ½ bonding); minimise FC, negative on the more EN atom."
+  ],
+  "summary": "A Lewis structure is an electron audit made visible. Count the valence electrons (adjusting for charge), pick the least electronegative central atom, spend electrons on bonds first and outer octets second, park the remainder on the centre, and promote lone pairs to double or triple bonds when the central octet falls short. The gallery every exam draws from: **H₂O** (2 bonds + 2 lone pairs, bent 104.5°), **NH₃** (3 + 1, pyramidal 107°), **CH₄** (4 + 0, tetrahedral 109.5°), **CO₂** (two C=O, linear 180° — NEB 2022 and 2024), **BF₃** (incomplete octet, 6 e⁻), **PCl₅** (10 e⁻) and **SF₆** (12 e⁻) as expanded-octet legal cases, **H₂S** (bent ≈92°). Formal charge (V − N − ½B) referees rival structures and sets up resonance. Lone pairs are never optional: they are the hinge between the dot picture and the VSEPR shape.",
+  "specialNotes": [
+    "Formal charge check validates competing Lewis structures — mention it for SO₂/O₃."
+  ],
+  "importantStatements": [
+    "\"A Lewis structure represents valence electrons as dots, with shared pairs drawn as lines, such that each atom attains its octet (or a recognised exception).\""
+  ],
+  "importantNotes": [
+    "Verified PYQs: NEB 2022 and NEB 2024 — CO₂ dot structure + shape; NEB 2024 — H₂O/NH₃ Lewis structures + VSEPR shapes; all solved above. Other items are NEB-style practice."
+  ],
+  "examShortTricks": [
+    "Electron budget quickies: H₂O/NH₃/CH₄ = 8; CO₂ = 16; BF₃ = 24; PCl₅ = 40; SF₆ = 48. \"Least EN central, H always terminal.\""
+  ],
+  "examNotes": [
+    "In shape questions, write three lines: Lewis structure → electron domains (bonds + lone pairs) → shape + angle with the lone-pair compression remark. That structure matches the mark scheme."
+  ],
+  "mcs": [
+    {
+      "question": "The Lewis structure of NH₃ has ___ lone pairs.",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "answer": "B",
+      "explanation": "One pair on N."
+    },
+    {
+      "question": "Lewis structures show:",
+      "options": [
+        "3D shape",
+        "Valence electrons as dots/bonds",
+        "Mass",
+        "Isotopes"
+      ],
+      "answer": "B",
+      "explanation": "Electron bookkeeping."
+    }
+  ],
+  "importantConcepts": [
+    "The Lewis structure is the input to VSEPR: bonding pairs + lone pairs = electron domains. Lone pairs on the central atom are the difference between electron geometry and molecular shape — omit them and every downstream answer is wrong."
+  ],
+  "importantTasks": [
+    "Task for studying 04 lewis dot structure of some common compounds of s and p block elements."
+  ],
+  "duplicateType": 2,
+  "tabGroup": "04-lewis-dot-structure-of-some-common-compounds-of-s-and-p-block-elements",
+  "mcqs": [
+    {
+      "question": "The total number of valence electrons in CO2 is:",
+      "options": [
+        "12",
+        "16",
+        "18",
+        "22"
+      ],
+      "answer": "B",
+      "explanation": "4 + 2 x 6 = 16."
+    },
+    {
+      "question": "In the Lewis structure of H2O, oxygen carries:",
+      "options": [
+        "1 lone pair",
+        "2 lone pairs",
+        "3 lone pairs",
+        "no lone pair"
+      ],
+      "answer": "B",
+      "explanation": "Two bonds plus two lone pairs - bent shape."
+    },
+    {
+      "question": "The molecular shape of NH3 is:",
+      "options": [
+        "Trigonal planar",
+        "Pyramidal",
+        "T-shaped",
+        "Linear"
+      ],
+      "answer": "B",
+      "explanation": "Three bonds + one lone pair."
+    },
+    {
+      "question": "How many electrons surround boron in BF3?",
+      "options": [
+        "6",
+        "8",
+        "10",
+        "12"
+      ],
+      "answer": "A",
+      "explanation": "Incomplete octet - Lewis acid."
+    },
+    {
+      "question": "The formal charge formula is:",
+      "options": [
+        "V - (N + B)",
+        "V - (N + B/2)",
+        "V + N - B",
+        "N - V/2"
+      ],
+      "answer": "B",
+      "explanation": "FC = valence - (non-bonding + half bonding)."
+    },
+    {
+      "question": "PCl5's central atom holds:",
+      "options": [
+        "8 electrons",
+        "10 electrons",
+        "12 electrons",
+        "6 electrons"
+      ],
+      "answer": "B",
+      "explanation": "Expanded octet - five bonds."
+    },
+    {
+      "question": "Which molecule is linear?",
+      "options": [
+        "H2O",
+        "NH3",
+        "CO2",
+        "H2S"
+      ],
+      "answer": "C",
+      "explanation": "Two double bonds, no lone pairs on C."
+    },
+    {
+      "question": "In drawing Lewis structures, hydrogen is:",
+      "options": [
+        "Always central",
+        "Always terminal",
+        "Never drawn",
+        "Always charged"
+      ],
+      "answer": "B",
+      "explanation": "H can form only one bond (duet)."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Draw the Lewis structure of H₂O and NH₃ (describe lone pairs).",
+      "steps": [
+        "H₂O: two O–H bonds + two lone pairs on O",
+        "NH₃: three N–H bonds + one lone pair on N",
+        "Octets complete on O and N"
+      ],
+      "answer": "O with 2 lone pairs; N with 1 lone pair."
+    },
+    {
+      "id": "2",
+      "question": "Draw the Lewis structure of CO₂ and state its geometry.",
+      "steps": [
+        "C forms two double bonds with two O atoms",
+        "No lone pairs on C",
+        "Four electron regions → linear"
+      ],
+      "answer": "O=C=O, linear 180°."
+    },
+    {
+      "id": "3",
+      "question": "Show the Lewis structure of the hydronium ion H₃O⁺.",
+      "steps": [
+        "O bonds to three H",
+        "One lone pair remains on O",
+        "Formal charge +1 on O"
+      ],
+      "answer": "Coordinate bond N→H⁺-type structure; O carries the positive charge."
+    },
+    {
+      "id": "4",
+      "question": "Why does BF₃ not complete neon's octet on B?",
+      "steps": [
+        "B has 3 valence electrons → three bonds = 6 electrons",
+        "No lone pair remains to donate",
+        "Electron-deficient but stable"
+      ],
+      "answer": "B is electron-deficient (sextet) — BF₃ is a strong Lewis acid."
+    }
+  ],
+  "visualization": {
+    "type": "3d-model",
+    "component": "VSEPRModeler",
+    "desc": "3D molecular geometry predictor"
+  },
+  "visualType": "lewis-dot-structures",
+  "source": "skeleton-v2",
+  "enrichedContent": {
+    "notes": [
+      "## 1. Topic Introduction — Chemistry in Dots and Lines\n\nA Lewis dot structure is a molecule's electron budget made visible: every valence electron accounted for, either as a bonding pair (a line) or a lone pair (dots). Draw it correctly and the shape, polarity and reactivity of the molecule follow almost mechanically. NEB has asked the CO₂ dot structure directly (2022, 2024) and the H₂O/NH₃ structures with their shapes (2024) — this topic is the drawing manual.",
+      "## 2. Fundamental Concepts\n\n### 2.1 The drawing procedure\n\n1. **Count** total valence electrons (adjust for charge: add for anions, subtract for cations).\n2. **Choose the skeleton** — least electronegative atom central (H is always terminal).\n3. **Place one bond pair** between every connected pair; complete the octets (duets for H) of outer atoms with lone pairs.\n4. **Park leftovers on the central atom**; if its octet is short, convert outer lone pairs into double/triple bonds.\n5. **Verify:** electrons used = electrons counted; every atom at its octet (or a known exception: Be, B, expanded P/S).\n\n### 2.2 The standard gallery (s and p block)\n\n- **H₂O:** 8 e⁻ → two O–H bonds + **two lone pairs** on O (bent, 104.5°).\n- **NH₃:** 8 e⁻ → three N–H bonds + **one lone pair** (pyramidal, 107°).\n- **CH₄:** 8 e⁻ → four C–H bonds, no lone pairs (tetrahedral, 109.5°).\n- **CO₂:** 16 e⁻ → two C=O double bonds, two lone pairs per O (linear, 180°).\n- **BF₃:** 24 e⁻ → three B–F bonds, no lone pair on B — **incomplete octet (6 e⁻)** (trigonal planar, 120°).\n- **PCl₅:** 40 e⁻ → five P–Cl bonds — **expanded octet (10 e⁻)** (trigonal bipyramidal).\n- **SF₆:** 48 e⁻ → six S–F bonds — **expanded octet (12 e⁻)** (octahedral).\n- **H₂S:** 8 e⁻ → two S–H bonds + two lone pairs (bent, 92°).\n\n### 2.3 Formal charge — choosing between rival structures\n\n- **FC = valence e⁻ − (non-bonding e⁻ + ½ bonding e⁻).**\n- The best structure minimises formal charges and puts negative FC on the more electronegative atom.\n- Example O₃: the two resonance forms each carry FC +1 on central O and −1 on one terminal O — formal charge bookkeeping justifies resonance (topic 31).\n\n### 2.4 Polyatomic ions\n\n- **NH₄⁺:** 5 + 4 − 1 = 8 e⁻ → four N–H bonds; formal charge +1 on N.\n- **OH⁻:** 6 + 1 + 1 = 8 e⁻ → one O–H bond, three lone pairs, FC −1 on O.\n- **CO₃²⁻:** 4 + 18 + 2 = 24 e⁻ → one C=O, two C–O⁻, one lone pair on C — and resonance spreads the double bond (topic 31).",
+      "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Value to quote |\n|---|---|---|\n| **Lewis structure** | Diagram of valence electrons as dots/lines showing bonding and lone pairs | CO₂: O=C=O |\n| **Lone pair** | Valence pair not shared between atoms | H₂O: 2 LP |\n| **Bonding pair** | Electron pair shared between two atoms | CH₄: 4 BP |\n| **Formal charge** | FC = valence e⁻ − (non-bonding e⁻ + ½ bonding e⁻) | O₃: +1/−1/0 |\n| **Expanded octet** | More than 8 e⁻ around central atom (period ≥ 3) | SF₆: 12 e⁻ |",
+      "## 4. Detailed Explanation\n\n### 4.1 Verified PYQ (NEB 2022 & 2024): Lewis dot structure of CO₂ and its shape\n\n- Count: 4 + 2(6) = **16 electrons**.\n- Skeleton O–C–O; place one pair in each C–O bond (4 e⁻), complete O octets with lone pairs (12 e⁻) — carbon has only 4 e⁻.\n- Convert one lone pair from each O into a bonding pair → **O=C=O**, two double bonds.\n- Each atom reaches an octet; all 16 electrons placed. **Shape: linear, 180°** (two electron domains around C).\n\n### 4.2 Verified PYQ (NEB 2024): Lewis structures of H₂O and NH₃ with VSEPR shapes\n\n- **H₂O:** 6 + 2(1) = 8 e⁻ → two O–H bonds + two lone pairs on O. Four electron domains → tetrahedral electron geometry, but **molecular shape bent (V-shaped), ≈104.5°** — lone pairs compress the angle.\n- **NH₃:** 5 + 3(1) = 8 e⁻ → three N–H bonds + one lone pair. Four domains → **pyramidal shape, ≈107°** — one lone pair compresses 109.5° to 107°.\n\n### 4.3 Reading the exceptions straight off the dots\n\n- BF₃'s drawing forces 6 electrons onto B — the structure itself announces the incomplete octet and the Lewis-acid character.\n- PCl₅/SF₆ demand 10/12 electrons on the central atom — only legal for period ≥ 3.\n- The dot count is also the raw material for VSEPR: **bonding pairs + lone pairs = electron domains**, and domains set the shape (topic 32).",
+      "### Deep dive — a reliable procedure for any Lewis structure\n\nWork the same five steps every time: (1) count **total valence electrons** (add for anions, subtract for cations); (2) pick the least electronegative atom (never H) as central; (3) draw single bonds and complete octets of outer atoms; (4) put leftover electrons on the central atom; (5) if the central atom falls short of an octet, convert lone pairs into double/triple bonds, and check formal charges to pick the best structure.\n\nFormal charge = valence e⁻ − (nonbonding e⁻ + ½ bonding e⁻). The best structure minimises formal charges and puts negative charge on the more electronegative atom — which is why the CO₃²⁻ three-form resonance set and the O₃ structure (central O = +1, terminal O = −1) are the exam standards. Watch the two traps: total electrons ≠ dots on one atom (CO₂ has 16), and BF₃ is *correctly* drawn with 6 electrons on boron — forcing a double bond would put formal charges the wrong way.",
+      "**Lewis structures of the standard exam set**\n\n| Species | Total valence e&#8315; | Structure (skeleton) | Note |\n|---|---|---|---|\n| H&#8322;O | 8 | H&#8211;O&#8211;H with 2 lone pairs on O | Bent, 104.5&#176; |\n| NH&#8323; | 8 | N with 3 N&#8211;H + 1 lone pair | Pyramidal, 107&#176; |\n| CH&#8324; | 8 | C with 4 C&#8211;H bonds | Tetrahedral, 109.5&#176; |\n| CO&#8322; | 16 | O=C=O, two double bonds | Linear, no lone pairs on C |\n| CO&#8323;&#178;&#8722; | 24 | One C=O + two C&#8211;O&#8315;, resonance over 3 forms | All C&#8211;O equal (129 pm) |\n| BF&#8323; | 24 | B with 3 B&#8211;F, 6 e&#8315; on B | Electron-deficient Lewis acid |",
+      "## 5. Comparison Tables\n\n**Molecule-by-molecule dot audit**\n\n| Molecule | Total e⁻ | Bonds | Lone pairs (central) | Shape |\n|---|---|---|---|---|\n| H₂O | 8 | 2 O–H | 2 | Bent 104.5° |\n| NH₃ | 8 | 3 N–H | 1 | Pyramidal 107° |\n| CH₄ | 8 | 4 C–H | 0 | Tetrahedral 109.5° |\n| CO₂ | 16 | 2 C=O | 0 | Linear 180° |\n| BF₃ | 24 | 3 B–F | 0 | Trigonal planar 120° |\n| PCl₅ | 40 | 5 P–Cl | 0 | Trigonal bipyramidal |\n| SF₆ | 48 | 6 S–F | 0 | Octahedral |\n| H₂S | 8 | 2 S–H | 2 | Bent ≈92° |\n\n**Formal charge worked: O₃**\n\n| Atom | valence e⁻ | non-bonding | ½ bonding | FC |\n|---|---|---|---|---|\n| Central O | 6 | 2 | 3 | +1 |\n| Double-bond O | 6 | 4 | 2 | 0 |\n| Single-bond O | 6 | 6 | 1 | −1 |",
+      "## 6. Common Confusions\n\n**Lone pairs are not optional decoration:** omitting them changes the VSEPR count and hence the predicted shape — H₂O without its lone pairs would be drawn \"linear\" and lose all the marks.",
+      "**Total electrons ≠ electrons shown as dots around one atom:** in CO₂ the 16 electrons distribute over three atoms; the audit line \"used = counted\" is the safety check.",
+      "**Formal charge ≠ real charge:** it is a bookkeeping index for choosing among structures; the molecule's real charge distribution comes from electronegativity (partial charges), not FC.",
+      "## 7. Exam Application\n\n**Verified PYQ (NEB 2022/2024): Write the Lewis dot structure of CO₂. What is its molecular shape?** — 16 valence electrons; O=C=O with two lone pairs on each oxygen; carbon's octet completed by two double bonds. Two electron domains, no lone pairs on C → **linear, 180°**, and the two C=O bond dipoles cancel, making the molecule non-polar.",
+      "```svg Lewis workflow — five steps from formula to structure\n<svg viewBox=\"0 0 640 320\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"320\" fill=\"#ffffff\"/><g font-size=\"13\" fill=\"#111827\"><rect x=\"40\" y=\"40\" width=\"170\" height=\"44\" rx=\"8\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/><text x=\"125\" y=\"60\" text-anchor=\"middle\">1. count valence e&#8315;</text><text x=\"125\" y=\"76\" text-anchor=\"middle\" fill=\"#6b7280\">add for anions, cut for cations</text><rect x=\"40\" y=\"110\" width=\"170\" height=\"44\" rx=\"8\" fill=\"#f9fafb\" stroke=\"#9ca3af\"/><text x=\"125\" y=\"130\" text-anchor=\"middle\">2. least electronegative = central</text><text x=\"125\" y=\"146\" text-anchor=\"middle\" fill=\"#6b7280\">(never H)</text><rect x=\"40\" y=\"180\" width=\"170\" height=\"44\" rx=\"8\" fill=\"#f9fafb\" stroke=\"#9ca3af\"/><text x=\"125\" y=\"200\" text-anchor=\"middle\">3. single bonds + outer octets</text><rect x=\"40\" y=\"250\" width=\"170\" height=\"44\" rx=\"8\" fill=\"#f9fafb\" stroke=\"#9ca3af\"/><text x=\"125\" y=\"270\" text-anchor=\"middle\">4. leftover e&#8315; on central atom</text><rect x=\"430\" y=\"110\" width=\"170\" height=\"60\" rx=\"8\" fill=\"#f0fdf4\" stroke=\"#166534\"/><text x=\"515\" y=\"132\" text-anchor=\"middle\" fill=\"#166534\">5. short of octet?</text><text x=\"515\" y=\"152\" text-anchor=\"middle\" fill=\"#374151\">turn lone pairs into &#960; bonds</text><rect x=\"430\" y=\"200\" width=\"170\" height=\"60\" rx=\"8\" fill=\"#fefce8\" stroke=\"#a16207\"/><text x=\"515\" y=\"222\" text-anchor=\"middle\" fill=\"#a16207\">check formal charges</text><text x=\"515\" y=\"242\" text-anchor=\"middle\" fill=\"#374151\">FC = V &#8722; (N + B/2)</text></g><g stroke=\"#1d4ed8\" stroke-width=\"2\"><line x1=\"210\" y1=\"62\" x2=\"240\" y2=\"62\"/><line x1=\"240\" y1=\"62\" x2=\"240\" y2=\"132\"/><line x1=\"240\" y1=\"132\" x2=\"210\" y2=\"132\"/><line x1=\"210\" y1=\"132\" x2=\"240\" y2=\"132\"/><line x1=\"240\" y1=\"132\" x2=\"240\" y2=\"202\"/><line x1=\"240\" y1=\"202\" x2=\"210\" y2=\"202\"/><line x1=\"210\" y1=\"272\" x2=\"300\" y2=\"272\"/><line x1=\"300\" y1=\"272\" x2=\"300\" y2=\"230\"/><line x1=\"300\" y1=\"230\" x2=\"430\" y2=\"140\"/><line x1=\"430\" y1=\"140\" x2=\"430\" y2=\"230\"/><line x1=\"430\" y1=\"230\" x2=\"300\" y2=\"272\"/></g><text x=\"320\" y=\"305\" text-anchor=\"middle\" fill=\"#6b7280\" font-size=\"13\">CO&#8322;: 16 e&#8315; total &#8594; O=C=O &#183; BF&#8323;: 6 e&#8315; on B is correct — do not force an octet</text></svg>\n```",
+      "**Verified PYQ (NEB 2024): Draw the Lewis structures of H₂O and NH₃ and predict their shapes using VSEPR theory.** — H₂O: two bonds + two lone pairs → bent, ≈104.5°. NH₃: three bonds + one lone pair → pyramidal, ≈107°. Both angles sit below 109.5° because lone pair–bond pair repulsion exceeds bond pair–bond pair repulsion.",
+      "**NEB-style (2m): Draw the Lewis structure of BF₃ and comment on boron's octet.** — 24 valence electrons; three B–F single bonds, three lone pairs on each F; boron holds only 6 electrons — an incomplete octet, making BF₃ a strong Lewis acid that completes its octet by accepting a pair (e.g. from NH₃)."
+    ],
+    "confusion": [
+      "**Draw lone pairs first, shapes later:** every VSEPR answer begins with the completed Lewis structure — lone pairs included — or the domain count collapses.",
+      "**Formal charge vs oxidation state:** FC assigns bonding electrons equally; oxidation state assigns them to the more electronegative atom — the two bookkeeping systems give different numbers on purpose."
+    ],
+    "keyPoints": [
+      "Procedure: count valence e⁻ (± charge) → skeleton (least EN central) → bonds → outer octets → leftovers on central atom → double/triple bonds if short → verify. Gallery: H₂O (2 LP, bent), NH₃ (1 LP, pyramidal), CH₄ (tetrahedral), CO₂ (2 C=O, linear), BF₃ (6 e⁻, trigonal planar), PCl₅ (10 e⁻, TBP), SF₆ (12 e⁻, octahedral), H₂S (bent ≈92°). Formal charge = valence − (non-bonding + ½ bonding); minimise FC, negative on the more EN atom."
+    ],
+    "importantConcepts": [
+      "The Lewis structure is the input to VSEPR: bonding pairs + lone pairs = electron domains. Lone pairs on the central atom are the difference between electron geometry and molecular shape — omit them and every downstream answer is wrong."
+    ],
+    "examples": [
+      "***CO₂'s 16 electrons: 8 in two double bonds, 8 in four lone pairs*** — the full audit, quoted in NEB 2022 and 2024."
+    ],
+    "universalFacts": [
+      "BF₃'s 6-electron boron is the textbook Lewis acid: it completes its octet by accepting NH₃'s lone pair, forming the NH₃·BF₃ adduct."
+    ],
+    "importantStatements": [
+      "\"A Lewis structure represents valence electrons as dots, with shared pairs drawn as lines, such that each atom attains its octet (or a recognised exception).\""
+    ],
+    "importantNotes": [
+      "Verified PYQs: NEB 2022 and NEB 2024 — CO₂ dot structure + shape; NEB 2024 — H₂O/NH₃ Lewis structures + VSEPR shapes; all solved above. Other items are NEB-style practice."
+    ],
+    "examShortTricks": [
+      "Electron budget quickies: H₂O/NH₃/CH₄ = 8; CO₂ = 16; BF₃ = 24; PCl₅ = 40; SF₆ = 48. \"Least EN central, H always terminal.\""
+    ],
+    "examNotes": [
+      "In shape questions, write three lines: Lewis structure → electron domains (bonds + lone pairs) → shape + angle with the lone-pair compression remark. That structure matches the mark scheme."
+    ],
+    "formulas": [
+      "- Total valence e⁻ = Σ(valence e⁻) ± charge\n- FC = V − (N + ½B)\n- Domains = bonding pairs + lone pairs (central atom)"
+    ],
+    "practice": [
+      "Draw the Lewis structure of the carbonate ion and identify the formal charges.",
+      "Why must hydrogen always occupy a terminal position in a Lewis structure?",
+      "Draw SO₂ and explain why sulphur carries a lone pair despite two S=O-style links."
+    ],
+    "practiceQuestions": [
+      "**NEB 2022 & 2024 (2m): Write the Lewis dot structure of CO₂. What is its molecular shape?** — Carbon dioxide has 4 + 2(6) = **16 valence electrons**. Skeleton O–C–O: one pair in each C–O link, six electrons (three lone pairs) on each oxygen complete their octets but leave carbon with only four. Moving one lone pair from each oxygen into bonding gives **O=C=O** — two double bonds, two lone pairs per oxygen, every atom at an octet. Carbon carries two electron domains and no lone pairs, so VSEPR gives a **linear molecule, 180°**; the equal, opposite C=O dipoles cancel and CO₂ is non-polar.",
+      "**NEB 2024 (3m): Draw the Lewis structures of H₂O and NH₃ and predict their shapes using VSEPR theory.** — **H₂O:** 8 valence electrons → two O–H bonding pairs plus **two lone pairs** on oxygen. Four electron domains give tetrahedral electron geometry; the two lone pairs push the bonds together, so the molecular shape is **bent (V-shaped) with H–O–H ≈ 104.5°**. **NH₃:** 8 valence electrons → three N–H bonds plus **one lone pair** on nitrogen. Four domains again, but one lone pair compresses the angle less: **pyramidal shape, H–N–H ≈ 107°**. Both angles fall below the ideal 109.5° because lone pair–bond pair repulsion exceeds bond pair–bond pair repulsion.",
+      "**NEB-style (2m): Compute the formal charges in the ozone molecule and state what they imply.** — For O₃ (central O double-bonded to one O, single-bonded to the other): central O = 6 − (2 + 3) = **+1**; double-bond terminal O = 6 − (4 + 2) = **0**; single-bond terminal O = 6 − (6 + 1) = **−1**. The mirror-image structure carries the −1 on the other terminal oxygen. Neither structure alone is real — the charges and the two different O–O lengths (128 and 136 pm) show the true molecule is a **resonance hybrid** of the two forms."
+    ]
+  },
+  "universalFacts": [
+    "BF₃'s 6-electron boron is the textbook Lewis acid: it completes its octet by accepting NH₃'s lone pair, forming the NH₃·BF₃ adduct."
+  ],
+  "mindmap": {
+    "centralConcept": "Lewis dot structure of some common compounds of s and p block elements",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "A Lewis structure is an electron audit made visible. Count the valence electrons (adjusting for charge), pick the least electronegative central atom, spend electrons on bonds first and outer octets second, park the remainder on the centre, and promote lone pairs to double or triple bonds when the central octet falls short. The gallery every exam draws from: **H₂O** (2 bonds + 2 lone pairs, bent 104.5°), **NH₃** (3 + 1, pyramidal 107°), **CH₄** (4 + 0, tetrahedral 109.5°), **CO₂** (two C=O, linear 180° — NEB 2022 and 2024), **BF₃** (incomplete octet, 6 e⁻), **PCl₅** (10 e⁻) and **SF₆** (12 e⁻) as expanded-octet legal cases, **H₂S** (bent ≈92°). Formal charge (V − N − ½B) referees rival structures and sets up resonance. Lone pairs are never optional: they are the hinge between the dot picture and the VSEPR shape.",
+          "The Lewis structure is the input to VSEPR: bonding pairs + lone pairs = electron domains. Lone pairs on the central atom are the difference between electron geometry and molecular shape — omit them and every downstream answer is wrong.",
+          "Procedure: count valence e⁻ (± charge) → skeleton (least EN central) → bonds → outer octets → leftovers on central atom → double/triple bonds if short → verify. Gallery: H₂O (2 LP, bent), NH₃ (1 LP, pyramidal), CH₄ (tetrahedral), CO₂ (2 C=O, linear), BF₃ (6 e⁻, trigonal planar), PCl₅ (10 e⁻, TBP), SF₆ (12 e⁻, octahedral), H₂S (bent ≈92°). Formal charge = valence − (non-bonding + ½ bonding); minimise FC, negative on the more EN atom."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Chemistry in Dots and Lines",
+          "2. Fundamental Concepts",
+          "3. Scientific Definitions",
+          "4. Detailed Explanation",
+          "\"A Lewis structure represents valence electrons as dots, with shared pairs drawn as lines, such that each atom attains its octet (or a recognised exception).\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- Total valence e⁻ = Σ(valence e⁻) ± charge\n- FC = V − (N + ½B)\n- Domains = bonding pairs + lone pairs (central atom)"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***CO₂'s 16 electrons: 8 in two double bonds, 8 in four lone pairs*** — the full audit, quoted in NEB 2022 and 2024."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**Draw lone pairs first, shapes later:** every VSEPR answer begins with the completed Lewis structure — lone pairs included — or the domain count collapses.",
+          "**Formal charge vs oxidation state:** FC assigns bonding electrons equally; oxidation state assigns them to the more electronegative atom — the two bookkeeping systems give different numbers on purpose."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Electron budget quickies: H₂O/NH₃/CH₄ = 8; CO₂ = 16; BF₃ = 24; PCl₅ = 40; SF₆ = 48. \"Least EN central, H always terminal.\"",
+          "In shape questions, write three lines: Lewis structure → electron domains (bonds + lone pairs) → shape + angle with the lone-pair compression remark. That structure matches the mark scheme."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**NEB 2022 & 2024 (2m): Write the Lewis dot structure of CO₂. What is its molecular shape?** — Carbon dioxide has 4 + 2(6) = **16 valence electrons**. Skeleton O–C–O: one pair in each C–O link, six electrons (three lone pairs) on each oxygen complete their octets but leave carbon with only four. Moving one lone pair from each oxygen into bonding gives **O=C=O** — two double bonds, two lone pairs per oxygen, every atom at an octet. Carbon carries two electron domains and no lone pairs, so VSEPR gives a **linear molecule, 180°**; the equal, opposite C=O dipoles cancel and CO₂ is non-polar.",
+          "**NEB 2024 (3m): Draw the Lewis structures of H₂O and NH₃ and predict their shapes using VSEPR theory.** — **H₂O:** 8 valence electrons → two O–H bonding pairs plus **two lone pairs** on oxygen. Four electron domains give tetrahedral electron geometry; the two lone pairs push the bonds together, so the molecular shape is **bent (V-shaped) with H–O–H ≈ 104.5°**. **NH₃:** 8 valence electrons → three N–H bonds plus **one lone pair** on nitrogen. Four domains again, but one lone pair compresses the angle less: **pyramidal shape, H–N–H ≈ 107°**. Both angles fall below the ideal 109.5° because lone pair–bond pair repulsion exceeds bond pair–bond pair repulsion."
+        ]
+      }
+    ]
+  },
+  "numericals": [
+    "Problem: Draw the Lewis dot structure of PCl₅ and note the expanded octet."
+  ],
+  "diagrams": [
+    {
+      "caption": "Ionic bond formation (NaCl)",
+      "imageUrl": null,
+      "searchQuery": "ionic bond formation sodium chloride electron transfer diagram"
+    },
+    {
+      "caption": "Covalent bond — shared electron pair",
+      "imageUrl": null,
+      "searchQuery": "covalent bond shared electron pair diagram H2 O2"
+    },
+    {
+      "caption": "VSEPR theory — molecular shapes",
+      "imageUrl": null,
+      "searchQuery": "VSEPR theory molecular geometry linear bent tetrahedral"
+    },
+    {
+      "caption": "Hybridization sp sp2 sp3",
+      "imageUrl": null,
+      "searchQuery": "hybridization sp sp2 sp3 orbital overlap diagram"
+    },
+    {
+      "caption": "Polar vs non-polar molecules",
+      "imageUrl": null,
+      "searchQuery": "polar nonpolar molecule dipole moment diagram"
+    },
+    {
+      "caption": "Hydrogen bonding in water",
+      "imageUrl": null,
+      "searchQuery": "hydrogen bonding water molecules intermolecular diagram"
+    },
+    {
+      "caption": "Metallic bonding electron sea",
+      "imageUrl": null,
+      "searchQuery": "metallic bonding electron sea lattice diagram"
+    },
+    {
+      "caption": "Coordinate (dative) bond",
+      "imageUrl": null,
+      "searchQuery": "coordinate dative covalent bond lone pair diagram"
+    },
+    {
+      "caption": "Lewis dot structure examples",
+      "imageUrl": null,
+      "searchQuery": "Lewis dot structure water ammonia CO2 diagram"
+    },
+    {
+      "caption": "Bond angle in CH4 NH3 H2O",
+      "imageUrl": null,
+      "searchQuery": "bond angle methane ammonia water tetrahedral diagram"
+    },
+    {
+      "caption": "Resonance structures (benzene)",
+      "imageUrl": null,
+      "searchQuery": "benzene resonance structures delocalized electrons diagram"
+    },
+    {
+      "title": "Lewis dot structure of some common compounds of s and p block elements — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Lewis dot structure of some common compounds of s and p block elements Chemical Bonding and Shapes of Molecules diagram",
+      "schematic": true,
+      "nodes": [
+        "Covalent bond and coordinate covalent bond; properties of covalent compounds",
+        "Lewis dot structure of some common compounds of s and p block elements",
+        "1. Topic Introduction — Chemistry in Dots and Lines",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Lewis dot structure of some common compounds of s and p block elements — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Lewis dot structure of some common compounds of s and p block elements labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Procedure: count valence e⁻ (± charge) → skeleton (least EN central) → bonds → outer octets → leftovers on central atom → double/triple bonds if short → verify. Gallery: H₂O (2 LP, bent), NH₃ (1 LP, pyramidal), CH₄ (tetrahedral), CO₂ (2 C=O, linear), BF₃ (6 e⁻, trigonal planar), PCl₅ (10 e⁻, TBP), SF₆ (12 e⁻, octahedral), H₂S (bent ≈92°). Formal charge = valence − (non-bonding + ½ bonding); minimise FC, negative on the more EN atom.",
+        "- Total valence e⁻ = Σ(valence e⁻) ± charge\n- FC = V − (N + ½B)\n- Domains = bonding pairs + lone pairs (central atom)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "chemical-bonding-and-shapes-of-molecules",
+    "syllabusIndex": 43,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Valence shell, valence electron and octet theory",
+      "Ionic bond and its properties",
+      "Covalent bond and coordinate covalent bond; properties of covalent compounds"
+    ],
+    "leadsTo": [
+      "Resonance",
+      "VSEPR theory and shapes of simple molecules (BeF2, BF3, CH4, CH3Cl, PCl5, SF6, H2O, NH3, CO2, H2S, PH3)",
+      "Elementary idea of Valence Bond Theory"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Structure & morphology",
+    "bloomLevel": "Understand",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Chemical Bonding and Shapes of Molecules",
+    "nebPriorityScore": 67,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 43,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (Chemical Bonding and Shapes of Molecules), \"Lewis dot structure of some common compounds of s and p block elements\" is a structure & morphology topic. It builds on: Ionic bond and its properties; Covalent bond and coordinate covalent bond; properties of covalent compounds. It prepares the learner for: Resonance; VSEPR theory and shapes of simple molecules (BeF2, BF3, CH4, CH3Cl, PCl5, SF6, H2O, NH3, CO2, H2S, PH3). NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "The Lewis structure is the input to VSEPR: bonding pairs + lone pairs = electron domains. Lone pairs on the central atom are the difference between electron geometry and molecular shape — omit them and every downstream answer is wrong.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Ionic bond and its properties and Covalent bond and coordinate covalent bond; properties of covalent compounds before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "The Lewis structure is the input to VSEPR: bonding pairs + lone pairs = electron domains. Lone pairs on the central atom are the difference between electron geometry and molecular shape — omit them and every downstream answer is wrong."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Procedure: count valence e⁻ (± charge) → skeleton (least EN central) → bonds → outer octets → leftovers on central atom → double/triple bonds if short → verify. Gallery: H₂O (2 LP, bent), NH₃ (1 LP, pyramidal), CH₄ (tetrahedral), CO₂ (2 C=O, linear), BF₃ (6 e⁻, trigonal planar), PCl₅ (10 e⁻, TBP), SF₆ (12 e⁻, octahedral), H₂S (bent ≈92°). Formal charge = valence − (non-bonding + ½ bonding); minimise FC, negative on the more EN atom. · The Lewis structure is the input to VSEPR: bonding pairs + lone pairs = electron domains. Lone pairs on the central atom are the difference between electron geometry and molecular shape — omit them and every downstream answer is wrong."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- Total valence e⁻ = Σ(valence e⁻) ± charge\n- FC = V − (N + ½B)\n- Domains = bonding pairs + lone pairs (central atom)"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Chemistry in Dots and Lines → 2. Fundamental Concepts → 3. Scientific Definitions → 4. Detailed Explanation"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "CO₂'s 16 electrons: 8 in two double bonds, 8 in four lone pairs — the full audit, quoted in NEB 2022 and 2024. · Draw the Lewis structure of the carbonate ion and identify the formal charges. · Why must hydrogen always occupy a terminal position in a Lewis structure?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "In shape questions, write three lines: Lewis structure → electron domains (bonds + lone pairs) → shape + angle with the lone-pair compression remark. That structure matches the mark scheme. · Electron budget quickies: H₂O/NH₃/CH₄ = 8; CO₂ = 16; BF₃ = 24; PCl₅ = 40; SF₆ = 48. \"Least EN central, H always terminal.\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Covalent bond and coordinate covalent bond; properties of covalent compounds",
+      "Read the core definition: The Lewis structure is the input to VSEPR: bonding pairs + lone pairs = electron domains. Lone pairs on the central atom are the difference…",
+      "Study 1. Topic Introduction — Chemistry in Dots and Lines",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Scientific Definitions",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "T…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Chemistry in Dots and Lines",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "4. Detailed Explanation"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "D…",
+        "Wh…",
+        "Dra…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "Dra…"
+      ],
+      "examFocus": [
+        "…",
+        "E…"
+      ]
+    },
+    "summary": "A Lewis structure is an electron audit made visible. Count the valence electrons (adjusting for charge), pick the least electronegative central atom, spend electrons on bonds first and outer octets second, park the remainder on the centre, and promote lone pairs to double or triple bonds when the central octet falls short. The gallery every exam draws from: **H₂O** (2 bonds + 2 lone pairs, bent 104.5°), **NH₃** (3 + 1, pyramidal 107°), **CH₄** (4 + 0, tetrahedral 109.5°), **CO₂** (two C=O, linear 180° — NEB 2022 and 2024), **BF₃** (incomplete octet, 6 e⁻), **PCl₅** (10 e⁻) and **SF₆** (12 e⁻) as expanded-octet legal cases, **H₂S** (bent ≈92°). Formal charge (V − N − ½B) referees rival structures and sets up resonance. Lone pairs are never optional: they are the hinge between the dot picture and the VSEPR shape."
+  },
+  "comprehension": {
+    "bloomLevel": "Understand",
+    "conceptualQuestions": [
+      "**NEB 2022 & 2024 (2m): Write the Lewis dot structure of CO₂. What is its molecular shape?** — Carbon dioxide has 4 + 2(6) = **16 valence electrons**. Skeleton O–C–O: one pair in each C–O link, six electrons (three lone pairs) on each oxygen complete their octets but leave carbon with only four. Moving one lone pair from each oxygen into bonding gives **O=C=O** — two double bonds, two lone pairs per oxygen, every atom at an octet. Carbon carries two electron domains and no lone pairs, so VSEPR gives a **linear molecule, 180°**; the equal, opposite C=O dipoles cancel and CO₂ is non-polar.",
+      "**NEB 2024 (3m): Draw the Lewis structures of H₂O and NH₃ and predict their shapes using VSEPR theory.** — **H₂O:** 8 valence electrons → two O–H bonding pairs plus **two lone pairs** on oxygen. Four electron domains give tetrahedral electron geometry; the two lone pairs push the bonds together, so the molecular shape is **bent (V-shaped) with H–O–H ≈ 104.5°**. **NH₃:** 8 valence electrons → three N–H bonds plus **one lone pair** on nitrogen. Four domains again, but one lone pair compresses the angle less: **pyramidal shape, H–N–H ≈ 107°**. Both angles fall below the ideal 109.5° because lone pair–bond pair repulsion exceeds bond pair–bond pair repulsion.",
+      "**NEB-style (2m): Compute the formal charges in the ozone molecule and state what they imply.** — For O₃ (central O double-bonded to one O, single-bonded to the other): central O = 6 − (2 + 3) = **+1**; double-bond terminal O = 6 − (4 + 2) = **0**; single-bond terminal O = 6 − (6 + 1) = **−1**. The mirror-image structure carries the −1 on the other terminal oxygen. Neither structure alone is real — the charges and the two different O–O lengths (128 and 136 pm) show the true molecule is a **resonance hybrid** of the two forms.",
+      "***CO₂'s 16 electrons: 8 in two double bonds, 8 in four lone pairs*** — the full audit, quoted in NEB 2022 and 2024.",
+      "Explain: Procedure: count valence e⁻ (± charge) → skeleton (least EN central) → bonds → outer octets → leftovers on central atom → double/triple bonds if short → verify. Gallery: H₂O (2 LP, bent), NH₃ (1 LP, pyramidal), CH₄ (tetrahedral), CO₂ (2 C=O, linear), BF₃ (6 e⁻, trigonal planar), PCl₅ (10 e⁻, TBP), SF₆ (12 e⁻, octahedral), H₂S (bent ≈92°). Formal charge = valence − (non-bonding + ½ bonding); minimise FC, negative on the more EN atom."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Lewis dot structure of some common compounds of s and p block elements\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Lewis dot structure of some common compounds of s and p block elements — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Procedure: count valence e⁻ (± charge) → skeleton (least EN central) → bonds → outer octets → leftovers on central atom → double/triple bonds if short → verify. Gallery: H₂O (2 LP, bent), NH₃ (1 LP, pyramidal), CH₄ (tetr…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- Total valence e⁻ = Σ(valence e⁻) ± charge\n- FC = V − (N + ½B)\n- Domains = bonding pairs + lone pairs (central atom)",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "The Lewis structure is the input to VSEPR: bonding pairs + lone pairs = electron domains. Lone pairs on the central atom are the difference between electron geometry and molecular shape — omit them and every downstream a…",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Draw lone pairs first, shapes later",
+          "every VSEPR answer begins with the completed Lewis structure — lone pairs included — or the domain count collapses."
+        ],
+        [
+          "Formal charge vs oxidation state",
+          "FC assigns bonding electrons equally; oxidation state assigns them to the more electronegative atom — the two bookkeeping systems give different numbers on purpose."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- Total valence e⁻ = Σ(valence e⁻) ± charge\n- FC = V − (N + ½B)\n- Domains = bonding pairs + lone pairs (central atom)",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Electron budget quickies: H₂O/NH₃/CH₄ = 8; CO₂ = 16; BF₃ = 24; PCl₅ = 40; SF₆ = 48. \"Least EN central, H always terminal.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The Lewis structure of NH₃ has ___ lone pairs.",
+          "B",
+          "One pair on N."
+        ],
+        [
+          "Q2",
+          "Lewis structures show:",
+          "B",
+          "Electron bookkeeping."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Lewis dot structure of some common compounds of s and p block elements — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Lewis dot structure of some common compounds of s and p block elements Chemical Bonding and Shapes of Molecules diagram",
+      "schematic": true,
+      "nodes": [
+        "Covalent bond and coordinate covalent bond; properties of covalent compounds",
+        "Lewis dot structure of some common compounds of s and p block elements",
+        "1. Topic Introduction — Chemistry in Dots and Lines",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Lewis dot structure of some common compounds of s and p block elements — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Lewis dot structure of some common compounds of s and p block elements labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Procedure: count valence e⁻ (± charge) → skeleton (least EN central) → bonds → outer octets → leftovers on central atom → double/triple bonds if short → verify. Gallery: H₂O (2 LP, bent), NH₃ (1 LP, pyramidal), CH₄ (tetrahedral), CO₂ (2 C=O, linear), BF₃ (6 e⁻, trigonal planar), PCl₅ (10 e⁻, TBP), SF₆ (12 e⁻, octahedral), H₂S (bent ≈92°). Formal charge = valence − (non-bonding + ½ bonding); minimise FC, negative on the more EN atom.",
+        "- Total valence e⁻ = Σ(valence e⁻) ± charge\n- FC = V − (N + ½B)\n- Domains = bonding pairs + lone pairs (central atom)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ]
+}

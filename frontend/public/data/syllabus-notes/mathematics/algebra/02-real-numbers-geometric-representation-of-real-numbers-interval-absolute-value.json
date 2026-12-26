@@ -1,0 +1,635 @@
+{
+  "title": "Real numbers: geometric representation of real numbers, i…",
+  "unitSlug": "algebra",
+  "topicSlug": "real-numbers-geometric-representation-of-real-numbers-interval-absolute-value",
+  "topicTitle": "Real numbers: geometric representation of real numbers, interval, absolute value",
+  "relevance": 100,
+  "source": "generated",
+  "generatedAt": "2026-09-10T13:48:26.104Z",
+  "confusion": [
+    "❌ answer with no steps → ✅ show each step and box the result."
+  ],
+  "bounds": [],
+  "practice": [
+    "Solve |2x − 3| < 5 and write the answer as an interval.",
+    "Solve |x + 1| = |2x − 1|.",
+    "Prove the triangle inequality and state the equality case."
+  ],
+  "universalFacts": [
+    "The triangle inequality is GPS logic: any detour (via an intermediate point) is at least as long as the direct route."
+  ],
+  "examples": [
+    "***The delta-window*** — |x - a| < delta is \"within delta of a\": the same picture that defines limits later, met here first as an inequality drill."
+  ],
+  "practiceQuestions": [
+    "**NEB-style (3m): Solve |2x − 3| < 5 and express the solution set as an interval.** — **Rule:** |u| < a ⟺ −a < u < a (a > 0). Apply with u = 2x − 3: −5 < 2x − 3 < 5. **Add 3 throughout:** −2 < 2x < 8. **Divide by 2:** −1 < x < 4, so **x ∈ (−1, 4)** — an open interval. **Geometric check:** dividing by |2| rewrites the inequality as |x − 3/2| < 5/2 — the points within distance 2.5 of 1.5, whose window (−1, 4) has centre (−1+4)/2 = 1.5 ✓ and half-width 2.5 ✓. Every absolute-value inequality is a centre-and-radius statement in disguise.",
+    "**NEB-style (2m): Solve |x + 1| = |2x − 1|.** — **Rule:** |u| = |v| ⟺ u² = v² ⟺ u = ±v (squaring is safe here because both sides are non-negative). **Case 1 (u = v):** x + 1 = 2x − 1 ⟹ x = **2**. **Case 2 (u = −v):** x + 1 = −2x + 1 ⟹ 3x = 0 ⟹ x = **0**. **Verification:** x = 2: |3| = |3| ✓; x = 0: |1| = |−1| ✓. **Solutions: {0, 2}** — geometrically, the two points equidistant from −1 and 1/2 on the line.",
+    "**NEB-style (2m): Prove the triangle inequality |x + y| ≤ |x| + |y| for real numbers, and state when equality holds.** — **Proof:** both sides are non-negative, so it suffices to compare squares. |x + y|² = (x + y)² = x² + 2xy + y². Since **xy ≤ |xy|** for all reals, x² + 2xy + y² ≤ x² + 2|xy| + y² = |x|² + 2|x||y| + |y|² = (|x| + |y|)². Taking square roots of the non-negative sides preserves order: |x + y| ≤ |x| + |y|. ∎ **Equality analysis:** the chain tightened only at 2xy ≤ 2|xy|, which is equality exactly when xy ≥ 0 — same sign (or one is zero). So equality holds iff x and y have the same sign (or either is 0): the \"detour\" |x| + |y| is wasted only when the two legs point the same way."
+  ],
+  "numericals": [
+    "Set up the defining equation for \"Real numbers: geometric representation of real numbers, i…\", substitute simple values, and compute the result with units.",
+    "Re-derive the standard result from first principles in ≤ 4 steps.",
+    "Apply it to one boundary case (where the limit applies) and state the answer."
+  ],
+  "keyPoints": [
+    "R = rationals + irrationals; the line is complete (no gaps); rationals terminate or repeat, irrationals do not. Intervals: open (a,b), closed [a,b], half-open, unbounded; intersection of intervals is an interval. |x| = distance from 0; |x - a| = distance between x and a. Theorems: |xy| = |x||y|; triangle inequality |x+y| <= |x|+|y| with equality iff xy >= 0; reverse triangle |x-y| >= ||x|-|y||. Solution rules: |x| = a <=> x = +-a (a >= 0); |x| < a <=> -a < x < a; |x| > a <=> x < -a or x > a (union); |x - a| < δ <=> a - δ < x < a + δ (delta-window). sqrt(x^2) = |x|."
+  ],
+  "summary": "Real numbers complete the line — no gaps, unlike ℚ — and **intervals** name its pieces: open (a, b) excludes endpoints, closed [a, b] includes them, and intersections of intervals remain intervals. **Absolute value is distance**: |x| from 0, |x − a| between x and a. Its theorems: |xy| = |x||y|, the **triangle inequality** |x+y| ≤ |x|+|y| (proved by squaring and xy ≤ |xy|, equality exactly when the signs agree), and the reverse form |x−y| ≥ ||x|−|y||. Solving follows three rules: |x| = a ⟺ x = ±a; **|x| < a ⟺ −a < x < a** (the sandwich — |2x−3| < 5 gives (−1, 4)); **|x| > a ⟺ x < −a or x > a** (a union of rays, the classic trap); and the **δ-window** |x − a| < δ ⟺ a − δ < x < a + δ — the picture that limits will reuse. Isolate, split by cases, verify: extraneous roots live in the signs.",
+  "mcqs": [
+    {
+      "question": "Which of the following is a distinct sub-topic under \"Real numbers: geometric representation of real numbers, i…\"?",
+      "options": [
+        "Real numbers",
+        "Geometric representation of real numbers",
+        "Unrelated topic",
+        "None of the above"
+      ],
+      "answer": "A",
+      "explanation": "Real numbers is listed among the official sub-ideas of Real numbers: geometric representation of real numbers, i…; the others are not part of this topic."
+    },
+    {
+      "question": "A common examiner point on \"Real numbers: geometric representation of real numbers, i…\" is that a statement is only valid when its condition of applicability is met. Is that TRUE or FALSE?",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": "True",
+      "explanation": "Every NEB rule has a scope (e.g. a specific range, temperature, or sign convention); stating the condition earns full marks."
+    }
+  ],
+  "importantStatements": [
+    "\"|x + y| <= |x| + |y|, equality iff xy >= 0; |x| < a <=> -a < x < a; |x| > a <=> x < -a or x > a.\""
+  ],
+  "importantNotes": [
+    "No verified PYQ on this row exists in the bank; all items here are NEB-style practice."
+  ],
+  "examShortTricks": [
+    "|u| < a: sandwich -a < u < a. |u| > a: two rays. |u| = |v|: u = +-v. Isolate, split by cases, check against the original."
+  ],
+  "importantConcepts": [
+    "Absolute value is distance, deaf to direction: every |·| equation or inequality is a geometry statement about windows on the line."
+  ],
+  "notes": [
+    "## 1. Topic Introduction — The Number Line and Its Distances\n\nReal numbers fill the line without gaps; **intervals** name its pieces; **absolute value** measures distance, deaf to direction. The theorems: interval unions/intersections, the triangle inequality, and the |x − a| < δ \"distance window\" that later powers limits.",
+    "## 2. Fundamental Concepts\n\n### 2.1 Real numbers and the line\n\n- ℝ = rationals ∪ irrationals; **every point of the line is a real number and every real number is a point** — completeness is the property that leaves no gaps (unlike ℚ, which misses √2).\n- **Decimal character:** rationals terminate or repeat; irrationals do neither.\n\n### 2.2 Intervals\n\n- **Open** (a, b): a < x < b — endpoints excluded. **Closed** [a, b]: a ≤ x ≤ b — endpoints included. **Half-open** mixes. **Unbounded:** (a, ∞), (−∞, b], ℝ = (−∞, ∞).\n- **Theorem:** the intersection of intervals is an interval (possibly empty); unions of overlapping intervals are intervals; disjoint unions generally are not.\n\n### 2.3 Absolute value theorems\n\n- **Definition:** |x| = x if x ≥ 0, −x if x < 0; geometrically the distance from 0.\n- **Theorems:** |xy| = |x||y|; |x/y| = |x|/|y|; **triangle inequality** |x + y| ≤ |x| + |y| (equality iff xy ≥ 0); **reverse triangle** |x − y| ≥ ||x| − |y||.\n- **Distance form:** |x − a| = distance between x and a on the line.\n\n### 2.4 Equations and inequalities with |·|\n\n- **|x| = a ⟺ x = ±a** (a ≥ 0); **|x| < a ⟺ −a < x < a** (a > 0); **|x| > a ⟺ x < −a or x > a**.\n- **|x − a| < δ ⟺ a − δ < x < a + δ** — the δ-window about a.",
+    "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Example |\n|---|---|---|\n| **Open interval** | Endpoints excluded | (0, 1): 0 < x < 1 |\n| **Absolute value** | Distance from 0, never negative | |−3| = 3 |\n| **Triangle inequality** | |x+y| ≤ |x|+|y| | detour ≥ direct path |\n| **Completeness** | No gaps in the line | √2 lives in ℝ |",
+    "## 4. Detailed Explanation\n\n### 4.1 Why |x| is distance\n\n- |x − a| answers \"how far from a\" with no direction. Every absolute-value equation/inequality is a distance statement: |x − 2| < 3 means \"within 3 of 2\", i.e. −1 < x < 5.\n\n### 4.2 Open vs closed matters later\n\n- Limits care about approach, so open intervals (no endpoint to bump into) are the natural habitat; closed intervals carry max/min theorems. The notation choice encodes real mathematics.\n\n### 4.3 Solving strategy\n\n- Isolate the absolute value; split into cases by the definition; solve each case; **check against the original** — extraneous roots appear when both sides' signs are ignored.",
+    "## 5. Comparison Tables\n\n**Absolute value rules**\n\n| Statement | Equivalent | Caution |\n|---|---|---|\n| \\|x\\| = a | x = ±a | needs a ≥ 0 |\n| \\|x\\| < a | −a < x < a | a > 0 |\n| \\|x\\| > a | x < −a or x > a | union, not intersection |\n| \\|x − a\\| < δ | a − δ < x < a + δ | the δ-window |",
+    "## 6. Common Confusions\n\n**|x| > a splits into a union:** \"farther than a\" is two rays, not one interval — the classic sign error.",
+    "**Squaring both sides needs checking:** |x − 1| = −2 has no solution; |x|=|y| allows x = ±y, not just x = y.",
+    "**√(x²) = |x|:** not x — the square root returns the non-negative root, so the absolute value is mandatory.",
+    "## 7. Exam Application\n\n**NEB-style (3m): Solve |2x − 3| < 5 and express the solution as an interval.** — **Window form:** |u| < a ⟺ −a < u < a: −5 < 2x − 3 < 5 ⟹ add 3: −2 < 2x < 8 ⟹ divide by 2: **−1 < x < 4**, i.e. x ∈ (−1, 4). Geometric reading: the solutions are exactly the points within distance 5 of 3/2 — and indeed (−1 + 4)/2 = 3/2 with half-width 5/2 = 5/2... half-width (4 − (−1))/2 = 2.5 ✓ matches |2x−3| < 5 ⟺ |x − 3/2| < 5/2.",
+    "**NEB-style (2m): Solve |x + 1| = |2x − 1|.** — **Squaring route:** |u| = |v| ⟺ u² = v² ⟺ u = ±v. Case 1: x + 1 = 2x − 1 ⟹ x = 2. Case 2: x + 1 = −(2x − 1) ⟹ x + 1 = −2x + 1 ⟹ 3x = 0 ⟹ x = 0. **Solutions: x = 0, 2.** Check: x = 0: |1| = |−1| ✓; x = 2: |3| = |3| ✓.",
+    "**NEB-style (2m): Prove the triangle inequality |x + y| ≤ |x| + |y|.** — Both sides are non-negative, so square: |x+y|² = (x+y)² = x² + 2xy + y² ≤ x² + 2|xy| + y² = (|x| + |y|)², since **2xy ≤ 2|xy|** always. Taking square roots (both sides non-negative) gives |x + y| ≤ |x| + |y|. ∎ **Equality case:** xy ≥ 0 — same sign or zero, i.e. x and y point the same way on the line.",
+    "```svg Interval notation on the number line\n<svg viewBox=\"0 0 640 200\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"200\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><line x1=\"80\" y1=\"100\" x2=\"560\" y2=\"100\" stroke=\"#374151\" stroke-width=\"2\"/><circle cx=\"200\" cy=\"100\" r=\"6\" fill=\"#1d4ed8\"/><circle cx=\"440\" cy=\"100\" r=\"6\" fill=\"#ffffff\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><line x1=\"200\" y1=\"100\" x2=\"440\" y2=\"100\" stroke=\"#1d4ed8\" stroke-width=\"4\" opacity=\"0.4\"/><text x=\"200\" y=\"135\" fill=\"#1d4ed8\">a [closed]</text><text x=\"440\" y=\"135\" fill=\"#1d4ed8\">b (open)</text><text x=\"320\" y=\"70\" fill=\"#374151\">[a, b): a &#8804; x &lt; b</text></g></svg>\n```",
+    "## Algebra",
+    "Algebra manipulates symbols with the laws of arithmetic: expansions, factorisation, and solving equations. Quadratic ax² + bx + c = 0 has roots x = (-b ± √(b² − 4ac))/2a; the discriminant b² − 4ac decides whether roots are real and distinct, equal, or complex. The sum of roots is −b/a and their product c/a. Sequences (arithmetic, geometric) follow their own formulas, and matrices add, multiply and invert by fixed rules.",
+    "## Diagrams",
+    "### Diagram: Matrix multiplication (Wikimedia Commons)\n\n![Matrix multiplication (Wikimedia Commons)](https://commons.wikimedia.org/wiki/Special:FilePath/Matrix_multiplication_diagram.svg)",
+    "### Diagram: Real numbers geometric representation of real numbers - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Real numbers geometric representation of real numbers - figure 3 graph sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">x</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">f(x)</text>\n  <polyline points=\"80,220 160,160 240,90 320,70 400,110 480,200\" fill=\"none\" stroke=\"#6b46c1\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">function shape</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Real numbers geometric representation of real numbers - figure 3</text>\n</svg>\n```",
+    "### Diagram: Real numbers geometric representation of real numbers - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Real numbers geometric representation of real numbers - figure 4 reasoning steps\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">formula</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">substitute</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">simplify</text>\n  <rect x=\"250\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">answer</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <polyline points=\"210,190 230,190 230,190 244,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,190 236,185 236,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Real numbers geometric representation of real numbers - figure 4</text>\n</svg>\n```",
+    "### Diagram: Real numbers geometric representation of real numbers - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Real numbers geometric representation of real numbers - figure 5 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">idea</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">rule</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">example</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">definition</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state it</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">a² − b²</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">apply it</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">(a − b)(a + b)</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">check</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">substitute</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">x = 1</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Real numbers geometric representation of real numbers - figure 5</text>\n</svg>\n```"
+  ],
+  "animation3D": "algebra",
+  "motionGraphics": "algebra",
+  "formulas": [
+    "|x| = {x, x ≥ 0; −x, x < 0}; √(x²) = |x|",
+    "|xy| = |x||y|; |x+y| ≤ |x|+|y| (equality iff xy ≥ 0); |x−y| ≥ ||x|−|y||",
+    "|x| < a ⟺ −a < x < a; |x| > a ⟺ x < −a ∪ x > a; |x−a| < δ ⟺ a−δ < x < a+δ"
+  ],
+  "specialNotes": [
+    "Absolute-value equations split into two cases connected by OR; inequalities flip when multiplying by a negative.",
+    "Interval notation convention: round bracket excludes, square bracket includes — mixing them loses the mark."
+  ],
+  "examNotes": [
+    "State the equivalence rule you are using before solving - the rule name is the method mark; always test candidate roots in the original equation."
+  ],
+  "importantTasks": [
+    "Solve one 'greater-than' and one 'less-than' absolute-value inequality with number-line sketches.",
+    "Classify ten numbers as rational/irrational including 0.101001000… and 22/7."
+  ],
+  "enrichedContent": {
+    "notes": [
+      "## 1. Topic Introduction — The Number Line and Its Distances\n\nReal numbers fill the line without gaps; **intervals** name its pieces; **absolute value** measures distance, deaf to direction. The theorems: interval unions/intersections, the triangle inequality, and the |x − a| < δ \"distance window\" that later powers limits.",
+      "## 2. Fundamental Concepts\n\n### 2.1 Real numbers and the line\n\n- ℝ = rationals ∪ irrationals; **every point of the line is a real number and every real number is a point** — completeness is the property that leaves no gaps (unlike ℚ, which misses √2).\n- **Decimal character:** rationals terminate or repeat; irrationals do neither.\n\n### 2.2 Intervals\n\n- **Open** (a, b): a < x < b — endpoints excluded. **Closed** [a, b]: a ≤ x ≤ b — endpoints included. **Half-open** mixes. **Unbounded:** (a, ∞), (−∞, b], ℝ = (−∞, ∞).\n- **Theorem:** the intersection of intervals is an interval (possibly empty); unions of overlapping intervals are intervals; disjoint unions generally are not.\n\n### 2.3 Absolute value theorems\n\n- **Definition:** |x| = x if x ≥ 0, −x if x < 0; geometrically the distance from 0.\n- **Theorems:** |xy| = |x||y|; |x/y| = |x|/|y|; **triangle inequality** |x + y| ≤ |x| + |y| (equality iff xy ≥ 0); **reverse triangle** |x − y| ≥ ||x| − |y||.\n- **Distance form:** |x − a| = distance between x and a on the line.\n\n### 2.4 Equations and inequalities with |·|\n\n- **|x| = a ⟺ x = ±a** (a ≥ 0); **|x| < a ⟺ −a < x < a** (a > 0); **|x| > a ⟺ x < −a or x > a**.\n- **|x − a| < δ ⟺ a − δ < x < a + δ** — the δ-window about a.",
+      "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Example |\n|---|---|---|\n| **Open interval** | Endpoints excluded | (0, 1): 0 < x < 1 |\n| **Absolute value** | Distance from 0, never negative | |−3| = 3 |\n| **Triangle inequality** | |x+y| ≤ |x|+|y| | detour ≥ direct path |\n| **Completeness** | No gaps in the line | √2 lives in ℝ |",
+      "## 4. Detailed Explanation\n\n### 4.1 Why |x| is distance\n\n- |x − a| answers \"how far from a\" with no direction. Every absolute-value equation/inequality is a distance statement: |x − 2| < 3 means \"within 3 of 2\", i.e. −1 < x < 5.\n\n### 4.2 Open vs closed matters later\n\n- Limits care about approach, so open intervals (no endpoint to bump into) are the natural habitat; closed intervals carry max/min theorems. The notation choice encodes real mathematics.\n\n### 4.3 Solving strategy\n\n- Isolate the absolute value; split into cases by the definition; solve each case; **check against the original** — extraneous roots appear when both sides' signs are ignored.",
+      "## 5. Comparison Tables\n\n**Absolute value rules**\n\n| Statement | Equivalent | Caution |\n|---|---|---|\n| \\|x\\| = a | x = ±a | needs a ≥ 0 |\n| \\|x\\| < a | −a < x < a | a > 0 |\n| \\|x\\| > a | x < −a or x > a | union, not intersection |\n| \\|x − a\\| < δ | a − δ < x < a + δ | the δ-window |",
+      "## 6. Common Confusions\n\n**|x| > a splits into a union:** \"farther than a\" is two rays, not one interval — the classic sign error.",
+      "**Squaring both sides needs checking:** |x − 1| = −2 has no solution; |x|=|y| allows x = ±y, not just x = y.",
+      "**√(x²) = |x|:** not x — the square root returns the non-negative root, so the absolute value is mandatory.",
+      "## 7. Exam Application\n\n**NEB-style (3m): Solve |2x − 3| < 5 and express the solution as an interval.** — **Window form:** |u| < a ⟺ −a < u < a: −5 < 2x − 3 < 5 ⟹ add 3: −2 < 2x < 8 ⟹ divide by 2: **−1 < x < 4**, i.e. x ∈ (−1, 4). Geometric reading: the solutions are exactly the points within distance 5 of 3/2 — and indeed (−1 + 4)/2 = 3/2 with half-width 5/2 = 5/2... half-width (4 − (−1))/2 = 2.5 ✓ matches |2x−3| < 5 ⟺ |x − 3/2| < 5/2.",
+      "**NEB-style (2m): Solve |x + 1| = |2x − 1|.** — **Squaring route:** |u| = |v| ⟺ u² = v² ⟺ u = ±v. Case 1: x + 1 = 2x − 1 ⟹ x = 2. Case 2: x + 1 = −(2x − 1) ⟹ x + 1 = −2x + 1 ⟹ 3x = 0 ⟹ x = 0. **Solutions: x = 0, 2.** Check: x = 0: |1| = |−1| ✓; x = 2: |3| = |3| ✓.",
+      "**NEB-style (2m): Prove the triangle inequality |x + y| ≤ |x| + |y|.** — Both sides are non-negative, so square: |x+y|² = (x+y)² = x² + 2xy + y² ≤ x² + 2|xy| + y² = (|x| + |y|)², since **2xy ≤ 2|xy|** always. Taking square roots (both sides non-negative) gives |x + y| ≤ |x| + |y|. ∎ **Equality case:** xy ≥ 0 — same sign or zero, i.e. x and y point the same way on the line.",
+      "```svg Interval notation on the number line\n<svg viewBox=\"0 0 640 200\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"200\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><line x1=\"80\" y1=\"100\" x2=\"560\" y2=\"100\" stroke=\"#374151\" stroke-width=\"2\"/><circle cx=\"200\" cy=\"100\" r=\"6\" fill=\"#1d4ed8\"/><circle cx=\"440\" cy=\"100\" r=\"6\" fill=\"#ffffff\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><line x1=\"200\" y1=\"100\" x2=\"440\" y2=\"100\" stroke=\"#1d4ed8\" stroke-width=\"4\" opacity=\"0.4\"/><text x=\"200\" y=\"135\" fill=\"#1d4ed8\">a [closed]</text><text x=\"440\" y=\"135\" fill=\"#1d4ed8\">b (open)</text><text x=\"320\" y=\"70\" fill=\"#374151\">[a, b): a &#8804; x &lt; b</text></g></svg>\n```"
+    ],
+    "keyPoints": [
+      "R = rationals + irrationals; the line is complete (no gaps); rationals terminate or repeat, irrationals do not. Intervals: open (a,b), closed [a,b], half-open, unbounded; intersection of intervals is an interval. |x| = distance from 0; |x - a| = distance between x and a. Theorems: |xy| = |x||y|; triangle inequality |x+y| <= |x|+|y| with equality iff xy >= 0; reverse triangle |x-y| >= ||x|-|y||. Solution rules: |x| = a <=> x = +-a (a >= 0); |x| < a <=> -a < x < a; |x| > a <=> x < -a or x > a (union); |x - a| < δ <=> a - δ < x < a + δ (delta-window). sqrt(x^2) = |x|."
+    ],
+    "importantConcepts": [
+      "Absolute value is distance, deaf to direction: every |·| equation or inequality is a geometry statement about windows on the line."
+    ],
+    "examples": [
+      "***The delta-window*** — |x - a| < delta is \"within delta of a\": the same picture that defines limits later, met here first as an inequality drill."
+    ],
+    "universalFacts": [
+      "The triangle inequality is GPS logic: any detour (via an intermediate point) is at least as long as the direct route."
+    ],
+    "importantStatements": [
+      "\"|x + y| <= |x| + |y|, equality iff xy >= 0; |x| < a <=> -a < x < a; |x| > a <=> x < -a or x > a.\""
+    ],
+    "importantNotes": [
+      "No verified PYQ on this row exists in the bank; all items here are NEB-style practice."
+    ],
+    "examShortTricks": [
+      "|u| < a: sandwich -a < u < a. |u| > a: two rays. |u| = |v|: u = +-v. Isolate, split by cases, check against the original."
+    ],
+    "examNotes": [
+      "State the equivalence rule you are using before solving - the rule name is the method mark; always test candidate roots in the original equation."
+    ],
+    "formulas": [
+      "- |x| = {x, x ≥ 0; −x, x < 0}; √(x²) = |x|\n- |xy| = |x||y|; |x+y| ≤ |x|+|y| (equality iff xy ≥ 0); |x−y| ≥ ||x|−|y||\n- |x| < a ⟺ −a < x < a; |x| > a ⟺ x < −a ∪ x > a; |x−a| < δ ⟺ a−δ < x < a+δ"
+    ],
+    "practice": [
+      "Solve |2x − 3| < 5 and write the answer as an interval.",
+      "Solve |x + 1| = |2x − 1|.",
+      "Prove the triangle inequality and state the equality case."
+    ],
+    "practiceQuestions": [
+      "**NEB-style (3m): Solve |2x − 3| < 5 and express the solution set as an interval.** — **Rule:** |u| < a ⟺ −a < u < a (a > 0). Apply with u = 2x − 3: −5 < 2x − 3 < 5. **Add 3 throughout:** −2 < 2x < 8. **Divide by 2:** −1 < x < 4, so **x ∈ (−1, 4)** — an open interval. **Geometric check:** dividing by |2| rewrites the inequality as |x − 3/2| < 5/2 — the points within distance 2.5 of 1.5, whose window (−1, 4) has centre (−1+4)/2 = 1.5 ✓ and half-width 2.5 ✓. Every absolute-value inequality is a centre-and-radius statement in disguise.",
+      "**NEB-style (2m): Solve |x + 1| = |2x − 1|.** — **Rule:** |u| = |v| ⟺ u² = v² ⟺ u = ±v (squaring is safe here because both sides are non-negative). **Case 1 (u = v):** x + 1 = 2x − 1 ⟹ x = **2**. **Case 2 (u = −v):** x + 1 = −2x + 1 ⟹ 3x = 0 ⟹ x = **0**. **Verification:** x = 2: |3| = |3| ✓; x = 0: |1| = |−1| ✓. **Solutions: {0, 2}** — geometrically, the two points equidistant from −1 and 1/2 on the line.",
+      "**NEB-style (2m): Prove the triangle inequality |x + y| ≤ |x| + |y| for real numbers, and state when equality holds.** — **Proof:** both sides are non-negative, so it suffices to compare squares. |x + y|² = (x + y)² = x² + 2xy + y². Since **xy ≤ |xy|** for all reals, x² + 2xy + y² ≤ x² + 2|xy| + y² = |x|² + 2|x||y| + |y|² = (|x| + |y|)². Taking square roots of the non-negative sides preserves order: |x + y| ≤ |x| + |y|. ∎ **Equality analysis:** the chain tightened only at 2xy ≤ 2|xy|, which is equality exactly when xy ≥ 0 — same sign (or one is zero). So equality holds iff x and y have the same sign (or either is 0): the \"detour\" |x| + |y| is wasted only when the two legs point the same way."
+    ]
+  },
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Represent [−2, 3) on the number line and state whether endpoints are included.",
+      "steps": [
+        "[−2 — closed end: included",
+        "3) — open end: excluded",
+        "Hollow dot at 3, solid at −2"
+      ],
+      "answer": "−2 included, 3 excluded."
+    },
+    {
+      "id": "2",
+      "question": "Solve |x − 2| < 3 and write the solution set.",
+      "steps": [
+        "|x−2| < 3 ⇒ −3 < x−2 < 3",
+        "Add 2: −1 < x < 5"
+      ],
+      "answer": "(−1, 5)."
+    },
+    {
+      "id": "3",
+      "question": "Solve |2x + 1| ≥ 5.",
+      "steps": [
+        "2x+1 ≥ 5 or 2x+1 ≤ −5",
+        "x ≥ 2 or x ≤ −3"
+      ],
+      "answer": "(−∞, −3] ∪ [2, ∞)."
+    },
+    {
+      "id": "4",
+      "question": "Distinguish rational and irrational numbers with two examples each.",
+      "steps": [
+        "Rational — p/q form, terminating/repeating decimals: 3/4, 0.333…",
+        "Irrational — non-terminating non-repeating: √2, π"
+      ],
+      "answer": "3/4, 0.3̄ rational; √2, π irrational."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "The solution of |x| ≤ 4 is:",
+      "options": [
+        "(−4, 4)",
+        "[−4, 4]",
+        "(−∞,−4]∪[4,∞)",
+        "{4,−4}"
+      ],
+      "answer": "B",
+      "explanation": "≤ keeps both endpoints."
+    },
+    {
+      "question": "√2 is:",
+      "options": [
+        "Rational",
+        "Irrational",
+        "An integer",
+        "Undefined"
+      ],
+      "answer": "B",
+      "explanation": "Non-terminating, non-repeating decimal — classic irrational."
+    },
+    {
+      "question": "(a, b] denotes:",
+      "options": [
+        "Both open",
+        "a open, b closed",
+        "a closed, b open",
+        "Both closed"
+      ],
+      "answer": "B",
+      "explanation": "Round = excluded, square = included."
+    }
+  ],
+  "diagrams": [
+    {
+      "title": "Real numbers: geometric representation of real numbers, interval, absolute value — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Real numbers: geometric representation of real numbers, interval, absolute value Algebra diagram",
+      "schematic": true,
+      "nodes": [
+        "Logic and set: statements, logical connectives, truth tables, theorems based on set operations",
+        "Real numbers: geometric representation of real numbers, interval, absolute value",
+        "1. Topic Introduction — The Number Line and Its Distances",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Real numbers: geometric representation of real numbers, interval, absolute value — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Real numbers: geometric representation of real numbers, interval, absolute value labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "R = rationals + irrationals; the line is complete (no gaps); rationals terminate or repeat, irrationals do not. Intervals: open (a,b), closed [a,b], half-open, unbounded; intersection of intervals is an interval. |x| = distance from 0; |x - a| = distance between x and a. Theorems: |xy| = |x||y|; triangle inequality |x+y| <= |x|+|y| with equality iff xy >= 0; reverse triangle |x-y| >= ||x|-|y||. Solution rules: |x| = a <=> x = +-a (a >= 0); |x| < a <=> -a < x < a; |x| > a <=> x < -a or x > a (union); |x - a| < δ <=> a - δ < x < a + δ (delta-window). sqrt(x^2) = |x|.",
+        "|x| = {x, x ≥ 0; −x, x < 0}; √(x²) = |x|",
+        "|xy| = |x||y|; |x+y| ≤ |x|+|y| (equality iff xy ≥ 0); |x−y| ≥ ||x|−|y||"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "mathematics",
+    "unitId": "algebra",
+    "syllabusIndex": 12,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Logic and set: statements, logical connectives, truth tables, theorems based on set operations"
+    ],
+    "leadsTo": [
+      "Function: domain and range of a function, inverse function, composite function; algebraic (linear, quadratic and cubic) and transcendental (trigonometric, exponential, logarithmic) functions",
+      "Curve sketching: odd and even functions, periodicity, symmetry (about origin, X- and Y-axis), monotonicity; graphs of quadratic, cubic and rational functions, trigonometric (asinbx and acosbx), exponential (e^x), logarithmic (lnx)",
+      "Sequence and series: arithmetic, geometric, harmonic sequences and series and their properties; A.M, G.M, H.M and their relations; sum of infinite geometric series"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "mathematics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Algebra",
+    "nebPriorityScore": 85,
+    "nebPriorityTier": "high",
+    "nebPriorityRank": 12,
+    "nebQuestionNumbers": "Group B SAQ (5 marks)",
+    "askingPattern": "Group B SAQ (5 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Mathematics (Algebra), \"Real numbers: geometric representation of real numbers, interval, absolute value\" is a quantitative concept topic. It builds on: Logic and set: statements, logical connectives, truth tables, theorems based on set operations. It prepares the learner for: Function: domain and range of a function, inverse function, composite function; algebraic (linear, quadratic and cubic) and transcendental (trigonometric, exponential, logarithmic) functions; Curve sketching: odd and even functions, periodicity, symmetry (about origin, X- and Y-axis), monotonicity; graphs of quadratic, cubic and rational functions, trigonometric (asinbx and acosbx), exponential (e^x), logarithmic (lnx). NEB asks it through Group B SAQ (5 marks).",
+    "coreConcept": "Absolute value is distance, deaf to direction: every |·| equation or inequality is a geometry statement about windows on the line.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Logic and set: statements, logical connectives, truth tables, theorems based on set operations before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Absolute value is distance, deaf to direction: every |·| equation or inequality is a geometry statement about windows on the line."
+      },
+      {
+        "stage": "Key principles",
+        "content": "R = rationals + irrationals; the line is complete (no gaps); rationals terminate or repeat, irrationals do not. Intervals: open (a,b), closed [a,b], half-open, unbounded; intersection of intervals is an interval. |x| = distance from 0; |x - a| = distance between x and a. Theorems: |xy| = |x||y|; triangle inequality |x+y| <= |x|+|y| with equality iff xy >= 0; reverse triangle |x-y| >= ||x|-|y||. Solution rules: |x| = a <=> x = +-a (a >= 0); |x| < a <=> -a < x < a; |x| > a <=> x < -a or x > a (union); |x - a| < δ <=> a - δ < x < a + δ (delta-window). sqrt(x^2) = |x|. · Absolute value is distance, deaf to direction: every |·| equation or inequality is a geometry statement about windows on the line."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "|x| = {x, x ≥ 0; −x, x < 0}; √(x²) = |x| · |xy| = |x||y|; |x+y| ≤ |x|+|y| (equality iff xy ≥ 0); |x−y| ≥ ||x|−|y|| · |x| < a ⟺ −a < x < a; |x| > a ⟺ x < −a ∪ x > a; |x−a| < δ ⟺ a−δ < x < a+δ"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — The Number Line and Its Distances → 2. Fundamental Concepts → 3. Scientific Definitions → 4. Detailed Explanation"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Covers only: real numbers, geometric representation of real numbers, interval, absolute value (within Algebra). · Out of scope here: topics of neighbouring units in Mathematics — don't mix them. · State the limit / condition where a formula or rule stops being valid before applying it."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "The delta-window — |x - a| < delta is \"within delta of a\": the same picture that defines limits later, met here first as an inequality drill. · Solve |2x − 3| < 5 and write the answer as an interval. · Solve |x + 1| = |2x − 1|."
+      },
+      {
+        "stage": "Exam link",
+        "content": "State the equivalence rule you are using before solving - the rule name is the method mark; always test candidate roots in the original equation. · |u| < a: sandwich -a < u < a. |u| > a: two rays. |u| = |v|: u = +-v. Isolate, split by cases, check against the original."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Logic and set: statements, logical connectives, truth tables, theorems based on set operations",
+      "Read the core definition: Absolute value is distance, deaf to direction: every |·| equation or inequality is a geometry statement about windows on the line.",
+      "Study 1. Topic Introduction — The Number Line and Its Distances",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Scientific Definitions",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "A…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — The Number Line and Its Distances",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "4. Detailed Explanation"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "|…",
+        "|x…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "O…",
+        "St…"
+      ],
+      "applications": [
+        "…",
+        "S…",
+        "So…",
+        "Pro…"
+      ],
+      "commonErrors": [
+        "…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "Rep…"
+      ],
+      "examFocus": [
+        "…",
+        "|…"
+      ]
+    },
+    "summary": "Real numbers complete the line — no gaps, unlike ℚ — and **intervals** name its pieces: open (a, b) excludes endpoints, closed [a, b] includes them, and intersections of intervals remain intervals. **Absolute value is distance**: |x| from 0, |x − a| between x and a. Its theorems: |xy| = |x||y|, the **triangle inequality** |x+y| ≤ |x|+|y| (proved by squaring and xy ≤ |xy|, equality exactly when the signs agree), and the reverse form |x−y| ≥ ||x|−|y||. Solving follows three rules: |x| = a ⟺ x = ±a; **|x| < a ⟺ −a < x < a** (the sandwich — |2x−3| < 5 gives (−1, 4)); **|x| > a ⟺ x < −a or x > a** (a union of rays, the classic trap); and the **δ-window** |x − a| < δ ⟺ a − δ < x < a + δ — the picture that limits will reuse. Isolate, split by cases, verify: extraneous roots live in the signs."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB-style (3m): Solve |2x − 3| < 5 and express the solution set as an interval.** — **Rule:** |u| < a ⟺ −a < u < a (a > 0). Apply with u = 2x − 3: −5 < 2x − 3 < 5. **Add 3 throughout:** −2 < 2x < 8. **Divide by 2:** −1 < x < 4, so **x ∈ (−1, 4)** — an open interval. **Geometric check:** dividing by |2| rewrites the inequality as |x − 3/2| < 5/2 — the points within distance 2.5 of 1.5, whose window (−1, 4) has centre (−1+4)/2 = 1.5 ✓ and half-width 2.5 ✓. Every absolute-value inequality is a centre-and-radius statement in disguise.",
+      "**NEB-style (2m): Solve |x + 1| = |2x − 1|.** — **Rule:** |u| = |v| ⟺ u² = v² ⟺ u = ±v (squaring is safe here because both sides are non-negative). **Case 1 (u = v):** x + 1 = 2x − 1 ⟹ x = **2**. **Case 2 (u = −v):** x + 1 = −2x + 1 ⟹ 3x = 0 ⟹ x = **0**. **Verification:** x = 2: |3| = |3| ✓; x = 0: |1| = |−1| ✓. **Solutions: {0, 2}** — geometrically, the two points equidistant from −1 and 1/2 on the line.",
+      "**NEB-style (2m): Prove the triangle inequality |x + y| ≤ |x| + |y| for real numbers, and state when equality holds.** — **Proof:** both sides are non-negative, so it suffices to compare squares. |x + y|² = (x + y)² = x² + 2xy + y². Since **xy ≤ |xy|** for all reals, x² + 2xy + y² ≤ x² + 2|xy| + y² = |x|² + 2|x||y| + |y|² = (|x| + |y|)². Taking square roots of the non-negative sides preserves order: |x + y| ≤ |x| + |y|. ∎ **Equality analysis:** the chain tightened only at 2xy ≤ 2|xy|, which is equality exactly when xy ≥ 0 — same sign (or one is zero). So equality holds iff x and y have the same sign (or either is 0): the \"detour\" |x| + |y| is wasted only when the two legs point the same way.",
+      "***The delta-window*** — |x - a| < delta is \"within delta of a\": the same picture that defines limits later, met here first as an inequality drill.",
+      "Explain: R = rationals + irrationals; the line is complete (no gaps); rationals terminate or repeat, irrationals do not. Intervals: open (a,b), closed [a,b], half-open, unbounded; intersection of intervals is an interval. |x| = distance from 0; |x - a| = distance between x and a. Theorems: |xy| = |x||y|; triangle inequality |x+y| <= |x|+|y| with equality iff xy >= 0; reverse triangle |x-y| >= ||x|-|y||. Solution rules: |x| = a <=> x = +-a (a >= 0); |x| < a <=> -a < x < a; |x| > a <=> x < -a or x > a (union); |x - a| < δ <=> a - δ < x < a + δ (delta-window). sqrt(x^2) = |x|."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Real numbers: geometric representation of real numbers, interval, absolute value\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Real numbers: geometric representation of real numbers, interval, absolute value — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "R = rationals + irrationals; the line is complete (no gaps); rationals terminate or repeat, irrationals do not. Intervals: open (a,b), closed [a,b], half-open, unbounded; intersection of intervals is an interval. |x| = d…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "|x| = {x, x ≥ 0; −x, x < 0}; √(x²) = |x|",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "|xy| = |x||y|; |x+y| ≤ |x|+|y| (equality iff xy ≥ 0); |x−y| ≥ ||x|−|y||",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "|x| < a ⟺ −a < x < a; |x| > a ⟺ x < −a ∪ x > a; |x−a| < δ ⟺ a−δ < x < a+δ",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Absolute value is distance, deaf to direction: every |·| equation or inequality is a geometry statement about windows on the line.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ answer with no steps → ✅ show each step and box the result."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "|x| = {x, x ≥ 0; −x, x < 0}; √(x²) = |x|",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "|xy| = |x||y|; |x+y| ≤ |x|+|y| (equality iff xy ≥ 0); |x−y| ≥ ||x|−|y||",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "|x| < a ⟺ −a < x < a; |x| > a ⟺ x < −a ∪ x > a; |x−a| < δ ⟺ a−δ < x < a+δ",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "|u| < a: sandwich -a < u < a. |u| > a: two rays. |u| = |v|: u = +-v. Isolate, split by cases, check against the original.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The solution of |x| ≤ 4 is:",
+          "B",
+          "≤ keeps both endpoints."
+        ],
+        [
+          "Q2",
+          "√2 is:",
+          "B",
+          "Non-terminating, non-repeating decimal — classic irrational."
+        ],
+        [
+          "Q3",
+          "(a, b] denotes:",
+          "B",
+          "Round = excluded, square = included."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Real numbers: geometric representation of real numbers, interval, absolute value — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Real numbers: geometric representation of real numbers, interval, absolute value Algebra diagram",
+      "schematic": true,
+      "nodes": [
+        "Logic and set: statements, logical connectives, truth tables, theorems based on set operations",
+        "Real numbers: geometric representation of real numbers, interval, absolute value",
+        "1. Topic Introduction — The Number Line and Its Distances",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Real numbers: geometric representation of real numbers, interval, absolute value — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Real numbers: geometric representation of real numbers, interval, absolute value labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "R = rationals + irrationals; the line is complete (no gaps); rationals terminate or repeat, irrationals do not. Intervals: open (a,b), closed [a,b], half-open, unbounded; intersection of intervals is an interval. |x| = distance from 0; |x - a| = distance between x and a. Theorems: |xy| = |x||y|; triangle inequality |x+y| <= |x|+|y| with equality iff xy >= 0; reverse triangle |x-y| >= ||x|-|y||. Solution rules: |x| = a <=> x = +-a (a >= 0); |x| < a <=> -a < x < a; |x| > a <=> x < -a or x > a (union); |x - a| < δ <=> a - δ < x < a + δ (delta-window). sqrt(x^2) = |x|.",
+        "|x| = {x, x ≥ 0; −x, x < 0}; √(x²) = |x|",
+        "|xy| = |x||y|; |x+y| ≤ |x|+|y| (equality iff xy ≥ 0); |x−y| ≥ ||x|−|y||"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Real numbers: geometric representation of real numbers, interval, absolute value",
+    "classification": "NEB high priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Real numbers complete the line — no gaps, unlike ℚ — and **intervals** name its pieces: open (a, b) excludes endpoints, closed [a, b] includes them, and intersections of intervals remain intervals. **Absolute value is distance**: |x| from 0, |x − a| between x and a. Its theorems: |xy| = |x||y|, the **triangle inequality** |x+y| ≤ |x|+|y| (proved by squaring and xy ≤ |xy|, equality exactly when the signs agree), and the reverse form |x−y| ≥ ||x|−|y||. Solving follows three rules: |x| = a ⟺ x = ±a; **|x| < a ⟺ −a < x < a** (the sandwich — |2x−3| < 5 gives (−1, 4)); **|x| > a ⟺ x < −a or x > a** (a union of rays, the classic trap); and the **δ-window** |x − a| < δ ⟺ a − δ < x < a + δ — the picture that limits will reuse. Isolate, split by cases, verify: extraneous roots live in the signs.",
+          "Absolute value is distance, deaf to direction: every |·| equation or inequality is a geometry statement about windows on the line.",
+          "R = rationals + irrationals; the line is complete (no gaps); rationals terminate or repeat, irrationals do not. Intervals: open (a,b), closed [a,b], half-open, unbounded; intersection of intervals is an interval. |x| = distance from 0; |x - a| = distance between x and a. Theorems: |xy| = |x||y|; triangle inequality |x+y| <= |x|+|y| with equality iff xy >= 0; reverse triangle |x-y| >= ||x|-|y||. Solution rules: |x| = a <=> x = +-a (a >= 0); |x| < a <=> -a < x < a; |x| > a <=> x < -a or x > a (union); |x - a| < δ <=> a - δ < x < a + δ (delta-window). sqrt(x^2) = |x|."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — The Number Line and Its Distances",
+          "2. Fundamental Concepts",
+          "3. Scientific Definitions",
+          "4. Detailed Explanation",
+          "\"|x + y| <= |x| + |y|, equality iff xy >= 0; |x| < a <=> -a < x < a; |x| > a <=> x < -a or x > a.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "|x| = {x, x ≥ 0; −x, x < 0}; √(x²) = |x|",
+          "|xy| = |x||y|; |x+y| ≤ |x|+|y| (equality iff xy ≥ 0); |x−y| ≥ ||x|−|y||",
+          "|x| < a ⟺ −a < x < a; |x| > a ⟺ x < −a ∪ x > a; |x−a| < δ ⟺ a−δ < x < a+δ"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***The delta-window*** — |x - a| < delta is \"within delta of a\": the same picture that defines limits later, met here first as an inequality drill."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ answer with no steps → ✅ show each step and box the result."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "|u| < a: sandwich -a < u < a. |u| > a: two rays. |u| = |v|: u = +-v. Isolate, split by cases, check against the original.",
+          "State the equivalence rule you are using before solving - the rule name is the method mark; always test candidate roots in the original equation."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks)",
+          "**NEB-style (3m): Solve |2x − 3| < 5 and express the solution set as an interval.** — **Rule:** |u| < a ⟺ −a < u < a (a > 0). Apply with u = 2x − 3: −5 < 2x − 3 < 5. **Add 3 throughout:** −2 < 2x < 8. **Divide by 2:** −1 < x < 4, so **x ∈ (−1, 4)** — an open interval. **Geometric check:** dividing by |2| rewrites the inequality as |x − 3/2| < 5/2 — the points within distance 2.5 of 1.5, whose window (−1, 4) has centre (−1+4)/2 = 1.5 ✓ and half-width 2.5 ✓. Every absolute-value inequality is a centre-and-radius statement in disguise.",
+          "**NEB-style (2m): Solve |x + 1| = |2x − 1|.** — **Rule:** |u| = |v| ⟺ u² = v² ⟺ u = ±v (squaring is safe here because both sides are non-negative). **Case 1 (u = v):** x + 1 = 2x − 1 ⟹ x = **2**. **Case 2 (u = −v):** x + 1 = −2x + 1 ⟹ 3x = 0 ⟹ x = **0**. **Verification:** x = 2: |3| = |3| ✓; x = 0: |1| = |−1| ✓. **Solutions: {0, 2}** — geometrically, the two points equidistant from −1 and 1/2 on the line."
+        ]
+      }
+    ]
+  }
+}

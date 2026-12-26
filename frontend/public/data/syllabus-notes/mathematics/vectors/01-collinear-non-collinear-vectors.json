@@ -1,0 +1,661 @@
+{
+  "title": "Collinear and Non-collinear Vectors",
+  "unitSlug": "vectors",
+  "topicSlug": "collinear-non-collinear-vectors",
+  "topicTitle": "Collinear and Non-collinear Vectors",
+  "relevance": 100,
+  "animation3D": "vectors",
+  "motionGraphics": "vectors",
+  "notes": [
+    "**Collinearity.** Non-zero vectors a and b are collinear iff b = λa for some real scalar λ; λ > 0 means the same direction, λ < 0 the opposite direction.",
+    "**Component test.** For a = (a₁, a₂, a₃) and b = (b₁, b₂, b₃), collinearity means a₁/b₁ = a₂/b₂ = a₃/b₃ wherever the denominators are non-zero; handle zero components by cross multiplication instead of division.",
+    "**Cross-product test.** a and b are parallel exactly when a × b = 0. This works in both two and three dimensions (embed a 2-D vector as (x, y, 0)).",
+    "**Worked example.** a = (2, −3, 1) and b = (−6, 9, −3) give ratios −6/2 = 9/(−3) = −3/1 = −3, so b = −3a and the vectors are anti-parallel.",
+    "**Non-collinear.** If no single scalar λ satisfies b = λa, the vectors are non-collinear; in a plane two non-collinear vectors are linearly independent.",
+    "**Linear independence.** αa + βb = 0 forces α = β = 0 when a and b are non-collinear; for collinear vectors non-trivial choices exist, e.g. α = λ, β = −1.",
+    "**Basis of a plane.** Any vector r in the plane of two non-collinear vectors a, b can be written uniquely as r = xa + yb; the coefficients (x, y) are the coordinates in that basis.",
+    "**Section formula.** If point P divides AB in the ratio m : n, then p = (n·a + m·b)/(m + n); the midpoint case m = n gives p = (a + b)/2.",
+    "**Collinear points.** Three points A, B, C are collinear iff AB and AC are parallel, i.e. AB × AC = 0, or equivalently the area of triangle ABC is zero.",
+    "**Zero vector caveat.** The zero vector has no direction; by convention it is parallel to every vector, so state 'non-zero vectors' before applying the scalar-multiple test.",
+    "**Coplanar extension.** Three vectors are coplanar iff their scalar triple product [a b c] = a · (b × c) = 0; this generalises the two-vector parallel test.",
+    "**Exam caution.** Equal magnitudes do not imply collinearity: |i| = |j| = 1, yet i and j are perpendicular. Likewise a · b = 0 signals perpendicularity, not parallelism.",
+    "**Vector alignment — the classified relations**\n\n| Relation | Algebraic test | Zero-vector caveat |\n|---|---|---|\n| Collinear (parallel) | a = t b for some scalar t | Zero vector is parallel to everything |\n| Non-collinear | No scalar t works; components not proportional | Spans a plane |\n| Opposite direction | t < 0 | Still collinear |\n| Same direction | t > 0 | Unit vectors coincide |",
+    "## Vectors in mathematics",
+    "Vectors have magnitude and direction and add triangle-law style. Dot product a·b = |a||b| cos θ measures parallel overlap (zero for perpendicular vectors); cross product |a×b| = |a||b| sin θ gives an area-related perpendicular result. Components make operations easy, and applications include lines and planes, work, and direction cosines.",
+    "### Diagram: Collinear non collinear vectors - figure 1\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Collinear non collinear vectors - figure 1 graph sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">x</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">f(x)</text>\n  <polyline points=\"80,220 160,160 240,90 320,70 400,110 480,200\" fill=\"none\" stroke=\"#6b46c1\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">function shape</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Collinear non collinear vectors - figure 1</text>\n</svg>\n```",
+    "### Diagram: Collinear non collinear vectors - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Collinear non collinear vectors - figure 2 reasoning steps\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">formula</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">substitute</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">simplify</text>\n  <rect x=\"250\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">answer</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <polyline points=\"210,190 230,190 230,190 244,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,190 236,185 236,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Collinear non collinear vectors - figure 2</text>\n</svg>\n```",
+    "### Diagram: Collinear non collinear vectors - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Collinear non collinear vectors - figure 3 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">idea</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">rule</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">example</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">definition</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state it</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">a² − b²</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">apply it</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">(a − b)(a + b)</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">check</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">substitute</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">x = 1</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Collinear non collinear vectors - figure 3</text>\n</svg>\n```",
+    "### Diagram: Collinear non collinear vectors - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Collinear non collinear vectors - figure 4 parts sketch\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 190.0,240.0 Z\" fill=\"#6b46c1\" opacity=\"0.85\"/>\n  <text x=\"250.0\" y=\"150.0\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">50%</text>\n  <path d=\"M190,150 L190.0,240.0 A90,90 0 0 1 104.4,122.2 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"141.5\" y=\"185.3\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,122.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"154.7\" y=\"101.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#6b46c1\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 1</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 2</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 3</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Collinear non collinear vectors - figure 4</text>\n</svg>\n```",
+    "### Diagram: Collinear non collinear vectors - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Collinear non collinear vectors - figure 5 method order\">\n<line x1=\"40\" y1=\"150\" x2=\"560\" y2=\"150\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"566,150 554,145 554,155\" fill=\"#4a5568\"/>\n  <circle cx=\"60\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"60\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">read</text>\n  <text x=\"60\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">question</text>\n  <circle cx=\"180\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"180\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">plan</text>\n  <text x=\"180\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">method</text>\n  <circle cx=\"300\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"300\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">solve</text>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">steps</text>\n  <circle cx=\"420\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"420\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">check</text>\n  <text x=\"420\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">verify</text>\n  <circle cx=\"540\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"540\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state</text>\n  <text x=\"540\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">answer</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Collinear non collinear vectors - figure 5</text>\n</svg>\n```"
+  ],
+  "keyPoints": [
+    "Scalar-multiple test",
+    "Cross-product test",
+    "Linear independence",
+    "Section formula"
+  ],
+  "summary": "Two non-zero vectors are collinear (parallel) when one is a scalar multiple of the other, so their cross product is zero and their component ratios are equal. Non-collinear vectors are linearly independent in a plane and can serve as a basis for every vector in that plane.",
+  "importantStatements": [
+    "Two non-zero vectors are collinear if and only if their cross product vanishes.",
+    "Two non-collinear vectors in a plane form a basis for that plane.",
+    "Three points are collinear exactly when the triangle they form has zero area."
+  ],
+  "importantNotes": [
+    "The zero vector is parallel to every vector by convention, so exclude it from direction arguments.",
+    "A negative scalar multiple reverses direction but preserves the line of action.",
+    "Collinearity of points is tested with displacement vectors, not position vectors."
+  ],
+  "examShortTricks": [
+    "Cross-multiply component pairs instead of dividing, so zero components never break the test.",
+    "For 2-D vectors (x₁, y₁) and (x₂, y₂), check x₁y₂ − x₂y₁ = 0 as a one-line parallel test.",
+    "To prove three points collinear, show AB = λ AC rather than comparing all three position vectors."
+  ],
+  "importantConcepts": [
+    "Parallel vectors",
+    "Scalar multiple",
+    "Linear independence",
+    "Coplanarity"
+  ],
+  "formulas": [
+    "b = λa  (λ ∈ ℝ)  ⇔  a ∥ b",
+    "a × b = 0  ⇔  a ∥ b (for non-zero a, b)",
+    "(x₁, y₁) ∥ (x₂, y₂)  ⇔  x₁y₂ − x₂y₁ = 0",
+    "p = (n·a + m·b)/(m + n)  for AP : PB = m : n",
+    "[a b c] = a · (b × c) = 0  ⇔  a, b, c coplanar"
+  ],
+  "examples": [
+    "Are (1, 2, 3) and (2, 4, 6) collinear? Ratios 2/1 = 4/2 = 6/3 = 2, so the second is 2× the first; yes, same direction.",
+    "Find k such that a = (k, 3) and b = (4, 6) are parallel. k·6 − 4·3 = 0 ⇒ 6k = 12 ⇒ k = 2."
+  ],
+  "practiceQuestions": [
+    "Determine whether (2, −1, 4) and (−4, 2, −8) are parallel, and state the scalar.",
+    "Find k if points (1, 2), (3, k) and (5, 8) are collinear.",
+    "Express (7, 1) as a linear combination of (1, 1) and (2, −1)."
+  ],
+  "confusion": [
+    "Assuming equal lengths imply parallel vectors; direction, not magnitude, decides collinearity.",
+    "Dividing by a zero component when comparing ratios; use cross multiplication instead."
+  ],
+  "practice": [
+    "Plot three pairs of 2-D vectors and classify each as parallel, opposite, or non-collinear.",
+    "Verify that (1, 1) and (2, −1) span every vector in the plane by solving for general (p, q)."
+  ],
+  "universalFacts": [
+    "Any set containing the zero vector is linearly dependent.",
+    "In three dimensions three non-coplanar vectors form a basis of ℝ³."
+  ],
+  "specialNotes": [
+    "A line through point a with direction d has vector equation r = a + td; collinearity is the statement that two points share such a direction d.",
+    "Unit vectors give direction only: â = a/|a|; collinear vectors have either equal or opposite unit vectors."
+  ],
+  "examNotes": [
+    "State the non-zero condition before using a × b = 0.",
+    "For collinear points, always work with AB and AC, then conclude about A, B, C."
+  ],
+  "importantTasks": [
+    "Classify six vector pairs",
+    "Solve three section-formula problems"
+  ],
+  "mcs": [
+    {
+      "question": "Vectors (2, −3) and (−4, 6) are",
+      "options": [
+        "perpendicular",
+        "parallel and opposite",
+        "parallel and same direction",
+        "non-collinear"
+      ],
+      "answer": "B",
+      "explanation": "(−4, 6) = −2(2, −3); the negative scalar reverses the direction."
+    },
+    {
+      "question": "Three points A, B, C are collinear when",
+      "options": [
+        "AB · AC = 0",
+        "AB × AC = 0",
+        "|AB| = |AC|",
+        "AB + AC = 0"
+      ],
+      "answer": "B",
+      "explanation": "A zero cross product means the two displacement vectors are parallel, so the triangle has zero area."
+    }
+  ],
+  "visualType": "collinear-vectors",
+  "duplicateType": 1,
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Express d = (5, 7) as a linear combination of a = (1, 2) and b = (2, 1).",
+      "steps": [
+        "d = xa + yb → 5 = x + 2y, 7 = 2x + y",
+        "Solve: x = 3, y = 1"
+      ],
+      "answer": "d = 3a + b."
+    },
+    {
+      "id": "2",
+      "question": "Define linearly dependent and independent vectors.",
+      "steps": [
+        "Dependent — one is a scalar combination of the others (c₁a + c₂b + c₃c = 0 with non-trivial c)",
+        "Independent — only the trivial combination gives 0",
+        "Two non-zero vectors: dependent ⇔ parallel"
+      ],
+      "answer": "Dependence = non-trivial zero combination exists."
+    },
+    {
+      "id": "3",
+      "question": "Are a = (1, 2) and b = (2, 4) independent?",
+      "steps": [
+        "b = 2a — scalar multiple",
+        "Dependent"
+      ],
+      "answer": "Dependent (parallel)."
+    }
+  ],
+  "numericals": [
+    "Collinearity via determinant: |a₁ a₂; b₁ b₂| = 0 ⇔ dependent — test (2,3) and (4,6): det = 12−12 = 0 → collinear with origin.",
+    "Coplanarity of three vectors in 3D: scalar triple product = 0 — the test to memorise."
+  ],
+  "mcqs": [
+    {
+      "question": "Vectors (2, −3) and (−4, 6) are",
+      "options": [
+        "perpendicular",
+        "parallel and opposite",
+        "parallel and same direction",
+        "non-collinear"
+      ],
+      "answer": "B",
+      "explanation": "(−4, 6) = −2(2, −3); the negative scalar reverses the direction."
+    },
+    {
+      "question": "Three points A, B, C are collinear when",
+      "options": [
+        "AB · AC = 0",
+        "AB × AC = 0",
+        "|AB| = |AC|",
+        "AB + AC = 0"
+      ],
+      "answer": "B",
+      "explanation": "A zero cross product means the two displacement vectors are parallel, so the triangle has zero area."
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "Vector addition (triangle and parallelogram)",
+      "imageUrl": null,
+      "searchQuery": "vector addition triangle parallelogram law diagram"
+    },
+    {
+      "caption": "Unit vector components (i, j, k)",
+      "imageUrl": null,
+      "searchQuery": "unit vector i j k components 3D diagram"
+    },
+    {
+      "caption": "Dot product (scalar product)",
+      "imageUrl": null,
+      "searchQuery": "dot product scalar product angle between vectors diagram"
+    },
+    {
+      "caption": "Cross product (vector product)",
+      "imageUrl": null,
+      "searchQuery": "cross product vector product right hand rule diagram"
+    },
+    {
+      "caption": "Position vector in coordinate plane",
+      "imageUrl": null,
+      "searchQuery": "position vector origin coordinate diagram"
+    },
+    {
+      "caption": "Vector projection diagram",
+      "imageUrl": null,
+      "searchQuery": "vector projection component onto another vector diagram"
+    },
+    {
+      "caption": "Linear dependence of vectors",
+      "imageUrl": null,
+      "searchQuery": "linear dependence vectors collinear parallel diagram"
+    },
+    {
+      "caption": "Magnitude of a 3D vector",
+      "imageUrl": null,
+      "searchQuery": "magnitude 3D vector formula Pythagorean theorem"
+    },
+    {
+      "caption": "Angle between two vectors",
+      "imageUrl": null,
+      "searchQuery": "angle between two vectors dot product formula diagram"
+    },
+    {
+      "caption": "Section formula position vector",
+      "imageUrl": null,
+      "searchQuery": "section formula internal external division position vector"
+    },
+    {
+      "caption": "Vector polygon law",
+      "imageUrl": null,
+      "searchQuery": "polygon law vector addition closed figure diagram"
+    },
+    {
+      "title": "Collinear and Non-collinear Vectors — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Collinear and Non-collinear Vectors Vectors diagram",
+      "schematic": true,
+      "nodes": [
+        "Vectors",
+        "Collinear and Non-collinear Vectors",
+        "Vectors in mathematics",
+        "Diagram: Collinear non collinear vectors - figure 1",
+        "Diagram: Collinear non collinear vectors - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Collinear and Non-collinear Vectors — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Collinear and Non-collinear Vectors labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Scalar-multiple test",
+        "Cross-product test",
+        "Linear independence",
+        "b = λa  (λ ∈ ℝ)  ⇔  a ∥ b",
+        "a × b = 0  ⇔  a ∥ b (for non-zero a, b)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "mathematics",
+    "unitId": "vectors",
+    "syllabusIndex": 27,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [
+      "Linear combination of vectors, linearly dependent and independent vectors"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "mathematics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Vectors",
+    "nebPriorityScore": 35,
+    "nebPriorityTier": "low",
+    "nebPriorityRank": 27,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Mathematics (Vectors), \"Collinear and Non-collinear Vectors\" is a quantitative concept topic. It is an entry concept of this unit. It prepares the learner for: Linear combination of vectors, linearly dependent and independent vectors. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Parallel vectors",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: Vectors."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Parallel vectors"
+      },
+      {
+        "stage": "Key principles",
+        "content": "Scalar-multiple test · Cross-product test · Linear independence · Section formula"
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "b = λa  (λ ∈ ℝ)  ⇔  a ∥ b · a × b = 0  ⇔  a ∥ b (for non-zero a, b) · (x₁, y₁) ∥ (x₂, y₂)  ⇔  x₁y₂ − x₂y₁ = 0 · p = (n·a + m·b)/(m + n)  for AP : PB = m : n"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Vectors in mathematics → Diagram: Collinear non collinear vectors - figure 1 → Diagram: Collinear non collinear vectors - figure 2 → Diagram: Collinear non collinear vectors - figure 3"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Are (1, 2, 3) and (2, 4, 6) collinear? Ratios 2/1 = 4/2 = 6/3 = 2, so the second is 2× the first; yes, same direction. · Find k such that a = (k, 3) and b = (4, 6) are parallel. k·6 − 4·3 = 0 ⇒ 6k = 12 ⇒ k = 2. · Plot three pairs of 2-D vectors and classify each as parallel, opposite, or non-collinear."
+      },
+      {
+        "stage": "Exam link",
+        "content": "State the non-zero condition before using a × b = 0. · For collinear points, always work with AB and AC, then conclude about A, B, C. · Cross-multiply component pairs instead of dividing, so zero components never break the test."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Vectors",
+      "Read the core definition: Parallel vectors",
+      "Study Vectors in mathematics",
+      "Study Diagram: Collinear non collinear vectors - figure 1",
+      "Study Diagram: Collinear non collinear vectors - figure 2",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "P…",
+        "Sc…"
+      ],
+      "mechanism": [
+        "Vectors in mathematics",
+        "Diagram: Collinear non collinear vectors - figure 1",
+        "Diagram: Collinear non collinear vectors - figure 2",
+        "Diagram: Collinear non collinear vectors - figure 3"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "a…",
+        "(x…",
+        "p =…",
+        "[a b…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "F…",
+        "Pl…",
+        "Ver…"
+      ],
+      "commonErrors": [
+        "…",
+        "D…"
+      ],
+      "workedPractice": [
+        "…",
+        "F…",
+        "Ex…",
+        "Exp…"
+      ],
+      "examFocus": [
+        "…",
+        "F…",
+        "Cr…",
+        "For…"
+      ]
+    },
+    "summary": "Two non-zero vectors are collinear (parallel) when one is a scalar multiple of the other, so their cross product is zero and their component ratios are equal. Non-collinear vectors are linearly independent in a plane and can serve as a basis for every vector in that plane."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "Determine whether (2, −1, 4) and (−4, 2, −8) are parallel, and state the scalar.",
+      "Find k if points (1, 2), (3, k) and (5, 8) are collinear.",
+      "Express (7, 1) as a linear combination of (1, 1) and (2, −1).",
+      "Are (1, 2, 3) and (2, 4, 6) collinear? Ratios 2/1 = 4/2 = 6/3 = 2, so the second is 2× the first; yes, same direction.",
+      "Find k such that a = (k, 3) and b = (4, 6) are parallel. k·6 − 4·3 = 0 ⇒ 6k = 12 ⇒ k = 2."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Collinear and Non-collinear Vectors\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Collinear and Non-collinear Vectors — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Scalar-multiple test",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Cross-product test",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "Linear independence",
+          "concept"
+        ],
+        [
+          "Key point 4",
+          "Section formula",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "b = λa  (λ ∈ ℝ)  ⇔  a ∥ b",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "a × b = 0  ⇔  a ∥ b (for non-zero a, b)",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "Assuming equal lengths imply parallel vectors; direction, not magnitude, decides collinearity."
+        ],
+        [
+          "Common error",
+          "Dividing by a zero component when comparing ratios; use cross multiplication instead."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "b = λa  (λ ∈ ℝ)  ⇔  a ∥ b",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "a × b = 0  ⇔  a ∥ b (for non-zero a, b)",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "(x₁, y₁) ∥ (x₂, y₂)  ⇔  x₁y₂ − x₂y₁ = 0",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Cross-multiply component pairs instead of dividing, so zero components never break the test.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "For 2-D vectors (x₁, y₁) and (x₂, y₂), check x₁y₂ − x₂y₁ = 0 as a one-line parallel test.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "To prove three points collinear, show AB = λ AC rather than comparing all three position vectors.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Vectors (2, −3) and (−4, 6) are",
+          "B",
+          "(−4, 6) = −2(2, −3); the negative scalar reverses the direction."
+        ],
+        [
+          "Q2",
+          "Three points A, B, C are collinear when",
+          "B",
+          "A zero cross product means the two displacement vectors are parallel, so the triangle has zero area."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Collinear and Non-collinear Vectors — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Collinear and Non-collinear Vectors Vectors diagram",
+      "schematic": true,
+      "nodes": [
+        "Vectors",
+        "Collinear and Non-collinear Vectors",
+        "Vectors in mathematics",
+        "Diagram: Collinear non collinear vectors - figure 1",
+        "Diagram: Collinear non collinear vectors - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Collinear and Non-collinear Vectors — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Collinear and Non-collinear Vectors labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Scalar-multiple test",
+        "Cross-product test",
+        "Linear independence",
+        "b = λa  (λ ∈ ℝ)  ⇔  a ∥ b",
+        "a × b = 0  ⇔  a ∥ b (for non-zero a, b)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Collinear and Non-collinear Vectors",
+    "classification": "NEB low priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Two non-zero vectors are collinear (parallel) when one is a scalar multiple of the other, so their cross product is zero and their component ratios are equal. Non-collinear vectors are linearly independent in a plane and can serve as a basis for every vector in that plane.",
+          "Parallel vectors",
+          "Scalar multiple",
+          "Linear independence",
+          "Scalar-multiple test",
+          "Cross-product test"
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Vectors in mathematics",
+          "Diagram: Collinear non collinear vectors - figure 1",
+          "Diagram: Collinear non collinear vectors - figure 2",
+          "Diagram: Collinear non collinear vectors - figure 3",
+          "Two non-zero vectors are collinear if and only if their cross product vanishes.",
+          "Two non-collinear vectors in a plane form a basis for that plane."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "b = λa  (λ ∈ ℝ)  ⇔  a ∥ b",
+          "a × b = 0  ⇔  a ∥ b (for non-zero a, b)",
+          "(x₁, y₁) ∥ (x₂, y₂)  ⇔  x₁y₂ − x₂y₁ = 0",
+          "p = (n·a + m·b)/(m + n)  for AP : PB = m : n",
+          "[a b c] = a · (b × c) = 0  ⇔  a, b, c coplanar"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Are (1, 2, 3) and (2, 4, 6) collinear? Ratios 2/1 = 4/2 = 6/3 = 2, so the second is 2× the first; yes, same direction.",
+          "Find k such that a = (k, 3) and b = (4, 6) are parallel. k·6 − 4·3 = 0 ⇒ 6k = 12 ⇒ k = 2."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "Assuming equal lengths imply parallel vectors; direction, not magnitude, decides collinearity.",
+          "Dividing by a zero component when comparing ratios; use cross multiplication instead."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Cross-multiply component pairs instead of dividing, so zero components never break the test.",
+          "For 2-D vectors (x₁, y₁) and (x₂, y₂), check x₁y₂ − x₂y₁ = 0 as a one-line parallel test.",
+          "To prove three points collinear, show AB = λ AC rather than comparing all three position vectors.",
+          "State the non-zero condition before using a × b = 0.",
+          "For collinear points, always work with AB and AC, then conclude about A, B, C."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "Determine whether (2, −1, 4) and (−4, 2, −8) are parallel, and state the scalar.",
+          "Find k if points (1, 2), (3, k) and (5, 8) are collinear."
+        ]
+      }
+    ]
+  }
+}

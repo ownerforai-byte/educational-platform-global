@@ -1,0 +1,801 @@
+{
+  "title": "Cell: Introduction of cell, concepts of prokaryotic and eukaryotic cells",
+  "unitSlug": "biomolecules-and-cell-biology",
+  "topicSlug": "cell-introduction-of-cell-concepts-of-prokaryotic-and-eukaryotic-cells",
+  "topicTitle": "Cell: Introduction of cell, concepts of prokaryotic and eukaryotic cells",
+  "source": "authored-v2",
+  "generatedAt": "2026-10-28T17:20:32.972Z",
+  "notes": [
+    "The cell is the smallest structural and functional unit of life, capable of carrying out all vital activities such as nutrition, respiration, growth, reproduction and excretion. The term 'cell' (Latin cellula = small room) was coined by Robert Hooke in 1665 after observing dead cork tissue under his compound microscope; Anton van Leeuwenhoek (1674) first observed free-living unicellular organisms, and Robert Brown (1831) discovered the nucleus.",
+    "Cell theory was proposed by Matthias Schleiden (1838, plants) and Theodor Schwann (1839, animals), and later extended by Rudolf Virchow (1855) with the statement 'Omnis cellula e cellula' (new cells arise from pre-existing cells). Modern cell theory states that all living organisms are made of cells, the cell is the basic unit of structure and function, all cells arise from pre-existing cells, and cells contain hereditary material (DNA) that is passed to daughter cells.",
+    "Cells show great diversity in size, shape and number. The smallest cells are mycoplasmas (PPLO, about 0.1–0.3 µm), the largest single cell is the ostrich egg, and the longest cell in the human body is the nerve cell. Cells may be spherical (eggs), biconcave (RBCs), spindle-shaped (smooth muscle), elongated (nerve cells), or branched. Organisms may be unicellular (Amoeba, Paramecium, bacteria) or multicellular (plants, animals), and cell number is unrelated to body size (a whale and a mouse have cells of similar size).",
+    "Based on the organisation of the nucleus and membrane-bound organelles, cells are classified as prokaryotic and eukaryotic. Prokaryotic cells (pro = primitive, karyon = nucleus) lack a true nucleus bounded by a nuclear membrane and lack membrane-bound organelles; their genetic material is a naked circular DNA called the nucleoid. Eukaryotic cells (eu = true) possess a true, membrane-bound nucleus and membrane-bound organelles such as mitochondria, plastids, ER and Golgi bodies.",
+    "Prokaryotic cells are typically 1–10 µm and occur in bacteria, cyanobacteria (blue-green algae), mycoplasma, rickettsia and archaebacteria. They are surrounded by a cell envelope of three layers: outermost glycocalyx (mucilage/capsule/slime layer), middle cell wall (peptidoglycan in bacteria) and inner plasma membrane. Inside the cytoplasm are 70S ribosomes, inclusion bodies, mesosomes (infoldings of the plasma membrane), and the nucleoid with circular DNA; many also possess a small circular DNA called a plasmid.",
+    "Prokaryotes possess appendages: flagella (made of flagellin protein) for motility, and pili/fimbriae for attachment and conjugation. They lack a nuclear envelope, nucleolus, histone-bound chromatin, mitochondria, plastids, ER, Golgi complex, lysosomes and a true cytoskeleton. Respiration in many prokaryotes occurs on the plasma membrane and mesosomes; ribosomes are 70S (50S + 30S subunits).",
+    "Eukaryotic cells are generally 10–100 µm and occur in protists, fungi, plants and animals. They contain a double-membraned nucleus with a nucleolus and chromatin (DNA + histone proteins), and a cytoplasm packed with membrane-bound organelles: mitochondria (powerhouse, ATP synthesis), plastids (photosynthesis in plants), endoplasmic reticulum (rough and smooth, protein and lipid synthesis), Golgi complex (packaging and secretion), lysosomes (intracellular digestion), vacuoles, peroxisomes and a cytoskeleton. Ribosomes are 80S (60S + 40S) in the cytoplasm.",
+    "Plant and animal cells are both eukaryotic but differ: plant cells have a rigid cellulose cell wall, a large central vacuole, plastids (chloroplasts) and plasmodesmata, whereas animal cells have no cell wall, have small scattered vacuoles, possess centrioles and lysosomes, and are bounded only by the plasma membrane. The cell is studied using light microscopy (resolution ~0.2 µm) and electron microscopy (transmission and scanning, resolution up to ~0.1–0.2 nm), which revealed the ultrastructure of organelles."
+  ],
+  "examNotes": [
+    "Always mention the scientist and year: Hooke (1665), Leeuwenhoek (1674), Brown (1831), Schleiden and Schwann (1838–39), Virchow (1855).",
+    "For comparison questions, present a table with at least 5–6 points: nucleus, nuclear membrane, DNA form, ribosome type, membrane-bound organelles, size.",
+    "Remember the three layers of the prokaryotic cell envelope in order: glycocalyx → cell wall → plasma membrane.",
+    "Do not confuse 70S (prokaryotic) with 80S (eukaryotic cytoplasmic) ribosomes; also note mitochondrial and chloroplast ribosomes are 70S-like (70S) in eukaryotes.",
+    "Draw a labelled diagram of a bacterium (with nucleoid, plasmid, mesosome, pili, flagellum) or a plant/animal cell — diagrams often carry 1–2 marks."
+  ],
+  "examShortTricks": [
+    "\"Pro-Primitive, Eu-True\" — no envelope vs envelope.",
+    "Prokaryotes have 70S ribosomes (50S + 30S), eukaryotes 80S (60S + 40S) — the S-values are sedimentation coefficients, not sizes; antibiotics like streptomycin bind only the 70S, which is why they hit bacteria and not you.",
+    "\"Hooke saw dead, Leeuwenhoek saw living\" — the discovery order."
+  ],
+  "practiceQuestions": [
+    "**Short answer (2m):** Define a cell.\n\n**Answer.** The **cell is the smallest basic structural, functional and biological unit of all living organisms** — a mass of cytoplasm surrounded by a membrane, containing genetic material, capable of independent existence and reproduction. Unicellular organisms perform every life function with a single cell.",
+    "**Short answer (2m):** Name the scientists associated with the cell theory and their contributions.\n\n**Answer.** - **Robert Hooke (1665)** — first saw and **named “cells”** in dead cork (though the cell theory came later).\n- **Schleiden (1838)** — all **plants** are made of cells.\n- **Schwann (1839)** — all **animals** are made of cells.\n- **Virchow (1855)** — all cells arise **from pre-existing cells** (*Omnis cellula e cellula*).",
+    "**Short answer (2m):** What are plasmids and why are they important?\n\n**Answer.** **Small, self-replicating circular DNA molecules** in prokaryotes, separate from the main chromosome. They carry **accessory genes** — antibiotic resistance, fertility factors — and, because they can be cut and re-ligated, they are the standard **vectors of genetic engineering** (e.g. insulin production in *E. coli*).",
+    "**Short answer (2m):** What is a nucleoid?\n\n**Answer.** The **irregular, non-membrane-bound region** of a prokaryotic cytoplasm where the single **circular, naked DNA chromosome** lies — no nuclear envelope separates it from the cytoplasm, which is why transcription and translation can be coupled.",
+    "**Long answer (5m):** Differentiate between prokaryotic and eukaryotic cells.\n\n**Answer.**\n\n| Basis | Prokaryotic cell | Eukaryotic cell |\n|---|---|---|\n| **Nucleus** | No nuclear envelope; **nucleoid** with naked circular DNA | True nucleus; double envelope, nucleolus, pores |\n| **Chromosomes** | Single circular DNA + plasmids, **no histones** | Multiple **linear chromosomes with histones** |\n| **Membrane-bound organelles** | **Absent** (no mitochondria, ER, Golgi, plastids) | **Present** |\n| **Ribosomes** | **70S** (50S + 30S) | **80S** (60S + 40S); 70S inside organelles |\n| **Cell wall** | **Peptidoglycan** (bacteria) | Cellulose (plants), chitin (fungi), or none (animals) |\n| **Cell division** | **Binary fission** (~20 min) | **Mitosis / meiosis** |\n| **Transcription–translation** | **Coupled** — both in cytoplasm simultaneously | Separated — transcription in nucleus, translation in cytoplasm |\n| **Size** | 0.5–5 µm | 10–100 µm |\n| **Respiration site** | Plasma membrane (mesosomes) | Mitochondria |\n| **Examples** | Bacteria, cyanobacteria | Protists, fungi, plants, animals |\n\n**Similarities (the point of continuity):** plasma membrane, cytoplasm, ribosomes, DNA as genetic material, and the **same genetic code** — all life shares one chemistry.",
+    "**Long answer (5m):** Describe the structure of a bacterial cell with a labelled diagram.\n\n**Answer.** **From outside in:**\n\n1. **Cell wall — peptidoglycan (murein)**: rigid, gives shape and osmotic protection; attacked by lysozyme and penicillin. (A slime capsule may lie outside it.)\n2. **Plasma membrane**: typical phospholipid bilayer; carries respiratory enzymes (no mitochondria); may fold in as **mesosomes**.\n3. **Nucleoid**: one **circular naked DNA** chromosome, no nuclear envelope; plus small **plasmids** (resistance, fertility genes).\n4. **Ribosomes — 70S** (50S + 30S), thousands, free in cytoplasm; protein synthesis (and antibiotic target).\n5. **Inclusion bodies / gas vacuoles**: stored glycogen, lipid, phosphate granules; buoyancy in aquatic forms.\n6. **Flagellum** — simple rotary organ of locomotion made of **flagellin** (no 9+2 arrangement).\n7. **Pili and fimbriae** — protein threads: **pili** for conjugation (gene transfer), **fimbriae** for attachment.\n\n*Labelled diagram:* capsule (if drawn), wall, membrane with mesosome, nucleoid loop + plasmid ring, ribosome dots, flagellum and pili.",
+    "**Conceptual (3m):** \"The eukaryotic cell is a compartmentalised cell.\" Explain.\n\n**Answer.** Membrane-bound organelles wall off **separate chemical environments** inside one cell:\n\n- **Lysosomes** hold acid hydrolases at **pH ~5** while the **cytosol runs at pH ~7.2** — the same cell hosts two incompatible chemistries side by side.\n- The **nuclear envelope** separates transcription (nucleus) from translation (cytoplasm), allowing RNA processing bacteria cannot do.\n- **Mitochondria** concentrate respiration enzymes and proton gradients; the **ER/Golgi** run a dedicated export assembly line.\n\nCompartmentalisation prevents interference between processes, raises local enzyme and substrate concentrations, and permits **larger cells and specialisation** — the structural basis of eukaryotic complexity.",
+    "**Conceptual (3m):** Why do cells remain small even in large organisms?\n\n**Answer.** **Geometry and diffusion.** When a cell's linear size doubles, its **volume grows 8× (cube)** but its **surface only 4× (square)** — the surface-area-to-volume ratio falls. Every nutrient and waste molecule must cross the membrane, and inside a large cell **diffusion is far too slow** over long distances. A big cell would starve in the middle and poison itself. Large organisms therefore multiply **small, specialised cells** instead of enlarging individual ones — size comes from cell number, not cell size.",
+    "**Application (3m):** A new antibiotic inhibits 70S ribosomes. Why is it likely safe for humans, and what limitation must it have?\n\n**Answer.** **Why safe:** human cytoplasmic ribosomes are **80S** (60S + 40S), so a drug that binds only **70S** ribosomes selectively blocks **bacterial protein synthesis** while leaving the patient's own cytoplasmic translation untouched — selective toxicity on a real structural difference.\n\n**Limitation:** human **mitochondria carry 70S ribosomes** (an endosymbiotic relic), so at high dose or long duration the drug can also hit mitochondrial translation — harming mitochondria-rich tissues (liver, kidney, bone marrow, inner ear). That mitochondrial overlap is the basis of several antibiotic side effects."
+  ],
+  "practice": [
+    "Why can mRNA be translated while it is still being transcribed in bacteria but not in humans?\n\n**Answer.** In bacteria there is **no nuclear envelope**: transcription and translation happen in the same compartment, so ribosomes can attach to the growing mRNA and start making protein **before RNA polymerase has finished** — a genuine speed advantage for a 20-minute life cycle. In humans the **nuclear envelope separates the two processes**: mRNA must first be transcribed, **capped, spliced (introns out) and polyadenylated** inside the nucleus, then exported through pores before cytoplasmic ribosomes can read it. Coupling is impossible — and the processing step is precisely why it must be.",
+    "Why do antibiotics like streptomycin not stop human protein synthesis?\n\n**Answer.** **Ribosome architecture.** Streptomycin binds specific sites on the **70S bacterial ribosome** (30S subunit) that the **80S human cytoplasmic ribosome** does not possess — different proteins, different shapes, different drug-binding pockets. The antibiotic therefore freezes bacterial initiation and misreads bacterial mRNA while our cytoplasmic translation runs on. The one human structure that *is* 70S — the **mitochondrion** — explains the side effects at high doses, but ordinary doses spare human protein synthesis: selective toxicity from a structural difference.",
+    "A cell grows to twice its linear size. What happens to its surface-area-to-volume ratio and why does this limit cell size?\n\n**Answer.** Surface area scales with **length²**, volume with **length³**. Doubling the linear size:\n\n- surface area × 4\n- volume × 8\n- **SA:V ratio falls to half** (from, say, 6:1 to 3:1).\n\nThe membrane is the cell's only exchange surface, so a doubled cell has **half the import/export capacity per unit of living matter**. Diffusion across the interior also slows proportionally more than demand grows — the centre starves and drowns in its own waste before the membrane can service it. This is the mathematical ceiling on cell size, and why large organisms add cells instead of enlarging them.",
+    "Why are mitochondria and chloroplasts considered evidence for endosymbiosis?\n\n**Answer.** Both organelles behave like **captured bacteria**:\n\n1. **Own circular DNA**, naked and bacteria-like — separate from nuclear chromosomes.\n2. **70S ribosomes** (not the eukaryotic 80S) — and sensitive to the same antibiotics that hit bacteria.\n3. **Double membrane** — the outer from the host's engulfing vacuole, the inner the original bacterial membrane.\n4. **Binary fission** — they divide independently, like bacteria, never built *de novo*.\n5. **Genetic similarity** — their rRNA sequences match *Rickettsia*-like bacteria (mitochondria) and cyanobacteria (chloroplasts).\n\nAn ancestral eukaryote engulfed an aerobic bacterium (→ mitochondrion) and, later, a photosynthetic cyanobacterium (→ chloroplast); instead of digesting them, it kept them — and the guests kept their bacterial machinery as the receipt."
+  ],
+  "mcs": [
+    {
+      "question": "Who coined the term 'cell' after observing dead cork tissue?",
+      "options": [
+        "Anton van Leeuwenhoek",
+        "Robert Hooke",
+        "Robert Brown",
+        "Theodor Schwann"
+      ],
+      "answer": "B",
+      "explanation": "Robert Hooke (1665) observed dead cork tissue under his compound microscope and coined the term 'cell' from the Latin cellula meaning small room."
+    },
+    {
+      "question": "Which statement was added by Rudolf Virchow to the cell theory?",
+      "options": [
+        "All plants are made of cells",
+        "All animals are made of cells",
+        "New cells arise from pre-existing cells",
+        "The nucleus is the control centre of the cell"
+      ],
+      "answer": "C",
+      "explanation": "Virchow (1855) stated 'Omnis cellula e cellula', meaning new cells arise from pre-existing cells, completing the cell theory."
+    },
+    {
+      "question": "The genetic material of a prokaryotic cell is best described as:",
+      "options": [
+        "Linear DNA bound to histones inside a nuclear membrane",
+        "Naked circular DNA lying free in the cytoplasm as a nucleoid",
+        "Circular DNA enclosed by a double nuclear membrane",
+        "RNA-protein complex inside a nucleolus"
+      ],
+      "answer": "B",
+      "explanation": "Prokaryotes lack a nuclear membrane and histones; their genetic material is a naked circular DNA molecule present in the cytoplasm as a nucleoid."
+    },
+    {
+      "question": "Which of the following is found in eukaryotic cells but NOT in prokaryotic cells?",
+      "options": [
+        "70S ribosomes",
+        "Plasma membrane",
+        "Mitochondria",
+        "Circular DNA"
+      ],
+      "answer": "C",
+      "explanation": "Mitochondria are membrane-bound organelles present only in eukaryotes; prokaryotes have 70S ribosomes, a plasma membrane and circular DNA but no membrane-bound organelles."
+    },
+    {
+      "question": "The three-layered cell envelope of a typical bacterium consists, from outside to inside, of:",
+      "options": [
+        "Cell wall → glycocalyx → plasma membrane",
+        "Glycocalyx → cell wall → plasma membrane",
+        "Plasma membrane → cell wall → glycocalyx",
+        "Glycocalyx → plasma membrane → cell wall"
+      ],
+      "answer": "B",
+      "explanation": "The bacterial cell envelope is arranged as the outermost glycocalyx (mucilage/capsule), the middle peptidoglycan cell wall and the innermost plasma membrane."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "Who first observed and named 'cells'?",
+      "options": [
+        "Leeuwenhoek",
+        "Robert Hooke",
+        "Robert Brown",
+        "Schleiden"
+      ],
+      "answer": "B",
+      "explanation": "Hooke (1665) saw dead cork cell walls in his microscope and named the boxes 'cells'. Leeuwenhoek first saw living cells; Brown discovered the nucleus."
+    },
+    {
+      "question": "'Omnis cellula e cellula' was stated by:",
+      "options": [
+        "Schwann",
+        "Virchow",
+        "Hooke",
+        "Schleiden"
+      ],
+      "answer": "B",
+      "explanation": "Virchow (1855) added the third tenet of cell theory — all cells arise from pre-existing cells."
+    },
+    {
+      "question": "Which is present in a prokaryotic cell?",
+      "options": [
+        "Nuclear envelope",
+        "70S ribosomes",
+        "Mitochondria",
+        "Histone-bound chromosomes"
+      ],
+      "answer": "B",
+      "explanation": "Prokaryotes have 70S ribosomes free in the cytoplasm; they lack the nuclear envelope, mitochondria and histones."
+    },
+    {
+      "question": "The bacterial cell wall is made of:",
+      "options": [
+        "Cellulose",
+        "Chitin",
+        "Peptidoglycan",
+        "Lignin"
+      ],
+      "answer": "C",
+      "explanation": "Bacterial walls are peptidoglycan (murin). Cellulose is plant, chitin is fungal/arthropod."
+    },
+    {
+      "question": "Which structure is absent in prokaryotes but present in eukaryotes?",
+      "options": [
+        "Plasma membrane",
+        "Ribosomes",
+        "DNA",
+        "Endoplasmic reticulum"
+      ],
+      "answer": "D",
+      "explanation": "ER is a membrane-bound organelle — absent in prokaryotes. Membrane, ribosomes and DNA are universal."
+    },
+    {
+      "question": "Which cell feature supports the endosymbiotic origin of mitochondria?",
+      "options": [
+        "Single membrane",
+        "80S ribosomes",
+        "Own circular DNA",
+        "Linear chromosomes"
+      ],
+      "answer": "C",
+      "explanation": "Mitochondria have their own circular DNA, 70S ribosomes and a double membrane — signatures of a free-living prokaryotic ancestor."
+    },
+    {
+      "question": "The smallest known cells belong to:",
+      "options": [
+        "Viruses",
+        "Mycoplasma",
+        "Cyanobacteria",
+        "Red blood cells"
+      ],
+      "answer": "B",
+      "explanation": "Mycoplasma (~0.1–0.3 µm) is the smallest living cell; viruses are acellular, not cells."
+    },
+    {
+      "question": "Which is NOT an exception to cell theory?",
+      "options": [
+        "Virus",
+        "Coenocytic fungal hypha",
+        "Bacterial cell",
+        "Prion"
+      ],
+      "answer": "C",
+      "explanation": "A bacterial cell is a normal cell. Viruses, prions, viroids and multinucleate coenocytes challenge cell theory."
+    },
+    {
+      "question": "Which ribosome subunit combination is correct for a eukaryotic cytoplasmic ribosome?",
+      "options": [
+        "50S + 30S",
+        "60S + 40S",
+        "70S + 10S",
+        "80S + 20S"
+      ],
+      "answer": "B",
+      "explanation": "80S = 60S + 40S; prokaryotic 70S = 50S + 30S."
+    },
+    {
+      "question": "Plant cells differ from animal cells in having:",
+      "options": [
+        "Mitochondria",
+        "A cellulose cell wall and plastids",
+        "Plasma membrane",
+        "Ribosomes"
+      ],
+      "answer": "B",
+      "explanation": "Wall, plastids and central vacuole are plant-specific; membrane, mitochondria and ribosomes are shared."
+    }
+  ],
+  "confusion": [
+    "Mistake: Saying prokaryotes have no DNA. Fix: They do have DNA, but it is naked circular DNA lying free in the cytoplasm as a nucleoid, not enclosed by a nuclear membrane.",
+    "Mistake: Confusing cell wall composition. Fix: Bacterial cell walls are made of peptidoglycan (murein), plant cell walls of cellulose, and fungal cell walls of chitin.",
+    "Mistake: Treating mesosomes as organelles. Fix: Mesosomes are infoldings of the plasma membrane that aid respiration and DNA replication; they are not membrane-bound organelles.",
+    "Mistake: Assuming all eukaryotic ribosomes are 80S. Fix: Cytoplasmic ribosomes are 80S, but ribosomes inside mitochondria and chloroplasts are 70S, reflecting their prokaryotic origin."
+  ],
+  "keyPoints": [
+    "Robert Hooke (1665) coined the term 'cell'; Leeuwenhoek first saw living cells; Robert Brown discovered the nucleus (1831).",
+    "Cell theory: Schleiden and Schwann (1838–39); Virchow added 'Omnis cellula e cellula' (1855).",
+    "Prokaryotic cells lack a true nucleus and membrane-bound organelles; their DNA is a naked circular nucleoid, and ribosomes are 70S.",
+    "Eukaryotic cells have a true membrane-bound nucleus, membrane-bound organelles and 80S cytoplasmic ribosomes.",
+    "Bacteria possess a three-layered cell envelope (glycocalyx, cell wall, plasma membrane), mesosomes, plasmids, pili and flagella.",
+    "Plant cells differ from animal cells by having a cellulose cell wall, plastids, a large central vacuole and plasmodesmata."
+  ],
+  "examples": [
+    "Compare a bacterial cell and a plant cell: A bacterium (prokaryote) has a peptidoglycan cell wall, no true nucleus, circular naked DNA in a nucleoid, 70S ribosomes and no membrane-bound organelles. A plant cell (eukaryote) has a cellulose cell wall, a true nucleus with chromatin, 80S ribosomes, chloroplasts, a large central vacuole, ER, Golgi bodies and mitochondria.",
+    "Identify the cell type: A cell is 2 µm long, lacks a nuclear membrane, contains a circular DNA molecule, 70S ribosomes and mesosomes. It is a prokaryotic cell (bacterium), because the absence of a nuclear envelope and membrane-bound organelles with 70S ribosomes are diagnostic features of prokaryotes.",
+    "Reason out: Why is the nucleus absent in prokaryotes but present in eukaryotes? In prokaryotes the genetic material (naked circular DNA) lies free in the cytoplasm as a nucleoid without a nuclear membrane or nucleolus; in eukaryotes the DNA is enclosed by a double nuclear membrane with a nucleolus and histone-bound chromatin, allowing compartmentalised transcription and processing.",
+    "Calculate ribosome subunits: A eukaryotic cell's cytoplasmic ribosome is 80S and is made of a large 60S and a small 40S subunit. Note that S (Svedberg unit) measures sedimentation rate, not mass, so 60 + 40 = 80 numerically but the subunits do not simply add by mass."
+  ],
+  "summary": "The cell is the smallest structural and functional unit of life — discovered by Hooke (1665), theorised by Schleiden, Schwann and Virchow, and limited in size by the surface-area-to-volume ratio. Every cell shares a membrane, cytoplasm, ribosomes and DNA, but two great designs exist: prokaryotic cells (bacteria, cyanobacteria) keep their naked circular DNA in a nucleoid, have no membrane-bound organelles, use 70S ribosomes and divide by binary fission; eukaryotic cells enclose their histone-bound chromosomes in a true nucleus, run their chemistry inside membrane-bound organelles (endosymbiotic mitochondria and chloroplasts), use 80S ribosomes and divide by mitosis and meiosis. Plant and animal eukaryotic cells differ mainly in cell wall, plastids, central vacuole and centrioles. These differences — especially 70S vs 80S ribosomes — are the molecular basis of selective antibiotic action.",
+  "universalFacts": [
+    "Robert Hooke coined the word \"cell\" in 1665 (Micrographia).",
+    "Prokaryotes appeared ~3.5 billion years ago; eukaryotes ~1.5–2 billion years ago.",
+    "70S = 50S + 30S subunits; 80S = 60S + 40S subunits.",
+    "Human body ≈ 30 trillion cells (adult estimate)."
+  ],
+  "formulas": [
+    "$\\text{Cell theory: } \\text{All living organisms} \\rightarrow \\text{cells} \\rightarrow \\text{pre-existing cells}$",
+    "$\\text{Prokaryotic ribosome} = 70S = 50S + 30S$",
+    "$\\text{Eukaryotic cytoplasmic ribosome} = 80S = 60S + 40S$",
+    "$\\text{Resolution of light microscope} \\approx 0.2\\ \\mu m;\\ \\text{electron microscope} \\approx 0.1\\text{–}0.2\\ nm$",
+    "$\\text{Size range: prokaryote } 1\\text{–}10\\ \\mu m;\\ \\text{eukaryote } 10\\text{–}100\\ \\mu m$"
+  ],
+  "specialNotes": [
+    "Cell theory exceptions is a rising favourite (asked 2024): memorise all four exception categories with one-line reasons."
+  ],
+  "importantStatements": [
+    "\"The cell is not just a unit of structure — it is the unit of function, heredity and evolution.\"",
+    "\"Eukaryotic success is the success of internal membranes.\""
+  ],
+  "importantNotes": [
+    "For \"differentiate\" questions, present a table with named bases; the 2021 paper asked for \"any three points\" — give exactly three well-labelled rows plus a fourth as safety."
+  ],
+  "importantConcepts": [
+    "**Compartmentalisation** — membranes create internal environments so incompatible reactions coexist; the defining advantage of eukaryotic organisation.",
+    "**Surface-area-to-volume limit** — the physical reason for cell size and multicellularity.",
+    "**Selective toxicity** — 70S vs 80S ribosomes let antibiotics kill bacteria without harming human cells."
+  ],
+  "importantTasks": [
+    "Label a bacterium — draw a rod-shaped cell with nucleoid DNA (no nuclear envelope), 70S ribosomes, plasma membrane, peptidoglycan wall, capsule, pili and flagellum, and annotate which structures are absent compared with a eukaryotic cell — the absence labels teach the prokaryote concept better than the presence ones.",
+    "State the cell theory postulates — write the three postulates in your own words, attribute the right scientist to each (Schleiden/Schwann — all life is cellular; Virchow — cells from cells), and add one modern exception (viruses are not cells; mitochondria are semi-autonomous) to show the theory's boundaries.",
+    "Explain selective permeability — trace one molecule each across the membrane by diffusion (O₂ straight through the bilayer), by facilitated diffusion (glucose through its transporter) and by active transport (Na⁺ against gradient via the pump), and state what feature of the bilayer decides each pathway.",
+    "Construct the prokaryote vs eukaryote contrast table — rows for nucleus, DNA form, ribosome, organelles, cell division and typical size, with one named organism in each column (E. coli vs onion cell) so every row has a concrete anchor."
+  ],
+  "mindmap": {
+    "centralConcept": "Cell: Introduction of cell, concepts of prokaryotic and eukaryotic cells",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "The cell is the smallest structural and functional unit of life — discovered by Hooke (1665), theorised by Schleiden, Schwann and Virchow, and limited in size by the surface-area-to-volume ratio. Every cell shares a membrane, cytoplasm, ribosomes and DNA, but two great designs exist: prokaryotic cells (bacteria, cyanobacteria) keep their naked circular DNA in a nucleoid, have no membrane-bound organelles, use 70S ribosomes and divide by binary fission; eukaryotic cells enclose their histone-bound chromosomes in a true nucleus, run their chemistry inside membrane-bound organelles (endosymbiotic mitochondria and chloroplasts), use 80S ribosomes and divide by mitosis and meiosis. Plant and animal eukaryotic cells differ mainly in cell wall, plastids, central vacuole and centrioles. These differences — especially 70S vs 80S ribosomes — are the molecular basis of selective antibiotic action.",
+          "**Compartmentalisation** — membranes create internal environments so incompatible reactions coexist; the defining advantage of eukaryotic organisation.",
+          "**Surface-area-to-volume limit** — the physical reason for cell size and multicellularity.",
+          "**Selective toxicity** — 70S vs 80S ribosomes let antibiotics kill bacteria without harming human cells.",
+          "Cell = smallest structural + functional unit of life; unicellular organisms do everything with one cell.",
+          "Discovery chain: Hooke (1665, dead cork, named \"cell\") → Leeuwenhoek (1674, living cells) → Brown (1831, nucleus) → Schleiden & Schwann (1838–39, theory) → Virchow (1855, cells from cells)."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Why Start Biology With the Cell?",
+          "2. Fundamental Conceptual Understanding — What a Cell Actually Is",
+          "3. Prokaryotic Cells — Life Before Organelles",
+          "4. Eukaryotic Cells — The Compartmentalised Cell",
+          "\"The cell is not just a unit of structure — it is the unit of function, heredity and evolution.\"",
+          "\"Eukaryotic success is the success of internal membranes.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "General size: prokaryote ~ 1-10 µm; eukaryote ~ 10-100 µm",
+          "Magnification = image size ÷ real size"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***Mycoplasma*** — smallest known cell (~0.1 µm), no cell wall, prokaryote.",
+          "**Ostrich egg** — largest single cell (~15–18 cm).",
+          "**Human RBC** — ~7–8 µm, biconcave, loses nucleus at maturity to maximise O₂ carriage.",
+          "***E. coli*** — rod-shaped bacterium; nucleoid + plasmids; model prokaryote of genetics."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**\"Prokaryotes have no nucleus\" vs \"no DNA\":** prokaryotes have DNA — just no nuclear envelope around it. The nucleoid is DNA + cytoplasm, not a membrane compartment.",
+          "**Viruses are NOT prokaryotes:** viruses are acellular (no membrane, no cytoplasm, no ribosomes); prokaryotes are complete living cells. This is also why viruses are exceptions to cell theory.",
+          "**70S vs 80S:** the S (Svedberg) unit measures sedimentation rate, not size — 70S ribosomes are not \"smaller than 80S by 10\"; they differ in subunit composition (50S+30S vs 60S+40S).",
+          "**Cell wall vs cell membrane:** every cell has a membrane; only some have a wall. The wall is outside the membrane, fully permeable; the membrane is the selective barrier."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"Pro-Primitive, Eu-True\" — no envelope vs envelope.",
+          "Prokaryotes have 70S ribosomes (50S + 30S), eukaryotes 80S (60S + 40S) — the S-values are sedimentation coefficients, not sizes; antibiotics like streptomycin bind only the 70S, which is why they hit bacteria and not you.",
+          "\"Hooke saw dead, Leeuwenhoek saw living\" — the discovery order.",
+          "Most-tested: prokaryote vs eukaryote differences (2021), cell theory + exceptions (2024), powerhouse question (2022).",
+          "Diagram-worthy: labelled prokaryotic cell (nucleoid, plasmid, 70S ribosomes, mesosome, pili, flagellum) and a generic eukaryotic cell."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**Short answer (2m):** Define a cell.\n\n**Answer.** The **cell is the smallest basic structural, functional and biological unit of all living organisms** — a mass of cytoplasm surrounded by a membrane, containing genetic material, capable of independent existence and reproduction. Unicellular organisms perform every life function with a single cell.",
+          "**Short answer (2m):** Name the scientists associated with the cell theory and their contributions.\n\n**Answer.** - **Robert Hooke (1665)** — first saw and **named “cells”** in dead cork (though the cell theory came later).\n- **Schleiden (1838)** — all **plants** are made of cells.\n- **Schwann (1839)** — all **animals** are made of cells.\n- **Virchow (1855)** — all cells arise **from pre-existing cells** (*Omnis cellula e cellula*)."
+        ]
+      }
+    ]
+  },
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Classify biomolecules and state one function of each class.",
+      "steps": [
+        "Carbohydrates — energy, structure (cellulose)",
+        "Lipids — storage, membranes",
+        "Proteins — enzymes, structure, transport",
+        "Nucleic acids — genetic information",
+        "Water — universal medium"
+      ],
+      "answer": "Four macromolecule classes plus water — each with a signature function."
+    },
+    {
+      "id": "2",
+      "question": "Distinguish monosaccharides, disaccharides and polysaccharides.",
+      "steps": [
+        "Mono — one sugar unit (glucose)",
+        "Di — two units joined (sucrose)",
+        "Poly — many units (starch, glycogen, cellulose)",
+        "Bond type — glycosidic"
+      ],
+      "answer": "Polymerisation level defines the carbohydrate classes."
+    }
+  ],
+  "numericals": [
+    "Test-tube drill: match five biochemical tests (Benedict, iodine, Biuret…) to the molecule they detect."
+  ],
+  "diagrams": [
+    {
+      "caption": "Cell organelles overview",
+      "imageUrl": null,
+      "searchQuery": "animal cell organelles labeled diagram"
+    },
+    {
+      "caption": "Plant cell vs Animal cell",
+      "imageUrl": null,
+      "searchQuery": "plant cell animal cell comparison diagram"
+    },
+    {
+      "caption": "Mitochondria structure",
+      "imageUrl": null,
+      "searchQuery": "mitochondria structure labeled inner outer membrane"
+    },
+    {
+      "caption": "Chloroplast structure",
+      "imageUrl": null,
+      "searchQuery": "chloroplast structure labeled thylakoid stroma"
+    },
+    {
+      "caption": "DNA double helix structure",
+      "imageUrl": null,
+      "searchQuery": "DNA double helix structure Watson Crick"
+    },
+    {
+      "caption": "Cell membrane fluid mosaic model",
+      "imageUrl": null,
+      "searchQuery": "cell membrane fluid mosaic model diagram"
+    },
+    {
+      "caption": "Mitosis stages",
+      "imageUrl": null,
+      "searchQuery": "mitosis stages prophase metaphase anaphase telophase diagram"
+    },
+    {
+      "caption": "Meiosis stages",
+      "imageUrl": null,
+      "searchQuery": "meiosis stages I II division diagram"
+    },
+    {
+      "caption": "Carbohydrate structure (glucose)",
+      "imageUrl": null,
+      "searchQuery": "glucose ring structure haworth projection diagram"
+    },
+    {
+      "caption": "Protein structure levels",
+      "imageUrl": null,
+      "searchQuery": "protein primary secondary tertiary quaternary structure diagram"
+    },
+    {
+      "caption": "Endoplasmic reticulum structure",
+      "imageUrl": null,
+      "searchQuery": "endoplasmic reticulum rough smooth structure diagram"
+    },
+    {
+      "title": "Cell: Introduction of cell, concepts of prokaryotic and eukaryotic cells — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Cell: Introduction of cell, concepts of prokaryotic and eukaryotic cells Biomolecules and Cell Biology diagram",
+      "schematic": true,
+      "nodes": [
+        "Biomolecules: Introduction and functions of carbohydrates, proteins, lipids, nucleic acids, minerals, enzymes and water",
+        "Cell: Introduction of cell, concepts of prokaryotic and eukaryotic cells",
+        "1. Topic Introduction — Why Start Biology With the Cell?",
+        "2. Fundamental Conceptual Understanding — What a Cell Actually Is",
+        "3. Prokaryotic Cells — Life Before Organelles",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Cell: Introduction of cell, concepts of prokaryotic and eukaryotic cells — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Cell: Introduction of cell, concepts of prokaryotic and eukaryotic cells labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Cell = smallest structural + functional unit of life; unicellular organisms do everything with one cell.",
+        "Discovery chain: Hooke (1665, dead cork, named \"cell\") → Leeuwenhoek (1674, living cells) → Brown (1831, nucleus) → Schleiden & Schwann (1838–39, theory) → Virchow (1855, cells from cells).",
+        "Cell theory: (1) organisms made of cells, (2) cell = structural + functional unit, (3) cells arise from pre-existing cells. Exceptions: viruses, viroids/prions, coenocytes, mitochondria/chloroplasts.",
+        "General size: prokaryote ~ 1-10 µm; eukaryote ~ 10-100 µm",
+        "Magnification = image size ÷ real size"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "biology",
+    "unitId": "biomolecules-and-cell-biology",
+    "syllabusIndex": 27,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Biomolecules: Introduction and functions of carbohydrates, proteins, lipids, nucleic acids, minerals, enzymes and water"
+    ],
+    "leadsTo": [
+      "Detail structure of eukaryotic cells: cell wall, cell membrane, mitochondria, plastids, endoplasmic reticulum, golgi bodies, lysosomes, ribosomes, nucleus, chromosomes, cilia, flagella and cell inclusions",
+      "Cell division: Concept of cell cycle, types of cell division (amitosis, mitosis and meiosis) and significances"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "biology",
+    "category": "Structure & morphology",
+    "bloomLevel": "Understand",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Biomolecules and Cell Biology",
+    "nebPriorityScore": 66,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 27,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Biology (Biomolecules and Cell Biology), \"Cell: Introduction of cell, concepts of prokaryotic and eukaryotic cells\" is a structure & morphology topic. It builds on: Biomolecules: Introduction and functions of carbohydrates, proteins, lipids, nucleic acids, minerals, enzymes and water. It prepares the learner for: Detail structure of eukaryotic cells: cell wall, cell membrane, mitochondria, plastids, endoplasmic reticulum, golgi bodies, lysosomes, ribosomes, nucleus, chromosomes, cilia, flagella and cell inclusions; Cell division: Concept of cell cycle, types of cell division (amitosis, mitosis and meiosis) and significances. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Compartmentalisation — membranes create internal environments so incompatible reactions coexist; the defining advantage of eukaryotic organisation.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Biomolecules: Introduction and functions of carbohydrates, proteins, lipids, nucleic acids, minerals, enzymes and water before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Compartmentalisation — membranes create internal environments so incompatible reactions coexist; the defining advantage of eukaryotic organisation."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Cell = smallest structural + functional unit of life; unicellular organisms do everything with one cell. · Discovery chain: Hooke (1665, dead cork, named \"cell\") → Leeuwenhoek (1674, living cells) → Brown (1831, nucleus) → Schleiden & Schwann (1838–39, theory) → Virchow (1855, cells from cells). · Cell theory: (1) organisms made of cells, (2) cell = structural + functional unit, (3) cells arise from pre-existing cells. Exceptions: viruses, viroids/prions, coenocytes, mitochondria/chloroplasts. · Cells are small because volume grows faster than surface area — diffusion would fail in a big cell."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "General size: prokaryote ~ 1-10 µm; eukaryote ~ 10-100 µm · Magnification = image size ÷ real size"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Why Start Biology With the Cell? → 2. Fundamental Conceptual Understanding — What a Cell Actually Is → 3. Prokaryotic Cells — Life Before Organelles → 4. Eukaryotic Cells — The Compartmentalised Cell"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Mycoplasma — smallest known cell (~0.1 µm), no cell wall, prokaryote. · Ostrich egg — largest single cell (~15–18 cm). · Human RBC — ~7–8 µm, biconcave, loses nucleus at maturity to maximise O₂ carriage."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Most-tested: prokaryote vs eukaryote differences (2021), cell theory + exceptions (2024), powerhouse question (2022). · Diagram-worthy: labelled prokaryotic cell (nucleoid, plasmid, 70S ribosomes, mesosome, pili, flagellum) and a generic eukaryotic cell. · \"Pro-Primitive, Eu-True\" — no envelope vs envelope."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Biomolecules: Introduction and functions of carbohydrates, proteins, lipids, nucleic acids, minerals, enzymes and water",
+      "Read the core definition: Compartmentalisation — membranes create internal environments so incompatible reactions coexist; the defining advantage of eukaryotic organi…",
+      "Study 1. Topic Introduction — Why Start Biology With the Cell?",
+      "Study 2. Fundamental Conceptual Understanding — What a Cell Actually Is",
+      "Study 3. Prokaryotic Cells — Life Before Organelles",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…",
+        "**…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Why Start Biology With the Cell?",
+        "2. Fundamental Conceptual Understanding — What a Cell Actually Is",
+        "3. Prokaryotic Cells — Life Before Organelles",
+        "4. Eukaryotic Cells — The Compartmentalised Cell"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "M…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "*…",
+        "**…",
+        "***…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…",
+        "**…",
+        "**C…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "**S…"
+      ],
+      "examFocus": [
+        "…",
+        "D…",
+        "\"P…",
+        "Pro…"
+      ]
+    },
+    "summary": "The cell is the smallest structural and functional unit of life — discovered by Hooke (1665), theorised by Schleiden, Schwann and Virchow, and limited in size by the surface-area-to-volume ratio. Every cell shares a membrane, cytoplasm, ribosomes and DNA, but two great designs exist: prokaryotic cells (bacteria, cyanobacteria) keep their naked circular DNA in a nucleoid, have no membrane-bound organelles, use 70S ribosomes and divide by binary fission; eukaryotic cells enclose their histone-bound chromosomes in a true nucleus, run their chemistry inside membrane-bound organelles (endosymbiotic mitochondria and chloroplasts), use 80S ribosomes and divide by mitosis and meiosis. Plant and animal eukaryotic cells differ mainly in cell wall, plastids, central vacuole and centrioles. These differences — especially 70S vs 80S ribosomes — are the molecular basis of selective antibiotic action."
+  },
+  "comprehension": {
+    "bloomLevel": "Understand",
+    "conceptualQuestions": [
+      "**Short answer (2m):** Define a cell.\n\n**Answer.** The **cell is the smallest basic structural, functional and biological unit of all living organisms** — a mass of cytoplasm surrounded by a membrane, containing genetic material, capable of independent existence and reproduction. Unicellular organisms perform every life function with a single cell.",
+      "**Short answer (2m):** Name the scientists associated with the cell theory and their contributions.\n\n**Answer.** - **Robert Hooke (1665)** — first saw and **named “cells”** in dead cork (though the cell theory came later).\n- **Schleiden (1838)** — all **plants** are made of cells.\n- **Schwann (1839)** — all **animals** are made of cells.\n- **Virchow (1855)** — all cells arise **from pre-existing cells** (*Omnis cellula e cellula*).",
+      "**Short answer (2m):** What are plasmids and why are they important?\n\n**Answer.** **Small, self-replicating circular DNA molecules** in prokaryotes, separate from the main chromosome. They carry **accessory genes** — antibiotic resistance, fertility factors — and, because they can be cut and re-ligated, they are the standard **vectors of genetic engineering** (e.g. insulin production in *E. coli*).",
+      "**Short answer (2m):** What is a nucleoid?\n\n**Answer.** The **irregular, non-membrane-bound region** of a prokaryotic cytoplasm where the single **circular, naked DNA chromosome** lies — no nuclear envelope separates it from the cytoplasm, which is why transcription and translation can be coupled.",
+      "**Long answer (5m):** Differentiate between prokaryotic and eukaryotic cells.\n\n**Answer.**\n\n| Basis | Prokaryotic cell | Eukaryotic cell |\n|---|---|---|\n| **Nucleus** | No nuclear envelope; **nucleoid** with naked circular DNA | True nucleus; double envelope, nucleolus, pores |\n| **Chromosomes** | Single circular DNA + plasmids, **no histones** | Multiple **linear chromosomes with histones** |\n| **Membrane-bound organelles** | **Absent** (no mitochondria, ER, Golgi, plastids) | **Present** |\n| **Ribosomes** | **70S** (50S + 30S) | **80S** (60S + 40S); 70S inside organelles |\n| **Cell wall** | **Peptidoglycan** (bacteria) | Cellulose (plants), chitin (fungi), or none (animals) |\n| **Cell division** | **Binary fission** (~20 min) | **Mitosis / meiosis** |\n| **Transcription–translation** | **Coupled** — both in cytoplasm simultaneously | Separated — transcription in nucleus, translation in cytoplasm |\n| **Size** | 0.5–5 µm | 10–100 µm |\n| **Respiration site** | Plasma membrane (mesosomes) | Mitochondria |\n| **Examples** | Bacteria, cyanobacteria | Protists, fungi, plants, animals |\n\n**Similarities (the point of continuity):** plasma membrane, cytoplasm, ribosomes, DNA as genetic material, and the **same genetic code** — all life shares one chemistry."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Cell: Introduction of cell, concepts of prokaryotic and eukaryotic cells\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Cell: Introduction of cell, concepts of prokaryotic and eukaryotic cells — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Cell = smallest structural + functional unit of life; unicellular organisms do everything with one cell.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Discovery chain: Hooke (1665, dead cork, named \"cell\") → Leeuwenhoek (1674, living cells) → Brown (1831, nucleus) → Schleiden & Schwann (1838–39, theory) → Virchow (1855, cells from cells).",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "Cell theory: (1) organisms made of cells, (2) cell = structural + functional unit, (3) cells arise from pre-existing cells. Exceptions: viruses, viroids/prions, coenocytes, mitochondria/chloroplasts.",
+          "concept"
+        ],
+        [
+          "Key point 4",
+          "Cells are small because volume grows faster than surface area — diffusion would fail in a big cell.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "General size: prokaryote ~ 1-10 µm; eukaryote ~ 10-100 µm",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Magnification = image size ÷ real size",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "\"Prokaryotes have no nucleus\" vs \"no DNA\"",
+          "prokaryotes have DNA — just no nuclear envelope around it. The nucleoid is DNA + cytoplasm, not a membrane compartment."
+        ],
+        [
+          "Viruses are NOT prokaryotes",
+          "viruses are acellular (no membrane, no cytoplasm, no ribosomes); prokaryotes are complete living cells. This is also why viruses are exceptions to cell theory."
+        ],
+        [
+          "70S vs 80S",
+          "the S (Svedberg) unit measures sedimentation rate, not size — 70S ribosomes are not \"smaller than 80S by 10\"; they differ in subunit composition (50S+30S vs 60S+40S)."
+        ],
+        [
+          "Cell wall vs cell membrane",
+          "every cell has a membrane; only some have a wall. The wall is outside the membrane, fully permeable; the membrane is the selective barrier."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "General size: prokaryote ~ 1-10 µm; eukaryote ~ 10-100 µm",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Magnification = image size ÷ real size",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "\"Pro-Primitive, Eu-True\" — no envelope vs envelope.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Prokaryotes have 70S ribosomes (50S + 30S), eukaryotes 80S (60S + 40S) — the S-values are sedimentation coefficients, not sizes; antibiotics like streptomycin bind only the 70S, which is why they hit bacteria and not you…",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "\"Hooke saw dead, Leeuwenhoek saw living\" — the discovery order.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Who first observed and named 'cells'?",
+          "B",
+          "Hooke (1665) saw dead cork cell walls in his microscope and named the boxes 'cells'. Leeuwenhoek first saw living cells; Brown discovered the nucleus."
+        ],
+        [
+          "Q2",
+          "'Omnis cellula e cellula' was stated by:",
+          "B",
+          "Virchow (1855) added the third tenet of cell theory — all cells arise from pre-existing cells."
+        ],
+        [
+          "Q3",
+          "Which is present in a prokaryotic cell?",
+          "B",
+          "Prokaryotes have 70S ribosomes free in the cytoplasm; they lack the nuclear envelope, mitochondria and histones."
+        ],
+        [
+          "Q4",
+          "The bacterial cell wall is made of:",
+          "C",
+          "Bacterial walls are peptidoglycan (murin). Cellulose is plant, chitin is fungal/arthropod."
+        ],
+        [
+          "Q5",
+          "Which structure is absent in prokaryotes but present in eukaryotes?",
+          "D",
+          "ER is a membrane-bound organelle — absent in prokaryotes. Membrane, ribosomes and DNA are universal."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Cell: Introduction of cell, concepts of prokaryotic and eukaryotic cells — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Cell: Introduction of cell, concepts of prokaryotic and eukaryotic cells Biomolecules and Cell Biology diagram",
+      "schematic": true,
+      "nodes": [
+        "Biomolecules: Introduction and functions of carbohydrates, proteins, lipids, nucleic acids, minerals, enzymes and water",
+        "Cell: Introduction of cell, concepts of prokaryotic and eukaryotic cells",
+        "1. Topic Introduction — Why Start Biology With the Cell?",
+        "2. Fundamental Conceptual Understanding — What a Cell Actually Is",
+        "3. Prokaryotic Cells — Life Before Organelles",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Cell: Introduction of cell, concepts of prokaryotic and eukaryotic cells — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Cell: Introduction of cell, concepts of prokaryotic and eukaryotic cells labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Cell = smallest structural + functional unit of life; unicellular organisms do everything with one cell.",
+        "Discovery chain: Hooke (1665, dead cork, named \"cell\") → Leeuwenhoek (1674, living cells) → Brown (1831, nucleus) → Schleiden & Schwann (1838–39, theory) → Virchow (1855, cells from cells).",
+        "Cell theory: (1) organisms made of cells, (2) cell = structural + functional unit, (3) cells arise from pre-existing cells. Exceptions: viruses, viroids/prions, coenocytes, mitochondria/chloroplasts.",
+        "General size: prokaryote ~ 1-10 µm; eukaryote ~ 10-100 µm",
+        "Magnification = image size ÷ real size"
+      ],
+      "source": "hd-enrichment"
+    }
+  ]
+}

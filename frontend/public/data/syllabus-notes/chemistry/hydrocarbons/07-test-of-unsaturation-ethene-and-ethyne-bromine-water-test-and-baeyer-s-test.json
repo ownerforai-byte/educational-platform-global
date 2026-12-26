@@ -1,0 +1,571 @@
+{
+  "title": "Test of unsaturation (ethene and ethyne): bromine water t…",
+  "unitSlug": "hydrocarbons",
+  "topicSlug": "test-of-unsaturation-ethene-and-ethyne-bromine-water-test-and-baeyer-s-test",
+  "topicTitle": "Test of unsaturation (ethene and ethyne): bromine water test and Baeyer's test",
+  "relevance": 100,
+  "source": "generated",
+  "generatedAt": "2026-09-10T13:48:26.104Z",
+  "notes": [
+    "## 1. Topic Introduction — Two Drops That Tell the Truth\n\nUnsaturation announces itself in colour: **bromine water** decolourises (addition across π), and **Baeyer's reagent** — cold, dilute, alkaline KMnO₄ — loses its purple and deposits a brown solid (**Baeyer's test**). Ethene and ethyne pass both; ethane fails both.",
+    "## 2. Fundamental Concepts\n\n### 2.1 Bromine water test\n\n- **CH₂=CH₂ + Br₂ (aq) → BrCH₂CH₂Br** (1,2-dibromoethane) — the **red-brown/orange colour of Br₂ disappears instantly** at room temperature, without catalyst.\n- Ethyne: **HC≡CH + 2Br₂ → CHBr₂CHBr₂** (1,1,2,2-tetrabromoethane) — colour goes, twice over.\n- Alkanes: no decolourisation in the dark/cold (substitution needs UV) — the negative control.\n\n### 2.2 Baeyer's test\n\n- **Cold, dilute, alkaline KMnO₄** (Baeyer's reagent) adds **two OH groups** across C=C: **3CH₂=CH₂ + 2KMnO₄ + 4H₂O → 3CH₂(OH)CH₂(OH) + 2MnO₂↓ + 2KOH**.\n- **Purple → brown MnO₂ precipitate** = unsaturation; the product of ethene is **ethane-1,2-diol (glycol)**.\n- Ethyne oxidises further (to oxalic acid ultimately) but still kills the purple.\n\n### 2.3 The decision logic\n\n- Decolourised Br₂ water (no UV) OR discharged KMnO₄ (cold) → π bond present. Both negative → saturated.",
+    "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Example |\n|---|---|---|\n| **Bromine water test** | Instant decolourisation of Br₂(aq) by addition across π bonds | ethene → 1,2-dibromoethane |\n| **Baeyer's reagent** | Cold, dilute, alkaline KMnO₄ oxidising π bonds to diols | ethene → glycol + MnO₂ |\n| **Syn dihydroxylation** | Cis addition of two OH groups across the double bond | ethene → ethane-1,2-diol |",
+    "## 4. Detailed Explanation\n\n### 4.1 Why the tests work\n\n- π electrons are exposed and nucleophilic; Br₂ polarises and adds; KMnO₄ (Mn⁷⁺) is reduced to Mn⁴⁺ (brown MnO₂) while the alkene is oxidised. Saturated σ-frameworks can neither add nor reduce under these mild conditions.\n\n### 4.2 Conditions are the message\n\n- **Cold and dilute** keeps KMnO₄ from over-oxidising and cleaving the bond (hot/concentrated would cut the C=C to acids/CO₂). **No UV** for the bromine test keeps alkanes honest (they'd substitute in sunlight).\n\n### 4.3 Reading the results\n\n- Both tests are **decolourisation tests**: the eye is the instrument. Ethene and ethyne: instant discharge. Ethane: colour persists. Terminal vs internal alkynes: both positive — these tests detect unsaturation, not acidity.",
+    "## 5. Comparison Tables\n\n**The two unsaturation tests**\n\n| Basis | Bromine water | Baeyer's test |\n|---|---|---|\n| reagent | Br₂(aq) | cold dilute alk. KMnO₄ |\n| type | addition | oxidation (dihydroxylation) |\n| visible change | red-brown → colourless | purple → brown MnO₂↓ |\n| ethene product | 1,2-dibromoethane | ethane-1,2-diol |\n| ethane result | no change (dark) | no change |",
+    "## 6. Common Confusions\n\n**Dark condition matters for Br₂:** alkanes substitute in UV light — the test is only valid without light.",
+    "**Brown ≠ purple:** MnO₂ (brown solid) is the positive sign; faded purple without precipitate is ambiguous — look for the MnO₂.",
+    "**Both tests say \"unsaturated\":** neither distinguishes C=C from C≡C alone — pair them with the ammoniacal tests for the full picture.",
+    "## 7. Exam Application\n\n**NEB 2024 (verified PYQ): How will you distinguish ethane, ethene and ethyne using bromine water? (2m)** — Add each gas to **bromine water** (red-brown). **Ethene**: the colour is **instantly discharged** — addition gives **1,2-dibromoethane**: CH₂=CH₂ + Br₂ → BrCH₂–CH₂Br. **Ethyne**: the colour is also **discharged** (addition of **two** Br₂): HC≡CH + 2Br₂ → CHBr₂–CHBr₂ (1,1,2,2-tetrabromoethane). **Ethane**: **no decolourisation** in the dark — saturated alkanes do not add to bromine water (they would substitute only in UV light). Ethene and ethyne both decolourise; to separate those two, use the **ammoniacal AgNO₃ test** (ethyne gives white Ag₂C₂, ethene nothing).",
+    "**NEB-style (2m): Describe Baeyer's test for ethene with equation.** — Shake ethene with **cold, dilute, alkaline KMnO₄ (Baeyer's reagent)**: the **purple colour disappears and a brown precipitate of MnO₂ forms**, while the alkene is converted to a **diol**: **3CH₂=CH₂ + 2KMnO₄ + 4H₂O → 3CH₂(OH)–CH₂(OH) + 2MnO₂↓ + 2KOH** — ethene becomes **ethane-1,2-diol (glycol)**. A saturated hydrocarbon leaves the reagent unchanged.",
+    "**NEB-style (2m): Why must the bromine water test be done away with sunlight?** — In **UV light, alkanes undergo free-radical substitution** with bromine (slowly decolourising it), which would give a **false positive** for ethane. The test's discriminating power rests on **addition (instant, dark, cold)** versus **substitution (UV only)** — so the bromine water test is performed **in the dark and in the cold**, where only π bonds can consume the bromine.",
+    "```svg Baeyer's test — KMnO4 decolorizes with unsaturation\n<svg viewBox=\"0 0 640 240\" font-family=\"Segoe UI\" font-size=\"14\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"240\" fill=\"#ffffff\"/><g font-size=\"14\" fill=\"#111827\"><text x=\"60\" y=\"70\">ethene/ethyne + cold dilute KMnO&#8324;:</text><text x=\"60\" y=\"105\">purple &#8594; colorless (decolorizes), brown MnO&#8322; forms</text><text x=\"60\" y=\"135\">ethane: no decolorization (saturated)</text></g><text x=\"320\" y=\"200\" text-anchor=\"middle\" fill=\"#6b7280\" font-size=\"13\">Baeyer's test distinguishes unsaturated from saturated hydrocarbons</text></svg>\n```",
+    "## Hydrocarbons",
+    "Hydrocarbons contain only C and H: alkanes (single bonds, substitution, sp3), alkenes (double bond, addition, sp2, geometric isomerism), alkynes (triple bond, sp), and aromatic rings. Alkanes are saturated and unreactive except with halogens under UV; alkenes decolourise bromine water (test); alkynes add twice. Crude oil refines into fractions by boiling point, and combustion of hydrocarbons releases CO2 and water - the greenhouse-gas link.",
+    "### Diagram: Test of unsaturation ethene and ethyne bromine - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Test of unsaturation ethene and ethyne bromine - figure 2 reaction scheme\">\n<rect x=\"70\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reactant</text>\n  <rect x=\"250\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">conditions</text>\n  <rect x=\"430\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">product</text>\n  <polyline points=\"210,120 230,120 230,120 244,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,120 236,115 236,125\" fill=\"#4a5568\"/>\n  <polyline points=\"390,120 410,120 410,120 424,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,120 416,115 416,125\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Test of unsaturation ethene and ethyne bromine - figure 2</text>\n</svg>\n```",
+    "### Diagram: Test of unsaturation ethene and ethyne bromine - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Test of unsaturation ethene and ethyne bromine - figure 3 comparison table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observation</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reason</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">colour</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">changes</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">ions</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">gas/solid</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">bonds</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">released</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">exothermic</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Test of unsaturation ethene and ethyne bromine - figure 3</text>\n</svg>\n```",
+    "### Diagram: Test of unsaturation ethene and ethyne bromine - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Test of unsaturation ethene and ethyne bromine - figure 4 structure layers\">\n<rect x=\"140\" y=\"60\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"84\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">shell - outer</text>\n  <rect x=\"140\" y=\"102\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"126\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">subshell - s, p, d</text>\n  <rect x=\"140\" y=\"144\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"168\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">orbital - 2 electrons</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Test of unsaturation ethene and ethyne bromine - figure 4</text>\n</svg>\n```",
+    "### Diagram: Test of unsaturation ethene and ethyne bromine - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Test of unsaturation ethene and ethyne bromine - figure 5 composition\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 242.9,222.8 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"247.1\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">40%</text>\n  <path d=\"M190,150 L242.9,222.8 A90,90 0 0 1 104.4,177.8 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"207.1\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,177.8 A90,90 0 0 1 137.1,77.2 Z\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"132.9\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <path d=\"M190,150 L137.1,77.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"92.9\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">10%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element A</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element B</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element C</text>\n  <rect x=\"330\" y=\"170\" width=\"14\" height=\"14\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"182\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">other</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Test of unsaturation ethene and ethyne bromine - figure 5</text>\n</svg>\n```"
+  ],
+  "confusion": [
+    "❌ Bromine water test distinguishes ethene from ethyne. ✅ Both decolourise it; only the ammoniacal AgNO₃/Cu₂Cl₂ acetylide test separates them (white/red ppt for terminal alkynes).",
+    "❌ Baeyer's reagent is hot concentrated KMnO₄. ✅ It is cold, dilute, alkaline KMnO₄ — hot acid permanganate over-oxidises and cleaves the double bond instead.",
+    "❌ A positive bromine test proves the compound is an alkene. ✅ Phenol, aldehydes and other reducing compounds also decolourise bromine water — confirm with Baeyer's test."
+  ],
+  "bounds": [],
+  "practice": [
+    "Distinguish ethane, ethene and ethyne with bromine water, and finish the separation with one more test.",
+    "Write Baeyer's test equation for ethene and name the organic product.",
+    "State the conditions that keep both tests honest and why."
+  ],
+  "universalFacts": [
+    "Bromine water was the Victorian chemist's pocket test: a brown loss in one shake meant a double bond long before NMR existed."
+  ],
+  "examples": [
+    "***The negative control*** — ethane's refusal to decolourise bromine water in the dark is as informative as ethene's instant surrender: absence is evidence."
+  ],
+  "practiceQuestions": [
+    "**NEB 2024 (verified PYQ): How will you distinguish ethane, ethene and ethyne using bromine water? (2m)** — Bubble each gas through **bromine water** (red-brown) **in the dark and cold**. **Ethene:** the colour is **instantly discharged** by **addition** across the double bond: **CH₂=CH₂ + Br₂ → BrCH₂–CH₂Br** (1,2-dibromoethane). **Ethyne:** the colour is also **discharged**, consuming **two** equivalents of bromine across the triple bond: **HC≡CH + 2Br₂ → CHBr₂–CHBr₂** (1,1,2,2-tetrabromoethane). **Ethane:** **no decolourisation** — a saturated alkane cannot add to bromine and will substitute only under UV light (hence the dark condition). So ethene and ethyne both decolourise bromine water while ethane does not; to separate ethene from ethyne, follow with the **ammoniacal silver nitrate test** — ethyne alone gives the **white Ag₂C₂ precipitate**.",
+    "**NEB-style (2m): Describe Baeyer's test for ethene with equation.** — Shake ethene with **cold, dilute, alkaline potassium permanganate** — **Baeyer's reagent**. The **purple permanganate is decolourised** and a **brown precipitate of MnO₂** appears, while the double bond is converted into two hydroxyl groups (**syn dihydroxylation**): **3CH₂=CH₂ + 2KMnO₄ + 4H₂O → 3CH₂(OH)–CH₂(OH) + 2MnO₂↓ + 2KOH**. The organic product is **ethane-1,2-diol (glycol)**. Any unsaturated hydrocarbon gives this purple-to-brown change; saturated hydrocarbons leave the reagent untouched. The conditions matter — **hot or concentrated** KMnO₄ would cleave the double bond to acids instead of stopping at the diol.",
+    "**NEB-style (2m): Why must the bromine water test be performed away from sunlight?** — Because **ultraviolet light initiates free-radical substitution** of bromine onto **alkanes**: ethane in sunlight would slowly consume Br₂ and fade the colour, producing a **false positive** for unsaturation. The test distinguishes π bonds from σ bonds only through the contrast between **instant addition** (alkenes/alkynes, dark, cold) and **UV-dependent substitution** (alkanes). Performed **in the dark**, bromine water responds exclusively to unsaturation, and the negative control — ethane keeping its colour — becomes trustworthy."
+  ],
+  "keyPoints": [
+    "Bromine water test: CH2=CH2 + Br2(aq) -> BrCH2CH2Br (instant decolourisation, dark, cold); HCCH + 2Br2 -> CHBr2CHBr2 (tetrabromoethane); ethane no change in dark (UV would substitute - false positive risk). Baeyer's test: cold dilute alkaline KMnO4; 3CH2=CH2 + 2KMnO4 + 4H2O -> 3CH2OH-CH2OH (ethane-1,2-diol, glycol) + 2MnO2 brown ppt + 2KOH; purple -> brown = unsaturated; hot/conc KMnO4 would cleave to acids - keep it cold and dilute. Both tests detect unsaturation generally; ammoniacal tests separate terminal alkyne from alkene."
+  ],
+  "summary": "Two colour tests expose unsaturation. **Bromine water**: ethene discharges the red-brown instantly — **CH₂=CH₂ + Br₂ → BrCH₂CH₂Br**; ethyne consumes **two** Br₂ — **CHBr₂CHBr₂**; ethane does nothing **in the dark** (UV would substitute, so darkness keeps the test honest). **Baeyer's test**: cold, dilute, alkaline **KMnO₄** is decolourised with **brown MnO₂** depositing while the π bond gains two OH groups — **ethene → ethane-1,2-diol**; keep it cold and dilute or the bond cleaves instead. Both tests certify \"unsaturated\" but cannot by themselves split ethene from ethyne — that final call belongs to the **ammoniacal AgNO₃** test, where only ethyne's acidic ≡C–H gives the white precipitate.",
+  "mcqs": [
+    {
+      "question": "Which of the following is a distinct sub-topic under \"Test of unsaturation (ethene and ethyne): bromine water t…\"?",
+      "options": [
+        "Test of unsaturation",
+        "Ethene",
+        "Unrelated topic",
+        "None of the above"
+      ],
+      "answer": "A",
+      "explanation": "Test of unsaturation is listed among the official sub-ideas of Test of unsaturation (ethene and ethyne): bromine water t…; the others are not part of this topic."
+    },
+    {
+      "question": "A common examiner point on \"Test of unsaturation (ethene and ethyne): bromine water t…\" is that a statement is only valid when its condition of applicability is met. Is that TRUE or FALSE?",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": "True",
+      "explanation": "Every NEB rule has a scope (e.g. a specific range, temperature, or sign convention); stating the condition earns full marks."
+    }
+  ],
+  "examShortTricks": [
+    "Br2 water: alkene 1 eq, alkyne 2 eq, alkane nil (dark). Baeyer: purple → brown MnO2 + diol. Cold + dilute = diol; hot + conc = cleavage. Ethyne vs ethene: ammoniacal AgNO3."
+  ],
+  "enrichedContent": {
+    "notes": [
+      "## 1. Topic Introduction — Two Drops That Tell the Truth\n\nUnsaturation announces itself in colour: **bromine water** decolourises (addition across π), and **Baeyer's reagent** — cold, dilute, alkaline KMnO₄ — loses its purple and deposits a brown solid (**Baeyer's test**). Ethene and ethyne pass both; ethane fails both.",
+      "## 2. Fundamental Concepts\n\n### 2.1 Bromine water test\n\n- **CH₂=CH₂ + Br₂ (aq) → BrCH₂CH₂Br** (1,2-dibromoethane) — the **red-brown/orange colour of Br₂ disappears instantly** at room temperature, without catalyst.\n- Ethyne: **HC≡CH + 2Br₂ → CHBr₂CHBr₂** (1,1,2,2-tetrabromoethane) — colour goes, twice over.\n- Alkanes: no decolourisation in the dark/cold (substitution needs UV) — the negative control.\n\n### 2.2 Baeyer's test\n\n- **Cold, dilute, alkaline KMnO₄** (Baeyer's reagent) adds **two OH groups** across C=C: **3CH₂=CH₂ + 2KMnO₄ + 4H₂O → 3CH₂(OH)CH₂(OH) + 2MnO₂↓ + 2KOH**.\n- **Purple → brown MnO₂ precipitate** = unsaturation; the product of ethene is **ethane-1,2-diol (glycol)**.\n- Ethyne oxidises further (to oxalic acid ultimately) but still kills the purple.\n\n### 2.3 The decision logic\n\n- Decolourised Br₂ water (no UV) OR discharged KMnO₄ (cold) → π bond present. Both negative → saturated.",
+      "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Example |\n|---|---|---|\n| **Bromine water test** | Instant decolourisation of Br₂(aq) by addition across π bonds | ethene → 1,2-dibromoethane |\n| **Baeyer's reagent** | Cold, dilute, alkaline KMnO₄ oxidising π bonds to diols | ethene → glycol + MnO₂ |\n| **Syn dihydroxylation** | Cis addition of two OH groups across the double bond | ethene → ethane-1,2-diol |",
+      "## 4. Detailed Explanation\n\n### 4.1 Why the tests work\n\n- π electrons are exposed and nucleophilic; Br₂ polarises and adds; KMnO₄ (Mn⁷⁺) is reduced to Mn⁴⁺ (brown MnO₂) while the alkene is oxidised. Saturated σ-frameworks can neither add nor reduce under these mild conditions.\n\n### 4.2 Conditions are the message\n\n- **Cold and dilute** keeps KMnO₄ from over-oxidising and cleaving the bond (hot/concentrated would cut the C=C to acids/CO₂). **No UV** for the bromine test keeps alkanes honest (they'd substitute in sunlight).\n\n### 4.3 Reading the results\n\n- Both tests are **decolourisation tests**: the eye is the instrument. Ethene and ethyne: instant discharge. Ethane: colour persists. Terminal vs internal alkynes: both positive — these tests detect unsaturation, not acidity.",
+      "## 5. Comparison Tables\n\n**The two unsaturation tests**\n\n| Basis | Bromine water | Baeyer's test |\n|---|---|---|\n| reagent | Br₂(aq) | cold dilute alk. KMnO₄ |\n| type | addition | oxidation (dihydroxylation) |\n| visible change | red-brown → colourless | purple → brown MnO₂↓ |\n| ethene product | 1,2-dibromoethane | ethane-1,2-diol |\n| ethane result | no change (dark) | no change |",
+      "## 6. Common Confusions\n\n**Dark condition matters for Br₂:** alkanes substitute in UV light — the test is only valid without light.",
+      "**Brown ≠ purple:** MnO₂ (brown solid) is the positive sign; faded purple without precipitate is ambiguous — look for the MnO₂.",
+      "**Both tests say \"unsaturated\":** neither distinguishes C=C from C≡C alone — pair them with the ammoniacal tests for the full picture.",
+      "## 7. Exam Application\n\n**NEB 2024 (verified PYQ): How will you distinguish ethane, ethene and ethyne using bromine water? (2m)** — Add each gas to **bromine water** (red-brown). **Ethene**: the colour is **instantly discharged** — addition gives **1,2-dibromoethane**: CH₂=CH₂ + Br₂ → BrCH₂–CH₂Br. **Ethyne**: the colour is also **discharged** (addition of **two** Br₂): HC≡CH + 2Br₂ → CHBr₂–CHBr₂ (1,1,2,2-tetrabromoethane). **Ethane**: **no decolourisation** in the dark — saturated alkanes do not add to bromine water (they would substitute only in UV light). Ethene and ethyne both decolourise; to separate those two, use the **ammoniacal AgNO₃ test** (ethyne gives white Ag₂C₂, ethene nothing).",
+      "**NEB-style (2m): Describe Baeyer's test for ethene with equation.** — Shake ethene with **cold, dilute, alkaline KMnO₄ (Baeyer's reagent)**: the **purple colour disappears and a brown precipitate of MnO₂ forms**, while the alkene is converted to a **diol**: **3CH₂=CH₂ + 2KMnO₄ + 4H₂O → 3CH₂(OH)–CH₂(OH) + 2MnO₂↓ + 2KOH** — ethene becomes **ethane-1,2-diol (glycol)**. A saturated hydrocarbon leaves the reagent unchanged.",
+      "**NEB-style (2m): Why must the bromine water test be done away with sunlight?** — In **UV light, alkanes undergo free-radical substitution** with bromine (slowly decolourising it), which would give a **false positive** for ethane. The test's discriminating power rests on **addition (instant, dark, cold)** versus **substitution (UV only)** — so the bromine water test is performed **in the dark and in the cold**, where only π bonds can consume the bromine.",
+      "```svg Baeyer's test — KMnO4 decolorizes with unsaturation\n<svg viewBox=\"0 0 640 240\" font-family=\"Segoe UI\" font-size=\"14\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"240\" fill=\"#ffffff\"/><g font-size=\"14\" fill=\"#111827\"><text x=\"60\" y=\"70\">ethene/ethyne + cold dilute KMnO&#8324;:</text><text x=\"60\" y=\"105\">purple &#8594; colorless (decolorizes), brown MnO&#8322; forms</text><text x=\"60\" y=\"135\">ethane: no decolorization (saturated)</text></g><text x=\"320\" y=\"200\" text-anchor=\"middle\" fill=\"#6b7280\" font-size=\"13\">Baeyer's test distinguishes unsaturated from saturated hydrocarbons</text></svg>\n```"
+    ],
+    "keyPoints": [
+      "Bromine water test: CH2=CH2 + Br2(aq) -> BrCH2CH2Br (instant decolourisation, dark, cold); HCCH + 2Br2 -> CHBr2CHBr2 (tetrabromoethane); ethane no change in dark (UV would substitute - false positive risk). Baeyer's test: cold dilute alkaline KMnO4; 3CH2=CH2 + 2KMnO4 + 4H2O -> 3CH2OH-CH2OH (ethane-1,2-diol, glycol) + 2MnO2 brown ppt + 2KOH; purple -> brown = unsaturated; hot/conc KMnO4 would cleave to acids - keep it cold and dilute. Both tests detect unsaturation generally; ammoniacal tests separate terminal alkyne from alkene."
+    ],
+    "importantConcepts": [
+      "Two drops, one verdict: bromine tests addition, permanganate tests oxidisability — a π bond fails both; a σ-only skeleton passes both untouched."
+    ],
+    "examples": [
+      "***The negative control*** — ethane's refusal to decolourise bromine water in the dark is as informative as ethene's instant surrender: absence is evidence."
+    ],
+    "universalFacts": [
+      "Bromine water was the Victorian chemist's pocket test: a brown loss in one shake meant a double bond long before NMR existed."
+    ],
+    "importantStatements": [
+      "\"Unsaturated hydrocarbons instantly decolourise bromine water (addition) and cold alkaline KMnO4 (Baeyer's test, brown MnO2); saturated hydrocarbons do neither in the dark.\""
+    ],
+    "importantNotes": [
+      "Verified PYQ: NEB 2024 — distinguishing ethane, ethene, ethyne with bromine water (assigned to this row)."
+    ],
+    "examShortTricks": [
+      "Br2 water: alkene 1 eq, alkyne 2 eq, alkane nil (dark). Baeyer: purple → brown MnO2 + diol. Cold + dilute = diol; hot + conc = cleavage. Ethyne vs ethene: ammoniacal AgNO3."
+    ],
+    "examNotes": [
+      "In the NEB 2024 answer, give all three behaviours plus the ethyne-vs-ethene tie-breaker (ammoniacal AgNO3) — that extra sentence secures full marks."
+    ],
+    "formulas": [
+      "- CH₂=CH₂ + Br₂ → BrCH₂–CH₂Br\n- HC≡CH + 2Br₂ → CHBr₂–CHBr₂\n- 3CH₂=CH₂ + 2KMnO₄ + 4H₂O → 3CH₂(OH)CH₂(OH) + 2MnO₂↓ + 2KOH"
+    ],
+    "practice": [
+      "Distinguish ethane, ethene and ethyne with bromine water, and finish the separation with one more test.",
+      "Write Baeyer's test equation for ethene and name the organic product.",
+      "State the conditions that keep both tests honest and why."
+    ],
+    "practiceQuestions": [
+      "**NEB 2024 (verified PYQ): How will you distinguish ethane, ethene and ethyne using bromine water? (2m)** — Bubble each gas through **bromine water** (red-brown) **in the dark and cold**. **Ethene:** the colour is **instantly discharged** by **addition** across the double bond: **CH₂=CH₂ + Br₂ → BrCH₂–CH₂Br** (1,2-dibromoethane). **Ethyne:** the colour is also **discharged**, consuming **two** equivalents of bromine across the triple bond: **HC≡CH + 2Br₂ → CHBr₂–CHBr₂** (1,1,2,2-tetrabromoethane). **Ethane:** **no decolourisation** — a saturated alkane cannot add to bromine and will substitute only under UV light (hence the dark condition). So ethene and ethyne both decolourise bromine water while ethane does not; to separate ethene from ethyne, follow with the **ammoniacal silver nitrate test** — ethyne alone gives the **white Ag₂C₂ precipitate**.",
+      "**NEB-style (2m): Describe Baeyer's test for ethene with equation.** — Shake ethene with **cold, dilute, alkaline potassium permanganate** — **Baeyer's reagent**. The **purple permanganate is decolourised** and a **brown precipitate of MnO₂** appears, while the double bond is converted into two hydroxyl groups (**syn dihydroxylation**): **3CH₂=CH₂ + 2KMnO₄ + 4H₂O → 3CH₂(OH)–CH₂(OH) + 2MnO₂↓ + 2KOH**. The organic product is **ethane-1,2-diol (glycol)**. Any unsaturated hydrocarbon gives this purple-to-brown change; saturated hydrocarbons leave the reagent untouched. The conditions matter — **hot or concentrated** KMnO₄ would cleave the double bond to acids instead of stopping at the diol.",
+      "**NEB-style (2m): Why must the bromine water test be performed away from sunlight?** — Because **ultraviolet light initiates free-radical substitution** of bromine onto **alkanes**: ethane in sunlight would slowly consume Br₂ and fade the colour, producing a **false positive** for unsaturation. The test distinguishes π bonds from σ bonds only through the contrast between **instant addition** (alkenes/alkynes, dark, cold) and **UV-dependent substitution** (alkanes). Performed **in the dark**, bromine water responds exclusively to unsaturation, and the negative control — ethane keeping its colour — becomes trustworthy."
+    ]
+  },
+  "importantConcepts": [
+    "Two drops, one verdict: bromine tests addition, permanganate tests oxidisability — a π bond fails both; a σ-only skeleton passes both untouched."
+  ],
+  "importantStatements": [
+    "\"Unsaturated hydrocarbons instantly decolourise bromine water (addition) and cold alkaline KMnO4 (Baeyer's test, brown MnO2); saturated hydrocarbons do neither in the dark.\""
+  ],
+  "importantNotes": [
+    "Verified PYQ: NEB 2024 — distinguishing ethane, ethene, ethyne with bromine water (assigned to this row)."
+  ],
+  "examNotes": [
+    "In the NEB 2024 answer, give all three behaviours plus the ethyne-vs-ethene tie-breaker (ammoniacal AgNO3) — that extra sentence secures full marks."
+  ],
+  "formulas": [
+    "- CH₂=CH₂ + Br₂ → BrCH₂–CH₂Br\n- HC≡CH + 2Br₂ → CHBr₂–CHBr₂\n- 3CH₂=CH₂ + 2KMnO₄ + 4H₂O → 3CH₂(OH)CH₂(OH) + 2MnO₂↓ + 2KOH"
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Explain tests of unsaturation.",
+      "steps": [
+        "Bromine water test: decolourisation without HBr fumes = unsaturation",
+        "Baeyer's test: alkaline KMnO₄ decolourised, brown MnO₂ forms",
+        "Both test the reactive π bond"
+      ],
+      "answer": "Bromine water and Baeyer's permanganate both detect the π bond."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "Baeyer's reagent is:",
+      "options": [
+        "Bromine water",
+        "Alkaline KMnO₄",
+        "AgNO₃",
+        "FeCl₃"
+      ],
+      "answer": "B",
+      "explanation": "Cold dilute permanganate."
+    },
+    {
+      "question": "Benzene ___ bromine water.",
+      "options": [
+        "Decolourises",
+        "Does not decolourise",
+        "Oxidises",
+        "Dissolves"
+      ],
+      "answer": "B",
+      "explanation": "Aromatic stability."
+    }
+  ],
+  "specialNotes": [
+    "Benzene decolourises neither test — unsaturation tests separate alkenes/alkynes from aromatics."
+  ],
+  "importantTasks": [
+    "Write both test equations with ethene."
+  ],
+  "numericals": [
+    "Problem: A hydrocarbon decolourises bromine water but not Baeyer's reagent — comment on its identity."
+  ],
+  "diagrams": [
+    {
+      "title": "Test of unsaturation (ethene and ethyne): bromine water test and Baeyer's test — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Test of unsaturation (ethene and ethyne): bromine water test and Baeyer's test Hydrocarbons diagram",
+      "schematic": true,
+      "nodes": [
+        "Chemical properties of alkynes: addition reaction with H2, HX, H2O; acidic nature (action with sodium, ammoniacal AgNO3 and ammoniacal Cu2Cl2)",
+        "Test of unsaturation (ethene and ethyne): bromine water test and Baeyer's test",
+        "1. Topic Introduction — Two Drops That Tell the Truth",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Test of unsaturation (ethene and ethyne): bromine water test and Baeyer's test — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Test of unsaturation (ethene and ethyne): bromine water test and Baeyer's test labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Bromine water test: CH2=CH2 + Br2(aq) -> BrCH2CH2Br (instant decolourisation, dark, cold); HCCH + 2Br2 -> CHBr2CHBr2 (tetrabromoethane); ethane no change in dark (UV would substitute - false positive risk). Baeyer's test: cold dilute alkaline KMnO4; 3CH2=CH2 + 2KMnO4 + 4H2O -> 3CH2OH-CH2OH (ethane-1,2-diol, glycol) + 2MnO2 brown ppt + 2KOH; purple -> brown = unsaturated; hot/conc KMnO4 would cleave to acids - keep it cold and dilute. Both tests detect unsaturation generally; ammoniacal tests separate terminal alkyne from alkene.",
+        "- CH₂=CH₂ + Br₂ → BrCH₂–CH₂Br\n- HC≡CH + 2Br₂ → CHBr₂–CHBr₂\n- 3CH₂=CH₂ + 2KMnO₄ + 4H₂O → 3CH₂(OH)CH₂(OH) + 2MnO₂↓ + 2KOH"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "hydrocarbons",
+    "syllabusIndex": 64,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Chemical properties of alkenes: addition reaction with HX (Markovnikov's addition and peroxide effect), H2O, O3, H2SO4 only",
+      "Alkynes: preparation from carbon and hydrogen, 1,2-dibromoethane, chloroform/iodoform only",
+      "Chemical properties of alkynes: addition reaction with H2, HX, H2O; acidic nature (action with sodium, ammoniacal AgNO3 and ammoniacal Cu2Cl2)"
+    ],
+    "leadsTo": [
+      "Comparative studies of physical properties of alkane, alkene and alkyne",
+      "Kolbe's electrolysis methods for the preparation of alkanes, alkenes and alkynes"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Hydrocarbons",
+    "nebPriorityScore": 66,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 64,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (Hydrocarbons), \"Test of unsaturation (ethene and ethyne): bromine water test and Baeyer's test\" is a quantitative concept topic. It builds on: Alkynes: preparation from carbon and hydrogen, 1,2-dibromoethane, chloroform/iodoform only; Chemical properties of alkynes: addition reaction with H2, HX, H2O; acidic nature (action with sodium, ammoniacal AgNO3 and ammoniacal Cu2Cl2). It prepares the learner for: Comparative studies of physical properties of alkane, alkene and alkyne; Kolbe's electrolysis methods for the preparation of alkanes, alkenes and alkynes. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Two drops, one verdict: bromine tests addition, permanganate tests oxidisability — a π bond fails both; a σ-only skeleton passes both untouched.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Alkynes: preparation from carbon and hydrogen, 1,2-dibromoethane, chloroform/iodoform only and Chemical properties of alkynes: addition reaction with H2, HX, H2O; acidic nature (action with sodium, ammoniacal AgNO3 and ammoniacal Cu2Cl2) before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Two drops, one verdict: bromine tests addition, permanganate tests oxidisability — a π bond fails both; a σ-only skeleton passes both untouched."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Bromine water test: CH2=CH2 + Br2(aq) -> BrCH2CH2Br (instant decolourisation, dark, cold); HCCH + 2Br2 -> CHBr2CHBr2 (tetrabromoethane); ethane no change in dark (UV would substitute - false positive risk). Baeyer's test: cold dilute alkaline KMnO4; 3CH2=CH2 + 2KMnO4 + 4H2O -> 3CH2OH-CH2OH (ethane-1,2-diol, glycol) + 2MnO2 brown ppt + 2KOH; purple -> brown = unsaturated; hot/conc KMnO4 would cleave to acids - keep it cold and dilute. Both tests detect unsaturation generally; ammoniacal tests separate terminal alkyne from alkene. · Two drops, one verdict: bromine tests addition, permanganate tests oxidisability — a π bond fails both; a σ-only skeleton passes both untouched."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- CH₂=CH₂ + Br₂ → BrCH₂–CH₂Br\n- HC≡CH + 2Br₂ → CHBr₂–CHBr₂\n- 3CH₂=CH₂ + 2KMnO₄ + 4H₂O → 3CH₂(OH)CH₂(OH) + 2MnO₂↓ + 2KOH"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Two Drops That Tell the Truth → 2. Fundamental Concepts → 3. Scientific Definitions → 4. Detailed Explanation"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Covers only: test of unsaturation, ethene, ethyne, : bromine water test (within Hydrocarbons). · Out of scope here: topics of neighbouring units in Chemistry — don't mix them. · State the limit / condition where a formula or rule stops being valid before applying it."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "The negative control — ethane's refusal to decolourise bromine water in the dark is as informative as ethene's instant surrender: absence is evidence. · Distinguish ethane, ethene and ethyne with bromine water, and finish the separation with one more test. · Write Baeyer's test equation for ethene and name the organic product."
+      },
+      {
+        "stage": "Exam link",
+        "content": "In the NEB 2024 answer, give all three behaviours plus the ethyne-vs-ethene tie-breaker (ammoniacal AgNO3) — that extra sentence secures full marks. · Br2 water: alkene 1 eq, alkyne 2 eq, alkane nil (dark). Baeyer: purple → brown MnO2 + diol. Cold + dilute = diol; hot + conc = cleavage. Ethyne vs ethene: ammoniacal AgNO3."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Chemical properties of alkynes: addition reaction with H2, HX, H2O; acidic nature (action with sodium, ammoniacal AgNO3 and ammoniacal Cu2Cl2)",
+      "Read the core definition: Two drops, one verdict: bromine tests addition, permanganate tests oxidisability — a π bond fails both; a σ-only skeleton passes both untouc…",
+      "Study 1. Topic Introduction — Two Drops That Tell the Truth",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Scientific Definitions",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "T…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Two Drops That Tell the Truth",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "4. Detailed Explanation"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "O…",
+        "St…"
+      ],
+      "applications": [
+        "…",
+        "D…",
+        "Wr…",
+        "Sta…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "Exp…"
+      ],
+      "examFocus": [
+        "…",
+        "B…"
+      ]
+    },
+    "summary": "Two colour tests expose unsaturation. **Bromine water**: ethene discharges the red-brown instantly — **CH₂=CH₂ + Br₂ → BrCH₂CH₂Br**; ethyne consumes **two** Br₂ — **CHBr₂CHBr₂**; ethane does nothing **in the dark** (UV would substitute, so darkness keeps the test honest). **Baeyer's test**: cold, dilute, alkaline **KMnO₄** is decolourised with **brown MnO₂** depositing while the π bond gains two OH groups — **ethene → ethane-1,2-diol**; keep it cold and dilute or the bond cleaves instead. Both tests certify \"unsaturated\" but cannot by themselves split ethene from ethyne — that final call belongs to the **ammoniacal AgNO₃** test, where only ethyne's acidic ≡C–H gives the white precipitate."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB 2024 (verified PYQ): How will you distinguish ethane, ethene and ethyne using bromine water? (2m)** — Bubble each gas through **bromine water** (red-brown) **in the dark and cold**. **Ethene:** the colour is **instantly discharged** by **addition** across the double bond: **CH₂=CH₂ + Br₂ → BrCH₂–CH₂Br** (1,2-dibromoethane). **Ethyne:** the colour is also **discharged**, consuming **two** equivalents of bromine across the triple bond: **HC≡CH + 2Br₂ → CHBr₂–CHBr₂** (1,1,2,2-tetrabromoethane). **Ethane:** **no decolourisation** — a saturated alkane cannot add to bromine and will substitute only under UV light (hence the dark condition). So ethene and ethyne both decolourise bromine water while ethane does not; to separate ethene from ethyne, follow with the **ammoniacal silver nitrate test** — ethyne alone gives the **white Ag₂C₂ precipitate**.",
+      "**NEB-style (2m): Describe Baeyer's test for ethene with equation.** — Shake ethene with **cold, dilute, alkaline potassium permanganate** — **Baeyer's reagent**. The **purple permanganate is decolourised** and a **brown precipitate of MnO₂** appears, while the double bond is converted into two hydroxyl groups (**syn dihydroxylation**): **3CH₂=CH₂ + 2KMnO₄ + 4H₂O → 3CH₂(OH)–CH₂(OH) + 2MnO₂↓ + 2KOH**. The organic product is **ethane-1,2-diol (glycol)**. Any unsaturated hydrocarbon gives this purple-to-brown change; saturated hydrocarbons leave the reagent untouched. The conditions matter — **hot or concentrated** KMnO₄ would cleave the double bond to acids instead of stopping at the diol.",
+      "**NEB-style (2m): Why must the bromine water test be performed away from sunlight?** — Because **ultraviolet light initiates free-radical substitution** of bromine onto **alkanes**: ethane in sunlight would slowly consume Br₂ and fade the colour, producing a **false positive** for unsaturation. The test distinguishes π bonds from σ bonds only through the contrast between **instant addition** (alkenes/alkynes, dark, cold) and **UV-dependent substitution** (alkanes). Performed **in the dark**, bromine water responds exclusively to unsaturation, and the negative control — ethane keeping its colour — becomes trustworthy.",
+      "***The negative control*** — ethane's refusal to decolourise bromine water in the dark is as informative as ethene's instant surrender: absence is evidence.",
+      "Explain: Bromine water test: CH2=CH2 + Br2(aq) -> BrCH2CH2Br (instant decolourisation, dark, cold); HCCH + 2Br2 -> CHBr2CHBr2 (tetrabromoethane); ethane no change in dark (UV would substitute - false positive risk). Baeyer's test: cold dilute alkaline KMnO4; 3CH2=CH2 + 2KMnO4 + 4H2O -> 3CH2OH-CH2OH (ethane-1,2-diol, glycol) + 2MnO2 brown ppt + 2KOH; purple -> brown = unsaturated; hot/conc KMnO4 would cleave to acids - keep it cold and dilute. Both tests detect unsaturation generally; ammoniacal tests separate terminal alkyne from alkene."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Test of unsaturation (ethene and ethyne): bromine water test and Baeyer's test\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Test of unsaturation (ethene and ethyne): bromine water test and Baeyer's test — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Bromine water test: CH2=CH2 + Br2(aq) -> BrCH2CH2Br (instant decolourisation, dark, cold); HCCH + 2Br2 -> CHBr2CHBr2 (tetrabromoethane); ethane no change in dark (UV would substitute - false positive risk). Baeyer's test…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- CH₂=CH₂ + Br₂ → BrCH₂–CH₂Br\n- HC≡CH + 2Br₂ → CHBr₂–CHBr₂\n- 3CH₂=CH₂ + 2KMnO₄ + 4H₂O → 3CH₂(OH)CH₂(OH) + 2MnO₂↓ + 2KOH",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Two drops, one verdict: bromine tests addition, permanganate tests oxidisability — a π bond fails both; a σ-only skeleton passes both untouched.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ Bromine water test distinguishes ethene from ethyne. ✅ Both decolourise it; only the ammoniacal AgNO₃/Cu₂Cl₂ acetylide test separates them (white/red ppt for terminal alkynes)."
+        ],
+        [
+          "❌ Baeyer's reagent is hot concentrated KMnO₄. ✅ It is cold, dilute, alkaline KMnO₄",
+          "hot acid permanganate over-oxidises and cleaves the double bond instead."
+        ],
+        [
+          "❌ A positive bromine test proves the compound is an alkene. ✅ Phenol, aldehydes and other reducing compounds also decolourise bromine water",
+          "confirm with Baeyer's test."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- CH₂=CH₂ + Br₂ → BrCH₂–CH₂Br\n- HC≡CH + 2Br₂ → CHBr₂–CHBr₂\n- 3CH₂=CH₂ + 2KMnO₄ + 4H₂O → 3CH₂(OH)CH₂(OH) + 2MnO₂↓ + 2KOH",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Br2 water: alkene 1 eq, alkyne 2 eq, alkane nil (dark). Baeyer: purple → brown MnO2 + diol. Cold + dilute = diol; hot + conc = cleavage. Ethyne vs ethene: ammoniacal AgNO3.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Baeyer's reagent is:",
+          "B",
+          "Cold dilute permanganate."
+        ],
+        [
+          "Q2",
+          "Benzene ___ bromine water.",
+          "B",
+          "Aromatic stability."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Test of unsaturation (ethene and ethyne): bromine water test and Baeyer's test — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Test of unsaturation (ethene and ethyne): bromine water test and Baeyer's test Hydrocarbons diagram",
+      "schematic": true,
+      "nodes": [
+        "Chemical properties of alkynes: addition reaction with H2, HX, H2O; acidic nature (action with sodium, ammoniacal AgNO3 and ammoniacal Cu2Cl2)",
+        "Test of unsaturation (ethene and ethyne): bromine water test and Baeyer's test",
+        "1. Topic Introduction — Two Drops That Tell the Truth",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Test of unsaturation (ethene and ethyne): bromine water test and Baeyer's test — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Test of unsaturation (ethene and ethyne): bromine water test and Baeyer's test labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Bromine water test: CH2=CH2 + Br2(aq) -> BrCH2CH2Br (instant decolourisation, dark, cold); HCCH + 2Br2 -> CHBr2CHBr2 (tetrabromoethane); ethane no change in dark (UV would substitute - false positive risk). Baeyer's test: cold dilute alkaline KMnO4; 3CH2=CH2 + 2KMnO4 + 4H2O -> 3CH2OH-CH2OH (ethane-1,2-diol, glycol) + 2MnO2 brown ppt + 2KOH; purple -> brown = unsaturated; hot/conc KMnO4 would cleave to acids - keep it cold and dilute. Both tests detect unsaturation generally; ammoniacal tests separate terminal alkyne from alkene.",
+        "- CH₂=CH₂ + Br₂ → BrCH₂–CH₂Br\n- HC≡CH + 2Br₂ → CHBr₂–CHBr₂\n- 3CH₂=CH₂ + 2KMnO₄ + 4H₂O → 3CH₂(OH)CH₂(OH) + 2MnO₂↓ + 2KOH"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Test of unsaturation (ethene and ethyne): bromine water test and Baeyer's test",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Two colour tests expose unsaturation. **Bromine water**: ethene discharges the red-brown instantly — **CH₂=CH₂ + Br₂ → BrCH₂CH₂Br**; ethyne consumes **two** Br₂ — **CHBr₂CHBr₂**; ethane does nothing **in the dark** (UV would substitute, so darkness keeps the test honest). **Baeyer's test**: cold, dilute, alkaline **KMnO₄** is decolourised with **brown MnO₂** depositing while the π bond gains two OH groups — **ethene → ethane-1,2-diol**; keep it cold and dilute or the bond cleaves instead. Both tests certify \"unsaturated\" but cannot by themselves split ethene from ethyne — that final call belongs to the **ammoniacal AgNO₃** test, where only ethyne's acidic ≡C–H gives the white precipitate.",
+          "Two drops, one verdict: bromine tests addition, permanganate tests oxidisability — a π bond fails both; a σ-only skeleton passes both untouched.",
+          "Bromine water test: CH2=CH2 + Br2(aq) -> BrCH2CH2Br (instant decolourisation, dark, cold); HCCH + 2Br2 -> CHBr2CHBr2 (tetrabromoethane); ethane no change in dark (UV would substitute - false positive risk). Baeyer's test: cold dilute alkaline KMnO4; 3CH2=CH2 + 2KMnO4 + 4H2O -> 3CH2OH-CH2OH (ethane-1,2-diol, glycol) + 2MnO2 brown ppt + 2KOH; purple -> brown = unsaturated; hot/conc KMnO4 would cleave to acids - keep it cold and dilute. Both tests detect unsaturation generally; ammoniacal tests separate terminal alkyne from alkene."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Two Drops That Tell the Truth",
+          "2. Fundamental Concepts",
+          "3. Scientific Definitions",
+          "4. Detailed Explanation",
+          "\"Unsaturated hydrocarbons instantly decolourise bromine water (addition) and cold alkaline KMnO4 (Baeyer's test, brown MnO2); saturated hydrocarbons do neither in the dark.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- CH₂=CH₂ + Br₂ → BrCH₂–CH₂Br\n- HC≡CH + 2Br₂ → CHBr₂–CHBr₂\n- 3CH₂=CH₂ + 2KMnO₄ + 4H₂O → 3CH₂(OH)CH₂(OH) + 2MnO₂↓ + 2KOH"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***The negative control*** — ethane's refusal to decolourise bromine water in the dark is as informative as ethene's instant surrender: absence is evidence."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ Bromine water test distinguishes ethene from ethyne. ✅ Both decolourise it; only the ammoniacal AgNO₃/Cu₂Cl₂ acetylide test separates them (white/red ppt for terminal alkynes).",
+          "❌ Baeyer's reagent is hot concentrated KMnO₄. ✅ It is cold, dilute, alkaline KMnO₄ — hot acid permanganate over-oxidises and cleaves the double bond instead.",
+          "❌ A positive bromine test proves the compound is an alkene. ✅ Phenol, aldehydes and other reducing compounds also decolourise bromine water — confirm with Baeyer's test."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Br2 water: alkene 1 eq, alkyne 2 eq, alkane nil (dark). Baeyer: purple → brown MnO2 + diol. Cold + dilute = diol; hot + conc = cleavage. Ethyne vs ethene: ammoniacal AgNO3.",
+          "In the NEB 2024 answer, give all three behaviours plus the ethyne-vs-ethene tie-breaker (ammoniacal AgNO3) — that extra sentence secures full marks."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**NEB 2024 (verified PYQ): How will you distinguish ethane, ethene and ethyne using bromine water? (2m)** — Bubble each gas through **bromine water** (red-brown) **in the dark and cold**. **Ethene:** the colour is **instantly discharged** by **addition** across the double bond: **CH₂=CH₂ + Br₂ → BrCH₂–CH₂Br** (1,2-dibromoethane). **Ethyne:** the colour is also **discharged**, consuming **two** equivalents of bromine across the triple bond: **HC≡CH + 2Br₂ → CHBr₂–CHBr₂** (1,1,2,2-tetrabromoethane). **Ethane:** **no decolourisation** — a saturated alkane cannot add to bromine and will substitute only under UV light (hence the dark condition). So ethene and ethyne both decolourise bromine water while ethane does not; to separate ethene from ethyne, follow with the **ammoniacal silver nitrate test** — ethyne alone gives the **white Ag₂C₂ precipitate**.",
+          "**NEB-style (2m): Describe Baeyer's test for ethene with equation.** — Shake ethene with **cold, dilute, alkaline potassium permanganate** — **Baeyer's reagent**. The **purple permanganate is decolourised** and a **brown precipitate of MnO₂** appears, while the double bond is converted into two hydroxyl groups (**syn dihydroxylation**): **3CH₂=CH₂ + 2KMnO₄ + 4H₂O → 3CH₂(OH)–CH₂(OH) + 2MnO₂↓ + 2KOH**. The organic product is **ethane-1,2-diol (glycol)**. Any unsaturated hydrocarbon gives this purple-to-brown change; saturated hydrocarbons leave the reagent untouched. The conditions matter — **hot or concentrated** KMnO₄ would cleave the double bond to acids instead of stopping at the diol."
+        ]
+      }
+    ]
+  }
+}

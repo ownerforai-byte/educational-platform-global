@@ -1,0 +1,694 @@
+{
+  "title": "Function Definition and Notation",
+  "unitSlug": "calculus",
+  "topicSlug": "function-definition-and-notation",
+  "topicTitle": "Function",
+  "relevance": 100,
+  "simulation": "limits-and-continuity-function",
+  "notes": [
+    "## 1. Topic Introduction — Notation Before Limits\n\nFunctions, their notation and their evaluation are the raw material limits will act on. This topic fixes the vocabulary: **f: A → B**, image, natural domain, evaluation at points, and the difference between an expression and a function.",
+    "## 2. Fundamental Concepts\n\n### 2.1 Definition and notation\n\n- **f: A → B** assigns to each x ∈ A exactly one y ∈ B; x is the **independent variable**, y = f(x) the **dependent** one.\n- **Image** f(a); **pre-image** of y are the x's with f(x) = y; **range** = set of all images.\n- f and g are **equal** only when domains match and f(x) = g(x) on the whole domain.\n\n### 2.2 Evaluation mechanics\n\n- f(a) means \"substitute a for x everywhere\" — including inside absolute values, roots and piecewise branches.\n- **Difference quotient:** [f(x + h) − f(x)]/h — the object whose limit (row 44+) becomes the derivative; computing it is evaluation discipline.\n\n### 2.3 Natural domain\n\n- The largest set of real inputs where the formula is defined: the bans (denominator, even root, log) from the function topic apply unchanged.\n\n### 2.4 Piecewise functions\n\n- Different formulas on different intervals; **evaluation picks the branch containing the input** — the skill one-sided limits will formalise.",
+    "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Example |\n|---|---|---|\n| **Function** | Exactly one image per input | f: ℝ → ℝ, f(x) = x² |\n| **Image** | f(a) — the output at a | f(2) = 4 |\n| **Difference quotient** | [f(x+h) − f(x)]/h | the derivative's seed |\n| **Piecewise** | Branch rules by interval | |x| = ±x by sign |",
+    "## 4. Detailed Explanation\n\n### 4.1 Notation is a contract\n\n- f: A → B declares domain and codomain; the range may be smaller. Writing f(x) without a domain invites the domain question — always ask it.\n\n### 4.2 The difference quotient as rehearsal\n\n- [f(x+h) − f(x)]/h requires composing f at x + h correctly — the algebraic fluency that derivatives will assume. Practice it here, before limits raise the stakes.\n\n### 4.3 Piecewise evaluation = one-sided thinking\n\n- |x| evaluated at negative inputs uses the −x branch; the same branch-selection reappears as left-hand limits. The habit starts here.",
+    "## 5. Comparison Tables\n\n**Expression vs function**\n\n| Basis | Expression | Function |\n|---|---|---|\n| identity | a formula | formula + domain + rule |\n| example | x² + 1 | f: [0, ∞) → ℝ, f(x) = x² + 1 |\n| equality test | algebraic | domain AND values |",
+    "## 6. Common Confusions\n\n**f(x + h) ≠ f(x) + h:** substitute the *whole* expression x + h into f — the classic expansion error.",
+    "**Range ≠ codomain:** the codomain is declared; the range is earned by the formula.",
+    "**Piecewise boundaries:** at a joint, both branches' formulas may be candidates — evaluation needs the interval containing the point.",
+    "## 7. Exam Application\n\n**NEB-style (3m): If f(x) = x² − 3x + 2, find f(0), f(2), f(x + h) − f(x) and simplify the difference quotient.** — f(0) = **2**; f(2) = 4 − 6 + 2 = **0**. f(x + h) = (x+h)² − 3(x+h) + 2 = x² + 2xh + h² − 3x − 3h + 2, so f(x+h) − f(x) = **2xh + h² − 3h = h(2x + h − 3)**. **Difference quotient:** h(2x + h − 3)/h = **2x + h − 3** — note the h cancels (h ≠ 0 licensed); its limit as h → 0 will be 2x − 3, the derivative.",
+    "**NEB-style (2m): Find the natural domain of f(x) = (x + 1)/(x² − 4) and evaluate f(3).** — Ban: x² − 4 ≠ 0 ⟹ x ≠ ±2; **domain = ℝ \\ {−2, 2}**. f(3) = 4/5.",
+    "**NEB-style (2m): For f(x) = { x + 1 if x < 2; x² − 1 if x ≥ 2 }, evaluate f(1), f(2), f(3).** — f(1): 1 < 2 ⟹ first branch ⟹ **2**. f(2): 2 ≥ 2 ⟹ second branch ⟹ **3**. f(3): second branch ⟹ **8**. The branch boundary x = 2 belongs to the second piece (≥) — boundary ownership is part of the definition.",
+    "## 8. Deep Conceptual — Notation as a Precision Instrument\n\n- **f: A → B** states three things at once: the input set (domain), the output set (codomain), and the rule. The **range** (actual outputs) can be smaller than the codomain — f: ℝ → ℝ, f(x) = x² has range [0, ∞). Conflating codomain and range is a notation error, not a maths error.\n- **f(a) is a number; f is a machine.** Writing \"f(x²)\" means feed x² into the machine; it does not mean (f(x))². The parenthesis after f is *input delivery*, not multiplication — the notation encodes the composition idea that the chain rule later formalises.\n- **Why notation discipline matters for limits:** lim_{x→a} f(x) is read \"the value f delivers as input *approaches* a\" — every symbol carries a role. Sloppy reading of notation produces sloppy limit reasoning; precise reading is half the work.",
+    "## 9. Deep Conceptual — Domain as the First Question\n\n- Before any limit or continuity claim, ask **where the rule is defined**: denominators ≠ 0, even roots need radicand ≥ 0, logs need argument > 0, and piecewise rules carry their own boundaries. The domain is the set of inputs the machine accepts.\n- **Natural vs assigned domain:** a formula implies a natural domain (1/(x−2) excludes 2); a definition can extend it (declaring f(2) = 5 adds a point). Continuity questions live exactly at these seams — the formula's edge and the assigned value must agree.\n- **Domain reading decides limit strategy:** points *inside* the domain's open regions allow substitution; points on the boundary or excluded demand transformation or one-sided analysis. Triage begins with the domain, not with algebra.",
+    "## 10. Deep Conceptual — Piecewise Functions as Conditional Machines\n\n- A piecewise definition is a **routing table**: the condition column decides which formula runs. Evaluating f(2.5) means checking which condition captures 2.5, not averaging formulas or guessing.\n- **The joints are where mathematics happens:** at a boundary point c shared by two pieces, the function's behaviour (limit, continuity, later differentiability) is decided by comparing the pieces' one-sided behaviour. A piecewise function is really several functions glued at seams.\n- **Consistency check as a design tool:** to make a piecewise function continuous at a joint, set the pieces' limits equal and solve for the unknown constant — the same three-part test run in reverse, from \"is it continuous\" to \"what value would make it so.\"",
+    "## Limits and continuity",
+    "lim(x→a) f(x) = L means f gets arbitrarily close to L as x approaches a, regardless of f(a). Limits evaluate by substitution, factoring, or standard forms like lim(sin x)/x = 1 and lim(1 + 1/n)ⁿ = e. A function is continuous at a when the limit equals f(a) - no jumps, holes or vertical asymptotes. L'Hôpital's rule resolves 0/0 and ∞/∞ indeterminate forms using derivatives.",
+    "### Diagram: Function definition and notation - figure 1\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Function definition and notation - figure 1 graph sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">x</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">f(x)</text>\n  <polyline points=\"80,220 160,160 240,90 320,70 400,110 480,200\" fill=\"none\" stroke=\"#6b46c1\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">function shape</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Function definition and notation - figure 1</text>\n</svg>\n```",
+    "### Diagram: Function definition and notation - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Function definition and notation - figure 2 reasoning steps\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">formula</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">substitute</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">simplify</text>\n  <rect x=\"250\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">answer</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <polyline points=\"210,190 230,190 230,190 244,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,190 236,185 236,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Function definition and notation - figure 2</text>\n</svg>\n```",
+    "### Diagram: Function definition and notation - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Function definition and notation - figure 3 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">idea</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">rule</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">example</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">definition</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state it</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">a² − b²</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">apply it</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">(a − b)(a + b)</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">check</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">substitute</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">x = 1</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Function definition and notation - figure 3</text>\n</svg>\n```",
+    "### Diagram: Function definition and notation - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Function definition and notation - figure 4 parts sketch\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 190.0,240.0 Z\" fill=\"#6b46c1\" opacity=\"0.85\"/>\n  <text x=\"250.0\" y=\"150.0\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">50%</text>\n  <path d=\"M190,150 L190.0,240.0 A90,90 0 0 1 104.4,122.2 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"141.5\" y=\"185.3\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,122.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"154.7\" y=\"101.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#6b46c1\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 1</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 2</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 3</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Function definition and notation - figure 4</text>\n</svg>\n```",
+    "### Diagram: Function definition and notation - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Function definition and notation - figure 5 method order\">\n<line x1=\"40\" y1=\"150\" x2=\"560\" y2=\"150\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"566,150 554,145 554,155\" fill=\"#4a5568\"/>\n  <circle cx=\"60\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"60\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">read</text>\n  <text x=\"60\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">question</text>\n  <circle cx=\"180\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"180\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">plan</text>\n  <text x=\"180\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">method</text>\n  <circle cx=\"300\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"300\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">solve</text>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">steps</text>\n  <circle cx=\"420\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"420\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">check</text>\n  <text x=\"420\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">verify</text>\n  <circle cx=\"540\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"540\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state</text>\n  <text x=\"540\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">answer</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Function definition and notation - figure 5</text>\n</svg>\n```"
+  ],
+  "confusion": [
+    "❌ f(x) means f times x. ✅ f(x) is the function's output at input x — a name, not a product.",
+    "❌ f(x+1) = f(x) + 1 always. ✅ Only linear functions with slope 1 behave that way; generally substitute x+1 into the rule."
+  ],
+  "practice": [
+    "For f(x) = x² − 3x + 2, find f(0), f(2) and simplify [f(x+h) − f(x)]/h.",
+    "Find the natural domain of (x + 1)/(x² − 4) and evaluate f(3).",
+    "Evaluate the piecewise f at 1, 2, 3 for the branch rule given above."
+  ],
+  "universalFacts": [
+    "Tax brackets are piecewise functions: income picks the bracket branch, exactly like piecewise evaluation - and the joints are where disputes (discontinuities) live."
+  ],
+  "animation3D": "limits-and-continuity-function",
+  "motionGraphics": "limits-and-continuity-function",
+  "examples": [
+    "***The h that cancels*** - f(x+h) - f(x) always factors h out; the cancellation is legal because h != 0 in the difference quotient - the same exclusion logic as limits."
+  ],
+  "practiceQuestions": [
+    "**NEB-style (3m): If f(x) = x² − 3x + 2, find f(0), f(2), and simplify the difference quotient [f(x + h) − f(x)]/h.** — **Evaluations:** f(0) = 0 − 0 + 2 = **2**; f(2) = 4 − 6 + 2 = **0**. **Difference quotient:** first expand f(x + h) = (x + h)² − 3(x + h) + 2 = x² + 2xh + h² − 3x − 3h + 2 — substituting the *whole* input, not adding h to the output. Then f(x+h) − f(x) = 2xh + h² − 3h = **h(2x + h − 3)** — h factors out cleanly. **Quotient:** h(2x + h − 3)/h = **2x + h − 3**, the cancellation licensed because h ≠ 0 in the difference quotient. (Preview: letting h → 0 gives 2x − 3 — the derivative this quotient is rehearsing.)",
+    "**NEB-style (2m): Find the natural domain of f(x) = (x + 1)/(x² − 4) and evaluate f(3).** — **Domain:** the single ban is the denominator: x² − 4 ≠ 0 ⟹ (x−2)(x+2) ≠ 0 ⟹ **x ≠ 2 and x ≠ −2**. Domain = **ℝ \\ {−2, 2}** = (−∞, −2) ∪ (−2, 2) ∪ (2, ∞). No root or log bans apply. **Evaluation:** f(3) = (3 + 1)/(9 − 4) = **4/5** — a legal input since 3 ∉ {±2}.",
+    "**NEB-style (2m): Let f(x) = x + 1 for x < 2 and f(x) = x² − 1 for x ≥ 2. Evaluate f(1), f(2) and f(3).** — **f(1):** 1 < 2 ⟹ first branch: 1 + 1 = **2**. **f(2):** 2 ≥ 2 ⟹ second branch (the boundary belongs to the ≥ piece by the definition): 4 − 1 = **3**. **f(3):** second branch: 9 − 1 = **8**. **Note:** boundary ownership is part of the function's definition — here x = 2 is claimed by the second branch, which also means the two branches disagree at the joint (2 vs 3), a jump the one-sided limits of later rows will measure precisely.",
+    "**NEB-style (5m): For f(x) = (x+1)/(x² − 1), state the domain, simplify where licensed, and evaluate lim_{x→1} f(x).** — **Domain:** denominator x² − 1 = 0 at x = ±1 ⟹ domain is **ℝ \\ {−1, 1}**. **Simplify:** x² − 1 = (x−1)(x+1), so f(x) = (x+1)/[(x−1)(x+1)] = **1/(x−1)** for x ≠ −1 (cancelling x+1 is licensed only off the domain). **Limit at x = 1:** 1 is in neither the original nor the simplified domain; as x → 1, 1/(x−1) blows up — from the right +∞, from the left −∞ ⟹ **the limit does not exist** (the sides disagree at infinity). **Deep point:** the cancellation at x = −1 removed a *hole* (limit exists there: 1/(−2) = −1/2), but x = 1 remains a genuine **vertical wall** — simplification can erase removable breaks, never infinite ones; knowing which root survived cancellation tells you which discontinuity type remains.",
+    "**NEB-style (6m): A piecewise function is defined by f(x) = x + 3 for x < 2, f(x) = ax² for x ≥ 2. Find a so that lim_{x→2} f(x) exists, and give the limit.** — **Two-sided requirement:** the limit at the joint x = 2 exists only if the two one-sided limits agree. **Left side (x → 2⁻, first piece):** lim (x + 3) = 2 + 3 = **5** (polynomial ⟹ substitution licensed). **Right side (x → 2⁺, second piece):** lim ax² = a·4 = **4a** (polynomial ⟹ substitution licensed). **Set equal:** 4a = 5 ⟹ **a = 5/4**. **The limit:** with a = 5/4, both sides give **5**, so lim_{x→2} f(x) = 5. **Bonus check:** f(2) = a·4 = 5 = limit ⟹ f is also continuous at the joint — matching the one-sided limits automatically made the value match, because the second piece's formula was used to define f(2). **Deep point:** a piecewise joint is a conditional machine's seam; the existence theorem (LHL = RHL) is the tool that welds it, and solving for the constant is the three-part test run in reverse.",
+    "**NEB-style (4m): Given f(x) = √(x − 2), state the domain and evaluate lim_{x→2⁺} f(x), explaining why the two-sided limit at 2 is not asked.** — **Domain:** even root needs radicand ≥ 0 ⟹ x − 2 ≥ 0 ⟹ **x ≥ 2**, i.e. [2, ∞). **Right-hand limit:** as x → 2 from inside the domain, √(x−2) → √0 = **0**. **Why one-sided only:** the left side x < 2 is outside the domain — the function has no values there to approach through, so a left-hand limit is not merely different, it is **undefined**; the two-sided limit at 2 does not exist because one side has no data. **Deep point:** the domain's boundary converts a limit question into a one-sided question automatically — endpoints of domains always truncate the existence theorem to the side that exists, which is why continuity on a closed interval is defined with one-sided tests at the endpoints.",
+    "**NEB-style (5m): For f(x) = x² and g(x) = 2x + 1, compute (f∘g)(x) and (g∘f)(x), and evaluate lim_{x→1} (f∘g)(x) using the composition theorem.** — **(f∘g)(x) = f(g(x)) = (2x + 1)² = 4x² + 4x + 1.** **(g∘f)(x) = g(f(x)) = 2x² + 1** — different results, confirming composition is not commutative: the machines run in the order written, inside-out. **Limit via the composition theorem:** g is a polynomial, continuous everywhere; f is a polynomial, continuous everywhere. The theorem: if g is continuous at a and f is continuous at g(a), then lim_{x→a} f(g(x)) = f(lim_{x→a} g(x)). **Apply:** lim_{x→1} g(x) = 3 (substitution), then f(3) = 9 ⟹ **lim = 9**. **Direct check:** (f∘g)(x) = 4x² + 4x + 1 at x = 1 gives 4 + 4 + 1 = 9 ✓. **Deep point:** the composition theorem is the licence to push a limit *through* a continuous machine — evaluate the inner limit first, then feed the result to the outer function; it fails exactly when the outer function is discontinuous at the inner limit, which is the seam where continuity genuinely does work."
+  ],
+  "formulas": [
+    "f: A → B; range = {f(x) : x ∈ A}",
+    "difference quotient: [f(x + h) − f(x)]/h, h ≠ 0",
+    "piecewise: value = branch rule on the interval containing the input"
+  ],
+  "keyPoints": [
+    "f: A -> B assigns exactly one image to each input; range = set of images, may be smaller than codomain. Equality of functions: same domain AND same values. Evaluation: substitute the whole input, including inside roots and piecewise branches. Difference quotient [f(x+h) - f(x)]/h: expand f(x+h) fully, factor out h, cancel (h != 0 licensed) - the derivative's seed. Natural domain: the usual bans. Piecewise: pick the branch whose interval contains the input; boundary ownership is declared by the definition."
+  ],
+  "summary": "Before limits, the vocabulary: a **function** f: A → B assigns exactly one image to each input, with **range** = the images actually achieved (possibly smaller than the codomain) and equality of functions requiring matching domains *and* values. **Evaluation** is wholesale substitution — including inside roots and piecewise branches, where the branch whose interval contains the input decides (boundary ownership is declared, not guessed). The **difference quotient** [f(x+h) − f(x)]/h is the topic's real protagonist: expanding f(x+h) fully (x² − 3x + 2 gives h(2x + h − 3)/h = 2x + h − 3) and cancelling h — licensed by h ≠ 0 — is the exact muscle the derivative will demand. The **natural domain** follows the standing bans; piecewise joints preview one-sided limits. Functions are expressions plus contracts: domain declared, branch chosen, h cancelled.",
+  "specialNotes": [
+    "Function notation f: X → Y names domain and codomain; range = actual outputs — distinguish codomain vs range.",
+    "Piecewise functions: evaluate using the piece whose condition catches the input."
+  ],
+  "importantStatements": [
+    "\"f: A -> B assigns exactly one image per input; [f(x+h) - f(x)]/h is the difference quotient; piecewise evaluation selects the branch containing the input.\""
+  ],
+  "importantNotes": [
+    "No verified PYQ on this row exists in the bank; all items here are NEB-style practice."
+  ],
+  "examShortTricks": [
+    "Substitute wholesale. Factor h out of f(x+h) - f(x). Piecewise: check the interval first. Domain: the usual three bans."
+  ],
+  "examNotes": [
+    "Show the expansion of f(x + h) line by line - compressed jumps hide sign errors and lose method marks."
+  ],
+  "mcs": [
+    {
+      "question": "A function assigns to each input:",
+      "options": [
+        "Two outputs",
+        "Exactly one output",
+        "No output",
+        "Infinitely many outputs"
+      ],
+      "answer": "B",
+      "explanation": "Single-valuedness is the definition."
+    },
+    {
+      "question": "The domain of 1/(x−1) is:",
+      "options": [
+        "ℝ",
+        "ℝ − {1}",
+        "(1,∞)",
+        "x > 0"
+      ],
+      "answer": "B",
+      "explanation": "Exclude the pole."
+    },
+    {
+      "question": "f(x) = 5 is:",
+      "options": [
+        "Not a function",
+        "A constant function",
+        "A relation only",
+        "Undefined"
+      ],
+      "answer": "B",
+      "explanation": "One output for every input — still a function."
+    }
+  ],
+  "importantConcepts": [
+    "Evaluation discipline is the hidden prerequisite of calculus: f(x + h) expanded correctly today is the difference quotient tomorrow."
+  ],
+  "importantTasks": [
+    "Evaluate three functions at given points including a piecewise one.",
+    "Find domain and range for one radical and one rational function."
+  ],
+  "duplicateType": 1,
+  "enrichedContent": {
+    "notes": [
+      "## 1. Topic Introduction — Notation Before Limits\n\nFunctions, their notation and their evaluation are the raw material limits will act on. This topic fixes the vocabulary: **f: A → B**, image, natural domain, evaluation at points, and the difference between an expression and a function.",
+      "## 2. Fundamental Concepts\n\n### 2.1 Definition and notation\n\n- **f: A → B** assigns to each x ∈ A exactly one y ∈ B; x is the **independent variable**, y = f(x) the **dependent** one.\n- **Image** f(a); **pre-image** of y are the x's with f(x) = y; **range** = set of all images.\n- f and g are **equal** only when domains match and f(x) = g(x) on the whole domain.\n\n### 2.2 Evaluation mechanics\n\n- f(a) means \"substitute a for x everywhere\" — including inside absolute values, roots and piecewise branches.\n- **Difference quotient:** [f(x + h) − f(x)]/h — the object whose limit (row 44+) becomes the derivative; computing it is evaluation discipline.\n\n### 2.3 Natural domain\n\n- The largest set of real inputs where the formula is defined: the bans (denominator, even root, log) from the function topic apply unchanged.\n\n### 2.4 Piecewise functions\n\n- Different formulas on different intervals; **evaluation picks the branch containing the input** — the skill one-sided limits will formalise.",
+      "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Example |\n|---|---|---|\n| **Function** | Exactly one image per input | f: ℝ → ℝ, f(x) = x² |\n| **Image** | f(a) — the output at a | f(2) = 4 |\n| **Difference quotient** | [f(x+h) − f(x)]/h | the derivative's seed |\n| **Piecewise** | Branch rules by interval | |x| = ±x by sign |",
+      "## 4. Detailed Explanation\n\n### 4.1 Notation is a contract\n\n- f: A → B declares domain and codomain; the range may be smaller. Writing f(x) without a domain invites the domain question — always ask it.\n\n### 4.2 The difference quotient as rehearsal\n\n- [f(x+h) − f(x)]/h requires composing f at x + h correctly — the algebraic fluency that derivatives will assume. Practice it here, before limits raise the stakes.\n\n### 4.3 Piecewise evaluation = one-sided thinking\n\n- |x| evaluated at negative inputs uses the −x branch; the same branch-selection reappears as left-hand limits. The habit starts here.",
+      "## 5. Comparison Tables\n\n**Expression vs function**\n\n| Basis | Expression | Function |\n|---|---|---|\n| identity | a formula | formula + domain + rule |\n| example | x² + 1 | f: [0, ∞) → ℝ, f(x) = x² + 1 |\n| equality test | algebraic | domain AND values |",
+      "## 6. Common Confusions\n\n**f(x + h) ≠ f(x) + h:** substitute the *whole* expression x + h into f — the classic expansion error.",
+      "**Range ≠ codomain:** the codomain is declared; the range is earned by the formula.",
+      "**Piecewise boundaries:** at a joint, both branches' formulas may be candidates — evaluation needs the interval containing the point.",
+      "## 7. Exam Application\n\n**NEB-style (3m): If f(x) = x² − 3x + 2, find f(0), f(2), f(x + h) − f(x) and simplify the difference quotient.** — f(0) = **2**; f(2) = 4 − 6 + 2 = **0**. f(x + h) = (x+h)² − 3(x+h) + 2 = x² + 2xh + h² − 3x − 3h + 2, so f(x+h) − f(x) = **2xh + h² − 3h = h(2x + h − 3)**. **Difference quotient:** h(2x + h − 3)/h = **2x + h − 3** — note the h cancels (h ≠ 0 licensed); its limit as h → 0 will be 2x − 3, the derivative.",
+      "**NEB-style (2m): Find the natural domain of f(x) = (x + 1)/(x² − 4) and evaluate f(3).** — Ban: x² − 4 ≠ 0 ⟹ x ≠ ±2; **domain = ℝ \\ {−2, 2}**. f(3) = 4/5.",
+      "**NEB-style (2m): For f(x) = { x + 1 if x < 2; x² − 1 if x ≥ 2 }, evaluate f(1), f(2), f(3).** — f(1): 1 < 2 ⟹ first branch ⟹ **2**. f(2): 2 ≥ 2 ⟹ second branch ⟹ **3**. f(3): second branch ⟹ **8**. The branch boundary x = 2 belongs to the second piece (≥) — boundary ownership is part of the definition.",
+      "## 8. Deep Conceptual — Notation as a Precision Instrument\n\n- **f: A → B** states three things at once: the input set (domain), the output set (codomain), and the rule. The **range** (actual outputs) can be smaller than the codomain — f: ℝ → ℝ, f(x) = x² has range [0, ∞). Conflating codomain and range is a notation error, not a maths error.\n- **f(a) is a number; f is a machine.** Writing \"f(x²)\" means feed x² into the machine; it does not mean (f(x))². The parenthesis after f is *input delivery*, not multiplication — the notation encodes the composition idea that the chain rule later formalises.\n- **Why notation discipline matters for limits:** lim_{x→a} f(x) is read \"the value f delivers as input *approaches* a\" — every symbol carries a role. Sloppy reading of notation produces sloppy limit reasoning; precise reading is half the work.",
+      "## 9. Deep Conceptual — Domain as the First Question\n\n- Before any limit or continuity claim, ask **where the rule is defined**: denominators ≠ 0, even roots need radicand ≥ 0, logs need argument > 0, and piecewise rules carry their own boundaries. The domain is the set of inputs the machine accepts.\n- **Natural vs assigned domain:** a formula implies a natural domain (1/(x−2) excludes 2); a definition can extend it (declaring f(2) = 5 adds a point). Continuity questions live exactly at these seams — the formula's edge and the assigned value must agree.\n- **Domain reading decides limit strategy:** points *inside* the domain's open regions allow substitution; points on the boundary or excluded demand transformation or one-sided analysis. Triage begins with the domain, not with algebra.",
+      "## 10. Deep Conceptual — Piecewise Functions as Conditional Machines\n\n- A piecewise definition is a **routing table**: the condition column decides which formula runs. Evaluating f(2.5) means checking which condition captures 2.5, not averaging formulas or guessing.\n- **The joints are where mathematics happens:** at a boundary point c shared by two pieces, the function's behaviour (limit, continuity, later differentiability) is decided by comparing the pieces' one-sided behaviour. A piecewise function is really several functions glued at seams.\n- **Consistency check as a design tool:** to make a piecewise function continuous at a joint, set the pieces' limits equal and solve for the unknown constant — the same three-part test run in reverse, from \"is it continuous\" to \"what value would make it so.\""
+    ],
+    "keyPoints": [
+      "f: A -> B assigns exactly one image to each input; range = set of images, may be smaller than codomain. Equality of functions: same domain AND same values. Evaluation: substitute the whole input, including inside roots and piecewise branches. Difference quotient [f(x+h) - f(x)]/h: expand f(x+h) fully, factor out h, cancel (h != 0 licensed) - the derivative's seed. Natural domain: the usual bans. Piecewise: pick the branch whose interval contains the input; boundary ownership is declared by the definition."
+    ],
+    "importantConcepts": [
+      "Evaluation discipline is the hidden prerequisite of calculus: f(x + h) expanded correctly today is the difference quotient tomorrow."
+    ],
+    "examples": [
+      "***The h that cancels*** - f(x+h) - f(x) always factors h out; the cancellation is legal because h != 0 in the difference quotient - the same exclusion logic as limits."
+    ],
+    "universalFacts": [
+      "Tax brackets are piecewise functions: income picks the bracket branch, exactly like piecewise evaluation - and the joints are where disputes (discontinuities) live."
+    ],
+    "importantStatements": [
+      "\"f: A -> B assigns exactly one image per input; [f(x+h) - f(x)]/h is the difference quotient; piecewise evaluation selects the branch containing the input.\""
+    ],
+    "importantNotes": [
+      "No verified PYQ on this row exists in the bank; all items here are NEB-style practice."
+    ],
+    "examShortTricks": [
+      "Substitute wholesale. Factor h out of f(x+h) - f(x). Piecewise: check the interval first. Domain: the usual three bans."
+    ],
+    "examNotes": [
+      "Show the expansion of f(x + h) line by line - compressed jumps hide sign errors and lose method marks."
+    ],
+    "formulas": [
+      "- f: A → B; range = {f(x) : x ∈ A}\n- difference quotient: [f(x + h) − f(x)]/h, h ≠ 0\n- piecewise: value = branch rule on the interval containing the input"
+    ],
+    "practice": [
+      "For f(x) = x² − 3x + 2, find f(0), f(2) and simplify [f(x+h) − f(x)]/h.",
+      "Find the natural domain of (x + 1)/(x² − 4) and evaluate f(3).",
+      "Evaluate the piecewise f at 1, 2, 3 for the branch rule given above."
+    ],
+    "practiceQuestions": [
+      "**NEB-style (3m): If f(x) = x² − 3x + 2, find f(0), f(2), and simplify the difference quotient [f(x + h) − f(x)]/h.** — **Evaluations:** f(0) = 0 − 0 + 2 = **2**; f(2) = 4 − 6 + 2 = **0**. **Difference quotient:** first expand f(x + h) = (x + h)² − 3(x + h) + 2 = x² + 2xh + h² − 3x − 3h + 2 — substituting the *whole* input, not adding h to the output. Then f(x+h) − f(x) = 2xh + h² − 3h = **h(2x + h − 3)** — h factors out cleanly. **Quotient:** h(2x + h − 3)/h = **2x + h − 3**, the cancellation licensed because h ≠ 0 in the difference quotient. (Preview: letting h → 0 gives 2x − 3 — the derivative this quotient is rehearsing.)",
+      "**NEB-style (2m): Find the natural domain of f(x) = (x + 1)/(x² − 4) and evaluate f(3).** — **Domain:** the single ban is the denominator: x² − 4 ≠ 0 ⟹ (x−2)(x+2) ≠ 0 ⟹ **x ≠ 2 and x ≠ −2**. Domain = **ℝ \\ {−2, 2}** = (−∞, −2) ∪ (−2, 2) ∪ (2, ∞). No root or log bans apply. **Evaluation:** f(3) = (3 + 1)/(9 − 4) = **4/5** — a legal input since 3 ∉ {±2}.",
+      "**NEB-style (2m): Let f(x) = x + 1 for x < 2 and f(x) = x² − 1 for x ≥ 2. Evaluate f(1), f(2) and f(3).** — **f(1):** 1 < 2 ⟹ first branch: 1 + 1 = **2**. **f(2):** 2 ≥ 2 ⟹ second branch (the boundary belongs to the ≥ piece by the definition): 4 − 1 = **3**. **f(3):** second branch: 9 − 1 = **8**. **Note:** boundary ownership is part of the function's definition — here x = 2 is claimed by the second branch, which also means the two branches disagree at the joint (2 vs 3), a jump the one-sided limits of later rows will measure precisely.",
+      "**NEB-style (5m): For f(x) = (x+1)/(x² − 1), state the domain, simplify where licensed, and evaluate lim_{x→1} f(x).** — **Domain:** denominator x² − 1 = 0 at x = ±1 ⟹ domain is **ℝ \\ {−1, 1}**. **Simplify:** x² − 1 = (x−1)(x+1), so f(x) = (x+1)/[(x−1)(x+1)] = **1/(x−1)** for x ≠ −1 (cancelling x+1 is licensed only off the domain). **Limit at x = 1:** 1 is in neither the original nor the simplified domain; as x → 1, 1/(x−1) blows up — from the right +∞, from the left −∞ ⟹ **the limit does not exist** (the sides disagree at infinity). **Deep point:** the cancellation at x = −1 removed a *hole* (limit exists there: 1/(−2) = −1/2), but x = 1 remains a genuine **vertical wall** — simplification can erase removable breaks, never infinite ones; knowing which root survived cancellation tells you which discontinuity type remains.",
+      "**NEB-style (6m): A piecewise function is defined by f(x) = x + 3 for x < 2, f(x) = ax² for x ≥ 2. Find a so that lim_{x→2} f(x) exists, and give the limit.** — **Two-sided requirement:** the limit at the joint x = 2 exists only if the two one-sided limits agree. **Left side (x → 2⁻, first piece):** lim (x + 3) = 2 + 3 = **5** (polynomial ⟹ substitution licensed). **Right side (x → 2⁺, second piece):** lim ax² = a·4 = **4a** (polynomial ⟹ substitution licensed). **Set equal:** 4a = 5 ⟹ **a = 5/4**. **The limit:** with a = 5/4, both sides give **5**, so lim_{x→2} f(x) = 5. **Bonus check:** f(2) = a·4 = 5 = limit ⟹ f is also continuous at the joint — matching the one-sided limits automatically made the value match, because the second piece's formula was used to define f(2). **Deep point:** a piecewise joint is a conditional machine's seam; the existence theorem (LHL = RHL) is the tool that welds it, and solving for the constant is the three-part test run in reverse.",
+      "**NEB-style (4m): Given f(x) = √(x − 2), state the domain and evaluate lim_{x→2⁺} f(x), explaining why the two-sided limit at 2 is not asked.** — **Domain:** even root needs radicand ≥ 0 ⟹ x − 2 ≥ 0 ⟹ **x ≥ 2**, i.e. [2, ∞). **Right-hand limit:** as x → 2 from inside the domain, √(x−2) → √0 = **0**. **Why one-sided only:** the left side x < 2 is outside the domain — the function has no values there to approach through, so a left-hand limit is not merely different, it is **undefined**; the two-sided limit at 2 does not exist because one side has no data. **Deep point:** the domain's boundary converts a limit question into a one-sided question automatically — endpoints of domains always truncate the existence theorem to the side that exists, which is why continuity on a closed interval is defined with one-sided tests at the endpoints.",
+      "**NEB-style (5m): For f(x) = x² and g(x) = 2x + 1, compute (f∘g)(x) and (g∘f)(x), and evaluate lim_{x→1} (f∘g)(x) using the composition theorem.** — **(f∘g)(x) = f(g(x)) = (2x + 1)² = 4x² + 4x + 1.** **(g∘f)(x) = g(f(x)) = 2x² + 1** — different results, confirming composition is not commutative: the machines run in the order written, inside-out. **Limit via the composition theorem:** g is a polynomial, continuous everywhere; f is a polynomial, continuous everywhere. The theorem: if g is continuous at a and f is continuous at g(a), then lim_{x→a} f(g(x)) = f(lim_{x→a} g(x)). **Apply:** lim_{x→1} g(x) = 3 (substitution), then f(3) = 9 ⟹ **lim = 9**. **Direct check:** (f∘g)(x) = 4x² + 4x + 1 at x = 1 gives 4 + 4 + 1 = 9 ✓. **Deep point:** the composition theorem is the licence to push a limit *through* a continuous machine — evaluate the inner limit first, then feed the result to the outer function; it fails exactly when the outer function is discontinuous at the inner limit, which is the seam where continuity genuinely does work."
+    ]
+  },
+  "exercises": [
+    {
+      "id": "1",
+      "question": "If f(x) = x² − 3x, find f(2), f(−1), f(a+1).",
+      "steps": [
+        "f(2) = 4 − 6 = −2",
+        "f(−1) = 1 + 3 = 4",
+        "f(a+1) = (a+1)² − 3(a+1) = a² − a − 2"
+      ],
+      "answer": "−2, 4, a² − a − 2."
+    },
+    {
+      "id": "2",
+      "question": "State the difference between a relation and a function.",
+      "steps": [
+        "Relation — any set of ordered pairs",
+        "Function — every first component maps to exactly one second",
+        "Vertical-line test on the graph"
+      ],
+      "answer": "Function = single-valued relation."
+    },
+    {
+      "id": "3",
+      "question": "Find the domain of f(x) = √(4 − x²).",
+      "steps": [
+        "4 − x² ≥ 0",
+        "x² ≤ 4"
+      ],
+      "answer": "[−2, 2]."
+    }
+  ],
+  "numericals": [
+    "f(x) = 2x + 1: solve f(x) = 7 → x = 3; f⁻¹(x) = (x−1)/2 — inverse from the rule.",
+    "f(x) = x/(x−1): compute f(f(x)) = (x/(x−1))/((x/(x−1))−1) = x — self-inverse!"
+  ],
+  "mcqs": [
+    {
+      "question": "A function assigns to each input:",
+      "options": [
+        "Two outputs",
+        "Exactly one output",
+        "No output",
+        "Infinitely many outputs"
+      ],
+      "answer": "B",
+      "explanation": "Single-valuedness is the definition."
+    },
+    {
+      "question": "The domain of 1/(x−1) is:",
+      "options": [
+        "ℝ",
+        "ℝ − {1}",
+        "(1,∞)",
+        "x > 0"
+      ],
+      "answer": "B",
+      "explanation": "Exclude the pole."
+    },
+    {
+      "question": "f(x) = 5 is:",
+      "options": [
+        "Not a function",
+        "A constant function",
+        "A relation only",
+        "Undefined"
+      ],
+      "answer": "B",
+      "explanation": "One output for every input — still a function."
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "Limit approaching from left and right",
+      "imageUrl": null,
+      "searchQuery": "limit left right approach graph function continuity"
+    },
+    {
+      "caption": "Epsilon-delta definition of limit",
+      "imageUrl": null,
+      "searchQuery": "epsilon delta definition limit graph diagram"
+    },
+    {
+      "caption": "Discontinuity types (removable, jump, infinite)",
+      "imageUrl": null,
+      "searchQuery": "types discontinuity removable jump infinite graph"
+    },
+    {
+      "caption": "Continuity at a point graph",
+      "imageUrl": null,
+      "searchQuery": "continuous function graph point continuity diagram"
+    },
+    {
+      "caption": "Squeeze theorem illustration",
+      "imageUrl": null,
+      "searchQuery": "squeeze sandwich theorem limits graph"
+    },
+    {
+      "caption": "Trigonometric limit sin(x)/x",
+      "imageUrl": null,
+      "searchQuery": "sinx over x limit approaches 1 graph diagram"
+    },
+    {
+      "caption": "Infinite limits and asymptotes",
+      "imageUrl": null,
+      "searchQuery": "vertical horizontal asymptote limit infinity graph"
+    },
+    {
+      "caption": "Piecewise function graph",
+      "imageUrl": null,
+      "searchQuery": "piecewise function graph continuity discontinuity"
+    },
+    {
+      "caption": "One-sided limits graph",
+      "imageUrl": null,
+      "searchQuery": "one sided limit left right function graph diagram"
+    },
+    {
+      "caption": "L'Hôpital's rule application",
+      "imageUrl": null,
+      "searchQuery": "L Hopital rule 0/0 infinity form graph diagram"
+    },
+    {
+      "title": "Function — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Function  diagram",
+      "schematic": true,
+      "nodes": [
+        "Function",
+        "1. Topic Introduction — Notation Before Limits",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Function — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Function labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "f: A -> B assigns exactly one image to each input; range = set of images, may be smaller than codomain. Equality of functions: same domain AND same values. Evaluation: substitute the whole input, including inside roots and piecewise branches. Difference quotient [f(x+h) - f(x)]/h: expand f(x+h) fully, factor out h, cancel (h != 0 licensed) - the derivative's seed. Natural domain: the usual bans. Piecewise: pick the branch whose interval contains the input; boundary ownership is declared by the definition.",
+        "f: A → B; range = {f(x) : x ∈ A}",
+        "difference quotient: [f(x + h) − f(x)]/h, h ≠ 0"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "mathematics",
+    "unitId": "calculus",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "mathematics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Mathematics (), \"Function\" is a quantitative concept topic. It is an entry concept of this unit. It completes the unit's conceptual chain.",
+    "coreConcept": "Evaluation discipline is the hidden prerequisite of calculus: f(x + h) expanded correctly today is the difference quotient tomorrow.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: ."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Evaluation discipline is the hidden prerequisite of calculus: f(x + h) expanded correctly today is the difference quotient tomorrow."
+      },
+      {
+        "stage": "Key principles",
+        "content": "f: A -> B assigns exactly one image to each input; range = set of images, may be smaller than codomain. Equality of functions: same domain AND same values. Evaluation: substitute the whole input, including inside roots and piecewise branches. Difference quotient [f(x+h) - f(x)]/h: expand f(x+h) fully, factor out h, cancel (h != 0 licensed) - the derivative's seed. Natural domain: the usual bans. Piecewise: pick the branch whose interval contains the input; boundary ownership is declared by the definition. · Evaluation discipline is the hidden prerequisite of calculus: f(x + h) expanded correctly today is the difference quotient tomorrow."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "f: A → B; range = {f(x) : x ∈ A} · difference quotient: [f(x + h) − f(x)]/h, h ≠ 0 · piecewise: value = branch rule on the interval containing the input"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Notation Before Limits → 2. Fundamental Concepts → 3. Scientific Definitions → 4. Detailed Explanation"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "The h that cancels - f(x+h) - f(x) always factors h out; the cancellation is legal because h != 0 in the difference quotient - the same exclusion logic as limits. · For f(x) = x² − 3x + 2, find f(0), f(2) and simplify [f(x+h) − f(x)]/h. · Find the natural domain of (x + 1)/(x² − 4) and evaluate f(3)."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Show the expansion of f(x + h) line by line - compressed jumps hide sign errors and lose method marks. · Substitute wholesale. Factor h out of f(x+h) - f(x). Piecewise: check the interval first. Domain: the usual three bans."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite:",
+      "Read the core definition: Evaluation discipline is the hidden prerequisite of calculus: f(x + h) expanded correctly today is the difference quotient tomorrow.",
+      "Study 1. Topic Introduction — Notation Before Limits",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Scientific Definitions",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "E…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Notation Before Limits",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "4. Detailed Explanation"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "d…",
+        "pi…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "F…",
+        "Fi…",
+        "Eva…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "**N…"
+      ],
+      "examFocus": [
+        "…",
+        "S…"
+      ]
+    },
+    "summary": "Before limits, the vocabulary: a **function** f: A → B assigns exactly one image to each input, with **range** = the images actually achieved (possibly smaller than the codomain) and equality of functions requiring matching domains *and* values. **Evaluation** is wholesale substitution — including inside roots and piecewise branches, where the branch whose interval contains the input decides (boundary ownership is declared, not guessed). The **difference quotient** [f(x+h) − f(x)]/h is the topic's real protagonist: expanding f(x+h) fully (x² − 3x + 2 gives h(2x + h − 3)/h = 2x + h − 3) and cancelling h — licensed by h ≠ 0 — is the exact muscle the derivative will demand. The **natural domain** follows the standing bans; piecewise joints preview one-sided limits. Functions are expressions plus contracts: domain declared, branch chosen, h cancelled."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB-style (3m): If f(x) = x² − 3x + 2, find f(0), f(2), and simplify the difference quotient [f(x + h) − f(x)]/h.** — **Evaluations:** f(0) = 0 − 0 + 2 = **2**; f(2) = 4 − 6 + 2 = **0**. **Difference quotient:** first expand f(x + h) = (x + h)² − 3(x + h) + 2 = x² + 2xh + h² − 3x − 3h + 2 — substituting the *whole* input, not adding h to the output. Then f(x+h) − f(x) = 2xh + h² − 3h = **h(2x + h − 3)** — h factors out cleanly. **Quotient:** h(2x + h − 3)/h = **2x + h − 3**, the cancellation licensed because h ≠ 0 in the difference quotient. (Preview: letting h → 0 gives 2x − 3 — the derivative this quotient is rehearsing.)",
+      "**NEB-style (2m): Find the natural domain of f(x) = (x + 1)/(x² − 4) and evaluate f(3).** — **Domain:** the single ban is the denominator: x² − 4 ≠ 0 ⟹ (x−2)(x+2) ≠ 0 ⟹ **x ≠ 2 and x ≠ −2**. Domain = **ℝ \\ {−2, 2}** = (−∞, −2) ∪ (−2, 2) ∪ (2, ∞). No root or log bans apply. **Evaluation:** f(3) = (3 + 1)/(9 − 4) = **4/5** — a legal input since 3 ∉ {±2}.",
+      "**NEB-style (2m): Let f(x) = x + 1 for x < 2 and f(x) = x² − 1 for x ≥ 2. Evaluate f(1), f(2) and f(3).** — **f(1):** 1 < 2 ⟹ first branch: 1 + 1 = **2**. **f(2):** 2 ≥ 2 ⟹ second branch (the boundary belongs to the ≥ piece by the definition): 4 − 1 = **3**. **f(3):** second branch: 9 − 1 = **8**. **Note:** boundary ownership is part of the function's definition — here x = 2 is claimed by the second branch, which also means the two branches disagree at the joint (2 vs 3), a jump the one-sided limits of later rows will measure precisely.",
+      "**NEB-style (5m): For f(x) = (x+1)/(x² − 1), state the domain, simplify where licensed, and evaluate lim_{x→1} f(x).** — **Domain:** denominator x² − 1 = 0 at x = ±1 ⟹ domain is **ℝ \\ {−1, 1}**. **Simplify:** x² − 1 = (x−1)(x+1), so f(x) = (x+1)/[(x−1)(x+1)] = **1/(x−1)** for x ≠ −1 (cancelling x+1 is licensed only off the domain). **Limit at x = 1:** 1 is in neither the original nor the simplified domain; as x → 1, 1/(x−1) blows up — from the right +∞, from the left −∞ ⟹ **the limit does not exist** (the sides disagree at infinity). **Deep point:** the cancellation at x = −1 removed a *hole* (limit exists there: 1/(−2) = −1/2), but x = 1 remains a genuine **vertical wall** — simplification can erase removable breaks, never infinite ones; knowing which root survived cancellation tells you which discontinuity type remains.",
+      "**NEB-style (6m): A piecewise function is defined by f(x) = x + 3 for x < 2, f(x) = ax² for x ≥ 2. Find a so that lim_{x→2} f(x) exists, and give the limit.** — **Two-sided requirement:** the limit at the joint x = 2 exists only if the two one-sided limits agree. **Left side (x → 2⁻, first piece):** lim (x + 3) = 2 + 3 = **5** (polynomial ⟹ substitution licensed). **Right side (x → 2⁺, second piece):** lim ax² = a·4 = **4a** (polynomial ⟹ substitution licensed). **Set equal:** 4a = 5 ⟹ **a = 5/4**. **The limit:** with a = 5/4, both sides give **5**, so lim_{x→2} f(x) = 5. **Bonus check:** f(2) = a·4 = 5 = limit ⟹ f is also continuous at the joint — matching the one-sided limits automatically made the value match, because the second piece's formula was used to define f(2). **Deep point:** a piecewise joint is a conditional machine's seam; the existence theorem (LHL = RHL) is the tool that welds it, and solving for the constant is the three-part test run in reverse."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Function\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Function — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "f: A -> B assigns exactly one image to each input; range = set of images, may be smaller than codomain. Equality of functions: same domain AND same values. Evaluation: substitute the whole input, including inside roots a…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "f: A → B; range = {f(x) : x ∈ A}",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "difference quotient: [f(x + h) − f(x)]/h, h ≠ 0",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "piecewise: value = branch rule on the interval containing the input",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Evaluation discipline is the hidden prerequisite of calculus: f(x + h) expanded correctly today is the difference quotient tomorrow.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "❌ f(x) means f times x. ✅ f(x) is the function's output at input x",
+          "a name, not a product."
+        ],
+        [
+          "Common error",
+          "❌ f(x+1) = f(x) + 1 always. ✅ Only linear functions with slope 1 behave that way; generally substitute x+1 into the rule."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "f: A → B; range = {f(x) : x ∈ A}",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "difference quotient: [f(x + h) − f(x)]/h, h ≠ 0",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "piecewise: value = branch rule on the interval containing the input",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Substitute wholesale. Factor h out of f(x+h) - f(x). Piecewise: check the interval first. Domain: the usual three bans.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "A function assigns to each input:",
+          "B",
+          "Single-valuedness is the definition."
+        ],
+        [
+          "Q2",
+          "The domain of 1/(x−1) is:",
+          "B",
+          "Exclude the pole."
+        ],
+        [
+          "Q3",
+          "f(x) = 5 is:",
+          "B",
+          "One output for every input — still a function."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Function — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Function  diagram",
+      "schematic": true,
+      "nodes": [
+        "Function",
+        "1. Topic Introduction — Notation Before Limits",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Function — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Function labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "f: A -> B assigns exactly one image to each input; range = set of images, may be smaller than codomain. Equality of functions: same domain AND same values. Evaluation: substitute the whole input, including inside roots and piecewise branches. Difference quotient [f(x+h) - f(x)]/h: expand f(x+h) fully, factor out h, cancel (h != 0 licensed) - the derivative's seed. Natural domain: the usual bans. Piecewise: pick the branch whose interval contains the input; boundary ownership is declared by the definition.",
+        "f: A → B; range = {f(x) : x ∈ A}",
+        "difference quotient: [f(x + h) − f(x)]/h, h ≠ 0"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Function",
+    "classification": "Syllabus topic",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Before limits, the vocabulary: a **function** f: A → B assigns exactly one image to each input, with **range** = the images actually achieved (possibly smaller than the codomain) and equality of functions requiring matching domains *and* values. **Evaluation** is wholesale substitution — including inside roots and piecewise branches, where the branch whose interval contains the input decides (boundary ownership is declared, not guessed). The **difference quotient** [f(x+h) − f(x)]/h is the topic's real protagonist: expanding f(x+h) fully (x² − 3x + 2 gives h(2x + h − 3)/h = 2x + h − 3) and cancelling h — licensed by h ≠ 0 — is the exact muscle the derivative will demand. The **natural domain** follows the standing bans; piecewise joints preview one-sided limits. Functions are expressions plus contracts: domain declared, branch chosen, h cancelled.",
+          "Evaluation discipline is the hidden prerequisite of calculus: f(x + h) expanded correctly today is the difference quotient tomorrow.",
+          "f: A -> B assigns exactly one image to each input; range = set of images, may be smaller than codomain. Equality of functions: same domain AND same values. Evaluation: substitute the whole input, including inside roots and piecewise branches. Difference quotient [f(x+h) - f(x)]/h: expand f(x+h) fully, factor out h, cancel (h != 0 licensed) - the derivative's seed. Natural domain: the usual bans. Piecewise: pick the branch whose interval contains the input; boundary ownership is declared by the definition."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Notation Before Limits",
+          "2. Fundamental Concepts",
+          "3. Scientific Definitions",
+          "4. Detailed Explanation",
+          "\"f: A -> B assigns exactly one image per input; [f(x+h) - f(x)]/h is the difference quotient; piecewise evaluation selects the branch containing the input.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "f: A → B; range = {f(x) : x ∈ A}",
+          "difference quotient: [f(x + h) − f(x)]/h, h ≠ 0",
+          "piecewise: value = branch rule on the interval containing the input"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***The h that cancels*** - f(x+h) - f(x) always factors h out; the cancellation is legal because h != 0 in the difference quotient - the same exclusion logic as limits."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ f(x) means f times x. ✅ f(x) is the function's output at input x — a name, not a product.",
+          "❌ f(x+1) = f(x) + 1 always. ✅ Only linear functions with slope 1 behave that way; generally substitute x+1 into the rule."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Substitute wholesale. Factor h out of f(x+h) - f(x). Piecewise: check the interval first. Domain: the usual three bans.",
+          "Show the expansion of f(x + h) line by line - compressed jumps hide sign errors and lose method marks."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "**NEB-style (3m): If f(x) = x² − 3x + 2, find f(0), f(2), and simplify the difference quotient [f(x + h) − f(x)]/h.** — **Evaluations:** f(0) = 0 − 0 + 2 = **2**; f(2) = 4 − 6 + 2 = **0**. **Difference quotient:** first expand f(x + h) = (x + h)² − 3(x + h) + 2 = x² + 2xh + h² − 3x − 3h + 2 — substituting the *whole* input, not adding h to the output. Then f(x+h) − f(x) = 2xh + h² − 3h = **h(2x + h − 3)** — h factors out cleanly. **Quotient:** h(2x + h − 3)/h = **2x + h − 3**, the cancellation licensed because h ≠ 0 in the difference quotient. (Preview: letting h → 0 gives 2x − 3 — the derivative this quotient is rehearsing.)",
+          "**NEB-style (2m): Find the natural domain of f(x) = (x + 1)/(x² − 4) and evaluate f(3).** — **Domain:** the single ban is the denominator: x² − 4 ≠ 0 ⟹ (x−2)(x+2) ≠ 0 ⟹ **x ≠ 2 and x ≠ −2**. Domain = **ℝ \\ {−2, 2}** = (−∞, −2) ∪ (−2, 2) ∪ (2, ∞). No root or log bans apply. **Evaluation:** f(3) = (3 + 1)/(9 − 4) = **4/5** — a legal input since 3 ∉ {±2}."
+        ]
+      }
+    ]
+  }
+}

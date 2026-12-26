@@ -1,0 +1,734 @@
+{
+  "title": "Work and Power in Electrical Circuits",
+  "unitSlug": "dc-circuits",
+  "topicSlug": "work-and-power-in-electrical-circuits",
+  "topicTitle": "Work and power in electrical circuits",
+  "relevance": 100,
+  "notes": [
+    "## 1. Topic Introduction — Watts in the Wire\n\nEvery appliance is a bargain between voltage, current and power. P = VI and its two disguises — I²R and V²/R — decide the bill, the fuse, the brightness and the burn. Electrical heating is the same physics with intent.",
+    "## 2. Fundamental Concepts\n\n### 2.1 Work, power and the three formulas\n\nMoving charge q through potential difference V does work W = qV. Power is the rate:\n$$P = VI = I^2R = \\frac{V^2}{R} \\qquad W = VIt \\qquad \\text{unit: watt (W) = J/s}$$\n- **Series circuit:** same I everywhere → compare power with I²R (the larger resistor dissipates more).\n- **Parallel circuit:** same V across branches → compare with V²/R (the *smaller* resistor dissipates more).\n\n### 2.2 Electrical heating (Joule's law)\n\nCurrent through a resistance converts electrical energy to heat:\n$$H = I^2Rt \\quad \\text{(joules)}$$\n— the basis of toasters, kettles, fuses and electric heating; the bane of transmission cables and hot ICs.\n\n### 2.3 Practical units\n\n- **Kilowatt-hour (kWh):** the energy delivered by 1 kW in 1 hour = 3.6×10⁶ J — the electricity meter's unit.\n- Bulb ratings: a \"60 W, 220 V\" bulb draws 60/220 ≈ 0.27 A and has R = V²/P ≈ 807 Ω when hot.\n\n### 2.4 Worked numericals\n\n**Q (NEB-style):** A 220 V, 100 W bulb: find its resistance and the current drawn.\n- I = P/V = 100/220 ≈ 0.45 A\n- R = V²/P = 220²/100 = 484 Ω\n\n**Q (NEB-style):** An electric kettle of 1500 W boils 1 kg of water from 25 °C in 4 minutes (c = 4200 J/kg·K). Find the efficiency.\n- Needed: mcΔT = 1 × 4200 × 75 = 3.15×10⁵ J\n- Supplied: 1500 × 240 = 3.6×10⁵ J\n- η = 3.15/3.6 ≈ 87.5%",
+    "**Power formulas and when each is the honest comparison**\n\n| Formula | Best when | Series example | Parallel example |\n|---|---|---|---|\n| $P = VI$ | always valid | &#8212; | &#8212; |\n| $P = I²R$ | same I (series) | bigger R wins | misleading |\n| $P = V²/R$ | same V (parallel) | misleading | smaller R wins |\n| Energy | $W = Pt = VIt$ | 1 kWh = 3.6 MJ | &#8212; |",
+    "**Everyday power ratings (NEB context)**\n\n| Appliance | Power | Energy in 1 h |\n|---|---|---|\n| LED bulb | 9 W | 9 Wh |\n| Filament bulb | 60 W | 60 Wh |\n| Fan | 75 W | 75 Wh |\n| Heater | 1500 W | 1.5 kWh |\n| 1 unit (kWh) | 1000 W for 1 h | 3.6 MJ |",
+    "### Deep dive: one watt, three formulas — pick by what is shared\n\nElectrical work is $W = VIt$ and power $P = VI = I^2R = V^2/R$; the three forms are algebraically identical *only* when you know which quantity is common to the elements. In series, the same I flows, so comparing $I^2R$ is honest — the larger R dissipates more. In parallel, the same V sits across each branch, so comparing $V^2/R$ is honest — the smaller R dissipates more. Mixing the forms up is the classic NEB error. The kilowatt-hour is the commercial unit: 1 kWh = 3.6 MJ, the energy a 1 kW load uses in one hour, and it is what the electricity meter reads.",
+    "```svg Series vs parallel — which R dissipates more\n<svg viewBox=\"0 0 640 260\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><rect x=\"70\" y=\"70\" width=\"230\" height=\"110\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/><text x=\"185\" y=\"100\" fill=\"#1d4ed8\">series (same I)</text><text x=\"185\" y=\"125\" fill=\"#374151\" font-size=\"12\">P = I&#178;R</text><text x=\"185\" y=\"150\" fill=\"#374151\" font-size=\"12\">bigger R &#8594; more heat</text><rect x=\"340\" y=\"70\" width=\"230\" height=\"110\" rx=\"10\" fill=\"#f0fdf4\" stroke=\"#166534\"/><text x=\"455\" y=\"100\" fill=\"#166534\">parallel (same V)</text><text x=\"455\" y=\"125\" fill=\"#374151\" font-size=\"12\">P = V&#178;/R</text><text x=\"455\" y=\"150\" fill=\"#374151\" font-size=\"12\">smaller R &#8594; more heat</text></g><text x=\"320\" y=\"225\" text-anchor=\"middle\" fill=\"#6b7280\" font-size=\"13\">use the formula with the shared quantity</text></svg>\n```",
+    "## 3. Conceptual Relationships\n\n- **To Topic 99:** P = V²/R compares resistances at fixed voltage; P = I²R at fixed current.\n- **To Topic 103:** the internal drop Ir dissipates I²r inside the battery — power \"lost\".\n- **To heat (Units 9–11):** Joule heating feeds the same calorimetry equations.",
+    "## 4. Exam Orientation and Previous Year Questions (NEB)\n\n### 4.1 Verified PYQs from the solved-paper bank\n\nNo verified PYQ for this exact topic in the bank. Practise the three power formulas, bulb-rating numericals and kWh conversions as **NEB-style practice** (2–3m).\n\n### 4.2 Likely question forms\n\n1. Derive P = VI and state the two other forms (3m).\n2. Bulb rating numerical (2–3m).\n3. Why do transmission cables use high voltage? (2m)\n\n### 4.3 Common examination mistakes\n\n1. Using the wrong form for the circuit: I²R for series comparisons, V²/R for parallel.\n2. Forgetting 1 kWh = 3.6×10⁶ J.\n3. Mixing the bulb's hot resistance with its cold resistance.",
+    "```svg 1 kWh = 3.6 MJ — the meter's unit\n<svg viewBox=\"0 0 640 220\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"220\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><rect x=\"140\" y=\"70\" width=\"160\" height=\"80\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/><text x=\"220\" y=\"100\" fill=\"#1d4ed8\">1 kWh</text><text x=\"220\" y=\"125\" fill=\"#374151\" font-size=\"12\">1000 W &#215; 1 h</text><rect x=\"360\" y=\"70\" width=\"160\" height=\"80\" rx=\"10\" fill=\"#f0fdf4\" stroke=\"#166534\"/><text x=\"440\" y=\"100\" fill=\"#166534\">= 3.6 MJ</text><text x=\"440\" y=\"125\" fill=\"#374151\" font-size=\"12\">= 3.6&#215;10&#8310; J</text></g><text x=\"320\" y=\"195\" text-anchor=\"middle\" fill=\"#6b7280\">1 unit on the electricity bill = 1 kWh</text></svg>\n```",
+    "## DC circuits",
+    "Ohm's law V = IR for a resistor; power P = VI = I²R = V²/R. Kirchhoff's laws: junction rule (charge conservation: ΣI = 0) and loop rule (energy conservation: ΣV = 0). Resistors in series add; in parallel reciprocals add. EMF drives current through the internal resistance: V = E − Ir. Ammeter (low R) in series, voltmeter (high R) in parallel; fuses protect circuits.",
+    "### Diagram: Work and power in electrical circuits - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Work and power in electrical circuits - figure 3 axes sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">independent quantity</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">dependent quantity</text>\n  <polyline points=\"80,220 180,190 280,120 380,90 460,60\" fill=\"none\" stroke=\"#2b6cb0\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">typical relation</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Work and power in electrical circuits - figure 3</text>\n</svg>\n```",
+    "### Diagram: Work and power in electrical circuits - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Work and power in electrical circuits - figure 4 cause and effect\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">law</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">equation</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">result</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Work and power in electrical circuits - figure 4</text>\n</svg>\n```",
+    "### Diagram: Work and power in electrical circuits - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Work and power in electrical circuits - figure 5 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">quantity</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">symbol</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">SI unit</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">force</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">F</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">newton</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">E</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">joule</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">power</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">P</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">watt</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Work and power in electrical circuits - figure 5</text>\n</svg>\n```"
+  ],
+  "confusion": [
+    "**Series → compare with I²R; parallel → compare with V²/R** — pick the formula whose variable is common.",
+    "**1 kWh = 3.6×10⁶ J** — the meter's unit, not a power."
+  ],
+  "practice": [
+    "Why do kettles need thick short elements while transmission lines want thin long ones... or do they?"
+  ],
+  "universalFacts": [
+    "Grids transmit at hundreds of kV because P_loss = I²R shrinks as I falls for the same delivered power."
+  ],
+  "animation3D": "dc-circuits",
+  "motionGraphics": "dc-circuits",
+  "specificConditions": [
+    "**Power Formula Context:** $P = I^2R$ is used when current is known (series circuits). $P = V^2/R$ is used when voltage is known (parallel circuits). Both are derived from $P = VI$ and Ohm's law; using the wrong one gives incorrect results because $V$ and $I$ are coupled through $R$.",
+    "**Joule Heating is Irreversible:** The power $P = I^2R$ dissipated in a resistor represents an irreversible conversion of electrical energy to heat. It cannot be recovered within the circuit. This is distinct from energy stored in inductors/capacitors or converted to mechanical work.",
+    "**Energy Units:** Electrical energy is measured in joules (SI) or kilowatt-hours (practical). $1 \\text{ kWh} = 3.6 \\times 10^6 \\text{ J}$. Power (watts) is the *rate* of energy transfer, not energy itself."
+  ],
+  "visualType": "power-concept",
+  "source": "skeleton-v2",
+  "enrichedContent": {
+    "notes": [
+      "## 1. Topic Introduction — Watts in the Wire\n\nEvery appliance is a bargain between voltage, current and power. P = VI and its two disguises — I²R and V²/R — decide the bill, the fuse, the brightness and the burn. Electrical heating is the same physics with intent.",
+      "## 2. Fundamental Concepts\n\n### 2.1 Work, power and the three formulas\n\nMoving charge q through potential difference V does work W = qV. Power is the rate:\n$$P = VI = I^2R = \\frac{V^2}{R} \\qquad W = VIt \\qquad \\text{unit: watt (W) = J/s}$$\n- **Series circuit:** same I everywhere → compare power with I²R (the larger resistor dissipates more).\n- **Parallel circuit:** same V across branches → compare with V²/R (the *smaller* resistor dissipates more).\n\n### 2.2 Electrical heating (Joule's law)\n\nCurrent through a resistance converts electrical energy to heat:\n$$H = I^2Rt \\quad \\text{(joules)}$$\n— the basis of toasters, kettles, fuses and electric heating; the bane of transmission cables and hot ICs.\n\n### 2.3 Practical units\n\n- **Kilowatt-hour (kWh):** the energy delivered by 1 kW in 1 hour = 3.6×10⁶ J — the electricity meter's unit.\n- Bulb ratings: a \"60 W, 220 V\" bulb draws 60/220 ≈ 0.27 A and has R = V²/P ≈ 807 Ω when hot.\n\n### 2.4 Worked numericals\n\n**Q (NEB-style):** A 220 V, 100 W bulb: find its resistance and the current drawn.\n- I = P/V = 100/220 ≈ 0.45 A\n- R = V²/P = 220²/100 = 484 Ω\n\n**Q (NEB-style):** An electric kettle of 1500 W boils 1 kg of water from 25 °C in 4 minutes (c = 4200 J/kg·K). Find the efficiency.\n- Needed: mcΔT = 1 × 4200 × 75 = 3.15×10⁵ J\n- Supplied: 1500 × 240 = 3.6×10⁵ J\n- η = 3.15/3.6 ≈ 87.5%",
+      "**Power formulas and when each is the honest comparison**\n\n| Formula | Best when | Series example | Parallel example |\n|---|---|---|---|\n| $P = VI$ | always valid | &#8212; | &#8212; |\n| $P = I²R$ | same I (series) | bigger R wins | misleading |\n| $P = V²/R$ | same V (parallel) | misleading | smaller R wins |\n| Energy | $W = Pt = VIt$ | 1 kWh = 3.6 MJ | &#8212; |",
+      "**Everyday power ratings (NEB context)**\n\n| Appliance | Power | Energy in 1 h |\n|---|---|---|\n| LED bulb | 9 W | 9 Wh |\n| Filament bulb | 60 W | 60 Wh |\n| Fan | 75 W | 75 Wh |\n| Heater | 1500 W | 1.5 kWh |\n| 1 unit (kWh) | 1000 W for 1 h | 3.6 MJ |",
+      "### Deep dive: one watt, three formulas — pick by what is shared\n\nElectrical work is $W = VIt$ and power $P = VI = I^2R = V^2/R$; the three forms are algebraically identical *only* when you know which quantity is common to the elements. In series, the same I flows, so comparing $I^2R$ is honest — the larger R dissipates more. In parallel, the same V sits across each branch, so comparing $V^2/R$ is honest — the smaller R dissipates more. Mixing the forms up is the classic NEB error. The kilowatt-hour is the commercial unit: 1 kWh = 3.6 MJ, the energy a 1 kW load uses in one hour, and it is what the electricity meter reads.",
+      "```svg Series vs parallel — which R dissipates more\n<svg viewBox=\"0 0 640 260\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><rect x=\"70\" y=\"70\" width=\"230\" height=\"110\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/><text x=\"185\" y=\"100\" fill=\"#1d4ed8\">series (same I)</text><text x=\"185\" y=\"125\" fill=\"#374151\" font-size=\"12\">P = I&#178;R</text><text x=\"185\" y=\"150\" fill=\"#374151\" font-size=\"12\">bigger R &#8594; more heat</text><rect x=\"340\" y=\"70\" width=\"230\" height=\"110\" rx=\"10\" fill=\"#f0fdf4\" stroke=\"#166534\"/><text x=\"455\" y=\"100\" fill=\"#166534\">parallel (same V)</text><text x=\"455\" y=\"125\" fill=\"#374151\" font-size=\"12\">P = V&#178;/R</text><text x=\"455\" y=\"150\" fill=\"#374151\" font-size=\"12\">smaller R &#8594; more heat</text></g><text x=\"320\" y=\"225\" text-anchor=\"middle\" fill=\"#6b7280\" font-size=\"13\">use the formula with the shared quantity</text></svg>\n```",
+      "## 3. Conceptual Relationships\n\n- **To Topic 99:** P = V²/R compares resistances at fixed voltage; P = I²R at fixed current.\n- **To Topic 103:** the internal drop Ir dissipates I²r inside the battery — power \"lost\".\n- **To heat (Units 9–11):** Joule heating feeds the same calorimetry equations.",
+      "## 4. Exam Orientation and Previous Year Questions (NEB)\n\n### 4.1 Verified PYQs from the solved-paper bank\n\nNo verified PYQ for this exact topic in the bank. Practise the three power formulas, bulb-rating numericals and kWh conversions as **NEB-style practice** (2–3m).\n\n### 4.2 Likely question forms\n\n1. Derive P = VI and state the two other forms (3m).\n2. Bulb rating numerical (2–3m).\n3. Why do transmission cables use high voltage? (2m)\n\n### 4.3 Common examination mistakes\n\n1. Using the wrong form for the circuit: I²R for series comparisons, V²/R for parallel.\n2. Forgetting 1 kWh = 3.6×10⁶ J.\n3. Mixing the bulb's hot resistance with its cold resistance.",
+      "```svg 1 kWh = 3.6 MJ — the meter's unit\n<svg viewBox=\"0 0 640 220\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"220\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><rect x=\"140\" y=\"70\" width=\"160\" height=\"80\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/><text x=\"220\" y=\"100\" fill=\"#1d4ed8\">1 kWh</text><text x=\"220\" y=\"125\" fill=\"#374151\" font-size=\"12\">1000 W &#215; 1 h</text><rect x=\"360\" y=\"70\" width=\"160\" height=\"80\" rx=\"10\" fill=\"#f0fdf4\" stroke=\"#166534\"/><text x=\"440\" y=\"100\" fill=\"#166534\">= 3.6 MJ</text><text x=\"440\" y=\"125\" fill=\"#374151\" font-size=\"12\">= 3.6&#215;10&#8310; J</text></g><text x=\"320\" y=\"195\" text-anchor=\"middle\" fill=\"#6b7280\">1 unit on the electricity bill = 1 kWh</text></svg>\n```"
+    ],
+    "confusion": [
+      "**Series → compare with I²R; parallel → compare with V²/R** — pick the formula whose variable is common.",
+      "**1 kWh = 3.6×10⁶ J** — the meter's unit, not a power."
+    ],
+    "keyPoints": [
+      "P = VI = I²R = V²/R; H = I²Rt; 1 kWh = 3.6 MJ."
+    ],
+    "importantConcepts": [
+      "**Joule heating is unavoidable dissipation** — every real current pays I²R."
+    ],
+    "examples": [
+      "***60 W bulb at 220 V*** — I ≈ 0.27 A, hot R ≈ 807 Ω."
+    ],
+    "universalFacts": [
+      "Grids transmit at hundreds of kV because P_loss = I²R shrinks as I falls for the same delivered power."
+    ],
+    "importantStatements": [
+      "\"Electric power is the rate at which electrical energy is converted: P = VI.\""
+    ],
+    "importantNotes": [
+      "No verified PYQ; NEB-style practice (formulas 3m, ratings 2–3m)."
+    ],
+    "examShortTricks": [
+      "\"Bulb: R = V²/P, I = P/V.\""
+    ],
+    "examNotes": [
+      "Choose the comparison formula by what's common in the circuit."
+    ],
+    "formulas": [
+      "- P = VI = I²R = V²/R\n- H = I²Rt (Joule's law of heating)\n- 1 kWh = 3.6×10⁶ J"
+    ],
+    "practice": [
+      "Why do kettles need thick short elements while transmission lines want thin long ones... or do they?"
+    ],
+    "practiceQuestions": [
+      "**Numerical (3m): A 220 V, 60 W bulb: find I and hot resistance.** — I = 60/220 ≈ 0.27 A; R = 220²/60 ≈ 807 Ω."
+    ]
+  },
+  "keyPoints": [
+    "P = VI = I²R = V²/R; H = I²Rt; 1 kWh = 3.6 MJ."
+  ],
+  "importantConcepts": [
+    "**Joule heating is unavoidable dissipation** — every real current pays I²R."
+  ],
+  "examples": [
+    "***60 W bulb at 220 V*** — I ≈ 0.27 A, hot R ≈ 807 Ω."
+  ],
+  "importantStatements": [
+    "\"Electric power is the rate at which electrical energy is converted: P = VI.\""
+  ],
+  "importantNotes": [
+    "No verified PYQ; NEB-style practice (formulas 3m, ratings 2–3m)."
+  ],
+  "examShortTricks": [
+    "Bulb arithmetic: R = V²/P and I = P/V — a '100 W, 220 V' bulb has R = 484 Ω and I = 0.45 A; run it at 110 V and P drops to V²/R = 25 W (quarter power at half voltage), the dimmer-switch physics."
+  ],
+  "examNotes": [
+    "Choose the comparison formula by what's common in the circuit."
+  ],
+  "formulas": [
+    "- P = VI = I²R = V²/R\n- H = I²Rt (Joule's law of heating)\n- 1 kWh = 3.6×10⁶ J"
+  ],
+  "practiceQuestions": [
+    "**Numerical (3m): A 220 V, 60 W bulb: find I and hot resistance.** — I = 60/220 ≈ 0.27 A; R = 220²/60 ≈ 807 Ω."
+  ],
+  "summary": "Electrical work W = qV becomes power $P = VI = I^2R = V^2/R$ (watt). Choose the form by what's common: in series compare I²R (bigger resistor dissipates more); in parallel compare V²/R (smaller resistor wins). Joule heating $H = I^2Rt$ converts electrical energy to heat — toasters by design, transmission losses by accident (hence high-voltage grids). Bulb ratings decode as I = P/V and R = V²/P (a 220 V, 100 W bulb draws 0.45 A through 484 Ω hot). The **kilowatt-hour**, 3.6×10⁶ J, is the commercial unit on every electricity bill.",
+  "mcqs": [
+    {
+      "question": "Power dissipated in a resistor is:",
+      "options": [
+        "VI",
+        "V²/R",
+        "I²R",
+        "All of these"
+      ],
+      "answer": "D",
+      "explanation": "Equivalent forms."
+    },
+    {
+      "question": "In a series circuit, compare dissipation with:",
+      "options": [
+        "V²/R",
+        "I²R",
+        "Either",
+        "Neither"
+      ],
+      "answer": "B",
+      "explanation": "I is common."
+    },
+    {
+      "question": "In a parallel circuit, compare with:",
+      "options": [
+        "V²/R",
+        "I²R",
+        "Either",
+        "Neither"
+      ],
+      "answer": "A",
+      "explanation": "V is common."
+    },
+    {
+      "question": "1 kWh equals:",
+      "options": [
+        "3.6×10⁶ J",
+        "3.6×10³ J",
+        "1000 J",
+        "6×10⁶ J"
+      ],
+      "answer": "A",
+      "explanation": "Kilowatt × hour."
+    },
+    {
+      "question": "A 220 V, 100 W bulb draws:",
+      "options": [
+        "0.45 A",
+        "2.2 A",
+        "100 A",
+        "0.1 A"
+      ],
+      "answer": "A",
+      "explanation": "P/V."
+    },
+    {
+      "question": "Its hot resistance is:",
+      "options": [
+        "484 Ω",
+        "220 Ω",
+        "100 Ω",
+        "48.4 Ω"
+      ],
+      "answer": "A",
+      "explanation": "V²/P."
+    },
+    {
+      "question": "Joule's law of heating:",
+      "options": [
+        "H = IRt",
+        "H = I²Rt",
+        "H = IR²t",
+        "H = IR/t"
+      ],
+      "answer": "B",
+      "explanation": "Heat ∝ I²."
+    },
+    {
+      "question": "Transmission uses high voltage to:",
+      "options": [
+        "Increase current",
+        "Reduce I²R losses",
+        "Increase resistance",
+        "Heat cables"
+      ],
+      "answer": "B",
+      "explanation": "Same power, less current."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "Power dissipated in a resistor is:",
+      "options": [
+        "VI",
+        "V²/R",
+        "I²R",
+        "All of these"
+      ],
+      "answer": "D",
+      "explanation": "Equivalent forms."
+    },
+    {
+      "question": "In a series circuit, compare dissipation with:",
+      "options": [
+        "V²/R",
+        "I²R",
+        "Either",
+        "Neither"
+      ],
+      "answer": "B",
+      "explanation": "I is common."
+    },
+    {
+      "question": "In a parallel circuit, compare with:",
+      "options": [
+        "V²/R",
+        "I²R",
+        "Either",
+        "Neither"
+      ],
+      "answer": "A",
+      "explanation": "V is common."
+    },
+    {
+      "question": "1 kWh equals:",
+      "options": [
+        "3.6×10⁶ J",
+        "3.6×10³ J",
+        "1000 J",
+        "6×10⁶ J"
+      ],
+      "answer": "A",
+      "explanation": "Kilowatt × hour."
+    },
+    {
+      "question": "A 220 V, 100 W bulb draws:",
+      "options": [
+        "0.45 A",
+        "2.2 A",
+        "100 A",
+        "0.1 A"
+      ],
+      "answer": "A",
+      "explanation": "P/V."
+    },
+    {
+      "question": "Its hot resistance is:",
+      "options": [
+        "484 Ω",
+        "220 Ω",
+        "100 Ω",
+        "48.4 Ω"
+      ],
+      "answer": "A",
+      "explanation": "V²/P."
+    },
+    {
+      "question": "Joule's law of heating:",
+      "options": [
+        "H = IRt",
+        "H = I²Rt",
+        "H = IR²t",
+        "H = IR/t"
+      ],
+      "answer": "B",
+      "explanation": "Heat ∝ I²."
+    },
+    {
+      "question": "Transmission uses high voltage to:",
+      "options": [
+        "Increase current",
+        "Reduce I²R losses",
+        "Increase resistance",
+        "Heat cables"
+      ],
+      "answer": "B",
+      "explanation": "Same power, less current."
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Work and power in electrical circuits",
+    "classification": "NEB high priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Electrical work W = qV becomes power $P = VI = I^2R = V^2/R$ (watt). Choose the form by what's common: in series compare I²R (bigger resistor dissipates more); in parallel compare V²/R (smaller resistor wins). Joule heating $H = I^2Rt$ converts electrical energy to heat — toasters by design, transmission losses by accident (hence high-voltage grids). Bulb ratings decode as I = P/V and R = V²/P (a 220 V, 100 W bulb draws 0.45 A through 484 Ω hot). The **kilowatt-hour**, 3.6×10⁶ J, is the commercial unit on every electricity bill.",
+          "**Joule heating is unavoidable dissipation** — every real current pays I²R.",
+          "P = VI = I²R = V²/R; H = I²Rt; 1 kWh = 3.6 MJ."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Watts in the Wire",
+          "2. Fundamental Concepts",
+          "Deep dive: one watt, three formulas — pick by what is shared",
+          "3. Conceptual Relationships",
+          "\"Electric power is the rate at which electrical energy is converted: P = VI.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- P = VI = I²R = V²/R\n- H = I²Rt (Joule's law of heating)\n- 1 kWh = 3.6×10⁶ J",
+          "**Power Formula Context:** $P = I^2R$ is used when current is known (series circuits). $P = V^2/R$ is used when voltage is known (parallel circuits). Both are derived from $P = VI$ and Ohm's law; using the wrong one gives incorrect results because $V$ and $I$ are coupled through $R$.",
+          "**Joule Heating is Irreversible:** The power $P = I^2R$ dissipated in a resistor represents an irreversible conversion of electrical energy to heat. It cannot be recovered within the circuit. This is distinct from energy stored in inductors/capacitors or converted to mechanical work.",
+          "**Energy Units:** Electrical energy is measured in joules (SI) or kilowatt-hours (practical). $1 \\text{ kWh} = 3.6 \\times 10^6 \\text{ J}$. Power (watts) is the *rate* of energy transfer, not energy itself."
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***60 W bulb at 220 V*** — I ≈ 0.27 A, hot R ≈ 807 Ω."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**Series → compare with I²R; parallel → compare with V²/R** — pick the formula whose variable is common.",
+          "**1 kWh = 3.6×10⁶ J** — the meter's unit, not a power."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Bulb arithmetic: R = V²/P and I = P/V — a '100 W, 220 V' bulb has R = 484 Ω and I = 0.45 A; run it at 110 V and P drops to V²/R = 25 W (quarter power at half voltage), the dimmer-switch physics.",
+          "Choose the comparison formula by what's common in the circuit."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**Numerical (3m): A 220 V, 60 W bulb: find I and hot resistance.** — I = 60/220 ≈ 0.27 A; R = 220²/60 ≈ 807 Ω."
+        ]
+      }
+    ]
+  },
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define work, energy and power with units.",
+      "steps": [
+        "Work W = F·d cosθ — zero when perpendicular",
+        "Energy — capacity to do work (J)",
+        "Power P = W/t = F·v (W)"
+      ],
+      "answer": "Work transfers energy; power measures the rate of that transfer."
+    },
+    {
+      "id": "2",
+      "question": "Compute work done by a variable force.",
+      "steps": [
+        "W = ∫F dx — area under F–x graph",
+        "Spring: W = ½kx²",
+        "Graph method for piecewise forces"
+      ],
+      "answer": "Variable-force work is the area under the F–x curve."
+    }
+  ],
+  "specialNotes": [
+    "Sign of work: positive when force aids motion, negative when opposing — state it."
+  ],
+  "numericals": [
+    "Problem: A 50 N force at 60° moves a body 5 m. Find the work done.",
+    "Problem: A 60 kg person climbs 5 m stairs in 10 s. Find the power (g = 10)."
+  ],
+  "importantTasks": [
+    "Compute one variable-force work from an F–x graph."
+  ],
+  "diagrams": [
+    {
+      "title": "Work and power in electrical circuits — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Work and power in electrical circuits DC Circuits diagram",
+      "schematic": true,
+      "nodes": [
+        "Electromotive force of a source, internal resistance",
+        "Work and power in electrical circuits",
+        "1. Topic Introduction — Watts in the Wire",
+        "2. Fundamental Concepts",
+        "Deep dive: one watt, three formulas — pick by what is shared",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Work and power in electrical circuits — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Work and power in electrical circuits labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "P = VI = I²R = V²/R; H = I²Rt; 1 kWh = 3.6 MJ.",
+        "- P = VI = I²R = V²/R\n- H = I²Rt (Joule's law of heating)\n- 1 kWh = 3.6×10⁶ J"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "dc-circuits",
+    "syllabusIndex": 22,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Resistances in series and parallel",
+      "Potential divider",
+      "Electromotive force of a source, internal resistance"
+    ],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "DC Circuits",
+    "nebPriorityScore": 82,
+    "nebPriorityTier": "high",
+    "nebPriorityRank": 22,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (DC Circuits), \"Work and power in electrical circuits\" is a quantitative concept topic. It builds on: Potential divider; Electromotive force of a source, internal resistance. It completes the unit's conceptual chain. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Joule heating is unavoidable dissipation — every real current pays I²R.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Potential divider and Electromotive force of a source, internal resistance before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Joule heating is unavoidable dissipation — every real current pays I²R."
+      },
+      {
+        "stage": "Key principles",
+        "content": "P = VI = I²R = V²/R; H = I²Rt; 1 kWh = 3.6 MJ. · Joule heating is unavoidable dissipation — every real current pays I²R."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- P = VI = I²R = V²/R\n- H = I²Rt (Joule's law of heating)\n- 1 kWh = 3.6×10⁶ J · Power Formula Context: $P = I^2R$ is used when current is known (series circuits). $P = V^2/R$ is used when voltage is known (parallel circuits). Both are derived from $P = VI$ and Ohm's law; using the wrong one gives incorrect results because $V$ and $I$ are coupled through $R$. · Joule Heating is Irreversible: The power $P = I^2R$ dissipated in a resistor represents an irreversible conversion of electrical energy to heat. It cannot be recovered within the circuit. This is distinct from energy stored in inductors/capacitors or converted to mechanical work. · Energy Units: Electrical energy is measured in joules (SI) or kilowatt-hours (practical). $1 \\text{ kWh} = 3.6 \\times 10^6 \\text{ J}$. Power (watts) is the rate of energy transfer, not energy itself."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Watts in the Wire → 2. Fundamental Concepts → Deep dive: one watt, three formulas — pick by what is shared → 3. Conceptual Relationships"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Power Formula Context: $P = I^2R$ is used when current is known (series circuits). $P = V^2/R$ is used when voltage is known (parallel circuits). Both are derived from $P = VI$ and Ohm's law; using the wrong one gives incorrect results because $V$ and $I$ are coupled through $R$. · Joule Heating is Irreversible: The power $P = I^2R$ dissipated in a resistor represents an irreversible conversion of electrical energy to heat. It cannot be recovered within the circuit. This is distinct from energy stored in inductors/capacitors or converted to mechanical work. · Energy Units: Electrical energy is measured in joules (SI) or kilowatt-hours (practical). $1 \\text{ kWh} = 3.6 \\times 10^6 \\text{ J}$. Power (watts) is the rate of energy transfer, not energy itself."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "60 W bulb at 220 V — I ≈ 0.27 A, hot R ≈ 807 Ω. · Why do kettles need thick short elements while transmission lines want thin long ones... or do they?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "Choose the comparison formula by what's common in the circuit. · Bulb arithmetic: R = V²/P and I = P/V — a '100 W, 220 V' bulb has R = 484 Ω and I = 0.45 A; run it at 110 V and P drops to V²/R = 25 W (quarter power at half voltage), the dimmer-switch physics."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Electromotive force of a source, internal resistance",
+      "Read the core definition: Joule heating is unavoidable dissipation — every real current pays I²R.",
+      "Study 1. Topic Introduction — Watts in the Wire",
+      "Study 2. Fundamental Concepts",
+      "Study Deep dive: one watt, three formulas — pick by what is shared",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Watts in the Wire",
+        "2. Fundamental Concepts",
+        "Deep dive: one watt, three formulas — pick by what is shared",
+        "3. Conceptual Relationships"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "*…",
+        "**…",
+        "**E…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "*…",
+        "**…"
+      ],
+      "applications": [
+        "…",
+        "W…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "D…",
+        "Co…"
+      ],
+      "examFocus": [
+        "…",
+        "B…"
+      ]
+    },
+    "summary": "Electrical work W = qV becomes power $P = VI = I^2R = V^2/R$ (watt). Choose the form by what's common: in series compare I²R (bigger resistor dissipates more); in parallel compare V²/R (smaller resistor wins). Joule heating $H = I^2Rt$ converts electrical energy to heat — toasters by design, transmission losses by accident (hence high-voltage grids). Bulb ratings decode as I = P/V and R = V²/P (a 220 V, 100 W bulb draws 0.45 A through 484 Ω hot). The **kilowatt-hour**, 3.6×10⁶ J, is the commercial unit on every electricity bill."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**Numerical (3m): A 220 V, 60 W bulb: find I and hot resistance.** — I = 60/220 ≈ 0.27 A; R = 220²/60 ≈ 807 Ω.",
+      "***60 W bulb at 220 V*** — I ≈ 0.27 A, hot R ≈ 807 Ω.",
+      "Explain: P = VI = I²R = V²/R; H = I²Rt; 1 kWh = 3.6 MJ."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Work and power in electrical circuits\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Work and power in electrical circuits — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "P = VI = I²R = V²/R; H = I²Rt; 1 kWh = 3.6 MJ.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- P = VI = I²R = V²/R\n- H = I²Rt (Joule's law of heating)\n- 1 kWh = 3.6×10⁶ J",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Joule heating is unavoidable dissipation — every real current pays I²R.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Series → compare with I²R; parallel → compare with V²/R",
+          "pick the formula whose variable is common."
+        ],
+        [
+          "1 kWh = 3.6×10⁶ J",
+          "the meter's unit, not a power."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- P = VI = I²R = V²/R\n- H = I²Rt (Joule's law of heating)\n- 1 kWh = 3.6×10⁶ J",
+          "State symbols and conditions"
+        ],
+        [
+          "Condition / bound",
+          "Power Formula Context: $P = I^2R$ is used when current is known (series circuits). $P = V^2/R$ is used when voltage is known (parallel circuits). Both are derived from $P = VI$ and Ohm's law; using the wrong one gives in…",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Joule Heating is Irreversible: The power $P = I^2R$ dissipated in a resistor represents an irreversible conversion of electrical energy to heat. It cannot be recovered within the circuit. This is distinct from energy sto…",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Energy Units: Electrical energy is measured in joules (SI) or kilowatt-hours (practical). $1 \\text{ kWh} = 3.6 \\times 10^6 \\text{ J}$. Power (watts) is the rate of energy transfer, not energy itself.",
+          "Check before applying"
+        ],
+        [
+          "Exam shortcut",
+          "Bulb arithmetic: R = V²/P and I = P/V — a '100 W, 220 V' bulb has R = 484 Ω and I = 0.45 A; run it at 110 V and P drops to V²/R = 25 W (quarter power at half voltage), the dimmer-switch physics.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Power dissipated in a resistor is:",
+          "D",
+          "Equivalent forms."
+        ],
+        [
+          "Q2",
+          "In a series circuit, compare dissipation with:",
+          "B",
+          "I is common."
+        ],
+        [
+          "Q3",
+          "In a parallel circuit, compare with:",
+          "A",
+          "V is common."
+        ],
+        [
+          "Q4",
+          "1 kWh equals:",
+          "A",
+          "Kilowatt × hour."
+        ],
+        [
+          "Q5",
+          "A 220 V, 100 W bulb draws:",
+          "A",
+          "P/V."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Temperature–time heating curve",
+      "type": "line-graph",
+      "xAxis": "Time (with constant heat input)",
+      "yAxis": "Temperature (°C)",
+      "relation": "Flat plateaus occur during phase change (latent heat)",
+      "shapeDescription": "Rising line, horizontal plateau, rising line again",
+      "examUse": "Distinguish specific heat from latent heat",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Work and power in electrical circuits — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Work and power in electrical circuits DC Circuits diagram",
+      "schematic": true,
+      "nodes": [
+        "Electromotive force of a source, internal resistance",
+        "Work and power in electrical circuits",
+        "1. Topic Introduction — Watts in the Wire",
+        "2. Fundamental Concepts",
+        "Deep dive: one watt, three formulas — pick by what is shared",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Work and power in electrical circuits — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Work and power in electrical circuits labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "P = VI = I²R = V²/R; H = I²Rt; 1 kWh = 3.6 MJ.",
+        "- P = VI = I²R = V²/R\n- H = I²Rt (Joule's law of heating)\n- 1 kWh = 3.6×10⁶ J"
+      ],
+      "source": "hd-enrichment"
+    }
+  ]
+}

@@ -1,0 +1,798 @@
+{
+  "title": "Electrolysis: qualitative aspect",
+  "unitSlug": "oxidation-and-reduction",
+  "topicSlug": "electrolysis-qualitative-aspect",
+  "topicTitle": "Electrolysis: qualitative aspect",
+  "relevance": 100,
+  "source": "generated",
+  "generatedAt": "2026-09-10T13:48:26.104Z",
+  "notes": [
+    "## 1. Topic Introduction — Forcing Reactions Backwards with Electricity\n\nSpontaneous redox runs a galvanic cell; electricity can also **drive non-spontaneous redox** — that is electrolysis. Pass a current through molten NaCl and sodium metal appears at one electrode, chlorine gas at the other; pass it through CuSO₄ solution and copper plates out. Which ion discharges first is not chance: the **preferential discharge rule** and the electrochemical series decide, and the electrode products of the classic electrolyses are stock exam answers.",
+    "## 2. Fundamental Concepts\n\n### 2.1 The electrolytic cell\n\n- **Electrolysis:** chemical decomposition by passage of direct current through an electrolyte (molten or aqueous).\n- **Cathode:** the **negative** electrode in electrolysis — **reduction** happens here (cations migrate to it, gain electrons).\n- **Anode:** the **positive** electrode — **oxidation** happens here (anions migrate, lose electrons).\n- Memory hook: **AN OX / RED CAT**, with polarity *inverted* from a galvanic cell (electrolysis cathode is −, anode +).\n- Energy conversion: **electrical → chemical** (the reverse of a galvanic cell).\n\n### 2.2 Preferential discharge theory\n\n- When several ions crowd the electrodes, the one **discharged first** is the one requiring **less energy** — related to position in the electrochemical series and concentration.\n- **At the cathode (cations):** discharge ease follows the series *upward from the bottom*: Cu²⁺ > H⁺ > Pb²⁺ > Fe²⁺ > Zn²⁺ > Na⁺ > Ca²⁺ > K⁺ (low-series cations like Cu²⁺ grab electrons most readily; alkali metals resist).\n- **At the anode (anions):** discharge ease: OH⁻ (gives O₂) > I⁻ > Br⁻ > Cl⁻ > F⁻ and SO₄²⁻/NO₃⁻ (rarely discharged — water oxidises instead).\n- **Electrode material matters:** an inert anode (Pt, graphite) is unchanged; a **reactive anode (Cu, Ag) dissolves itself** instead of discharging anions.\n\n### 2.3 The classic electrolyses\n\n- **Molten NaCl (inert electrodes):** cathode: Na⁺ + e⁻ → Na (silvery metal beads); anode: 2Cl⁻ → Cl₂ + 2e⁻ (green-yellow gas). Overall: 2NaCl → 2Na + Cl₂.\n- **Aqueous CuSO₄ with Pt electrodes:** cathode: Cu²⁺ + 2e⁻ → Cu (pink-brown deposit); anode: 4OH⁻ → O₂ + 2H₂O + 4e⁻ (OH⁻ beats SO₄²⁻). Solution turns acidic as Cu²⁺ depletes.\n- **Aqueous CuSO₄ with copper electrodes:** the anode **dissolves**: Cu → Cu²⁺ + 2e⁻, replenishing exactly what the cathode plates out — solution concentration constant. This is the basis of **copper refining and electroplating**.\n- **Acidulated water (dilute H₂SO₄, Pt):** cathode: 2H⁺ + 2e⁻ → H₂; anode: 4OH⁻ → O₂ + 2H₂O + 4e⁻; overall 2H₂O → 2H₂ + O₂ (volume ratio 2 : 1 — Hoffmann voltameter).",
+    "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Polarity in electrolysis |\n|---|---|---|\n| **Electrolysis** | Decomposition by direct current | — |\n| **Cathode** | Electrode where reduction occurs | Negative |\n| **Anode** | Electrode where oxidation occurs | Positive |\n| **Preferential discharge** | Ion needing least energy deposits first | — |\n| **Inert electrode** | Does not react (Pt, graphite) | Either |",
+    "## 4. Detailed Explanation\n\n### 4.1 Why polarity flips between cell types\n\n- In a galvanic cell the anode (oxidation) is negative because the spontaneous chemistry pushes electrons out; in electrolysis the external battery *imposes* the flow — the electrode connected to the battery's negative terminal pulls cations and forces reduction, so it is the cathode. Same chemistry (AN OX / RED CAT), opposite polarity.\n\n### 4.2 The discharge order in action\n\n- **Brine (aqueous NaCl):** cathode — H⁺ beats Na⁺ (hydrogen evolves, not sodium); anode — Cl⁻ beats OH⁻ at high Cl⁻ concentration (chlorine evolves). Products: H₂, Cl₂, and NaOH left in solution — the chlor-alkali industry.\n- **Dilute Na₂SO₄ with Pt:** only water electrolyses — H₂ and O₂ in 2:1; the salt is a spectator carrying current.\n\n### 4.3 Applications to quote\n\n- **Electrorefining of copper:** impure anode dissolves; pure Cu plates the cathode; Ag/Au fall as anode mud.\n- **Electroplating:** object made cathode in a salt bath of the plating metal (Ag plating from AgCN bath).\n- **Extraction:** reactive metals (Na, Mg, Al) are won by electrolysis of their molten compounds precisely because chemical reductants cannot beat them — series logic again.",
+    "## 5. Comparison Tables\n\n**Electrolytic vs galvanic cell**\n\n| Basis | Electrolytic | Galvanic |\n|---|---|---|\n| Energy | Electrical → chemical | Chemical → electrical |\n| Spontaneity | Non-spontaneous, driven | Spontaneous |\n| Cathode polarity | Negative | Positive |\n| Anode polarity | Positive | Negative |\n| Example | Molten NaCl electrolysis | Daniell cell |\n\n**Cathode and anode chemistry**\n\n| Electrode | Process | Migrating species | Example half-reaction |\n|---|---|---|---|\n| Cathode (−) | Reduction | Cations | Cu²⁺ + 2e⁻ → Cu |\n| Anode (+) | Oxidation | Anions (or anode metal) | 2Cl⁻ → Cl₂ + 2e⁻ |\n\n**Products of the classic electrolyses**\n\n| Electrolyte | Electrodes | Cathode product | Anode product |\n|---|---|---|---|\n| Molten NaCl | Inert | Na metal | Cl₂ gas |\n| Aqueous CuSO₄ | Pt | Cu deposit | O₂ gas |\n| Aqueous CuSO₄ | Cu | Cu deposit | Anode dissolves (Cu²⁺) |\n| Dilute H₂SO₄ | Pt | H₂ gas | O₂ gas (2:1) |",
+    "## 6. Common Confusions\n\n**Cathode is negative — but only in electrolysis:** in a galvanic cell the cathode is positive. The process (reduction at cathode) never changes; the sign does. Always state the cell type.",
+    "**Na⁺ rarely discharges from water:** in aqueous NaCl the hydrogen comes from water/H⁺, not sodium — molten salt is required to win sodium metal.",
+    "**Anode is where oxidation happens even if the anode itself is the victim:** a copper anode oxidises *into solution* — still oxidation, still the anode.",
+    "## 7. Exam Application\n\n**NEB-style (3m): Describe the electrolysis of molten NaCl with inert electrodes, giving the electrode reactions.** — Molten NaCl contains free Na⁺ and Cl⁻. On passing current, Na⁺ migrates to the **cathode (negative)** and is reduced: Na⁺ + e⁻ → Na (molten silvery sodium collects). Cl⁻ migrates to the **anode (positive)** and is oxidised: 2Cl⁻ → Cl₂ + 2e⁻ (greenish-yellow chlorine gas bubbles off). Overall: 2NaCl(l) → 2Na(l) + Cl₂(g) — electrical energy drives a non-spontaneous decomposition, the industrial route to sodium metal.",
+    "**NEB-style (3m): Compare the electrolysis of aqueous CuSO₄ using platinum electrodes versus copper electrodes.** — **With Pt:** cathode reduces Cu²⁺ → Cu (deposit); anode oxidises OH⁻ (from water) rather than SO₄²⁻: 4OH⁻ → O₂ + 2H₂O + 4e⁻. Copper leaves the solution and oxygen escapes, so blue colour fades and acidity rises. **With Cu:** the anode itself oxidises: Cu → Cu²⁺ + 2e⁻, dissolving copper at exactly the rate the cathode deposits it — Cu²⁺ concentration stays constant, no gas evolves. The Cu-anode version is the working principle of copper refining and electroplating.",
+    "**NEB-style (2m): State the preferential discharge order at the cathode and give one consequence.** — Discharge ease at the cathode rises down the electrochemical series: Cu²⁺ > H⁺ > Pb²⁺ > Fe²⁺ > Zn²⁺ > Na⁺ > Ca²⁺ > K⁺. Consequence: in aqueous NaCl, H⁺ (from water) discharges instead of Na⁺, so hydrogen — not sodium — evolves at the cathode; sodium metal can only be won from molten NaCl.",
+    "```svg Electrolysis cell — battery drives non-spontaneous change\n<svg viewBox=\"0 0 640 280\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"280\" fill=\"#ffffff\"/><rect x=\"180\" y=\"90\" width=\"280\" height=\"130\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/><text x=\"320\" y=\"120\" text-anchor=\"middle\" fill=\"#1d4ed8\">molten NaCl / solution</text><rect x=\"200\" y=\"110\" width=\"14\" height=\"90\" fill=\"#991b1b\"/><rect x=\"426\" y=\"110\" width=\"14\" height=\"90\" fill=\"#166534\"/><text x=\"207\" y=\"245\" text-anchor=\"middle\" fill=\"#991b1b\">cathode (&#8722;): Na&#8314; + e&#8315; &#8594; Na</text><text x=\"433\" y=\"245\" text-anchor=\"middle\" fill=\"#166534\">anode (+): 2Cl&#8315; &#8594; Cl&#8322; + 2e&#8315;</text><path d=\"M207 110 L 207 60 L 300 60\" fill=\"none\" stroke=\"#a16207\" stroke-width=\"2\"/><path d=\"M433 110 L 433 60 L 340 60\" fill=\"none\" stroke=\"#a16207\" stroke-width=\"2\"/><rect x=\"300\" y=\"45\" width=\"40\" height=\"30\" fill=\"#fefce8\" stroke=\"#a16207\"/><text x=\"320\" y=\"38\" text-anchor=\"middle\" fill=\"#a16207\">battery</text><text x=\"320\" y=\"265\" text-anchor=\"middle\" fill=\"#6b7280\" font-size=\"12\">preferential discharge: lower reduction potential ion deposits first</text></svg>\n```",
+    "## Oxidation and reduction",
+    "Oxidation is loss of electrons / gain of oxygen / rise in oxidation number; reduction is the reverse (OIL RIG: Oxidation Is Loss, Reduction Is Gain). Both always occur together - redox reactions balance electrons. Oxidising agents (KMnO4, K2Cr2O7, Cl2) are themselves reduced; reducing agents (H2, C, metals) are themselves oxidised. Balance half-equations by atoms then charge. Oxidation states track electron ownership (e.g. S in H2SO4 = +6).",
+    "### Diagram: Electrolysis qualitative aspect - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Electrolysis qualitative aspect - figure 2 reaction scheme\">\n<rect x=\"70\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reactant</text>\n  <rect x=\"250\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">conditions</text>\n  <rect x=\"430\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">product</text>\n  <polyline points=\"210,120 230,120 230,120 244,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,120 236,115 236,125\" fill=\"#4a5568\"/>\n  <polyline points=\"390,120 410,120 410,120 424,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,120 416,115 416,125\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Electrolysis qualitative aspect - figure 2</text>\n</svg>\n```",
+    "### Diagram: Electrolysis qualitative aspect - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Electrolysis qualitative aspect - figure 3 comparison table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observation</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reason</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">colour</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">changes</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">ions</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">gas/solid</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">bonds</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">released</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">exothermic</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Electrolysis qualitative aspect - figure 3</text>\n</svg>\n```",
+    "### Diagram: Electrolysis qualitative aspect - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Electrolysis qualitative aspect - figure 4 structure layers\">\n<rect x=\"140\" y=\"60\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"84\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">shell - outer</text>\n  <rect x=\"140\" y=\"102\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"126\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">subshell - s, p, d</text>\n  <rect x=\"140\" y=\"144\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"168\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">orbital - 2 electrons</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Electrolysis qualitative aspect - figure 4</text>\n</svg>\n```",
+    "### Diagram: Electrolysis qualitative aspect - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Electrolysis qualitative aspect - figure 5 composition\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 242.9,222.8 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"247.1\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">40%</text>\n  <path d=\"M190,150 L242.9,222.8 A90,90 0 0 1 104.4,177.8 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"207.1\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,177.8 A90,90 0 0 1 137.1,77.2 Z\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"132.9\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <path d=\"M190,150 L137.1,77.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"92.9\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">10%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element A</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element B</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element C</text>\n  <rect x=\"330\" y=\"170\" width=\"14\" height=\"14\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"182\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">other</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Electrolysis qualitative aspect - figure 5</text>\n</svg>\n```"
+  ],
+  "confusion": [
+    "**Anions do not always reach the anode's oxidation:** SO₄²⁻, NO₃⁻ and F⁻ resist discharge — water's OH⁻ is oxidised instead, so oxygen, not the anion's element, appears.",
+    "**Concentration bends the rules:** in concentrated brine Cl⁻ out-competes OH⁻ at the anode even though OH⁻ is nominally easier to discharge — the textbook order assumes comparable concentrations."
+  ],
+  "bounds": [
+    "Limit to remember: electrochemical cell e = e_cathode − e_anode; δg = −nfe. standard: 25 °c, 1 m, 1 atm."
+  ],
+  "practice": [
+    "Predict the products of electrolysis of aqueous AgNO₃ with (a) platinum and (b) silver electrodes.",
+    "Explain why the solution in the Pt-electrode electrolysis of CuSO₄ becomes acidic while the Cu-electrode version does not.",
+    "Why must aluminium be extracted electrolytically rather than by carbon reduction?"
+  ],
+  "universalFacts": [
+    "Aluminium exists in aircraft only because electrolysis (Hall–Héroult, molten Al₂O₃ in cryolite) can force the reverse of thermite's favourite reaction — electricity beating the series."
+  ],
+  "examples": [
+    "***Electrorefining copper*** — an impure anode dissolves, 99.99% copper plates the cathode, silver and gold collect as \"anode mud\" worth more than the copper itself."
+  ],
+  "practiceQuestions": [
+    "**NEB-style (3m): Describe the electrolysis of molten sodium chloride using inert electrodes, with electrode reactions.** — Molten NaCl is an ionic liquid containing mobile Na⁺ and Cl⁻ ions. When a direct current passes, **Na⁺ migrates to the cathode (negative electrode)** and is reduced: **Na⁺ + e⁻ → Na** — molten sodium metal collects beneath the surface. **Cl⁻ migrates to the anode (positive electrode)** and is oxidised: **2Cl⁻ → Cl₂ + 2e⁻** — greenish-yellow chlorine gas evolves. Adding the halves (electrons cancel) gives the overall decomposition **2NaCl(l) → 2Na(l) + Cl₂(g)**. Electrical energy drives this non-spontaneous redox — the electrolytic route is the only practical source of sodium metal, since no chemical reductant can do the job.",
+    "**NEB-style (3m): Compare the electrolysis of aqueous copper sulphate using platinum electrodes with that using copper electrodes.** — **Platinum (inert) electrodes:** at the cathode Cu²⁺ is preferentially discharged — Cu²⁺ + 2e⁻ → Cu (pink-brown deposit). At the anode, sulphate resists discharge, so hydroxide ions from water are oxidised: 4OH⁻ → O₂ + 2H₂O + 4e⁻ — oxygen gas evolves. Copper leaves the solution while no Cu²⁺ returns, so the blue colour fades and the solution becomes acidic (excess H⁺). **Copper electrodes:** the anode is no longer inert — copper itself oxidises: Cu → Cu²⁺ + 2e⁻, dissolving at exactly the rate the cathode plates copper out. Cu²⁺ concentration stays constant, no gas evolves, and the cell simply transports copper from anode to cathode — the principle of **copper refining** (impure anode, pure cathode, Ag/Au anode mud) and of **electroplating**.",
+    "**NEB-style (2m): State the preferential discharge order of cations at the cathode and explain one practical consequence.** — The ease of discharge at the cathode follows the electrochemical series from bottom (most easily reduced) upward: **Cu²⁺ > H⁺ > Pb²⁺ > Fe²⁺ > Zn²⁺ > Na⁺ > Ca²⁺ > K⁺** — ions of low-series metals accept electrons most readily; alkali-metal ions resist hardest. **Consequence:** in the electrolysis of aqueous NaCl (brine), H⁺ from water discharges in preference to Na⁺, so **hydrogen gas — not sodium — evolves at the cathode**, while chlorine forms at the anode and NaOH accumulates in solution (the chlor-alkali process). Sodium metal can only be obtained by electrolysing **molten** NaCl, where no competing H⁺ exists."
+  ],
+  "formulas": [
+    "- Cathode: Na⁺ + e⁻ → Na; Cu²⁺ + 2e⁻ → Cu; 2H⁺ + 2e⁻ → H₂\n- Anode: 2Cl⁻ → Cl₂ + 2e⁻; 4OH⁻ → O₂ + 2H₂O + 4e⁻; Cu → Cu²⁺ + 2e⁻\n- Overall (molten NaCl): 2NaCl → 2Na + Cl₂\n- Water electrolysis: 2H₂O → 2H₂ + O₂ (2 : 1 by volume)"
+  ],
+  "numericals": [
+    "Problem: Write reactions at both electrodes for molten NaCl electrolysis.",
+    "Problem: Predict products when aqueous CuSO₄ is electrolysed with platinum electrodes."
+  ],
+  "keyPoints": [
+    "Electrolysis: current decomposes molten/aqueous electrolyte; electrical → chemical. Cathode − (reduction, cations); anode + (oxidation, anions); AN OX/RED CAT with polarity opposite to galvanic. Preferential discharge: cathode order Cu²⁺ > H⁺ > Pb²⁺ > Fe²⁺ > Zn²⁺ > Na⁺ > K⁺; anode OH⁻ > I⁻ > Br⁻ > Cl⁻ > SO₄²⁻/F⁻. Classic cells: molten NaCl → Na + Cl₂; CuSO₄/Pt → Cu + O₂ (blue fades); CuSO₄/Cu → Cu plates, anode dissolves (refining/plating); dilute H₂SO₄ → H₂ : O₂ = 2 : 1."
+  ],
+  "summary": "Electrolysis is redox driven backwards: a battery forces electrons into the **cathode (negative)**, where cations are reduced, and pulls them from the **anode (positive)**, where anions — or the anode itself — are oxidised; same AN OX/RED CAT chemistry as a galvanic cell, opposite polarity. Which ion discharges first obeys the **preferential discharge rule**: at the cathode the order runs Cu²⁺ > H⁺ > Pb²⁺ > Fe²⁺ > Zn²⁺ > Na⁺ > K⁺, at the anode OH⁻ > I⁻ > Br⁻ > Cl⁻ > SO₄²⁻ — which is why brine gives hydrogen and chlorine (the chlor-alkali process), why CuSO₄ with platinum plates copper and bubbles oxygen while its blue fades, and why swapping in a **copper anode** dissolves metal at exactly the rate the cathode plates it — the engine of copper refining and electroplating. Molten NaCl, with no water to compete, finally surrenders sodium metal; dilute H₂SO₄ simply splits water 2 : 1. The discharge ladder is the electrochemical series wearing work clothes — the third job of one ranking.",
+  "mcqs": [
+    {
+      "question": "In electrolysis, reduction occurs at the:",
+      "options": [
+        "Anode, which is positive",
+        "Cathode, which is negative",
+        "Anode, which is negative",
+        "Cathode, which is positive"
+      ],
+      "answer": "B",
+      "explanation": "Cathode negative in electrolysis; reduction always at cathode."
+    },
+    {
+      "question": "Electrolysis converts:",
+      "options": [
+        "Chemical to electrical energy",
+        "Electrical to chemical energy",
+        "Heat to light",
+        "Mass to energy"
+      ],
+      "answer": "B",
+      "explanation": "The battery drives a non-spontaneous reaction."
+    },
+    {
+      "question": "Electrolysing molten NaCl gives at the cathode:",
+      "options": [
+        "Chlorine",
+        "Sodium metal",
+        "Hydrogen",
+        "Sodium hydroxide"
+      ],
+      "answer": "B",
+      "explanation": "No water to compete - Na+ is reduced to Na."
+    },
+    {
+      "question": "Electrolysing aqueous CuSO4 with Pt electrodes gives at the anode:",
+      "options": [
+        "Copper",
+        "SO2",
+        "Oxygen",
+        "Hydrogen"
+      ],
+      "answer": "C",
+      "explanation": "OH- discharges before SO4(2-) - oxygen evolves."
+    },
+    {
+      "question": "With a copper anode in CuSO4 electrolysis, the anode:",
+      "options": [
+        "Stays unchanged",
+        "Dissolves as Cu2+",
+        "Releases oxygen",
+        "Releases hydrogen"
+      ],
+      "answer": "B",
+      "explanation": "Cu - Cu2+ + 2e: the anode feeds the cathode."
+    },
+    {
+      "question": "Which cation discharges most easily at the cathode?",
+      "options": [
+        "K+",
+        "Na+",
+        "Zn2+",
+        "Cu2+"
+      ],
+      "answer": "D",
+      "explanation": "Low in the series - strongest electron acceptor of the list."
+    },
+    {
+      "question": "Electrolysing acidulated water gives H2 and O2 in volume ratio:",
+      "options": [
+        "1:2",
+        "2:1",
+        "1:1",
+        "1:8"
+      ],
+      "answer": "B",
+      "explanation": "2H2O gives 2H2 + O2."
+    },
+    {
+      "question": "Copper refining works because the anode:",
+      "options": [
+        "Is platinum",
+        "Dissolves to replenish Cu2+",
+        "Releases chlorine",
+        "Is cooled"
+      ],
+      "answer": "B",
+      "explanation": "Impure Cu dissolves; pure Cu plates the cathode."
+    }
+  ],
+  "enrichedContent": {
+    "notes": [
+      "## 1. Topic Introduction — Forcing Reactions Backwards with Electricity\n\nSpontaneous redox runs a galvanic cell; electricity can also **drive non-spontaneous redox** — that is electrolysis. Pass a current through molten NaCl and sodium metal appears at one electrode, chlorine gas at the other; pass it through CuSO₄ solution and copper plates out. Which ion discharges first is not chance: the **preferential discharge rule** and the electrochemical series decide, and the electrode products of the classic electrolyses are stock exam answers.",
+      "## 2. Fundamental Concepts\n\n### 2.1 The electrolytic cell\n\n- **Electrolysis:** chemical decomposition by passage of direct current through an electrolyte (molten or aqueous).\n- **Cathode:** the **negative** electrode in electrolysis — **reduction** happens here (cations migrate to it, gain electrons).\n- **Anode:** the **positive** electrode — **oxidation** happens here (anions migrate, lose electrons).\n- Memory hook: **AN OX / RED CAT**, with polarity *inverted* from a galvanic cell (electrolysis cathode is −, anode +).\n- Energy conversion: **electrical → chemical** (the reverse of a galvanic cell).\n\n### 2.2 Preferential discharge theory\n\n- When several ions crowd the electrodes, the one **discharged first** is the one requiring **less energy** — related to position in the electrochemical series and concentration.\n- **At the cathode (cations):** discharge ease follows the series *upward from the bottom*: Cu²⁺ > H⁺ > Pb²⁺ > Fe²⁺ > Zn²⁺ > Na⁺ > Ca²⁺ > K⁺ (low-series cations like Cu²⁺ grab electrons most readily; alkali metals resist).\n- **At the anode (anions):** discharge ease: OH⁻ (gives O₂) > I⁻ > Br⁻ > Cl⁻ > F⁻ and SO₄²⁻/NO₃⁻ (rarely discharged — water oxidises instead).\n- **Electrode material matters:** an inert anode (Pt, graphite) is unchanged; a **reactive anode (Cu, Ag) dissolves itself** instead of discharging anions.\n\n### 2.3 The classic electrolyses\n\n- **Molten NaCl (inert electrodes):** cathode: Na⁺ + e⁻ → Na (silvery metal beads); anode: 2Cl⁻ → Cl₂ + 2e⁻ (green-yellow gas). Overall: 2NaCl → 2Na + Cl₂.\n- **Aqueous CuSO₄ with Pt electrodes:** cathode: Cu²⁺ + 2e⁻ → Cu (pink-brown deposit); anode: 4OH⁻ → O₂ + 2H₂O + 4e⁻ (OH⁻ beats SO₄²⁻). Solution turns acidic as Cu²⁺ depletes.\n- **Aqueous CuSO₄ with copper electrodes:** the anode **dissolves**: Cu → Cu²⁺ + 2e⁻, replenishing exactly what the cathode plates out — solution concentration constant. This is the basis of **copper refining and electroplating**.\n- **Acidulated water (dilute H₂SO₄, Pt):** cathode: 2H⁺ + 2e⁻ → H₂; anode: 4OH⁻ → O₂ + 2H₂O + 4e⁻; overall 2H₂O → 2H₂ + O₂ (volume ratio 2 : 1 — Hoffmann voltameter).",
+      "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Polarity in electrolysis |\n|---|---|---|\n| **Electrolysis** | Decomposition by direct current | — |\n| **Cathode** | Electrode where reduction occurs | Negative |\n| **Anode** | Electrode where oxidation occurs | Positive |\n| **Preferential discharge** | Ion needing least energy deposits first | — |\n| **Inert electrode** | Does not react (Pt, graphite) | Either |",
+      "## 4. Detailed Explanation\n\n### 4.1 Why polarity flips between cell types\n\n- In a galvanic cell the anode (oxidation) is negative because the spontaneous chemistry pushes electrons out; in electrolysis the external battery *imposes* the flow — the electrode connected to the battery's negative terminal pulls cations and forces reduction, so it is the cathode. Same chemistry (AN OX / RED CAT), opposite polarity.\n\n### 4.2 The discharge order in action\n\n- **Brine (aqueous NaCl):** cathode — H⁺ beats Na⁺ (hydrogen evolves, not sodium); anode — Cl⁻ beats OH⁻ at high Cl⁻ concentration (chlorine evolves). Products: H₂, Cl₂, and NaOH left in solution — the chlor-alkali industry.\n- **Dilute Na₂SO₄ with Pt:** only water electrolyses — H₂ and O₂ in 2:1; the salt is a spectator carrying current.\n\n### 4.3 Applications to quote\n\n- **Electrorefining of copper:** impure anode dissolves; pure Cu plates the cathode; Ag/Au fall as anode mud.\n- **Electroplating:** object made cathode in a salt bath of the plating metal (Ag plating from AgCN bath).\n- **Extraction:** reactive metals (Na, Mg, Al) are won by electrolysis of their molten compounds precisely because chemical reductants cannot beat them — series logic again.",
+      "## 5. Comparison Tables\n\n**Electrolytic vs galvanic cell**\n\n| Basis | Electrolytic | Galvanic |\n|---|---|---|\n| Energy | Electrical → chemical | Chemical → electrical |\n| Spontaneity | Non-spontaneous, driven | Spontaneous |\n| Cathode polarity | Negative | Positive |\n| Anode polarity | Positive | Negative |\n| Example | Molten NaCl electrolysis | Daniell cell |\n\n**Cathode and anode chemistry**\n\n| Electrode | Process | Migrating species | Example half-reaction |\n|---|---|---|---|\n| Cathode (−) | Reduction | Cations | Cu²⁺ + 2e⁻ → Cu |\n| Anode (+) | Oxidation | Anions (or anode metal) | 2Cl⁻ → Cl₂ + 2e⁻ |\n\n**Products of the classic electrolyses**\n\n| Electrolyte | Electrodes | Cathode product | Anode product |\n|---|---|---|---|\n| Molten NaCl | Inert | Na metal | Cl₂ gas |\n| Aqueous CuSO₄ | Pt | Cu deposit | O₂ gas |\n| Aqueous CuSO₄ | Cu | Cu deposit | Anode dissolves (Cu²⁺) |\n| Dilute H₂SO₄ | Pt | H₂ gas | O₂ gas (2:1) |",
+      "## 6. Common Confusions\n\n**Cathode is negative — but only in electrolysis:** in a galvanic cell the cathode is positive. The process (reduction at cathode) never changes; the sign does. Always state the cell type.",
+      "**Na⁺ rarely discharges from water:** in aqueous NaCl the hydrogen comes from water/H⁺, not sodium — molten salt is required to win sodium metal.",
+      "**Anode is where oxidation happens even if the anode itself is the victim:** a copper anode oxidises *into solution* — still oxidation, still the anode.",
+      "## 7. Exam Application\n\n**NEB-style (3m): Describe the electrolysis of molten NaCl with inert electrodes, giving the electrode reactions.** — Molten NaCl contains free Na⁺ and Cl⁻. On passing current, Na⁺ migrates to the **cathode (negative)** and is reduced: Na⁺ + e⁻ → Na (molten silvery sodium collects). Cl⁻ migrates to the **anode (positive)** and is oxidised: 2Cl⁻ → Cl₂ + 2e⁻ (greenish-yellow chlorine gas bubbles off). Overall: 2NaCl(l) → 2Na(l) + Cl₂(g) — electrical energy drives a non-spontaneous decomposition, the industrial route to sodium metal.",
+      "**NEB-style (3m): Compare the electrolysis of aqueous CuSO₄ using platinum electrodes versus copper electrodes.** — **With Pt:** cathode reduces Cu²⁺ → Cu (deposit); anode oxidises OH⁻ (from water) rather than SO₄²⁻: 4OH⁻ → O₂ + 2H₂O + 4e⁻. Copper leaves the solution and oxygen escapes, so blue colour fades and acidity rises. **With Cu:** the anode itself oxidises: Cu → Cu²⁺ + 2e⁻, dissolving copper at exactly the rate the cathode deposits it — Cu²⁺ concentration stays constant, no gas evolves. The Cu-anode version is the working principle of copper refining and electroplating.",
+      "**NEB-style (2m): State the preferential discharge order at the cathode and give one consequence.** — Discharge ease at the cathode rises down the electrochemical series: Cu²⁺ > H⁺ > Pb²⁺ > Fe²⁺ > Zn²⁺ > Na⁺ > Ca²⁺ > K⁺. Consequence: in aqueous NaCl, H⁺ (from water) discharges instead of Na⁺, so hydrogen — not sodium — evolves at the cathode; sodium metal can only be won from molten NaCl.",
+      "```svg Electrolysis cell — battery drives non-spontaneous change\n<svg viewBox=\"0 0 640 280\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"280\" fill=\"#ffffff\"/><rect x=\"180\" y=\"90\" width=\"280\" height=\"130\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/><text x=\"320\" y=\"120\" text-anchor=\"middle\" fill=\"#1d4ed8\">molten NaCl / solution</text><rect x=\"200\" y=\"110\" width=\"14\" height=\"90\" fill=\"#991b1b\"/><rect x=\"426\" y=\"110\" width=\"14\" height=\"90\" fill=\"#166534\"/><text x=\"207\" y=\"245\" text-anchor=\"middle\" fill=\"#991b1b\">cathode (&#8722;): Na&#8314; + e&#8315; &#8594; Na</text><text x=\"433\" y=\"245\" text-anchor=\"middle\" fill=\"#166534\">anode (+): 2Cl&#8315; &#8594; Cl&#8322; + 2e&#8315;</text><path d=\"M207 110 L 207 60 L 300 60\" fill=\"none\" stroke=\"#a16207\" stroke-width=\"2\"/><path d=\"M433 110 L 433 60 L 340 60\" fill=\"none\" stroke=\"#a16207\" stroke-width=\"2\"/><rect x=\"300\" y=\"45\" width=\"40\" height=\"30\" fill=\"#fefce8\" stroke=\"#a16207\"/><text x=\"320\" y=\"38\" text-anchor=\"middle\" fill=\"#a16207\">battery</text><text x=\"320\" y=\"265\" text-anchor=\"middle\" fill=\"#6b7280\" font-size=\"12\">preferential discharge: lower reduction potential ion deposits first</text></svg>\n```"
+    ],
+    "confusion": [
+      "**Anions do not always reach the anode's oxidation:** SO₄²⁻, NO₃⁻ and F⁻ resist discharge — water's OH⁻ is oxidised instead, so oxygen, not the anion's element, appears.",
+      "**Concentration bends the rules:** in concentrated brine Cl⁻ out-competes OH⁻ at the anode even though OH⁻ is nominally easier to discharge — the textbook order assumes comparable concentrations."
+    ],
+    "keyPoints": [
+      "Electrolysis: current decomposes molten/aqueous electrolyte; electrical → chemical. Cathode − (reduction, cations); anode + (oxidation, anions); AN OX/RED CAT with polarity opposite to galvanic. Preferential discharge: cathode order Cu²⁺ > H⁺ > Pb²⁺ > Fe²⁺ > Zn²⁺ > Na⁺ > K⁺; anode OH⁻ > I⁻ > Br⁻ > Cl⁻ > SO₄²⁻/F⁻. Classic cells: molten NaCl → Na + Cl₂; CuSO₄/Pt → Cu + O₂ (blue fades); CuSO₄/Cu → Cu plates, anode dissolves (refining/plating); dilute H₂SO₄ → H₂ : O₂ = 2 : 1."
+    ],
+    "importantConcepts": [
+      "Same half-reaction vocabulary as topic 40 — MnO₄⁻ reduction then, Cu²⁺ reduction now. The electrochemical series (topic 38) reappears as the discharge-order table: one ranking, three applications (displacement, EMF, electrolysis products)."
+    ],
+    "examples": [
+      "***Electrorefining copper*** — an impure anode dissolves, 99.99% copper plates the cathode, silver and gold collect as \"anode mud\" worth more than the copper itself."
+    ],
+    "universalFacts": [
+      "Aluminium exists in aircraft only because electrolysis (Hall–Héroult, molten Al₂O₃ in cryolite) can force the reverse of thermite's favourite reaction — electricity beating the series."
+    ],
+    "importantStatements": [
+      "\"Electrolysis is the process of chemical decomposition of an electrolyte by the passage of electricity: reduction occurs at the cathode and oxidation at the anode.\""
+    ],
+    "importantNotes": [
+      "No verified PYQ on electrolysis exists in the current bank (the 2024 set covers redox concepts, ON rules, balancing, the series, H₂O₂ and fluorine); all items above are NEB-style practice."
+    ],
+    "examShortTricks": [
+      "Polarity: \"electrolysis cathode = minus\". Discharge ladder: \"Cu H Pb Fe Zn Na K\" at the cathode; \"OH I Br Cl SO4 F\" at the anode. Classic products table: molten NaCl → Na/Cl₂; CuSO₄/Pt → Cu/O₂; CuSO₄/Cu → Cu/Cu²⁺; H₂SO₄ → 2:1."
+    ],
+    "examNotes": [
+      "For each electrolysis answer, give three things: migrating ions, both half-equations, and the observed product at each electrode — one missing half-equation costs the bulk of the marks."
+    ],
+    "formulas": [
+      "- Cathode: Na⁺ + e⁻ → Na; Cu²⁺ + 2e⁻ → Cu; 2H⁺ + 2e⁻ → H₂\n- Anode: 2Cl⁻ → Cl₂ + 2e⁻; 4OH⁻ → O₂ + 2H₂O + 4e⁻; Cu → Cu²⁺ + 2e⁻\n- Overall (molten NaCl): 2NaCl → 2Na + Cl₂\n- Water electrolysis: 2H₂O → 2H₂ + O₂ (2 : 1 by volume)"
+    ],
+    "practice": [
+      "Predict the products of electrolysis of aqueous AgNO₃ with (a) platinum and (b) silver electrodes.",
+      "Explain why the solution in the Pt-electrode electrolysis of CuSO₄ becomes acidic while the Cu-electrode version does not.",
+      "Why must aluminium be extracted electrolytically rather than by carbon reduction?"
+    ],
+    "practiceQuestions": [
+      "**NEB-style (3m): Describe the electrolysis of molten sodium chloride using inert electrodes, with electrode reactions.** — Molten NaCl is an ionic liquid containing mobile Na⁺ and Cl⁻ ions. When a direct current passes, **Na⁺ migrates to the cathode (negative electrode)** and is reduced: **Na⁺ + e⁻ → Na** — molten sodium metal collects beneath the surface. **Cl⁻ migrates to the anode (positive electrode)** and is oxidised: **2Cl⁻ → Cl₂ + 2e⁻** — greenish-yellow chlorine gas evolves. Adding the halves (electrons cancel) gives the overall decomposition **2NaCl(l) → 2Na(l) + Cl₂(g)**. Electrical energy drives this non-spontaneous redox — the electrolytic route is the only practical source of sodium metal, since no chemical reductant can do the job.",
+      "**NEB-style (3m): Compare the electrolysis of aqueous copper sulphate using platinum electrodes with that using copper electrodes.** — **Platinum (inert) electrodes:** at the cathode Cu²⁺ is preferentially discharged — Cu²⁺ + 2e⁻ → Cu (pink-brown deposit). At the anode, sulphate resists discharge, so hydroxide ions from water are oxidised: 4OH⁻ → O₂ + 2H₂O + 4e⁻ — oxygen gas evolves. Copper leaves the solution while no Cu²⁺ returns, so the blue colour fades and the solution becomes acidic (excess H⁺). **Copper electrodes:** the anode is no longer inert — copper itself oxidises: Cu → Cu²⁺ + 2e⁻, dissolving at exactly the rate the cathode plates copper out. Cu²⁺ concentration stays constant, no gas evolves, and the cell simply transports copper from anode to cathode — the principle of **copper refining** (impure anode, pure cathode, Ag/Au anode mud) and of **electroplating**.",
+      "**NEB-style (2m): State the preferential discharge order of cations at the cathode and explain one practical consequence.** — The ease of discharge at the cathode follows the electrochemical series from bottom (most easily reduced) upward: **Cu²⁺ > H⁺ > Pb²⁺ > Fe²⁺ > Zn²⁺ > Na⁺ > Ca²⁺ > K⁺** — ions of low-series metals accept electrons most readily; alkali-metal ions resist hardest. **Consequence:** in the electrolysis of aqueous NaCl (brine), H⁺ from water discharges in preference to Na⁺, so **hydrogen gas — not sodium — evolves at the cathode**, while chlorine forms at the anode and NaOH accumulates in solution (the chlor-alkali process). Sodium metal can only be obtained by electrolysing **molten** NaCl, where no competing H⁺ exists."
+    ]
+  },
+  "importantConcepts": [
+    "Same half-reaction vocabulary as topic 40 — MnO₄⁻ reduction then, Cu²⁺ reduction now. The electrochemical series (topic 38) reappears as the discharge-order table: one ranking, three applications (displacement, EMF, electrolysis products)."
+  ],
+  "importantStatements": [
+    "\"Electrolysis is the process of chemical decomposition of an electrolyte by the passage of electricity: reduction occurs at the cathode and oxidation at the anode.\""
+  ],
+  "importantNotes": [
+    "No verified PYQ on electrolysis exists in the current bank (the 2024 set covers redox concepts, ON rules, balancing, the series, H₂O₂ and fluorine); all items above are NEB-style practice."
+  ],
+  "examShortTricks": [
+    "Polarity: \"electrolysis cathode = minus\". Discharge ladder: \"Cu H Pb Fe Zn Na K\" at the cathode; \"OH I Br Cl SO4 F\" at the anode. Classic products table: molten NaCl → Na/Cl₂; CuSO₄/Pt → Cu/O₂; CuSO₄/Cu → Cu/Cu²⁺; H₂SO₄ → 2:1."
+  ],
+  "examNotes": [
+    "For each electrolysis answer, give three things: migrating ions, both half-equations, and the observed product at each electrode — one missing half-equation costs the bulk of the marks."
+  ],
+  "mcs": [
+    {
+      "question": "In electrolysis, reduction occurs at the:",
+      "options": [
+        "Anode, which is positive",
+        "Cathode, which is negative",
+        "Anode, which is negative",
+        "Cathode, which is positive"
+      ],
+      "answer": "B",
+      "explanation": "Cathode negative in electrolysis; reduction always at cathode."
+    },
+    {
+      "question": "Electrolysis converts:",
+      "options": [
+        "Chemical to electrical energy",
+        "Electrical to chemical energy",
+        "Heat to light",
+        "Mass to energy"
+      ],
+      "answer": "B",
+      "explanation": "The battery drives a non-spontaneous reaction."
+    },
+    {
+      "question": "Electrolysing molten NaCl gives at the cathode:",
+      "options": [
+        "Chlorine",
+        "Sodium metal",
+        "Hydrogen",
+        "Sodium hydroxide"
+      ],
+      "answer": "B",
+      "explanation": "No water to compete - Na+ is reduced to Na."
+    },
+    {
+      "question": "Electrolysing aqueous CuSO4 with Pt electrodes gives at the anode:",
+      "options": [
+        "Copper",
+        "SO2",
+        "Oxygen",
+        "Hydrogen"
+      ],
+      "answer": "C",
+      "explanation": "OH- discharges before SO4(2-) - oxygen evolves."
+    },
+    {
+      "question": "With a copper anode in CuSO4 electrolysis, the anode:",
+      "options": [
+        "Stays unchanged",
+        "Dissolves as Cu2+",
+        "Releases oxygen",
+        "Releases hydrogen"
+      ],
+      "answer": "B",
+      "explanation": "Cu - Cu2+ + 2e: the anode feeds the cathode."
+    },
+    {
+      "question": "Which cation discharges most easily at the cathode?",
+      "options": [
+        "K+",
+        "Na+",
+        "Zn2+",
+        "Cu2+"
+      ],
+      "answer": "D",
+      "explanation": "Low in the series - strongest electron acceptor of the list."
+    },
+    {
+      "question": "Electrolysing acidulated water gives H2 and O2 in volume ratio:",
+      "options": [
+        "1:2",
+        "2:1",
+        "1:1",
+        "1:8"
+      ],
+      "answer": "B",
+      "explanation": "2H2O gives 2H2 + O2."
+    },
+    {
+      "question": "Copper refining works because the anode:",
+      "options": [
+        "Is platinum",
+        "Dissolves to replenish Cu2+",
+        "Releases chlorine",
+        "Is cooled"
+      ],
+      "answer": "B",
+      "explanation": "Impure Cu dissolves; pure Cu plates the cathode."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "State Faraday's first law and its equation.",
+      "steps": [
+        "Mass deposited ∝ charge passed",
+        "Q = I × t",
+        "m = ZIt, Z = electrochemical equivalent"
+      ],
+      "answer": "m = ZIt."
+    },
+    {
+      "id": "2",
+      "question": "What mass of Ag is deposited by 0.5 A in 965 s? (Ag = 108, F = 96500)",
+      "steps": [
+        "Q = 0.5 × 965 = 482.5 C",
+        "F count = 482.5/96500 = 0.005 F",
+        "Ag⁺ + e⁻ → Ag: 1 F deposits 108 g"
+      ],
+      "answer": "0.005 × 108 = 0.54 g."
+    },
+    {
+      "id": "3",
+      "question": "State Faraday's second law.",
+      "steps": [
+        "Same charge through different electrolytes",
+        "Masses deposited ∝ chemical equivalents",
+        "m₁/m₂ = E₁/E₂"
+      ],
+      "answer": "Deposited masses are in the ratio of equivalent weights."
+    }
+  ],
+  "specialNotes": [
+    "Cathode = reduction, anode = oxidation in electrolysis (opposite to galvanic cells) — quote the memory aid."
+  ],
+  "importantTasks": [
+    "Predict electrode products for four electrolytes (molten and aqueous)."
+  ],
+  "diagrams": [
+    {
+      "caption": "Oxidation state changes diagram",
+      "imageUrl": null,
+      "searchQuery": "oxidation state increase decrease oxidation reduction"
+    },
+    {
+      "caption": "Electrochemical cell (galvanic)",
+      "imageUrl": null,
+      "searchQuery": "electrochemical galvanic cell anode cathode salt bridge"
+    },
+    {
+      "caption": "Electrolytic cell diagram",
+      "imageUrl": null,
+      "searchQuery": "electrolytic cell electrolysis anode cathode diagram"
+    },
+    {
+      "caption": "Copper electrolysis diagram",
+      "imageUrl": null,
+      "searchQuery": "electrolysis copper sulfate solution diagram"
+    },
+    {
+      "caption": "Half-reaction method balancing",
+      "imageUrl": null,
+      "searchQuery": "half reaction method balancing redox equation diagram"
+    },
+    {
+      "caption": "Standard electrode potential",
+      "imageUrl": null,
+      "searchQuery": "standard electrode potential hydrogen electrode diagram"
+    },
+    {
+      "caption": "Corrosion of iron (rusting)",
+      "imageUrl": null,
+      "searchQuery": "iron rusting electrochemical corrosion diagram"
+    },
+    {
+      "caption": "Activity series of metals",
+      "imageUrl": null,
+      "searchQuery": "activity series metals reactivity displacement diagram"
+    },
+    {
+      "caption": "Fuel cell (hydrogen-oxygen)",
+      "imageUrl": null,
+      "searchQuery": "hydrogen oxygen fuel cell diagram electrode reaction"
+    },
+    {
+      "caption": "Bleaching action of chlorine",
+      "imageUrl": null,
+      "searchQuery": "bleaching chlorine hypochlorite oxidation diagram"
+    },
+    {
+      "caption": "Reduction of metal oxides (smelting)",
+      "imageUrl": null,
+      "searchQuery": "reduction metal oxide smelting blast furnace diagram"
+    },
+    {
+      "title": "Electrolysis: qualitative aspect — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Electrolysis: qualitative aspect Oxidation and Reduction diagram",
+      "schematic": true,
+      "nodes": [
+        "Balancing redox reactions by oxidation number and ion-electron (half reaction) method",
+        "Electrolysis: qualitative aspect",
+        "1. Topic Introduction — Forcing Reactions Backwards with Electricity",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Electrolysis: qualitative aspect — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Electrolysis: qualitative aspect labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Electrolysis: current decomposes molten/aqueous electrolyte; electrical → chemical. Cathode − (reduction, cations); anode + (oxidation, anions); AN OX/RED CAT with polarity opposite to galvanic. Preferential discharge: cathode order Cu²⁺ > H⁺ > Pb²⁺ > Fe²⁺ > Zn²⁺ > Na⁺ > K⁺; anode OH⁻ > I⁻ > Br⁻ > Cl⁻ > SO₄²⁻/F⁻. Classic cells: molten NaCl → Na + Cl₂; CuSO₄/Pt → Cu + O₂ (blue fades); CuSO₄/Cu → Cu plates, anode dissolves (refining/plating); dilute H₂SO₄ → H₂ : O₂ = 2 : 1.",
+        "- Cathode: Na⁺ + e⁻ → Na; Cu²⁺ + 2e⁻ → Cu; 2H⁺ + 2e⁻ → H₂\n- Anode: 2Cl⁻ → Cl₂ + 2e⁻; 4OH⁻ → O₂ + 2H₂O + 4e⁻; Cu → Cu²⁺ + 2e⁻\n- Overall (molten NaCl): 2NaCl → 2Na + Cl₂\n- Water electrolysis: 2H₂O → 2H₂ + O₂ (2 : 1 by volume)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "oxidation-and-reduction",
+    "syllabusIndex": 101,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "General and electronic concept of oxidation and reduction",
+      "Oxidation number and rules for assigning oxidation number",
+      "Balancing redox reactions by oxidation number and ion-electron (half reaction) method"
+    ],
+    "leadsTo": [
+      "Electrolysis: quantitative aspect (Faraday's laws of electrolysis)"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Oxidation and Reduction",
+    "nebPriorityScore": 55,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 101,
+    "nebQuestionNumbers": "Group B SAQ (5 marks)",
+    "askingPattern": "Group B SAQ (5 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (Oxidation and Reduction), \"Electrolysis: qualitative aspect\" is a quantitative concept topic. It builds on: Oxidation number and rules for assigning oxidation number; Balancing redox reactions by oxidation number and ion-electron (half reaction) method. It prepares the learner for: Electrolysis: quantitative aspect (Faraday's laws of electrolysis). NEB asks it through Group B SAQ (5 marks).",
+    "coreConcept": "Same half-reaction vocabulary as topic 40 — MnO₄⁻ reduction then, Cu²⁺ reduction now. The electrochemical series (topic 38) reappears as the discharge-order table: one ranking, three applications (displacement, EMF, electrolysis products).",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Oxidation number and rules for assigning oxidation number and Balancing redox reactions by oxidation number and ion-electron (half reaction) method before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Same half-reaction vocabulary as topic 40 — MnO₄⁻ reduction then, Cu²⁺ reduction now. The electrochemical series (topic 38) reappears as the discharge-order table: one ranking, three applications (displacement, EMF, electrolysis products)."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Electrolysis: current decomposes molten/aqueous electrolyte; electrical → chemical. Cathode − (reduction, cations); anode + (oxidation, anions); AN OX/RED CAT with polarity opposite to galvanic. Preferential discharge: cathode order Cu²⁺ > H⁺ > Pb²⁺ > Fe²⁺ > Zn²⁺ > Na⁺ > K⁺; anode OH⁻ > I⁻ > Br⁻ > Cl⁻ > SO₄²⁻/F⁻. Classic cells: molten NaCl → Na + Cl₂; CuSO₄/Pt → Cu + O₂ (blue fades); CuSO₄/Cu → Cu plates, anode dissolves (refining/plating); dilute H₂SO₄ → H₂ : O₂ = 2 : 1. · Same half-reaction vocabulary as topic 40 — MnO₄⁻ reduction then, Cu²⁺ reduction now. The electrochemical series (topic 38) reappears as the discharge-order table: one ranking, three applications (displacement, EMF, electrolysis products)."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- Cathode: Na⁺ + e⁻ → Na; Cu²⁺ + 2e⁻ → Cu; 2H⁺ + 2e⁻ → H₂\n- Anode: 2Cl⁻ → Cl₂ + 2e⁻; 4OH⁻ → O₂ + 2H₂O + 4e⁻; Cu → Cu²⁺ + 2e⁻\n- Overall (molten NaCl): 2NaCl → 2Na + Cl₂\n- Water electrolysis: 2H₂O → 2H₂ + O₂ (2 : 1 by volume)"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Forcing Reactions Backwards with Electricity → 2. Fundamental Concepts → 3. Scientific Definitions → 4. Detailed Explanation"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Covers only: electrolysis, qualitative aspect (within Oxidation and Reduction). · Out of scope here: topics of neighbouring units in Chemistry — don't mix them. · State the limit / condition where a formula or rule stops being valid before applying it."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Electrorefining copper — an impure anode dissolves, 99.99% copper plates the cathode, silver and gold collect as \"anode mud\" worth more than the copper itself. · Predict the products of electrolysis of aqueous AgNO₃ with (a) platinum and (b) silver electrodes. · Explain why the solution in the Pt-electrode electrolysis of CuSO₄ becomes acidic while the Cu-electrode version does not."
+      },
+      {
+        "stage": "Exam link",
+        "content": "For each electrolysis answer, give three things: migrating ions, both half-equations, and the observed product at each electrode — one missing half-equation costs the bulk of the marks. · Polarity: \"electrolysis cathode = minus\". Discharge ladder: \"Cu H Pb Fe Zn Na K\" at the cathode; \"OH I Br Cl SO4 F\" at the anode. Classic products table: molten NaCl → Na/Cl₂; CuSO₄/Pt → Cu/O₂; CuSO₄/Cu → Cu/Cu²⁺; H₂SO₄ → 2:1."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Balancing redox reactions by oxidation number and ion-electron (half reaction) method",
+      "Read the core definition: Same half-reaction vocabulary as topic 40 — MnO₄⁻ reduction then, Cu²⁺ reduction now. The electrochemical series (topic 38) reappears as the…",
+      "Study 1. Topic Introduction — Forcing Reactions Backwards with Electricity",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Scientific Definitions",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "S…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Forcing Reactions Backwards with Electricity",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "4. Detailed Explanation"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "O…",
+        "St…",
+        "Lim…"
+      ],
+      "applications": [
+        "…",
+        "P…",
+        "Ex…",
+        "Why…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "Sta…"
+      ],
+      "examFocus": [
+        "…",
+        "P…"
+      ]
+    },
+    "summary": "Electrolysis is redox driven backwards: a battery forces electrons into the **cathode (negative)**, where cations are reduced, and pulls them from the **anode (positive)**, where anions — or the anode itself — are oxidised; same AN OX/RED CAT chemistry as a galvanic cell, opposite polarity. Which ion discharges first obeys the **preferential discharge rule**: at the cathode the order runs Cu²⁺ > H⁺ > Pb²⁺ > Fe²⁺ > Zn²⁺ > Na⁺ > K⁺, at the anode OH⁻ > I⁻ > Br⁻ > Cl⁻ > SO₄²⁻ — which is why brine gives hydrogen and chlorine (the chlor-alkali process), why CuSO₄ with platinum plates copper and bubbles oxygen while its blue fades, and why swapping in a **copper anode** dissolves metal at exactly the rate the cathode plates it — the engine of copper refining and electroplating. Molten NaCl, with no water to compete, finally surrenders sodium metal; dilute H₂SO₄ simply splits water 2 : 1. The discharge ladder is the electrochemical series wearing work clothes — the third job of one ranking."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB-style (3m): Describe the electrolysis of molten sodium chloride using inert electrodes, with electrode reactions.** — Molten NaCl is an ionic liquid containing mobile Na⁺ and Cl⁻ ions. When a direct current passes, **Na⁺ migrates to the cathode (negative electrode)** and is reduced: **Na⁺ + e⁻ → Na** — molten sodium metal collects beneath the surface. **Cl⁻ migrates to the anode (positive electrode)** and is oxidised: **2Cl⁻ → Cl₂ + 2e⁻** — greenish-yellow chlorine gas evolves. Adding the halves (electrons cancel) gives the overall decomposition **2NaCl(l) → 2Na(l) + Cl₂(g)**. Electrical energy drives this non-spontaneous redox — the electrolytic route is the only practical source of sodium metal, since no chemical reductant can do the job.",
+      "**NEB-style (3m): Compare the electrolysis of aqueous copper sulphate using platinum electrodes with that using copper electrodes.** — **Platinum (inert) electrodes:** at the cathode Cu²⁺ is preferentially discharged — Cu²⁺ + 2e⁻ → Cu (pink-brown deposit). At the anode, sulphate resists discharge, so hydroxide ions from water are oxidised: 4OH⁻ → O₂ + 2H₂O + 4e⁻ — oxygen gas evolves. Copper leaves the solution while no Cu²⁺ returns, so the blue colour fades and the solution becomes acidic (excess H⁺). **Copper electrodes:** the anode is no longer inert — copper itself oxidises: Cu → Cu²⁺ + 2e⁻, dissolving at exactly the rate the cathode plates copper out. Cu²⁺ concentration stays constant, no gas evolves, and the cell simply transports copper from anode to cathode — the principle of **copper refining** (impure anode, pure cathode, Ag/Au anode mud) and of **electroplating**.",
+      "**NEB-style (2m): State the preferential discharge order of cations at the cathode and explain one practical consequence.** — The ease of discharge at the cathode follows the electrochemical series from bottom (most easily reduced) upward: **Cu²⁺ > H⁺ > Pb²⁺ > Fe²⁺ > Zn²⁺ > Na⁺ > Ca²⁺ > K⁺** — ions of low-series metals accept electrons most readily; alkali-metal ions resist hardest. **Consequence:** in the electrolysis of aqueous NaCl (brine), H⁺ from water discharges in preference to Na⁺, so **hydrogen gas — not sodium — evolves at the cathode**, while chlorine forms at the anode and NaOH accumulates in solution (the chlor-alkali process). Sodium metal can only be obtained by electrolysing **molten** NaCl, where no competing H⁺ exists.",
+      "***Electrorefining copper*** — an impure anode dissolves, 99.99% copper plates the cathode, silver and gold collect as \"anode mud\" worth more than the copper itself.",
+      "Explain: Electrolysis: current decomposes molten/aqueous electrolyte; electrical → chemical. Cathode − (reduction, cations); anode + (oxidation, anions); AN OX/RED CAT with polarity opposite to galvanic. Preferential discharge: cathode order Cu²⁺ > H⁺ > Pb²⁺ > Fe²⁺ > Zn²⁺ > Na⁺ > K⁺; anode OH⁻ > I⁻ > Br⁻ > Cl⁻ > SO₄²⁻/F⁻. Classic cells: molten NaCl → Na + Cl₂; CuSO₄/Pt → Cu + O₂ (blue fades); CuSO₄/Cu → Cu plates, anode dissolves (refining/plating); dilute H₂SO₄ → H₂ : O₂ = 2 : 1."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Electrolysis: qualitative aspect\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Electrolysis: qualitative aspect — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Electrolysis: current decomposes molten/aqueous electrolyte; electrical → chemical. Cathode − (reduction, cations); anode + (oxidation, anions); AN OX/RED CAT with polarity opposite to galvanic. Preferential discharge: c…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- Cathode: Na⁺ + e⁻ → Na; Cu²⁺ + 2e⁻ → Cu; 2H⁺ + 2e⁻ → H₂\n- Anode: 2Cl⁻ → Cl₂ + 2e⁻; 4OH⁻ → O₂ + 2H₂O + 4e⁻; Cu → Cu²⁺ + 2e⁻\n- Overall (molten NaCl): 2NaCl → 2Na + Cl₂\n- Water electrolysis: 2H₂O → 2H₂ + O₂ (2 : 1 by volu…",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Same half-reaction vocabulary as topic 40 — MnO₄⁻ reduction then, Cu²⁺ reduction now. The electrochemical series (topic 38) reappears as the discharge-order table: one ranking, three applications (displacement, EMF, elec…",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Anions do not always reach the anode's oxidation",
+          "SO₄²⁻, NO₃⁻ and F⁻ resist discharge — water's OH⁻ is oxidised instead, so oxygen, not the anion's element, appears."
+        ],
+        [
+          "Concentration bends the rules",
+          "in concentrated brine Cl⁻ out-competes OH⁻ at the anode even though OH⁻ is nominally easier to discharge — the textbook order assumes comparable concentrations."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- Cathode: Na⁺ + e⁻ → Na; Cu²⁺ + 2e⁻ → Cu; 2H⁺ + 2e⁻ → H₂\n- Anode: 2Cl⁻ → Cl₂ + 2e⁻; 4OH⁻ → O₂ + 2H₂O + 4e⁻; Cu → Cu²⁺ + 2e⁻\n- Overall (molten NaCl): 2NaCl → 2Na + Cl₂\n- Water electrolysis: 2H₂O → 2H₂ + O₂ (2 : 1 by volu…",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Polarity: \"electrolysis cathode = minus\". Discharge ladder: \"Cu H Pb Fe Zn Na K\" at the cathode; \"OH I Br Cl SO4 F\" at the anode. Classic products table: molten NaCl → Na/Cl₂; CuSO₄/Pt → Cu/O₂; CuSO₄/Cu → Cu/Cu²⁺; H₂SO₄…",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "In electrolysis, reduction occurs at the:",
+          "B",
+          "Cathode negative in electrolysis; reduction always at cathode."
+        ],
+        [
+          "Q2",
+          "Electrolysis converts:",
+          "B",
+          "The battery drives a non-spontaneous reaction."
+        ],
+        [
+          "Q3",
+          "Electrolysing molten NaCl gives at the cathode:",
+          "B",
+          "No water to compete - Na+ is reduced to Na."
+        ],
+        [
+          "Q4",
+          "Electrolysing aqueous CuSO4 with Pt electrodes gives at the anode:",
+          "C",
+          "OH- discharges before SO4(2-) - oxygen evolves."
+        ],
+        [
+          "Q5",
+          "With a copper anode in CuSO4 electrolysis, the anode:",
+          "B",
+          "Cu - Cu2+ + 2e: the anode feeds the cathode."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Pressure–volume relation",
+      "type": "curve-graph",
+      "xAxis": "Volume (V)",
+      "yAxis": "Pressure (P)",
+      "relation": "PV = constant at fixed temperature (Boyle's law)",
+      "shapeDescription": "Rectangular hyperbola; shifts outward at higher temperature",
+      "examUse": "Explain gas-law numericals and graph-based MCQs",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Electrolysis: qualitative aspect — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Electrolysis: qualitative aspect Oxidation and Reduction diagram",
+      "schematic": true,
+      "nodes": [
+        "Balancing redox reactions by oxidation number and ion-electron (half reaction) method",
+        "Electrolysis: qualitative aspect",
+        "1. Topic Introduction — Forcing Reactions Backwards with Electricity",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Electrolysis: qualitative aspect — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Electrolysis: qualitative aspect labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Electrolysis: current decomposes molten/aqueous electrolyte; electrical → chemical. Cathode − (reduction, cations); anode + (oxidation, anions); AN OX/RED CAT with polarity opposite to galvanic. Preferential discharge: cathode order Cu²⁺ > H⁺ > Pb²⁺ > Fe²⁺ > Zn²⁺ > Na⁺ > K⁺; anode OH⁻ > I⁻ > Br⁻ > Cl⁻ > SO₄²⁻/F⁻. Classic cells: molten NaCl → Na + Cl₂; CuSO₄/Pt → Cu + O₂ (blue fades); CuSO₄/Cu → Cu plates, anode dissolves (refining/plating); dilute H₂SO₄ → H₂ : O₂ = 2 : 1.",
+        "- Cathode: Na⁺ + e⁻ → Na; Cu²⁺ + 2e⁻ → Cu; 2H⁺ + 2e⁻ → H₂\n- Anode: 2Cl⁻ → Cl₂ + 2e⁻; 4OH⁻ → O₂ + 2H₂O + 4e⁻; Cu → Cu²⁺ + 2e⁻\n- Overall (molten NaCl): 2NaCl → 2Na + Cl₂\n- Water electrolysis: 2H₂O → 2H₂ + O₂ (2 : 1 by volume)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Electrolysis: qualitative aspect",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Electrolysis is redox driven backwards: a battery forces electrons into the **cathode (negative)**, where cations are reduced, and pulls them from the **anode (positive)**, where anions — or the anode itself — are oxidised; same AN OX/RED CAT chemistry as a galvanic cell, opposite polarity. Which ion discharges first obeys the **preferential discharge rule**: at the cathode the order runs Cu²⁺ > H⁺ > Pb²⁺ > Fe²⁺ > Zn²⁺ > Na⁺ > K⁺, at the anode OH⁻ > I⁻ > Br⁻ > Cl⁻ > SO₄²⁻ — which is why brine gives hydrogen and chlorine (the chlor-alkali process), why CuSO₄ with platinum plates copper and bubbles oxygen while its blue fades, and why swapping in a **copper anode** dissolves metal at exactly the rate the cathode plates it — the engine of copper refining and electroplating. Molten NaCl, with no water to compete, finally surrenders sodium metal; dilute H₂SO₄ simply splits water 2 : 1. The discharge ladder is the electrochemical series wearing work clothes — the third job of one ranking.",
+          "Same half-reaction vocabulary as topic 40 — MnO₄⁻ reduction then, Cu²⁺ reduction now. The electrochemical series (topic 38) reappears as the discharge-order table: one ranking, three applications (displacement, EMF, electrolysis products).",
+          "Electrolysis: current decomposes molten/aqueous electrolyte; electrical → chemical. Cathode − (reduction, cations); anode + (oxidation, anions); AN OX/RED CAT with polarity opposite to galvanic. Preferential discharge: cathode order Cu²⁺ > H⁺ > Pb²⁺ > Fe²⁺ > Zn²⁺ > Na⁺ > K⁺; anode OH⁻ > I⁻ > Br⁻ > Cl⁻ > SO₄²⁻/F⁻. Classic cells: molten NaCl → Na + Cl₂; CuSO₄/Pt → Cu + O₂ (blue fades); CuSO₄/Cu → Cu plates, anode dissolves (refining/plating); dilute H₂SO₄ → H₂ : O₂ = 2 : 1."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Forcing Reactions Backwards with Electricity",
+          "2. Fundamental Concepts",
+          "3. Scientific Definitions",
+          "4. Detailed Explanation",
+          "\"Electrolysis is the process of chemical decomposition of an electrolyte by the passage of electricity: reduction occurs at the cathode and oxidation at the anode.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- Cathode: Na⁺ + e⁻ → Na; Cu²⁺ + 2e⁻ → Cu; 2H⁺ + 2e⁻ → H₂\n- Anode: 2Cl⁻ → Cl₂ + 2e⁻; 4OH⁻ → O₂ + 2H₂O + 4e⁻; Cu → Cu²⁺ + 2e⁻\n- Overall (molten NaCl): 2NaCl → 2Na + Cl₂\n- Water electrolysis: 2H₂O → 2H₂ + O₂ (2 : 1 by volume)"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***Electrorefining copper*** — an impure anode dissolves, 99.99% copper plates the cathode, silver and gold collect as \"anode mud\" worth more than the copper itself."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**Anions do not always reach the anode's oxidation:** SO₄²⁻, NO₃⁻ and F⁻ resist discharge — water's OH⁻ is oxidised instead, so oxygen, not the anion's element, appears.",
+          "**Concentration bends the rules:** in concentrated brine Cl⁻ out-competes OH⁻ at the anode even though OH⁻ is nominally easier to discharge — the textbook order assumes comparable concentrations."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Polarity: \"electrolysis cathode = minus\". Discharge ladder: \"Cu H Pb Fe Zn Na K\" at the cathode; \"OH I Br Cl SO4 F\" at the anode. Classic products table: molten NaCl → Na/Cl₂; CuSO₄/Pt → Cu/O₂; CuSO₄/Cu → Cu/Cu²⁺; H₂SO₄ → 2:1.",
+          "For each electrolysis answer, give three things: migrating ions, both half-equations, and the observed product at each electrode — one missing half-equation costs the bulk of the marks."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks)",
+          "**NEB-style (3m): Describe the electrolysis of molten sodium chloride using inert electrodes, with electrode reactions.** — Molten NaCl is an ionic liquid containing mobile Na⁺ and Cl⁻ ions. When a direct current passes, **Na⁺ migrates to the cathode (negative electrode)** and is reduced: **Na⁺ + e⁻ → Na** — molten sodium metal collects beneath the surface. **Cl⁻ migrates to the anode (positive electrode)** and is oxidised: **2Cl⁻ → Cl₂ + 2e⁻** — greenish-yellow chlorine gas evolves. Adding the halves (electrons cancel) gives the overall decomposition **2NaCl(l) → 2Na(l) + Cl₂(g)**. Electrical energy drives this non-spontaneous redox — the electrolytic route is the only practical source of sodium metal, since no chemical reductant can do the job.",
+          "**NEB-style (3m): Compare the electrolysis of aqueous copper sulphate using platinum electrodes with that using copper electrodes.** — **Platinum (inert) electrodes:** at the cathode Cu²⁺ is preferentially discharged — Cu²⁺ + 2e⁻ → Cu (pink-brown deposit). At the anode, sulphate resists discharge, so hydroxide ions from water are oxidised: 4OH⁻ → O₂ + 2H₂O + 4e⁻ — oxygen gas evolves. Copper leaves the solution while no Cu²⁺ returns, so the blue colour fades and the solution becomes acidic (excess H⁺). **Copper electrodes:** the anode is no longer inert — copper itself oxidises: Cu → Cu²⁺ + 2e⁻, dissolving at exactly the rate the cathode plates copper out. Cu²⁺ concentration stays constant, no gas evolves, and the cell simply transports copper from anode to cathode — the principle of **copper refining** (impure anode, pure cathode, Ag/Au anode mud) and of **electroplating**."
+        ]
+      }
+    ]
+  }
+}

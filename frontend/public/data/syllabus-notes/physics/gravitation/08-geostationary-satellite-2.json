@@ -1,0 +1,1077 @@
+{
+  "title": "Geostationary Satellite",
+  "unitSlug": "gravitation",
+  "topicSlug": "geostationary-satellite",
+  "topicTitle": "Geostationary Satellite",
+  "relevance": 100,
+  "duplicateType": 2,
+  "tabGroup": "geostationary-satellite",
+  "animation3D": "gravitation",
+  "motionGraphics": "gravitation",
+  "visualType": "satellite-orbit",
+  "enrichedContent": {
+    "notes": [
+      "**Geostationary satellite:** a satellite that appears stationary relative to a point on the Earth's equator. It must satisfy three conditions: (1) orbit in the plane of the equator (equatorial plane), (2) orbit in the same direction as Earth's rotation (west → east), and (3) have a period exactly equal to Earth's rotation period (T = 24 hours).",
+      "**Height above Earth:** using T = 2π√(r³/GM) with T = 86400 s → r ≈ 4.22×10⁷ m from the centre → altitude h = r − R ≈ 35,800 km above the surface. This is about 5.6 Earth radii.",
+      "**Orbital speed:** v₀ = 2πr/T = 2π×4.22×10⁷/86400 ≈ 3.07 km/s. It matches Earth's angular speed: the satellite and the point below rotate together, so the satellite hangs over the same longitude.",
+      "**Only the equator works:** a satellite over the equator is the only way the orbit plane can contain both the satellite and Earth's rotation axis while keeping the satellite fixed over one point. An inclined orbit would carry the satellite north and south each day.",
+      "**Why 24 h is exact:** for T = T_Earth, the angular speeds match: ω_sat = ω_Earth. From r³ = GMT²/4π² the altitude is fixed (~35,800 km) — there is a unique geostationary height.",
+      "**Applications:** communications satellites (broadcast, TV, internet), weather satellites (HIMAWARI, INSAT type), and some navigation augmentation systems. Their fixed position means ground dishes never need to move.",
+      "**Geostationary vs geosynchronous:** a geosynchronous satellite has a 24-h period but may have an inclined or elliptical orbit, so it drifts north/south in the sky. A geostationary satellite is a special geosynchronous satellite confined to the equatorial plane at fixed longitude.",
+      "**Energy at geostationary orbit:** for m = 1000 kg, U = −GMm/r ≈ −9.4×10⁹ J, E_total = −GMm/2r ≈ −4.7×10⁹ J. Launching to this height needs a large boost — the standard launch uses a geostationary transfer orbit (GTO) followed by an apogee burn.",
+      "**Geostationary requirements (classified)**\n\n| Requirement | Value | Why |\n|---|---|---|\n| Period | 24 h (sidereal day) | Matches Earth spin |\n| Height | ≈ 36,000 km | Sets the period |\n| Orbit | Equatorial, circular | Stays over one meridian |\n| Direction | West to east | Same as rotation |",
+      "**Geostationary vs polar orbit**\n\n| Aspect | Geostationary | Polar |\n|---|---|---|\n| Coverage | One-third of globe, fixed | Whole globe over time |\n| Height | 36,000 km | 500–800 km |\n| Period | 24 h | ≈ 100 min |\n| Use | Communication, weather | Mapping, surveillance |",
+      "```svg Geostationary belt above the equator\n<svg viewBox=\"0 0 640 200\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"200\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><circle cx=\"320\" cy=\"110\" r=\"34\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/><text x=\"320\" y=\"115\" fill=\"#1d4ed8\" font-size=\"11\">Earth</text><circle cx=\"320\" cy=\"110\" r=\"90\" fill=\"none\" stroke=\"#a16207\" stroke-width=\"2\" stroke-dasharray=\"6 4\"/><circle cx=\"410\" cy=\"110\" r=\"6\" fill=\"#a16207\"/><circle cx=\"230\" cy=\"110\" r=\"6\" fill=\"#a16207\"/><text x=\"470\" y=\"95\" fill=\"#a16207\" font-size=\"12\">24 h parking spots</text><text x=\"320\" y=\"185\" fill=\"#6b7280\" font-size=\"12\">r ≈ 42,000 km from centre</text></g></svg>\n```",
+      "**Geostationary satellite — requirements classified**\n\n| Requirement | Value | Reason |\n|---|---|---|\n| Period | 24 h | Match Earth rotation |\n| Height | ~36,000 km | Set by period |\n| Orbit | Equatorial | Stay over one longitude |\n| Direction | West to east | Same as rotation |"
+    ],
+    "confusion": [
+      "❌ 'Any 24-hour satellite is geostationary.' ✅ A geostationary satellite must ALSO be equatorial, circular, and west-to-east. A geosynchronous one just matches the 24-h period.",
+      "❌ 'Geostationary orbit can be at any height above the equator.' ✅ There is exactly ONE geostationary altitude: ≈ 35,800 km. It is set by Earth's rotation period.",
+      "❌ 'A geostationary satellite stays above one spot because it has no gravity.' ✅ It stays because its orbital period exactly equals Earth's rotation; gravity still holds it in orbit at v ≈ 3.07 km/s.",
+      "❌ 'The satellite is stationary in space.' ✅ It moves at 3.07 km/s; it is stationary only relative to the rotating Earth.",
+      "❌ 'At high latitudes people see it overhead.' ✅ A geostationary satellite is always over the equator — at high latitudes it appears low on the horizon, and near the poles it is not visible at all.",
+      "❌ 'The Moon is a geostationary satellite.' ✅ The Moon has a 27.3-day period and an inclined orbit — it is not geostationary."
+    ],
+    "practice": [
+      "Verify the geostationary altitude using T = 86400 s, G and M.",
+      "Compute the orbital speed of a geostationary satellite.",
+      "Explain why the orbit must be equatorial for a satellite to be geostationary.",
+      "Distinguish between geostationary and geosynchronous satellites.",
+      "Find the total energy of a 500 kg satellite in geostationary orbit.",
+      "Why are weather and communication satellites placed in geostationary orbits?"
+    ],
+    "universalFacts": [
+      "Arthur C. Clarke proposed the geostationary orbit in 1945 (in Wireless World); it is sometimes called the Clarke orbit.",
+      "The first geostationary satellite was Syncom 3 (1964), used to broadcast the 1964 Tokyo Olympics.",
+      "The geostationary belt (~35,800 km over the equator) is a limited resource — equatorial countries claim sovereignty over its orbital slots above their territories.",
+      "Typical geostationary satellites weigh thousands of kg at launch; most is fuel used to reach and maintain the orbit.",
+      "Solar wind and gravitational pull of the Moon/Sun slowly tilt geostationary orbits; station-keeping burns correct this."
+    ],
+    "examples": [
+      "Altitude: r = (GMT²/4π²)^(1/3) ≈ 4.22×10⁷ m; h = r − R ≈ 35,800 km.",
+      "Speed: v = 2πr/T ≈ 3.07 km/s.",
+      "Period: exactly 24 hours (matches Earth's rotation).",
+      "Angular speed: ω = 2π/86400 ≈ 7.27×10⁻⁵ rad/s, equal to Earth's.",
+      "View: always over the SAME point on the equator — ideal for fixed dish antennas."
+    ],
+    "practiceQuestions": [
+      "Calculate the radius and altitude of a geostationary orbit using G, M and T = 24 h.",
+      "What is the orbital speed of a satellite in geostationary orbit?",
+      "Why must a geostationary satellite lie in the equatorial plane?",
+      "Distinguish between geostationary and geosynchronous satellites with a diagram.",
+      "Find the total energy and kinetic energy of a 2000 kg satellite in geostationary orbit.",
+      "A satellite has a 24-h period but an inclined orbit. Is it geostationary? Explain."
+    ],
+    "formulas": [
+      "Geostationary radius: r = (GMT²/4π²)^(1/3) ≈ 4.22×10⁷ m",
+      "Altitude: h = r − R ≈ 35,800 km",
+      "Orbital speed: v = 2πr/T ≈ 3.07 km/s",
+      "Angular speed: ω = 2π/T_Earth ≈ 7.27×10⁻⁵ rad/s",
+      "Energy: U = −GMm/r; E_total = −GMm/2r"
+    ],
+    "keyPoints": [
+      "A geostationary satellite orbits in the equatorial plane, west-to-east, with T = 24 h.",
+      "Its unique altitude is ≈ 35,800 km (r ≈ 4.22×10⁷ m).",
+      "v ≈ 3.07 km/s — matches Earth's rotation, so it appears fixed overhead.",
+      "Applications: communication, broadcasting, weather satellites.",
+      "Geosynchronous ≠ geostationary — geosynchronous only matches the period."
+    ],
+    "summary": "A geostationary satellite orbits in the equatorial plane west-to-east with a 24-hour period, so it appears fixed over one point on the equator. It sits at a unique altitude of 35,800 km (r = 4.22×10⁷ m) and moves at 3.07 km/s. Geostationary orbits are vital for communications and weather satellites.",
+    "specialNotes": [
+      "The key difference from geosynchronous: geostationary also requires the equatorial plane and zero inclination.",
+      "Altitude 35,800 km = about 5.6 Earth radii.",
+      "At high latitudes geostationary satellites appear low on the horizon.",
+      "To reach geostationary orbit rockets use a transfer ellipse + apogee burn.",
+      "NEB asks to compute the geostationary radius from the period or vice versa."
+    ],
+    "importantStatements": [
+      "A geostationary satellite has a period of 24 hours and orbits the equator west-to-east.",
+      "Its orbital radius is fixed: r ≈ 4.22×10⁷ m (altitude ≈ 35,800 km).",
+      "The orbital speed is ≈ 3.07 km/s, matching Earth's rotation.",
+      "Geostationary satellites appear fixed above a single point on the equator.",
+      "They are used for communication, broadcasting and weather monitoring."
+    ],
+    "importantNotes": [
+      "Geostationary = equatorial + circular + west-to-east + 24-h period.",
+      "Unique altitude: 35,800 km; unique radius: 4.22×10⁷ m.",
+      "The satellite appears fixed above one point on the equator.",
+      "v ≈ 3.07 km/s; ω matches Earth's rotation (7.27×10⁻⁵ rad/s).",
+      "Geosynchronous is a 24-h orbit but not necessarily equatorial."
+    ],
+    "examShortTricks": [
+      "Memorise: geostationary altitude ≈ 36,000 km (35,800 km more precisely).",
+      "From T to r: r = (GMT²/4π²)^(1/3) — plug 86400 s directly.",
+      "Speed shortcut: v = 2πr/T or v = √(GM/r); both give ≈ 3 km/s.",
+      "If T = 24 h BUT orbit is inclined — it's geosynchronous, not geostationary (quick MCQ trap).",
+      "Energy: just use E = −GMm/2r; KE = GMm/2r."
+    ],
+    "examNotes": [
+      "Computing the geostationary orbit radius from T = 24 h is a classic numerical.",
+      "Conditions for a geostationary orbit are a frequent short-answer question.",
+      "Geosynchronous vs geostationary distinction appears in MCQs.",
+      "Applications (telecom, weather, broadcasting) are direct marks.",
+      "Energy in geostationary orbit is tested together with satellite topic."
+    ],
+    "mcs": [
+      {
+        "question": "A geostationary satellite has an orbital period of:",
+        "options": [
+          "12 h",
+          "24 h",
+          "90 min",
+          "27 days"
+        ],
+        "answer": "B"
+      },
+      {
+        "question": "The altitude of a geostationary satellite is approximately:",
+        "options": [
+          "36,000 km",
+          "6,400 km",
+          "1,000 km",
+          "4.22×10⁶ m"
+        ],
+        "answer": "A"
+      },
+      {
+        "question": "A geostationary satellite must orbit:",
+        "options": [
+          "in any plane",
+          "in the equatorial plane west-to-east",
+          "in polar orbit",
+          "in any inclined plane"
+        ],
+        "answer": "B"
+      },
+      {
+        "question": "The orbital speed of a geostationary satellite is about:",
+        "options": [
+          "7.9 km/s",
+          "3.07 km/s",
+          "11.2 km/s",
+          "1 km/s"
+        ],
+        "answer": "B"
+      },
+      {
+        "question": "A satellite with a 24-h period but inclined orbit is called:",
+        "options": [
+          "geostationary",
+          "geosynchronous",
+          "polar",
+          "low Earth orbit"
+        ],
+        "answer": "B"
+      }
+    ],
+    "importantConcepts": [
+      "A geostationary satellite is equatorial, west-to-east, and has T = 24 h.",
+      "Its radius r ≈ 4.22×10⁷ m; altitude ≈ 35,800 km.",
+      "v ≈ 3.07 km/s; it appears fixed over one equator point.",
+      "Geostationary orbits are unique — one height satisfies T = 24 h.",
+      "Used for communications, broadcasting and weather satellites."
+    ],
+    "importantTasks": [
+      "Derive the geostationary orbital radius from T = 24 h.",
+      "Compute altitude, speed and angular speed of the orbit.",
+      "Distinguish geosynchronous and geostationary with examples.",
+      "Calculate K, U and E for a satellite at geostationary height.",
+      "Explain why geostationary orbits suit communication satellites."
+    ],
+    "exercises": [],
+    "visualization": {}
+  },
+  "originalContent": {
+    "notes": [
+      "**Geostationary satellite:** a satellite that appears stationary relative to a point on the Earth's equator. It must satisfy three conditions: (1) orbit in the plane of the equator (equatorial plane), (2) orbit in the same direction as Earth's rotation (west → east), and (3) have a period exactly equal to Earth's rotation period (T = 24 hours).",
+      "**Height above Earth:** using T = 2π√(r³/GM) with T = 86400 s → r ≈ 4.22×10⁷ m from the centre → altitude h = r − R ≈ 35,800 km above the surface. This is about 5.6 Earth radii.",
+      "**Orbital speed:** v₀ = 2πr/T = 2π×4.22×10⁷/86400 ≈ 3.07 km/s. It matches Earth's angular speed: the satellite and the point below rotate together, so the satellite hangs over the same longitude.",
+      "**Only the equator works:** a satellite over the equator is the only way the orbit plane can contain both the satellite and Earth's rotation axis while keeping the satellite fixed over one point. An inclined orbit would carry the satellite north and south each day.",
+      "**Why 24 h is exact:** for T = T_Earth, the angular speeds match: ω_sat = ω_Earth. From r³ = GMT²/4π² the altitude is fixed (~35,800 km) — there is a unique geostationary height.",
+      "**Applications:** communications satellites (broadcast, TV, internet), weather satellites (HIMAWARI, INSAT type), and some navigation augmentation systems. Their fixed position means ground dishes never need to move.",
+      "**Geostationary vs geosynchronous:** a geosynchronous satellite has a 24-h period but may have an inclined or elliptical orbit, so it drifts north/south in the sky. A geostationary satellite is a special geosynchronous satellite confined to the equatorial plane at fixed longitude.",
+      "**Energy at geostationary orbit:** for m = 1000 kg, U = −GMm/r ≈ −9.4×10⁹ J, E_total = −GMm/2r ≈ −4.7×10⁹ J. Launching to this height needs a large boost — the standard launch uses a geostationary transfer orbit (GTO) followed by an apogee burn."
+    ],
+    "confusion": [
+      "❌ 'Any 24-hour satellite is geostationary.' ✅ A geostationary satellite must ALSO be equatorial, circular, and west-to-east. A geosynchronous one just matches the 24-h period.",
+      "❌ 'Geostationary orbit can be at any height above the equator.' ✅ There is exactly ONE geostationary altitude: ≈ 35,800 km. It is set by Earth's rotation period.",
+      "❌ 'A geostationary satellite stays above one spot because it has no gravity.' ✅ It stays because its orbital period exactly equals Earth's rotation; gravity still holds it in orbit at v ≈ 3.07 km/s.",
+      "❌ 'The satellite is stationary in space.' ✅ It moves at 3.07 km/s; it is stationary only relative to the rotating Earth.",
+      "❌ 'At high latitudes people see it overhead.' ✅ A geostationary satellite is always over the equator — at high latitudes it appears low on the horizon, and near the poles it is not visible at all.",
+      "❌ 'The Moon is a geostationary satellite.' ✅ The Moon has a 27.3-day period and an inclined orbit — it is not geostationary."
+    ],
+    "practice": [
+      "Verify the geostationary altitude using T = 86400 s, G and M.",
+      "Compute the orbital speed of a geostationary satellite.",
+      "Explain why the orbit must be equatorial for a satellite to be geostationary.",
+      "Distinguish between geostationary and geosynchronous satellites.",
+      "Find the total energy of a 500 kg satellite in geostationary orbit.",
+      "Why are weather and communication satellites placed in geostationary orbits?"
+    ],
+    "universalFacts": [
+      "Arthur C. Clarke proposed the geostationary orbit in 1945 (in Wireless World); it is sometimes called the Clarke orbit.",
+      "The first geostationary satellite was Syncom 3 (1964), used to broadcast the 1964 Tokyo Olympics.",
+      "The geostationary belt (~35,800 km over the equator) is a limited resource — equatorial countries claim sovereignty over its orbital slots above their territories.",
+      "Typical geostationary satellites weigh thousands of kg at launch; most is fuel used to reach and maintain the orbit.",
+      "Solar wind and gravitational pull of the Moon/Sun slowly tilt geostationary orbits; station-keeping burns correct this."
+    ],
+    "examples": [
+      "Altitude: r = (GMT²/4π²)^(1/3) ≈ 4.22×10⁷ m; h = r − R ≈ 35,800 km.",
+      "Speed: v = 2πr/T ≈ 3.07 km/s.",
+      "Period: exactly 24 hours (matches Earth's rotation).",
+      "Angular speed: ω = 2π/86400 ≈ 7.27×10⁻⁵ rad/s, equal to Earth's.",
+      "View: always over the SAME point on the equator — ideal for fixed dish antennas."
+    ],
+    "practiceQuestions": [
+      "Calculate the radius and altitude of a geostationary orbit using G, M and T = 24 h.",
+      "What is the orbital speed of a satellite in geostationary orbit?",
+      "Why must a geostationary satellite lie in the equatorial plane?",
+      "Distinguish between geostationary and geosynchronous satellites with a diagram.",
+      "Find the total energy and kinetic energy of a 2000 kg satellite in geostationary orbit.",
+      "A satellite has a 24-h period but an inclined orbit. Is it geostationary? Explain."
+    ],
+    "formulas": [
+      "Geostationary radius: r = (GMT²/4π²)^(1/3) ≈ 4.22×10⁷ m",
+      "Altitude: h = r − R ≈ 35,800 km",
+      "Orbital speed: v = 2πr/T ≈ 3.07 km/s",
+      "Angular speed: ω = 2π/T_Earth ≈ 7.27×10⁻⁵ rad/s",
+      "Energy: U = −GMm/r; E_total = −GMm/2r"
+    ],
+    "keyPoints": [
+      "A geostationary satellite orbits in the equatorial plane, west-to-east, with T = 24 h.",
+      "Its unique altitude is ≈ 35,800 km (r ≈ 4.22×10⁷ m).",
+      "v ≈ 3.07 km/s — matches Earth's rotation, so it appears fixed overhead.",
+      "Applications: communication, broadcasting, weather satellites.",
+      "Geosynchronous ≠ geostationary — geosynchronous only matches the period."
+    ],
+    "summary": "A geostationary satellite orbits in the equatorial plane west-to-east with a 24-hour period, so it appears fixed over one point on the equator. It sits at a unique altitude of 35,800 km (r = 4.22×10⁷ m) and moves at 3.07 km/s. Geostationary orbits are vital for communications and weather satellites.",
+    "specialNotes": [
+      "The key difference from geosynchronous: geostationary also requires the equatorial plane and zero inclination.",
+      "Altitude 35,800 km = about 5.6 Earth radii.",
+      "At high latitudes geostationary satellites appear low on the horizon.",
+      "To reach geostationary orbit rockets use a transfer ellipse + apogee burn.",
+      "NEB asks to compute the geostationary radius from the period or vice versa."
+    ],
+    "importantStatements": [
+      "A geostationary satellite has a period of 24 hours and orbits the equator west-to-east.",
+      "Its orbital radius is fixed: r ≈ 4.22×10⁷ m (altitude ≈ 35,800 km).",
+      "The orbital speed is ≈ 3.07 km/s, matching Earth's rotation.",
+      "Geostationary satellites appear fixed above a single point on the equator.",
+      "They are used for communication, broadcasting and weather monitoring."
+    ],
+    "importantNotes": [
+      "Geostationary = equatorial + circular + west-to-east + 24-h period.",
+      "Unique altitude: 35,800 km; unique radius: 4.22×10⁷ m.",
+      "The satellite appears fixed above one point on the equator.",
+      "v ≈ 3.07 km/s; ω matches Earth's rotation (7.27×10⁻⁵ rad/s).",
+      "Geosynchronous is a 24-h orbit but not necessarily equatorial."
+    ],
+    "examShortTricks": [
+      "Memorise: geostationary altitude ≈ 36,000 km (35,800 km more precisely).",
+      "From T to r: r = (GMT²/4π²)^(1/3) — plug 86400 s directly.",
+      "Speed shortcut: v = 2πr/T or v = √(GM/r); both give ≈ 3 km/s.",
+      "If T = 24 h BUT orbit is inclined — it's geosynchronous, not geostationary (quick MCQ trap).",
+      "Energy: just use E = −GMm/2r; KE = GMm/2r."
+    ],
+    "examNotes": [
+      "Computing the geostationary orbit radius from T = 24 h is a classic numerical.",
+      "Conditions for a geostationary orbit are a frequent short-answer question.",
+      "Geosynchronous vs geostationary distinction appears in MCQs.",
+      "Applications (telecom, weather, broadcasting) are direct marks.",
+      "Energy in geostationary orbit is tested together with satellite topic."
+    ],
+    "mcs": [
+      {
+        "question": "A geostationary satellite has an orbital period of:",
+        "options": [
+          "12 h",
+          "24 h",
+          "90 min",
+          "27 days"
+        ],
+        "answer": "B"
+      },
+      {
+        "question": "The altitude of a geostationary satellite is approximately:",
+        "options": [
+          "36,000 km",
+          "6,400 km",
+          "1,000 km",
+          "4.22×10⁶ m"
+        ],
+        "answer": "A"
+      },
+      {
+        "question": "A geostationary satellite must orbit:",
+        "options": [
+          "in any plane",
+          "in the equatorial plane west-to-east",
+          "in polar orbit",
+          "in any inclined plane"
+        ],
+        "answer": "B"
+      },
+      {
+        "question": "The orbital speed of a geostationary satellite is about:",
+        "options": [
+          "7.9 km/s",
+          "3.07 km/s",
+          "11.2 km/s",
+          "1 km/s"
+        ],
+        "answer": "B"
+      },
+      {
+        "question": "A satellite with a 24-h period but inclined orbit is called:",
+        "options": [
+          "geostationary",
+          "geosynchronous",
+          "polar",
+          "low Earth orbit"
+        ],
+        "answer": "B"
+      }
+    ],
+    "importantConcepts": [
+      "A geostationary satellite is equatorial, west-to-east, and has T = 24 h.",
+      "Its radius r ≈ 4.22×10⁷ m; altitude ≈ 35,800 km.",
+      "v ≈ 3.07 km/s; it appears fixed over one equator point.",
+      "Geostationary orbits are unique — one height satisfies T = 24 h.",
+      "Used for communications, broadcasting and weather satellites."
+    ],
+    "importantTasks": [
+      "Derive the geostationary orbital radius from T = 24 h.",
+      "Compute altitude, speed and angular speed of the orbit.",
+      "Distinguish geosynchronous and geostationary with examples.",
+      "Calculate K, U and E for a satellite at geostationary height.",
+      "Explain why geostationary orbits suit communication satellites."
+    ],
+    "exercises": [],
+    "visualization": {}
+  },
+  "notes": [
+    "**Geostationary satellite:** a satellite that appears stationary relative to a point on the Earth's equator. It must satisfy three conditions: (1) orbit in the plane of the equator (equatorial plane), (2) orbit in the same direction as Earth's rotation (west → east), and (3) have a period exactly equal to Earth's rotation period (T = 24 hours).",
+    "**Height above Earth:** using T = 2π√(r³/GM) with T = 86400 s → r ≈ 4.22×10⁷ m from the centre → altitude h = r − R ≈ 35,800 km above the surface. This is about 5.6 Earth radii.",
+    "**Orbital speed:** v₀ = 2πr/T = 2π×4.22×10⁷/86400 ≈ 3.07 km/s. It matches Earth's angular speed: the satellite and the point below rotate together, so the satellite hangs over the same longitude.",
+    "**Only the equator works:** a satellite over the equator is the only way the orbit plane can contain both the satellite and Earth's rotation axis while keeping the satellite fixed over one point. An inclined orbit would carry the satellite north and south each day.",
+    "**Why 24 h is exact:** for T = T_Earth, the angular speeds match: ω_sat = ω_Earth. From r³ = GMT²/4π² the altitude is fixed (~35,800 km) — there is a unique geostationary height.",
+    "**Applications:** communications satellites (broadcast, TV, internet), weather satellites (HIMAWARI, INSAT type), and some navigation augmentation systems. Their fixed position means ground dishes never need to move.",
+    "**Geostationary vs geosynchronous:** a geosynchronous satellite has a 24-h period but may have an inclined or elliptical orbit, so it drifts north/south in the sky. A geostationary satellite is a special geosynchronous satellite confined to the equatorial plane at fixed longitude.",
+    "**Energy at geostationary orbit:** for m = 1000 kg, U = −GMm/r ≈ −9.4×10⁹ J, E_total = −GMm/2r ≈ −4.7×10⁹ J. Launching to this height needs a large boost — the standard launch uses a geostationary transfer orbit (GTO) followed by an apogee burn.",
+    "**Geostationary requirements (classified)**\n\n| Requirement | Value | Why |\n|---|---|---|\n| Period | 24 h (sidereal day) | Matches Earth spin |\n| Height | ≈ 36,000 km | Sets the period |\n| Orbit | Equatorial, circular | Stays over one meridian |\n| Direction | West to east | Same as rotation |",
+    "**Geostationary vs polar orbit**\n\n| Aspect | Geostationary | Polar |\n|---|---|---|\n| Coverage | One-third of globe, fixed | Whole globe over time |\n| Height | 36,000 km | 500–800 km |\n| Period | 24 h | ≈ 100 min |\n| Use | Communication, weather | Mapping, surveillance |",
+    "```svg Geostationary belt above the equator\n<svg viewBox=\"0 0 640 200\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"200\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><circle cx=\"320\" cy=\"110\" r=\"34\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/><text x=\"320\" y=\"115\" fill=\"#1d4ed8\" font-size=\"11\">Earth</text><circle cx=\"320\" cy=\"110\" r=\"90\" fill=\"none\" stroke=\"#a16207\" stroke-width=\"2\" stroke-dasharray=\"6 4\"/><circle cx=\"410\" cy=\"110\" r=\"6\" fill=\"#a16207\"/><circle cx=\"230\" cy=\"110\" r=\"6\" fill=\"#a16207\"/><text x=\"470\" y=\"95\" fill=\"#a16207\" font-size=\"12\">24 h parking spots</text><text x=\"320\" y=\"185\" fill=\"#6b7280\" font-size=\"12\">r ≈ 42,000 km from centre</text></g></svg>\n```",
+    "**Geostationary satellite — requirements classified**\n\n| Requirement | Value | Reason |\n|---|---|---|\n| Period | 24 h | Match Earth rotation |\n| Height | ~36,000 km | Set by period |\n| Orbit | Equatorial | Stay over one longitude |\n| Direction | West to east | Same as rotation |",
+    "## Gravitation",
+    "Every mass attracts every other with F = Gm₁m₂/r² (Newton). Near Earth the acceleration is g = GM/R², giving weight W = mg. A satellite orbits when gravity is exactly the centripetal force: orbital speed v = √(GM/r), period T² ∝ r³ (Kepler's third law). Escape velocity from Earth is √(2GM/R) ≈ 11.2 km/s; gravitational potential energy = -GMm/r.",
+    "## Diagrams",
+    "### Diagram: Geostationary satellite - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Geostationary satellite - figure 2 axes sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">independent quantity</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">dependent quantity</text>\n  <polyline points=\"80,220 180,190 280,120 380,90 460,60\" fill=\"none\" stroke=\"#2b6cb0\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">typical relation</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Geostationary satellite - figure 2</text>\n</svg>\n```",
+    "### Diagram: Geostationary satellite - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Geostationary satellite - figure 3 cause and effect\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">law</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">equation</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">result</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Geostationary satellite - figure 3</text>\n</svg>\n```",
+    "### Diagram: Geostationary satellite - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Geostationary satellite - figure 4 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">quantity</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">symbol</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">SI unit</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">force</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">F</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">newton</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">E</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">joule</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">power</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">P</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">watt</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Geostationary satellite - figure 4</text>\n</svg>\n```",
+    "### Diagram: Geostationary satellite - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Geostationary satellite - figure 5 labelled sketch\">\n<ellipse cx=\"300\" cy=\"150\" rx=\"55\" ry=\"55\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"154\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">system</text>\n  <line x1=\"300.0\" y1=\"95.0\" x2=\"300.0\" y2=\"20.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"300.0\" cy=\"95.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"300.0\" y=\"24.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">direction</text>\n  <line x1=\"355.0\" y1=\"150.0\" x2=\"430.0\" y2=\"150.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"355.0\" cy=\"150.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"430.0\" y=\"154.0\" text-anchor=\"start\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">magnitude</text>\n  <line x1=\"300.0\" y1=\"205.0\" x2=\"300.0\" y2=\"280.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"300.0\" cy=\"205.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"300.0\" y=\"284.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">surface</text>\n  <line x1=\"245.0\" y1=\"150.0\" x2=\"170.0\" y2=\"150.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"245.0\" cy=\"150.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"170.0\" y=\"154.0\" text-anchor=\"end\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observer</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Geostationary satellite - figure 5</text>\n</svg>\n```"
+  ],
+  "confusion": [
+    "❌ 'Any 24-hour satellite is geostationary.' ✅ A geostationary satellite must ALSO be equatorial, circular, and west-to-east. A geosynchronous one just matches the 24-h period.",
+    "❌ 'Geostationary orbit can be at any height above the equator.' ✅ There is exactly ONE geostationary altitude: ≈ 35,800 km. It is set by Earth's rotation period.",
+    "❌ 'A geostationary satellite stays above one spot because it has no gravity.' ✅ It stays because its orbital period exactly equals Earth's rotation; gravity still holds it in orbit at v ≈ 3.07 km/s.",
+    "❌ 'The satellite is stationary in space.' ✅ It moves at 3.07 km/s; it is stationary only relative to the rotating Earth.",
+    "❌ 'At high latitudes people see it overhead.' ✅ A geostationary satellite is always over the equator — at high latitudes it appears low on the horizon, and near the poles it is not visible at all.",
+    "❌ 'The Moon is a geostationary satellite.' ✅ The Moon has a 27.3-day period and an inclined orbit — it is not geostationary."
+  ],
+  "practice": [
+    "Verify the geostationary altitude using T = 86400 s, G and M.",
+    "Compute the orbital speed of a geostationary satellite.",
+    "Explain why the orbit must be equatorial for a satellite to be geostationary.",
+    "Distinguish between geostationary and geosynchronous satellites.",
+    "Find the total energy of a 500 kg satellite in geostationary orbit.",
+    "Why are weather and communication satellites placed in geostationary orbits?"
+  ],
+  "universalFacts": [
+    "Arthur C. Clarke proposed the geostationary orbit in 1945 (in Wireless World); it is sometimes called the Clarke orbit.",
+    "The first geostationary satellite was Syncom 3 (1964), used to broadcast the 1964 Tokyo Olympics.",
+    "The geostationary belt (~35,800 km over the equator) is a limited resource — equatorial countries claim sovereignty over its orbital slots above their territories.",
+    "Typical geostationary satellites weigh thousands of kg at launch; most is fuel used to reach and maintain the orbit.",
+    "Solar wind and gravitational pull of the Moon/Sun slowly tilt geostationary orbits; station-keeping burns correct this."
+  ],
+  "examples": [
+    "Altitude: r = (GMT²/4π²)^(1/3) ≈ 4.22×10⁷ m; h = r − R ≈ 35,800 km.",
+    "Geostationary speed: v = 2πr/T = 2π(4.22 × 10⁷ m)/86,164 s ≈ 3.07 km/s — slower than a low-orbit satellite's 7.9 km/s, because a bigger orbit needs less speed for the same angular rate.",
+    "Period: exactly 24 hours (matches Earth's rotation).",
+    "Angular speed: ω = 2π/86400 ≈ 7.27×10⁻⁵ rad/s, equal to Earth's.",
+    "View: always over the SAME point on the equator — ideal for fixed dish antennas."
+  ],
+  "practiceQuestions": [
+    "Calculate the radius and altitude of a geostationary orbit using G, M and T = 24 h.",
+    "What is the orbital speed of a satellite in geostationary orbit?",
+    "Why must a geostationary satellite lie in the equatorial plane?",
+    "Distinguish between geostationary and geosynchronous satellites with a diagram.",
+    "Find the total energy and kinetic energy of a 2000 kg satellite in geostationary orbit.",
+    "A satellite has a 24-h period but an inclined orbit. Is it geostationary? Explain."
+  ],
+  "formulas": [
+    "Geostationary radius: r = (GMT²/4π²)^(1/3) ≈ 4.22×10⁷ m",
+    "Geostationary altitude: h = r − R ≈ 42,240 − 6,400 ≈ 35,800 km — the UNIQUE height where the orbital period equals Earth's rotation (23 h 56 min); any other altitude drifts relative to the ground.",
+    "Orbital speed: v = 2πr/T ≈ 3.07 km/s",
+    "Angular speed: ω = 2π/T_Earth ≈ 7.27×10⁻⁵ rad/s",
+    "Energy: U = −GMm/r; E_total = −GMm/2r"
+  ],
+  "keyPoints": [
+    "A geostationary satellite orbits in the equatorial plane, west-to-east, with T = 24 h.",
+    "Its unique altitude is ≈ 35,800 km (r ≈ 4.22×10⁷ m).",
+    "v ≈ 3.07 km/s — matches Earth's rotation, so it appears fixed overhead.",
+    "Applications: communication, broadcasting, weather satellites.",
+    "Geosynchronous ≠ geostationary — geosynchronous only matches the period."
+  ],
+  "specialNotes": [
+    "The key difference from geosynchronous: geostationary also requires the equatorial plane and zero inclination.",
+    "Altitude 35,800 km = about 5.6 Earth radii.",
+    "At high latitudes geostationary satellites appear low on the horizon.",
+    "To reach geostationary orbit rockets use a transfer ellipse + apogee burn.",
+    "NEB asks to compute the geostationary radius from the period or vice versa."
+  ],
+  "importantStatements": [
+    "A geostationary satellite has a period of 24 hours and orbits the equator west-to-east.",
+    "Its orbital radius is fixed: r ≈ 4.22×10⁷ m (altitude ≈ 35,800 km).",
+    "The orbital speed is ≈ 3.07 km/s, matching Earth's rotation.",
+    "Geostationary satellites appear fixed above a single point on the equator.",
+    "They are used for communication, broadcasting and weather monitoring."
+  ],
+  "importantNotes": [
+    "Geostationary = equatorial + circular + west-to-east + 24-h period.",
+    "Unique altitude: 35,800 km; unique radius: 4.22×10⁷ m.",
+    "The satellite appears fixed above one point on the equator.",
+    "v ≈ 3.07 km/s; ω matches Earth's rotation (7.27×10⁻⁵ rad/s).",
+    "Geosynchronous is a 24-h orbit but not necessarily equatorial."
+  ],
+  "examShortTricks": [
+    "Memorise: geostationary altitude ≈ 36,000 km (35,800 km more precisely).",
+    "From T to r: r = (GMT²/4π²)^(1/3) — plug 86400 s directly.",
+    "Speed shortcut: v = 2πr/T or v = √(GM/r); both give ≈ 3 km/s.",
+    "If T = 24 h BUT orbit is inclined — it's geosynchronous, not geostationary (quick MCQ trap).",
+    "Energy: just use E = −GMm/2r; KE = GMm/2r."
+  ],
+  "examNotes": [
+    "Computing the geostationary orbit radius from T = 24 h is a classic numerical.",
+    "Conditions for a geostationary orbit are a frequent short-answer question.",
+    "Geosynchronous vs geostationary distinction appears in MCQs.",
+    "Applications (telecom, weather, broadcasting) are direct marks.",
+    "Energy in geostationary orbit is tested together with satellite topic."
+  ],
+  "importantConcepts": [
+    "A geostationary satellite is equatorial, west-to-east, and has T = 24 h.",
+    "Its radius r ≈ 4.22×10⁷ m; altitude ≈ 35,800 km.",
+    "v ≈ 3.07 km/s; it appears fixed over one equator point.",
+    "Geostationary orbits are unique — one height satisfies T = 24 h.",
+    "Used for communications, broadcasting and weather satellites."
+  ],
+  "importantTasks": [
+    "Derive the geostationary orbital radius from T = 24 h.",
+    "Compute altitude, speed and angular speed of the orbit.",
+    "Distinguish geosynchronous and geostationary with examples.",
+    "Calculate K, U and E for a satellite at geostationary height.",
+    "Explain why geostationary orbits suit communication satellites."
+  ],
+  "summary": "A geostationary satellite orbits in the equatorial plane west-to-east with a 24-hour period, so it appears fixed over one point on the equator. It sits at a unique altitude of 35,800 km (r = 4.22×10⁷ m) and moves at 3.07 km/s. Geostationary orbits are vital for communications and weather satellites.",
+  "mcs": [
+    {
+      "question": "A geostationary satellite has an orbital period of:",
+      "options": [
+        "12 h",
+        "24 h",
+        "90 min",
+        "27 days"
+      ],
+      "answer": "B"
+    },
+    {
+      "question": "The altitude of a geostationary satellite is approximately:",
+      "options": [
+        "36,000 km",
+        "6,400 km",
+        "1,000 km",
+        "4.22×10⁶ m"
+      ],
+      "answer": "A"
+    },
+    {
+      "question": "A geostationary satellite must orbit:",
+      "options": [
+        "in any plane",
+        "in the equatorial plane west-to-east",
+        "in polar orbit",
+        "in any inclined plane"
+      ],
+      "answer": "B"
+    },
+    {
+      "question": "The orbital speed of a geostationary satellite is about:",
+      "options": [
+        "7.9 km/s",
+        "3.07 km/s",
+        "11.2 km/s",
+        "1 km/s"
+      ],
+      "answer": "B"
+    },
+    {
+      "question": "A satellite with a 24-h period but inclined orbit is called:",
+      "options": [
+        "geostationary",
+        "geosynchronous",
+        "polar",
+        "low Earth orbit"
+      ],
+      "answer": "B"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Geostationary Satellite",
+    "classification": "NEB high priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "A geostationary satellite orbits in the equatorial plane west-to-east with a 24-hour period, so it appears fixed over one point on the equator. It sits at a unique altitude of 35,800 km (r = 4.22×10⁷ m) and moves at 3.07 km/s. Geostationary orbits are vital for communications and weather satellites.",
+          "A geostationary satellite is equatorial, west-to-east, and has T = 24 h.",
+          "Its radius r ≈ 4.22×10⁷ m; altitude ≈ 35,800 km.",
+          "v ≈ 3.07 km/s; it appears fixed over one equator point.",
+          "A geostationary satellite orbits in the equatorial plane, west-to-east, with T = 24 h.",
+          "Its unique altitude is ≈ 35,800 km (r ≈ 4.22×10⁷ m)."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Gravitation",
+          "Diagrams",
+          "Diagram: Geostationary satellite - figure 2",
+          "Diagram: Geostationary satellite - figure 3",
+          "A geostationary satellite has a period of 24 hours and orbits the equator west-to-east.",
+          "Its orbital radius is fixed: r ≈ 4.22×10⁷ m (altitude ≈ 35,800 km)."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Geostationary radius: r = (GMT²/4π²)^(1/3) ≈ 4.22×10⁷ m",
+          "Geostationary altitude: h = r − R ≈ 42,240 − 6,400 ≈ 35,800 km — the UNIQUE height where the orbital period equals Earth's rotation (23 h 56 min); any other altitude drifts relative to the ground.",
+          "Orbital speed: v = 2πr/T ≈ 3.07 km/s",
+          "Angular speed: ω = 2π/T_Earth ≈ 7.27×10⁻⁵ rad/s",
+          "Energy: U = −GMm/r; E_total = −GMm/2r"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Altitude: r = (GMT²/4π²)^(1/3) ≈ 4.22×10⁷ m; h = r − R ≈ 35,800 km.",
+          "Geostationary speed: v = 2πr/T = 2π(4.22 × 10⁷ m)/86,164 s ≈ 3.07 km/s — slower than a low-orbit satellite's 7.9 km/s, because a bigger orbit needs less speed for the same angular rate.",
+          "Period: exactly 24 hours (matches Earth's rotation).",
+          "Angular speed: ω = 2π/86400 ≈ 7.27×10⁻⁵ rad/s, equal to Earth's."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ 'Any 24-hour satellite is geostationary.' ✅ A geostationary satellite must ALSO be equatorial, circular, and west-to-east. A geosynchronous one just matches the 24-h period.",
+          "❌ 'Geostationary orbit can be at any height above the equator.' ✅ There is exactly ONE geostationary altitude: ≈ 35,800 km. It is set by Earth's rotation period.",
+          "❌ 'A geostationary satellite stays above one spot because it has no gravity.' ✅ It stays because its orbital period exactly equals Earth's rotation; gravity still holds it in orbit at v ≈ 3.07 km/s.",
+          "❌ 'The satellite is stationary in space.' ✅ It moves at 3.07 km/s; it is stationary only relative to the rotating Earth."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Memorise: geostationary altitude ≈ 36,000 km (35,800 km more precisely).",
+          "From T to r: r = (GMT²/4π²)^(1/3) — plug 86400 s directly.",
+          "Speed shortcut: v = 2πr/T or v = √(GM/r); both give ≈ 3 km/s.",
+          "Computing the geostationary orbit radius from T = 24 h is a classic numerical.",
+          "Conditions for a geostationary orbit are a frequent short-answer question."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks)",
+          "Calculate the radius and altitude of a geostationary orbit using G, M and T = 24 h.",
+          "What is the orbital speed of a satellite in geostationary orbit?"
+        ]
+      }
+    ]
+  },
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Derive orbital velocity, time period, escape velocity and geostationary conditions.",
+      "steps": [
+        "Orbital: mv²/r = GMm/r² → v = √(GM/r)",
+        "T² ∝ r³ (Kepler's third)",
+        "Escape: ½mv² = GMm/R → v_e = √(2GM/R) = √(2gR)",
+        "Geostationary: T = 24 h, equatorial plane, west→east, fixed height ≈ 36,000 km"
+      ],
+      "answer": "Satellite mechanics follows from gravity as the centripetal force; escape needs the binding energy."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "Escape velocity from Earth is about:",
+      "options": [
+        "7.9 km/s",
+        "11.2 km/s",
+        "3 km/s",
+        "20 km/s"
+      ],
+      "answer": "B",
+      "explanation": "√(2gR)."
+    },
+    {
+      "question": "A geostationary satellite's period is:",
+      "options": [
+        "12 h",
+        "24 h",
+        "1 year",
+        "90 min"
+      ],
+      "answer": "B",
+      "explanation": "Earth-matching rotation."
+    }
+  ],
+  "numericals": [
+    "Problem: Find the orbital velocity and period of a satellite at r = 2R (R = 6400 km, g = 9.8).",
+    "Problem: Compute Earth's escape velocity (g = 9.8, R = 6400 km)."
+  ],
+  "diagrams": [
+    {
+      "caption": "Universal gravitation — inverse square",
+      "imageUrl": null,
+      "searchQuery": "universal gravitation inverse square law diagram"
+    },
+    {
+      "caption": "Gravitational field lines",
+      "imageUrl": null,
+      "searchQuery": "gravitational field lines planet diagram"
+    },
+    {
+      "caption": "Orbital velocity derivation",
+      "imageUrl": null,
+      "searchQuery": "orbital velocity circular orbit derivation diagram"
+    },
+    {
+      "caption": "Escape velocity",
+      "imageUrl": null,
+      "searchQuery": "escape velocity derivation diagram"
+    },
+    {
+      "caption": "Kepler's laws of planetary motion",
+      "imageUrl": null,
+      "searchQuery": "Kepler three laws planetary motion ellipse diagram"
+    },
+    {
+      "caption": "Variation of g with altitude",
+      "imageUrl": null,
+      "searchQuery": "variation of g with altitude depth diagram"
+    },
+    {
+      "caption": "Geostationary satellite orbit",
+      "imageUrl": null,
+      "searchQuery": "geostationary satellite orbit height diagram"
+    },
+    {
+      "caption": "Weight in a lift (apparent weight)",
+      "imageUrl": null,
+      "searchQuery": "apparent weight lift elevator acceleration diagram"
+    },
+    {
+      "caption": "Moon's orbit around Earth",
+      "imageUrl": null,
+      "searchQuery": "moon orbit earth centripetal force gravity diagram"
+    },
+    {
+      "caption": "Gravitational potential energy",
+      "imageUrl": null,
+      "searchQuery": "gravitational potential energy negative r diagram"
+    },
+    {
+      "caption": "Tidal forces — Earth and Moon",
+      "imageUrl": null,
+      "searchQuery": "tidal forces moon earth bulge diagram"
+    },
+    {
+      "title": "Geostationary Satellite — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Geostationary Satellite Gravitation diagram",
+      "schematic": true,
+      "nodes": [
+        "Potential and kinetic energy of the satellite",
+        "Geostationary Satellite",
+        "Gravitation",
+        "Diagrams",
+        "Diagram: Geostationary satellite - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Geostationary Satellite — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Geostationary Satellite labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "A geostationary satellite orbits in the equatorial plane, west-to-east, with T = 24 h.",
+        "Its unique altitude is ≈ 35,800 km (r ≈ 4.22×10⁷ m).",
+        "v ≈ 3.07 km/s — matches Earth's rotation, so it appears fixed overhead.",
+        "Geostationary radius: r = (GMT²/4π²)^(1/3) ≈ 4.22×10⁷ m",
+        "Geostationary altitude: h = r − R ≈ 42,240 − 6,400 ≈ 35,800 km — the UNIQUE height where the orbital period equals Earth's rotation (23 h 56 min); any other altitude drifts relative to the ground."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "gravitation",
+    "syllabusIndex": 18,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Motion of a satellite: orbital velocity and time period of the satellite",
+      "Escape velocity",
+      "Potential and kinetic energy of the satellite"
+    ],
+    "leadsTo": [
+      "GPS"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Gravitation",
+    "nebPriorityScore": 82,
+    "nebPriorityTier": "high",
+    "nebPriorityRank": 18,
+    "nebQuestionNumbers": "Group B SAQ (5 marks)",
+    "askingPattern": "Group B SAQ (5 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Gravitation), \"Geostationary Satellite\" is a quantitative concept topic. It builds on: Escape velocity; Potential and kinetic energy of the satellite. It prepares the learner for: GPS. NEB asks it through Group B SAQ (5 marks).",
+    "coreConcept": "A geostationary satellite is equatorial, west-to-east, and has T = 24 h.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Escape velocity and Potential and kinetic energy of the satellite before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "A geostationary satellite is equatorial, west-to-east, and has T = 24 h."
+      },
+      {
+        "stage": "Key principles",
+        "content": "A geostationary satellite orbits in the equatorial plane, west-to-east, with T = 24 h. · Its unique altitude is ≈ 35,800 km (r ≈ 4.22×10⁷ m). · v ≈ 3.07 km/s — matches Earth's rotation, so it appears fixed overhead. · Applications: communication, broadcasting, weather satellites."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Geostationary radius: r = (GMT²/4π²)^(1/3) ≈ 4.22×10⁷ m · Geostationary altitude: h = r − R ≈ 42,240 − 6,400 ≈ 35,800 km — the UNIQUE height where the orbital period equals Earth's rotation (23 h 56 min); any other altitude drifts relative to the ground. · Orbital speed: v = 2πr/T ≈ 3.07 km/s · Angular speed: ω = 2π/T_Earth ≈ 7.27×10⁻⁵ rad/s"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Gravitation → Diagrams → Diagram: Geostationary satellite - figure 2 → Diagram: Geostationary satellite - figure 3"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Altitude: r = (GMT²/4π²)^(1/3) ≈ 4.22×10⁷ m; h = r − R ≈ 35,800 km. · Geostationary speed: v = 2πr/T = 2π(4.22 × 10⁷ m)/86,164 s ≈ 3.07 km/s — slower than a low-orbit satellite's 7.9 km/s, because a bigger orbit needs less speed for the same angular rate. · Period: exactly 24 hours (matches Earth's rotation)."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Computing the geostationary orbit radius from T = 24 h is a classic numerical. · Conditions for a geostationary orbit are a frequent short-answer question. · Geosynchronous vs geostationary distinction appears in MCQs."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Potential and kinetic energy of the satellite",
+      "Read the core definition: A geostationary satellite is equatorial, west-to-east, and has T = 24 h.",
+      "Study Gravitation",
+      "Study Diagrams",
+      "Study Diagram: Geostationary satellite - figure 2",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "A…",
+        "It…"
+      ],
+      "mechanism": [
+        "Gravitation",
+        "Diagrams",
+        "Diagram: Geostationary satellite - figure 2",
+        "Diagram: Geostationary satellite - figure 3"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "G…",
+        "Or…",
+        "Ang…",
+        "Ener…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "G…",
+        "Pe…",
+        "Ang…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…",
+        "❌ '…"
+      ],
+      "workedPractice": [
+        "…",
+        "W…",
+        "Wh…",
+        "Dis…"
+      ],
+      "examFocus": [
+        "…",
+        "C…",
+        "Ge…",
+        "App…"
+      ]
+    },
+    "summary": "A geostationary satellite orbits in the equatorial plane west-to-east with a 24-hour period, so it appears fixed over one point on the equator. It sits at a unique altitude of 35,800 km (r = 4.22×10⁷ m) and moves at 3.07 km/s. Geostationary orbits are vital for communications and weather satellites."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "Calculate the radius and altitude of a geostationary orbit using G, M and T = 24 h.",
+      "What is the orbital speed of a satellite in geostationary orbit?",
+      "Why must a geostationary satellite lie in the equatorial plane?",
+      "Distinguish between geostationary and geosynchronous satellites with a diagram.",
+      "Find the total energy and kinetic energy of a 2000 kg satellite in geostationary orbit."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Geostationary Satellite\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Geostationary Satellite — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "A geostationary satellite orbits in the equatorial plane, west-to-east, with T = 24 h.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Its unique altitude is ≈ 35,800 km (r ≈ 4.22×10⁷ m).",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "v ≈ 3.07 km/s — matches Earth's rotation, so it appears fixed overhead.",
+          "concept"
+        ],
+        [
+          "Key point 4",
+          "Applications: communication, broadcasting, weather satellites.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Geostationary radius: r = (GMT²/4π²)^(1/3) ≈ 4.22×10⁷ m",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Geostationary altitude: h = r − R ≈ 42,240 − 6,400 ≈ 35,800 km — the UNIQUE height where the orbital period equals Earth's rotation (23 h 56 min); any other altitude drifts relative to the ground.",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ 'Any 24-hour satellite is geostationary.' ✅ A geostationary satellite must ALSO be equatorial, circular, and west-to-east. A geosynchronous one just matches the 24-h period."
+        ],
+        [
+          "❌ 'Geostationary orbit can be at any height above the equator.' ✅ There is exactly ONE geostationary altitude",
+          "≈ 35,800 km. It is set by Earth's rotation period."
+        ],
+        [
+          "Common error",
+          "❌ 'A geostationary satellite stays above one spot because it has no gravity.' ✅ It stays because its orbital period exactly equals Earth's rotation; gravity still holds it in orbit at v ≈ 3.07 km/s."
+        ],
+        [
+          "Common error",
+          "❌ 'The satellite is stationary in space.' ✅ It moves at 3.07 km/s; it is stationary only relative to the rotating Earth."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Geostationary radius: r = (GMT²/4π²)^(1/3) ≈ 4.22×10⁷ m",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Geostationary altitude: h = r − R ≈ 42,240 − 6,400 ≈ 35,800 km — the UNIQUE height where the orbital period equals Earth's rotation (23 h 56 min); any other altitude drifts relative to the ground.",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Orbital speed: v = 2πr/T ≈ 3.07 km/s",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Memorise: geostationary altitude ≈ 36,000 km (35,800 km more precisely).",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "From T to r: r = (GMT²/4π²)^(1/3) — plug 86400 s directly.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Speed shortcut: v = 2πr/T or v = √(GM/r); both give ≈ 3 km/s.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "A geostationary satellite has an orbital period of:",
+          "B"
+        ],
+        [
+          "Q2",
+          "The altitude of a geostationary satellite is approximately:",
+          "A"
+        ],
+        [
+          "Q3",
+          "A geostationary satellite must orbit:",
+          "B"
+        ],
+        [
+          "Q4",
+          "The orbital speed of a geostationary satellite is about:",
+          "B"
+        ],
+        [
+          "Q5",
+          "A satellite with a 24-h period but inclined orbit is called:",
+          "B"
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Geostationary Satellite — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Geostationary Satellite Gravitation diagram",
+      "schematic": true,
+      "nodes": [
+        "Potential and kinetic energy of the satellite",
+        "Geostationary Satellite",
+        "Gravitation",
+        "Diagrams",
+        "Diagram: Geostationary satellite - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Geostationary Satellite — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Geostationary Satellite labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "A geostationary satellite orbits in the equatorial plane, west-to-east, with T = 24 h.",
+        "Its unique altitude is ≈ 35,800 km (r ≈ 4.22×10⁷ m).",
+        "v ≈ 3.07 km/s — matches Earth's rotation, so it appears fixed overhead.",
+        "Geostationary radius: r = (GMT²/4π²)^(1/3) ≈ 4.22×10⁷ m",
+        "Geostationary altitude: h = r − R ≈ 42,240 − 6,400 ≈ 35,800 km — the UNIQUE height where the orbital period equals Earth's rotation (23 h 56 min); any other altitude drifts relative to the ground."
+      ],
+      "source": "hd-enrichment"
+    }
+  ]
+}

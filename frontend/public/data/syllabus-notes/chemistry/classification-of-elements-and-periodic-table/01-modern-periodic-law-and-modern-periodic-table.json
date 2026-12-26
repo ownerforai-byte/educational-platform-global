@@ -1,0 +1,734 @@
+{
+  "title": "Modern Periodic Law and Modern Periodic Table",
+  "unitSlug": "classification-of-elements-and-periodic-table",
+  "topicSlug": "modern-periodic-law-and-modern-periodic-table",
+  "topicTitle": "Modern periodic law, Moseley's experiment, and structure of modern periodic table",
+  "relevance": 100,
+  "notes": [
+    "## 1. Topic Introduction — From Atomic Mass to Atomic Number\n\nMendeleev arranged elements by **atomic mass** and left brilliant gaps — but mass-based ordering put tellurium (127.6) before iodine (126.9) and stacked argon against potassium wrongly. Moseley's X-ray work (1913) gave each element a true serial number — the **atomic number Z** — and the modern periodic law re-founded the table on it. NEB 2021 asked the Mendeleev-vs-modern contrast directly (3m); it remains the standard opener for this unit.",
+    "## 2. Fundamental Concepts\n\n### 2.1 The Modern Periodic Law\n\n**\"The physical and chemical properties of the elements are a periodic function of their atomic numbers.\"**\n\n- Atomic number Z = number of protons = the element's true identity.\n- Properties repeat because **electronic configurations repeat**: each new shell begins a new period, and elements with the same outer-shell configuration land in the same group.\n- The periodicity is in **valence-shell electron count**, not in mass.\n\n### 2.2 The long form of the periodic table\n\n- **18 groups (vertical columns), 7 periods (horizontal rows).**\n- Groups 1–2: s-block; 3–12: d-block; 13–18: p-block; lanthanoids/actinoids: f-block (placed separately).\n- A period number = the shell (n) being filled; a group number reflects the outer-shell configuration.\n- Elements are arranged in order of **increasing Z**, left to right.\n\n### 2.3 Why atomic number, not atomic mass\n\n- Z fixes the electron count and hence the configuration — the real cause of chemical behaviour.\n- Mass anomalies vanish: Te (Z = 52) correctly precedes I (Z = 53) despite Te's larger mass; Ar (Z = 18) correctly precedes K (Z = 19).\n- Isotopes of an element (different masses) occupy one place — mass ordering could not handle them.",
+    "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Example |\n|---|---|---|\n| **Modern periodic law** | Properties are a periodic function of atomic number | Moseley, 1913 |\n| **Period** | Horizontal row; electrons enter the same principal shell | Period 3 = n = 3 |\n| **Group** | Vertical column with the same outer configuration | Group 1: ns¹ |\n| **Periodicity** | Regular repetition of properties at regular intervals of Z | Atomic radius peaks at alkali metals |\n| **Isotopes** | Same Z, different mass numbers | ¹H, ²H, ³H — one place in the table |",
+    "## 4. Detailed Explanation\n\n### 4.1 NEB 2021 (3m, verified PYQ) — Modern vs Mendeleev's periodic law\n\n| # | Mendeleev's law | Modern periodic law |\n|---|---|---|\n| 1 | Properties are a periodic function of **atomic mass** | Properties are a periodic function of **atomic number** |\n| 2 | Position decided by mass; anomalies needed force-fitting (Te before I) | Position decided by Z; all anomalies resolve automatically |\n| 3 | No place for **isotopes** (different masses, same element) | Isotopes share one place — Z is identical |\n| 4 | No explanation of why properties repeat | Explains the cause: **repeating electronic configurations** |\n| 5 | Wrong order pairs (Ar–K, Co–Ni) stayed wrong | Ar (Z = 18) before K (Z = 19), Co (27) before Ni (28) — correct by construction |\n\nState any three rows for the 3m.\n\n### 4.2 NEB 2024 (3m, verified PYQ) — locate Z = 19, 20, 31, 36, 55\n\nWork from the configuration, not memory:\n\n| Z | Element | Configuration | Period | Group | Block |\n|---|---|---|---|---|---|\n| 19 | K | [Ar] 4s¹ | 4 | **1** | s |\n| 20 | Ca | [Ar] 4s² | 4 | **2** | s |\n| 31 | Ga | [Ar] 4s² 3d¹⁰ 4p¹ | 4 | **13** | p |\n| 36 | Kr | [Ar] 4s² 3d¹⁰ 4p⁶ | 4 | **18** | p |\n| 55 | Cs | [Xe] 6s¹ | 6 | **1** | s |\n\nMethod: write the configuration → period = highest n → group = number of outer electrons (s/p block) or 10 + outer electrons (d block).\n\n### 4.3 How periodicity emerges\n\nAcross a period the outer-shell count climbs 1 → 8 while Z grows: nuclear pull strengthens, radii shrink, ionisation energy climbs, metallic character falls. Down a group a new shell opens: radii jump, ionisation energy falls, metallic character rises. Every property is this one tug-of-war — **Z↑ pulling vs n↑ shielding** — read at different positions. That is the whole logic of the unit.\n\n### 4.4 Advantages of the long form\n\n1. Position strictly by Z — no anomalies.\n2. Separates metals (left/centre), non-metals (right), metalloids (staircase).\n3. d-block and f-block get their own homes; the table maps directly onto electronic configuration.\n4. Horizontal similarity (period trends) becomes visible alongside vertical (group) similarity.",
+    "## 5. Comparison Tables\n\n**Mendeleev vs Moseley — the identity of the \"position-decider\"**\n\n| Basis | Mendeleev (1869) | Modern (Moseley, 1913) |\n|---|---|---|\n| Ordering quantity | Atomic mass | Atomic number Z |\n| Anomalies (Te/I, Ar/K) | Present, unexplained | Absent |\n| Isotopes | No logical place | One place per element |\n| Cause of periodicity | Not explained | Repeating outer configurations |\n| Prediction style | Gaps with predicted masses (e.g. eka-silicon → Ge) | Predictable from configuration |\n\n**Similarity:** both tables group chemically similar elements in vertical columns and both successfully predicted new elements — Mendeleev's chemical insight survives; only the ordering key changed.\n\n**Short form vs long form**\n\n| Basis | Mendeleev's short form | Long form |\n|---|---|---|\n| Basis | Atomic mass | Atomic number |\n| Groups | 8 (with A/B subgroups) | 18 |\n| d-block | Cramped into groups | Own block, groups 3–12 |\n| Anomalies | Present | None |\n| Link to configuration | Weak | Exact |",
+    "## 6. Common Confusions\n\n**Periodic function of Z — not of mass:** quoting the modern law with \"atomic weight\" is an automatic zero; the one word that matters is **atomic number**.",
+    "**Period vs group:** period = row = shell being filled (highest n); group = column = outer configuration. Z = 19 and Z = 55 share group 1 but sit in different periods.",
+    "**d-block group counting:** for d-block elements group = outer s electrons + 10 (Sc: 4s²3d¹ → group 3; Zn: 4s²3d¹⁰ → group 12).",
+    "## 7. Exam Application\n\n**NEB-style (2m): Why do properties of elements repeat periodically?** — Because electronic configurations repeat: each period starts filling a new shell, and elements with the same outer-shell configuration (same valence count) show the same chemistry — the cause Mendeleev's law could not supply.",
+    "**NEB-style (2m): Where do ¹H, ²H and ³H sit in the modern table and why?** — All three (protium, deuterium, tritium) occupy the single position of hydrogen (Z = 1): the modern law orders by Z, and isotopes differ in mass number, not Z.",
+    "**NEB-style (2m): An element has configuration [Ar] 4s² 3d¹⁰ 4p². Give its period, group and block.** — Highest n = 4 → period 4; six outer electrons (4s² 4p²) → group 14; last electron enters p → p-block. (The element is Ge.)",
+    "## Periodic classification",
+    "Mendeleev ordered elements by atomic mass and predicted gaps; the modern periodic law orders by atomic number, which fixes his errors. Periods are horizontal (shell number), groups vertical (valence electrons). Across a period, size decreases, ionisation energy and electronegativity rise, metallic character falls; down a group, size rises and metallic character increases. Blocks s, p, d, f group elements by subshell being filled, and anomalies (e.g. Cr, Cu) follow from extra stability of half/full subshells.",
+    "### Diagram: Modern periodic law and modern periodic table - figure 1\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Modern periodic law and modern periodic table - figure 1 reaction scheme\">\n<rect x=\"70\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reactant</text>\n  <rect x=\"250\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">conditions</text>\n  <rect x=\"430\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">product</text>\n  <polyline points=\"210,120 230,120 230,120 244,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,120 236,115 236,125\" fill=\"#4a5568\"/>\n  <polyline points=\"390,120 410,120 410,120 424,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,120 416,115 416,125\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Modern periodic law and modern periodic table - figure 1</text>\n</svg>\n```",
+    "### Diagram: Modern periodic law and modern periodic table - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Modern periodic law and modern periodic table - figure 2 comparison table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observation</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reason</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">colour</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">changes</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">ions</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">gas/solid</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">bonds</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">released</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">exothermic</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Modern periodic law and modern periodic table - figure 2</text>\n</svg>\n```",
+    "### Diagram: Modern periodic law and modern periodic table - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Modern periodic law and modern periodic table - figure 3 structure layers\">\n<rect x=\"140\" y=\"60\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"84\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">shell - outer</text>\n  <rect x=\"140\" y=\"102\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"126\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">subshell - s, p, d</text>\n  <rect x=\"140\" y=\"144\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"168\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">orbital - 2 electrons</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Modern periodic law and modern periodic table - figure 3</text>\n</svg>\n```",
+    "### Diagram: Modern periodic law and modern periodic table - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Modern periodic law and modern periodic table - figure 4 composition\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 242.9,222.8 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"247.1\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">40%</text>\n  <path d=\"M190,150 L242.9,222.8 A90,90 0 0 1 104.4,177.8 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"207.1\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,177.8 A90,90 0 0 1 137.1,77.2 Z\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"132.9\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <path d=\"M190,150 L137.1,77.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"92.9\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">10%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element A</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element B</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element C</text>\n  <rect x=\"330\" y=\"170\" width=\"14\" height=\"14\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"182\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">other</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Modern periodic law and modern periodic table - figure 4</text>\n</svg>\n```",
+    "### Diagram: Modern periodic law and modern periodic table - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Modern periodic law and modern periodic table - figure 5 trend sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">down the group</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">property</text>\n  <polyline points=\"80,80 180,110 280,140 380,175 460,205\" fill=\"none\" stroke=\"#b7791f\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">gradual change</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Modern periodic law and modern periodic table - figure 5</text>\n</svg>\n```"
+  ],
+  "confusion": [
+    "**Z vs A:** atomic **number** (protons) orders the table; atomic **mass number** (protons + neutrons) does not — that was Mendeleev's error.",
+    "**Group of d-block elements:** count s electrons + 10, not s + d electrons (Sc: 4s²3d¹ is group 3, not 3)."
+  ],
+  "practice": [
+    "Why did mass-based ordering fail for Ar–K while Z-based ordering succeeds?",
+    "An element ends 5s² 4d¹⁰ 5p⁵ — name its period, group and block without looking it up.",
+    "Why is periodicity better explained by outer-shell configuration than by atomic mass?"
+  ],
+  "universalFacts": [
+    "Moseley was killed at Gallipoli in 1915 at age 27; scientists called it the war's greatest loss to science — he had just given the periodic table its true foundation."
+  ],
+  "visualType": "periodic-table",
+  "tabGroup": "Periodic-Table-Trends-Learner-Notes",
+  "source": "skeleton-v2",
+  "examShortTricks": [
+    "\"Z decides, configuration places.\" Period = highest n; group = outer e⁻ (+10 if d-block). Mendeleev-vs-modern: mass→Z, anomalies→none, isotopes→one place, cause→configuration."
+  ],
+  "keyPoints": [
+    "Modern law: properties are a periodic function of atomic number (Moseley, 1913). Cause: repeating outer electronic configurations. Long form: 18 groups, 7 periods, s/p/d/f blocks. Mass anomalies (Te/I, Ar/K) and isotope placement resolve automatically. Period = highest n; group = outer electrons (s/p) or s electrons + 10 (d)."
+  ],
+  "practiceQuestions": [
+    "**NEB 2021 (3m): How does the Modern Periodic Law differ from Mendeleev's Periodic Law? State any three points of difference.** — (1) Basis: Mendeleev orders by **atomic mass**; the modern law orders by **atomic number**. (2) Anomalies: mass ordering forced Te (127.6) before I (126.9) wrongly and mispaired Ar–K; Z-ordering places all elements correctly. (3) Isotopes: mass law has no place for them; the modern law gives all isotopes of an element one position (same Z). (Also: the modern law explains the cause of periodicity — repeating outer electronic configurations — which Mendeleev's could not.)",
+    "**NEB 2024 (3m): Identify the elements with atomic numbers 19, 20, 31, 36 and 55, and state the period and group of each in the long form of the periodic table.** — 19: K, [Ar]4s¹ → period 4, group 1. 20: Ca, [Ar]4s² → period 4, group 2. 31: Ga, [Ar]4s²3d¹⁰4p¹ → period 4, group 13. 36: Kr, [Ar]4s²3d¹⁰4p⁶ → period 4, group 18. 55: Cs, [Xe]6s¹ → period 6, group 1.",
+    "**NEB-style (2m): State the Modern Periodic Law and name the scientist whose work established it.** — \"Physical and chemical properties of the elements are a periodic function of their atomic numbers\" — established by **H. G. J. Moseley (1913)** through X-ray spectral studies.",
+    "**NEB-style (2m): An element has the configuration [Ar] 4s² 3d¹⁰ 4p³. Give its period, group, block and name.** — Highest n = 4 → period 4; last electron in p → p-block; outer electrons 4s²4p³ = 5 → group 15; the element is **arsenic (As, Z = 33)**."
+  ],
+  "enrichedContent": {
+    "notes": [
+      "## 1. Topic Introduction — From Atomic Mass to Atomic Number\n\nMendeleev arranged elements by **atomic mass** and left brilliant gaps — but mass-based ordering put tellurium (127.6) before iodine (126.9) and stacked argon against potassium wrongly. Moseley's X-ray work (1913) gave each element a true serial number — the **atomic number Z** — and the modern periodic law re-founded the table on it. NEB 2021 asked the Mendeleev-vs-modern contrast directly (3m); it remains the standard opener for this unit.",
+      "## 2. Fundamental Concepts\n\n### 2.1 The Modern Periodic Law\n\n**\"The physical and chemical properties of the elements are a periodic function of their atomic numbers.\"**\n\n- Atomic number Z = number of protons = the element's true identity.\n- Properties repeat because **electronic configurations repeat**: each new shell begins a new period, and elements with the same outer-shell configuration land in the same group.\n- The periodicity is in **valence-shell electron count**, not in mass.\n\n### 2.2 The long form of the periodic table\n\n- **18 groups (vertical columns), 7 periods (horizontal rows).**\n- Groups 1–2: s-block; 3–12: d-block; 13–18: p-block; lanthanoids/actinoids: f-block (placed separately).\n- A period number = the shell (n) being filled; a group number reflects the outer-shell configuration.\n- Elements are arranged in order of **increasing Z**, left to right.\n\n### 2.3 Why atomic number, not atomic mass\n\n- Z fixes the electron count and hence the configuration — the real cause of chemical behaviour.\n- Mass anomalies vanish: Te (Z = 52) correctly precedes I (Z = 53) despite Te's larger mass; Ar (Z = 18) correctly precedes K (Z = 19).\n- Isotopes of an element (different masses) occupy one place — mass ordering could not handle them.",
+      "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Example |\n|---|---|---|\n| **Modern periodic law** | Properties are a periodic function of atomic number | Moseley, 1913 |\n| **Period** | Horizontal row; electrons enter the same principal shell | Period 3 = n = 3 |\n| **Group** | Vertical column with the same outer configuration | Group 1: ns¹ |\n| **Periodicity** | Regular repetition of properties at regular intervals of Z | Atomic radius peaks at alkali metals |\n| **Isotopes** | Same Z, different mass numbers | ¹H, ²H, ³H — one place in the table |",
+      "## 4. Detailed Explanation\n\n### 4.1 NEB 2021 (3m, verified PYQ) — Modern vs Mendeleev's periodic law\n\n| # | Mendeleev's law | Modern periodic law |\n|---|---|---|\n| 1 | Properties are a periodic function of **atomic mass** | Properties are a periodic function of **atomic number** |\n| 2 | Position decided by mass; anomalies needed force-fitting (Te before I) | Position decided by Z; all anomalies resolve automatically |\n| 3 | No place for **isotopes** (different masses, same element) | Isotopes share one place — Z is identical |\n| 4 | No explanation of why properties repeat | Explains the cause: **repeating electronic configurations** |\n| 5 | Wrong order pairs (Ar–K, Co–Ni) stayed wrong | Ar (Z = 18) before K (Z = 19), Co (27) before Ni (28) — correct by construction |\n\nState any three rows for the 3m.\n\n### 4.2 NEB 2024 (3m, verified PYQ) — locate Z = 19, 20, 31, 36, 55\n\nWork from the configuration, not memory:\n\n| Z | Element | Configuration | Period | Group | Block |\n|---|---|---|---|---|---|\n| 19 | K | [Ar] 4s¹ | 4 | **1** | s |\n| 20 | Ca | [Ar] 4s² | 4 | **2** | s |\n| 31 | Ga | [Ar] 4s² 3d¹⁰ 4p¹ | 4 | **13** | p |\n| 36 | Kr | [Ar] 4s² 3d¹⁰ 4p⁶ | 4 | **18** | p |\n| 55 | Cs | [Xe] 6s¹ | 6 | **1** | s |\n\nMethod: write the configuration → period = highest n → group = number of outer electrons (s/p block) or 10 + outer electrons (d block).\n\n### 4.3 How periodicity emerges\n\nAcross a period the outer-shell count climbs 1 → 8 while Z grows: nuclear pull strengthens, radii shrink, ionisation energy climbs, metallic character falls. Down a group a new shell opens: radii jump, ionisation energy falls, metallic character rises. Every property is this one tug-of-war — **Z↑ pulling vs n↑ shielding** — read at different positions. That is the whole logic of the unit.\n\n### 4.4 Advantages of the long form\n\n1. Position strictly by Z — no anomalies.\n2. Separates metals (left/centre), non-metals (right), metalloids (staircase).\n3. d-block and f-block get their own homes; the table maps directly onto electronic configuration.\n4. Horizontal similarity (period trends) becomes visible alongside vertical (group) similarity.",
+      "## 5. Comparison Tables\n\n**Mendeleev vs Moseley — the identity of the \"position-decider\"**\n\n| Basis | Mendeleev (1869) | Modern (Moseley, 1913) |\n|---|---|---|\n| Ordering quantity | Atomic mass | Atomic number Z |\n| Anomalies (Te/I, Ar/K) | Present, unexplained | Absent |\n| Isotopes | No logical place | One place per element |\n| Cause of periodicity | Not explained | Repeating outer configurations |\n| Prediction style | Gaps with predicted masses (e.g. eka-silicon → Ge) | Predictable from configuration |\n\n**Similarity:** both tables group chemically similar elements in vertical columns and both successfully predicted new elements — Mendeleev's chemical insight survives; only the ordering key changed.\n\n**Short form vs long form**\n\n| Basis | Mendeleev's short form | Long form |\n|---|---|---|\n| Basis | Atomic mass | Atomic number |\n| Groups | 8 (with A/B subgroups) | 18 |\n| d-block | Cramped into groups | Own block, groups 3–12 |\n| Anomalies | Present | None |\n| Link to configuration | Weak | Exact |",
+      "## 6. Common Confusions\n\n**Periodic function of Z — not of mass:** quoting the modern law with \"atomic weight\" is an automatic zero; the one word that matters is **atomic number**.",
+      "**Period vs group:** period = row = shell being filled (highest n); group = column = outer configuration. Z = 19 and Z = 55 share group 1 but sit in different periods.",
+      "**d-block group counting:** for d-block elements group = outer s electrons + 10 (Sc: 4s²3d¹ → group 3; Zn: 4s²3d¹⁰ → group 12).",
+      "## 7. Exam Application\n\n**NEB-style (2m): Why do properties of elements repeat periodically?** — Because electronic configurations repeat: each period starts filling a new shell, and elements with the same outer-shell configuration (same valence count) show the same chemistry — the cause Mendeleev's law could not supply.",
+      "**NEB-style (2m): Where do ¹H, ²H and ³H sit in the modern table and why?** — All three (protium, deuterium, tritium) occupy the single position of hydrogen (Z = 1): the modern law orders by Z, and isotopes differ in mass number, not Z.",
+      "**NEB-style (2m): An element has configuration [Ar] 4s² 3d¹⁰ 4p². Give its period, group and block.** — Highest n = 4 → period 4; six outer electrons (4s² 4p²) → group 14; last electron enters p → p-block. (The element is Ge.)"
+    ],
+    "confusion": [
+      "**Z vs A:** atomic **number** (protons) orders the table; atomic **mass number** (protons + neutrons) does not — that was Mendeleev's error.",
+      "**Group of d-block elements:** count s electrons + 10, not s + d electrons (Sc: 4s²3d¹ is group 3, not 3)."
+    ],
+    "keyPoints": [
+      "Modern law: properties are a periodic function of atomic number (Moseley, 1913). Cause: repeating outer electronic configurations. Long form: 18 groups, 7 periods, s/p/d/f blocks. Mass anomalies (Te/I, Ar/K) and isotope placement resolve automatically. Period = highest n; group = outer electrons (s/p) or s electrons + 10 (d)."
+    ],
+    "importantConcepts": [
+      "**Configuration → position:** write the electronic configuration and read off period (highest n), block (last-entering subshell) and group (outer electrons, +10 for d-block). This one skill answers every \"locate the element\" question."
+    ],
+    "examples": [
+      "***Tellurium before iodine*** — by mass 127.6 > 126.9 would put Te after I, breaking the chemical pattern; by Z (52 < 53) Te precedes I and the pattern holds — the anomaly that proved the modern law."
+    ],
+    "universalFacts": [
+      "Moseley was killed at Gallipoli in 1915 at age 27; scientists called it the war's greatest loss to science — he had just given the periodic table its true foundation."
+    ],
+    "importantStatements": [
+      "\"The physical and chemical properties of the elements are a periodic function of their atomic numbers.\" — the Modern Periodic Law."
+    ],
+    "importantNotes": [
+      "Verified PYQs: NEB 2021 3m — three differences, modern vs Mendeleev (table above); NEB 2024 3m — period and group of Z = 19, 20, 31, 36, 55 (table above). Other items are NEB-style practice."
+    ],
+    "examShortTricks": [
+      "\"Z decides, configuration places.\" Period = highest n; group = outer e⁻ (+10 if d-block). Mendeleev-vs-modern: mass→Z, anomalies→none, isotopes→one place, cause→configuration."
+    ],
+    "examNotes": [
+      "For the law-contrast question, answer in numbered rows (basis: Mendeleev vs modern) — NEB awards per contrast, not per paragraph. Always name the anomaly (Te/I or Ar/K) as evidence."
+    ],
+    "formulas": [
+      "- Modern periodic law: properties ∝ f(atomic number Z)\n- Period = highest occupied n; Group = outer e⁻ (s/p block), outer s e⁻ + 10 (d block)\n- Shell capacity 2n²; groups 18, periods 7"
+    ],
+    "practice": [
+      "Why did mass-based ordering fail for Ar–K while Z-based ordering succeeds?",
+      "An element ends 5s² 4d¹⁰ 5p⁵ — name its period, group and block without looking it up.",
+      "Why is periodicity better explained by outer-shell configuration than by atomic mass?"
+    ],
+    "practiceQuestions": [
+      "**NEB 2021 (3m): How does the Modern Periodic Law differ from Mendeleev's Periodic Law? State any three points of difference.** — (1) Basis: Mendeleev orders by **atomic mass**; the modern law orders by **atomic number**. (2) Anomalies: mass ordering forced Te (127.6) before I (126.9) wrongly and mispaired Ar–K; Z-ordering places all elements correctly. (3) Isotopes: mass law has no place for them; the modern law gives all isotopes of an element one position (same Z). (Also: the modern law explains the cause of periodicity — repeating outer electronic configurations — which Mendeleev's could not.)",
+      "**NEB 2024 (3m): Identify the elements with atomic numbers 19, 20, 31, 36 and 55, and state the period and group of each in the long form of the periodic table.** — 19: K, [Ar]4s¹ → period 4, group 1. 20: Ca, [Ar]4s² → period 4, group 2. 31: Ga, [Ar]4s²3d¹⁰4p¹ → period 4, group 13. 36: Kr, [Ar]4s²3d¹⁰4p⁶ → period 4, group 18. 55: Cs, [Xe]6s¹ → period 6, group 1.",
+      "**NEB-style (2m): State the Modern Periodic Law and name the scientist whose work established it.** — \"Physical and chemical properties of the elements are a periodic function of their atomic numbers\" — established by **H. G. J. Moseley (1913)** through X-ray spectral studies.",
+      "**NEB-style (2m): An element has the configuration [Ar] 4s² 3d¹⁰ 4p³. Give its period, group, block and name.** — Highest n = 4 → period 4; last electron in p → p-block; outer electrons 4s²4p³ = 5 → group 15; the element is **arsenic (As, Z = 33)**."
+    ]
+  },
+  "importantConcepts": [
+    "**Configuration → position:** write the electronic configuration and read off period (highest n), block (last-entering subshell) and group (outer electrons, +10 for d-block). This one skill answers every \"locate the element\" question."
+  ],
+  "examples": [
+    "***Tellurium before iodine*** — by mass 127.6 > 126.9 would put Te after I, breaking the chemical pattern; by Z (52 < 53) Te precedes I and the pattern holds — the anomaly that proved the modern law."
+  ],
+  "importantStatements": [
+    "\"The physical and chemical properties of the elements are a periodic function of their atomic numbers.\" — the Modern Periodic Law."
+  ],
+  "importantNotes": [
+    "Verified PYQs: NEB 2021 3m — three differences, modern vs Mendeleev (table above); NEB 2024 3m — period and group of Z = 19, 20, 31, 36, 55 (table above). Other items are NEB-style practice."
+  ],
+  "examNotes": [
+    "For the law-contrast question, answer in numbered rows (basis: Mendeleev vs modern) — NEB awards per contrast, not per paragraph. Always name the anomaly (Te/I or Ar/K) as evidence."
+  ],
+  "formulas": [
+    "- Modern periodic law: properties ∝ f(atomic number Z)\n- Period = highest occupied n; Group = outer e⁻ (s/p block), outer s e⁻ + 10 (d block)\n- Shell capacity 2n²; groups 18, periods 7"
+  ],
+  "summary": "The modern periodic law re-founds Mendeleev's table on **atomic number**: properties are a periodic function of Z (Moseley, 1913), because electronic configurations — the true cause of chemical behaviour — repeat at regular intervals of Z. Every mass-based anomaly dissolves: Te (Z = 52) precedes I (Z = 53), Ar (18) precedes K (19), and all isotopes share one position. The long form arranges elements by increasing Z into 7 periods and 18 groups in s/p/d/f blocks; period = the highest shell n being filled, group = outer electrons (plus 10 for the d-block). NEB 2021's law contrast (mass→Z, anomalies→none, isotopes→one place) and NEB 2024's location drill (Z = 19, 20, 31, 36, 55 → K, Ca, Ga, Kr, Cs) are the two template questions; the method is always the same — write the configuration, read off the position.",
+  "mcqs": [
+    {
+      "question": "The modern periodic law is based on:",
+      "options": [
+        "Atomic mass",
+        "Atomic number",
+        "Atomic volume",
+        "Density"
+      ],
+      "answer": "B",
+      "explanation": "Properties are periodic in Z."
+    },
+    {
+      "question": "The modern periodic law was established by:",
+      "options": [
+        "Mendeleev",
+        "Moseley",
+        "Bohr",
+        "Lothar Meyer"
+      ],
+      "answer": "B",
+      "explanation": "X-ray spectra, 1913."
+    },
+    {
+      "question": "The long form of the periodic table has:",
+      "options": [
+        "8 groups, 7 periods",
+        "18 groups, 7 periods",
+        "18 groups, 8 periods",
+        "9 groups, 7 periods"
+      ],
+      "answer": "B",
+      "explanation": "18 vertical groups, 7 rows."
+    },
+    {
+      "question": "Tellurium is placed before iodine because tellurium has:",
+      "options": [
+        "Lower atomic mass",
+        "Lower atomic number",
+        "Higher density",
+        "More isotopes"
+      ],
+      "answer": "B",
+      "explanation": "Z = 52 < 53; mass order would invert them."
+    },
+    {
+      "question": "Isotopes of an element occupy:",
+      "options": [
+        "Different groups",
+        "Different periods",
+        "The same position",
+        "No position"
+      ],
+      "answer": "C",
+      "explanation": "Same Z — one position."
+    },
+    {
+      "question": "An element with configuration [Ar] 4s² 3d¹⁰ 4p¹ belongs to group:",
+      "options": [
+        "1",
+        "3",
+        "13",
+        "18"
+      ],
+      "answer": "C",
+      "explanation": "Outer s+p electrons = 3 → group 13 (Ga)."
+    },
+    {
+      "question": "The period number of an element equals:",
+      "options": [
+        "Number of valence electrons",
+        "Highest occupied n",
+        "Number of neutrons",
+        "Group number"
+      ],
+      "answer": "B",
+      "explanation": "Rows are shells being filled."
+    },
+    {
+      "question": "Ca (Z = 20) belongs to:",
+      "options": [
+        "Period 4, group 2",
+        "Period 4, group 12",
+        "Period 3, group 2",
+        "Period 4, group 18"
+      ],
+      "answer": "A",
+      "explanation": "[Ar] 4s² — s-block, group 2."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "The modern periodic law is based on:",
+      "options": [
+        "Atomic mass",
+        "Atomic number",
+        "Atomic volume",
+        "Density"
+      ],
+      "answer": "B",
+      "explanation": "Properties are periodic in Z."
+    },
+    {
+      "question": "The modern periodic law was established by:",
+      "options": [
+        "Mendeleev",
+        "Moseley",
+        "Bohr",
+        "Lothar Meyer"
+      ],
+      "answer": "B",
+      "explanation": "X-ray spectra, 1913."
+    },
+    {
+      "question": "The long form of the periodic table has:",
+      "options": [
+        "8 groups, 7 periods",
+        "18 groups, 7 periods",
+        "18 groups, 8 periods",
+        "9 groups, 7 periods"
+      ],
+      "answer": "B",
+      "explanation": "18 vertical groups, 7 rows."
+    },
+    {
+      "question": "Tellurium is placed before iodine because tellurium has:",
+      "options": [
+        "Lower atomic mass",
+        "Lower atomic number",
+        "Higher density",
+        "More isotopes"
+      ],
+      "answer": "B",
+      "explanation": "Z = 52 < 53; mass order would invert them."
+    },
+    {
+      "question": "Isotopes of an element occupy:",
+      "options": [
+        "Different groups",
+        "Different periods",
+        "The same position",
+        "No position"
+      ],
+      "answer": "C",
+      "explanation": "Same Z — one position."
+    },
+    {
+      "question": "An element with configuration [Ar] 4s² 3d¹⁰ 4p¹ belongs to group:",
+      "options": [
+        "1",
+        "3",
+        "13",
+        "18"
+      ],
+      "answer": "C",
+      "explanation": "Outer s+p electrons = 3 → group 13 (Ga)."
+    },
+    {
+      "question": "The period number of an element equals:",
+      "options": [
+        "Number of valence electrons",
+        "Highest occupied n",
+        "Number of neutrons",
+        "Group number"
+      ],
+      "answer": "B",
+      "explanation": "Rows are shells being filled."
+    },
+    {
+      "question": "Ca (Z = 20) belongs to:",
+      "options": [
+        "Period 4, group 2",
+        "Period 4, group 12",
+        "Period 3, group 2",
+        "Period 4, group 18"
+      ],
+      "answer": "A",
+      "explanation": "[Ar] 4s² — s-block, group 2."
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Modern periodic law, Moseley's experiment, and structure of modern periodic table",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "The modern periodic law re-founds Mendeleev's table on **atomic number**: properties are a periodic function of Z (Moseley, 1913), because electronic configurations — the true cause of chemical behaviour — repeat at regular intervals of Z. Every mass-based anomaly dissolves: Te (Z = 52) precedes I (Z = 53), Ar (18) precedes K (19), and all isotopes share one position. The long form arranges elements by increasing Z into 7 periods and 18 groups in s/p/d/f blocks; period = the highest shell n being filled, group = outer electrons (plus 10 for the d-block). NEB 2021's law contrast (mass→Z, anomalies→none, isotopes→one place) and NEB 2024's location drill (Z = 19, 20, 31, 36, 55 → K, Ca, Ga, Kr, Cs) are the two template questions; the method is always the same — write the configuration, read off the position.",
+          "**Configuration → position:** write the electronic configuration and read off period (highest n), block (last-entering subshell) and group (outer electrons, +10 for d-block). This one skill answers every \"locate the element\" question.",
+          "Modern law: properties are a periodic function of atomic number (Moseley, 1913). Cause: repeating outer electronic configurations. Long form: 18 groups, 7 periods, s/p/d/f blocks. Mass anomalies (Te/I, Ar/K) and isotope placement resolve automatically. Period = highest n; group = outer electrons (s/p) or s electrons + 10 (d)."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — From Atomic Mass to Atomic Number",
+          "2. Fundamental Concepts",
+          "3. Scientific Definitions",
+          "4. Detailed Explanation",
+          "\"The physical and chemical properties of the elements are a periodic function of their atomic numbers.\" — the Modern Periodic Law."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- Modern periodic law: properties ∝ f(atomic number Z)\n- Period = highest occupied n; Group = outer e⁻ (s/p block), outer s e⁻ + 10 (d block)\n- Shell capacity 2n²; groups 18, periods 7"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***Tellurium before iodine*** — by mass 127.6 > 126.9 would put Te after I, breaking the chemical pattern; by Z (52 < 53) Te precedes I and the pattern holds — the anomaly that proved the modern law."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**Z vs A:** atomic **number** (protons) orders the table; atomic **mass number** (protons + neutrons) does not — that was Mendeleev's error.",
+          "**Group of d-block elements:** count s electrons + 10, not s + d electrons (Sc: 4s²3d¹ is group 3, not 3)."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"Z decides, configuration places.\" Period = highest n; group = outer e⁻ (+10 if d-block). Mendeleev-vs-modern: mass→Z, anomalies→none, isotopes→one place, cause→configuration.",
+          "For the law-contrast question, answer in numbered rows (basis: Mendeleev vs modern) — NEB awards per contrast, not per paragraph. Always name the anomaly (Te/I or Ar/K) as evidence."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**NEB 2021 (3m): How does the Modern Periodic Law differ from Mendeleev's Periodic Law? State any three points of difference.** — (1) Basis: Mendeleev orders by **atomic mass**; the modern law orders by **atomic number**. (2) Anomalies: mass ordering forced Te (127.6) before I (126.9) wrongly and mispaired Ar–K; Z-ordering places all elements correctly. (3) Isotopes: mass law has no place for them; the modern law gives all isotopes of an element one position (same Z). (Also: the modern law explains the cause of periodicity — repeating outer electronic configurations — which Mendeleev's could not.)",
+          "**NEB 2024 (3m): Identify the elements with atomic numbers 19, 20, 31, 36 and 55, and state the period and group of each in the long form of the periodic table.** — 19: K, [Ar]4s¹ → period 4, group 1. 20: Ca, [Ar]4s² → period 4, group 2. 31: Ga, [Ar]4s²3d¹⁰4p¹ → period 4, group 13. 36: Kr, [Ar]4s²3d¹⁰4p⁶ → period 4, group 18. 55: Cs, [Xe]6s¹ → period 6, group 1."
+        ]
+      }
+    ]
+  },
+  "exercises": [
+    {
+      "id": "1",
+      "question": "State the modern periodic law and write one anomaly it removes.",
+      "steps": [
+        "Properties are a periodic function of atomic number",
+        "Te (127.6) before I (126.9) in mass order is wrong chemically",
+        "Ordering by Z places I after Te correctly"
+      ],
+      "answer": "Modern law uses Z; the Te/I inversion disappears."
+    },
+    {
+      "id": "2",
+      "question": "Define a period and a group in the long-form table.",
+      "steps": [
+        "Period — horizontal row; same number of shells",
+        "Group — vertical column; same outer-shell electrons",
+        "7 periods, 18 groups in the modern table"
+      ],
+      "answer": "7 periods and 18 groups."
+    },
+    {
+      "id": "3",
+      "question": "Why is the 2nd period called the bridge (typical) period?",
+      "steps": [
+        "Li–F set the pattern of all chemistry below",
+        "No d orbitals — properties differ sharply from period 3",
+        "Diagonal relationships begin here"
+      ],
+      "answer": "Its elements define the properties their group members repeat."
+    }
+  ],
+  "specialNotes": [
+    "Moseley's atomic-number ordering resolved the anomalies of mass-based tables (Te/I, Ar/K)."
+  ],
+  "importantTasks": [
+    "Draw the block table with group ranges."
+  ],
+  "numericals": [
+    "Problem: Classify ten elements into s, p, d, f blocks."
+  ],
+  "diagrams": [
+    {
+      "title": "Modern periodic law, Moseley's experiment, and structure of modern periodic table — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Modern periodic law, Moseley's experiment, and structure of modern periodic table Classification of Elements and Periodic Table diagram",
+      "schematic": true,
+      "nodes": [
+        "Classification of Elements and Periodic Table",
+        "Modern periodic law, Moseley's experiment, and structure of modern periodic table",
+        "1. Topic Introduction — From Atomic Mass to Atomic Number",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Modern periodic law, Moseley's experiment, and structure of modern periodic table — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Modern periodic law, Moseley's experiment, and structure of modern periodic table labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Modern law: properties are a periodic function of atomic number (Moseley, 1913). Cause: repeating outer electronic configurations. Long form: 18 groups, 7 periods, s/p/d/f blocks. Mass anomalies (Te/I, Ar/K) and isotope placement resolve automatically. Period = highest n; group = outer electrons (s/p) or s electrons + 10 (d).",
+        "- Modern periodic law: properties ∝ f(atomic number Z)\n- Period = highest occupied n; Group = outer e⁻ (s/p block), outer s e⁻ + 10 (d block)\n- Shell capacity 2n²; groups 18, periods 7"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "classification-of-elements-and-periodic-table",
+    "syllabusIndex": 87,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [
+      "Classification of elements into different groups, periods and blocks",
+      "IUPAC classification of elements",
+      "Nuclear charge and effective nuclear charge"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Law & principle",
+    "bloomLevel": "Understand",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Classification of Elements and Periodic Table",
+    "nebPriorityScore": 57,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 87,
+    "nebQuestionNumbers": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group A MCQ (1 mark) / Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (Classification of Elements and Periodic Table), \"Modern periodic law, Moseley's experiment, and structure of modern periodic table\" is a law & principle topic. It is an entry concept of this unit. It prepares the learner for: Classification of elements into different groups, periods and blocks; IUPAC classification of elements. NEB asks it through Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Configuration → position: write the electronic configuration and read off period (highest n), block (last-entering subshell) and group (outer electrons, +10 for d-block). This one skill answers every \"locate the element\" question.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: Classification of Elements and Periodic Table."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Configuration → position: write the electronic configuration and read off period (highest n), block (last-entering subshell) and group (outer electrons, +10 for d-block). This one skill answers every \"locate the element\" question."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Modern law: properties are a periodic function of atomic number (Moseley, 1913). Cause: repeating outer electronic configurations. Long form: 18 groups, 7 periods, s/p/d/f blocks. Mass anomalies (Te/I, Ar/K) and isotope placement resolve automatically. Period = highest n; group = outer electrons (s/p) or s electrons + 10 (d). · Configuration → position: write the electronic configuration and read off period (highest n), block (last-entering subshell) and group (outer electrons, +10 for d-block). This one skill answers every \"locate the element\" question."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- Modern periodic law: properties ∝ f(atomic number Z)\n- Period = highest occupied n; Group = outer e⁻ (s/p block), outer s e⁻ + 10 (d block)\n- Shell capacity 2n²; groups 18, periods 7"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — From Atomic Mass to Atomic Number → 2. Fundamental Concepts → 3. Scientific Definitions → 4. Detailed Explanation"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Tellurium before iodine — by mass 127.6 > 126.9 would put Te after I, breaking the chemical pattern; by Z (52 < 53) Te precedes I and the pattern holds — the anomaly that proved the modern law. · Why did mass-based ordering fail for Ar–K while Z-based ordering succeeds? · An element ends 5s² 4d¹⁰ 5p⁵ — name its period, group and block without looking it up."
+      },
+      {
+        "stage": "Exam link",
+        "content": "For the law-contrast question, answer in numbered rows (basis: Mendeleev vs modern) — NEB awards per contrast, not per paragraph. Always name the anomaly (Te/I or Ar/K) as evidence. · \"Z decides, configuration places.\" Period = highest n; group = outer e⁻ (+10 if d-block). Mendeleev-vs-modern: mass→Z, anomalies→none, isotopes→one place, cause→configuration."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Classification of Elements and Periodic Table",
+      "Read the core definition: Configuration → position: write the electronic configuration and read off period (highest n), block (last-entering subshell) and group (oute…",
+      "Study 1. Topic Introduction — From Atomic Mass to Atomic Number",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Scientific Definitions",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — From Atomic Mass to Atomic Number",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "4. Detailed Explanation"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "W…",
+        "An…",
+        "Why…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "**N…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "The modern periodic law re-founds Mendeleev's table on **atomic number**: properties are a periodic function of Z (Moseley, 1913), because electronic configurations — the true cause of chemical behaviour — repeat at regular intervals of Z. Every mass-based anomaly dissolves: Te (Z = 52) precedes I (Z = 53), Ar (18) precedes K (19), and all isotopes share one position. The long form arranges elements by increasing Z into 7 periods and 18 groups in s/p/d/f blocks; period = the highest shell n being filled, group = outer electrons (plus 10 for the d-block). NEB 2021's law contrast (mass→Z, anomalies→none, isotopes→one place) and NEB 2024's location drill (Z = 19, 20, 31, 36, 55 → K, Ca, Ga, Kr, Cs) are the two template questions; the method is always the same — write the configuration, read off the position."
+  },
+  "comprehension": {
+    "bloomLevel": "Understand",
+    "conceptualQuestions": [
+      "**NEB 2021 (3m): How does the Modern Periodic Law differ from Mendeleev's Periodic Law? State any three points of difference.** — (1) Basis: Mendeleev orders by **atomic mass**; the modern law orders by **atomic number**. (2) Anomalies: mass ordering forced Te (127.6) before I (126.9) wrongly and mispaired Ar–K; Z-ordering places all elements correctly. (3) Isotopes: mass law has no place for them; the modern law gives all isotopes of an element one position (same Z). (Also: the modern law explains the cause of periodicity — repeating outer electronic configurations — which Mendeleev's could not.)",
+      "**NEB 2024 (3m): Identify the elements with atomic numbers 19, 20, 31, 36 and 55, and state the period and group of each in the long form of the periodic table.** — 19: K, [Ar]4s¹ → period 4, group 1. 20: Ca, [Ar]4s² → period 4, group 2. 31: Ga, [Ar]4s²3d¹⁰4p¹ → period 4, group 13. 36: Kr, [Ar]4s²3d¹⁰4p⁶ → period 4, group 18. 55: Cs, [Xe]6s¹ → period 6, group 1.",
+      "**NEB-style (2m): State the Modern Periodic Law and name the scientist whose work established it.** — \"Physical and chemical properties of the elements are a periodic function of their atomic numbers\" — established by **H. G. J. Moseley (1913)** through X-ray spectral studies.",
+      "**NEB-style (2m): An element has the configuration [Ar] 4s² 3d¹⁰ 4p³. Give its period, group, block and name.** — Highest n = 4 → period 4; last electron in p → p-block; outer electrons 4s²4p³ = 5 → group 15; the element is **arsenic (As, Z = 33)**.",
+      "***Tellurium before iodine*** — by mass 127.6 > 126.9 would put Te after I, breaking the chemical pattern; by Z (52 < 53) Te precedes I and the pattern holds — the anomaly that proved the modern law."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Modern periodic law, Moseley's experiment, and structure of modern periodic table\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Modern periodic law, Moseley's experiment, and structure of modern periodic table — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Modern law: properties are a periodic function of atomic number (Moseley, 1913). Cause: repeating outer electronic configurations. Long form: 18 groups, 7 periods, s/p/d/f blocks. Mass anomalies (Te/I, Ar/K) and isotope…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- Modern periodic law: properties ∝ f(atomic number Z)\n- Period = highest occupied n; Group = outer e⁻ (s/p block), outer s e⁻ + 10 (d block)\n- Shell capacity 2n²; groups 18, periods 7",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Configuration → position: write the electronic configuration and read off period (highest n), block (last-entering subshell) and group (outer electrons, +10 for d-block). This one skill answers every \"locate the element\"…",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Z vs A",
+          "atomic number (protons) orders the table; atomic mass number (protons + neutrons) does not — that was Mendeleev's error."
+        ],
+        [
+          "Group of d-block elements",
+          "count s electrons + 10, not s + d electrons (Sc — 4s²3d¹ is group 3, not 3)."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- Modern periodic law: properties ∝ f(atomic number Z)\n- Period = highest occupied n; Group = outer e⁻ (s/p block), outer s e⁻ + 10 (d block)\n- Shell capacity 2n²; groups 18, periods 7",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "\"Z decides, configuration places.\" Period = highest n; group = outer e⁻ (+10 if d-block). Mendeleev-vs-modern: mass→Z, anomalies→none, isotopes→one place, cause→configuration.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The modern periodic law is based on:",
+          "B",
+          "Properties are periodic in Z."
+        ],
+        [
+          "Q2",
+          "The modern periodic law was established by:",
+          "B",
+          "X-ray spectra, 1913."
+        ],
+        [
+          "Q3",
+          "The long form of the periodic table has:",
+          "B",
+          "18 vertical groups, 7 rows."
+        ],
+        [
+          "Q4",
+          "Tellurium is placed before iodine because tellurium has:",
+          "B",
+          "Z = 52 < 53; mass order would invert them."
+        ],
+        [
+          "Q5",
+          "Isotopes of an element occupy:",
+          "C",
+          "Same Z — one position."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Modern periodic law, Moseley's experiment, and structure of modern periodic table — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Modern periodic law, Moseley's experiment, and structure of modern periodic table Classification of Elements and Periodic Table diagram",
+      "schematic": true,
+      "nodes": [
+        "Classification of Elements and Periodic Table",
+        "Modern periodic law, Moseley's experiment, and structure of modern periodic table",
+        "1. Topic Introduction — From Atomic Mass to Atomic Number",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Modern periodic law, Moseley's experiment, and structure of modern periodic table — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Modern periodic law, Moseley's experiment, and structure of modern periodic table labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Modern law: properties are a periodic function of atomic number (Moseley, 1913). Cause: repeating outer electronic configurations. Long form: 18 groups, 7 periods, s/p/d/f blocks. Mass anomalies (Te/I, Ar/K) and isotope placement resolve automatically. Period = highest n; group = outer electrons (s/p) or s electrons + 10 (d).",
+        "- Modern periodic law: properties ∝ f(atomic number Z)\n- Period = highest occupied n; Group = outer e⁻ (s/p block), outer s e⁻ + 10 (d block)\n- Shell capacity 2n²; groups 18, periods 7"
+      ],
+      "source": "hd-enrichment"
+    }
+  ]
+}

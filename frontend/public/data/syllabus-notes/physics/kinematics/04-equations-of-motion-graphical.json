@@ -1,0 +1,689 @@
+{
+  "title": "Equations of Motion (Graphical Derivation)",
+  "notes": [
+    "The three equations of motion apply only when the acceleration is constant. They are v = u + at, s = ut + (1/2)at^2, and v^2 = u^2 + 2as. Each symbol must be given a sign before it is used.",
+    "On a velocity–time graph, constant acceleration is a straight line. The slope of that line is the acceleration, (v − u)/t, which rearranges to v = u + at.",
+    "The area under the velocity–time line is the displacement. For a straight line from u to v, the area is a rectangle ut plus a triangle (1/2)t(v − u). Using v − u = at turns that area into s = ut + (1/2)at^2.",
+    "Eliminating t between v = u + at and the displacement equation gives v^2 = u^2 + 2as. This form is the one to choose when the time is not given and not asked for.",
+    "For a body thrown upward, take upward as positive. Then u is positive, a is −g, and the velocity at the top is zero. The same equations describe free fall with u = 0 and a = +g if downward is positive.",
+    "A curved path with changing acceleration, such as a spring-mass oscillation, is not a place to drop these three equations in. Constant a is the condition.",
+    "**Three equations of motion (classified)**\n\n| Equation | Missing variable | Best for |\n|---|---|---|\n| v = u + at | s | Time questions |\n| s = ut + ½at² | v | Distance questions |\n| v² = u² + 2as | t | No-time questions |\n| s = (u+v)t/2 | a | Average-speed method |",
+    "**Sign conventions that save marks**\n\n| Situation | Take positive | Result |\n|---|---|---|\n| Upward throw | Up | a = −g |\n| Dropped ball | Down | a = +g |\n| Braking car | Direction of motion | a negative |\n| Bounce | Choose per segment | Restart each phase |",
+    "```svg Throw up: v decreases, reverses, grows downward\n<svg viewBox=\"0 0 640 200\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"200\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><path d=\"M110 110 L 560 110\" stroke=\"#374151\" stroke-width=\"2\"/><path d=\"M110 40 L 110 180\" stroke=\"#374151\" stroke-width=\"2\"/><path d=\"M130 60 L 330 110 L 530 160\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><text x=\"200\" y=\"50\" fill=\"#1d4ed8\" font-size=\"12\">up: v &gt; 0</text><text x=\"450\" y=\"185\" fill=\"#991b1b\" font-size=\"12\">down: v &lt; 0</text><text x=\"320\" y=\"100\" fill=\"#166534\" font-size=\"11\">apex: v = 0, a = −g still</text></g></svg>\n```",
+    "**Equations of motion — derivations classified**\n\n| Equation | Relation | Graphical reading |\n|---|---|---|\n| v = u + at | Velocity-time | Slope = a |\n| s = ut + at^2/2 | Area under v-t | Area of trapezium |\n| v^2 = u^2 + 2as | Time-free | Combines the other two |",
+    "## Motion",
+    "Kinematics describes motion without its causes. Distance is path length, displacement is straight-line change of position. Average speed = distance/time, average velocity = displacement/time, acceleration = change of velocity/time. For uniform acceleration: v = u + at, s = ut + ½at², v² = u² + 2as (and s = (u+v)t/2). Graphs: the slope of an x-t graph is velocity, of a v-t graph is acceleration, and the area under v-t is displacement. A body falling freely under gravity and a projectile (constant horizontal velocity, accelerated vertical motion) both follow these equations.",
+    "## Diagrams",
+    "### Diagram: Projectile motion (Wikimedia Commons)\n\n![Projectile motion (Wikimedia Commons)](https://commons.wikimedia.org/wiki/Special:FilePath/Projectile_motion.svg)",
+    "### Diagram: Equations of motion graphical - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Equations of motion graphical - figure 3 axes sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">independent quantity</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">dependent quantity</text>\n  <polyline points=\"80,220 180,190 280,120 380,90 460,60\" fill=\"none\" stroke=\"#2b6cb0\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">typical relation</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Equations of motion graphical - figure 3</text>\n</svg>\n```",
+    "### Diagram: Equations of motion graphical - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Equations of motion graphical - figure 4 cause and effect\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">law</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">equation</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">result</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Equations of motion graphical - figure 4</text>\n</svg>\n```",
+    "### Diagram: Equations of motion graphical - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Equations of motion graphical - figure 5 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">quantity</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">symbol</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">SI unit</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">force</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">F</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">newton</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">E</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">joule</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">power</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">P</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">watt</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Equations of motion graphical - figure 5</text>\n</svg>\n```"
+  ],
+  "examples": [
+    "The three equations of motion apply only when the acceleration is constant. They are v = u + at, s = ut + (1/2)at^2, and v^2 = u^2 + 2as. Each symbol must be given a sign before it is used.",
+    "On a velocity–time graph, constant acceleration is a straight line. The slope of that line is the acceleration, (v − u)/t, which rearranges to v = u + at.",
+    "A body starts from rest and moves with a constant acceleration of 2.0 m/s^2 for 4.0 s. Find the final velocity and the displacement."
+  ],
+  "practiceQuestions": [
+    "Which equation avoids the time variable?",
+    "What does the slope of a v–t graph mean?",
+    "What is the acceleration at the highest point of a vertical throw?"
+  ],
+  "formulas": [
+    "v = u + at: final velocity from initial velocity, acceleration and time — a car from rest at 2 m/s² for 5 s reaches 10 m/s; the slope of the v–t graph IS this equation.",
+    "s = ut + ½at²: displacement as rectangle (ut) plus triangle (½at²) on the v–t graph — from rest, s = ½at²: 5 s at 2 m/s² covers 25 m.",
+    "v² = u² + 2as: the time-free equation — braking 20 m/s to rest over 25 m gives a = −400/50 = −8 m/s²; use it whenever t is neither given nor asked."
+  ],
+  "keyPoints": [
+    "Free fall uses a = g downward: thrown-up objects decelerate at +9.8 m/s² (taking up as positive), fall back accelerating — the sign convention must be stated once and kept.",
+    "Convert units before substituting: 72 km/h is 20 m/s — the equations assume SI; a km/h input silently multiplies every answer by 3.6.",
+    "Quote the unit with the result: 's = 25 m', 'a = −8 m/s²' — the minus sign means opposite to the chosen positive direction, and the unit must still ride along."
+  ],
+  "summary": "Equations of Motion (Graphical Derivation) covers essential principles and applications.",
+  "specialNotes": [
+    "g is taken as 10 m/s^2 when the question asks for a simple number.",
+    "A negative displacement means the body finished on the negative side of the origin."
+  ],
+  "importantStatements": [
+    "The three equations of motion apply only when the acceleration is constant. They are v = u + at, s = ut + (1/2)at^2, and v^2 = u^2 + 2as. Each symbol must be given a sign before it is used.",
+    "On a velocity–time graph, constant acceleration is a straight line. The slope of that line is the acceleration, (v − u)/t, which rearranges to v = u + at.",
+    "The area under the velocity–time line is the displacement. For a straight line from u to v, the area is a rectangle ut plus a triangle (1/2)t(v − u). Using v − u = at turns that area into s = ut + (1/2)at^2."
+  ],
+  "importantNotes": [
+    "Write the sign of a on the first line.",
+    "If the body returns, the total distance is larger than the net displacement."
+  ],
+  "examShortTricks": [
+    "No time in the data: use v^2 = u^2 + 2as.",
+    "Decide the positive direction before giving g a sign."
+  ],
+  "examNotes": [
+    "Definition, then formula, then substitution.",
+    "A vector answer is incomplete without its direction."
+  ],
+  "mcs": [
+    {
+      "question": "The slope of a velocity–time graph is",
+      "options": [
+        "Displacement",
+        "Acceleration",
+        "Force",
+        "Mass"
+      ],
+      "answer": "B"
+    },
+    {
+      "question": "The area under a velocity–time graph is",
+      "options": [
+        "Acceleration",
+        "Displacement",
+        "Mass",
+        "Power"
+      ],
+      "answer": "B"
+    },
+    {
+      "question": "v^2 = u^2 + 2as is used when",
+      "options": [
+        "Time is absent",
+        "Acceleration changes",
+        "The path is a circle at constant speed",
+        "Mass is unknown and needed"
+      ],
+      "answer": "A"
+    },
+    {
+      "question": "At the top of a vertical throw",
+      "options": [
+        "Acceleration is zero",
+        "Velocity is zero and acceleration is g downward",
+        "Both are zero",
+        "Velocity is g"
+      ],
+      "answer": "B"
+    }
+  ],
+  "importantConcepts": [
+    "Constant-acceleration equations — v = u + at, s = ut + ½at², v² = u² + 2as; each solves for a different unknown. Example: braking from 20 m/s over 25 m without timing: v² = u² + 2as → a = −8 m/s².",
+    "v–t graph geometry — slope is acceleration, area under the curve is displacement. Example: a trapezoid v–t graph (accelerate, cruise, brake) splits into triangle + rectangle + triangle, and the areas add to total distance.",
+    "Free fall — a = g = 9.8 m/s² downward, air resistance ignored; up is deceleration, down is acceleration, and v at the top of flight is zero while a is NOT zero. Example: a ball thrown up at 19.6 m/s rises for exactly 2 s and returns in another 2 s — symmetry the equations guarantee."
+  ],
+  "importantTasks": [
+    "Copy the worked example and hide the result until the last step.",
+    "Name the unit of every term in the formula."
+  ],
+  "confusion": [
+    "The equations fail when acceleration changes with time.",
+    "Area under a v–t graph is displacement, not acceleration.",
+    "At the top of a vertical throw the velocity is zero, but the acceleration is still g downward.",
+    "s in these equations is displacement along the line of motion, not necessarily the path length if the body turns back."
+  ],
+  "practice": [
+    "Write v = u + at and say what each symbol means.",
+    "Mark the known values, then substitute one step at a time.",
+    "Finish with the number, the unit, and the direction when the quantity has one."
+  ],
+  "universalFacts": [
+    "v = u + at is the slope statement of the v–t graph: constant acceleration makes velocity change linearly — 2 m/s² for 5 s adds exactly 10 m/s.",
+    "s = ut + ½at² is the area statement of the v–t graph: rectangle plus triangle — the graph derives all three equations without algebra."
+  ],
+  "animation3D": "physics",
+  "motionGraphics": "physics",
+  "duplicateType": 1,
+  "mcqs": [
+    {
+      "question": "The slope of a velocity–time graph is",
+      "options": [
+        "Displacement",
+        "Acceleration",
+        "Force",
+        "Mass"
+      ],
+      "answer": "B"
+    },
+    {
+      "question": "The area under a velocity–time graph is",
+      "options": [
+        "Acceleration",
+        "Displacement",
+        "Mass",
+        "Power"
+      ],
+      "answer": "B"
+    },
+    {
+      "question": "v^2 = u^2 + 2as is used when",
+      "options": [
+        "Time is absent",
+        "Acceleration changes",
+        "The path is a circle at constant speed",
+        "Mass is unknown and needed"
+      ],
+      "answer": "A"
+    },
+    {
+      "question": "At the top of a vertical throw",
+      "options": [
+        "Acceleration is zero",
+        "Velocity is zero and acceleration is g downward",
+        "Both are zero",
+        "Velocity is g"
+      ],
+      "answer": "B"
+    }
+  ],
+  "exercises": [
+    {
+      "question": "A body starts from rest and moves with a constant acceleration of 2.0 m/s^2 for 4.0 s. Find the final velocity and the displacement.",
+      "steps": [
+        "u = 0, a = 2.0 m/s^2, t = 4.0 s.",
+        "v = u + at = 0 + 2.0 × 4.0 = 8.0 m/s.",
+        "s = ut + (1/2)at^2 = 0 + (1/2)(2.0)(16) = 16 m.",
+        "The same displacement is the area of the v–t triangle: (1/2) × 4.0 × 8.0 = 16 m.",
+        "Both results use the constant-acceleration condition."
+      ],
+      "answer": "Final velocity 8.0 m/s, displacement 16 m, both in the direction of the acceleration."
+    }
+  ],
+  "relevance": 94,
+  "unitSlug": "kinematics",
+  "topicSlug": "04-equations-of-motion-graphical",
+  "topicTitle": "Equations of Motion (Graphical Derivation)",
+  "numericals": [
+    "Problem: A stone dropped from 45 m — find time to hit ground and impact speed (g = 10 m/s²).",
+    "Problem: A ball thrown up at 20 m/s — find maximum height and total flight time."
+  ],
+  "diagrams": [
+    {
+      "caption": "Displacement-time graph",
+      "imageUrl": null,
+      "searchQuery": "displacement time graph uniform non-uniform motion"
+    },
+    {
+      "caption": "Velocity-time graph",
+      "imageUrl": null,
+      "searchQuery": "velocity time graph uniform acceleration diagram"
+    },
+    {
+      "caption": "Projectile motion parabola",
+      "imageUrl": null,
+      "searchQuery": "projectile motion parabolic path components diagram"
+    },
+    {
+      "caption": "Relative velocity of two objects",
+      "imageUrl": null,
+      "searchQuery": "relative velocity two objects moving diagram"
+    },
+    {
+      "caption": "Uniform circular motion",
+      "imageUrl": null,
+      "searchQuery": "uniform circular motion centripetal acceleration diagram"
+    },
+    {
+      "caption": "Free body diagram — free fall",
+      "imageUrl": null,
+      "searchQuery": "free fall diagram gravitational acceleration g"
+    },
+    {
+      "caption": "Vector addition — parallelogram law",
+      "imageUrl": null,
+      "searchQuery": "vector addition parallelogram law triangle law diagram"
+    },
+    {
+      "caption": "Equations of motion derivation",
+      "imageUrl": null,
+      "searchQuery": "equations of motion v u at s ut diagram"
+    },
+    {
+      "caption": "Frame of reference — inertial",
+      "imageUrl": null,
+      "searchQuery": "inertial non-inertial frame of reference diagram"
+    },
+    {
+      "caption": "Components of a vector",
+      "imageUrl": null,
+      "searchQuery": "vector components horizontal vertical resolution diagram"
+    },
+    {
+      "caption": "Range and maximum height of projectile",
+      "imageUrl": null,
+      "searchQuery": "projectile range maximum height angle 45 diagram"
+    },
+    {
+      "title": "Equations of Motion (Graphical Derivation) — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Equations of Motion (Graphical Derivation) Kinematics diagram",
+      "schematic": true,
+      "nodes": [
+        "Relative velocity",
+        "Equations of Motion (Graphical Derivation)",
+        "Motion",
+        "Diagrams",
+        "Diagram: Projectile motion (Wikimedia Commons)",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Equations of Motion (Graphical Derivation) — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Equations of Motion (Graphical Derivation) labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Free fall uses a = g downward: thrown-up objects decelerate at +9.8 m/s² (taking up as positive), fall back accelerating — the sign convention must be stated once and kept.",
+        "Convert units before substituting: 72 km/h is 20 m/s — the equations assume SI; a km/h input silently multiplies every answer by 3.6.",
+        "Quote the unit with the result: 's = 25 m', 'a = −8 m/s²' — the minus sign means opposite to the chosen positive direction, and the unit must still ride along.",
+        "v = u + at: final velocity from initial velocity, acceleration and time — a car from rest at 2 m/s² for 5 s reaches 10 m/s; the slope of the v–t graph IS this equation.",
+        "s = ut + ½at²: displacement as rectangle (ut) plus triangle (½at²) on the v–t graph — from rest, s = ½at²: 5 s at 2 m/s² covers 25 m."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "kinematics",
+    "syllabusIndex": 46,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Instantaneous velocity and acceleration",
+      "Relative velocity"
+    ],
+    "leadsTo": [
+      "Motion of a freely falling body",
+      "Projectile motion and its applications"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Derivation & proof",
+    "bloomLevel": "Apply",
+    "difficulty": "Advanced",
+    "nebContentArea": "Kinematics",
+    "nebPriorityScore": 67,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 46,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Kinematics), \"Equations of Motion (Graphical Derivation)\" is a derivation & proof topic. It builds on: Instantaneous velocity and acceleration; Relative velocity. It prepares the learner for: Motion of a freely falling body; Projectile motion and its applications. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Constant-acceleration equations — v = u + at, s = ut + ½at², v² = u² + 2as; each solves for a different unknown. Example: braking from 20 m/s over 25 m without timing: v² = u² + 2as → a = −8 m/s².",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Instantaneous velocity and acceleration and Relative velocity before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Constant-acceleration equations — v = u + at, s = ut + ½at², v² = u² + 2as; each solves for a different unknown. Example: braking from 20 m/s over 25 m without timing: v² = u² + 2as → a = −8 m/s²."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Free fall uses a = g downward: thrown-up objects decelerate at +9.8 m/s² (taking up as positive), fall back accelerating — the sign convention must be stated once and kept. · Convert units before substituting: 72 km/h is 20 m/s — the equations assume SI; a km/h input silently multiplies every answer by 3.6. · Quote the unit with the result: 's = 25 m', 'a = −8 m/s²' — the minus sign means opposite to the chosen positive direction, and the unit must still ride along. · Constant-acceleration equations — v = u + at, s = ut + ½at², v² = u² + 2as; each solves for a different unknown. Example: braking from 20 m/s over 25 m without timing: v² = u² + 2as → a = −8 m/s²."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "v = u + at: final velocity from initial velocity, acceleration and time — a car from rest at 2 m/s² for 5 s reaches 10 m/s; the slope of the v–t graph IS this equation. · s = ut + ½at²: displacement as rectangle (ut) plus triangle (½at²) on the v–t graph — from rest, s = ½at²: 5 s at 2 m/s² covers 25 m. · v² = u² + 2as: the time-free equation — braking 20 m/s to rest over 25 m gives a = −400/50 = −8 m/s²; use it whenever t is neither given nor asked."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Motion → Diagrams → Diagram: Projectile motion (Wikimedia Commons) → Diagram: Equations of motion graphical - figure 3"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "The three equations of motion apply only when the acceleration is constant. They are v = u + at, s = ut + (1/2)at^2, and v^2 = u^2 + 2as. Each symbol must be given a sign before it is used. · On a velocity–time graph, constant acceleration is a straight line. The slope of that line is the acceleration, (v − u)/t, which rearranges to v = u + at. · A body starts from rest and moves with a constant acceleration of 2.0 m/s^2 for 4.0 s. Find the final velocity and the displacement."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Definition, then formula, then substitution. · A vector answer is incomplete without its direction. · Recall the formula for Equations of Motion (Graphical Derivation)."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Relative velocity",
+      "Read the core definition: Constant-acceleration equations — v = u + at, s = ut + ½at², v² = u² + 2as; each solves for a different unknown. Example: braking from 20 m/…",
+      "Study Motion",
+      "Study Diagrams",
+      "Study Diagram: Projectile motion (Wikimedia Commons)",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "C…",
+        "v–…"
+      ],
+      "mechanism": [
+        "Motion",
+        "Diagrams",
+        "Diagram: Projectile motion (Wikimedia Commons)",
+        "Diagram: Equations of motion graphical - figure 3"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "s…",
+        "v²…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "O…",
+        "A…",
+        "Wri…"
+      ],
+      "commonErrors": [
+        "…",
+        "A…",
+        "At…",
+        "s i…"
+      ],
+      "workedPractice": [
+        "…",
+        "Q…",
+        "Wh…",
+        "Wha…"
+      ],
+      "examFocus": [
+        "…",
+        "A…",
+        "Re…",
+        "No…"
+      ]
+    },
+    "summary": "Equations of Motion (Graphical Derivation) covers essential principles and applications."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "Which equation avoids the time variable?",
+      "What does the slope of a v–t graph mean?",
+      "What is the acceleration at the highest point of a vertical throw?"
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Equations of Motion (Graphical Derivation)\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Equations of Motion (Graphical Derivation) — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Free fall uses a = g downward: thrown-up objects decelerate at +9.8 m/s² (taking up as positive), fall back accelerating — the sign convention must be stated once and kept.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Convert units before substituting: 72 km/h is 20 m/s — the equations assume SI; a km/h input silently multiplies every answer by 3.6.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "Quote the unit with the result: 's = 25 m', 'a = −8 m/s²' — the minus sign means opposite to the chosen positive direction, and the unit must still ride along.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "v = u + at: final velocity from initial velocity, acceleration and time — a car from rest at 2 m/s² for 5 s reaches 10 m/s; the slope of the v–t graph IS this equation.",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "s = ut + ½at²: displacement as rectangle (ut) plus triangle (½at²) on the v–t graph — from rest, s = ½at²: 5 s at 2 m/s² covers 25 m.",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "v² = u² + 2as: the time-free equation — braking 20 m/s to rest over 25 m gives a = −400/50 = −8 m/s²; use it whenever t is neither given nor asked.",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "The equations fail when acceleration changes with time."
+        ],
+        [
+          "Common error",
+          "Area under a v–t graph is displacement, not acceleration."
+        ],
+        [
+          "Common error",
+          "At the top of a vertical throw the velocity is zero, but the acceleration is still g downward."
+        ],
+        [
+          "Common error",
+          "s in these equations is displacement along the line of motion, not necessarily the path length if the body turns back."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "v = u + at: final velocity from initial velocity, acceleration and time — a car from rest at 2 m/s² for 5 s reaches 10 m/s; the slope of the v–t graph IS this equation.",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "s = ut + ½at²: displacement as rectangle (ut) plus triangle (½at²) on the v–t graph — from rest, s = ½at²: 5 s at 2 m/s² covers 25 m.",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "v² = u² + 2as: the time-free equation — braking 20 m/s to rest over 25 m gives a = −400/50 = −8 m/s²; use it whenever t is neither given nor asked.",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "No time in the data: use v^2 = u^2 + 2as.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Decide the positive direction before giving g a sign.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The slope of a velocity–time graph is",
+          "B"
+        ],
+        [
+          "Q2",
+          "The area under a velocity–time graph is",
+          "B"
+        ],
+        [
+          "Q3",
+          "v^2 = u^2 + 2as is used when",
+          "A"
+        ],
+        [
+          "Q4",
+          "At the top of a vertical throw",
+          "B"
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Velocity–time relation",
+      "type": "line-graph",
+      "xAxis": "Time (s)",
+      "yAxis": "Velocity (m/s)",
+      "relation": "Slope gives acceleration; area under curve gives displacement",
+      "shapeDescription": "Straight line for uniform acceleration; curved for non-uniform acceleration",
+      "examUse": "Read slope and area in 5-mark SAQ / 8-mark LAQ",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Equations of Motion (Graphical Derivation) — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Equations of Motion (Graphical Derivation) Kinematics diagram",
+      "schematic": true,
+      "nodes": [
+        "Relative velocity",
+        "Equations of Motion (Graphical Derivation)",
+        "Motion",
+        "Diagrams",
+        "Diagram: Projectile motion (Wikimedia Commons)",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Equations of Motion (Graphical Derivation) — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Equations of Motion (Graphical Derivation) labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Free fall uses a = g downward: thrown-up objects decelerate at +9.8 m/s² (taking up as positive), fall back accelerating — the sign convention must be stated once and kept.",
+        "Convert units before substituting: 72 km/h is 20 m/s — the equations assume SI; a km/h input silently multiplies every answer by 3.6.",
+        "Quote the unit with the result: 's = 25 m', 'a = −8 m/s²' — the minus sign means opposite to the chosen positive direction, and the unit must still ride along.",
+        "v = u + at: final velocity from initial velocity, acceleration and time — a car from rest at 2 m/s² for 5 s reaches 10 m/s; the slope of the v–t graph IS this equation.",
+        "s = ut + ½at²: displacement as rectangle (ut) plus triangle (½at²) on the v–t graph — from rest, s = ½at²: 5 s at 2 m/s² covers 25 m."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Equations of Motion (Graphical Derivation)",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Equations of Motion (Graphical Derivation) covers essential principles and applications.",
+          "Constant-acceleration equations — v = u + at, s = ut + ½at², v² = u² + 2as; each solves for a different unknown. Example: braking from 20 m/s over 25 m without timing: v² = u² + 2as → a = −8 m/s².",
+          "v–t graph geometry — slope is acceleration, area under the curve is displacement. Example: a trapezoid v–t graph (accelerate, cruise, brake) splits into triangle + rectangle + triangle, and the areas add to total distance.",
+          "Free fall — a = g = 9.8 m/s² downward, air resistance ignored; up is deceleration, down is acceleration, and v at the top of flight is zero while a is NOT zero. Example: a ball thrown up at 19.6 m/s rises for exactly 2 s and returns in another 2 s — symmetry the equations guarantee.",
+          "Free fall uses a = g downward: thrown-up objects decelerate at +9.8 m/s² (taking up as positive), fall back accelerating — the sign convention must be stated once and kept.",
+          "Convert units before substituting: 72 km/h is 20 m/s — the equations assume SI; a km/h input silently multiplies every answer by 3.6."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Motion",
+          "Diagrams",
+          "Diagram: Projectile motion (Wikimedia Commons)",
+          "Diagram: Equations of motion graphical - figure 3",
+          "The three equations of motion apply only when the acceleration is constant. They are v = u + at, s = ut + (1/2)at^2, and v^2 = u^2 + 2as. Each symbol must be given a sign before it is used.",
+          "On a velocity–time graph, constant acceleration is a straight line. The slope of that line is the acceleration, (v − u)/t, which rearranges to v = u + at."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "v = u + at: final velocity from initial velocity, acceleration and time — a car from rest at 2 m/s² for 5 s reaches 10 m/s; the slope of the v–t graph IS this equation.",
+          "s = ut + ½at²: displacement as rectangle (ut) plus triangle (½at²) on the v–t graph — from rest, s = ½at²: 5 s at 2 m/s² covers 25 m.",
+          "v² = u² + 2as: the time-free equation — braking 20 m/s to rest over 25 m gives a = −400/50 = −8 m/s²; use it whenever t is neither given nor asked."
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "The three equations of motion apply only when the acceleration is constant. They are v = u + at, s = ut + (1/2)at^2, and v^2 = u^2 + 2as. Each symbol must be given a sign before it is used.",
+          "On a velocity–time graph, constant acceleration is a straight line. The slope of that line is the acceleration, (v − u)/t, which rearranges to v = u + at.",
+          "A body starts from rest and moves with a constant acceleration of 2.0 m/s^2 for 4.0 s. Find the final velocity and the displacement."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "The equations fail when acceleration changes with time.",
+          "Area under a v–t graph is displacement, not acceleration.",
+          "At the top of a vertical throw the velocity is zero, but the acceleration is still g downward.",
+          "s in these equations is displacement along the line of motion, not necessarily the path length if the body turns back."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "No time in the data: use v^2 = u^2 + 2as.",
+          "Decide the positive direction before giving g a sign.",
+          "Definition, then formula, then substitution.",
+          "A vector answer is incomplete without its direction."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+        ]
+      }
+    ]
+  }
+}

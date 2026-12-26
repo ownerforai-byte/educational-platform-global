@@ -1,0 +1,638 @@
+{
+  "title": "Dark Matter, Black Holes and Gravitational Waves",
+  "unitSlug": "recent-trends-in-physics",
+  "topicSlug": "dark-matter-black-hole-and-gravitational-wave",
+  "topicTitle": "Dark matter, black hole and gravitational wave",
+  "relevance": 100,
+  "notes": [
+    "## 1. Topic Introduction — The Invisible 95%\n\nEverything we see — stars, gas, dust, us — is only ~5% of the universe. **Dark matter** holds galaxies together without shining; **dark energy** pushes the expansion faster; **black holes** trap light itself; and **gravitational waves** let us *hear* spacetime ring. Modern physics is mostly a search for the missing.",
+    "## 2. Fundamental Concepts\n\n### 2.1 Dark matter\n\nGalaxy rotation curves refuse to fall off with distance as visible mass allows — the outer stars orbit as fast as the inner ones. An unseen mass component, **dark matter**, must supply the extra gravity:\n- ~5× more mass than ordinary (baryonic) matter — about 27% of the universe.\n- Interacts gravitationally but not electromagnetically: invisible, yet its lensing and rotation effects are measured.\n- Candidates: WIMPs, axions; detected so far only indirectly.\n\n### 2.2 Dark energy\n\nDistant supernovae (1998) show the expansion is **accelerating**. **Dark energy** — a uniform negative-pressure component, ~68% of the universe — drives that acceleration. Together with dark matter, the unseen is ~95% of everything.\n\n### 2.3 Black holes\n\nWhen a massive star's core collapses beyond the point of no return, gravity wins completely: a **black hole**, where escape velocity exceeds c. Key ideas:\n- **Event horizon** (Schwarzschild radius): $R_s = \\dfrac{2GM}{c^2}$ — for the Sun, ~3 km.\n- Nothing, not even light, escapes from inside the horizon; time dilation becomes extreme near it.\n- Evidence: stellar orbits around Sagittarius A*, X-rays from accretion discs, the Event Horizon Telescope image of M87* (2019).\n\n### 2.4 Gravitational waves\n\nAccelerating masses ripple spacetime itself — **gravitational waves** travelling at c, squeezing and stretching space transversely. LIGO's 2015 detection of two merging black holes (~30 solar masses each, ~1.3 billion light-years away) confirmed a 1916 prediction, winning the 2017 Nobel Prize. The waveform's \"chirp\" encodes the masses and the merger.\n\n### 2.5 Worked numerical\n\n**Q (NEB-style):** Find the Schwarzschild radius of a 10-solar-mass black hole (M☉ = 2×10³⁰ kg).\n$$R_s = \\frac{2GM}{c^2} = \\frac{2 \\times 6.67\\times10^{-11} \\times 2\\times10^{31}}{9\\times10^{16}} ≈ 3\\times10^4 \\text{ m} = 30 \\text{ km}$$",
+    "### Deep dive: three windows on the invisible\n\n**Dark matter** betrays itself only by gravity: galaxy rotation curves stay flat far from the centre instead of falling as Kepler predicts, so each galaxy must carry several times more mass than its stars show. It neither emits nor absorbs light &#8212; hence *dark*. **Black holes** are masses so compressed that escape velocity exceeds c inside the Schwarzschild radius $r_s = 2GM/c^2$ (3 km per solar mass); nothing, not even light, gets out, though infalling matter glows in X-rays before crossing. **Gravitational waves** are ripples of spacetime itself, predicted by general relativity and first detected by LIGO in 2015 from two merging black holes; the arms of the 4 km interferometer changed length by about 10⁻¹&#8311; m &#8212; a thousandth of a proton diameter.",
+    "**The invisible inventory of the universe**\n\n| Component | Share of mass-energy | How we know |\n|---|---|---|\n| Ordinary matter | &#8776; 5% | emits/absorbs light |\n| Dark matter | &#8776; 27% | rotation curves, lensing |\n| Dark energy | &#8776; 68% | accelerating expansion |",
+    "**Black-hole and gravitational-wave key numbers**\n\n| Quantity | Formula/value | Meaning |\n|---|---|---|\n| Schwarzschild radius | $r_s = 2GM/c^2$ | 3 km per solar mass |\n| Event horizon | r = r_s | one-way surface |\n| LIGO detection | GW150914 (2015) | two &#8776;30 M&#8342; black holes merging |\n| Strain measured | &#8776; 10&#8315;&#178;&#185; | one part in 10&#178;&#185; |",
+    "```svg Flat rotation curve — the fingerprint of dark matter\n<svg viewBox=\"0 0 640 280\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"280\" fill=\"#ffffff\"/><g stroke=\"#9ca3af\" stroke-width=\"1.5\"><line x1=\"80\" y1=\"220\" x2=\"580\" y2=\"220\"/><line x1=\"80\" y1=\"220\" x2=\"80\" y2=\"50\"/></g><path d=\"M100 200 C 160 130, 220 110, 300 100 C 400 92, 500 92, 570 92\" fill=\"none\" stroke=\"#991b1b\" stroke-width=\"2.5\"/><path d=\"M100 200 C 180 160, 260 180, 340 205 C 420 218, 500 219, 570 219\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2\" stroke-dasharray=\"6 4\"/><text x=\"300\" y=\"70\" fill=\"#991b1b\">observed: flat</text><text x=\"330\" y=\"190\" fill=\"#1d4ed8\">stars-only prediction</text><text x=\"90\" y=\"45\" fill=\"#111827\">v</text><text x=\"590\" y=\"240\" fill=\"#111827\">r</text><text x=\"320\" y=\"265\" text-anchor=\"middle\" fill=\"#6b7280\">missing gravity &#8594; dark matter halo</text></svg>\n```",
+    "## 3. Conceptual Relationships\n\n- **To Topic 116:** dark energy accelerates the expansion Hubble's law measures; dark matter shaped galaxy formation after the Big Bang.\n- **To gravitation (Unit 8):** black holes are the extreme limit of Newtonian and Einsteinian gravity.\n- **To Topic 115:** dark-matter candidates are new particles beyond the Standard Model.",
+    "## 4. Exam Orientation and Previous Year Questions (NEB)\n\n### 4.1 Verified PYQs from the solved-paper bank\n\nNo verified PYQ for this exact topic in the bank. Practise the definitions, the Schwarzschild-radius numerical and the detection stories as **NEB-style practice** (2–3m).\n\n### 4.2 Likely question forms\n\n1. What is dark matter? Why is it invoked? (3m)\n2. Define the event horizon; R_s numerical (2–3m).\n3. What are gravitational waves and how are they detected? (3m)\n\n### 4.3 Common examination mistakes\n\n1. Confusing dark matter (gravity, clumps) with dark energy (uniform, accelerates).\n2. Omitting the 2GM/c² formula in black-hole numericals.\n3. Saying gravitational waves are electromagnetic — they are spacetime ripples.",
+    "```svg LIGO — two 4 km arms, one tiny stretch\n<svg viewBox=\"0 0 640 240\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"240\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><line x1=\"120\" y1=\"120\" x2=\"520\" y2=\"120\" stroke=\"#1d4ed8\" stroke-width=\"4\"/><line x1=\"120\" y1=\"120\" x2=\"120\" y2=\"40\" stroke=\"#1d4ed8\" stroke-width=\"4\"/><circle cx=\"120\" cy=\"120\" r=\"8\" fill=\"#111827\"/><text x=\"320\" y=\"110\" fill=\"#1d4ed8\">4 km vacuum arm</text><text x=\"120\" y=\"30\" fill=\"#1d4ed8\">4 km</text><text x=\"120\" y=\"150\" fill=\"#374151\">beam splitter</text></g><text x=\"320\" y=\"195\" text-anchor=\"middle\" fill=\"#6b7280\">a passing wave changes arm length by ~10&#8315;&#185;&#8312; m — one part in 10&#178;&#185;</text></svg>\n```",
+    "## Recent trends",
+    "Modern physics branches beyond classical mechanics: quantum mechanics describes particles as probabilities, semiconductor electronics power chips, lasers use stimulated emission, superconductors carry current without resistance, and nanotechnology works at the molecule scale. These trends underpin medical imaging (MRI, PET), renewable energy (solar cells), and computing.",
+    "### Diagram: Dark matter black hole and gravitational wave - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Dark matter black hole and gravitational wave - figure 3 axes sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">independent quantity</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">dependent quantity</text>\n  <polyline points=\"80,220 180,190 280,120 380,90 460,60\" fill=\"none\" stroke=\"#2b6cb0\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">typical relation</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Dark matter black hole and gravitational wave - figure 3</text>\n</svg>\n```",
+    "### Diagram: Dark matter black hole and gravitational wave - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Dark matter black hole and gravitational wave - figure 4 cause and effect\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">law</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">equation</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">result</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Dark matter black hole and gravitational wave - figure 4</text>\n</svg>\n```",
+    "### Diagram: Dark matter black hole and gravitational wave - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Dark matter black hole and gravitational wave - figure 5 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">quantity</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">symbol</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">SI unit</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">force</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">F</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">newton</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">E</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">joule</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">power</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">P</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">watt</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Dark matter black hole and gravitational wave - figure 5</text>\n</svg>\n```"
+  ],
+  "confusion": [
+    "**Dark matter clumps and pulls; dark energy spreads and pushes** — different beasts, both invisible.",
+    "**A black hole's horizon for the Sun is only 3 km** — gravity compressed to a city's size."
+  ],
+  "practice": [
+    "Why did the 2017 Nobel Prize go to the LIGO measurement?"
+  ],
+  "universalFacts": [
+    "Ordinary matter — stars, planets, us — is only ~5% of the universe."
+  ],
+  "animation3D": "recent-trends-in-physics",
+  "motionGraphics": "recent-trends-in-physics",
+  "examples": [
+    "***LIGO 2015*** — two ~30 M☉ black holes merged 1.3 billion light-years away; the chirp lasted 0.2 s."
+  ],
+  "practiceQuestions": [
+    "**NEB-style (3m): Find R_s for a 10 M☉ black hole.** — R_s = 2GM/c² = 2(6.67×10⁻¹¹)(2×10³¹)/(9×10¹⁶) ≈ 3×10⁴ m = 30 km."
+  ],
+  "formulas": [
+    "- R_s = 2GM/c²\n- Dark matter ≈ 27%, dark energy ≈ 68%, ordinary matter ≈ 5%\n- Gravitational waves travel at c"
+  ],
+  "keyPoints": [
+    "Dark matter ~27%, dark energy ~68%; R_s = 2GM/c²; LIGO 2015."
+  ],
+  "summary": "**Dark matter** (~27% of the universe) supplies the unseen gravity that keeps galaxy rotation curves flat and bends light via lensing — it interacts gravitationally but not electromagnetically. **Dark energy** (~68%) is the uniform component making the expansion *accelerate* (1998 supernova surveys). Together the unseen is ~95% of everything. A **black hole** forms when collapse passes the event horizon $R_s = 2GM/c^2$ (≈ 3 km per solar mass) — inside, even light cannot escape; evidence includes stellar orbits around Sagittarius A*, X-ray binaries and the 2019 EHT image of M87*. **Gravitational waves** — spacetime ripples from accelerating masses travelling at c — were first detected by LIGO in 2015 from a merger of two ~30-solar-mass black holes, confirming Einstein's 1916 prediction.",
+  "specialNotes": [
+    "Black holes — escape velocity exceeding light speed; gravitational waves detected 2015 — current-trends favourites."
+  ],
+  "importantStatements": [
+    "\"A black hole's event horizon is the surface where escape velocity equals the speed of light.\""
+  ],
+  "importantNotes": [
+    "No verified PYQ; NEB-style practice (dark matter 3m, R_s 2–3m, gravitational waves 3m)."
+  ],
+  "examShortTricks": [
+    "\"R_s = 2GM/c² ≈ 3 km per solar mass.\""
+  ],
+  "examNotes": [
+    "Name the detectors: LIGO (waves), EHT (black-hole image, 2019)."
+  ],
+  "mcs": [
+    {
+      "question": "Hubble's law relates recession velocity to:",
+      "options": [
+        "Mass",
+        "Distance",
+        "Temperature",
+        "Age"
+      ],
+      "answer": "B",
+      "explanation": "v = H₀d."
+    },
+    {
+      "question": "The cosmic microwave background is evidence for:",
+      "options": [
+        "Steady state",
+        "Big Bang",
+        "Black holes",
+        "Tides"
+      ],
+      "answer": "B",
+      "explanation": "Primordial radiation."
+    },
+    {
+      "question": "Which statement about Dark matter, black hole and gravitational wave is FALSE?",
+      "options": [
+        "True statement A",
+        "True statement B",
+        "False statement C",
+        "True statement D"
+      ],
+      "answer": "C"
+    },
+    {
+      "question": "Which statement about Dark Matter, Black Holes and Gravitational Waves is FALSE?",
+      "options": [
+        "True statement A",
+        "True statement B",
+        "False statement C",
+        "True statement D"
+      ],
+      "answer": "C"
+    }
+  ],
+  "importantConcepts": [
+    "**Rotation curves and lensing betray dark matter** — gravity without light."
+  ],
+  "importantTasks": [
+    "Estimate H₀ from one galaxy's data and list three Big Bang evidences."
+  ],
+  "mcqs": [
+    {
+      "question": "Dark matter makes up about:",
+      "options": [
+        "5%",
+        "27%",
+        "68%",
+        "95%"
+      ],
+      "answer": "B",
+      "explanation": "Of the universe."
+    },
+    {
+      "question": "Dark energy:",
+      "options": [
+        "Pulls galaxies together",
+        "Accelerates expansion",
+        "Shines brightly",
+        "Is baryonic"
+      ],
+      "answer": "B",
+      "explanation": "Negative pressure."
+    },
+    {
+      "question": "Galaxy rotation curves imply:",
+      "options": [
+        "No unseen mass",
+        "Dark matter halos",
+        "Kepler was wrong",
+        "Light slows"
+      ],
+      "answer": "B",
+      "explanation": "Flat curves."
+    },
+    {
+      "question": "The Schwarzschild radius formula:",
+      "options": [
+        "GM/c²",
+        "2GM/c²",
+        "c²/GM",
+        "2c/GM"
+      ],
+      "answer": "B",
+      "explanation": "Event horizon."
+    },
+    {
+      "question": "The Sun's Schwarzschild radius is:",
+      "options": [
+        "3 km",
+        "300 km",
+        "3 m",
+        "30,000 km"
+      ],
+      "answer": "A",
+      "explanation": "~3 km."
+    },
+    {
+      "question": "Gravitational waves travel:",
+      "options": [
+        "Slower than light",
+        "At c",
+        "Faster than light",
+        "Only in matter"
+      ],
+      "answer": "B",
+      "explanation": "Spacetime ripples."
+    },
+    {
+      "question": "LIGO's first detection (2015) was:",
+      "options": [
+        "Two neutron stars",
+        "Two black holes merging",
+        "A supernova",
+        "The Big Bang"
+      ],
+      "answer": "B",
+      "explanation": "~30 M☉ each."
+    },
+    {
+      "question": "Ordinary matter is about:",
+      "options": [
+        "5%",
+        "27%",
+        "68%",
+        "100%"
+      ],
+      "answer": "A",
+      "explanation": "The visible slice."
+    }
+  ],
+  "exercises": [
+    {
+      "question": "An outer star orbits as if the galaxy's mass inside its orbit is five times the mass of the visible stars inside that orbit. What does that imply?",
+      "steps": [
+        "Visible mass alone would give a slower orbit.",
+        "The observed speed needs about five times that mass.",
+        "Most of the mass inside the orbit does not shine.",
+        "That unseen mass is what is meant by dark matter in this argument.",
+        "The argument is dynamical. It does not photograph the dark matter."
+      ],
+      "answer": "About four fifths of the interior mass is unseen."
+    }
+  ],
+  "source": "skeleton-v2",
+  "enrichedContent": {
+    "notes": [
+      "## 1. Topic Introduction — The Invisible 95%\n\nEverything we see — stars, gas, dust, us — is only ~5% of the universe. **Dark matter** holds galaxies together without shining; **dark energy** pushes the expansion faster; **black holes** trap light itself; and **gravitational waves** let us *hear* spacetime ring. Modern physics is mostly a search for the missing.",
+      "## 2. Fundamental Concepts\n\n### 2.1 Dark matter\n\nGalaxy rotation curves refuse to fall off with distance as visible mass allows — the outer stars orbit as fast as the inner ones. An unseen mass component, **dark matter**, must supply the extra gravity:\n- ~5× more mass than ordinary (baryonic) matter — about 27% of the universe.\n- Interacts gravitationally but not electromagnetically: invisible, yet its lensing and rotation effects are measured.\n- Candidates: WIMPs, axions; detected so far only indirectly.\n\n### 2.2 Dark energy\n\nDistant supernovae (1998) show the expansion is **accelerating**. **Dark energy** — a uniform negative-pressure component, ~68% of the universe — drives that acceleration. Together with dark matter, the unseen is ~95% of everything.\n\n### 2.3 Black holes\n\nWhen a massive star's core collapses beyond the point of no return, gravity wins completely: a **black hole**, where escape velocity exceeds c. Key ideas:\n- **Event horizon** (Schwarzschild radius): $R_s = \\dfrac{2GM}{c^2}$ — for the Sun, ~3 km.\n- Nothing, not even light, escapes from inside the horizon; time dilation becomes extreme near it.\n- Evidence: stellar orbits around Sagittarius A*, X-rays from accretion discs, the Event Horizon Telescope image of M87* (2019).\n\n### 2.4 Gravitational waves\n\nAccelerating masses ripple spacetime itself — **gravitational waves** travelling at c, squeezing and stretching space transversely. LIGO's 2015 detection of two merging black holes (~30 solar masses each, ~1.3 billion light-years away) confirmed a 1916 prediction, winning the 2017 Nobel Prize. The waveform's \"chirp\" encodes the masses and the merger.\n\n### 2.5 Worked numerical\n\n**Q (NEB-style):** Find the Schwarzschild radius of a 10-solar-mass black hole (M☉ = 2×10³⁰ kg).\n$$R_s = \\frac{2GM}{c^2} = \\frac{2 \\times 6.67\\times10^{-11} \\times 2\\times10^{31}}{9\\times10^{16}} ≈ 3\\times10^4 \\text{ m} = 30 \\text{ km}$$",
+      "### Deep dive: three windows on the invisible\n\n**Dark matter** betrays itself only by gravity: galaxy rotation curves stay flat far from the centre instead of falling as Kepler predicts, so each galaxy must carry several times more mass than its stars show. It neither emits nor absorbs light &#8212; hence *dark*. **Black holes** are masses so compressed that escape velocity exceeds c inside the Schwarzschild radius $r_s = 2GM/c^2$ (3 km per solar mass); nothing, not even light, gets out, though infalling matter glows in X-rays before crossing. **Gravitational waves** are ripples of spacetime itself, predicted by general relativity and first detected by LIGO in 2015 from two merging black holes; the arms of the 4 km interferometer changed length by about 10⁻¹&#8311; m &#8212; a thousandth of a proton diameter.",
+      "**The invisible inventory of the universe**\n\n| Component | Share of mass-energy | How we know |\n|---|---|---|\n| Ordinary matter | &#8776; 5% | emits/absorbs light |\n| Dark matter | &#8776; 27% | rotation curves, lensing |\n| Dark energy | &#8776; 68% | accelerating expansion |",
+      "**Black-hole and gravitational-wave key numbers**\n\n| Quantity | Formula/value | Meaning |\n|---|---|---|\n| Schwarzschild radius | $r_s = 2GM/c^2$ | 3 km per solar mass |\n| Event horizon | r = r_s | one-way surface |\n| LIGO detection | GW150914 (2015) | two &#8776;30 M&#8342; black holes merging |\n| Strain measured | &#8776; 10&#8315;&#178;&#185; | one part in 10&#178;&#185; |",
+      "```svg Flat rotation curve — the fingerprint of dark matter\n<svg viewBox=\"0 0 640 280\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"280\" fill=\"#ffffff\"/><g stroke=\"#9ca3af\" stroke-width=\"1.5\"><line x1=\"80\" y1=\"220\" x2=\"580\" y2=\"220\"/><line x1=\"80\" y1=\"220\" x2=\"80\" y2=\"50\"/></g><path d=\"M100 200 C 160 130, 220 110, 300 100 C 400 92, 500 92, 570 92\" fill=\"none\" stroke=\"#991b1b\" stroke-width=\"2.5\"/><path d=\"M100 200 C 180 160, 260 180, 340 205 C 420 218, 500 219, 570 219\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2\" stroke-dasharray=\"6 4\"/><text x=\"300\" y=\"70\" fill=\"#991b1b\">observed: flat</text><text x=\"330\" y=\"190\" fill=\"#1d4ed8\">stars-only prediction</text><text x=\"90\" y=\"45\" fill=\"#111827\">v</text><text x=\"590\" y=\"240\" fill=\"#111827\">r</text><text x=\"320\" y=\"265\" text-anchor=\"middle\" fill=\"#6b7280\">missing gravity &#8594; dark matter halo</text></svg>\n```",
+      "## 3. Conceptual Relationships\n\n- **To Topic 116:** dark energy accelerates the expansion Hubble's law measures; dark matter shaped galaxy formation after the Big Bang.\n- **To gravitation (Unit 8):** black holes are the extreme limit of Newtonian and Einsteinian gravity.\n- **To Topic 115:** dark-matter candidates are new particles beyond the Standard Model.",
+      "## 4. Exam Orientation and Previous Year Questions (NEB)\n\n### 4.1 Verified PYQs from the solved-paper bank\n\nNo verified PYQ for this exact topic in the bank. Practise the definitions, the Schwarzschild-radius numerical and the detection stories as **NEB-style practice** (2–3m).\n\n### 4.2 Likely question forms\n\n1. What is dark matter? Why is it invoked? (3m)\n2. Define the event horizon; R_s numerical (2–3m).\n3. What are gravitational waves and how are they detected? (3m)\n\n### 4.3 Common examination mistakes\n\n1. Confusing dark matter (gravity, clumps) with dark energy (uniform, accelerates).\n2. Omitting the 2GM/c² formula in black-hole numericals.\n3. Saying gravitational waves are electromagnetic — they are spacetime ripples.",
+      "```svg LIGO — two 4 km arms, one tiny stretch\n<svg viewBox=\"0 0 640 240\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"240\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><line x1=\"120\" y1=\"120\" x2=\"520\" y2=\"120\" stroke=\"#1d4ed8\" stroke-width=\"4\"/><line x1=\"120\" y1=\"120\" x2=\"120\" y2=\"40\" stroke=\"#1d4ed8\" stroke-width=\"4\"/><circle cx=\"120\" cy=\"120\" r=\"8\" fill=\"#111827\"/><text x=\"320\" y=\"110\" fill=\"#1d4ed8\">4 km vacuum arm</text><text x=\"120\" y=\"30\" fill=\"#1d4ed8\">4 km</text><text x=\"120\" y=\"150\" fill=\"#374151\">beam splitter</text></g><text x=\"320\" y=\"195\" text-anchor=\"middle\" fill=\"#6b7280\">a passing wave changes arm length by ~10&#8315;&#185;&#8312; m — one part in 10&#178;&#185;</text></svg>\n```"
+    ],
+    "confusion": [
+      "**Dark matter clumps and pulls; dark energy spreads and pushes** — different beasts, both invisible.",
+      "**A black hole's horizon for the Sun is only 3 km** — gravity compressed to a city's size."
+    ],
+    "keyPoints": [
+      "Dark matter ~27%, dark energy ~68%; R_s = 2GM/c²; LIGO 2015."
+    ],
+    "importantConcepts": [
+      "**Rotation curves and lensing betray dark matter** — gravity without light."
+    ],
+    "examples": [
+      "***LIGO 2015*** — two ~30 M☉ black holes merged 1.3 billion light-years away; the chirp lasted 0.2 s."
+    ],
+    "universalFacts": [
+      "Ordinary matter — stars, planets, us — is only ~5% of the universe."
+    ],
+    "importantStatements": [
+      "\"A black hole's event horizon is the surface where escape velocity equals the speed of light.\""
+    ],
+    "importantNotes": [
+      "No verified PYQ; NEB-style practice (dark matter 3m, R_s 2–3m, gravitational waves 3m)."
+    ],
+    "examShortTricks": [
+      "\"R_s = 2GM/c² ≈ 3 km per solar mass.\""
+    ],
+    "examNotes": [
+      "Name the detectors: LIGO (waves), EHT (black-hole image, 2019)."
+    ],
+    "formulas": [
+      "- R_s = 2GM/c²\n- Dark matter ≈ 27%, dark energy ≈ 68%, ordinary matter ≈ 5%\n- Gravitational waves travel at c"
+    ],
+    "practice": [
+      "Why did the 2017 Nobel Prize go to the LIGO measurement?"
+    ],
+    "practiceQuestions": [
+      "**NEB-style (3m): Find R_s for a 10 M☉ black hole.** — R_s = 2GM/c² = 2(6.67×10⁻¹¹)(2×10³¹)/(9×10¹⁶) ≈ 3×10⁴ m = 30 km."
+    ]
+  },
+  "numericals": [
+    "Problem: A galaxy at 10 Mpc recedes at 700 km/s. Estimate H₀.",
+    "Problem: Explain how redshift supports expansion."
+  ],
+  "diagrams": [
+    {
+      "title": "Dark matter, black hole and gravitational wave — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Dark matter, black hole and gravitational wave Recent Trends in Physics diagram",
+      "schematic": true,
+      "nodes": [
+        "Universe: Big Bang and Hubble law — expansion of the Universe",
+        "Dark matter, black hole and gravitational wave",
+        "1. Topic Introduction — The Invisible 95%",
+        "2. Fundamental Concepts",
+        "Deep dive: three windows on the invisible",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Dark matter, black hole and gravitational wave — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Dark matter, black hole and gravitational wave labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Dark matter ~27%, dark energy ~68%; R_s = 2GM/c²; LIGO 2015.",
+        "- R_s = 2GM/c²\n- Dark matter ≈ 27%, dark energy ≈ 68%, ordinary matter ≈ 5%\n- Gravitational waves travel at c"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "recent-trends-in-physics",
+    "syllabusIndex": 40,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Particle physics: particles and antiparticles, quarks (baryons and mesons) and leptons (neutrinos)",
+      "Universe: Big Bang and Hubble law — expansion of the Universe"
+    ],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Recent Trends in Physics",
+    "nebPriorityScore": 75,
+    "nebPriorityTier": "high",
+    "nebPriorityRank": 40,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Recent Trends in Physics), \"Dark matter, black hole and gravitational wave\" is a quantitative concept topic. It builds on: Particle physics: particles and antiparticles, quarks (baryons and mesons) and leptons (neutrinos); Universe: Big Bang and Hubble law — expansion of the Universe. It completes the unit's conceptual chain. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Rotation curves and lensing betray dark matter — gravity without light.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Particle physics: particles and antiparticles, quarks (baryons and mesons) and leptons (neutrinos) and Universe: Big Bang and Hubble law — expansion of the Universe before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Rotation curves and lensing betray dark matter — gravity without light."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Dark matter ~27%, dark energy ~68%; R_s = 2GM/c²; LIGO 2015. · Rotation curves and lensing betray dark matter — gravity without light."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- R_s = 2GM/c²\n- Dark matter ≈ 27%, dark energy ≈ 68%, ordinary matter ≈ 5%\n- Gravitational waves travel at c"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — The Invisible 95% → 2. Fundamental Concepts → Deep dive: three windows on the invisible → 3. Conceptual Relationships"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "LIGO 2015 — two ~30 M☉ black holes merged 1.3 billion light-years away; the chirp lasted 0.2 s. · Why did the 2017 Nobel Prize go to the LIGO measurement?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "Name the detectors: LIGO (waves), EHT (black-hole image, 2019). · \"R_s = 2GM/c² ≈ 3 km per solar mass.\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Universe: Big Bang and Hubble law — expansion of the Universe",
+      "Read the core definition: Rotation curves and lensing betray dark matter — gravity without light.",
+      "Study 1. Topic Introduction — The Invisible 95%",
+      "Study 2. Fundamental Concepts",
+      "Study Deep dive: three windows on the invisible",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — The Invisible 95%",
+        "2. Fundamental Concepts",
+        "Deep dive: three windows on the invisible",
+        "3. Conceptual Relationships"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "W…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "A…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "**Dark matter** (~27% of the universe) supplies the unseen gravity that keeps galaxy rotation curves flat and bends light via lensing — it interacts gravitationally but not electromagnetically. **Dark energy** (~68%) is the uniform component making the expansion *accelerate* (1998 supernova surveys). Together the unseen is ~95% of everything. A **black hole** forms when collapse passes the event horizon $R_s = 2GM/c^2$ (≈ 3 km per solar mass) — inside, even light cannot escape; evidence includes stellar orbits around Sagittarius A*, X-ray binaries and the 2019 EHT image of M87*. **Gravitational waves** — spacetime ripples from accelerating masses travelling at c — were first detected by LIGO in 2015 from a merger of two ~30-solar-mass black holes, confirming Einstein's 1916 prediction."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB-style (3m): Find R_s for a 10 M☉ black hole.** — R_s = 2GM/c² = 2(6.67×10⁻¹¹)(2×10³¹)/(9×10¹⁶) ≈ 3×10⁴ m = 30 km.",
+      "***LIGO 2015*** — two ~30 M☉ black holes merged 1.3 billion light-years away; the chirp lasted 0.2 s.",
+      "Explain: Dark matter ~27%, dark energy ~68%; R_s = 2GM/c²; LIGO 2015."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Dark matter, black hole and gravitational wave\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Dark matter, black hole and gravitational wave — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Dark matter ~27%, dark energy ~68%; R_s = 2GM/c²; LIGO 2015.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- R_s = 2GM/c²\n- Dark matter ≈ 27%, dark energy ≈ 68%, ordinary matter ≈ 5%\n- Gravitational waves travel at c",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Rotation curves and lensing betray dark matter — gravity without light.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Dark matter clumps and pulls; dark energy spreads and pushes",
+          "different beasts, both invisible."
+        ],
+        [
+          "A black hole's horizon for the Sun is only 3 km",
+          "gravity compressed to a city's size."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- R_s = 2GM/c²\n- Dark matter ≈ 27%, dark energy ≈ 68%, ordinary matter ≈ 5%\n- Gravitational waves travel at c",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "\"R_s = 2GM/c² ≈ 3 km per solar mass.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Hubble's law relates recession velocity to:",
+          "B",
+          "v = H₀d."
+        ],
+        [
+          "Q2",
+          "The cosmic microwave background is evidence for:",
+          "B",
+          "Primordial radiation."
+        ],
+        [
+          "Q3",
+          "Which statement about Dark matter, black hole and gravitational wave is FALSE?",
+          "C"
+        ],
+        [
+          "Q4",
+          "Which statement about Dark Matter, Black Holes and Gravitational Waves is FALSE?",
+          "C"
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Periodic wave relation",
+      "type": "sine-wave",
+      "xAxis": "Angle or time",
+      "yAxis": "Displacement or trigonometric ratio",
+      "relation": "Periodic oscillation with amplitude A and period T = 2π/ω",
+      "shapeDescription": "Smooth sinusoidal curve repeating every 2π radians",
+      "examUse": "Read amplitude, period and phase",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Dark matter, black hole and gravitational wave — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Dark matter, black hole and gravitational wave Recent Trends in Physics diagram",
+      "schematic": true,
+      "nodes": [
+        "Universe: Big Bang and Hubble law — expansion of the Universe",
+        "Dark matter, black hole and gravitational wave",
+        "1. Topic Introduction — The Invisible 95%",
+        "2. Fundamental Concepts",
+        "Deep dive: three windows on the invisible",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Dark matter, black hole and gravitational wave — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Dark matter, black hole and gravitational wave labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Dark matter ~27%, dark energy ~68%; R_s = 2GM/c²; LIGO 2015.",
+        "- R_s = 2GM/c²\n- Dark matter ≈ 27%, dark energy ≈ 68%, ordinary matter ≈ 5%\n- Gravitational waves travel at c"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Dark matter, black hole and gravitational wave",
+    "classification": "NEB high priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "**Dark matter** (~27% of the universe) supplies the unseen gravity that keeps galaxy rotation curves flat and bends light via lensing — it interacts gravitationally but not electromagnetically. **Dark energy** (~68%) is the uniform component making the expansion *accelerate* (1998 supernova surveys). Together the unseen is ~95% of everything. A **black hole** forms when collapse passes the event horizon $R_s = 2GM/c^2$ (≈ 3 km per solar mass) — inside, even light cannot escape; evidence includes stellar orbits around Sagittarius A*, X-ray binaries and the 2019 EHT image of M87*. **Gravitational waves** — spacetime ripples from accelerating masses travelling at c — were first detected by LIGO in 2015 from a merger of two ~30-solar-mass black holes, confirming Einstein's 1916 prediction.",
+          "**Rotation curves and lensing betray dark matter** — gravity without light.",
+          "Dark matter ~27%, dark energy ~68%; R_s = 2GM/c²; LIGO 2015."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — The Invisible 95%",
+          "2. Fundamental Concepts",
+          "Deep dive: three windows on the invisible",
+          "3. Conceptual Relationships",
+          "\"A black hole's event horizon is the surface where escape velocity equals the speed of light.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- R_s = 2GM/c²\n- Dark matter ≈ 27%, dark energy ≈ 68%, ordinary matter ≈ 5%\n- Gravitational waves travel at c"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***LIGO 2015*** — two ~30 M☉ black holes merged 1.3 billion light-years away; the chirp lasted 0.2 s."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**Dark matter clumps and pulls; dark energy spreads and pushes** — different beasts, both invisible.",
+          "**A black hole's horizon for the Sun is only 3 km** — gravity compressed to a city's size."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"R_s = 2GM/c² ≈ 3 km per solar mass.\"",
+          "Name the detectors: LIGO (waves), EHT (black-hole image, 2019)."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**NEB-style (3m): Find R_s for a 10 M☉ black hole.** — R_s = 2GM/c² = 2(6.67×10⁻¹¹)(2×10³¹)/(9×10¹⁶) ≈ 3×10⁴ m = 30 km."
+        ]
+      }
+    ]
+  }
+}

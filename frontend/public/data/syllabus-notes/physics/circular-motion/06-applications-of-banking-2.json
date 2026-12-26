@@ -1,0 +1,755 @@
+{
+  "title": "Applications of Banking",
+  "unitSlug": "circular-motion",
+  "topicSlug": "applications-of-banking",
+  "topicTitle": "Applications of banking",
+  "relevance": 100,
+  "notes": [
+    "## 1. Topic Introduction — Roads That Lean Into Turns\n\nA car rounding a flat curve relies entirely on friction — fragile at speed. Bank the road, tilt the surface inward, and the normal force itself supplies most of the centripetal force. The same physics explains why cyclists lean and why railway tracks are superelevated.",
+    "## 2. Fundamental Concepts\n\n### 2.1 Flat (unbanked) road\n\nFriction alone supplies the centripetal force: $f = \\dfrac{mv^2}{r}$, with $f \\le \\mu N = \\mu mg$. Maximum safe speed:\n$$v_{max} = \\sqrt{\\mu r g}$$\n\n### 2.2 Banked road — derivation of the banking angle (NEB 2024)\n\nFor a road banked at angle $\\theta$ (frictionless ideal case), forces on the car: weight $mg$ down, normal force $N$ perpendicular to the road surface.\n\n1. **Vertical equilibrium:** $N\\cos\\theta = mg$.\n2. **Horizontal (centripetal):** $N\\sin\\theta = \\dfrac{mv^2}{r}$.\n3. Dividing:\n$$\\tan\\theta = \\frac{v^2}{rg} \\Rightarrow \\boxed{\\theta = \\tan^{-1}\\!\\left(\\frac{v^2}{rg}\\right)}$$\n\nAt this design speed, **no friction is needed** — the normal force alone does everything.\n\n### 2.3 With friction (maximum speed on a banked road)\n\n$$v_{max} = \\sqrt{rg\\,\\frac{\\mu + \\tan\\theta}{1 - \\mu\\tan\\theta}}$$\n\n### 2.4 Worked numericals\n\n**Q (5m, 2024):** Derive the expression for the angle of banking of a curved road, and find the banking angle for a 100 m radius curve taken at 20 m/s. (g = 10 m/s²)\n- Derivation as in §2.2.\n- $\\tan\\theta = \\dfrac{v^2}{rg} = \\dfrac{400}{100 \\times 10} = 0.4 \\Rightarrow \\theta = \\tan^{-1}(0.4) = 21.8°$\n\n**Q (NEB-style):** A 1000 kg car takes a 50 m curve at 15 m/s on a flat road. What friction force is required, and is it available if μ = 0.6?\n- $f = mv^2/r = 1000 \\times 225/50 = 4500$ N; $f_{max} = \\mu mg = 0.6 \\times 9800 = 5880$ N > 4500 N ✓ safe.",
+    "## 3. Conceptual Relationships\n\n- **To Topic 24:** banking is centripetal force engineering — the normal force's horizontal component replaces friction.\n- **To Conical pendulum (Topic 25):** identical geometry: $\\tan\\theta = v^2/rg$ appears in both.\n- **To Friction (Unit 4):** the flat-road limit $v = \\sqrt{\\mu rg}$.\n- **Aircraft turns:** a plane banks so that lift's horizontal component supplies $F_c$ — same equations with lift instead of N.",
+    "## 4. Exam Orientation and Previous Year Questions (NEB)\n\n### 4.1 Verified PYQs from the solved-paper bank\n\n| Year | Unit | Topic | Question | Marks | Type |\n|---|---|---|---|---|---|\n| 2080/2024 | Mechanics | Circular motion | Derive the expression for the angle of banking of a curved road, and find the banking angle for a 100 m radius curve taken at 20 m/s. (g = 10 m/s²) | 5 | Derivation + numerical |\n\n### 4.2 Model answer skeleton\n\nDiagram (1m) → vertical equilibrium $N\\cos\\theta = mg$ (1m) → horizontal $N\\sin\\theta = mv^2/r$ (1m) → division → $\\tan\\theta = v^2/rg$ (1m) → substitution $\\theta = 21.8°$ (1m).\n\n### 4.3 Common examination mistakes\n\n1. Resolving N along the vertical/horizontal with the wrong trig functions (cos is vertical).\n2. Using $mg\\sin\\theta$ instead of $N\\sin\\theta$ for the centripetal component.\n3. Forgetting to state that the ideal case assumes no friction.\n4. Arithmetic: $\\tan^{-1}(0.4)$ is 21.8°, not 40°.",
+    "```svg Banked track — normal's horizontal component turns the car\n<svg viewBox=\"0 0 640 260\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><path d=\"M100 200 L 540 120\" stroke=\"#374151\" stroke-width=\"8\"/><rect x=\"280\" y=\"120\" width=\"60\" height=\"30\" rx=\"6\" fill=\"#1d4ed8\"/><path d=\"M310 120 L 310 70\" stroke=\"#166534\" stroke-width=\"2.5\"/><text x=\"345\" y=\"75\" fill=\"#166534\">N cos&#952; = mg</text><path d=\"M310 120 L 380 100\" stroke=\"#991b1b\" stroke-width=\"2.5\"/><text x=\"420\" y=\"95\" fill=\"#991b1b\">N sin&#952; = mv&#178;/r</text><text x=\"320\" y=\"240\" fill=\"#6b7280\" font-size=\"12\">tan&#952; = v&#178;/rg — no friction needed at this speed</text></g></svg>\n```",
+    "**Banked track — regimes classified**\n\n| Speed | Friction | Formula |\n|---|---|---|\n| Ideal v | None needed | tan(theta) = v^2/rg |\n| Below ideal | Friction up the slope | Lower bound |\n| Above ideal | Friction down the slope | Upper bound |",
+    "## Circular motion",
+    "Uniform circular motion keeps speed constant while direction changes, so there IS acceleration (centripetal, toward the centre) = v²/r, caused by a net inward force. Angular velocity ω = 2π/T, and linear speed v = rω. In a vertical circle the speed and tension vary with the angle; banking and friction supply the centripetal force for vehicles, and gravity does it for orbits.",
+    "## Diagrams",
+    "### Diagram: Circular motion (Wikimedia Commons)\n\n![Circular motion (Wikimedia Commons)](https://commons.wikimedia.org/wiki/Special:FilePath/Circular_motion.svg)",
+    "### Diagram: Applications of banking - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Applications of banking - figure 3 axes sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">independent quantity</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">dependent quantity</text>\n  <polyline points=\"80,220 180,190 280,120 380,90 460,60\" fill=\"none\" stroke=\"#2b6cb0\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">typical relation</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Applications of banking - figure 3</text>\n</svg>\n```",
+    "### Diagram: Applications of banking - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Applications of banking - figure 4 cause and effect\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">law</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">equation</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">result</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Applications of banking - figure 4</text>\n</svg>\n```",
+    "### Diagram: Applications of banking - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Applications of banking - figure 5 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">quantity</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">symbol</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">SI unit</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">force</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">F</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">newton</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">E</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">joule</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">power</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">P</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">watt</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Applications of banking - figure 5</text>\n</svg>\n```"
+  ],
+  "confusion": [
+    "**N cos θ is vertical, N sin θ is horizontal** — the angle θ is measured from the vertical, so cos pairs with mg.",
+    "**Banking doesn't remove friction** — it removes the *need* for friction only at the design speed v = √(rg tan θ)."
+  ],
+  "practice": [
+    "Why do cyclists lean into a turn even on a flat road?"
+  ],
+  "universalFacts": [
+    "Railway curves are superelevated (outer rail raised) by the same tan θ = v²/rg rule."
+  ],
+  "animation3D": "circular-motion",
+  "motionGraphics": "circular-motion",
+  "examples": [
+    "***NEB 2024*** — r = 100 m, v = 20 m/s, g = 10: tan θ = 0.4 → θ = 21.8°."
+  ],
+  "practiceQuestions": [
+    "**Derivation + numerical (5m): Derive tan θ = v²/rg and find θ for r = 50 m at 15 m/s (g = 9.8).** — Vertical: N cos θ = mg. Horizontal: N sin θ = mv²/r. Dividing: tan θ = v²/rg = 225/(50×9.8) = 0.459 → θ = 24.7°."
+  ],
+  "formulas": [
+    "- Flat road: v_max = √(μrg)\n- Banked (frictionless): tan θ = v²/rg; v = √(rg tan θ)\n- Banked with friction: v_max = √[rg(μ + tan θ)/(1 − μ tan θ)]"
+  ],
+  "keyPoints": [
+    "$\\tan\\theta = v^2/rg$ (frictionless design speed).",
+    "Flat road: $v_{max} = \\sqrt{\\mu rg}$; banked with friction: $v_{max} = \\sqrt{rg(\\mu + \\tan\\theta)/(1 - \\mu\\tan\\theta)}$."
+  ],
+  "summary": "On a flat curve friction alone must supply $F_c$, limiting speed to $v = \\sqrt{\\mu rg}$. **Banking** the road lets the normal force help: vertical equilibrium $N\\cos\\theta = mg$ and horizontal centripetal $N\\sin\\theta = mv^2/r$ divide to give $\\tan\\theta = v^2/rg$ — the design angle at which no friction is needed (NEB 2024, 5m). For r = 100 m at 20 m/s with g = 10 m/s², $\\tan\\theta = 0.4$ and $\\theta = 21.8°$. With friction the same analysis yields $v_{max} = \\sqrt{rg\\frac{\\mu + \\tan\\theta}{1 - \\mu\\tan\\theta}}$. The identical geometry governs the conical pendulum, railway superelevation and banking aircraft.",
+  "specialNotes": [
+    "The design speed is the speed at which no friction is required — the most important concept.",
+    "Always check: if v²/(rg) > tan θ, the vehicle needs additional friction downward (going too fast).",
+    "The formula v_max = √[rg(tan θ + μ)/(1 − μ tan θ)] requires μ tan θ < 1 for physical validity.",
+    "Railway superelevation problems: h = w tan θ where w is the standard gauge (1.5 m in Nepal).",
+    "NEB frequently asks: 'Why are roads banked?' — answer: to reduce friction dependence and prevent skidding."
+  ],
+  "importantStatements": [
+    "\"At the design speed, the horizontal component of the normal force supplies the entire centripetal force.\""
+  ],
+  "importantNotes": [
+    "Verified PYQ: banking derivation + numerical (2024, 5m)."
+  ],
+  "examShortTricks": [
+    "\"tan θ = v²/(rg) — compute the ratio, then tan⁻¹.\""
+  ],
+  "examNotes": [
+    "The 2024 5m question pairs the derivation with a plug-in — write both parts fully."
+  ],
+  "mcs": [
+    {
+      "question": "The ideal banking angle for a curve of radius r at speed v is given by:",
+      "options": [
+        "tan θ = v/(rg)",
+        "tan θ = v²/(rg)",
+        "tan θ = rg/v²",
+        "tan θ = v²r/g"
+      ],
+      "answer": "B"
+    },
+    {
+      "question": "On a banked road at the design speed, the friction required is:",
+      "options": [
+        "Maximum",
+        "Zero",
+        "Equal to mg",
+        "Depends on mass"
+      ],
+      "answer": "B"
+    },
+    {
+      "question": "A road is banked at 30° for a curve of radius 100 m. The design speed is approximately: (g = 10 m/s²)",
+      "options": [
+        "10 m/s",
+        "14 m/s",
+        "20 m/s",
+        "28 m/s"
+      ],
+      "answer": "B"
+    },
+    {
+      "question": "The railway superelevation h is related to gauge w and banking angle θ by:",
+      "options": [
+        "h = w sin θ",
+        "h = w cos θ",
+        "h = w tan θ",
+        "h = w cot θ"
+      ],
+      "answer": "C"
+    },
+    {
+      "question": "If a car travels faster than the design speed on a banked road, friction acts:",
+      "options": [
+        "Up the slope",
+        "Down the slope",
+        "Vertically upward",
+        "Perpendicular to the road"
+      ],
+      "answer": "B"
+    }
+  ],
+  "importantConcepts": [
+    "**The 5m banking derivation:** N cos θ = mg and N sin θ = mv²/r → tan θ = v²/rg (NEB 2024)."
+  ],
+  "importantTasks": [
+    "Derive tan θ = v²/(rg) by resolving the normal force.",
+    "Solve 5 problems finding design speed from banking angle and radius.",
+    "Solve 5 problems finding maximum speed with friction.",
+    "Solve 3 railway superelevation problems (find h or θ).",
+    "Compare flat vs banked road friction requirements for the same curve and speed."
+  ],
+  "simulation": {
+    "title": "Banked Road Simulator",
+    "description": "Visualize a car on a banked curved road. See how the normal force resolves into vertical and horizontal components. Adjust speed, radius, banking angle, and friction coefficient. Observe when the car slips outward (too fast) or inward (too slow). Compare flat vs. banked road requirements.",
+    "parameters": [
+      {
+        "name": "v",
+        "label": "Speed (m/s)",
+        "default": 20,
+        "min": 1,
+        "max": 50
+      },
+      {
+        "name": "r",
+        "label": "Curve radius (m)",
+        "default": 100,
+        "min": 10,
+        "max": 500
+      },
+      {
+        "name": "θ",
+        "label": "Banking angle (degrees)",
+        "default": 15,
+        "min": 0,
+        "max": 60
+      },
+      {
+        "name": "μ",
+        "label": "Coefficient of friction",
+        "default": 0.3,
+        "min": 0,
+        "max": 1
+      },
+      {
+        "name": "m",
+        "label": "Vehicle mass (kg)",
+        "default": 1000,
+        "min": 100,
+        "max": 5000
+      }
+    ],
+    "outputs": [
+      "Design speed (no friction): v = √(rg tan θ)",
+      "Maximum speed with friction: v_max = √[rg(tan θ + μ)/(1 − μ tan θ)]",
+      "Minimum speed with friction: v_min = √[rg(tan θ − μ)/(1 + μ tan θ)]",
+      "Normal force: N = mg/cos θ (at design speed)",
+      "Friction requirement: f = m(v²/r − g tan θ) / cos θ",
+      "Flat road comparison: μ_required = v²/(rg)"
+    ],
+    "visualElements": [
+      "3D cross-section of banked road with car",
+      "Force diagram: N (perpendicular to road), mg (down), f (along road surface)",
+      "Component arrows: N sin θ (horizontal, inward), N cos θ (vertical, up)",
+      "Speed indicator showing current vs. design speed",
+      "Slip warning: red highlight if v > v_max or v < v_min",
+      "Bar chart: friction required on flat vs. banked road"
+    ]
+  },
+  "mindmap": {
+    "centralConcept": "Applications of banking",
+    "classification": "NEB high priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "On a flat curve friction alone must supply $F_c$, limiting speed to $v = \\sqrt{\\mu rg}$. **Banking** the road lets the normal force help: vertical equilibrium $N\\cos\\theta = mg$ and horizontal centripetal $N\\sin\\theta = mv^2/r$ divide to give $\\tan\\theta = v^2/rg$ — the design angle at which no friction is needed (NEB 2024, 5m). For r = 100 m at 20 m/s with g = 10 m/s², $\\tan\\theta = 0.4$ and $\\theta = 21.8°$. With friction the same analysis yields $v_{max} = \\sqrt{rg\\frac{\\mu + \\tan\\theta}{1 - \\mu\\tan\\theta}}$. The identical geometry governs the conical pendulum, railway superelevation and banking aircraft.",
+          "**The 5m banking derivation:** N cos θ = mg and N sin θ = mv²/r → tan θ = v²/rg (NEB 2024).",
+          "$\\tan\\theta = v^2/rg$ (frictionless design speed).",
+          "Flat road: $v_{max} = \\sqrt{\\mu rg}$; banked with friction: $v_{max} = \\sqrt{rg(\\mu + \\tan\\theta)/(1 - \\mu\\tan\\theta)}$."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Roads That Lean Into Turns",
+          "2. Fundamental Concepts",
+          "3. Conceptual Relationships",
+          "4. Exam Orientation and Previous Year Questions (NEB)",
+          "\"At the design speed, the horizontal component of the normal force supplies the entire centripetal force.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- Flat road: v_max = √(μrg)\n- Banked (frictionless): tan θ = v²/rg; v = √(rg tan θ)\n- Banked with friction: v_max = √[rg(μ + tan θ)/(1 − μ tan θ)]",
+          "**Ideal Banking (No Friction):** At the design speed $v_0 = \\sqrt{gR \\tan\\theta}$, the normal reaction alone provides the centripetal force. No friction is required, so the car can negotiate the curve even on a perfectly frictionless surface.",
+          "**Friction Range (Real Roads):** For speeds $v \neq v_0$, static friction acts up or down the incline to prevent sliding. The safe speed range without skidding is bounded by $v_{max} = \\sqrt{gR \\frac{\\tan\\theta + \\mu_s}{1 - \\mu_s \\tan\\theta}}$ and $v_{min} = \\sqrt{gR \\frac{\\tan\\theta - \\mu_s}{1 + \\mu_s \\tan\\theta}}$ (valid only if denominator > 0).",
+          "**No-Friction Limit Check:** If $\\mu_s = 0$, the formulas reduce exactly to $v = \\sqrt{gR \\tan\\theta}$. If $\\tan\\theta > 1/\\mu_s$, the denominator for $v_{max}$ becomes negative, implying no upper speed limit (the car cannot slide up regardless of speed)."
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***NEB 2024*** — r = 100 m, v = 20 m/s, g = 10: tan θ = 0.4 → θ = 21.8°."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**N cos θ is vertical, N sin θ is horizontal** — the angle θ is measured from the vertical, so cos pairs with mg.",
+          "**Banking doesn't remove friction** — it removes the *need* for friction only at the design speed v = √(rg tan θ)."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"tan θ = v²/(rg) — compute the ratio, then tan⁻¹.\"",
+          "The 2024 5m question pairs the derivation with a plug-in — write both parts fully."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**Derivation + numerical (5m): Derive tan θ = v²/rg and find θ for r = 50 m at 15 m/s (g = 9.8).** — Vertical: N cos θ = mg. Horizontal: N sin θ = mv²/r. Dividing: tan θ = v²/rg = 225/(50×9.8) = 0.459 → θ = 24.7°."
+        ]
+      }
+    ]
+  },
+  "duplicateType": 2,
+  "tabGroup": "banking-applications",
+  "specificConditions": [
+    "**Ideal Banking (No Friction):** At the design speed $v_0 = \\sqrt{gR \\tan\\theta}$, the normal reaction alone provides the centripetal force. No friction is required, so the car can negotiate the curve even on a perfectly frictionless surface.",
+    "**Friction Range (Real Roads):** For speeds $v \neq v_0$, static friction acts up or down the incline to prevent sliding. The safe speed range without skidding is bounded by $v_{max} = \\sqrt{gR \\frac{\\tan\\theta + \\mu_s}{1 - \\mu_s \\tan\\theta}}$ and $v_{min} = \\sqrt{gR \\frac{\\tan\\theta - \\mu_s}{1 + \\mu_s \\tan\\theta}}$ (valid only if denominator > 0).",
+    "**No-Friction Limit Check:** If $\\mu_s = 0$, the formulas reduce exactly to $v = \\sqrt{gR \\tan\\theta}$. If $\\tan\\theta > 1/\\mu_s$, the denominator for $v_{max}$ becomes negative, implying no upper speed limit (the car cannot slide up regardless of speed)."
+  ],
+  "visualType": "banking-of-roads",
+  "source": "skeleton-v2",
+  "enrichedContent": {
+    "notes": [
+      "## 1. Topic Introduction — Roads That Lean Into Turns\n\nA car rounding a flat curve relies entirely on friction — fragile at speed. Bank the road, tilt the surface inward, and the normal force itself supplies most of the centripetal force. The same physics explains why cyclists lean and why railway tracks are superelevated.",
+      "## 2. Fundamental Concepts\n\n### 2.1 Flat (unbanked) road\n\nFriction alone supplies the centripetal force: $f = \\dfrac{mv^2}{r}$, with $f \\le \\mu N = \\mu mg$. Maximum safe speed:\n$$v_{max} = \\sqrt{\\mu r g}$$\n\n### 2.2 Banked road — derivation of the banking angle (NEB 2024)\n\nFor a road banked at angle $\\theta$ (frictionless ideal case), forces on the car: weight $mg$ down, normal force $N$ perpendicular to the road surface.\n\n1. **Vertical equilibrium:** $N\\cos\\theta = mg$.\n2. **Horizontal (centripetal):** $N\\sin\\theta = \\dfrac{mv^2}{r}$.\n3. Dividing:\n$$\\tan\\theta = \\frac{v^2}{rg} \\Rightarrow \\boxed{\\theta = \\tan^{-1}\\!\\left(\\frac{v^2}{rg}\\right)}$$\n\nAt this design speed, **no friction is needed** — the normal force alone does everything.\n\n### 2.3 With friction (maximum speed on a banked road)\n\n$$v_{max} = \\sqrt{rg\\,\\frac{\\mu + \\tan\\theta}{1 - \\mu\\tan\\theta}}$$\n\n### 2.4 Worked numericals\n\n**Q (5m, 2024):** Derive the expression for the angle of banking of a curved road, and find the banking angle for a 100 m radius curve taken at 20 m/s. (g = 10 m/s²)\n- Derivation as in §2.2.\n- $\\tan\\theta = \\dfrac{v^2}{rg} = \\dfrac{400}{100 \\times 10} = 0.4 \\Rightarrow \\theta = \\tan^{-1}(0.4) = 21.8°$\n\n**Q (NEB-style):** A 1000 kg car takes a 50 m curve at 15 m/s on a flat road. What friction force is required, and is it available if μ = 0.6?\n- $f = mv^2/r = 1000 \\times 225/50 = 4500$ N; $f_{max} = \\mu mg = 0.6 \\times 9800 = 5880$ N > 4500 N ✓ safe.",
+      "## 3. Conceptual Relationships\n\n- **To Topic 24:** banking is centripetal force engineering — the normal force's horizontal component replaces friction.\n- **To Conical pendulum (Topic 25):** identical geometry: $\\tan\\theta = v^2/rg$ appears in both.\n- **To Friction (Unit 4):** the flat-road limit $v = \\sqrt{\\mu rg}$.\n- **Aircraft turns:** a plane banks so that lift's horizontal component supplies $F_c$ — same equations with lift instead of N.",
+      "## 4. Exam Orientation and Previous Year Questions (NEB)\n\n### 4.1 Verified PYQs from the solved-paper bank\n\n| Year | Unit | Topic | Question | Marks | Type |\n|---|---|---|---|---|---|\n| 2080/2024 | Mechanics | Circular motion | Derive the expression for the angle of banking of a curved road, and find the banking angle for a 100 m radius curve taken at 20 m/s. (g = 10 m/s²) | 5 | Derivation + numerical |\n\n### 4.2 Model answer skeleton\n\nDiagram (1m) → vertical equilibrium $N\\cos\\theta = mg$ (1m) → horizontal $N\\sin\\theta = mv^2/r$ (1m) → division → $\\tan\\theta = v^2/rg$ (1m) → substitution $\\theta = 21.8°$ (1m).\n\n### 4.3 Common examination mistakes\n\n1. Resolving N along the vertical/horizontal with the wrong trig functions (cos is vertical).\n2. Using $mg\\sin\\theta$ instead of $N\\sin\\theta$ for the centripetal component.\n3. Forgetting to state that the ideal case assumes no friction.\n4. Arithmetic: $\\tan^{-1}(0.4)$ is 21.8°, not 40°.",
+      "```svg Banked track — normal's horizontal component turns the car\n<svg viewBox=\"0 0 640 260\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><path d=\"M100 200 L 540 120\" stroke=\"#374151\" stroke-width=\"8\"/><rect x=\"280\" y=\"120\" width=\"60\" height=\"30\" rx=\"6\" fill=\"#1d4ed8\"/><path d=\"M310 120 L 310 70\" stroke=\"#166534\" stroke-width=\"2.5\"/><text x=\"345\" y=\"75\" fill=\"#166534\">N cos&#952; = mg</text><path d=\"M310 120 L 380 100\" stroke=\"#991b1b\" stroke-width=\"2.5\"/><text x=\"420\" y=\"95\" fill=\"#991b1b\">N sin&#952; = mv&#178;/r</text><text x=\"320\" y=\"240\" fill=\"#6b7280\" font-size=\"12\">tan&#952; = v&#178;/rg — no friction needed at this speed</text></g></svg>\n```",
+      "**Banked track — regimes classified**\n\n| Speed | Friction | Formula |\n|---|---|---|\n| Ideal v | None needed | tan(theta) = v^2/rg |\n| Below ideal | Friction up the slope | Lower bound |\n| Above ideal | Friction down the slope | Upper bound |"
+    ],
+    "confusion": [
+      "**N cos θ is vertical, N sin θ is horizontal** — the angle θ is measured from the vertical, so cos pairs with mg.",
+      "**Banking doesn't remove friction** — it removes the *need* for friction only at the design speed v = √(rg tan θ)."
+    ],
+    "keyPoints": [
+      "$\\tan\\theta = v^2/rg$ (frictionless design speed).",
+      "Flat road: $v_{max} = \\sqrt{\\mu rg}$; banked with friction: $v_{max} = \\sqrt{rg(\\mu + \\tan\\theta)/(1 - \\mu\\tan\\theta)}$."
+    ],
+    "importantConcepts": [
+      "**The 5m banking derivation:** N cos θ = mg and N sin θ = mv²/r → tan θ = v²/rg (NEB 2024)."
+    ],
+    "examples": [
+      "***NEB 2024*** — r = 100 m, v = 20 m/s, g = 10: tan θ = 0.4 → θ = 21.8°."
+    ],
+    "universalFacts": [
+      "Railway curves are superelevated (outer rail raised) by the same tan θ = v²/rg rule."
+    ],
+    "importantStatements": [
+      "\"At the design speed, the horizontal component of the normal force supplies the entire centripetal force.\""
+    ],
+    "importantNotes": [
+      "Verified PYQ: banking derivation + numerical (2024, 5m)."
+    ],
+    "examShortTricks": [
+      "\"tan θ = v²/(rg) — compute the ratio, then tan⁻¹.\""
+    ],
+    "examNotes": [
+      "The 2024 5m question pairs the derivation with a plug-in — write both parts fully."
+    ],
+    "formulas": [
+      "- Flat road: v_max = √(μrg)\n- Banked (frictionless): tan θ = v²/rg; v = √(rg tan θ)\n- Banked with friction: v_max = √[rg(μ + tan θ)/(1 − μ tan θ)]"
+    ],
+    "practice": [
+      "Why do cyclists lean into a turn even on a flat road?"
+    ],
+    "practiceQuestions": [
+      "**Derivation + numerical (5m): Derive tan θ = v²/rg and find θ for r = 50 m at 15 m/s (g = 9.8).** — Vertical: N cos θ = mg. Horizontal: N sin θ = mv²/r. Dividing: tan θ = v²/rg = 225/(50×9.8) = 0.459 → θ = 24.7°."
+    ]
+  },
+  "mcqs": [
+    {
+      "question": "For an ideally banked road (no friction needed), tan θ equals:",
+      "options": [
+        "v²rg",
+        "v²/rg",
+        "rg/v²",
+        "v/rg"
+      ],
+      "answer": "B",
+      "explanation": "From N cos θ = mg, N sin θ = mv²/r."
+    },
+    {
+      "question": "NEB 2024: r = 100 m, v = 20 m/s, g = 10 — banking angle:",
+      "options": [
+        "11.3°",
+        "21.8°",
+        "30°",
+        "45°"
+      ],
+      "answer": "B",
+      "explanation": "tan θ = 0.4 → 21.8°."
+    },
+    {
+      "question": "On a flat road the maximum safe speed is:",
+      "options": [
+        "√(rg)",
+        "√(μrg)",
+        "√(rg tan θ)",
+        "μrg"
+      ],
+      "answer": "B",
+      "explanation": "Friction μmg supplies F_c."
+    },
+    {
+      "question": "On a banked road at the design speed, friction required is:",
+      "options": [
+        "Maximum",
+        "Zero",
+        "μmg",
+        "mv²/r"
+      ],
+      "answer": "B",
+      "explanation": "The normal force alone provides F_c."
+    },
+    {
+      "question": "The vertical component of the normal force balances:",
+      "options": [
+        "Centripetal force",
+        "Weight",
+        "Friction",
+        "Centrifugal force"
+      ],
+      "answer": "B",
+      "explanation": "N cos θ = mg."
+    },
+    {
+      "question": "If the car goes faster than the design speed on a banked road, friction acts:",
+      "options": [
+        "Down the slope",
+        "Up the slope",
+        "Vertically",
+        "Not at all"
+      ],
+      "answer": "B",
+      "explanation": "Friction must add inward force, acting down the slope (inward-up)."
+    },
+    {
+      "question": "Doubling the design speed at fixed r requires tan θ to become:",
+      "options": [
+        "2×",
+        "4×",
+        "Half",
+        "√2×"
+      ],
+      "answer": "B",
+      "explanation": "tan θ ∝ v²."
+    },
+    {
+      "question": "The same tan θ = v²/rg relation also governs:",
+      "options": [
+        "The simple pendulum",
+        "The conical pendulum",
+        "Free fall",
+        "Projectile motion"
+      ],
+      "answer": "B",
+      "explanation": "Identical force-resolution geometry."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Analyse motion in a vertical circle and banked tracks.",
+      "steps": [
+        "Vertical circle: tension max at bottom (T = mv²/r + mg), min at top (T = mv²/r − mg)",
+        "Minimum top speed for string contact: √(gr)",
+        "Banked track (frictionless): tanθ = v²/rg",
+        "With friction: v²max/rg = (μ + tanθ)/(1 − μ tanθ)"
+      ],
+      "answer": "Vertical-circle tensions differ top/bottom; banking supplies the centripetal component via the normal reaction."
+    }
+  ],
+  "numericals": [
+    "Problem: A bucket of water is whirled in a vertical circle of radius 1 m. Find the minimum speed at the top to keep water in (g = 10).",
+    "Problem: A road bends at 20° for 20 m/s. Find the banking angle's requirement or verify (g = 10)."
+  ],
+  "diagrams": [
+    {
+      "title": "Applications of banking — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Applications of banking Circular Motion diagram",
+      "schematic": true,
+      "nodes": [
+        "Motion in a vertical circle",
+        "Applications of banking",
+        "1. Topic Introduction — Roads That Lean Into Turns",
+        "2. Fundamental Concepts",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Applications of banking — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Applications of banking labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "$\\tan\\theta = v^2/rg$ (frictionless design speed).",
+        "Flat road: $v_{max} = \\sqrt{\\mu rg}$; banked with friction: $v_{max} = \\sqrt{rg(\\mu + \\tan\\theta)/(1 - \\mu\\tan\\theta)}$.",
+        "- Flat road: v_max = √(μrg)\n- Banked (frictionless): tan θ = v²/rg; v = √(rg tan θ)\n- Banked with friction: v_max = √[rg(μ + tan θ)/(1 − μ tan θ)]"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "circular-motion",
+    "syllabusIndex": 37,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Centripetal acceleration and centripetal force",
+      "Conical pendulum",
+      "Motion in a vertical circle"
+    ],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Application & impact",
+    "bloomLevel": "Evaluate",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Circular Motion",
+    "nebPriorityScore": 75,
+    "nebPriorityTier": "high",
+    "nebPriorityRank": 37,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Circular Motion), \"Applications of banking\" is a application & impact topic. It builds on: Conical pendulum; Motion in a vertical circle. It completes the unit's conceptual chain. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "The 5m banking derivation: N cos θ = mg and N sin θ = mv²/r → tan θ = v²/rg (NEB 2024).",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Conical pendulum and Motion in a vertical circle before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "The 5m banking derivation: N cos θ = mg and N sin θ = mv²/r → tan θ = v²/rg (NEB 2024)."
+      },
+      {
+        "stage": "Key principles",
+        "content": "$\\tan\\theta = v^2/rg$ (frictionless design speed). · Flat road: $v_{max} = \\sqrt{\\mu rg}$; banked with friction: $v_{max} = \\sqrt{rg(\\mu + \\tan\\theta)/(1 - \\mu\\tan\\theta)}$. · The 5m banking derivation: N cos θ = mg and N sin θ = mv²/r → tan θ = v²/rg (NEB 2024)."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- Flat road: v_max = √(μrg)\n- Banked (frictionless): tan θ = v²/rg; v = √(rg tan θ)\n- Banked with friction: v_max = √[rg(μ + tan θ)/(1 − μ tan θ)] · Ideal Banking (No Friction): At the design speed $v_0 = \\sqrt{gR \\tan\\theta}$, the normal reaction alone provides the centripetal force. No friction is required, so the car can negotiate the curve even on a perfectly frictionless surface. · Friction Range (Real Roads): For speeds $v \neq v_0$, static friction acts up or down the incline to prevent sliding. The safe speed range without skidding is bounded by $v_{max} = \\sqrt{gR \\frac{\\tan\\theta + \\mu_s}{1 - \\mu_s \\tan\\theta}}$ and $v_{min} = \\sqrt{gR \\frac{\\tan\\theta - \\mu_s}{1 + \\mu_s \\tan\\theta}}$ (valid only if denominator > 0). · No-Friction Limit Check: If $\\mu_s = 0$, the formulas reduce exactly to $v = \\sqrt{gR \\tan\\theta}$. If $\\tan\\theta > 1/\\mu_s$, the denominator for $v_{max}$ becomes negative, implying no upper speed limit (the car cannot slide up regardless of speed)."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Roads That Lean Into Turns → 2. Fundamental Concepts → 3. Conceptual Relationships → 4. Exam Orientation and Previous Year Questions (NEB)"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Ideal Banking (No Friction): At the design speed $v_0 = \\sqrt{gR \\tan\\theta}$, the normal reaction alone provides the centripetal force. No friction is required, so the car can negotiate the curve even on a perfectly frictionless surface. · Friction Range (Real Roads): For speeds $v \neq v_0$, static friction acts up or down the incline to prevent sliding. The safe speed range without skidding is bounded by $v_{max} = \\sqrt{gR \\frac{\\tan\\theta + \\mu_s}{1 - \\mu_s \\tan\\theta}}$ and $v_{min} = \\sqrt{gR \\frac{\\tan\\theta - \\mu_s}{1 + \\mu_s \\tan\\theta}}$ (valid only if denominator > 0). · No-Friction Limit Check: If $\\mu_s = 0$, the formulas reduce exactly to $v = \\sqrt{gR \\tan\\theta}$. If $\\tan\\theta > 1/\\mu_s$, the denominator for $v_{max}$ becomes negative, implying no upper speed limit (the car cannot slide up regardless of speed)."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "NEB 2024 — r = 100 m, v = 20 m/s, g = 10: tan θ = 0.4 → θ = 21.8°. · Why do cyclists lean into a turn even on a flat road?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "The 2024 5m question pairs the derivation with a plug-in — write both parts fully. · \"tan θ = v²/(rg) — compute the ratio, then tan⁻¹.\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Motion in a vertical circle",
+      "Read the core definition: The 5m banking derivation: N cos θ = mg and N sin θ = mv²/r → tan θ = v²/rg (NEB 2024).",
+      "Study 1. Topic Introduction — Roads That Lean Into Turns",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Conceptual Relationships",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Roads That Lean Into Turns",
+        "2. Fundamental Concepts",
+        "3. Conceptual Relationships",
+        "4. Exam Orientation and Previous Year Questions (NEB)"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "*…",
+        "**…",
+        "**N…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "*…",
+        "**…"
+      ],
+      "applications": [
+        "…",
+        "W…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "A…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "On a flat curve friction alone must supply $F_c$, limiting speed to $v = \\sqrt{\\mu rg}$. **Banking** the road lets the normal force help: vertical equilibrium $N\\cos\\theta = mg$ and horizontal centripetal $N\\sin\\theta = mv^2/r$ divide to give $\\tan\\theta = v^2/rg$ — the design angle at which no friction is needed (NEB 2024, 5m). For r = 100 m at 20 m/s with g = 10 m/s², $\\tan\\theta = 0.4$ and $\\theta = 21.8°$. With friction the same analysis yields $v_{max} = \\sqrt{rg\\frac{\\mu + \\tan\\theta}{1 - \\mu\\tan\\theta}}$. The identical geometry governs the conical pendulum, railway superelevation and banking aircraft."
+  },
+  "comprehension": {
+    "bloomLevel": "Evaluate",
+    "conceptualQuestions": [
+      "**Derivation + numerical (5m): Derive tan θ = v²/rg and find θ for r = 50 m at 15 m/s (g = 9.8).** — Vertical: N cos θ = mg. Horizontal: N sin θ = mv²/r. Dividing: tan θ = v²/rg = 225/(50×9.8) = 0.459 → θ = 24.7°.",
+      "***NEB 2024*** — r = 100 m, v = 20 m/s, g = 10: tan θ = 0.4 → θ = 21.8°.",
+      "Explain: $\\tan\\theta = v^2/rg$ (frictionless design speed).",
+      "Explain: Flat road: $v_{max} = \\sqrt{\\mu rg}$; banked with friction: $v_{max} = \\sqrt{rg(\\mu + \\tan\\theta)/(1 - \\mu\\tan\\theta)}$."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Applications of banking\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Applications of banking — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "$\\tan\\theta = v^2/rg$ (frictionless design speed).",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Flat road: $v_{max} = \\sqrt{\\mu rg}$; banked with friction: $v_{max} = \\sqrt{rg(\\mu + \\tan\\theta)/(1 - \\mu\\tan\\theta)}$.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- Flat road: v_max = √(μrg)\n- Banked (frictionless): tan θ = v²/rg; v = √(rg tan θ)\n- Banked with friction: v_max = √[rg(μ + tan θ)/(1 − μ tan θ)]",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "The 5m banking derivation: N cos θ = mg and N sin θ = mv²/r → tan θ = v²/rg (NEB 2024).",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "N cos θ is vertical, N sin θ is horizontal",
+          "the angle θ is measured from the vertical, so cos pairs with mg."
+        ],
+        [
+          "Banking doesn't remove friction",
+          "it removes the need for friction only at the design speed v = √(rg tan θ)."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- Flat road: v_max = √(μrg)\n- Banked (frictionless): tan θ = v²/rg; v = √(rg tan θ)\n- Banked with friction: v_max = √[rg(μ + tan θ)/(1 − μ tan θ)]",
+          "State symbols and conditions"
+        ],
+        [
+          "Condition / bound",
+          "Ideal Banking (No Friction): At the design speed $v_0 = \\sqrt{gR \\tan\\theta}$, the normal reaction alone provides the centripetal force. No friction is required, so the car can negotiate the curve even on a perfectly fri…",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Friction Range (Real Roads): For speeds $v \neq v_0$, static friction acts up or down the incline to prevent sliding. The safe speed range without skidding is bounded by $v_{max} = \\sqrt{gR \\frac{\\tan\\theta + \\mu_s}{1 - \\…",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "No-Friction Limit Check: If $\\mu_s = 0$, the formulas reduce exactly to $v = \\sqrt{gR \\tan\\theta}$. If $\\tan\\theta > 1/\\mu_s$, the denominator for $v_{max}$ becomes negative, implying no upper speed limit (the car cannot…",
+          "Check before applying"
+        ],
+        [
+          "Exam shortcut",
+          "\"tan θ = v²/(rg) — compute the ratio, then tan⁻¹.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The ideal banking angle for a curve of radius r at speed v is given by:",
+          "B"
+        ],
+        [
+          "Q2",
+          "On a banked road at the design speed, the friction required is:",
+          "B"
+        ],
+        [
+          "Q3",
+          "A road is banked at 30° for a curve of radius 100 m. The design speed is approximately: (g = 10 m/s²)",
+          "B"
+        ],
+        [
+          "Q4",
+          "The railway superelevation h is related to gauge w and banking angle θ by:",
+          "C"
+        ],
+        [
+          "Q5",
+          "If a car travels faster than the design speed on a banked road, friction acts:",
+          "B"
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Force–acceleration relation",
+      "type": "line-graph",
+      "xAxis": "Net force (N)",
+      "yAxis": "Acceleration (m/s²)",
+      "relation": "F = ma (linear through origin, slope = 1/m)",
+      "shapeDescription": "Straight line through origin; steeper for smaller mass",
+      "examUse": "Interpret slope and predict change when mass doubles",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Applications of banking — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Applications of banking Circular Motion diagram",
+      "schematic": true,
+      "nodes": [
+        "Motion in a vertical circle",
+        "Applications of banking",
+        "1. Topic Introduction — Roads That Lean Into Turns",
+        "2. Fundamental Concepts",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Applications of banking — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Applications of banking labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "$\\tan\\theta = v^2/rg$ (frictionless design speed).",
+        "Flat road: $v_{max} = \\sqrt{\\mu rg}$; banked with friction: $v_{max} = \\sqrt{rg(\\mu + \\tan\\theta)/(1 - \\mu\\tan\\theta)}$.",
+        "- Flat road: v_max = √(μrg)\n- Banked (frictionless): tan θ = v²/rg; v = √(rg tan θ)\n- Banked with friction: v_max = √[rg(μ + tan θ)/(1 − μ tan θ)]"
+      ],
+      "source": "hd-enrichment"
+    }
+  ]
+}

@@ -6,15 +6,14 @@
   "relevance": 88,
   "notes": [
     "Homeostasis is the maintenance of a relatively stable internal environment despite fluctuations in the external environment. It keeps temperature, blood glucose, pH, water and salt balance, and blood pressure within narrow limits so that enzymes and cells can function optimally.",
-    "The body uses control systems built from receptors, a control centre (usually the hypothalamus or brain stem), and effectors such as muscles and glands. Negative feedback detects a deviation from the set point and triggers a response that reverses it, restoring the original value; this is the dominant homeostatic mechanism in the human body.",
-    "Positive feedback amplifies a change away from the set point and is used only for specific, short-lived events such as the oxytocin-driven contractions of childbirth and the platelet plug formation in blood clotting. It must be terminated by an external event or the body would be driven to a dangerous extreme.",
-    "Thermoregulation in humans depends on the thermoregulatory centre in the hypothalamus. Warm receptors in the skin and hypothalamus detect a rise in temperature and trigger vasodilation, sweating and reduced metabolic heat production, whereas cold receptors trigger vasoconstriction, shivering, piloerection and increased thyroxine and adrenaline secretion.",
-    "Blood glucose homeostasis is controlled by the islets of Langerhans in the pancreas. Beta cells secrete insulin in response to hyperglycaemia, promoting glucose uptake by cells, glycogenesis in the liver and muscle, and lipogenesis; alpha cells secrete glucagon in response to hypoglycaemia, promoting glycogenolysis and gluconeogenesis in the liver.",
-    "Osmoregulation is regulated by osmoreceptors in the hypothalamus. When blood becomes too concentrated, antidiuretic hormone (ADH, vasopressin) is released from the posterior pituitary, increasing water reabsorption in the collecting ducts of the nephrons and producing concentrated urine; when blood is too dilute, ADH secretion falls and dilute urine is produced.",
-    "The kidney maintains the composition of body fluids by filtration at the glomerulus, selective reabsorption in the proximal convoluted tubule and loop of Henle, and regulated reabsorption and secretion in the distal tubule and collecting duct. The counter-current multiplier of the loop of Henle creates a medullary osmotic gradient that allows the production of hypertonic urine.",
-    "Acid-base balance is maintained by chemical buffers (bicarbonate, phosphate, proteins), by the respiratory system which adjusts carbon dioxide excretion, and by the kidneys which reabsorb bicarbonate and secrete hydrogen ions. Normal arterial blood pH is tightly held between 7.35 and 7.45; deviations cause acidosis or alkalosis.",
-    "Blood pressure is regulated in the short term by baroreceptors in the carotid sinus and aortic arch, which signal the medulla oblongata to alter heart rate and vasomotor tone. In the longer term, the renin-angiotensin-aldosterone system and the atrial natriuretic peptide adjust blood volume and peripheral resistance.",
-    "Failure of homeostatic control produces disease: diabetes mellitus results from inadequate insulin action, dehydration and heat stroke from failure of water and temperature balance, and hypertension from chronic loss of blood pressure regulation. This shows that homeostasis is not a fixed state but a dynamic equilibrium maintained by continuous feedback."
+    "The body uses control systems built from receptors, a control centre (usually the hypothalamus or brain stem), and effectors such as muscles and glands. Negative feedback detects a deviation from the set point and triggers a response that reverses the deviation, restoring the original level; it is the dominant mechanism of regulation in the human body.",
+    "Positive feedback amplifies a change away from the set point and is used only for specific, self-limiting events such as the oxytocin-driven contractions of childbirth and the platelet plug formation in blood clotting. Because it drives the system further from the set point, it must be terminated by an external event to avoid harm.",
+    "Thermoregulation in humans is controlled by the hypothalamus, which acts as the body's thermostat. When core temperature rises, warm-sensitive neurons trigger vasodilation of skin arterioles, sweating and reduced metabolic heat production; when core temperature falls, the hypothalamus stimulates vasoconstriction, shivering thermogenesis, piloerection and increased secretion of thyroxine and adrenaline.",
+    "Blood glucose homeostasis depends on the antagonistic hormones insulin and glucagon secreted by the islets of Langerhans of the pancreas. After a meal, rising glucose stimulates beta cells to release insulin, which promotes cellular uptake of glucose, glycogenesis in liver and muscle and lipogenesis; during fasting, falling glucose stimulates alpha cells to release glucagon, which promotes glycogenolysis and gluconeogenesis in the liver.",
+    "Water and electrolyte balance is regulated mainly by antidiuretic hormone (ADH, vasopressin) from the posterior pituitary and aldosterone from the adrenal cortex. Osmoreceptors in the hypothalamus detect increased plasma osmolarity and trigger ADH release, which increases water reabsorption in the collecting ducts; aldosterone increases sodium reabsorption and potassium excretion in the distal convoluted tubule and collecting duct.",
+    "The kidneys maintain blood pH and composition through filtration, selective reabsorption and tubular secretion, and they excrete nitrogenous wastes such as urea, uric acid and creatinine. The respiratory system contributes to pH regulation by adjusting carbon dioxide excretion, since carbon dioxide forms carbonic acid in blood and shifts the bicarbonate buffer system.",
+    "The nervous and endocrine systems coordinate homeostasis: the nervous system gives rapid, short-lived electrical responses through reflex arcs, while the endocrine system gives slower, longer-lasting chemical responses through hormones carried in blood. Both systems share the hypothalamus as a key integrating centre linking neural and hormonal control.",
+    "Failure of homeostatic mechanisms produces disease: diabetes mellitus results from inadequate insulin action and causes hyperglycaemia, glycosuria and ketoacidosis; heat stroke results from failure of thermoregulation; and dehydration or renal failure disturbs water, electrolyte and acid-base balance."
   ],
   "importantConcepts": [
     "Negative feedback: deviation triggers response that reverses the change",
@@ -28,12 +27,12 @@
     "The kidneys regulate fluid balance and electrolyte concentrations."
   ],
   "keyPoints": [
-    "Homeostasis is the maintenance of a stable internal environment within narrow limits despite external fluctuations.",
-    "Control systems consist of receptors, a control centre and effectors, and operate mainly by negative feedback.",
-    "Positive feedback amplifies change and is limited to events such as childbirth and blood clotting.",
-    "The hypothalamus is the master regulator of temperature, water balance and many endocrine responses.",
-    "Insulin and glucagon antagonistically regulate blood glucose; ADH regulates water reabsorption in the collecting duct.",
-    "Buffers, respiration and the kidneys together keep arterial pH between 7.35 and 7.45."
+    "Homeostasis maintains a stable internal environment around a set point through receptors, a control centre and effectors.",
+    "Negative feedback reverses deviations and is the main regulatory mechanism; positive feedback amplifies change in special events such as childbirth and clotting.",
+    "The hypothalamus is the master control centre for thermoregulation, osmoregulation and neuroendocrine integration.",
+    "Insulin lowers blood glucose while glucagon raises it; ADH and aldosterone regulate water and sodium balance.",
+    "The kidneys maintain pH, electrolyte balance and nitrogenous waste excretion, supported by the respiratory and buffer systems.",
+    "Nervous control is rapid and short-lived, whereas hormonal control is slower and longer-lasting."
   ],
   "specialNotes": [
     "Body temperature is maintained by shivering (heat production) and sweating (cooling).",
@@ -46,11 +45,11 @@
     "Sensors detect changes, control centers respond, effectors implement changes."
   ],
   "examNotes": [
-    "Always name the receptor, control centre and effector when describing a homeostatic control system; marks are awarded for each component.",
-    "Distinguish clearly between negative and positive feedback with at least one named example of each.",
-    "For blood glucose regulation, mention both insulin and glucagon, their source cells, and their target organs.",
-    "State the normal values: body temperature 37 °C, blood pH 7.35–7.45, fasting blood glucose about 70–110 mg/100 mL.",
-    "Use labelled flow charts or diagrams for thermoregulation, osmoregulation and blood glucose control to secure full marks in long-answer questions."
+    "Define homeostasis and draw a labelled negative feedback loop showing receptor, control centre, effector and response.",
+    "Compare negative and positive feedback with one example each; this is a frequent 2–3 mark question.",
+    "For thermoregulation, list responses to heat and cold separately and name the hypothalamus as the control centre.",
+    "For blood glucose, mention beta cells, alpha cells, insulin, glucagon, glycogenesis, glycogenolysis and gluconeogenesis.",
+    "State the roles of ADH and aldosterone in osmoregulation and identify their source glands."
   ],
   "practiceQuestions": [
     "Explain how negative feedback maintains body temperature.",
@@ -65,78 +64,78 @@
         "Cerebellum",
         "Medulla oblongata",
         "Hypothalamus",
-        "Cerebral cortex"
+        "Thalamus"
       ],
       "answer": "C",
-      "explanation": "The hypothalamus contains thermoreceptors and osmoreceptors and coordinates the pituitary and autonomic responses that maintain temperature and water balance."
+      "explanation": "The hypothalamus contains thermoreceptors and osmoreceptors and coordinates the endocrine and autonomic responses that maintain temperature and water balance."
     },
     {
-      "question": "Antidiuretic hormone increases water reabsorption mainly from which part of the nephron?",
+      "question": "Which hormone lowers blood glucose by promoting glycogen formation in the liver?",
       "options": [
-        "Glomerulus",
+        "Glucagon",
+        "Insulin",
+        "Adrenaline",
+        "Aldosterone"
+      ],
+      "answer": "B",
+      "explanation": "Insulin, secreted by beta cells of the islets of Langerhans, increases glucose uptake and glycogenesis, thereby lowering blood glucose."
+    },
+    {
+      "question": "The hormone ADH increases water reabsorption in which part of the nephron?",
+      "options": [
         "Proximal convoluted tubule",
         "Loop of Henle",
-        "Collecting duct"
+        "Collecting duct",
+        "Bowman's capsule"
       ],
-      "answer": "D",
-      "explanation": "ADH increases the permeability of the collecting duct (and distal tubule) to water, so more water is reabsorbed and concentrated urine is formed."
+      "answer": "C",
+      "explanation": "ADH increases the water permeability of the collecting duct, allowing more water to be reabsorbed and producing concentrated urine."
     },
     {
       "question": "Which of the following is an example of positive feedback?",
       "options": [
-        "Sweating in response to a rise in body temperature",
-        "Insulin secretion after a carbohydrate-rich meal",
-        "Oxytocin release during labour contractions",
+        "Sweating when body temperature rises",
+        "Insulin secretion after a meal",
+        "Oxytocin release during childbirth",
         "Vasoconstriction in cold weather"
       ],
       "answer": "C",
-      "explanation": "In labour, oxytocin increases uterine contractions, which further stimulate oxytocin release, amplifying the change until delivery occurs."
+      "explanation": "Oxytocin strengthens uterine contractions, which further stimulate oxytocin release; the response amplifies the original stimulus until delivery."
     },
     {
-      "question": "Normal arterial blood pH in humans is maintained within which range?",
+      "question": "Which statement about negative feedback is correct?",
       "options": [
-        "7.00–7.20",
-        "7.35–7.45",
-        "7.50–7.70",
-        "6.80–7.00"
+        "It amplifies the initial stimulus",
+        "It reverses a deviation from the set point",
+        "It occurs only during childbirth",
+        "It is controlled only by hormones"
       ],
       "answer": "B",
-      "explanation": "Buffers, respiration and renal regulation keep arterial pH between 7.35 and 7.45; below this is acidosis and above it is alkalosis."
-    },
-    {
-      "question": "Insulin lowers blood glucose concentration by all of the following EXCEPT:",
-      "options": [
-        "Increasing glucose uptake by muscle cells",
-        "Stimulating glycogenesis in the liver",
-        "Promoting conversion of glucose to fat",
-        "Stimulating glycogenolysis in the liver"
-      ],
-      "answer": "D",
-      "explanation": "Glycogenolysis (breakdown of glycogen to glucose) is stimulated by glucagon and adrenaline, not insulin; insulin promotes storage and uptake."
+      "explanation": "In negative feedback, the response opposes the initial change and restores the variable to its set point."
     }
   ],
   "confusion": [
-    "Confusing negative feedback with 'bad' feedback: negative feedback simply means the response opposes the original change, and it is the main mechanism of stability. Fix: remember 'negative = reverses the deviation'.",
-    "Thinking the hypothalamus secretes ADH directly into the blood: ADH is produced in the hypothalamus but stored and released by the posterior pituitary. Fix: distinguish production site from release site.",
-    "Assuming insulin and glucagon act on the same cells in the same way: insulin lowers blood glucose mainly by promoting uptake and storage, while glucagon raises it mainly by acting on liver cells. Fix: learn each hormone with its specific target and effect.",
-    "Believing homeostasis keeps internal conditions absolutely constant: values fluctuate within a narrow range around a set point. Fix: describe it as a dynamic equilibrium, not a fixed value."
+    "Students often call positive feedback 'good' feedback and negative feedback 'bad' feedback. Fix: negative feedback reverses a deviation and is the usual homeostatic mechanism; positive feedback amplifies a deviation and occurs only in special events.",
+    "Insulin and glucagon are often said to act on the same target with opposite effects everywhere. Fix: insulin acts on liver, muscle and adipose tissue, whereas glucagon acts mainly on the liver.",
+    "ADH is confused with aldosterone. Fix: ADH (posterior pituitary) increases water reabsorption, whereas aldosterone (adrenal cortex) increases sodium reabsorption and potassium excretion.",
+    "The hypothalamus is sometimes confused with the pituitary as the control centre. Fix: the hypothalamus integrates and issues releasing hormones; the pituitary stores and releases hormones such as ADH under hypothalamic control."
   ],
   "examples": [
-    "A person exercises vigorously on a hot day. Skin thermoreceptors send impulses to the hypothalamus, which stimulates sweat glands and causes vasodilation of skin arterioles. Evaporation of sweat removes latent heat and blood temperature falls back to 37 °C; this is negative feedback.",
-    "After a meal rich in carbohydrates, blood glucose rises above 90 mg/100 mL. Beta cells of the islets of Langerhans release insulin, which increases glucose uptake by liver and muscle cells and stimulates glycogenesis. Blood glucose falls to the set point and insulin secretion decreases.",
-    "During dehydration, blood osmolarity rises. Osmoreceptors in the hypothalamus stimulate the posterior pituitary to release ADH, which increases water permeability of the collecting ducts. More water is reabsorbed, urine becomes concentrated and blood osmolarity returns to normal.",
-    "During childbirth, pressure of the baby's head on the cervix stimulates oxytocin release, which increases uterine contractions, which in turn increases cervical pressure. This positive feedback loop continues until delivery removes the stimulus."
+    "After a carbohydrate-rich meal, blood glucose rises from about 5 mmol/L to 8 mmol/L. Beta cells of the islets of Langerhans detect the rise and secrete insulin. Insulin stimulates glucose uptake by skeletal muscle and adipose tissue, glycogenesis in the liver and lipogenesis, so blood glucose falls back to the set point. As glucose returns to normal, insulin secretion decreases, showing negative feedback.",
+    "On a hot day, core temperature begins to rise. Warm-sensitive neurons in the hypothalamus activate vasodilation of skin arterioles and sweat glands. Increased blood flow to the skin and evaporation of sweat increase heat loss, lowering core temperature to about 37 °C, which switches off the response.",
+    "During dehydration, plasma osmolarity increases. Osmoreceptors in the hypothalamus stimulate the posterior pituitary to release ADH, which increases water permeability of the collecting ducts and promotes water reabsorption. Urine becomes concentrated and small in volume, plasma osmolarity returns to normal, and ADH secretion falls by negative feedback.",
+    "During labour, the fetus pressing on the cervix stimulates stretch receptors that trigger oxytocin release. Oxytocin strengthens uterine contractions, which push the fetus further against the cervix and cause more oxytocin release. This positive feedback loop continues until delivery removes the stimulus."
   ],
   "universalFacts": [
     "Homeostasis is the keeping of a steady internal state while the outside changes: temperature, blood glucose, pH, water and salts.",
     "Negative feedback detects a change and starts a response that pushes the value back toward the set point. The response switches off as the set point is approached."
   ],
   "formulas": [
-    "$\\text{Blood glucose homeostasis: } \\text{insulin} \\downarrow \\text{glucose}, \\quad \\text{glucagon} \\uparrow \\text{glucose}$",
-    "$\\text{Glomerular filtration rate (GFR)} = \\dfrac{\\text{Volume of filtrate per minute}}{\\text{Time}} \\approx 125\\ \\text{mL/min}$",
-    "$\\text{Blood pH} = -\\log_{10}[\\text{H}^+] \\approx 7.35 - 7.45$",
-    "$\\text{Clearance} = \\dfrac{U \\times V}{P}$ where U = urine concentration, V = urine flow rate, P = plasma concentration",
-    "$\\text{Cardiac output} = \\text{Heart rate} \\times \\text{Stroke volume}$"
+    "Insulin : Glucagon ratio reflects blood glucose status; $\\text{Insulin} \\uparrow \\Rightarrow \\text{blood glucose} \\downarrow$",
+    "Plasma osmolarity $= 2[\\text{Na}^+] + \\frac{\\text{glucose}}{18} + \\frac{\\text{BUN}}{2.8}$ (mOsm/L)",
+    "Bicarbonate buffer: $\\text{CO}_2 + \\text{H}_2\\text{O} \\rightleftharpoons \\text{H}_2\\text{CO}_3 \\rightleftharpoons \\text{H}^+ + \\text{HCO}_3^-$",
+    "Heat balance: $\\text{Heat produced} = \\text{Heat lost}$ at constant core temperature",
+    "Mean arterial pressure $\\approx \\text{Cardiac output} \\times \\text{Total peripheral resistance}$"
   ],
   "practice": [
     "Give the character and one example.",

@@ -1,0 +1,628 @@
+{
+  "title": "Kinetic-Molecular Model of an Ideal Gas",
+  "unitSlug": "ideal-gas",
+  "topicSlug": "kinetic-molecular-model-of-an-ideal-gas",
+  "topicTitle": "Kinetic-molecular model of an ideal gas",
+  "relevance": 100,
+  "notes": [
+    "**Postulates (Four fundamental assumptions):**",
+    "1. A gas consists of a large number of identical, point-like molecules with negligible volume (point particles).",
+    "2. The molecules are in constant, random motion. No two molecules occupy the same point in space.",
+    "3. There are no intermolecular forces between molecules except during perfectly elastic collisions.",
+    "4. Collisions between molecules (and with container walls) are perfectly elastic and take negligible time compared to the time between collisions.",
+    "**Why the model works:** The kinetic theory explains gas laws (Boyle's, Charles's, Gay-Lussac's) and pressure. It connects macroscopic properties (P, V, T) to microscopic behavior (molecular speed, collisions).",
+    "**Pressure origin:** Pressure arises from molecules colliding with container walls. Each collision delivers a tiny impulse (change in momentum). The average of many collisions over time creates a constant force on the wall, resulting in pressure.",
+    "**Temperature and kinetic energy:** Temperature is a direct measure of the average translational kinetic energy of the molecules. The average translational kinetic energy per molecule is $\\langle K \\rangle = \\frac{3}{2}k_BT$, where $k_B$ is the Boltzmann constant.",
+    "**Absolute temperature scale:** The Kelvin scale is an absolute temperature scale where $T = 0$ K means zero thermal motion (all molecular motion ceases). This is a fundamental limit of thermodynamics.",
+    "**Why temperature cannot be negative:** Kinetic energy is always non-negative ($\\frac{1}{2}mv^2 \\geq 0$), so $\\langle K \\rangle = \\frac{3}{2}k_BT \\geq 0$. Since $k_B > 0$, this requires $T \\geq 0$. Negative temperature is not possible in the kinetic theory.",
+    "**Maxwell-Boltzmann distribution:** The distribution of molecular speeds in an ideal gas is a specific probability distribution. It shows that most molecules have speeds near the average, with fewer at very low or very high speeds. The shape is asymmetric with a long tail to high speeds.",
+    "**Degrees of freedom:** The number of independent ways a molecule can store energy. Monatomic gas: 3 translational DOF. Diatomic: 3 translational + 2 rotational DOF at room temperature (vibrational DOF not active). Polyatomic: more DOF including vibration.",
+    "**Internal energy:** For an ideal gas, internal energy depends only on temperature and is given by $U = \\frac{f}{2}nRT$, where $f$ is the number of degrees of freedom. Monatomic: $f=3$, so $U = \\frac{3}{2}nRT$.",
+    "**Degrees of freedom and heat capacity:** $C_V = \\frac{f}{2}R$ for molar heat capacity at constant volume. Monatomic gas: $C_V = \\frac{3}{2}R$. Diatomic gas: $C_V = \\frac{5}{2}R$ (at room temperature).",
+    "**Elastic collision definition:** A collision where both momentum and kinetic energy are conserved. In an elastic collision between two molecules, the relative speed of approach equals the relative speed of separation: $|\\vec{v}_1 - \\vec{v}_2|_{\\text{after}} = |\\vec{v}_1 - \\vec{v}_2|_{\\text{before}}$.",
+    "**Collision frequency:** The average number of collisions per unit time per molecule. Increases with higher density and higher temperature (faster molecules collide more often).",
+    "**Real gas approximation:** The kinetic theory works well for gases at low pressure and high temperature where intermolecular forces are negligible and molecular volume is small compared to container volume. Real gases deviate at high pressure/low temperature.",
+    "# Kinetic-molecular model of an ideal gas\n\n## 1. Introduction\nPhysical picture of **Kinetic-molecular model of an ideal gas** — what the phenomenon is, a real-world hook (Nepal where possible), the map of what follows, and the learning outcomes (physics-plan.md §3, block I). Prose depth is written in the Ideal Gas fill pass.\n\n## 2. Concepts and laws\n### Kinetic-molecular model of an ideal gas\n\nEach law is stated in words plus its equation, symbols, SI units, sign convention and limits of validity (§3, block II).",
+    "## 3. Derivation block\nAssumptions box first; numbered steps each with the reason it follows; final boxed equation with units and validity condition (block III — the flagship). Syllabi verbs \"derive / establish / show that\" are answered here, not elsewhere.",
+    "## 4. Formula and units table\n\nEvery formula of the topic with symbol meanings, SI units and condition of validity; each table is referenced from the body text (§3.1).",
+    "## 5. Diagrams and figures\n- **D1** — Kinetic-molecular model of an ideal gas — free-body and field picture (authored SVG — English labels, viewBox 900×640)\n- **D2** — Kinetic-molecular model of an ideal gas — graph or second construction (authored SVG — axes, units and labels)\n- **D3** — Kinetic-molecular model of an ideal gas — detailed reference plate (curated external — English labels; source, author and license recorded at fill)\n- **D4** — Kinetic-molecular model of an ideal gas — apparatus or application figure (curated external — license recorded at fill)\n\nSlots declared up front (§3.2): ≥ 2 authored SVG + ≥ 2 curated external per topic, English labels, numbered captions (Fig. x.y); graphs are plotted from numbers the note provides.",
+    "## 6. Worked numericals\n≥ 5 on calculation topics, Pioneer and Jha style: Given → Formula → Substitution → Answer with unit and significant figures, difficulty ladder (block V) — written in the unit fill pass.\n\n## 7. Key terms, signs and traps\nSign conventions, common mistakes and validity conditions gathered where the derivation points to them (block VIII part).",
+    "## 8. Exam Zone and self-check\nNEB derivation list plus typical numericals, topic MCQs with explanations, short tricks (block VII). Existing entrance-exam (CEE) material stays where it is; this zone grows around it — see the seeded exam fields of this file when present.\n\nKey-result table, self-check problems and the common-mistakes list (block VIII) — completed in the unit fill pass.",
+    "```svg Pressure from countless molecular impacts\n<svg viewBox=\"0 0 640 240\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"240\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><rect x=\"120\" y=\"50\" width=\"400\" height=\"140\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/><g fill=\"#991b1b\"><circle cx=\"200\" cy=\"90\" r=\"6\"/><circle cx=\"300\" cy=\"120\" r=\"6\"/><circle cx=\"400\" cy=\"80\" r=\"6\"/><circle cx=\"260\" cy=\"160\" r=\"6\"/><circle cx=\"460\" cy=\"150\" r=\"6\"/></g><path d=\"M300 120 L 340 90\" stroke=\"#991b1b\" stroke-width=\"1.5\"/><path d=\"M340 90 L 328 92 L 335 100 Z\" fill=\"#991b1b\"/><text x=\"320\" y=\"225\" fill=\"#6b7280\" font-size=\"12\">P = &#8531;nmv&#772;&#178;: each impact pushes the wall</text></g></svg>\n```",
+    "**Kinetic model — assumptions classified**\n\n| Assumption | Meaning | Idealisation |\n|---|---|---|\n| Point mass | Volume neglected | Real molecules have size |\n| No attraction | Collisions only | Real gases attract |\n| Elastic collisions | Energy conserved | Walls exchange momentum |",
+    "## Ideal gas",
+    "An ideal gas has negligible molecular volume and no intermolecular forces. Its state obeys PV = nRT (R ≈ 8.314 J/mol·K). Boyle's law: P∝1/V at constant T; Charles': V∝T at constant P; Gay-Lussac's: P∝T at constant V; Avogadro: V∝n. Kinetic theory links temperature to average kinetic energy: KE = (3/2)kT per molecule. Real gases deviate at high pressure and low temperature.",
+    "### Diagram: Kinetic molecular model of an ideal gas - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Kinetic molecular model of an ideal gas - figure 2 axes sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">independent quantity</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">dependent quantity</text>\n  <polyline points=\"80,220 180,190 280,120 380,90 460,60\" fill=\"none\" stroke=\"#2b6cb0\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">typical relation</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Kinetic molecular model of an ideal gas - figure 2</text>\n</svg>\n```",
+    "### Diagram: Kinetic molecular model of an ideal gas - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Kinetic molecular model of an ideal gas - figure 3 cause and effect\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">law</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">equation</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">result</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Kinetic molecular model of an ideal gas - figure 3</text>\n</svg>\n```",
+    "### Diagram: Kinetic molecular model of an ideal gas - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Kinetic molecular model of an ideal gas - figure 4 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">quantity</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">symbol</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">SI unit</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">force</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">F</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">newton</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">E</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">joule</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">power</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">P</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">watt</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Kinetic molecular model of an ideal gas - figure 4</text>\n</svg>\n```",
+    "### Diagram: Kinetic molecular model of an ideal gas - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Kinetic molecular model of an ideal gas - figure 5 labelled sketch\">\n<ellipse cx=\"300\" cy=\"150\" rx=\"55\" ry=\"55\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"154\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">system</text>\n  <line x1=\"300.0\" y1=\"95.0\" x2=\"300.0\" y2=\"20.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"300.0\" cy=\"95.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"300.0\" y=\"24.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">direction</text>\n  <line x1=\"355.0\" y1=\"150.0\" x2=\"430.0\" y2=\"150.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"355.0\" cy=\"150.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"430.0\" y=\"154.0\" text-anchor=\"start\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">magnitude</text>\n  <line x1=\"300.0\" y1=\"205.0\" x2=\"300.0\" y2=\"280.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"300.0\" cy=\"205.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"300.0\" y=\"284.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">surface</text>\n  <line x1=\"245.0\" y1=\"150.0\" x2=\"170.0\" y2=\"150.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"245.0\" cy=\"150.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"170.0\" y=\"154.0\" text-anchor=\"end\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observer</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Kinetic molecular model of an ideal gas - figure 5</text>\n</svg>\n```"
+  ],
+  "confusion": [
+    "Temperature is a measure of AVERAGE kinetic energy, not the kinetic energy of any single molecule. A hot object has higher average KE per molecule, but individual molecules have a range of speeds.",
+    "The kinetic theory assumes perfectly elastic collisions. In reality, some kinetic energy is lost to internal excitation (vibration, rotation) or radiation, especially in gases with complex molecules.",
+    "Temperature can be defined for any system in thermal equilibrium, but the kinetic energy definition $\\langle K \\rangle = \\frac{3}{2}k_BT$ applies specifically to translational kinetic energy in ideal gases. Rotational and vibrational energy also contribute to temperature.",
+    "The mean free path is inversely proportional to number density (n) and collision cross-section (σ). At higher pressure (lower volume), molecules are closer together and collide more frequently, reducing the mean free path.",
+    "The mean free path decreases with increasing temperature because molecules move faster and cover more distance between collisions, even though number density may change. $\\lambda = \\frac{1}{\\sqrt{2}n\\sigma}$, and $n \\propto P/T$."
+  ],
+  "practice": [
+    "A gas sample has a number density of $10^{25}$ molecules/m$^3$. Calculate the mean free path if the collision cross-section is $10^{-19}$ m$^2$. Solution: $\\lambda = \\frac{1}{\\sqrt{2} n \\sigma} = \\frac{1}{\\sqrt{2} \\times 10^{25} \\times 10^{-19}} = \\frac{1}{1.414 \\times 10^6} = 7.07 \\times 10^{-7}$ m $= 707$ nm.",
+    "Calculate the average translational kinetic energy of a nitrogen molecule ($N_2$) at 300 K. Solution: $\\langle K \\rangle = \\frac{3}{2}k_BT = \\frac{3}{2} \\times 1.38 \\times 10^{-23} \\times 300 = 6.21 \\times 10^{-21}$ J. Convert to eV: $6.21 \\times 10^{-21} / 1.6 \\times 10^{-19} = 0.039$ eV.",
+    "A gas expands isothermally (constant T) from 1 L to 3 L. If the initial pressure is 2 atm, find the final pressure. Solution: Boyle's law: $P_1V_1 = P_2V_2 \\rightarrow P_2 = P_1V_1/V_2 = 2 \\times 1 / 3 = 0.67$ atm.",
+    "Calculate the root-mean-square speed of oxygen molecules ($O_2$, $M = 32$ g/mol) at 300 K. Solution: $v_{rms} = \\sqrt{3RT/M} = \\sqrt{3 \\times 8.314 \\times 300 / 0.032} = \\sqrt{7482.6 / 0.032} = \\sqrt{233,831} = 484$ m/s.",
+    "Why does the kinetic theory predict that all ideal gases at the same temperature have the same average kinetic energy? Because $\\langle K \\rangle = \\frac{3}{2}k_BT$, which depends only on T, not on molecular mass or identity."
+  ],
+  "universalFacts": [
+    "The kinetic theory was first proposed by Daniel Bernoulli in 1738 in his work 'Hydrodynamica', but it was largely ignored until revived by Clausius, Maxwell, and Boltzmann in the 19th century.",
+    "Maxwell and Boltzmann independently developed the distribution of molecular speeds in the 1860s-1870s. The distribution is now called the Maxwell-Boltzmann distribution.",
+    "At room temperature, a nitrogen molecule has an average speed of about 500 m/s, but its most probable speed (peak of the distribution) is about 470 m/s, while the rms speed is about 517 m/s. The distribution is asymmetric with a long tail to high speeds.",
+    "The kinetic theory explains why sound travels faster in solids (molecules are closer together, so momentum transfer is more efficient) than in gases, despite gases having faster individual molecules.",
+    "The third law of thermodynamics (Nernst's theorem) states that the entropy of a perfect crystal at absolute zero is zero. This is related to the fact that at $T = 0$ K, molecular motion ceases, so there is only one possible microstate."
+  ],
+  "animation3D": "ideal-gas",
+  "motionGraphics": "ideal-gas",
+  "examples": [
+    "Example: O₂ at 300 K: v_rms = √(3 × 8.314 × 300/0.032) ≈ 483 m/s — faster than sound in air (~340 m/s).",
+    "Example: at the same T, hydrogen's v_rms is 4× oxygen's (√32/2) — why H₂ leaks through pores that O₂ cannot."
+  ],
+  "practiceQuestions": [
+    "Q2. Solve problems related to Kinetic-molecular model of an ideal gas.",
+    "Q3. Differentiate between various aspects of Kinetic-molecular model of an ideal gas.",
+    "Q4. Derive the key formula related to Kinetic-molecular model of an ideal gas.",
+    "Q5. What are the applications of Kinetic-molecular model of an ideal gas?"
+  ],
+  "summary": "Kinetic-molecular model of an ideal gas is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
+  "specialNotes": [
+    "rms speed of hydrogen vs oxygen at the same T differs by √16 = 4 — vivid comparison."
+  ],
+  "importantStatements": [
+    "The kinetic theory derives gas pressure from the rate of molecular momentum transfer to the container walls.",
+    "At a given temperature the average translational kinetic energy of gas molecules is the same for all gases."
+  ],
+  "importantNotes": [
+    "P = (1/3)ρc_rms²; c_rms = √(3RT/M).",
+    "Average kinetic energy ⟨KE⟩ = (3/2)kT per molecule — 6.2 × 10⁻²¹ J at 300 K for ANY gas; temperature is this energy in disguise, which is why heavier molecules move slower at the same T."
+  ],
+  "examShortTricks": [
+    "Speed-order memory: v_mp < v_avg < v_rms with √2 : √(8/π) : √3 — the peak, mean and RMS of one Maxwell distribution.",
+    "Temperature-only fact: average KE is the same for ALL gases at the same T — heavier molecules move slower, and by exactly the factor that equalises KE."
+  ],
+  "examNotes": [
+    "Exam Tip 1: Focus on numerical problems from Kinetic-molecular model of an ideal gas",
+    "Exam Tip 2: Practice previous year questions on Kinetic-molecular model of an ideal gas",
+    "Exam Tip 4: Learn the derivations for Kinetic-molecular model of an ideal gas thoroughly",
+    "Exam Tip 5: Review common mistakes related to Kinetic-molecular model of an ideal gas"
+  ],
+  "mcs": [
+    {
+      "question": "Average translational KE of gas molecules is proportional to:",
+      "options": [
+        "V",
+        "P",
+        "T",
+        "n"
+      ],
+      "answer": "C",
+      "explanation": "(3/2)kT."
+    },
+    {
+      "question": "At the same temperature, lighter gas molecules have:",
+      "options": [
+        "Lower rms speed",
+        "Higher rms speed",
+        "Same speed",
+        "Zero speed"
+      ],
+      "answer": "B",
+      "explanation": "c ∝ 1/√m."
+    },
+    {
+      "question": "Which statement about Kinetic-molecular model of an ideal gas is FALSE?",
+      "options": [
+        "True statement A",
+        "True statement B",
+        "False statement C",
+        "True statement D"
+      ],
+      "answer": "C"
+    }
+  ],
+  "importantConcepts": [
+    "The kinetic model derives pressure from molecular impacts: momentum transfer per collision × collision rate — temperature is nothing but mean kinetic energy.",
+    "Graham's law of diffusion (rate ∝ 1/√M) follows directly from equal average KE at equal T — one derivation links two chapters."
+  ],
+  "importantTasks": [
+    "Compute one rms speed and one average translational KE."
+  ],
+  "source": "skeleton-v2",
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Explain the kinetic molecular model and derive gas pressure.",
+      "steps": [
+        "Assumptions — point molecules, elastic collisions, no forces except during impact",
+        "Pressure arises from molecular momentum change on wall collisions",
+        "Derivation: P = (1/3)ρc²̄ (rms)",
+        "Links micro to macro"
+      ],
+      "answer": "Gas pressure is the statistical result of molecular collisions with the walls."
+    },
+    {
+      "id": "2",
+      "question": "Explain rms speed, average translational KE and Boltzmann constant.",
+      "steps": [
+        "c_rms = √(3kT/m) = √(3RT/M)",
+        "KE_avg = (3/2)kT — depends only on T",
+        "Boltzmann constant k = 1.38×10⁻²³ J/K per molecule",
+        "Temperature as molecular energy scale"
+      ],
+      "answer": "Molecular speeds follow √(T/m); average translational KE is proportional to absolute temperature."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "Average translational KE of gas molecules is proportional to:",
+      "options": [
+        "V",
+        "P",
+        "T",
+        "n"
+      ],
+      "answer": "C",
+      "explanation": "(3/2)kT."
+    },
+    {
+      "question": "At the same temperature, lighter gas molecules have:",
+      "options": [
+        "Lower rms speed",
+        "Higher rms speed",
+        "Same speed",
+        "Zero speed"
+      ],
+      "answer": "B",
+      "explanation": "c ∝ 1/√m."
+    }
+  ],
+  "numericals": [
+    "Problem: Find the rms speed of O₂ molecules at 300 K (M = 0.032 kg/mol).",
+    "Problem: Compute the average translational KE of a gas molecule at 300 K."
+  ],
+  "formulas": [
+    "Pressure from kinetics: P = (1/3)ρ(v_rms)² = (1/3)(mn/V)v²_rms",
+    "v_rms = √(3RT/M); v_avg = √(8RT/πM); v_mp = √(2RT/M) — ratio v_mp : v_avg : v_rms = 1.41 : 1.59 : 1.73",
+    "Average KE per molecule = (3/2)kT — depends ONLY on temperature"
+  ],
+  "keyPoints": [
+    "Statement: pressure = wall bombardment; temperature ∝ average KE.",
+    "Six assumptions: identical point molecules; random motion; elastic collisions; negligible intermolecular forces; Newton's laws; huge N."
+  ],
+  "diagrams": [
+    {
+      "title": "Kinetic-molecular model of an ideal gas — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Kinetic-molecular model of an ideal gas Ideal Gas diagram",
+      "schematic": true,
+      "nodes": [
+        "Molecular properties of matter",
+        "Kinetic-molecular model of an ideal gas",
+        "Kinetic-molecular model of an ideal gas",
+        "3. Derivation block",
+        "4. Formula and units table",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Kinetic-molecular model of an ideal gas — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Kinetic-molecular model of an ideal gas labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Statement: pressure = wall bombardment; temperature ∝ average KE.",
+        "Six assumptions: identical point molecules; random motion; elastic collisions; negligible intermolecular forces; Newton's laws; huge N.",
+        "Pressure from kinetics: P = (1/3)ρ(v_rms)² = (1/3)(mn/V)v²_rms",
+        "v_rms = √(3RT/M); v_avg = √(8RT/πM); v_mp = √(2RT/M) — ratio v_mp : v_avg : v_rms = 1.41 : 1.59 : 1.73"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "ideal-gas",
+    "syllabusIndex": 12,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Ideal gas equation",
+      "Molecular properties of matter"
+    ],
+    "leadsTo": [
+      "Derivation of pressure exerted by gas",
+      "Average translational kinetic energy of gas molecule",
+      "Boltzmann constant, root mean square speed"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Ideal Gas",
+    "nebPriorityScore": 87,
+    "nebPriorityTier": "high",
+    "nebPriorityRank": 12,
+    "nebQuestionNumbers": "Group B SAQ (5 marks)",
+    "askingPattern": "Group B SAQ (5 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Ideal Gas), \"Kinetic-molecular model of an ideal gas\" is a quantitative concept topic. It builds on: Ideal gas equation; Molecular properties of matter. It prepares the learner for: Derivation of pressure exerted by gas; Average translational kinetic energy of gas molecule. NEB asks it through Group B SAQ (5 marks).",
+    "coreConcept": "The kinetic model derives pressure from molecular impacts: momentum transfer per collision × collision rate — temperature is nothing but mean kinetic energy.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Ideal gas equation and Molecular properties of matter before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "The kinetic model derives pressure from molecular impacts: momentum transfer per collision × collision rate — temperature is nothing but mean kinetic energy."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Statement: pressure = wall bombardment; temperature ∝ average KE. · Six assumptions: identical point molecules; random motion; elastic collisions; negligible intermolecular forces; Newton's laws; huge N. · The kinetic model derives pressure from molecular impacts: momentum transfer per collision × collision rate — temperature is nothing but mean kinetic energy. · Graham's law of diffusion (rate ∝ 1/√M) follows directly from equal average KE at equal T — one derivation links two chapters."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Pressure from kinetics: P = (1/3)ρ(v_rms)² = (1/3)(mn/V)v²_rms · v_rms = √(3RT/M); v_avg = √(8RT/πM); v_mp = √(2RT/M) — ratio v_mp : v_avg : v_rms = 1.41 : 1.59 : 1.73 · Average KE per molecule = (3/2)kT — depends ONLY on temperature"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Kinetic-molecular model of an ideal gas → 3. Derivation block → 4. Formula and units table → 5. Diagrams and figures"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Example: O₂ at 300 K: v_rms = √(3 × 8.314 × 300/0.032) ≈ 483 m/s — faster than sound in air (~340 m/s). · Example: at the same T, hydrogen's v_rms is 4× oxygen's (√32/2) — why H₂ leaks through pores that O₂ cannot. · A gas sample has a number density of $10^{25}$ molecules/m$^3$. Calculate the mean free path if the collision cross-section is $10^{-19}$ m$^2$. Solution: $\\lambda = \\frac{1}{\\sqrt{2} n \\sigma} = \\frac{1}{\\sqrt{2} \\times 10^{25} \\times 10^{-19}} = \\frac{1}{1.414 \\times 10^6} = 7.07 \\times 10^{-7}$ m $= 707$ nm."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Exam Tip 1: Focus on numerical problems from Kinetic-molecular model of an ideal gas · Exam Tip 2: Practice previous year questions on Kinetic-molecular model of an ideal gas · Exam Tip 4: Learn the derivations for Kinetic-molecular model of an ideal gas thoroughly"
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Molecular properties of matter",
+      "Read the core definition: The kinetic model derives pressure from molecular impacts: momentum transfer per collision × collision rate — temperature is nothing but mea…",
+      "Study Kinetic-molecular model of an ideal gas",
+      "Study 3. Derivation block",
+      "Study 4. Formula and units table",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "T…",
+        "Gr…"
+      ],
+      "mechanism": [
+        "Kinetic-molecular model of an ideal gas",
+        "3. Derivation block",
+        "4. Formula and units table",
+        "5. Diagrams and figures"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "v…",
+        "Av…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "E…",
+        "A…",
+        "Cal…"
+      ],
+      "commonErrors": [
+        "…",
+        "T…",
+        "Te…",
+        "The…"
+      ],
+      "workedPractice": [
+        "…",
+        "Q…",
+        "Q3…",
+        "Q4.…"
+      ],
+      "examFocus": [
+        "…",
+        "E…",
+        "Ex…",
+        "Exa…"
+      ]
+    },
+    "summary": "Kinetic-molecular model of an ideal gas is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "Q2. Solve problems related to Kinetic-molecular model of an ideal gas.",
+      "Q3. Differentiate between various aspects of Kinetic-molecular model of an ideal gas.",
+      "Q4. Derive the key formula related to Kinetic-molecular model of an ideal gas.",
+      "Q5. What are the applications of Kinetic-molecular model of an ideal gas?"
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Kinetic-molecular model of an ideal gas\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Kinetic-molecular model of an ideal gas — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Statement: pressure = wall bombardment; temperature ∝ average KE.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Six assumptions: identical point molecules; random motion; elastic collisions; negligible intermolecular forces; Newton's laws; huge N.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Pressure from kinetics: P = (1/3)ρ(v_rms)² = (1/3)(mn/V)v²_rms",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "v_rms = √(3RT/M); v_avg = √(8RT/πM); v_mp = √(2RT/M) — ratio v_mp : v_avg : v_rms = 1.41 : 1.59 : 1.73",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Average KE per molecule = (3/2)kT — depends ONLY on temperature",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "The kinetic model derives pressure from molecular impacts: momentum transfer per collision × collision rate — temperature is nothing but mean kinetic energy.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "Temperature is a measure of AVERAGE kinetic energy, not the kinetic energy of any single molecule. A hot object has higher average KE per molecule, but individual molecules have a range of speeds."
+        ],
+        [
+          "Common error",
+          "The kinetic theory assumes perfectly elastic collisions. In reality, some kinetic energy is lost to internal excitation (vibration, rotation) or radiation, especially in gases with complex molecules."
+        ],
+        [
+          "Common error",
+          "Temperature can be defined for any system in thermal equilibrium, but the kinetic energy definition $\\langle K \\rangle = \\frac{3}{2}k_BT$ applies specifically to translational kinetic energy in ideal gases. Rotational and vibrational energy…"
+        ],
+        [
+          "Common error",
+          "The mean free path is inversely proportional to number density (n) and collision cross-section (σ). At higher pressure (lower volume), molecules are closer together and collide more frequently, reducing the mean free path."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Pressure from kinetics: P = (1/3)ρ(v_rms)² = (1/3)(mn/V)v²_rms",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "v_rms = √(3RT/M); v_avg = √(8RT/πM); v_mp = √(2RT/M) — ratio v_mp : v_avg : v_rms = 1.41 : 1.59 : 1.73",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Average KE per molecule = (3/2)kT — depends ONLY on temperature",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Speed-order memory: v_mp < v_avg < v_rms with √2 : √(8/π) : √3 — the peak, mean and RMS of one Maxwell distribution.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Temperature-only fact: average KE is the same for ALL gases at the same T — heavier molecules move slower, and by exactly the factor that equalises KE.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Average translational KE of gas molecules is proportional to:",
+          "C",
+          "(3/2)kT."
+        ],
+        [
+          "Q2",
+          "At the same temperature, lighter gas molecules have:",
+          "B",
+          "c ∝ 1/√m."
+        ],
+        [
+          "Q3",
+          "Which statement about Kinetic-molecular model of an ideal gas is FALSE?",
+          "C"
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Pressure–volume relation",
+      "type": "curve-graph",
+      "xAxis": "Volume (V)",
+      "yAxis": "Pressure (P)",
+      "relation": "PV = constant at fixed temperature (Boyle's law)",
+      "shapeDescription": "Rectangular hyperbola; shifts outward at higher temperature",
+      "examUse": "Explain gas-law numericals and graph-based MCQs",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Kinetic-molecular model of an ideal gas — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Kinetic-molecular model of an ideal gas Ideal Gas diagram",
+      "schematic": true,
+      "nodes": [
+        "Molecular properties of matter",
+        "Kinetic-molecular model of an ideal gas",
+        "Kinetic-molecular model of an ideal gas",
+        "3. Derivation block",
+        "4. Formula and units table",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Kinetic-molecular model of an ideal gas — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Kinetic-molecular model of an ideal gas labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Statement: pressure = wall bombardment; temperature ∝ average KE.",
+        "Six assumptions: identical point molecules; random motion; elastic collisions; negligible intermolecular forces; Newton's laws; huge N.",
+        "Pressure from kinetics: P = (1/3)ρ(v_rms)² = (1/3)(mn/V)v²_rms",
+        "v_rms = √(3RT/M); v_avg = √(8RT/πM); v_mp = √(2RT/M) — ratio v_mp : v_avg : v_rms = 1.41 : 1.59 : 1.73"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Kinetic-molecular model of an ideal gas",
+    "classification": "NEB high priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Kinetic-molecular model of an ideal gas is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
+          "The kinetic model derives pressure from molecular impacts: momentum transfer per collision × collision rate — temperature is nothing but mean kinetic energy.",
+          "Graham's law of diffusion (rate ∝ 1/√M) follows directly from equal average KE at equal T — one derivation links two chapters.",
+          "Statement: pressure = wall bombardment; temperature ∝ average KE.",
+          "Six assumptions: identical point molecules; random motion; elastic collisions; negligible intermolecular forces; Newton's laws; huge N."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Kinetic-molecular model of an ideal gas",
+          "3. Derivation block",
+          "4. Formula and units table",
+          "5. Diagrams and figures",
+          "The kinetic theory derives gas pressure from the rate of molecular momentum transfer to the container walls.",
+          "At a given temperature the average translational kinetic energy of gas molecules is the same for all gases."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Pressure from kinetics: P = (1/3)ρ(v_rms)² = (1/3)(mn/V)v²_rms",
+          "v_rms = √(3RT/M); v_avg = √(8RT/πM); v_mp = √(2RT/M) — ratio v_mp : v_avg : v_rms = 1.41 : 1.59 : 1.73",
+          "Average KE per molecule = (3/2)kT — depends ONLY on temperature"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Example: O₂ at 300 K: v_rms = √(3 × 8.314 × 300/0.032) ≈ 483 m/s — faster than sound in air (~340 m/s).",
+          "Example: at the same T, hydrogen's v_rms is 4× oxygen's (√32/2) — why H₂ leaks through pores that O₂ cannot."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "Temperature is a measure of AVERAGE kinetic energy, not the kinetic energy of any single molecule. A hot object has higher average KE per molecule, but individual molecules have a range of speeds.",
+          "The kinetic theory assumes perfectly elastic collisions. In reality, some kinetic energy is lost to internal excitation (vibration, rotation) or radiation, especially in gases with complex molecules.",
+          "Temperature can be defined for any system in thermal equilibrium, but the kinetic energy definition $\\langle K \\rangle = \\frac{3}{2}k_BT$ applies specifically to translational kinetic energy in ideal gases. Rotational and vibrational energy also contribute to temperature.",
+          "The mean free path is inversely proportional to number density (n) and collision cross-section (σ). At higher pressure (lower volume), molecules are closer together and collide more frequently, reducing the mean free path."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Speed-order memory: v_mp < v_avg < v_rms with √2 : √(8/π) : √3 — the peak, mean and RMS of one Maxwell distribution.",
+          "Temperature-only fact: average KE is the same for ALL gases at the same T — heavier molecules move slower, and by exactly the factor that equalises KE.",
+          "Exam Tip 1: Focus on numerical problems from Kinetic-molecular model of an ideal gas",
+          "Exam Tip 2: Practice previous year questions on Kinetic-molecular model of an ideal gas"
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks)",
+          "Q2. Solve problems related to Kinetic-molecular model of an ideal gas."
+        ]
+      }
+    ]
+  }
+}

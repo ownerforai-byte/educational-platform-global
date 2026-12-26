@@ -389,18 +389,20 @@
     }
   },
   "notes": [
-    "The cell is defined as the smallest structural and functional unit of life, typically measuring 1–100 µm in diameter, and is enclosed by a plasma membrane that regulates the passage of substances.",
-    "Prokaryotic cells lack a true, membrane‑bound nucleus and other membrane‑bound organelles, contain 70S ribosomes, and are generally 1–10 µm in size, with bacteria and cyanobacteria as representative examples.",
-    "Eukaryotic cells possess a defined nucleus surrounded by a nuclear envelope, contain multiple membrane‑bound organelles such as mitochondria, endoplasmic reticulum, Golgi apparatus, and chloroplasts in photosynthetic taxa, and have 80S ribosomes.",
-    "Cell theory asserts that all living organisms are composed of one or more cells, the cell is the basic unit of structure and function, and all cells arise from pre‑existing cells.",
-    "The typical diameter of a plant cell ranges from 15–100 µm, while animal cells are usually 10–30 µm, reflecting the presence of a rigid cell wall in plants.",
-    "Mitochondria, the powerhouse of the cell, have a double membrane, inner folds called cristae, and generate ATP via oxidative phosphorylation.",
-    "The plasma membrane is a fluid mosaic composed of a phospholipid bilayer with embedded proteins that facilitate transport, signaling, and cell adhesion."
+    "The cell is the smallest structural and functional unit of life. Every living organism—whether unicellular (Amoeba, Chlamydomonas, bacteria) or multicellular (plants, animals, fungi)—is built of cells, and all cells arise from pre-existing cells by division (cell theory: Schleiden and Schwann, 1838–39; modified by Rudolf Virchow, 1855 with 'Omnis cellula e cellula').",
+    "Cell size ranges roughly from 0.1 µm (Mycoplasma) to 100 µm or more (some egg cells, e.g., ostrich egg about 15 cm including shell). Typical eukaryotic cells are 10–100 µm; prokaryotic cells are 1–10 µm. Cell shape varies with function: biconcave in RBCs, spindle-shaped in smooth muscle cells, branched in nerve cells, elongated in tracheids, and variable/amoeboid in leucocytes.",
+    "Based on organisation, cells are prokaryotic or eukaryotic. Prokaryotes lack a true membrane-bound nucleus, have naked circular DNA in a nucleoid, 70S ribosomes, and no membrane-bound organelles; they possess a plasma membrane, cell wall (peptidoglycan in bacteria), and often a mucilaginous capsule, flagella and pili. Eukaryotes have a double-membraned nucleus with a nuclear envelope, nucleolus and chromatin, 80S ribosomes, and membrane-bound organelles such as mitochondria, ER, Golgi complex, lysosomes, plastids and vacuoles.",
+    "The cell is enclosed by a plasma membrane (unit membrane, ~7.5 nm thick) composed of a phospholipid bilayer with proteins and cholesterol, explained by the fluid mosaic model of Singer and Nicolson (1972). The membrane is selectively permeable and performs diffusion, osmosis, facilitated transport and active transport, and also carries out endocytosis and exocytosis.",
+    "The cytoplasm is the semi-fluid ground substance (cytosol) between the plasma membrane and nucleus; it contains water, ions, enzymes and all organelles, and is the site of many metabolic reactions such as glycolysis. In eukaryotic cells the cytoplasm is differentiated into cytosol and organelles, while the nucleus stores genetic material (DNA) and controls cellular activities.",
+    "The cell wall is a rigid, non-living, fully permeable outer covering found in bacteria (peptidoglycan), fungi (chitin), algae (cellulose) and plants (cellulose, hemicellulose, pectin), providing mechanical support, protection and shape. Animal cells lack a cell wall, which is why they can change shape and are more vulnerable to osmotic lysis.",
+    "Cell theory states that (i) all living organisms are composed of cells and their products, (ii) the cell is the basic unit of structure and function of life, and (iii) all cells arise from pre-existing cells. Exceptions often cited are viruses (acellular), viroids and prions, and mature mammalian RBCs and sieve tube elements (which lack a nucleus).",
+    "Cells are studied using microscopes: light microscope (resolution ~0.2 µm, magnification up to ~1500×) for general structure, and electron microscope (resolution ~0.1–0.2 nm) for ultrastructure. Cell fractionation and centrifugation separate organelles by density for biochemical study."
   ],
   "confusion": [
-    "Mistake: Assuming prokaryotic cells have no organelles. Fix: Note that they possess ribosomes and some internal membrane structures, but lack membrane‑bound organelles.",
-    "Mistake: Confusing the plasma membrane with the nuclear envelope. Fix: The plasma membrane surrounds the entire cell, whereas the nuclear envelope encloses the nucleus within the cell.",
-    "Mistake: Using centimeters instead of micrometers for cell dimensions. Fix: Always convert to µm (1 µm = 10⁻⁴ cm) when reporting cell size."
+    "Mistake: saying the cell wall is selectively permeable. Fix: the cell wall is fully permeable; the plasma membrane is selectively permeable.",
+    "Mistake: calling prokaryotic DNA 'naked' while also saying it is enclosed by a nuclear membrane. Fix: prokaryotic DNA lies free in the nucleoid region without a nuclear envelope.",
+    "Mistake: writing that all cells have a nucleus. Fix: mature mammalian RBCs and sieve tube elements lack a nucleus; prokaryotes have no true nucleus.",
+    "Mistake: confusing 70S (prokaryotic) and 80S (eukaryotic) ribosomes. Fix: prokaryotes have 70S ribosomes; eukaryotes have 80S ribosomes."
   ],
   "practice": [
     "Tabulate 6 differences between a prokaryotic and a eukaryotic cell.",
@@ -415,9 +417,10 @@
     "A human body contains roughly 3.7×10^13 cells (published estimate; counts vary with body size)."
   ],
   "examples": [
-    "A spherical cell has a radius of 4 µm. Volume $V = \\frac{4}{3}\\pi (4)^3 \\approx 268\\,\\mu\\text{m}^3$. Surface area $A = 4\\pi (4)^2 \\approx 201\\,\\mu\\text{m}^2$. SA:V ratio $A/V \\approx 0.75\\,\\mu\\text{m}^{-1}$.",
-    "A bacterial cell measures 2 µm in length and 1 µm in width, approximated as a rectangular prism. Approximate volume $V \\approx 2 \\times 1 \\times 1 = 2\\,\\mu\\text{m}^3$. Its lack of membrane‑bound organelles gives a higher metabolic rate per unit volume than a comparable eukaryotic cell.",
-    "For a eukaryotic cell with diameter 20 µm (radius 10 µm), volume $V = \\frac{4}{3}\\pi (10)^3 \\approx 4189\\,\\mu\\text{m}^3$, surface area $A = 4\\pi (10)^2 = 400\\pi \\approx 1257\\,\\mu\\text{m}^2$, and SA:V ratio $A/V \\approx 0.30\\,\\mu\\text{m}^{-1}$."
+    "A cell measures 10 µm in diameter. Under a light microscope its image is 2 mm. Calculate the magnification. Image size = 2 mm = 2000 µm; Magnification = 2000/10 = 200×.",
+    "An object appears 5000 µm long at a magnification of 500×. Find its actual size. Actual size = 5000/500 = 10 µm.",
+    "A prokaryotic cell is 2 µm long and a eukaryotic cell is 40 µm long. How many times larger is the eukaryotic cell (in length)? Ratio = 40/2 = 20 times.",
+    "Using a light microscope with wavelength 550 nm and numerical aperture 1.4, estimate the limit of resolution. d = 0.61 × 550 / 1.4 ≈ 240 nm ≈ 0.24 µm."
   ],
   "practiceQuestions": [
     "Why are prokaryotes called \"lower\" organisms?",
@@ -427,18 +430,17 @@
     "Compare the 70S and 80S ribosomes."
   ],
   "formulas": [
-    "$V = \\frac{4}{3}\\pi r^{3}$ (volume of a spherical cell)",
-    "$A = 4\\pi r^{2}$ (surface area of a spherical cell)",
-    "$\\frac{A}{V} = \\frac{3}{r}$ (surface‑area‑to‑volume ratio for a sphere)",
-    "Cell diameter $d = 1\\text{–}100\\,\\mu\\text{m}$ (typical range for living cells)",
-    "Plasma membrane thickness $\\approx 5\\text{–}10\\,\\text{nm}$"
+    "Magnification = $\\frac{\\text{size of image}}{\\text{size of object}}$",
+    "Actual size of object = $\\frac{\\text{size of image}}{\\text{magnification}}$",
+    "Resolution (limit of resolution) $d = \\frac{0.61\\lambda}{NA}$"
   ],
   "keyPoints": [
-    "Cell size ranges from 1 µm to 100 µm, with prokaryotes at the lower end and eukaryotes at the higher end.",
-    "Prokaryotes lack a membrane‑bound nucleus and organelles, while eukaryotes have both.",
-    "Ribosomal sedimentation coefficients differ: 70S in prokaryotes versus 80S in eukaryotes.",
-    "The surface‑area‑to‑volume ratio influences metabolic rate; smaller cells have higher SA:V ratios.",
-    "Membrane‑bound organelles compartmentalize cellular processes, enhancing efficiency."
+    "Cell is the smallest structural and functional unit of life; all cells arise from pre-existing cells.",
+    "Cell theory: Schleiden and Schwann (1838–39), modified by Virchow (1855).",
+    "Prokaryotes: no true nucleus, 70S ribosomes, no membrane-bound organelles, 1–10 µm.",
+    "Eukaryotes: true nucleus with nuclear envelope, 80S ribosomes, membrane-bound organelles, 10–100 µm.",
+    "Plasma membrane is selectively permeable; fluid mosaic model by Singer and Nicolson (1972).",
+    "Cell wall is non-living and fully permeable; absent in animal cells."
   ],
   "summary": "The cell is the basic structural and functional unit of life. Cell theory (Schleiden, Schwann, Virchow) unifies all organisms. Cells are grouped into prokaryotes (no true nucleus; bacteria, cyanobacteria) and eukaryotes (true nucleus and membrane-bound organelles; plants, animals). Mastering their structural differences — nucleus, ribosome type, cell wall, organelles — is a core NEB examination point.",
   "specialNotes": [
@@ -465,52 +467,67 @@
     "Largest cell = ostrich egg; smallest living cell = Mycoplasma."
   ],
   "examNotes": [
-    "When answering questions about cell size, always state the typical range (1–100 µm) and specify whether the cell is prokaryotic or eukaryotic.",
-    "Remember that the presence of a nucleus and membrane‑bound organelles defines a eukaryotic cell; absence of these features denotes a prokaryotic cell.",
-    "Use the SA:V ratio concept to explain why smaller cells (e.g., bacteria) have higher metabolic rates.",
-    "In board exams, distinguish between 70S (prokaryotic) and 80S (eukaryotic) ribosomes as a key point.",
-    "If a question asks about the function of an organelle, mention both its structure (e.g., double membrane of mitochondria) and its role (ATP production)."
+    "Always mention the scientist names and years (Schleiden & Schwann 1838–39; Virchow 1855; Singer & Nicolson 1972) for full marks.",
+    "Distinguish prokaryotic and eukaryotic cells in a table (nucleus, ribosome type, organelles, size, examples) — frequently asked in NEB board exams.",
+    "Write cell theory in three clear statements and list exceptions (viruses, viroids, mature RBCs) to gain extra marks.",
+    "For numericals on magnification, convert units to the same scale (1 mm = 1000 µm; 1 µm = 1000 nm) before calculating.",
+    "Define plasma membrane as selectively permeable and cell wall as fully permeable; do not interchange these terms."
   ],
   "mcs": [
     {
-      "question": "Which feature is present only in eukaryotic cells?",
-      "options": [
-        "Ribosomes",
-        "Plasma membrane",
-        "Nuclear membrane",
-        "Genetic material"
-      ],
-      "answer": "C"
-    },
-    {
-      "question": "The smallest known living cell is:",
-      "options": [
-        "Mycoplasma",
-        "Rickettsia",
-        "Neurospora",
-        "Chlamydia"
-      ],
-      "answer": "A"
-    },
-    {
-      "question": "The cell wall of bacteria is made of:",
-      "options": [
-        "Cellulose",
-        "Chitin",
-        "Peptidoglycan",
-        "Silica"
-      ],
-      "answer": "C"
-    },
-    {
-      "question": "The scientist who proposed that \"all cells arise from pre-existing cells\" was:",
+      "question": "Who modified the original cell theory by adding that all cells arise from pre-existing cells?",
       "options": [
         "Schleiden",
         "Schwann",
-        "Virchow",
-        "Hooke"
+        "Rudolf Virchow",
+        "Robert Hooke"
       ],
-      "answer": "C"
+      "answer": "C",
+      "explanation": "Rudolf Virchow (1855) proposed 'Omnis cellula e cellula', i.e., new cells arise from pre-existing cells."
+    },
+    {
+      "question": "Which of the following is absent in a prokaryotic cell?",
+      "options": [
+        "70S ribosome",
+        "Plasma membrane",
+        "Membrane-bound nucleus",
+        "Cell wall"
+      ],
+      "answer": "C",
+      "explanation": "Prokaryotes lack a true membrane-bound nucleus; their DNA lies in the nucleoid region."
+    },
+    {
+      "question": "The fluid mosaic model of the plasma membrane was proposed by:",
+      "options": [
+        "Singer and Nicolson",
+        "Schleiden and Schwann",
+        "Robertson",
+        "Palade"
+      ],
+      "answer": "A",
+      "explanation": "Singer and Nicolson (1972) proposed the fluid mosaic model of the plasma membrane."
+    },
+    {
+      "question": "Which structure is non-living and fully permeable?",
+      "options": [
+        "Plasma membrane",
+        "Nuclear envelope",
+        "Cell wall",
+        "Tonoplast"
+      ],
+      "answer": "C",
+      "explanation": "The cell wall is a rigid, non-living and fully permeable covering that provides support and protection."
+    },
+    {
+      "question": "A cell of 5 µm appears 1 mm long under a microscope. The magnification is:",
+      "options": [
+        "50×",
+        "100×",
+        "200×",
+        "500×"
+      ],
+      "answer": "C",
+      "explanation": "1 mm = 1000 µm; magnification = 1000/5 = 200×."
     }
   ],
   "importantConcepts": [

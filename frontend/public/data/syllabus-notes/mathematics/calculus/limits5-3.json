@@ -1,0 +1,666 @@
+{
+  "unitSlug": "calculus",
+  "title": "Algebraic Properties of Limits",
+  "topicTitle": "Algebraic properties of limits",
+  "topicSlug": "limits5-3",
+  "relevance": 100,
+  "notes": [
+    "## 1. Topic Introduction — Drill Gallery: Limits at Infinity\n\nThis canonical is the **third limits drill gallery**: behaviour at infinity — degree comparison, dominant-term division, the growth ladder, and horizontal asymptotes. It mirrors the infinity machinery of the parent canonicals; the drill's discipline is rung recognition.",
+    "## 2. Theorem Mirror — The Infinity Toolkit\n\n- **Degree comparison (rational):** top > bottom ⟹ ±∞; tie ⟹ leading-coefficient ratio; top < bottom ⟹ 0.\n- **Dominant division:** divide numerator and denominator by the fastest-growing term; everything slower dies like 1/xᵏ.\n- **Growth ladder:** ln x ≪ xᵖ ≪ aˣ ≪ xˣ — each rung dominates all below, coefficients irrelevant across rungs.\n- **Radicals at ±∞:** √(x² + k) ~ |x| — the absolute value splits the two directions; x → −∞ needs the sign flip.\n- **Horizontal asymptotes:** lim_{x→±∞} f = L ⟹ y = L is a horizontal asymptote (a destination, not a barrier).",
+    "## 3. Deep Conceptual — Rungs, Not Coefficients\n\n- At infinity, **family beats arithmetic**: an exponential with a tiny base beats a polynomial with a huge degree; a log with a huge argument loses to a humble x¹⁰⁰. Coefficients compete only *within* a rung (degree comparison, leading ratios); across rungs the verdict is fixed.\n- **Why the ladder is rigid:** exponentials compound multiplicatively, powers additively, logs by diminishing increments — the growth mechanisms are ordered, and no finite coefficients can reorder them. This is why eˣ/x¹⁰⁰ → ∞ *eventually*, even though x¹⁰⁰ leads for a long while: limits measure the destination, not the journey.\n- **The radical's absolute value is the trap:** √(x²) = |x|, so √(x² + 1) − x → 0 as x → +∞ but → 2 as x → −∞. Two-sided infinity questions always split by direction.",
+    "## 4. Deep Conceptual — Asymptotes as Readable Destinations\n\n- **Horizontal:** lim at ±∞ = L ⟹ the curve flattens toward y = L — the degree tie's leading ratio made visible.\n- **Vertical:** denominator zeros with nonzero numerator ⟹ walls — the finite analogue of the ladder's verdicts.\n- **Oblique (preview):** when top degree = bottom degree + 1, long division exposes a slanted destination y = mx + c — the degree rule's next case, met properly in later units.",
+    "## 5. Worked Example Types\n\n- **Type A — rational ties:** divide by the top power; leading ratio.\n- **Type B — mixed families:** identify the rungs; the higher rung's coefficient survives.\n- **Type C — radical two-sided:** |x| split; different answers at ±∞.\n- **Type D — ladder extremes:** exponential over polynomial, log over power — instant verdicts with a one-line certificate.",
+    "## 6. Common Confusions\n\n**\"Biggest coefficient wins\":** only within a rung; across rungs the family decides. **\"√(x² + 1) = x + …\":** it equals |x|√(1 + 1/x²) — the sign matters at −∞.",
+    "**Squeeze theorem — the classified ingredients**\n\n| Ingredient | Requirement | Role |\n|---|---|---|\n| Lower bound g | g(x) <= f(x) near a | Floor for f |\n| Upper bound h | f(x) <= h(x) near a | Ceiling for f |\n| Common limit | lim g = lim h = L | Floor meets ceiling |\n| Verdict | lim f = L | f has no room to escape |",
+    "## Calculus",
+    "The derivative measures instantaneous rate of change: slope of the tangent, f'(x) = lim(h→0)(f(x+h) − f(x))/h. Power, product, quotient and chain rules build every derivative; maxima/minima occur where f' = 0. The integral is the accumulated area, and the fundamental theorem ties it back to the derivative: ∫ab f = F(b) − F(a). Definite integrals compute areas, volumes and physical totals.",
+    "### Diagram: Limits5 3 - figure 1\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Limits5 3 - figure 1 graph sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">x</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">f(x)</text>\n  <polyline points=\"80,220 160,160 240,90 320,70 400,110 480,200\" fill=\"none\" stroke=\"#6b46c1\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">function shape</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Limits5 3 - figure 1</text>\n</svg>\n```",
+    "### Diagram: Limits5 3 - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Limits5 3 - figure 2 reasoning steps\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">formula</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">substitute</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">simplify</text>\n  <rect x=\"250\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">answer</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <polyline points=\"210,190 230,190 230,190 244,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,190 236,185 236,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Limits5 3 - figure 2</text>\n</svg>\n```",
+    "### Diagram: Limits5 3 - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Limits5 3 - figure 3 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">idea</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">rule</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">example</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">definition</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state it</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">a² − b²</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">apply it</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">(a − b)(a + b)</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">check</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">substitute</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">x = 1</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Limits5 3 - figure 3</text>\n</svg>\n```",
+    "### Diagram: Limits5 3 - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Limits5 3 - figure 4 parts sketch\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 190.0,240.0 Z\" fill=\"#6b46c1\" opacity=\"0.85\"/>\n  <text x=\"250.0\" y=\"150.0\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">50%</text>\n  <path d=\"M190,150 L190.0,240.0 A90,90 0 0 1 104.4,122.2 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"141.5\" y=\"185.3\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,122.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"154.7\" y=\"101.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#6b46c1\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 1</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 2</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 3</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Limits5 3 - figure 4</text>\n</svg>\n```",
+    "### Diagram: Limits5 3 - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Limits5 3 - figure 5 method order\">\n<line x1=\"40\" y1=\"150\" x2=\"560\" y2=\"150\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"566,150 554,145 554,155\" fill=\"#4a5568\"/>\n  <circle cx=\"60\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"60\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">read</text>\n  <text x=\"60\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">question</text>\n  <circle cx=\"180\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"180\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">plan</text>\n  <text x=\"180\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">method</text>\n  <circle cx=\"300\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"300\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">solve</text>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">steps</text>\n  <circle cx=\"420\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"420\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">check</text>\n  <text x=\"420\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">verify</text>\n  <circle cx=\"540\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"540\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state</text>\n  <text x=\"540\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">answer</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Limits5 3 - figure 5</text>\n</svg>\n```"
+  ],
+  "confusion": [
+    "Using the quotient law when the denominator's limit is 0 — the law does not apply and the form is indeterminate.",
+    "Taking $\\lim\\sqrt{f(x)}=\\sqrt{\\lim f}$ without checking the sign; an even root needs a non-negative limit.",
+    "Applying the composition rule through a discontinuous outer function such as $\\tan$."
+  ],
+  "practice": [
+    "Evaluate lim_{x→∞} (3x³ − x)/(5x³ + 2x²).",
+    "Evaluate lim_{x→∞} (ln x)/(√x).",
+    "Evaluate lim_{x→−∞} (√(4x² + 1) + 2x)."
+  ],
+  "universalFacts": [
+    "Limits at infinity measure destinations, not journeys - e^x trails x^100 for a long while and still wins."
+  ],
+  "animation3D": "calculus",
+  "motionGraphics": "calculus",
+  "examples": [
+    "***The two-sided radical*** - sqrt(x^2+1) - x -> 0 at +inf but -> 2 at -inf: the |x| inside the root flips the race's sign."
+  ],
+  "practiceQuestions": [
+    "**NEB-style (5m): Evaluate lim_{x→∞} (3x³ − x)/(5x³ + 2x²) and state the horizontal asymptote.** — **Degree tie (3 = 3):** divide by x³: (3 − 1/x²)/(5 + 2/x) → (3 − 0)/(5 + 0) = **3/5**. **Asymptote:** y = 3/5 — the curve flattens toward this line as x → ∞ (and identically at −∞). **Deep point:** the tie case's answer is the leading-coefficient ratio because every lower term dies like 1/xᵏ — the division by the top power is the mechanical realisation of \"coefficients compete only within a rung.\"",
+    "**NEB-style (5m): Evaluate lim_{x→∞} (ln x)/(√x) with a one-line certificate.** — **Rungs:** log (bottom) vs power x^{1/2} — the ladder says the power dominates ⟹ **0**. **Certificate:** the standard star lim_{x→∞} ln x/xᵖ = 0 for every p > 0 (L'Hôpital once: (1/x)/(p x^{p−1}) = 1/(p xᵖ) → 0) — here p = 1/2 ⟹ 0. **Deep point:** the ladder verdict needed no arithmetic; the one-line L'Hôpital certificate is what converts the rung intuition into an exam-grade proof — know both the verdict and its licence.",
+    "**NEB-style (6m): Evaluate lim_{x→−∞} (√(4x² + 1) + 2x).** — **Extract the |x|:** √(4x² + 1) = |2x|·√(1 + 1/(4x²)). **At −∞:** |2x| = −2x ⟹ the expression = −2x·√(1 + 1/(4x²)) + 2x = 2x[1 − √(1 + 1/(4x²))]. **Expand the root:** √(1 + u) ≈ 1 + u/2 with u = 1/(4x²) → 0 ⟹ 1 − √(1+u) ≈ −u/2 ⟹ the expression ≈ 2x·(−1/(8x²)) = −1/(4x) → **0**. **Contrast at +∞:** |2x| = 2x ⟹ expression = 2x[√(1+1/(4x²)) − 1] ≈ 2x·(1/(8x²)) = 1/(4x) → 0 as well — both directions give 0, but by opposite sign routes. **Deep point:** the |x| step is where two-sided radical questions are won or lost — writing √(4x²+1) = 2x (valid only for x > 0) is the classic error; the root always returns the *absolute* value, and the sign flip at −∞ is the whole computation.",
+    "**NEB-style (6m): Evaluate lim_{x→∞} (2·3ˣ + x¹⁰⁰)/(5·3ˣ − x³) and justify the rung reasoning.** — **Identify the rungs:** 3ˣ (exponential, top rung) vs x¹⁰⁰ and x³ (powers) — the exponential dominates both, despite x¹⁰⁰'s enormous degree. **Divide by 3ˣ:** (2 + x¹⁰⁰/3ˣ)/(5 − x³/3ˣ). **Ladder:** x¹⁰⁰/3ˣ → **0** and x³/3ˣ → **0** (exponential beats any fixed power). **Limit: 2/5.** **Journey note:** x¹⁰⁰ leads 3ˣ until x ≈ 210 — the limit reads the destination, not the journey. **Deep point:** the division by the *dominant* term (3ˣ, not x¹⁰⁰) is the drill's key move — dividing by the wrong leader would leave the ladder's verdict invisible; dominance, not degree, picks the divisor."
+  ],
+  "formulas": [
+    "lim xᵏ/eˣ = 0; lim ln x/xᵏ = 0; lim aˣ/xᵏ = ∞ (a > 1)",
+    "√(x² + k) = |x|·√(1 + k/x²)"
+  ],
+  "keyPoints": [
+    "Degree rules: top>bottom -> +-inf; tie -> leading ratio; top<bottom -> 0. Dominant division kills slower terms. Ladder: ln x << x^p << a^x << x^x; rungs beat coefficients. Radicals: sqrt(x^2+k) = |x|sqrt(1+k/x^2) - split at -inf. Horizontal asymptote y = L iff lim at infinity = L."
+  ],
+  "summary": "Infinity drills are rung-reading exercises: within a family, degrees and leading coefficients compete; across families, the ladder (log ≪ power ≪ exponential ≪ super-exponential) decides with coefficients irrelevant. Divide by the dominant term, split radical limits by |x| at −∞, and state horizontal asymptotes as the tie case's visible destination. The ladder's verdicts are instant; their one-line certificates (a single L'Hôpital or star) are what make them exam-grade.",
+  "specialNotes": [
+    "Where a formula is quoted it is valid only under the conditions stated; Using the quotient law when the denominator's limit is 0 — the law does not apply and the form is indeterminate.",
+    "Every result here follows from the definitions, so a first-principles derivation is always a valid fallback in the exam."
+  ],
+  "importantStatements": [
+    "Divide by the fastest-growing term; everything else dies like a power of 1/x."
+  ],
+  "importantNotes": [
+    "NEB-style practice beyond the verified PYQs recorded on the parent canonicals."
+  ],
+  "examShortTricks": [
+    "Name the rungs first; if they differ, the answer is 0 or infinity with no arithmetic."
+  ],
+  "examNotes": [
+    "For radical limits at -inf, write the |x| step explicitly - it is the mark-earning line."
+  ],
+  "mcs": [
+    {
+      "question": "The quotient limit law requires:",
+      "options": [
+        "$L\\ne0$",
+        "$M\\ne0$",
+        "$L=M$",
+        "no condition"
+      ],
+      "answer": "B",
+      "explanation": "The law needs the DENOMINATOR's limit $M$ to be non-zero; the numerator may tend to 0."
+    },
+    {
+      "question": "$\\lim_{x\\to0}x\\sin\\frac1x$ is best evaluated using:",
+      "options": [
+        "L'Hôpital",
+        "the squeeze theorem",
+        "the quotient law",
+        "the product law"
+      ],
+      "answer": "B",
+      "explanation": "$\\sin\\frac1x$ has no limit, so the product law cannot apply. Bounding by $\\pm|x|\\to0$ settles it."
+    },
+    {
+      "question": "$\\lim_{x\\to0}\\cos(\\sin x)$ is found with the:",
+      "options": [
+        "sum law",
+        "product law",
+        "composition law",
+        "quotient law"
+      ],
+      "answer": "C",
+      "explanation": "$\\cos$ is continuous at $0$, so the composition law gives $\\cos(\\lim\\sin x)=\\cos0=1$."
+    }
+  ],
+  "importantConcepts": [
+    "At infinity, family beats arithmetic: rungs decide across families, coefficients only within one."
+  ],
+  "importantTasks": [
+    "Work through the authored practice problems and re-derive each key formula from the definition."
+  ],
+  "duplicateType": 1,
+  "visualType": "limit",
+  "numericals": [
+    "**1. [Idea: the denominator's limit does not exist, so the limit cannot either]** Determine $\\lim_{x \\to 0}\\dfrac{x^2}{2x^2 + \\sin^2(1/x)}$.\n\n**Solution:** Substitute: the numerator tends to $0$ and the denominator oscillates, so the form is not even $\\frac00$ and L'Hôpital is unavailable. Divide by $x^2$:$\n\\dfrac{1}{2 + \\left(\\frac{\\sin(1/x)}{x}\\right)^2}$. Put $u = 1/x$, so $u \\to \\infty$ and the squared term becomes $u^2\\sin^2 u$.\n\n**Examine two sequences:**$^{\\bullet}$ $x_n = \\frac{1}{n\\pi}$ gives $\\sin u = 0$, so the fraction is exactly $\\frac12$.$^{\\bullet}$ $y_n = \\frac{1}{\\frac\\pi2 + 2n\\pi}$ gives $|\\sin u| = 1$, so the fraction is $\\dfrac{1}{2+y_n^2} \\to 0$.\n\nSince the two sequences give different values, **the limit does not exist**.\n\n**Answer:** DNE. **This is the concept the question tests** — students who see $\\frac00$ and reach for L'Hôpital get a wrong answer.",
+    "**2. [Idea: repeated L'Hôpital, one application per order of vanishing]** Evaluate $\\lim_{x \\to 0}\\dfrac{x - \\sin x}{x^3}$.\n\n**Solution:** Direct substitution gives $\\frac00$. The numerator vanishes to **third order** because $x - \\sin x$ starts with the $x^3$ term, so exactly three applications are needed.$^{\\bullet}$ 1st: $\\lim\\dfrac{1 - \\cos x}{3x^2}$ — still $\\frac00$.$^{\\bullet}$ 2nd: $\\lim\\dfrac{\\sin x}{6x}$ — still $\\frac00$.$^{\\bullet}$ 3rd: $\\lim\\dfrac{\\cos x}{6} = \\frac16$.\n\n**Answer:** $\\frac16$. **Warning:** a fourth application would be differentiating an already non-zero limit, which is meaningless.",
+    "**3. [Idea: substitute $t = 1/x$ to convert an infinity-limit into a zero-limit]** Evaluate $\\lim_{x \\to \\infty} x^3\\left(\\tan^{-1}\\dfrac1x - \\dfrac1x\\right)$.\n\n**Solution:** Naive substitution gives $\\infty^3 \\cdot 0$, so a change of variable is required. Let $t = \\frac1x$, so $t \\to 0$ and $x^3 = \\frac1{t^3}$:$\n\\lim_{t \\to 0}\\dfrac{\\tan^{-1}t - t}{t^3}$, a $\\frac00$ form.\n\nL'Hôpital:$\n\\lim_{t \\to 0}\\dfrac{\\frac{1}{1+t^2} - 1}{3t^2} = \\lim_{t \\to 0}\\dfrac{\\frac{1-(1+t^2)}{1+t^2}}{3t^2} = \\lim_{t \\to 0}\\dfrac{-t^2}{3t^2(1+t^2)} = -\\lim_{t\\to0}\\dfrac{1}{3(1+t^2)}$.\n\n**Answer:** $-\\frac13$. **Check:** $\\tan^{-1}t = t - \\frac{t^3}{3} + \\cdots$, so the difference is $-\\frac{t^3}{3}$ and multiplying by $x^3=\\frac1{t^3}$ indeed gives $-\\frac13$.",
+    "**4. [Idea: the $1^\\infty$ family with a trigonometric inner function]** Evaluate $\\lim_{x \\to 0}\\left(1+\\sin x\\right)^{\\frac{1}{\\sin x}}$.\n\n**Solution:** Let $y = \\left(1+\\sin x\\right)^{1/\\sin x}$ and take logarithms:$\n\\ln y = \\dfrac{\\ln(1+\\sin x)}{\\sin x}$, which is $\\frac00$.\n\nL'Hôpital:$\n\\lim_{x\\to0}\\dfrac{\\frac{\\cos x}{1+\\sin x}}{\\cos x} = \\lim_{x\\to0}\\dfrac{1}{1+\\sin x} = 1$.\n\nSo $\\ln y \\to 1$, hence $y \\to e$.\n\n**Answer:** $e$. **Check:** this is the general identity $\\lim_{u\\to0}(1+u)^{1/u}=e$ with $u = \\sin x$.",
+    "**5. [Idea: the standard limit $\\lim\\frac{e^u-1}{u}=1$ does all the work]** Evaluate $\\lim_{x \\to 0}\\dfrac{2^{\\sin^2 x} - 1}{x^2}$.\n\n**Solution:** The form is $\\frac00$. Direct differentiation is circular, and a squeeze using $-x^2 \\le \\sin^2x \\le x^2$ only bounds the expression by $\\frac{2^{x^2}-1}{x^2}$, which tends to $\\ln 2$ — **a non-zero bound proves nothing**.\n\nConvert the base instead: $2^{\\sin^2x} = e^{\\sin^2x \\ln 2}$. Set $u = \\sin^2 x\\,\\ln 2$, so $u \\to 0$, and factor the expression into three pieces each with a known limit:$\n\\lim_{x\\to0}\\underbrace{\\frac{e^u-1}{u}}_{\\to\\,1}\\cdot\\underbrace{\\frac{u}{\\sin^2x}}_{\\to\\,\\ln2}\\cdot\\underbrace{\\frac{\\sin^2x}{x^2}}_{\\to\\,1}$.\n\n**Answer:** $1 \\times \\ln 2 \\times 1 = \\ln 2$. **Lesson:** when a squeeze bound tends to a non-zero constant, switch to factorisation.",
+    "**6. [Idea: chain an unknown function's limit through a rationalising identity]** Given $\\lim_{x \\to 2}\\dfrac{f(x)-f(2)}{x-2} = 3$ and $f(2) = 6$, evaluate $\\lim_{x \\to 2}\\dfrac{f^2(x) - 36}{x^2-4}$.\n\n**Solution:** Direct substitution gives $\\frac00$ and nothing can be computed without more information, so factor both sides:$^{\\bullet}$ Numerator: $f^2(x)-36 = \\left(f(x)-f(2)\\right)\\left(f(x)+f(2)\\right)$ since $36 = f^2(2)$.$^{\\bullet}$ Denominator: $x^2-4 = (x-2)(x+2)$.\n\nThen$\n\\lim_{x\\to2}\\dfrac{f(x)-f(2)}{x-2}\\cdot\\dfrac{f(x)+f(2)}{x+2} = 3 \\cdot \\dfrac{6+6}{2+2} = 3 \\cdot 3$.\n\n**Answer:** $9$."
+  ],
+  "enrichedContent": {
+    "notes": [
+      "## 1. Topic Introduction — Drill Gallery: Limits at Infinity\n\nThis canonical is the **third limits drill gallery**: behaviour at infinity — degree comparison, dominant-term division, the growth ladder, and horizontal asymptotes. It mirrors the infinity machinery of the parent canonicals; the drill's discipline is rung recognition.",
+      "## 2. Theorem Mirror — The Infinity Toolkit\n\n- **Degree comparison (rational):** top > bottom ⟹ ±∞; tie ⟹ leading-coefficient ratio; top < bottom ⟹ 0.\n- **Dominant division:** divide numerator and denominator by the fastest-growing term; everything slower dies like 1/xᵏ.\n- **Growth ladder:** ln x ≪ xᵖ ≪ aˣ ≪ xˣ — each rung dominates all below, coefficients irrelevant across rungs.\n- **Radicals at ±∞:** √(x² + k) ~ |x| — the absolute value splits the two directions; x → −∞ needs the sign flip.\n- **Horizontal asymptotes:** lim_{x→±∞} f = L ⟹ y = L is a horizontal asymptote (a destination, not a barrier).",
+      "## 3. Deep Conceptual — Rungs, Not Coefficients\n\n- At infinity, **family beats arithmetic**: an exponential with a tiny base beats a polynomial with a huge degree; a log with a huge argument loses to a humble x¹⁰⁰. Coefficients compete only *within* a rung (degree comparison, leading ratios); across rungs the verdict is fixed.\n- **Why the ladder is rigid:** exponentials compound multiplicatively, powers additively, logs by diminishing increments — the growth mechanisms are ordered, and no finite coefficients can reorder them. This is why eˣ/x¹⁰⁰ → ∞ *eventually*, even though x¹⁰⁰ leads for a long while: limits measure the destination, not the journey.\n- **The radical's absolute value is the trap:** √(x²) = |x|, so √(x² + 1) − x → 0 as x → +∞ but → 2 as x → −∞. Two-sided infinity questions always split by direction.",
+      "## 4. Deep Conceptual — Asymptotes as Readable Destinations\n\n- **Horizontal:** lim at ±∞ = L ⟹ the curve flattens toward y = L — the degree tie's leading ratio made visible.\n- **Vertical:** denominator zeros with nonzero numerator ⟹ walls — the finite analogue of the ladder's verdicts.\n- **Oblique (preview):** when top degree = bottom degree + 1, long division exposes a slanted destination y = mx + c — the degree rule's next case, met properly in later units.",
+      "## 5. Worked Example Types\n\n- **Type A — rational ties:** divide by the top power; leading ratio.\n- **Type B — mixed families:** identify the rungs; the higher rung's coefficient survives.\n- **Type C — radical two-sided:** |x| split; different answers at ±∞.\n- **Type D — ladder extremes:** exponential over polynomial, log over power — instant verdicts with a one-line certificate.",
+      "## 6. Common Confusions\n\n**\"Biggest coefficient wins\":** only within a rung; across rungs the family decides. **\"√(x² + 1) = x + …\":** it equals |x|√(1 + 1/x²) — the sign matters at −∞.",
+      "**Squeeze theorem — the classified ingredients**\n\n| Ingredient | Requirement | Role |\n|---|---|---|\n| Lower bound g | g(x) <= f(x) near a | Floor for f |\n| Upper bound h | f(x) <= h(x) near a | Ceiling for f |\n| Common limit | lim g = lim h = L | Floor meets ceiling |\n| Verdict | lim f = L | f has no room to escape |"
+    ],
+    "keyPoints": [
+      "Degree rules: top>bottom -> +-inf; tie -> leading ratio; top<bottom -> 0. Dominant division kills slower terms. Ladder: ln x << x^p << a^x << x^x; rungs beat coefficients. Radicals: sqrt(x^2+k) = |x|sqrt(1+k/x^2) - split at -inf. Horizontal asymptote y = L iff lim at infinity = L."
+    ],
+    "importantConcepts": [
+      "At infinity, family beats arithmetic: rungs decide across families, coefficients only within one."
+    ],
+    "examples": [
+      "***The two-sided radical*** - sqrt(x^2+1) - x -> 0 at +inf but -> 2 at -inf: the |x| inside the root flips the race's sign."
+    ],
+    "universalFacts": [
+      "Limits at infinity measure destinations, not journeys - e^x trails x^100 for a long while and still wins."
+    ],
+    "importantStatements": [
+      "Divide by the fastest-growing term; everything else dies like a power of 1/x."
+    ],
+    "importantNotes": [
+      "NEB-style practice beyond the verified PYQs recorded on the parent canonicals."
+    ],
+    "examShortTricks": [
+      "Name the rungs first; if they differ, the answer is 0 or infinity with no arithmetic."
+    ],
+    "examNotes": [
+      "For radical limits at -inf, write the |x| step explicitly - it is the mark-earning line."
+    ],
+    "formulas": [
+      "- lim xᵏ/eˣ = 0; lim ln x/xᵏ = 0; lim aˣ/xᵏ = ∞ (a > 1)\n- √(x² + k) = |x|·√(1 + k/x²)"
+    ],
+    "practice": [
+      "Evaluate lim_{x→∞} (3x³ − x)/(5x³ + 2x²).",
+      "Evaluate lim_{x→∞} (ln x)/(√x).",
+      "Evaluate lim_{x→−∞} (√(4x² + 1) + 2x)."
+    ],
+    "practiceQuestions": [
+      "**NEB-style (5m): Evaluate lim_{x→∞} (3x³ − x)/(5x³ + 2x²) and state the horizontal asymptote.** — **Degree tie (3 = 3):** divide by x³: (3 − 1/x²)/(5 + 2/x) → (3 − 0)/(5 + 0) = **3/5**. **Asymptote:** y = 3/5 — the curve flattens toward this line as x → ∞ (and identically at −∞). **Deep point:** the tie case's answer is the leading-coefficient ratio because every lower term dies like 1/xᵏ — the division by the top power is the mechanical realisation of \"coefficients compete only within a rung.\"",
+      "**NEB-style (5m): Evaluate lim_{x→∞} (ln x)/(√x) with a one-line certificate.** — **Rungs:** log (bottom) vs power x^{1/2} — the ladder says the power dominates ⟹ **0**. **Certificate:** the standard star lim_{x→∞} ln x/xᵖ = 0 for every p > 0 (L'Hôpital once: (1/x)/(p x^{p−1}) = 1/(p xᵖ) → 0) — here p = 1/2 ⟹ 0. **Deep point:** the ladder verdict needed no arithmetic; the one-line L'Hôpital certificate is what converts the rung intuition into an exam-grade proof — know both the verdict and its licence.",
+      "**NEB-style (6m): Evaluate lim_{x→−∞} (√(4x² + 1) + 2x).** — **Extract the |x|:** √(4x² + 1) = |2x|·√(1 + 1/(4x²)). **At −∞:** |2x| = −2x ⟹ the expression = −2x·√(1 + 1/(4x²)) + 2x = 2x[1 − √(1 + 1/(4x²))]. **Expand the root:** √(1 + u) ≈ 1 + u/2 with u = 1/(4x²) → 0 ⟹ 1 − √(1+u) ≈ −u/2 ⟹ the expression ≈ 2x·(−1/(8x²)) = −1/(4x) → **0**. **Contrast at +∞:** |2x| = 2x ⟹ expression = 2x[√(1+1/(4x²)) − 1] ≈ 2x·(1/(8x²)) = 1/(4x) → 0 as well — both directions give 0, but by opposite sign routes. **Deep point:** the |x| step is where two-sided radical questions are won or lost — writing √(4x²+1) = 2x (valid only for x > 0) is the classic error; the root always returns the *absolute* value, and the sign flip at −∞ is the whole computation.",
+      "**NEB-style (6m): Evaluate lim_{x→∞} (2·3ˣ + x¹⁰⁰)/(5·3ˣ − x³) and justify the rung reasoning.** — **Identify the rungs:** 3ˣ (exponential, top rung) vs x¹⁰⁰ and x³ (powers) — the exponential dominates both, despite x¹⁰⁰'s enormous degree. **Divide by 3ˣ:** (2 + x¹⁰⁰/3ˣ)/(5 − x³/3ˣ). **Ladder:** x¹⁰⁰/3ˣ → **0** and x³/3ˣ → **0** (exponential beats any fixed power). **Limit: 2/5.** **Journey note:** x¹⁰⁰ leads 3ˣ until x ≈ 210 — the limit reads the destination, not the journey. **Deep point:** the division by the *dominant* term (3ˣ, not x¹⁰⁰) is the drill's key move — dividing by the wrong leader would leave the ladder's verdict invisible; dominance, not degree, picks the divisor."
+    ]
+  },
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Evaluate lim(x→2) (x² − 4)/(x − 2).",
+      "steps": [
+        "0/0 form — factor the numerator",
+        "(x−2)(x+2)/(x−2) → x+2",
+        "Substitute x = 2"
+      ],
+      "answer": "4."
+    },
+    {
+      "id": "2",
+      "question": "Evaluate lim(x→0) (sin 3x)/x.",
+      "steps": [
+        "Standard limit (sin u)/u → 1",
+        "Write as 3·(sin 3x)/(3x)",
+        "u = 3x → 0"
+      ],
+      "answer": "3."
+    },
+    {
+      "id": "3",
+      "question": "Evaluate lim(x→∞) (3x² + 2x)/(5x² − 1).",
+      "steps": [
+        "Divide by x² (highest power)",
+        "(3 + 2/x)/(5 − 1/x²)",
+        "x → ∞ kills the 1/x terms"
+      ],
+      "answer": "3/5."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "The quotient limit law requires:",
+      "options": [
+        "$L\\ne0$",
+        "$M\\ne0$",
+        "$L=M$",
+        "no condition"
+      ],
+      "answer": "B",
+      "explanation": "The law needs the DENOMINATOR's limit $M$ to be non-zero; the numerator may tend to 0."
+    },
+    {
+      "question": "$\\lim_{x\\to0}x\\sin\\frac1x$ is best evaluated using:",
+      "options": [
+        "L'Hôpital",
+        "the squeeze theorem",
+        "the quotient law",
+        "the product law"
+      ],
+      "answer": "B",
+      "explanation": "$\\sin\\frac1x$ has no limit, so the product law cannot apply. Bounding by $\\pm|x|\\to0$ settles it."
+    },
+    {
+      "question": "$\\lim_{x\\to0}\\cos(\\sin x)$ is found with the:",
+      "options": [
+        "sum law",
+        "product law",
+        "composition law",
+        "quotient law"
+      ],
+      "answer": "C",
+      "explanation": "$\\cos$ is continuous at $0$, so the composition law gives $\\cos(\\lim\\sin x)=\\cos0=1$."
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "Derivative as tangent slope",
+      "searchQuery": "derivative tangent slope secant line graph"
+    },
+    {
+      "caption": "Chain rule composite function",
+      "searchQuery": "chain rule composite function differentiation diagram"
+    },
+    {
+      "caption": "Increasing decreasing function",
+      "searchQuery": "increasing decreasing function f prime positive negative"
+    },
+    {
+      "caption": "Local maxima and minima",
+      "searchQuery": "local maxima minima critical points derivative zero graph"
+    },
+    {
+      "caption": "Concavity and inflection point",
+      "searchQuery": "concavity inflection point second derivative graph"
+    },
+    {
+      "caption": "Limit approaching from left and right",
+      "searchQuery": "limit left right approach graph function"
+    },
+    {
+      "caption": "Discontinuity types",
+      "searchQuery": "types discontinuity removable jump infinite graph"
+    },
+    {
+      "caption": "Rolle's theorem and MVT",
+      "searchQuery": "Rolle theorem mean value theorem graph diagram"
+    },
+    {
+      "caption": "L Hopital rule form",
+      "searchQuery": "L Hopital rule 0 over 0 indeterminate form graph"
+    },
+    {
+      "caption": "Tangent and normal to a curve",
+      "searchQuery": "tangent normal to curve perpendicular slope diagram"
+    },
+    {
+      "caption": "Fundamental theorem of calculus area",
+      "searchQuery": "fundamental theorem calculus area under curve integral"
+    },
+    {
+      "title": "Algebraic properties of limits — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Algebraic properties of limits  diagram",
+      "schematic": true,
+      "nodes": [
+        "Algebraic properties of limits",
+        "1. Topic Introduction — Drill Gallery: Limits at Infinity",
+        "2. Theorem Mirror — The Infinity Toolkit",
+        "3. Deep Conceptual — Rungs, Not Coefficients",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Algebraic properties of limits — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Algebraic properties of limits labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Degree rules: top>bottom -> +-inf; tie -> leading ratio; top<bottom -> 0. Dominant division kills slower terms. Ladder: ln x << x^p << a^x << x^x; rungs beat coefficients. Radicals: sqrt(x^2+k) = |x|sqrt(1+k/x^2) - split at -inf. Horizontal asymptote y = L iff lim at infinity = L.",
+        "lim xᵏ/eˣ = 0; lim ln x/xᵏ = 0; lim aˣ/xᵏ = ∞ (a > 1)",
+        "√(x² + k) = |x|·√(1 + k/x²)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "mathematics",
+    "unitId": "calculus",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "mathematics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Mathematics (), \"Algebraic properties of limits\" is a quantitative concept topic. It is an entry concept of this unit. It completes the unit's conceptual chain.",
+    "coreConcept": "At infinity, family beats arithmetic: rungs decide across families, coefficients only within one.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: ."
+      },
+      {
+        "stage": "Core concept",
+        "content": "At infinity, family beats arithmetic: rungs decide across families, coefficients only within one."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Degree rules: top>bottom -> +-inf; tie -> leading ratio; top<bottom -> 0. Dominant division kills slower terms. Ladder: ln x << x^p << a^x << x^x; rungs beat coefficients. Radicals: sqrt(x^2+k) = |x|sqrt(1+k/x^2) - split at -inf. Horizontal asymptote y = L iff lim at infinity = L. · At infinity, family beats arithmetic: rungs decide across families, coefficients only within one."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "lim xᵏ/eˣ = 0; lim ln x/xᵏ = 0; lim aˣ/xᵏ = ∞ (a > 1) · √(x² + k) = |x|·√(1 + k/x²)"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Drill Gallery: Limits at Infinity → 2. Theorem Mirror — The Infinity Toolkit → 3. Deep Conceptual — Rungs, Not Coefficients → 4. Deep Conceptual — Asymptotes as Readable Destinations"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "The two-sided radical - sqrt(x^2+1) - x -> 0 at +inf but -> 2 at -inf: the |x| inside the root flips the race's sign. · Evaluate lim_{x→∞} (3x³ − x)/(5x³ + 2x²). · Evaluate lim_{x→∞} (ln x)/(√x)."
+      },
+      {
+        "stage": "Exam link",
+        "content": "For radical limits at -inf, write the |x| step explicitly - it is the mark-earning line. · Name the rungs first; if they differ, the answer is 0 or infinity with no arithmetic."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite:",
+      "Read the core definition: At infinity, family beats arithmetic: rungs decide across families, coefficients only within one.",
+      "Study 1. Topic Introduction — Drill Gallery: Limits at Infinity",
+      "Study 2. Theorem Mirror — The Infinity Toolkit",
+      "Study 3. Deep Conceptual — Rungs, Not Coefficients",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "A…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Drill Gallery: Limits at Infinity",
+        "2. Theorem Mirror — The Infinity Toolkit",
+        "3. Deep Conceptual — Rungs, Not Coefficients",
+        "4. Deep Conceptual — Asymptotes as Readable Destinations"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "√…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "E…",
+        "Ev…",
+        "Eva…"
+      ],
+      "commonErrors": [
+        "…",
+        "T…",
+        "Ap…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "**N…"
+      ],
+      "examFocus": [
+        "…",
+        "N…"
+      ]
+    },
+    "summary": "Infinity drills are rung-reading exercises: within a family, degrees and leading coefficients compete; across families, the ladder (log ≪ power ≪ exponential ≪ super-exponential) decides with coefficients irrelevant. Divide by the dominant term, split radical limits by |x| at −∞, and state horizontal asymptotes as the tie case's visible destination. The ladder's verdicts are instant; their one-line certificates (a single L'Hôpital or star) are what make them exam-grade."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB-style (5m): Evaluate lim_{x→∞} (3x³ − x)/(5x³ + 2x²) and state the horizontal asymptote.** — **Degree tie (3 = 3):** divide by x³: (3 − 1/x²)/(5 + 2/x) → (3 − 0)/(5 + 0) = **3/5**. **Asymptote:** y = 3/5 — the curve flattens toward this line as x → ∞ (and identically at −∞). **Deep point:** the tie case's answer is the leading-coefficient ratio because every lower term dies like 1/xᵏ — the division by the top power is the mechanical realisation of \"coefficients compete only within a rung.\"",
+      "**NEB-style (5m): Evaluate lim_{x→∞} (ln x)/(√x) with a one-line certificate.** — **Rungs:** log (bottom) vs power x^{1/2} — the ladder says the power dominates ⟹ **0**. **Certificate:** the standard star lim_{x→∞} ln x/xᵖ = 0 for every p > 0 (L'Hôpital once: (1/x)/(p x^{p−1}) = 1/(p xᵖ) → 0) — here p = 1/2 ⟹ 0. **Deep point:** the ladder verdict needed no arithmetic; the one-line L'Hôpital certificate is what converts the rung intuition into an exam-grade proof — know both the verdict and its licence.",
+      "**NEB-style (6m): Evaluate lim_{x→−∞} (√(4x² + 1) + 2x).** — **Extract the |x|:** √(4x² + 1) = |2x|·√(1 + 1/(4x²)). **At −∞:** |2x| = −2x ⟹ the expression = −2x·√(1 + 1/(4x²)) + 2x = 2x[1 − √(1 + 1/(4x²))]. **Expand the root:** √(1 + u) ≈ 1 + u/2 with u = 1/(4x²) → 0 ⟹ 1 − √(1+u) ≈ −u/2 ⟹ the expression ≈ 2x·(−1/(8x²)) = −1/(4x) → **0**. **Contrast at +∞:** |2x| = 2x ⟹ expression = 2x[√(1+1/(4x²)) − 1] ≈ 2x·(1/(8x²)) = 1/(4x) → 0 as well — both directions give 0, but by opposite sign routes. **Deep point:** the |x| step is where two-sided radical questions are won or lost — writing √(4x²+1) = 2x (valid only for x > 0) is the classic error; the root always returns the *absolute* value, and the sign flip at −∞ is the whole computation.",
+      "**NEB-style (6m): Evaluate lim_{x→∞} (2·3ˣ + x¹⁰⁰)/(5·3ˣ − x³) and justify the rung reasoning.** — **Identify the rungs:** 3ˣ (exponential, top rung) vs x¹⁰⁰ and x³ (powers) — the exponential dominates both, despite x¹⁰⁰'s enormous degree. **Divide by 3ˣ:** (2 + x¹⁰⁰/3ˣ)/(5 − x³/3ˣ). **Ladder:** x¹⁰⁰/3ˣ → **0** and x³/3ˣ → **0** (exponential beats any fixed power). **Limit: 2/5.** **Journey note:** x¹⁰⁰ leads 3ˣ until x ≈ 210 — the limit reads the destination, not the journey. **Deep point:** the division by the *dominant* term (3ˣ, not x¹⁰⁰) is the drill's key move — dividing by the wrong leader would leave the ladder's verdict invisible; dominance, not degree, picks the divisor.",
+      "***The two-sided radical*** - sqrt(x^2+1) - x -> 0 at +inf but -> 2 at -inf: the |x| inside the root flips the race's sign."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Algebraic properties of limits\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Algebraic properties of limits — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Degree rules: top>bottom -> +-inf; tie -> leading ratio; top<bottom -> 0. Dominant division kills slower terms. Ladder: ln x << x^p << a^x << x^x; rungs beat coefficients. Radicals: sqrt(x^2+k) = |x|sqrt(1+k/x^2) - split…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "lim xᵏ/eˣ = 0; lim ln x/xᵏ = 0; lim aˣ/xᵏ = ∞ (a > 1)",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "√(x² + k) = |x|·√(1 + k/x²)",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "At infinity, family beats arithmetic: rungs decide across families, coefficients only within one.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Using the quotient law when the denominator's limit is 0",
+          "the law does not apply and the form is indeterminate."
+        ],
+        [
+          "Common error",
+          "Taking $\\lim\\sqrt{f(x)}=\\sqrt{\\lim f}$ without checking the sign; an even root needs a non-negative limit."
+        ],
+        [
+          "Common error",
+          "Applying the composition rule through a discontinuous outer function such as $\\tan$."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "lim xᵏ/eˣ = 0; lim ln x/xᵏ = 0; lim aˣ/xᵏ = ∞ (a > 1)",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "√(x² + k) = |x|·√(1 + k/x²)",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Name the rungs first; if they differ, the answer is 0 or infinity with no arithmetic.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The quotient limit law requires:",
+          "B",
+          "The law needs the DENOMINATOR's limit $M$ to be non-zero; the numerator may tend to 0."
+        ],
+        [
+          "Q2",
+          "$\\lim_{x\\to0}x\\sin\\frac1x$ is best evaluated using:",
+          "B",
+          "$\\sin\\frac1x$ has no limit, so the product law cannot apply. Bounding by $\\pm|x|\\to0$ settles it."
+        ],
+        [
+          "Q3",
+          "$\\lim_{x\\to0}\\cos(\\sin x)$ is found with the:",
+          "C",
+          "$\\cos$ is continuous at $0$, so the composition law gives $\\cos(\\lim\\sin x)=\\cos0=1$."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Function and tangent slope",
+      "type": "line-graph",
+      "xAxis": "x",
+      "yAxis": "f(x) and f'(x)",
+      "relation": "Derivative at a point equals slope of tangent to f(x)",
+      "shapeDescription": "Tangent line touches curve at one point; slope changes with x",
+      "examUse": "Interpret max/min and monotonicity in 8-mark LAQ",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Algebraic properties of limits — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Algebraic properties of limits  diagram",
+      "schematic": true,
+      "nodes": [
+        "Algebraic properties of limits",
+        "1. Topic Introduction — Drill Gallery: Limits at Infinity",
+        "2. Theorem Mirror — The Infinity Toolkit",
+        "3. Deep Conceptual — Rungs, Not Coefficients",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Algebraic properties of limits — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Algebraic properties of limits labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Degree rules: top>bottom -> +-inf; tie -> leading ratio; top<bottom -> 0. Dominant division kills slower terms. Ladder: ln x << x^p << a^x << x^x; rungs beat coefficients. Radicals: sqrt(x^2+k) = |x|sqrt(1+k/x^2) - split at -inf. Horizontal asymptote y = L iff lim at infinity = L.",
+        "lim xᵏ/eˣ = 0; lim ln x/xᵏ = 0; lim aˣ/xᵏ = ∞ (a > 1)",
+        "√(x² + k) = |x|·√(1 + k/x²)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Algebraic properties of limits",
+    "classification": "Syllabus topic",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Infinity drills are rung-reading exercises: within a family, degrees and leading coefficients compete; across families, the ladder (log ≪ power ≪ exponential ≪ super-exponential) decides with coefficients irrelevant. Divide by the dominant term, split radical limits by |x| at −∞, and state horizontal asymptotes as the tie case's visible destination. The ladder's verdicts are instant; their one-line certificates (a single L'Hôpital or star) are what make them exam-grade.",
+          "At infinity, family beats arithmetic: rungs decide across families, coefficients only within one.",
+          "Degree rules: top>bottom -> +-inf; tie -> leading ratio; top<bottom -> 0. Dominant division kills slower terms. Ladder: ln x << x^p << a^x << x^x; rungs beat coefficients. Radicals: sqrt(x^2+k) = |x|sqrt(1+k/x^2) - split at -inf. Horizontal asymptote y = L iff lim at infinity = L."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Drill Gallery: Limits at Infinity",
+          "2. Theorem Mirror — The Infinity Toolkit",
+          "3. Deep Conceptual — Rungs, Not Coefficients",
+          "4. Deep Conceptual — Asymptotes as Readable Destinations",
+          "Divide by the fastest-growing term; everything else dies like a power of 1/x."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "lim xᵏ/eˣ = 0; lim ln x/xᵏ = 0; lim aˣ/xᵏ = ∞ (a > 1)",
+          "√(x² + k) = |x|·√(1 + k/x²)"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***The two-sided radical*** - sqrt(x^2+1) - x -> 0 at +inf but -> 2 at -inf: the |x| inside the root flips the race's sign."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "Using the quotient law when the denominator's limit is 0 — the law does not apply and the form is indeterminate.",
+          "Taking $\\lim\\sqrt{f(x)}=\\sqrt{\\lim f}$ without checking the sign; an even root needs a non-negative limit.",
+          "Applying the composition rule through a discontinuous outer function such as $\\tan$."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Name the rungs first; if they differ, the answer is 0 or infinity with no arithmetic.",
+          "For radical limits at -inf, write the |x| step explicitly - it is the mark-earning line."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "**NEB-style (5m): Evaluate lim_{x→∞} (3x³ − x)/(5x³ + 2x²) and state the horizontal asymptote.** — **Degree tie (3 = 3):** divide by x³: (3 − 1/x²)/(5 + 2/x) → (3 − 0)/(5 + 0) = **3/5**. **Asymptote:** y = 3/5 — the curve flattens toward this line as x → ∞ (and identically at −∞). **Deep point:** the tie case's answer is the leading-coefficient ratio because every lower term dies like 1/xᵏ — the division by the top power is the mechanical realisation of \"coefficients compete only within a rung.\"",
+          "**NEB-style (5m): Evaluate lim_{x→∞} (ln x)/(√x) with a one-line certificate.** — **Rungs:** log (bottom) vs power x^{1/2} — the ladder says the power dominates ⟹ **0**. **Certificate:** the standard star lim_{x→∞} ln x/xᵖ = 0 for every p > 0 (L'Hôpital once: (1/x)/(p x^{p−1}) = 1/(p xᵖ) → 0) — here p = 1/2 ⟹ 0. **Deep point:** the ladder verdict needed no arithmetic; the one-line L'Hôpital certificate is what converts the rung intuition into an exam-grade proof — know both the verdict and its licence."
+        ]
+      }
+    ]
+  }
+}

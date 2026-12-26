@@ -1,0 +1,753 @@
+{
+  "title": "Thermal Energy, Heat, and Temperature: Cause and Direction of Heat Flow",
+  "unitSlug": "heat-and-temperature",
+  "topicSlug": "thermal-energy-heat-temperature-cause-direction",
+  "topicTitle": "Thermal Energy, Heat, and Temperature: Cause and Direction of Heat Flow",
+  "relevance": 100,
+  "notes": [
+    "Thermal energy is the total kinetic energy of the molecules in a substance, which depends on the temperature and the number of molecules.",
+    "Heat is the energy transferred between two systems due to a temperature difference. It is a form of energy in transit, not a property of a system.",
+    "Temperature is a measure of the average kinetic energy of the molecules in a substance. It determines the direction of heat flow.",
+    "The direction of heat flow is always from a region of higher temperature to a region of lower temperature.",
+    "Heat flow occurs when there is a temperature difference between two systems in thermal contact.",
+    "The Zeroth Law of Thermodynamics establishes that if two systems are each in thermal equilibrium with a third system, they are in thermal equilibrium with each other.",
+    "Thermal equilibrium is a state where there is no net heat flow between systems, indicating they have the same temperature.",
+    "Thermal expansion is the increase in dimensions of a substance when its temperature is increased, which is often accompanied by heat flow.",
+    "The cause of heat flow is the temperature difference between two systems, which creates a driving force for energy transfer.",
+    "Heat transfer mechanisms include conduction, convection, and radiation, each with its own characteristics and applications.",
+    "Conduction is the transfer of heat through a material without the movement of the material itself.",
+    "Convection is the transfer of heat by the movement of the heated fluid itself.",
+    "Radiation is the transfer of heat through electromagnetic waves, which does not require a medium.",
+    "The direction of heat flow is determined by the temperature gradient between two systems.",
+    "In a closed system, heat flow continues until thermal equilibrium is reached, at which point the temperatures of all parts of the system are equal.",
+    "Understanding the cause and direction of heat flow is essential for designing and analyzing thermal systems and devices.",
+    "**Heat vs temperature — classified**\n\n| Aspect | Heat | Temperature |\n|---|---|---|\n| Nature | Energy in transit | Measure of hotness |\n| Unit | joule | kelvin / degree |\n| Flow | Hot to cold body | Drives the direction |\n| Depends on | Mass, material, state | Average molecular KE |",
+    "## Heat and temperature",
+    "Temperature measures average kinetic energy; heat is energy transferred because of a temperature difference. They are different: a sparkler and a bathtub at the same temperature hold very different heat. Celsius and Kelvin scales relate as K = °C + 273. Matter expands when heated; heat flows from hot to cold by conduction, convection and radiation until equilibrium.",
+    "## Diagrams",
+    "### Diagram: Thermal energy heat temperature cause direction - figure 1\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Thermal energy heat temperature cause direction - figure 1 axes sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">independent quantity</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">dependent quantity</text>\n  <polyline points=\"80,220 180,190 280,120 380,90 460,60\" fill=\"none\" stroke=\"#2b6cb0\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">typical relation</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Thermal energy heat temperature cause direction - figure 1</text>\n</svg>\n```",
+    "### Diagram: Thermal energy heat temperature cause direction - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Thermal energy heat temperature cause direction - figure 2 cause and effect\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">law</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">equation</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">result</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Thermal energy heat temperature cause direction - figure 2</text>\n</svg>\n```",
+    "### Diagram: Thermal energy heat temperature cause direction - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Thermal energy heat temperature cause direction - figure 3 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">quantity</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">symbol</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">SI unit</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">force</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">F</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">newton</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">E</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">joule</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">power</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">P</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">watt</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Thermal energy heat temperature cause direction - figure 3</text>\n</svg>\n```",
+    "### Diagram: Thermal energy heat temperature cause direction - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Thermal energy heat temperature cause direction - figure 4 labelled sketch\">\n<ellipse cx=\"300\" cy=\"150\" rx=\"55\" ry=\"55\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"154\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">system</text>\n  <line x1=\"300.0\" y1=\"95.0\" x2=\"300.0\" y2=\"20.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"300.0\" cy=\"95.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"300.0\" y=\"24.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">direction</text>\n  <line x1=\"355.0\" y1=\"150.0\" x2=\"430.0\" y2=\"150.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"355.0\" cy=\"150.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"430.0\" y=\"154.0\" text-anchor=\"start\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">magnitude</text>\n  <line x1=\"300.0\" y1=\"205.0\" x2=\"300.0\" y2=\"280.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"300.0\" cy=\"205.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"300.0\" y=\"284.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">surface</text>\n  <line x1=\"245.0\" y1=\"150.0\" x2=\"170.0\" y2=\"150.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"245.0\" cy=\"150.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"170.0\" y=\"154.0\" text-anchor=\"end\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observer</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Thermal energy heat temperature cause direction - figure 4</text>\n</svg>\n```",
+    "### Diagram: Thermal energy heat temperature cause direction - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Thermal energy heat temperature cause direction - figure 5 process order\">\n<line x1=\"40\" y1=\"150\" x2=\"560\" y2=\"150\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"566,150 554,145 554,155\" fill=\"#4a5568\"/>\n  <circle cx=\"60\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"60\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">setup</text>\n  <text x=\"60\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">define</text>\n  <circle cx=\"180\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"180\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observe</text>\n  <text x=\"180\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">measure</text>\n  <circle cx=\"300\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"300\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">apply</text>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">formula</text>\n  <circle cx=\"420\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"420\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">check</text>\n  <text x=\"420\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">units</text>\n  <circle cx=\"540\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"540\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">conclude</text>\n  <text x=\"540\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">answer</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Thermal energy heat temperature cause direction - figure 5</text>\n</svg>\n```"
+  ],
+  "uiConfig": {
+    "allowZoom": true,
+    "showRefresh": true
+  },
+  "specificConditions": [
+    "**Heat Flow Direction:** Heat always flows from a region of higher temperature to a region of lower temperature. This is a fundamental principle of thermodynamics.",
+    "**Thermal Equilibrium:** When two systems are in thermal equilibrium, there is no net heat flow between them, indicating that their temperatures are equal.",
+    "**Zeroth Law of Thermodynamics:** If system A is in thermal equilibrium with system C, and system B is in thermal equilibrium with system C, then system A is in thermal equilibrium with system B. This establishes temperature as a well-defined property.",
+    "**Thermal Expansion:** Most substances expand when heated and contract when cooled. The change in length (ΔL) of a substance due to thermal expansion is given by ΔL = L₀ α ΔT, where L₀ is the original length, α is the coefficient of linear expansion, and ΔT is the change in temperature.",
+    "**Heat Transfer Mechanisms:**",
+    "- Conduction: Heat transfer through conduction is given by Fourier's law: Q = -k A (dT/dx), where k is the thermal conductivity, A is the area, and dT/dx is the temperature gradient.",
+    "- Convection: Heat transfer through convection is given by Newton's law of cooling: Q = h A ΔT, where h is the convective heat transfer coefficient, A is the area, and ΔT is the temperature difference.",
+    "- Radiation: Heat transfer through radiation is given by the Stefan-Boltzmann law: Q = ε σ A (T⁴ - T_s⁴), where ε is the emissivity, σ is the Stefan-Boltzmann constant, A is the area, and T and T_s are the temperatures of the body and its surroundings.",
+    "**Thermal Energy and Internal Energy:** Thermal energy is related to the internal energy of a system, which includes the kinetic and potential energy of the molecules. The internal energy of a system depends on its temperature, pressure, volume, and the phase of the substance.",
+    "**Heat Transfer in Real Systems:** In real systems, heat transfer is often a combination of conduction, convection, and radiation. The overall heat transfer coefficient U combines these effects: 1/(U A) = 1/(h₁ A₁) + R_th + 1/(h₂ A₂), where R_th is thermal resistance.",
+    "**Temperature Gradient:** The temperature gradient is the rate of change of temperature with distance and is the driving force for heat conduction.",
+    "**Thermal Contact:** For heat transfer to occur between two systems, they must be in thermal contact. This means they must be able to exchange heat energy.",
+    "**Diathermic and Adiabatic Walls:** Diathermic walls allow heat to pass through, while adiabatic walls do not. Systems separated by adiabatic walls cannot exchange heat."
+  ],
+  "formulas": [
+    "Sensible heat: Q = mcΔT — 2 kg of water warming 20 K absorbs 2 × 4200 × 20 = 168 kJ; the same heat would raise 2 kg of copper (c = 385) by ~218 K.",
+    "Linear expansion: ΔL = L₀αΔT — a 100 m steel bridge (α = 1.2 × 10⁻⁵/K) grows 12 mm over a 10 K swing; expansion joints exist for this arithmetic.",
+    "Thermal expansion (area): ΔA = A₀ β ΔT",
+    "Thermal expansion (volume): ΔV = V₀ γ ΔT",
+    "Conduction: Q/t = kAΔT/d — a 4 mm glass window (k = 0.8) of 1 m² loses 2,000 W for a 10 K inside-outside difference; double glazing halves d... no, doubles d, halving the loss.",
+    "Convection: Q/t = hAΔT — hot-air heating, sea breezes and the boiling pot's roll all transport heat by bulk fluid motion; h depends on flow speed, which is why wind chill is a convection effect.",
+    "Radiation: Q/t = εσA(T⁴ − T_s⁴) with σ = 5.67 × 10⁻⁸ — a person (A ≈ 1.7 m², ε ≈ 0.97) radiates ~900 W to a 20 °C room; the fourth power is why the Sun's surface temperature dominates the energy budget.",
+    "Specific heat capacity: c = Q / (m ΔT)",
+    "Molar heat capacity: C_m = Q / (n ΔT)",
+    "Thermal conductivity: k = -Q d / (A ΔT)",
+    "Convective heat transfer coefficient: h = Q / (A ΔT)",
+    "Emissivity: ε = Q / (σ A (T⁴ - T_s⁴))",
+    "Overall heat transfer coefficient: 1/(U A) = 1/(h₁ A₁) + R_th + 1/(h₂ A₂)"
+  ],
+  "keyPoints": [
+    "Heat always flows from a region of higher temperature to a region of lower temperature.",
+    "Thermal equilibrium is a state where there is no net heat flow between systems, indicating they have the same temperature.",
+    "The Zeroth Law of Thermodynamics establishes temperature as a well-defined property.",
+    "Thermal expansion is the increase in dimensions of a substance when its temperature is increased.",
+    "Heat transfer mechanisms include conduction, convection, and radiation.",
+    "Conduction is the transfer of heat through a material without the movement of the material itself.",
+    "Convection is the transfer of heat by the movement of the heated fluid itself.",
+    "Radiation is the transfer of heat through electromagnetic waves, which does not require a medium.",
+    "The direction of heat flow is determined by the temperature gradient between two systems.",
+    "In a closed system, heat flow continues until thermal equilibrium is reached.",
+    "Understanding the cause and direction of heat flow is essential for designing and analyzing thermal systems and devices.",
+    "Thermal contact is necessary for heat transfer between systems.",
+    "Diathermic walls allow heat to pass through, while adiabatic walls do not."
+  ],
+  "importantStatements": [
+    "Heat always flows from a region of higher temperature to a region of lower temperature.",
+    "Thermal equilibrium is a state where there is no net heat flow between systems, indicating they have the same temperature.",
+    "The Zeroth Law of Thermodynamics establishes temperature as a well-defined property.",
+    "Thermal expansion is the increase in dimensions of a substance when its temperature is increased.",
+    "Heat transfer mechanisms include conduction, convection, and radiation.",
+    "The direction of heat flow is determined by the temperature gradient between two systems.",
+    "In a closed system, heat flow continues until thermal equilibrium is reached.",
+    "Understanding the cause and direction of heat flow is essential for designing and analyzing thermal systems and devices."
+  ],
+  "examShortTricks": [
+    "Use Q = m c ΔT to calculate heat transfer for temperature changes.",
+    "Use ΔL = L₀ α ΔT to calculate the change in length due to thermal expansion.",
+    "Use Q = -k A (dT/dx) for conduction heat transfer.",
+    "Use Q = h A ΔT for convection heat transfer.",
+    "Use Q = ε σ A (T⁴ - T_s⁴) for radiation heat transfer.",
+    "Heat always flows from higher temperature to lower temperature.",
+    "Apply the Zeroth Law of Thermodynamics to determine thermal equilibrium.",
+    "Understand that thermal contact is necessary for heat transfer between systems.",
+    "Distinguish between diathermic and adiabatic walls."
+  ],
+  "examNotes": [
+    "Focus on understanding the cause and direction of heat flow.",
+    "Practice problems involving heat transfer using conduction, convection, and radiation.",
+    "Understand the significance of thermal equilibrium and the Zeroth Law of Thermodynamics.",
+    "Apply the formulas for thermal expansion to solve problems involving changes in dimensions.",
+    "Be able to explain the different mechanisms of heat transfer and their applications.",
+    "Apply the Zeroth Law of Thermodynamics to real-world scenarios involving thermal equilibrium.",
+    "Understand the importance of thermal contact and the distinction between diathermic and adiabatic walls.",
+    "Practice problems involving the cause and direction of heat flow in different scenarios."
+  ],
+  "examples": [
+    "Consider two cups of water at different temperatures. When they are placed in thermal contact, heat flows from the hotter cup to the cooler cup until they reach thermal equilibrium at the same temperature.",
+    "A metal rod is placed between two blocks of ice and steam. Heat flows from the steam to the ice until all three systems reach thermal equilibrium at the same temperature.",
+    "A thermometer is placed in a beaker of water. The thermometer reaches thermal equilibrium with the water, and its reading indicates the temperature of the water.",
+    "Two systems, A and B, are each in thermal equilibrium with a third system, C. According to the Zeroth Law, systems A and B are in thermal equilibrium with each other.",
+    "A metal rod expands when heated, demonstrating thermal expansion. The change in length can be calculated using ΔL = L₀ α ΔT.",
+    "A black body at 500 K emits radiation according to the Stefan-Boltzmann law: Q = ε σ A (T⁴ - T_s⁴)."
+  ],
+  "practice": [
+    "Solve problems involving heat transfer using conduction, convection, and radiation.",
+    "Apply the Zeroth Law of Thermodynamics to determine thermal equilibrium.",
+    "Calculate the change in dimensions due to thermal expansion using the appropriate formulas.",
+    "Determine the final equilibrium temperature in problems involving heat transfer between systems.",
+    "Explain the significance of thermal equilibrium in the design and analysis of thermal systems.",
+    "Apply the formulas for thermal expansion to real-world scenarios.",
+    "Calculate heat transfer for temperature changes using Q = m c ΔT.",
+    "Apply the Zeroth Law of Thermodynamics to real-world scenarios involving thermal equilibrium.",
+    "Determine the direction of heat flow in different scenarios."
+  ],
+  "universalFacts": [
+    "Heat always flows from a region of higher temperature to a region of lower temperature.",
+    "Thermal equilibrium is a state where there is no net heat flow between systems, indicating they have the same temperature.",
+    "The Zeroth Law of Thermodynamics establishes temperature as a well-defined property.",
+    "Thermal expansion is the increase in dimensions of a substance when its temperature is increased.",
+    "Heat transfer mechanisms include conduction, convection, and radiation.",
+    "The direction of heat flow is determined by the temperature gradient between two systems.",
+    "In a closed system, heat flow continues until thermal equilibrium is reached.",
+    "Understanding the cause and direction of heat flow is essential for designing and analyzing thermal systems and devices."
+  ],
+  "confusion": [
+    "Distinguish between thermal energy and heat. Thermal energy is the total kinetic energy of the molecules in a substance, while heat is the energy transferred between two systems due to a temperature difference.",
+    "Understand the difference between temperature and thermal energy. Temperature is a measure of the average kinetic energy of the molecules, while thermal energy is the total kinetic energy.",
+    "Apply the Zeroth Law of Thermodynamics correctly to determine thermal equilibrium.",
+    "Apply the formulas for thermal expansion to calculate changes in dimensions.",
+    "Distinguish between conduction, convection, and radiation as mechanisms of heat transfer.",
+    "Understand the cause and direction of heat flow in different scenarios.",
+    "Apply the formulas for heat transfer using conduction, convection, and radiation.",
+    "Convert between different temperature scales correctly.",
+    "Understand the significance of thermal equilibrium in the design and analysis of thermal systems."
+  ],
+  "importantConcepts": [
+    "Cause and direction of heat flow — heat is energy in transit driven ONLY by temperature difference, always hot → cold. Example: tea at 80 °C in a 25 °C room cools; ice at 0 °C in the same room absorbs heat — the room is 'cooler than tea' and 'warmer than ice' simultaneously, and heat flows in opposite directions in the two cases.",
+    "Thermal energy vs internal energy — thermal energy is the random kinetic energy of molecular motion; internal energy adds potential energy of intermolecular forces. Example: melting ice absorbs 334 kJ/kg with NO temperature rise — the energy goes into internal potential energy (breaking bonds), not into thermal motion.",
+    "Heat vs temperature — heat is energy (joules), temperature is the measure of molecular KE (kelvin); a bathtub at 30 °C holds far more thermal energy than a cup at 90 °C. Example: the tub can melt more ice than the cup despite being 'colder' — energy content and temperature are different quantities."
+  ],
+  "importantTasks": [
+    "Determine the direction of heat flow in different scenarios.",
+    "Apply the Zeroth Law of Thermodynamics to determine thermal equilibrium.",
+    "Calculate the change in dimensions due to thermal expansion.",
+    "Solve problems involving heat transfer using conduction, convection, and radiation.",
+    "Determine the final equilibrium temperature in problems involving heat transfer between systems.",
+    "Explain the significance of thermal equilibrium in the design and analysis of thermal systems.",
+    "Apply the formulas for thermal expansion to real-world scenarios.",
+    "Calculate heat transfer for temperature changes using Q = m c ΔT."
+  ],
+  "visualType": "thermodynamics",
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Distinguish heat, thermal energy and temperature.",
+      "steps": [
+        "Thermal energy — total internal kinetic energy of particles",
+        "Temperature — average kinetic energy per particle",
+        "Heat — energy in transit due to temperature difference",
+        "Direction: hot → cold spontaneously"
+      ],
+      "answer": "Temperature measures particle agitation; heat is the transferred energy."
+    },
+    {
+      "id": "2",
+      "question": "State the Zeroth law of thermodynamics and its significance.",
+      "steps": [
+        "If A ~ C and B ~ C, then A ~ B (thermal equilibrium)",
+        "Significance — defines temperature as a measurable property",
+        "Basis of thermometry"
+      ],
+      "answer": "The Zeroth law makes temperature a well-defined, measurable quantity."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "Heat flows spontaneously from:",
+      "options": [
+        "Cold to hot",
+        "Hot to cold",
+        "Both ways equally",
+        "Nowhere"
+      ],
+      "answer": "B",
+      "explanation": "Second-law direction."
+    },
+    {
+      "question": "Temperature measures:",
+      "options": [
+        "Total energy",
+        "Average KE of particles",
+        "Heat content",
+        "Mass"
+      ],
+      "answer": "B",
+      "explanation": "Per-particle agitation."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "Heat flows spontaneously from:",
+      "options": [
+        "Cold to hot",
+        "Hot to cold",
+        "Both ways equally",
+        "Nowhere"
+      ],
+      "answer": "B",
+      "explanation": "Second-law direction."
+    },
+    {
+      "question": "Temperature measures:",
+      "options": [
+        "Total energy",
+        "Average KE of particles",
+        "Heat content",
+        "Mass"
+      ],
+      "answer": "B",
+      "explanation": "Per-particle agitation."
+    }
+  ],
+  "practiceQuestions": [
+    "Question bank: distinctions + Zeroth law."
+  ],
+  "specialNotes": [
+    "Mercury thermometer works because thermal equilibrium transfers the body's temperature to the bulb — link Zeroth law to thermometry."
+  ],
+  "importantNotes": [
+    "Heat = energy in transit; temperature = average KE.",
+    "Zeroth law underpins temperature measurement."
+  ],
+  "numericals": [
+    "Conceptual: two bodies at 50 °C and 30 °C touch — state the direction of heat flow and the final equilibrium condition."
+  ],
+  "diagrams": [
+    {
+      "caption": "Thermometer scales comparison",
+      "imageUrl": null,
+      "searchQuery": "Celsius Fahrenheit Kelvin thermometer scale comparison"
+    },
+    {
+      "caption": "Linear thermal expansion",
+      "imageUrl": null,
+      "searchQuery": "linear thermal expansion rod coefficient diagram"
+    },
+    {
+      "caption": "Modes of heat transfer",
+      "imageUrl": null,
+      "searchQuery": "conduction convection radiation heat transfer diagram"
+    },
+    {
+      "caption": "Specific heat capacity experiment",
+      "imageUrl": null,
+      "searchQuery": "specific heat capacity calorimeter experiment diagram"
+    },
+    {
+      "caption": "Latent heat — phase change graph",
+      "imageUrl": null,
+      "searchQuery": "latent heat water heating curve phase change graph"
+    },
+    {
+      "caption": "Gas laws (Boyle, Charles, Gay-Lussac)",
+      "imageUrl": null,
+      "searchQuery": "Boyle Charles Gay-Lussac gas laws P V T diagram"
+    },
+    {
+      "caption": "Ideal gas PV diagram (isothermal)",
+      "imageUrl": null,
+      "searchQuery": "ideal gas PV diagram isothermal adiabatic curve"
+    },
+    {
+      "caption": "Thermal conduction in a rod",
+      "imageUrl": null,
+      "searchQuery": "thermal conduction rod temperature gradient diagram"
+    },
+    {
+      "caption": "Newton's law of cooling curve",
+      "imageUrl": null,
+      "searchQuery": "Newton's law of cooling exponential decay curve"
+    },
+    {
+      "caption": "Kinetic theory of gas molecules",
+      "imageUrl": null,
+      "searchQuery": "kinetic theory gas molecules speed distribution Maxwell"
+    },
+    {
+      "caption": "Heat engine efficiency Carnot cycle",
+      "imageUrl": null,
+      "searchQuery": "Carnot cycle heat engine efficiency PV diagram"
+    },
+    {
+      "title": "Thermal Energy, Heat, and Temperature: Cause and Direction of Heat Flow — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Thermal Energy, Heat, and Temperature: Cause and Direction of Heat Flow Heat and Temperature diagram",
+      "schematic": true,
+      "nodes": [
+        "Heat and Temperature",
+        "Thermal Energy, Heat, and Temperature: Cause and Direction of Heat Flow",
+        "Heat and temperature",
+        "Diagrams",
+        "Diagram: Thermal energy heat temperature cause direction - figure 1",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Thermal Energy, Heat, and Temperature: Cause and Direction of Heat Flow — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Thermal Energy, Heat, and Temperature: Cause and Direction of Heat Flow labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Heat always flows from a region of higher temperature to a region of lower temperature.",
+        "Thermal equilibrium is a state where there is no net heat flow between systems, indicating they have the same temperature.",
+        "The Zeroth Law of Thermodynamics establishes temperature as a well-defined property.",
+        "Sensible heat: Q = mcΔT — 2 kg of water warming 20 K absorbs 2 × 4200 × 20 = 168 kJ; the same heat would raise 2 kg of copper (c = 385) by ~218 K.",
+        "Linear expansion: ΔL = L₀αΔT — a 100 m steel bridge (α = 1.2 × 10⁻⁵/K) grows 12 mm over a 10 K swing; expansion joints exist for this arithmetic."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "summary": "Thermal energy is the total kinetic energy of the molecules in a substance, which depends on the temperature and the number of molecules.",
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "heat-and-temperature",
+    "syllabusIndex": 78,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [
+      "Meaning of thermal equilibrium and Zeroth law of thermodynamics",
+      "Thermal equilibrium as a working principle of a mercury thermometer"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Heat and Temperature",
+    "nebPriorityScore": 54,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 78,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Heat and Temperature), \"Thermal Energy, Heat, and Temperature: Cause and Direction of Heat Flow\" is a quantitative concept topic. It is an entry concept of this unit. It prepares the learner for: Meaning of thermal equilibrium and Zeroth law of thermodynamics; Thermal equilibrium as a working principle of a mercury thermometer. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Cause and direction of heat flow — heat is energy in transit driven ONLY by temperature difference, always hot → cold. Example: tea at 80 °C in a 25 °C room cools; ice at 0 °C in the same room absorbs heat — the room is 'cooler than tea' and 'warmer than ice' simultaneously, and heat flows in opposite directions in the two cases.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: Heat and Temperature."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Cause and direction of heat flow — heat is energy in transit driven ONLY by temperature difference, always hot → cold. Example: tea at 80 °C in a 25 °C room cools; ice at 0 °C in the same room absorbs heat — the room is 'cooler than tea' and 'warmer than ice' simultaneously, and heat flows in opposite directions in the two cases."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Heat always flows from a region of higher temperature to a region of lower temperature. · Thermal equilibrium is a state where there is no net heat flow between systems, indicating they have the same temperature. · The Zeroth Law of Thermodynamics establishes temperature as a well-defined property. · Thermal expansion is the increase in dimensions of a substance when its temperature is increased."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Sensible heat: Q = mcΔT — 2 kg of water warming 20 K absorbs 2 × 4200 × 20 = 168 kJ; the same heat would raise 2 kg of copper (c = 385) by ~218 K. · Linear expansion: ΔL = L₀αΔT — a 100 m steel bridge (α = 1.2 × 10⁻⁵/K) grows 12 mm over a 10 K swing; expansion joints exist for this arithmetic. · Thermal expansion (area): ΔA = A₀ β ΔT · Thermal expansion (volume): ΔV = V₀ γ ΔT"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Heat and temperature → Diagrams → Diagram: Thermal energy heat temperature cause direction - figure 1 → Diagram: Thermal energy heat temperature cause direction - figure 2"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Heat Flow Direction: Heat always flows from a region of higher temperature to a region of lower temperature. This is a fundamental principle of thermodynamics. · Thermal Equilibrium: When two systems are in thermal equilibrium, there is no net heat flow between them, indicating that their temperatures are equal. · Zeroth Law of Thermodynamics: If system A is in thermal equilibrium with system C, and system B is in thermal equilibrium with system C, then system A is in thermal equilibrium with system B. This establishes temperature as a well-defined property."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Consider two cups of water at different temperatures. When they are placed in thermal contact, heat flows from the hotter cup to the cooler cup until they reach thermal equilibrium at the same temperature. · A metal rod is placed between two blocks of ice and steam. Heat flows from the steam to the ice until all three systems reach thermal equilibrium at the same temperature. · A thermometer is placed in a beaker of water. The thermometer reaches thermal equilibrium with the water, and its reading indicates the temperature of the water."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Focus on understanding the cause and direction of heat flow. · Practice problems involving heat transfer using conduction, convection, and radiation. · Understand the significance of thermal equilibrium and the Zeroth Law of Thermodynamics."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Heat and Temperature",
+      "Read the core definition: Cause and direction of heat flow — heat is energy in transit driven ONLY by temperature difference, always hot → cold. Example: tea at 80 °C…",
+      "Study Heat and temperature",
+      "Study Diagrams",
+      "Study Diagram: Thermal energy heat temperature cause direction - figure 1",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "C…",
+        "Th…"
+      ],
+      "mechanism": [
+        "Heat and temperature",
+        "Diagrams",
+        "Diagram: Thermal energy heat temperature cause direction - figure 1",
+        "Diagram: Thermal energy heat temperature cause direction - figure 2"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "L…",
+        "Th…",
+        "The…",
+        "Cond…",
+        "Conve…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "*…",
+        "**…",
+        "**T…"
+      ],
+      "applications": [
+        "…",
+        "A…",
+        "A…",
+        "Two…"
+      ],
+      "commonErrors": [
+        "…",
+        "U…",
+        "Ap…",
+        "App…"
+      ],
+      "workedPractice": [
+        "…",
+        "D…",
+        "St…"
+      ],
+      "examFocus": [
+        "…",
+        "P…",
+        "Un…",
+        "App…"
+      ]
+    },
+    "summary": "Thermal energy is the total kinetic energy of the molecules in a substance, which depends on the temperature and the number of molecules."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "Question bank: distinctions + Zeroth law.",
+      "Consider two cups of water at different temperatures. When they are placed in thermal contact, heat flows from the hotter cup to the cooler cup until they reach thermal equilibrium at the same temperature.",
+      "A metal rod is placed between two blocks of ice and steam. Heat flows from the steam to the ice until all three systems reach thermal equilibrium at the same temperature.",
+      "A thermometer is placed in a beaker of water. The thermometer reaches thermal equilibrium with the water, and its reading indicates the temperature of the water.",
+      "Two systems, A and B, are each in thermal equilibrium with a third system, C. According to the Zeroth Law, systems A and B are in thermal equilibrium with each other."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Thermal Energy, Heat, and Temperature: Cause and Direction of Heat Flow\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Thermal Energy, Heat, and Temperature: Cause and Direction of Heat Flow — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Heat always flows from a region of higher temperature to a region of lower temperature.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Thermal equilibrium is a state where there is no net heat flow between systems, indicating they have the same temperature.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "The Zeroth Law of Thermodynamics establishes temperature as a well-defined property.",
+          "concept"
+        ],
+        [
+          "Key point 4",
+          "Thermal expansion is the increase in dimensions of a substance when its temperature is increased.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Sensible heat: Q = mcΔT — 2 kg of water warming 20 K absorbs 2 × 4200 × 20 = 168 kJ; the same heat would raise 2 kg of copper (c = 385) by ~218 K.",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Linear expansion: ΔL = L₀αΔT — a 100 m steel bridge (α = 1.2 × 10⁻⁵/K) grows 12 mm over a 10 K swing; expansion joints exist for this arithmetic.",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "Distinguish between thermal energy and heat. Thermal energy is the total kinetic energy of the molecules in a substance, while heat is the energy transferred between two systems due to a temperature difference."
+        ],
+        [
+          "Common error",
+          "Understand the difference between temperature and thermal energy. Temperature is a measure of the average kinetic energy of the molecules, while thermal energy is the total kinetic energy."
+        ],
+        [
+          "Common error",
+          "Apply the Zeroth Law of Thermodynamics correctly to determine thermal equilibrium."
+        ],
+        [
+          "Common error",
+          "Apply the formulas for thermal expansion to calculate changes in dimensions."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Sensible heat: Q = mcΔT — 2 kg of water warming 20 K absorbs 2 × 4200 × 20 = 168 kJ; the same heat would raise 2 kg of copper (c = 385) by ~218 K.",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Linear expansion: ΔL = L₀αΔT — a 100 m steel bridge (α = 1.2 × 10⁻⁵/K) grows 12 mm over a 10 K swing; expansion joints exist for this arithmetic.",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Thermal expansion (area): ΔA = A₀ β ΔT",
+          "State symbols and conditions"
+        ],
+        [
+          "Condition / bound",
+          "Heat Flow Direction: Heat always flows from a region of higher temperature to a region of lower temperature. This is a fundamental principle of thermodynamics.",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Thermal Equilibrium: When two systems are in thermal equilibrium, there is no net heat flow between them, indicating that their temperatures are equal.",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Zeroth Law of Thermodynamics: If system A is in thermal equilibrium with system C, and system B is in thermal equilibrium with system C, then system A is in thermal equilibrium with system B. This establishes temperature…",
+          "Check before applying"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Heat flows spontaneously from:",
+          "B",
+          "Second-law direction."
+        ],
+        [
+          "Q2",
+          "Temperature measures:",
+          "B",
+          "Per-particle agitation."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Pressure–volume relation",
+      "type": "curve-graph",
+      "xAxis": "Volume (V)",
+      "yAxis": "Pressure (P)",
+      "relation": "PV = constant at fixed temperature (Boyle's law)",
+      "shapeDescription": "Rectangular hyperbola; shifts outward at higher temperature",
+      "examUse": "Explain gas-law numericals and graph-based MCQs",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Thermal Energy, Heat, and Temperature: Cause and Direction of Heat Flow — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Thermal Energy, Heat, and Temperature: Cause and Direction of Heat Flow Heat and Temperature diagram",
+      "schematic": true,
+      "nodes": [
+        "Heat and Temperature",
+        "Thermal Energy, Heat, and Temperature: Cause and Direction of Heat Flow",
+        "Heat and temperature",
+        "Diagrams",
+        "Diagram: Thermal energy heat temperature cause direction - figure 1",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Thermal Energy, Heat, and Temperature: Cause and Direction of Heat Flow — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Thermal Energy, Heat, and Temperature: Cause and Direction of Heat Flow labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Heat always flows from a region of higher temperature to a region of lower temperature.",
+        "Thermal equilibrium is a state where there is no net heat flow between systems, indicating they have the same temperature.",
+        "The Zeroth Law of Thermodynamics establishes temperature as a well-defined property.",
+        "Sensible heat: Q = mcΔT — 2 kg of water warming 20 K absorbs 2 × 4200 × 20 = 168 kJ; the same heat would raise 2 kg of copper (c = 385) by ~218 K.",
+        "Linear expansion: ΔL = L₀αΔT — a 100 m steel bridge (α = 1.2 × 10⁻⁵/K) grows 12 mm over a 10 K swing; expansion joints exist for this arithmetic."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Thermal Energy, Heat, and Temperature: Cause and Direction of Heat Flow",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Thermal energy is the total kinetic energy of the molecules in a substance, which depends on the temperature and the number of molecules.",
+          "Cause and direction of heat flow — heat is energy in transit driven ONLY by temperature difference, always hot → cold. Example: tea at 80 °C in a 25 °C room cools; ice at 0 °C in the same room absorbs heat — the room is 'cooler than tea' and 'warmer than ice' simultaneously, and heat flows in opposite directions in the two cases.",
+          "Thermal energy vs internal energy — thermal energy is the random kinetic energy of molecular motion; internal energy adds potential energy of intermolecular forces. Example: melting ice absorbs 334 kJ/kg with NO temperature rise — the energy goes into internal potential energy (breaking bonds), not into thermal motion.",
+          "Heat vs temperature — heat is energy (joules), temperature is the measure of molecular KE (kelvin); a bathtub at 30 °C holds far more thermal energy than a cup at 90 °C. Example: the tub can melt more ice than the cup despite being 'colder' — energy content and temperature are different quantities.",
+          "Heat always flows from a region of higher temperature to a region of lower temperature.",
+          "Thermal equilibrium is a state where there is no net heat flow between systems, indicating they have the same temperature."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Heat and temperature",
+          "Diagrams",
+          "Diagram: Thermal energy heat temperature cause direction - figure 1",
+          "Diagram: Thermal energy heat temperature cause direction - figure 2",
+          "Heat always flows from a region of higher temperature to a region of lower temperature.",
+          "Thermal equilibrium is a state where there is no net heat flow between systems, indicating they have the same temperature."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Sensible heat: Q = mcΔT — 2 kg of water warming 20 K absorbs 2 × 4200 × 20 = 168 kJ; the same heat would raise 2 kg of copper (c = 385) by ~218 K.",
+          "Linear expansion: ΔL = L₀αΔT — a 100 m steel bridge (α = 1.2 × 10⁻⁵/K) grows 12 mm over a 10 K swing; expansion joints exist for this arithmetic.",
+          "Thermal expansion (area): ΔA = A₀ β ΔT",
+          "Thermal expansion (volume): ΔV = V₀ γ ΔT",
+          "Conduction: Q/t = kAΔT/d — a 4 mm glass window (k = 0.8) of 1 m² loses 2,000 W for a 10 K inside-outside difference; double glazing halves d... no, doubles d, halving the loss.",
+          "**Heat Flow Direction:** Heat always flows from a region of higher temperature to a region of lower temperature. This is a fundamental principle of thermodynamics."
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Consider two cups of water at different temperatures. When they are placed in thermal contact, heat flows from the hotter cup to the cooler cup until they reach thermal equilibrium at the same temperature.",
+          "A metal rod is placed between two blocks of ice and steam. Heat flows from the steam to the ice until all three systems reach thermal equilibrium at the same temperature.",
+          "A thermometer is placed in a beaker of water. The thermometer reaches thermal equilibrium with the water, and its reading indicates the temperature of the water.",
+          "Two systems, A and B, are each in thermal equilibrium with a third system, C. According to the Zeroth Law, systems A and B are in thermal equilibrium with each other."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "Distinguish between thermal energy and heat. Thermal energy is the total kinetic energy of the molecules in a substance, while heat is the energy transferred between two systems due to a temperature difference.",
+          "Understand the difference between temperature and thermal energy. Temperature is a measure of the average kinetic energy of the molecules, while thermal energy is the total kinetic energy.",
+          "Apply the Zeroth Law of Thermodynamics correctly to determine thermal equilibrium.",
+          "Apply the formulas for thermal expansion to calculate changes in dimensions."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Use Q = m c ΔT to calculate heat transfer for temperature changes.",
+          "Use ΔL = L₀ α ΔT to calculate the change in length due to thermal expansion.",
+          "Use Q = -k A (dT/dx) for conduction heat transfer.",
+          "Focus on understanding the cause and direction of heat flow.",
+          "Practice problems involving heat transfer using conduction, convection, and radiation."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "Question bank: distinctions + Zeroth law."
+        ]
+      }
+    ]
+  }
+}

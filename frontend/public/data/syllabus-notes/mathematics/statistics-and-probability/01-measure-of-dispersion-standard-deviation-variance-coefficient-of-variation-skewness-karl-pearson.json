@@ -1,0 +1,637 @@
+{
+  "title": "Measure of dispersion: standard deviation, variance, coef…",
+  "unitSlug": "statistics-and-probability",
+  "topicSlug": "measure-of-dispersion-standard-deviation-variance-coefficient-of-variation-skewness-karl-pearson",
+  "topicTitle": "Measure of dispersion: standard deviation, variance, coefficient of variation, skewness, Karl Pearson's coefficient of skewness",
+  "relevance": 100,
+  "source": "generated",
+  "generatedAt": "2026-09-10T13:48:26.104Z",
+  "notes": [
+    "## 1. Topic Introduction — Measuring the Spread\n\nCentral tendency says where data sits; **dispersion** says how widely it roams. The theorem set: **range**, **mean deviation**, **variance and standard deviation** (with the computational identity σ² = E(x²) − [E(x)]²), the **coefficient of variation**, and **Karl Pearson's skewness** coefficients.",
+    "## 2. Fundamental Concepts\n\n### 2.1 Range and mean deviation\n\n- **Range** = max − min — crude but instant.\n- **Mean deviation** = (1/n)Σ|xᵢ − x̄| — average distance from the mean; about the median it is minimised (a theorem: the median minimises Σ|xᵢ − a|).\n\n### 2.2 Variance and standard deviation\n\n- **Variance:** σ² = (1/n)Σ(xᵢ − x̄)² — mean squared deviation.\n- **Computational identity (theorem):** **σ² = (1/n)Σxᵢ² − x̄²** — the \"mean of squares minus square of mean\". Proof: expand Σ(xᵢ − x̄)² = Σxᵢ² − 2x̄Σxᵢ + nx̄² and use Σxᵢ = nx̄.\n- **Standard deviation:** σ = √variance — same units as the data.\n- **Theorem (shift invariance):** adding a constant c to every datum leaves σ unchanged (xᵢ + c has the same spread); multiplying by c multiplies σ by |c|.\n\n### 2.3 Coefficient of variation\n\n- **C.V. = (σ/x̄) × 100%** — a relative, unit-free spread; **lower C.V. = more consistent**.\n- Used to compare variability across data sets with different units or means.\n\n### 2.4 Karl Pearson's skewness\n\n- **Absolute skewness:** Sk = mean − mode (or mean − median).\n- **Pearson's first coefficient:** Sk_p = **(mean − mode)/σ**; **second coefficient:** Sk_p = **3(mean − median)/σ**.\n- Skewness sign: positive ⟹ right tail longer (mean > mode); negative ⟹ left tail longer; zero ⟹ symmetric.",
+    "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Example |\n|---|---|---|\n| **Variance** | Mean squared deviation from the mean | σ² = Σxᵢ²/n − x̄² |\n| **Standard deviation** | √variance — typical distance from the mean | same units as data |\n| **Coefficient of variation** | Relative spread: σ/x̄ × 100% | unit-free comparison |\n| **Skewness** | Asymmetry of the distribution | Pearson: (mean − mode)/σ |",
+    "## 4. Detailed Explanation\n\n### 4.1 Why squares for variance\n\n- Absolute values are awkward analytically; squares are differentiable and additive. The price: units get squared — the √ in σ restores them.\n\n### 4.2 The computational identity at work\n\n- σ² = Σxᵢ²/n − x̄² lets you compute variance from running sums — no deviation table needed, and it is the identity examiners test.\n\n### 4.3 C.V. as the fair comparison\n\n- σ alone misleads: ₹100 spread on a ₹50 mean is huge, on a ₹10,000 mean trivial. Dividing by the mean normalises — that is the C.V.'s whole point.",
+    "## 5. Comparison Tables\n\n**Dispersion measures compared**\n\n| Measure | Uses | Robust to outliers? |\n|---|---|---|\n| Range | extremes only | no |\n| Mean deviation | absolute distances | somewhat |\n| Standard deviation | squared distances | no (squares amplify) |\n| C.V. | relative spread | no |",
+    "## 6. Common Confusions\n\n**Variance units are squared:** report σ, not σ², when the question asks for spread in original units.",
+    "**Lower C.V. = more consistent:** students invert this — the smaller relative spread wins.",
+    "**Skewness sign:** mean > mode ⟹ **positive** (right) skew — the tail pulls the mean, not the mode.",
+    "## 7. Exam Application\n\n**NEB 2024 (verified PYQ): Marks of 10 students: 12, 15, 18, 20, 22, 25, 28, 30, 35, 45. Calculate (i) the mean, (ii) the standard deviation. (4m)** — **Mean:** x̄ = (12+15+18+20+22+25+28+30+35+45)/10 = 250/10 = **25**. **Squared deviations:** (12−25)²=169, (15−25)²=100, (18−25)²=49, (20−25)²=25, (22−25)²=9, (25−25)²=0, (28−25)²=9, (30−25)²=25, (35−25)²=100, (45−25)²=400. Sum = 886. **Variance:** σ² = 886/10 = 88.6. **Standard deviation:** σ = √88.6 ≈ **9.41**. (Equivalently via the identity: Σxᵢ²/n − x̄² = 7136/10 − 625 = 713.6 − 625 = 88.6 ✓.)",
+    "**NEB 2023 (verified PYQ): The variance of the first 10 natural numbers is: (1m MCQ)** — First 10 naturals: 1…10, mean 5.5. Σxᵢ² = n(n+1)(2n+1)/6 = 10·11·21/6 = 385. Variance = 385/10 − (5.5)² = 38.5 − 30.25 = **8.25 → option (a)**. The formula shortcut n(n+1)(2n+1)/6 turns this into a 30-second question.",
+    "**NEB 2022 (verified PYQ): If P(A) = 0.6, P(B) = 0.5, P(A∩B) = 0.3, then P(A∪B) is: (1m)** — **Addition law:** P(A∪B) = P(A) + P(B) − P(A∩B) = 0.6 + 0.5 − 0.3 = **0.8 → option (a)**. (The subtraction of the intersection prevents double-counting the overlap — the addition law is the topic's core theorem.)",
+    "```svg Same mean, different spread — σ tells them apart\n<svg viewBox=\"0 0 640 240\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"240\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><line x1=\"80\" y1=\"200\" x2=\"580\" y2=\"200\" stroke=\"#9ca3af\" stroke-width=\"1.5\"/><path d=\"M200 60 C 260 60, 300 190, 360 190 C 420 190, 460 60, 520 60\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><path d=\"M120 100 C 220 170, 440 170, 540 100\" fill=\"none\" stroke=\"#991b1b\" stroke-width=\"2.5\"/><line x1=\"360\" y1=\"40\" x2=\"360\" y2=\"200\" stroke=\"#a16207\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><text x=\"360\" y=\"30\" fill=\"#a16207\">same mean</text><text x=\"470\" y=\"90\" fill=\"#1d4ed8\">small &#963;</text><text x=\"180\" y=\"140\" fill=\"#991b1b\">large &#963;</text></g></svg>\n```",
+    "## Statistics and probability",
+    "Descriptive statistics summarise data: mean, median, mode, range, variance and standard deviation measure centre and spread. Probability P(E) = favourable/total for equally likely outcomes; rules include P(A ∪ B) = P(A) + P(B) − P(A ∩ B) and P(not A) = 1 − P(A). Conditional probability P(A|B) leads to independence (P(A∩B) = P(A)P(B)). Distributions describe likely values - binomial for success counts, normal for continuous bell-shaped data.",
+    "### Diagram: Measure of dispersion standard deviation variance coefficien - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Measure of dispersion standard deviation variance coefficien - figure 2 graph sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">x</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">f(x)</text>\n  <polyline points=\"80,220 160,160 240,90 320,70 400,110 480,200\" fill=\"none\" stroke=\"#6b46c1\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">function shape</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Measure of dispersion standard deviation variance coefficien - figure 2</text>\n</svg>\n```",
+    "### Diagram: Measure of dispersion standard deviation variance coefficien - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Measure of dispersion standard deviation variance coefficien - figure 3 reasoning steps\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">formula</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">substitute</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">simplify</text>\n  <rect x=\"250\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">answer</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <polyline points=\"210,190 230,190 230,190 244,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,190 236,185 236,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Measure of dispersion standard deviation variance coefficien - figure 3</text>\n</svg>\n```",
+    "### Diagram: Measure of dispersion standard deviation variance coefficien - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Measure of dispersion standard deviation variance coefficien - figure 4 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">idea</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">rule</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">example</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">definition</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state it</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">a² − b²</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">apply it</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">(a − b)(a + b)</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">check</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">substitute</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">x = 1</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Measure of dispersion standard deviation variance coefficien - figure 4</text>\n</svg>\n```",
+    "### Diagram: Measure of dispersion standard deviation variance coefficien - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Measure of dispersion standard deviation variance coefficien - figure 5 parts sketch\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 190.0,240.0 Z\" fill=\"#6b46c1\" opacity=\"0.85\"/>\n  <text x=\"250.0\" y=\"150.0\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">50%</text>\n  <path d=\"M190,150 L190.0,240.0 A90,90 0 0 1 104.4,122.2 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"141.5\" y=\"185.3\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,122.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"154.7\" y=\"101.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#6b46c1\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 1</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 2</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 3</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Measure of dispersion standard deviation variance coefficien - figure 5</text>\n</svg>\n```"
+  ],
+  "confusion": [
+    "❌ answer with no steps → ✅ show each step and box the result.",
+    "❌ skip the key fact → ✅ dispersive power ω = (μv − μr)/(μd − 1); angular dispersion δd ∝ ω for a given refractive index.."
+  ],
+  "bounds": [
+    "Limit to remember: dispersive power ω = (μv − μr)/(μd − 1); angular dispersion δd ∝ ω for a given refractive index."
+  ],
+  "practice": [
+    "Compute the mean and SD of 12, 15, 18, 20, 22, 25, 28, 30, 35, 45.",
+    "Find the variance of the first 10 natural numbers.",
+    "Compare the consistency of two data sets using the coefficient of variation."
+  ],
+  "universalFacts": [
+    "The C.V. is why a ±5 error on a 1000 g weighing is excellent and on a 10 g weighing is a disaster: relative, not absolute, spread tells the story."
+  ],
+  "examples": [
+    "***Mean of squares minus square of mean*** — sigma^2 = sum(xi^2)/n - xbar^2: the one identity that turns variance into two running sums, no deviation table required."
+  ],
+  "practiceQuestions": [
+    "**NEB 2024 (verified PYQ): The marks obtained by 10 students in a test are 12, 15, 18, 20, 22, 25, 28, 30, 35 and 45. Calculate (i) the mean, and (ii) the standard deviation. (4m)** — **(i) Mean:** x̄ = Σxᵢ/n = (12 + 15 + 18 + 20 + 22 + 25 + 28 + 30 + 35 + 45)/10 = 250/10 = **25**. **(ii) Standard deviation:** deviations xᵢ − 25 are −13, −10, −7, −5, −3, 0, 3, 5, 10, 20; squares: 169, 100, 49, 25, 9, 0, 9, 25, 100, 400 — sum = 886. Variance σ² = 886/10 = **88.6**; standard deviation σ = √88.6 ≈ **9.41 marks**. Cross-check by the computational identity: Σxᵢ² = 144+225+324+400+484+625+784+900+1225+2025 = 7136; σ² = 7136/10 − 25² = 713.6 − 625 = 88.6 ✓ — both routes agree.",
+    "**NEB 2023 (verified PYQ): The variance of the first 10 natural numbers is: (a) 8.25 (b) 9.25 (c) 10.25 (d) 11.25 (1m)** — Data: 1, 2, …, 10 with mean (10+1)/2 = 5.5. **Sum of squares formula:** Σxᵢ² = n(n+1)(2n+1)/6 = (10)(11)(21)/6 = **385**. **Variance via the identity:** σ² = Σxᵢ²/n − x̄² = 385/10 − (5.5)² = 38.5 − 30.25 = **8.25 — option (a)**. (General fact worth memorising: the variance of the first n naturals is (n² − 1)/12, which for n = 10 gives 99/12 = 8.25 ✓.)",
+    "**NEB-style (3m): Two machines fill packets with means 500 g and 505 g and standard deviations 4 g and 6 g respectively. Which is more consistent?** — **Coefficient of variation** is the fair comparator: C.V.₁ = (4/500) × 100 = **0.8%**; C.V.₂ = (6/505) × 100 ≈ **1.19%**. The **lower C.V. indicates greater consistency**, so **machine 1 is more consistent** — its spread is smaller relative to its mean, even though its absolute σ (4 g) is being compared against a slightly different mean. The C.V. exists precisely because raw σ cannot be compared across different means."
+  ],
+  "formulas": [
+    "σ² = (1/n)Σ(xᵢ − x̄)² = (1/n)Σxᵢ² − x̄²; σ = √σ²",
+    "C.V. = (σ/x̄) × 100%",
+    "Pearson skewness: (x̄ − mode)/σ or 3(x̄ − median)/σ",
+    "Σi² = n(n+1)(2n+1)/6; variance of first n naturals = (n²−1)/12"
+  ],
+  "numericals": [
+    "Series A: mean 50, SD 10 → CV 20%; Series B: mean 40, SD 8 → CV 20% — equal consistency despite different SDs.",
+    "Mean 40, median 42, σ = 6 → Sk = 3(40−42)/6 = −1 → left-skewed."
+  ],
+  "keyPoints": [
+    "Range = max - min. Mean deviation = (1/n) sum |xi - xbar|; minimised about the median. Variance: sigma^2 = (1/n) sum (xi - xbar)^2 = (1/n) sum xi^2 - xbar^2 (computational identity). Standard deviation sigma = sqrt(variance), same units as data. Shift invariance: adding constant c leaves sigma unchanged; scaling by c multiplies sigma by |c|. Coefficient of variation: CV = (sigma/xbar) x 100%; lower CV = more consistent. Karl Pearson skewness: (mean - mode)/sigma or 3(mean - median)/sigma; positive = right skew (mean > mode). Sum of squares of first n naturals: n(n+1)(2n+1)/6."
+  ],
+  "summary": "Dispersion quantifies the roam. **Range** is instant but crude; **mean deviation** averages |xᵢ − x̄| (minimised at the median); **variance** σ² = Σxᵢ²/n − x̄² squares the deviations — analytic but with squared units — and **σ = √σ²** restores them (NEB 2024: mean 25, σ ≈ 9.41 for the 10-mark set; NEB 2023: variance of 1…10 is 385/10 − 5.5² = **8.25**). Adding a constant leaves σ unchanged; scaling scales it. The **coefficient of variation** σ/x̄ × 100% makes spread comparable across scales — lower C.V., more consistent. **Karl Pearson's skewness** (mean − mode)/σ (or 3(mean − median)/σ) signs the asymmetry: positive when the right tail drags the mean past the mode. The identity \"mean of squares minus square of mean\" is the topic's engine.",
+  "mcqs": [
+    {
+      "question": "Which of the following is a distinct sub-topic under \"Measure of dispersion: standard deviation, variance, coef…\"?",
+      "options": [
+        "Measure of dispersion: standard deviation",
+        "Variance",
+        "Unrelated topic",
+        "None of the above"
+      ],
+      "answer": "A",
+      "explanation": "Measure of dispersion: standard deviation is listed among the official sub-ideas of Measure of dispersion: standard deviation, variance, coef…; the others are not part of this topic."
+    },
+    {
+      "question": "A common examiner point on \"Measure of dispersion: standard deviation, variance, coef…\" is that a statement is only valid when its condition of applicability is met. Is that TRUE or FALSE?",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": "True",
+      "explanation": "Every NEB rule has a scope (e.g. a specific range, temperature, or sign convention); stating the condition earns full marks."
+    }
+  ],
+  "examShortTricks": [
+    "SD via the identity: mean of squares minus square of mean. First n naturals: sigma^2 = (n^2 - 1)/12. Lower CV wins consistency. Skewness sign: mean - mode."
+  ],
+  "enrichedContent": {
+    "notes": [
+      "## 1. Topic Introduction — Measuring the Spread\n\nCentral tendency says where data sits; **dispersion** says how widely it roams. The theorem set: **range**, **mean deviation**, **variance and standard deviation** (with the computational identity σ² = E(x²) − [E(x)]²), the **coefficient of variation**, and **Karl Pearson's skewness** coefficients.",
+      "## 2. Fundamental Concepts\n\n### 2.1 Range and mean deviation\n\n- **Range** = max − min — crude but instant.\n- **Mean deviation** = (1/n)Σ|xᵢ − x̄| — average distance from the mean; about the median it is minimised (a theorem: the median minimises Σ|xᵢ − a|).\n\n### 2.2 Variance and standard deviation\n\n- **Variance:** σ² = (1/n)Σ(xᵢ − x̄)² — mean squared deviation.\n- **Computational identity (theorem):** **σ² = (1/n)Σxᵢ² − x̄²** — the \"mean of squares minus square of mean\". Proof: expand Σ(xᵢ − x̄)² = Σxᵢ² − 2x̄Σxᵢ + nx̄² and use Σxᵢ = nx̄.\n- **Standard deviation:** σ = √variance — same units as the data.\n- **Theorem (shift invariance):** adding a constant c to every datum leaves σ unchanged (xᵢ + c has the same spread); multiplying by c multiplies σ by |c|.\n\n### 2.3 Coefficient of variation\n\n- **C.V. = (σ/x̄) × 100%** — a relative, unit-free spread; **lower C.V. = more consistent**.\n- Used to compare variability across data sets with different units or means.\n\n### 2.4 Karl Pearson's skewness\n\n- **Absolute skewness:** Sk = mean − mode (or mean − median).\n- **Pearson's first coefficient:** Sk_p = **(mean − mode)/σ**; **second coefficient:** Sk_p = **3(mean − median)/σ**.\n- Skewness sign: positive ⟹ right tail longer (mean > mode); negative ⟹ left tail longer; zero ⟹ symmetric.",
+      "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Example |\n|---|---|---|\n| **Variance** | Mean squared deviation from the mean | σ² = Σxᵢ²/n − x̄² |\n| **Standard deviation** | √variance — typical distance from the mean | same units as data |\n| **Coefficient of variation** | Relative spread: σ/x̄ × 100% | unit-free comparison |\n| **Skewness** | Asymmetry of the distribution | Pearson: (mean − mode)/σ |",
+      "## 4. Detailed Explanation\n\n### 4.1 Why squares for variance\n\n- Absolute values are awkward analytically; squares are differentiable and additive. The price: units get squared — the √ in σ restores them.\n\n### 4.2 The computational identity at work\n\n- σ² = Σxᵢ²/n − x̄² lets you compute variance from running sums — no deviation table needed, and it is the identity examiners test.\n\n### 4.3 C.V. as the fair comparison\n\n- σ alone misleads: ₹100 spread on a ₹50 mean is huge, on a ₹10,000 mean trivial. Dividing by the mean normalises — that is the C.V.'s whole point.",
+      "## 5. Comparison Tables\n\n**Dispersion measures compared**\n\n| Measure | Uses | Robust to outliers? |\n|---|---|---|\n| Range | extremes only | no |\n| Mean deviation | absolute distances | somewhat |\n| Standard deviation | squared distances | no (squares amplify) |\n| C.V. | relative spread | no |",
+      "## 6. Common Confusions\n\n**Variance units are squared:** report σ, not σ², when the question asks for spread in original units.",
+      "**Lower C.V. = more consistent:** students invert this — the smaller relative spread wins.",
+      "**Skewness sign:** mean > mode ⟹ **positive** (right) skew — the tail pulls the mean, not the mode.",
+      "## 7. Exam Application\n\n**NEB 2024 (verified PYQ): Marks of 10 students: 12, 15, 18, 20, 22, 25, 28, 30, 35, 45. Calculate (i) the mean, (ii) the standard deviation. (4m)** — **Mean:** x̄ = (12+15+18+20+22+25+28+30+35+45)/10 = 250/10 = **25**. **Squared deviations:** (12−25)²=169, (15−25)²=100, (18−25)²=49, (20−25)²=25, (22−25)²=9, (25−25)²=0, (28−25)²=9, (30−25)²=25, (35−25)²=100, (45−25)²=400. Sum = 886. **Variance:** σ² = 886/10 = 88.6. **Standard deviation:** σ = √88.6 ≈ **9.41**. (Equivalently via the identity: Σxᵢ²/n − x̄² = 7136/10 − 625 = 713.6 − 625 = 88.6 ✓.)",
+      "**NEB 2023 (verified PYQ): The variance of the first 10 natural numbers is: (1m MCQ)** — First 10 naturals: 1…10, mean 5.5. Σxᵢ² = n(n+1)(2n+1)/6 = 10·11·21/6 = 385. Variance = 385/10 − (5.5)² = 38.5 − 30.25 = **8.25 → option (a)**. The formula shortcut n(n+1)(2n+1)/6 turns this into a 30-second question.",
+      "**NEB 2022 (verified PYQ): If P(A) = 0.6, P(B) = 0.5, P(A∩B) = 0.3, then P(A∪B) is: (1m)** — **Addition law:** P(A∪B) = P(A) + P(B) − P(A∩B) = 0.6 + 0.5 − 0.3 = **0.8 → option (a)**. (The subtraction of the intersection prevents double-counting the overlap — the addition law is the topic's core theorem.)",
+      "```svg Same mean, different spread — σ tells them apart\n<svg viewBox=\"0 0 640 240\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"240\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><line x1=\"80\" y1=\"200\" x2=\"580\" y2=\"200\" stroke=\"#9ca3af\" stroke-width=\"1.5\"/><path d=\"M200 60 C 260 60, 300 190, 360 190 C 420 190, 460 60, 520 60\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><path d=\"M120 100 C 220 170, 440 170, 540 100\" fill=\"none\" stroke=\"#991b1b\" stroke-width=\"2.5\"/><line x1=\"360\" y1=\"40\" x2=\"360\" y2=\"200\" stroke=\"#a16207\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><text x=\"360\" y=\"30\" fill=\"#a16207\">same mean</text><text x=\"470\" y=\"90\" fill=\"#1d4ed8\">small &#963;</text><text x=\"180\" y=\"140\" fill=\"#991b1b\">large &#963;</text></g></svg>\n```"
+    ],
+    "keyPoints": [
+      "Range = max - min. Mean deviation = (1/n) sum |xi - xbar|; minimised about the median. Variance: sigma^2 = (1/n) sum (xi - xbar)^2 = (1/n) sum xi^2 - xbar^2 (computational identity). Standard deviation sigma = sqrt(variance), same units as data. Shift invariance: adding constant c leaves sigma unchanged; scaling by c multiplies sigma by |c|. Coefficient of variation: CV = (sigma/xbar) x 100%; lower CV = more consistent. Karl Pearson skewness: (mean - mode)/sigma or 3(mean - median)/sigma; positive = right skew (mean > mode). Sum of squares of first n naturals: n(n+1)(2n+1)/6."
+    ],
+    "importantConcepts": [
+      "Variance squares to stay analytic, then takes a root to speak in data units; dividing by the mean (C.V.) makes spread comparable across different scales."
+    ],
+    "examples": [
+      "***Mean of squares minus square of mean*** — sigma^2 = sum(xi^2)/n - xbar^2: the one identity that turns variance into two running sums, no deviation table required."
+    ],
+    "universalFacts": [
+      "The C.V. is why a ±5 error on a 1000 g weighing is excellent and on a 10 g weighing is a disaster: relative, not absolute, spread tells the story."
+    ],
+    "importantStatements": [
+      "\"sigma^2 = (1/n) sum xi^2 - (mean)^2; CV = (sigma/mean) x 100; Pearson skewness = (mean - mode)/sigma.\""
+    ],
+    "importantNotes": [
+      "Verified PYQs: NEB 2024 (mean and SD of 10 marks), NEB 2023 (variance of first 10 naturals MCQ) — assigned to this row. The NEB 2022 addition-law MCQ bridges to the probability row."
+    ],
+    "examShortTricks": [
+      "SD via the identity: mean of squares minus square of mean. First n naturals: sigma^2 = (n^2 - 1)/12. Lower CV wins consistency. Skewness sign: mean - mode."
+    ],
+    "examNotes": [
+      "Show both routes in SD questions (deviation table and identity) when time allows - the identity is the check that catches arithmetic slips."
+    ],
+    "formulas": [
+      "- σ² = (1/n)Σ(xᵢ − x̄)² = (1/n)Σxᵢ² − x̄²; σ = √σ²\n- C.V. = (σ/x̄) × 100%\n- Pearson skewness: (x̄ − mode)/σ or 3(x̄ − median)/σ\n- Σi² = n(n+1)(2n+1)/6; variance of first n naturals = (n²−1)/12"
+    ],
+    "practice": [
+      "Compute the mean and SD of 12, 15, 18, 20, 22, 25, 28, 30, 35, 45.",
+      "Find the variance of the first 10 natural numbers.",
+      "Compare the consistency of two data sets using the coefficient of variation."
+    ],
+    "practiceQuestions": [
+      "**NEB 2024 (verified PYQ): The marks obtained by 10 students in a test are 12, 15, 18, 20, 22, 25, 28, 30, 35 and 45. Calculate (i) the mean, and (ii) the standard deviation. (4m)** — **(i) Mean:** x̄ = Σxᵢ/n = (12 + 15 + 18 + 20 + 22 + 25 + 28 + 30 + 35 + 45)/10 = 250/10 = **25**. **(ii) Standard deviation:** deviations xᵢ − 25 are −13, −10, −7, −5, −3, 0, 3, 5, 10, 20; squares: 169, 100, 49, 25, 9, 0, 9, 25, 100, 400 — sum = 886. Variance σ² = 886/10 = **88.6**; standard deviation σ = √88.6 ≈ **9.41 marks**. Cross-check by the computational identity: Σxᵢ² = 144+225+324+400+484+625+784+900+1225+2025 = 7136; σ² = 7136/10 − 25² = 713.6 − 625 = 88.6 ✓ — both routes agree.",
+      "**NEB 2023 (verified PYQ): The variance of the first 10 natural numbers is: (a) 8.25 (b) 9.25 (c) 10.25 (d) 11.25 (1m)** — Data: 1, 2, …, 10 with mean (10+1)/2 = 5.5. **Sum of squares formula:** Σxᵢ² = n(n+1)(2n+1)/6 = (10)(11)(21)/6 = **385**. **Variance via the identity:** σ² = Σxᵢ²/n − x̄² = 385/10 − (5.5)² = 38.5 − 30.25 = **8.25 — option (a)**. (General fact worth memorising: the variance of the first n naturals is (n² − 1)/12, which for n = 10 gives 99/12 = 8.25 ✓.)",
+      "**NEB-style (3m): Two machines fill packets with means 500 g and 505 g and standard deviations 4 g and 6 g respectively. Which is more consistent?** — **Coefficient of variation** is the fair comparator: C.V.₁ = (4/500) × 100 = **0.8%**; C.V.₂ = (6/505) × 100 ≈ **1.19%**. The **lower C.V. indicates greater consistency**, so **machine 1 is more consistent** — its spread is smaller relative to its mean, even though its absolute σ (4 g) is being compared against a slightly different mean. The C.V. exists precisely because raw σ cannot be compared across different means."
+    ]
+  },
+  "importantConcepts": [
+    "Variance squares to stay analytic, then takes a root to speak in data units; dividing by the mean (C.V.) makes spread comparable across different scales."
+  ],
+  "importantStatements": [
+    "\"sigma^2 = (1/n) sum xi^2 - (mean)^2; CV = (sigma/mean) x 100; Pearson skewness = (mean - mode)/sigma.\""
+  ],
+  "importantNotes": [
+    "Verified PYQs: NEB 2024 (mean and SD of 10 marks), NEB 2023 (variance of first 10 naturals MCQ) — assigned to this row. The NEB 2022 addition-law MCQ bridges to the probability row."
+  ],
+  "examNotes": [
+    "Show both routes in SD questions (deviation table and identity) when time allows - the identity is the check that catches arithmetic slips."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Find the variance of 2, 4, 6, 8, 10.",
+      "steps": [
+        "Mean = 6",
+        "Deviations²: 16, 4, 0, 4, 16 → sum 40",
+        "σ² = 40/5 = 8"
+      ],
+      "answer": "Variance 8, SD = 2√2 ≈ 2.83."
+    },
+    {
+      "id": "2",
+      "question": "Define the coefficient of variation.",
+      "steps": [
+        "CV = (σ/mean) × 100%",
+        "Unit-free comparison of spread",
+        "Lower CV → more consistent"
+      ],
+      "answer": "CV = (σ/x̄)·100%."
+    },
+    {
+      "id": "3",
+      "question": "State Karl Pearson's coefficient of skewness.",
+      "steps": [
+        "Sk = 3(mean − median)/σ",
+        "Sk > 0 → right-skewed",
+        "Sk = 0 → symmetric"
+      ],
+      "answer": "Sk = 3(x̄ − median)/σ."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "Standard deviation is the:",
+      "options": [
+        "Mean of deviations",
+        "Square root of variance",
+        "Range/2",
+        "Median error"
+      ],
+      "answer": "B",
+      "explanation": "σ = √variance."
+    },
+    {
+      "question": "A lower coefficient of variation means:",
+      "options": [
+        "More spread",
+        "More consistent data",
+        "Higher mean",
+        "More skew"
+      ],
+      "answer": "B",
+      "explanation": "Relative variability is smaller."
+    },
+    {
+      "question": "Skewness > 0 means the tail is:",
+      "options": [
+        "Left",
+        "Right",
+        "Both",
+        "None"
+      ],
+      "answer": "B",
+      "explanation": "Positive skew — mean pulled right of median."
+    }
+  ],
+  "specialNotes": [
+    "SD uses squared deviations — always non-negative and sensitive to outliers; state this vs mean deviation.",
+    "CV makes series with different units/means comparable — the reason it exists."
+  ],
+  "importantTasks": [
+    "Compute mean, variance, SD and CV for one data set of 6 values.",
+    "Interpret one skewness coefficient in a sentence."
+  ],
+  "diagrams": [
+    {
+      "title": "Measure of dispersion: standard deviation, variance, coefficient of variation, skewness, Karl Pearson's coefficient of skewness — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Measure of dispersion: standard deviation, variance, coefficient of variation, skewness, Karl Pearson's coefficient of skewness Statistics and Probability diagram",
+      "schematic": true,
+      "nodes": [
+        "Statistics and Probability",
+        "Measure of dispersion: standard deviation, variance, coefficient of variation, skewness, Karl Pearson's coefficient of skewness",
+        "1. Topic Introduction — Measuring the Spread",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Measure of dispersion: standard deviation, variance, coefficient of variation, skewness, Karl Pearson's coefficient of skewness — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Measure of dispersion: standard deviation, variance, coefficient of variation, skewness, Karl Pearson's coefficient of skewness labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Range = max - min. Mean deviation = (1/n) sum |xi - xbar|; minimised about the median. Variance: sigma^2 = (1/n) sum (xi - xbar)^2 = (1/n) sum xi^2 - xbar^2 (computational identity). Standard deviation sigma = sqrt(variance), same units as data. Shift invariance: adding constant c leaves sigma unchanged; scaling by c multiplies sigma by |c|. Coefficient of variation: CV = (sigma/xbar) x 100%; lower CV = more consistent. Karl Pearson skewness: (mean - mode)/sigma or 3(mean - median)/sigma; positive = right skew (mean > mode). Sum of squares of first n naturals: n(n+1)(2n+1)/6.",
+        "σ² = (1/n)Σ(xᵢ − x̄)² = (1/n)Σxᵢ² − x̄²; σ = √σ²",
+        "C.V. = (σ/x̄) × 100%"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "mathematics",
+    "unitId": "statistics-and-probability",
+    "syllabusIndex": 21,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [
+      "Probability: independent cases, mathematical and empirical definition of probability, two basic laws of probability (without proof)"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "mathematics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Statistics and Probability",
+    "nebPriorityScore": 43,
+    "nebPriorityTier": "low",
+    "nebPriorityRank": 21,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Mathematics (Statistics and Probability), \"Measure of dispersion: standard deviation, variance, coefficient of variation, skewness, Karl Pearson's coefficient of skewness\" is a quantitative concept topic. It is an entry concept of this unit. It prepares the learner for: Probability: independent cases, mathematical and empirical definition of probability, two basic laws of probability (without proof). NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Variance squares to stay analytic, then takes a root to speak in data units; dividing by the mean (C.V.) makes spread comparable across different scales.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: Statistics and Probability."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Variance squares to stay analytic, then takes a root to speak in data units; dividing by the mean (C.V.) makes spread comparable across different scales."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Range = max - min. Mean deviation = (1/n) sum |xi - xbar|; minimised about the median. Variance: sigma^2 = (1/n) sum (xi - xbar)^2 = (1/n) sum xi^2 - xbar^2 (computational identity). Standard deviation sigma = sqrt(variance), same units as data. Shift invariance: adding constant c leaves sigma unchanged; scaling by c multiplies sigma by |c|. Coefficient of variation: CV = (sigma/xbar) x 100%; lower CV = more consistent. Karl Pearson skewness: (mean - mode)/sigma or 3(mean - median)/sigma; positive = right skew (mean > mode). Sum of squares of first n naturals: n(n+1)(2n+1)/6. · Variance squares to stay analytic, then takes a root to speak in data units; dividing by the mean (C.V.) makes spread comparable across different scales."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "σ² = (1/n)Σ(xᵢ − x̄)² = (1/n)Σxᵢ² − x̄²; σ = √σ² · C.V. = (σ/x̄) × 100% · Pearson skewness: (x̄ − mode)/σ or 3(x̄ − median)/σ · Σi² = n(n+1)(2n+1)/6; variance of first n naturals = (n²−1)/12"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Measuring the Spread → 2. Fundamental Concepts → 3. Scientific Definitions → 4. Detailed Explanation"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Covers only: measure of dispersion: standard deviation, variance, coefficient of variation, skewness (within Statistics and Probability). · Out of scope here: topics of neighbouring units in Mathematics — don't mix them. · State the limit / condition where a formula or rule stops being valid before applying it."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Mean of squares minus square of mean — sigma^2 = sum(xi^2)/n - xbar^2: the one identity that turns variance into two running sums, no deviation table required. · Compute the mean and SD of 12, 15, 18, 20, 22, 25, 28, 30, 35, 45. · Find the variance of the first 10 natural numbers."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Show both routes in SD questions (deviation table and identity) when time allows - the identity is the check that catches arithmetic slips. · SD via the identity: mean of squares minus square of mean. First n naturals: sigma^2 = (n^2 - 1)/12. Lower CV wins consistency. Skewness sign: mean - mode."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Statistics and Probability",
+      "Read the core definition: Variance squares to stay analytic, then takes a root to speak in data units; dividing by the mean (C.V.) makes spread comparable across diff…",
+      "Study 1. Topic Introduction — Measuring the Spread",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Scientific Definitions",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "V…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Measuring the Spread",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "4. Detailed Explanation"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "C…",
+        "Pe…",
+        "Σi²…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "O…",
+        "St…",
+        "Lim…"
+      ],
+      "applications": [
+        "…",
+        "C…",
+        "Fi…",
+        "Com…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "Fin…"
+      ],
+      "examFocus": [
+        "…",
+        "S…"
+      ]
+    },
+    "summary": "Dispersion quantifies the roam. **Range** is instant but crude; **mean deviation** averages |xᵢ − x̄| (minimised at the median); **variance** σ² = Σxᵢ²/n − x̄² squares the deviations — analytic but with squared units — and **σ = √σ²** restores them (NEB 2024: mean 25, σ ≈ 9.41 for the 10-mark set; NEB 2023: variance of 1…10 is 385/10 − 5.5² = **8.25**). Adding a constant leaves σ unchanged; scaling scales it. The **coefficient of variation** σ/x̄ × 100% makes spread comparable across scales — lower C.V., more consistent. **Karl Pearson's skewness** (mean − mode)/σ (or 3(mean − median)/σ) signs the asymmetry: positive when the right tail drags the mean past the mode. The identity \"mean of squares minus square of mean\" is the topic's engine."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB 2024 (verified PYQ): The marks obtained by 10 students in a test are 12, 15, 18, 20, 22, 25, 28, 30, 35 and 45. Calculate (i) the mean, and (ii) the standard deviation. (4m)** — **(i) Mean:** x̄ = Σxᵢ/n = (12 + 15 + 18 + 20 + 22 + 25 + 28 + 30 + 35 + 45)/10 = 250/10 = **25**. **(ii) Standard deviation:** deviations xᵢ − 25 are −13, −10, −7, −5, −3, 0, 3, 5, 10, 20; squares: 169, 100, 49, 25, 9, 0, 9, 25, 100, 400 — sum = 886. Variance σ² = 886/10 = **88.6**; standard deviation σ = √88.6 ≈ **9.41 marks**. Cross-check by the computational identity: Σxᵢ² = 144+225+324+400+484+625+784+900+1225+2025 = 7136; σ² = 7136/10 − 25² = 713.6 − 625 = 88.6 ✓ — both routes agree.",
+      "**NEB 2023 (verified PYQ): The variance of the first 10 natural numbers is: (a) 8.25 (b) 9.25 (c) 10.25 (d) 11.25 (1m)** — Data: 1, 2, …, 10 with mean (10+1)/2 = 5.5. **Sum of squares formula:** Σxᵢ² = n(n+1)(2n+1)/6 = (10)(11)(21)/6 = **385**. **Variance via the identity:** σ² = Σxᵢ²/n − x̄² = 385/10 − (5.5)² = 38.5 − 30.25 = **8.25 — option (a)**. (General fact worth memorising: the variance of the first n naturals is (n² − 1)/12, which for n = 10 gives 99/12 = 8.25 ✓.)",
+      "**NEB-style (3m): Two machines fill packets with means 500 g and 505 g and standard deviations 4 g and 6 g respectively. Which is more consistent?** — **Coefficient of variation** is the fair comparator: C.V.₁ = (4/500) × 100 = **0.8%**; C.V.₂ = (6/505) × 100 ≈ **1.19%**. The **lower C.V. indicates greater consistency**, so **machine 1 is more consistent** — its spread is smaller relative to its mean, even though its absolute σ (4 g) is being compared against a slightly different mean. The C.V. exists precisely because raw σ cannot be compared across different means.",
+      "***Mean of squares minus square of mean*** — sigma^2 = sum(xi^2)/n - xbar^2: the one identity that turns variance into two running sums, no deviation table required.",
+      "Explain: Range = max - min. Mean deviation = (1/n) sum |xi - xbar|; minimised about the median. Variance: sigma^2 = (1/n) sum (xi - xbar)^2 = (1/n) sum xi^2 - xbar^2 (computational identity). Standard deviation sigma = sqrt(variance), same units as data. Shift invariance: adding constant c leaves sigma unchanged; scaling by c multiplies sigma by |c|. Coefficient of variation: CV = (sigma/xbar) x 100%; lower CV = more consistent. Karl Pearson skewness: (mean - mode)/sigma or 3(mean - median)/sigma; positive = right skew (mean > mode). Sum of squares of first n naturals: n(n+1)(2n+1)/6."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Measure of dispersion: standard deviation, variance, coefficient of variation, skewness, Karl Pearson's coefficient of skewness\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Measure of dispersion: standard deviation, variance, coefficient of variation, skewness, Karl Pearson's coefficient of skewness — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Range = max - min. Mean deviation = (1/n) sum |xi - xbar|; minimised about the median. Variance: sigma^2 = (1/n) sum (xi - xbar)^2 = (1/n) sum xi^2 - xbar^2 (computational identity). Standard deviation sigma = sqrt(varia…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "σ² = (1/n)Σ(xᵢ − x̄)² = (1/n)Σxᵢ² − x̄²; σ = √σ²",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "C.V. = (σ/x̄) × 100%",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Pearson skewness: (x̄ − mode)/σ or 3(x̄ − median)/σ",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Variance squares to stay analytic, then takes a root to speak in data units; dividing by the mean (C.V.) makes spread comparable across different scales.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error"
+        ],
+        [
+          "Common error",
+          "❌ answer with no steps → ✅ show each step and box the result."
+        ],
+        [
+          "Common error",
+          "❌ skip the key fact → ✅ dispersive power ω = (μv − μr)/(μd − 1); angular dispersion δd ∝ ω for a given refractive index.."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "σ² = (1/n)Σ(xᵢ − x̄)² = (1/n)Σxᵢ² − x̄²; σ = √σ²",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "C.V. = (σ/x̄) × 100%",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Pearson skewness: (x̄ − mode)/σ or 3(x̄ − median)/σ",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "SD via the identity: mean of squares minus square of mean. First n naturals: sigma^2 = (n^2 - 1)/12. Lower CV wins consistency. Skewness sign: mean - mode.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Standard deviation is the:",
+          "B",
+          "σ = √variance."
+        ],
+        [
+          "Q2",
+          "A lower coefficient of variation means:",
+          "B",
+          "Relative variability is smaller."
+        ],
+        [
+          "Q3",
+          "Skewness > 0 means the tail is:",
+          "B",
+          "Positive skew — mean pulled right of median."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Frequency distribution",
+      "type": "bar-or-histogram",
+      "xAxis": "Class interval or outcome",
+      "yAxis": "Frequency or probability",
+      "relation": "Area under probability distribution sums to 1",
+      "shapeDescription": "Bars or bell-shaped density depending on discrete/continuous data",
+      "examUse": "Read mean, median, mode and spread",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Measure of dispersion: standard deviation, variance, coefficient of variation, skewness, Karl Pearson's coefficient of skewness — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Measure of dispersion: standard deviation, variance, coefficient of variation, skewness, Karl Pearson's coefficient of skewness Statistics and Probability diagram",
+      "schematic": true,
+      "nodes": [
+        "Statistics and Probability",
+        "Measure of dispersion: standard deviation, variance, coefficient of variation, skewness, Karl Pearson's coefficient of skewness",
+        "1. Topic Introduction — Measuring the Spread",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Measure of dispersion: standard deviation, variance, coefficient of variation, skewness, Karl Pearson's coefficient of skewness — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Measure of dispersion: standard deviation, variance, coefficient of variation, skewness, Karl Pearson's coefficient of skewness labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Range = max - min. Mean deviation = (1/n) sum |xi - xbar|; minimised about the median. Variance: sigma^2 = (1/n) sum (xi - xbar)^2 = (1/n) sum xi^2 - xbar^2 (computational identity). Standard deviation sigma = sqrt(variance), same units as data. Shift invariance: adding constant c leaves sigma unchanged; scaling by c multiplies sigma by |c|. Coefficient of variation: CV = (sigma/xbar) x 100%; lower CV = more consistent. Karl Pearson skewness: (mean - mode)/sigma or 3(mean - median)/sigma; positive = right skew (mean > mode). Sum of squares of first n naturals: n(n+1)(2n+1)/6.",
+        "σ² = (1/n)Σ(xᵢ − x̄)² = (1/n)Σxᵢ² − x̄²; σ = √σ²",
+        "C.V. = (σ/x̄) × 100%"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Measure of dispersion: standard deviation, variance, coefficient of variation, skewness, Karl Pearson's coefficient of skewness",
+    "classification": "NEB low priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Dispersion quantifies the roam. **Range** is instant but crude; **mean deviation** averages |xᵢ − x̄| (minimised at the median); **variance** σ² = Σxᵢ²/n − x̄² squares the deviations — analytic but with squared units — and **σ = √σ²** restores them (NEB 2024: mean 25, σ ≈ 9.41 for the 10-mark set; NEB 2023: variance of 1…10 is 385/10 − 5.5² = **8.25**). Adding a constant leaves σ unchanged; scaling scales it. The **coefficient of variation** σ/x̄ × 100% makes spread comparable across scales — lower C.V., more consistent. **Karl Pearson's skewness** (mean − mode)/σ (or 3(mean − median)/σ) signs the asymmetry: positive when the right tail drags the mean past the mode. The identity \"mean of squares minus square of mean\" is the topic's engine.",
+          "Variance squares to stay analytic, then takes a root to speak in data units; dividing by the mean (C.V.) makes spread comparable across different scales.",
+          "Range = max - min. Mean deviation = (1/n) sum |xi - xbar|; minimised about the median. Variance: sigma^2 = (1/n) sum (xi - xbar)^2 = (1/n) sum xi^2 - xbar^2 (computational identity). Standard deviation sigma = sqrt(variance), same units as data. Shift invariance: adding constant c leaves sigma unchanged; scaling by c multiplies sigma by |c|. Coefficient of variation: CV = (sigma/xbar) x 100%; lower CV = more consistent. Karl Pearson skewness: (mean - mode)/sigma or 3(mean - median)/sigma; positive = right skew (mean > mode). Sum of squares of first n naturals: n(n+1)(2n+1)/6."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Measuring the Spread",
+          "2. Fundamental Concepts",
+          "3. Scientific Definitions",
+          "4. Detailed Explanation",
+          "\"sigma^2 = (1/n) sum xi^2 - (mean)^2; CV = (sigma/mean) x 100; Pearson skewness = (mean - mode)/sigma.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "σ² = (1/n)Σ(xᵢ − x̄)² = (1/n)Σxᵢ² − x̄²; σ = √σ²",
+          "C.V. = (σ/x̄) × 100%",
+          "Pearson skewness: (x̄ − mode)/σ or 3(x̄ − median)/σ",
+          "Σi² = n(n+1)(2n+1)/6; variance of first n naturals = (n²−1)/12"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***Mean of squares minus square of mean*** — sigma^2 = sum(xi^2)/n - xbar^2: the one identity that turns variance into two running sums, no deviation table required."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ answer with no steps → ✅ show each step and box the result.",
+          "❌ skip the key fact → ✅ dispersive power ω = (μv − μr)/(μd − 1); angular dispersion δd ∝ ω for a given refractive index.."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "SD via the identity: mean of squares minus square of mean. First n naturals: sigma^2 = (n^2 - 1)/12. Lower CV wins consistency. Skewness sign: mean - mode.",
+          "Show both routes in SD questions (deviation table and identity) when time allows - the identity is the check that catches arithmetic slips."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**NEB 2024 (verified PYQ): The marks obtained by 10 students in a test are 12, 15, 18, 20, 22, 25, 28, 30, 35 and 45. Calculate (i) the mean, and (ii) the standard deviation. (4m)** — **(i) Mean:** x̄ = Σxᵢ/n = (12 + 15 + 18 + 20 + 22 + 25 + 28 + 30 + 35 + 45)/10 = 250/10 = **25**. **(ii) Standard deviation:** deviations xᵢ − 25 are −13, −10, −7, −5, −3, 0, 3, 5, 10, 20; squares: 169, 100, 49, 25, 9, 0, 9, 25, 100, 400 — sum = 886. Variance σ² = 886/10 = **88.6**; standard deviation σ = √88.6 ≈ **9.41 marks**. Cross-check by the computational identity: Σxᵢ² = 144+225+324+400+484+625+784+900+1225+2025 = 7136; σ² = 7136/10 − 25² = 713.6 − 625 = 88.6 ✓ — both routes agree.",
+          "**NEB 2023 (verified PYQ): The variance of the first 10 natural numbers is: (a) 8.25 (b) 9.25 (c) 10.25 (d) 11.25 (1m)** — Data: 1, 2, …, 10 with mean (10+1)/2 = 5.5. **Sum of squares formula:** Σxᵢ² = n(n+1)(2n+1)/6 = (10)(11)(21)/6 = **385**. **Variance via the identity:** σ² = Σxᵢ²/n − x̄² = 385/10 − (5.5)² = 38.5 − 30.25 = **8.25 — option (a)**. (General fact worth memorising: the variance of the first n naturals is (n² − 1)/12, which for n = 10 gives 99/12 = 8.25 ✓.)"
+        ]
+      }
+    ]
+  }
+}

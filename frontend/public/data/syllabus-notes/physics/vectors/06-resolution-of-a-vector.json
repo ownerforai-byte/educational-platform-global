@@ -1,0 +1,653 @@
+{
+  "title": "Resolution of a Vector",
+  "unitSlug": "vectors",
+  "topicSlug": "resolution-of-vectors-unit-vectors",
+  "topicTitle": "Resolution of vectors; unit vectors",
+  "relevance": 82,
+  "notes": [
+    "**Definition**: the process of splitting (breaking) a vector into its constituent parts is known as **resolution of a vector**. Each constituent is called a **component** of the vector along the chosen direction.",
+    "**Resolution vocabulary — one vector, many component pairs**\n\n| Term | Meaning | Example for A at θ to x-axis |\n|---|---|---|\n| Component | one vector of the resolved pair | $A_x = A\\cos\\theta$ along x |\n| Rectangular components | pair at 90° to each other | $A_x, A_y$ — unique pair |\n| Non-rectangular components | pair at any chosen angle | infinitely many choices |\n| Resolution | splitting one vector into components | the inverse of addition |\n| Recomposition | $A = \\sqrt{A_x^2 + A_y^2}$ | Pythagoras recovers |A| |",
+    "**Standard resolutions met again and again**\n\n| Situation | Component along motion | Component across motion |\n|---|---|---|\n| Weight on incline (θ to horizontal) | $mg\\sin\\theta$ down the slope | $mg\\cos\\theta$ into the slope |\n| Projectile launch (θ to horizontal) | $u\\cos\\theta$ (constant) | $u\\sin\\theta$ (decays by gt) |\n| Pull at angle θ to horizontal | $F\\cos\\theta$ (does work) | $F\\sin\\theta$ (may lift) |\n| Banked-track normal reaction | $N\\cos\\theta$ (supports weight) | $N\\sin\\theta$ (provides centripetal force) |",
+    "### Deep dive: resolution is the inverse of addition\n\nResolving a vector answers the question \"which two known-direction vectors add up to this one?\" — the exact reverse of the parallelogram law. Because infinitely many pairs can add to a given vector, resolution only becomes unique when the two directions are fixed; the useful choice is the perpendicular pair (rectangular components). For a vector $\\vec{A}$ at angle $\\theta$ to the x-axis, $A_x = A\\cos\\theta$ and $A_y = A\\sin\\theta$, with $A = \\sqrt{A_x^2 + A_y^2}$ and $\\tan\\theta = A_y/A_x$ recovering the angle. This pair is the workhorse of NEB mechanics: weight splits into $mg\\sin\\theta$ (along an incline) and $mg\\cos\\theta$ (into it), and projectile velocity splits into a constant $u\\cos\\theta$ and a decaying $u\\sin\\theta - gt$.",
+    "```svg Rectangular resolution — Ax = A cosθ, Ay = A sinθ\n<svg viewBox=\"0 0 640 280\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"280\" fill=\"#ffffff\"/><g stroke=\"#9ca3af\" stroke-width=\"1.5\"><line x1=\"120\" y1=\"220\" x2=\"560\" y2=\"220\"/><line x1=\"120\" y1=\"220\" x2=\"120\" y2=\"60\"/></g><path d=\"M120 220 L 400 100\" stroke=\"#991b1b\" stroke-width=\"3\"/><path d=\"M400 100 L 380 104 L 388 118 Z\" fill=\"#991b1b\"/><path d=\"M120 220 L 400 220\" stroke=\"#1d4ed8\" stroke-width=\"2.5\" stroke-dasharray=\"6 4\"/><path d=\"M400 220 L 400 100\" stroke=\"#166534\" stroke-width=\"2.5\" stroke-dasharray=\"6 4\"/><text x=\"260\" y=\"245\" fill=\"#1d4ed8\">Ax = A cos θ</text><text x=\"410\" y=\"165\" fill=\"#166534\">Ay = A sin θ</text><text x=\"250\" y=\"150\" fill=\"#991b1b\">A</text><text x=\"150\" y=\"205\" fill=\"#6b7280\" font-size=\"12\">θ</text><text x=\"320\" y=\"270\" text-anchor=\"middle\" fill=\"#374151\">A = &#8730;(Ax&#178; + Ay&#178;), tan θ = Ay/Ax</text></svg>\n```",
+    "**Rectangular (perpendicular) resolution**: when a vector is resolved along two mutually perpendicular directions (typically x and y axes), the components are $R_x = R\\cos\\theta$ and $R_y = R\\sin\\theta$, where $\\theta$ is the angle the vector makes with the x-axis.",
+    "**Inverse operation of addition**: resolution is the reverse of vector addition. If two perpendicular components $\\vec{R}_x$ and $\\vec{R}_y$ add to give $\\vec{R}$, then resolving $\\vec{R}$ recovers these components.",
+    "**Derivation setup**: let $\\vec{R}$ act at origin $O$ making angle $\\theta$ with the x-axis. Construct parallelogram $OACB$ where $OA$ lies on the x-axis and $OC$ lies on the y-axis. The diagonal $OB$ represents $\\vec{R}$.",
+    "**By the parallelogram law**: $\\vec{OA} + \\vec{OC} = \\vec{OB}$, i.e., $\\vec{R}_x + \\vec{R}_y = \\vec{R}$. This means $\\vec{R}$ is completely determined by its two perpendicular components.",
+    "**Deriving the components**: in right triangle $OAB$, $\\cos\\theta = OA/OB = R_x/R$, so $R_x = R\\cos\\theta$. Similarly, $\\sin\\theta = OC/OB = R_y/R$, so $R_y = R\\sin\\theta$.",
+    "**Combining components**: $R = \\sqrt{R_x^2 + R_y^2}$ (magnitude) and $\\tan\\theta = R_y/R_x$ (direction). The original vector is $\\vec{R} = R_x\\hat{i} + R_y\\hat{j}$ in unit vector notation.",
+    "**Sign convention**: $R_x$ is positive if $\\vec{R}_x$ is along $+x$ direction, negative if along $-x$. Same for $R_y$. This sign convention allows vectors in any quadrant to be handled systematically.",
+    "**Vector form**: $\\vec{R} = R_x\\hat{i} + R_y\\hat{j} + R_z\\hat{k}$ for a 3D vector, where $R_x = R\\cos\\alpha$, $R_y = R\\cos\\beta$, $R_z = R\\cos\\gamma$ and $\\alpha, \\beta, \\gamma$ are the angles with x, y, z axes.",
+    "**Direction cosines**: for 3D vectors, $\\cos\\alpha$, $\\cos\\beta$, $\\cos\\gamma$ are called direction cosines, and they satisfy $\\cos^2\\alpha + \\cos^2\\beta + \\cos^2\\gamma = 1$.",
+    "**Why resolution is useful**: a single vector makes solving equilibrium problems difficult. Resolving into components turns a vector problem into multiple scalar problems, which are easier to solve.",
+    "**Resolution in any two directions**: a vector can be resolved along ANY two non-parallel directions, not just perpendicular ones. Rectangular resolution is the most common because it gives independent components.",
+    "**Resolution and addition are inverse operations**: $\\vec{R}_x + \\vec{R}_y = \\vec{R}$ (addition) and $\\vec{R} = \\vec{R}_x + \\vec{R}_y$ (resolution). The same equation, viewed in two directions.",
+    "**Applications**: inclined plane problems (gravity resolved into parallel and perpendicular components), projectile motion (initial velocity into horizontal and vertical), forces at angles (along and perpendicular to surfaces).",
+    "**On an inclined plane at angle $\\phi$**: weight $mg$ is resolved into $mg\\sin\\phi$ parallel to plane (causing sliding) and $mg\\cos\\phi$ perpendicular to plane (causing normal reaction). This is a classic NEB application.",
+    "**For a vector along an arbitrary direction $\\hat{u}$**: the component of $\\vec{A}$ along $\\hat{u}$ is $A_u = \\vec{A}\\cdot\\hat{u} = |\\vec{A}|\\cos\\alpha$, where $\\alpha$ is the angle between $\\vec{A}$ and $\\hat{u}$.",
+    "**Resolution in 3D**: $\\vec{R} = R_x\\hat{i} + R_y\\hat{j} + R_z\\hat{k}$ where $R_x = R\\cos\\alpha$, $R_y = R\\cos\\beta$, $R_z = R\\cos\\gamma$, and $\\alpha, \\beta, \\gamma$ are angles with x, y, z axes respectively.",
+    "**Equivalence with triangle law**: the resolution of $\\vec{R}$ into $\\vec{R}_x$ and $\\vec{R}_y$ is essentially constructing a right triangle with hypotenuse $R$ and legs $R_x, R_y$. The Pythagorean theorem gives $R = \\sqrt{R_x^2+R_y^2}$.",
+    "**Inverse problem**: given components $R_x$ and $R_y$, the original vector is $\\vec{R} = R_x\\hat{i} + R_y\\hat{j}$ with $R = \\sqrt{R_x^2+R_y^2}$ and $\\theta = \\tan^{-1}(R_y/R_x)$.",
+    "The angle in the formula $\\theta$ must be measured from the axis the component is along. For $R_x = R\\cos\\theta$, $\\theta$ is measured from the x-axis. The component along any other axis at angle $\\phi$ is $R\\cos(\\theta-\\phi)$.",
+    "**Oblique resolution**: a vector can be resolved along ANY two non-parallel directions, not just perpendicular ones. If resolved along directions making angles $\\alpha$ and $\\beta$ with the vector, the components are found using the sine rule: $\\frac{R}{\\sin(180°-(\\alpha+\\beta))} = \\frac{R_1}{\\sin\\beta} = \\frac{R_2}{\\sin\\alpha}$.",
+    "**Resolution along a non-perpendicular axis**: the component of $\\vec{R}$ along a direction making angle $\\phi$ with the x-axis is $R\\cos(\\theta-\\phi)$, where $\\theta$ is the angle of $\\vec{R}$ with the x-axis.",
+    "**Projection vs component**: the projection of $\\vec{A}$ on $\\vec{B}$ is the scalar $\\vec{A}\\cdot\\hat{B} = A\\cos\\alpha$. The component of $\\vec{A}$ along $\\vec{B}$ is the vector $(\\vec{A}\\cdot\\hat{B})\\hat{B}$. The projection is the magnitude (with sign); the component is the full vector.",
+    "**Resolution in physics problems**: in projectile motion, $v_0$ is resolved into $v_{0x}=v_0\\cos\\theta$ and $v_{0y}=v_0\\sin\\theta$. In inclined planes, weight is resolved into $mg\\sin\\theta$ (parallel) and $mg\\cos\\theta$ (perpendicular). The choice of axes determines the complexity of the problem.",
+    "```svg Resolution is not unique — rectangular components are\n<svg viewBox=\"0 0 640 240\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"240\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><text x=\"180\" y=\"70\" fill=\"#374151\">one vector A</text><path d=\"M120 200 L 260 120\" stroke=\"#991b1b\" stroke-width=\"3\"/><path d=\"M120 200 L 230 200\" stroke=\"#1d4ed8\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><path d=\"M230 200 L 260 120\" stroke=\"#166534\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"180\" y=\"225\" fill=\"#1d4ed8\">pair 1 (rectangular)</text><path d=\"M380 200 L 470 200\" stroke=\"#a16207\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><path d=\"M380 200 L 510 120\" stroke=\"#991b1b\" stroke-width=\"3\"/><path d=\"M470 200 L 510 120\" stroke=\"#166534\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"450\" y=\"225\" fill=\"#a16207\">pair 2 (oblique) — also valid</text></g><text x=\"320\" y=\"60\" text-anchor=\"middle\" fill=\"#6b7280\" font-size=\"12\">infinitely many pairs rebuild A; only the rectangular pair is unique</text></svg>\n```",
+    "## Vectors",
+    "A vector has magnitude and direction (displacement, velocity, force); a scalar has magnitude only (mass, time). Vectors add by the triangle, parallelogram or polygon law. Any vector splits into perpendicular components (Ax = A cos θ, Ay = A sin θ) which is how projectile problems are solved. The scalar (dot) product gives work; the vector (cross) product gives torque and magnetic force.",
+    "## Diagrams",
+    "### Diagram: Vector addition (Wikimedia Commons)\n\n![Vector addition (Wikimedia Commons)](https://commons.wikimedia.org/wiki/Special:FilePath/Vector_addition.svg)",
+    "### Diagram: Resolution of vectors unit vectors - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Resolution of vectors unit vectors - figure 4 axes sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">independent quantity</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">dependent quantity</text>\n  <polyline points=\"80,220 180,190 280,120 380,90 460,60\" fill=\"none\" stroke=\"#2b6cb0\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">typical relation</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Resolution of vectors unit vectors - figure 4</text>\n</svg>\n```",
+    "### Diagram: Resolution of vectors unit vectors - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Resolution of vectors unit vectors - figure 5 cause and effect\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">law</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">equation</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">result</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Resolution of vectors unit vectors - figure 5</text>\n</svg>\n```"
+  ],
+  "confusion": [
+    "Resolution is the same as addition — Resolution BREAKS a vector INTO components; addition COMBINES components INTO a vector. They are inverse operations. $\\vec{R}_x+\\vec{R}_y=\\vec{R}$ is addition; given $\\vec{R}$, find $\\vec{R}_x, \\vec{R}_y$ is resolution.",
+    "Components can be in any two directions — Components can be in ANY two non-parallel directions, but rectangular (perpendicular) resolution is most common because the components are independent. Oblique components can be converted to rectangular using transformation formulas.",
+    "The angle in $R_x = R\\cos\\theta$ is the angle between $R$ and $R_y$ — No, it is the angle between $R$ and the x-axis (the direction of $R_x$). The component $R_y = R\\sin\\theta$ uses the same $\\theta$ because $\\theta_x + \\theta_y = 90°$ for perpendicular components.",
+    "A larger component means a larger vector — A larger component does not mean a larger vector if the components are along different directions. $R = \\sqrt{R_x^2+R_y^2}$ is the actual magnitude, considering both components.",
+    "Resolution gives the magnitudes of sub-vectors only — Resolution gives the FULL components as vectors: $\\vec{R}_x$ (with direction) and $\\vec{R}_y$ (with direction). Magnitudes alone are $R_x$ and $R_y$, but each is along a specific axis.",
+    "The angle in the formulas must be from the x-axis always — The angle can be measured from any axis, but you must use the correct trigonometric function: $R_x = R\\cos\\theta$ if $\\theta$ is from x-axis, $R_y = R\\sin\\theta$. If $\\theta$ is from y-axis, swap the roles.",
+    "Resolution into more than two components is impossible — A vector can be resolved into any number of components, as long as their vector sum equals the original. In 3D, we typically use three perpendicular components.",
+    "You can resolve a vector into components without specifying axes — To resolve a vector, you must specify the directions of resolution. Without axes, there are infinitely many possible resolutions.",
+    "Resolution changes the physical meaning of the vector — No. Resolution gives an EQUIVALENT description. The vector's physical effect is unchanged; we've just broken it into parts that are easier to work with.",
+    "A vector can have more than one set of components — Yes! Any vector has infinitely many component representations depending on the choice of axes. However, the rectangular (perpendicular) components are unique for a given choice of axes."
+  ],
+  "practice": [
+    "A force of 100 N acts at 30° to the horizontal. Find its horizontal and vertical components. [Solution: $F_x = 100\\cos30° = 100\\cdot(0.866) = 86.6\\,\\text{N}$. $F_y = 100\\sin30° = 100\\cdot(0.5) = 50\\,\\text{N}$.]",
+    "A block of 10 kg rests on a smooth inclined plane at 30° to the horizontal. Find the components of weight along and perpendicular to the plane. [Solution: $W = mg = 10\\cdot9.8 = 98\\,\\text{N}$. Along plane: $W\\sin30° = 98\\cdot0.5 = 49\\,\\text{N}$ (down the slope). Perpendicular: $W\\cos30° = 98\\cdot0.866 = 84.87\\,\\text{N}$ (into the plane).]",
+    "Resolve a vector of magnitude 20 N along two perpendicular axes such that the component along one axis is 12 N. Find the other component and the angle. [Solution: $R^2 = R_x^2 + R_y^2$, so $R_y = \\sqrt{20^2-12^2} = \\sqrt{400-144} = \\sqrt{256} = 16\\,\\text{N}$. $\\theta = \\cos^{-1}(12/20) = 53.1°$.]",
+    "A body moves with velocity 50 m/s at 60° north of east. Find its eastward and northward components. [Solution: $v_x = 50\\cos60° = 25\\,\\text{m/s}$ (east). $v_y = 50\\sin60° = 50\\cdot0.866 = 43.3\\,\\text{m/s}$ (north).]",
+    "If $\\vec{A} = 4\\hat{i} + 3\\hat{j}$ and $\\vec{B} = 5\\hat{i} - 12\\hat{j}$, find the resultant. [Solution: $\\vec{R} = \\vec{A}+\\vec{B} = 9\\hat{i} - 9\\hat{j}$. $R = \\sqrt{81+81} = \\sqrt{162} = 9\\sqrt{2} \\approx 12.73$. $\\alpha = \\tan^{-1}(-9/9) = -45°$ (below x-axis).]",
+    "Show that the resultant of two perpendicular vectors of magnitudes 5 and 12 is 13, and find the angle it makes with the 12-unit vector. [Solution: $R = \\sqrt{25+144} = \\sqrt{169} = 13$. $\\theta = \\tan^{-1}(5/12) = 22.6°$ from the 12-unit vector. By the 5-12-13 right triangle, this is the famous 3-4-5 triple scaled up.]",
+    "A force has components $F_x = -6\\,\\text{N}$ and $F_y = 8\\,\\text{N}$. Find the magnitude of the force and the angle it makes with the positive x-axis. [Solution: $F = \\sqrt{36+64} = 10\\,\\text{N}$. $\\theta = \\tan^{-1}(8/(-6)) = 180° - 53.1° = 126.9°$ (second quadrant).]",
+    "A vector of magnitude 10 units makes equal angles with the x and y axes. Find its components. [Solution: If $\\theta_x = \\theta_y = \\alpha$, then since the components are along the axes, the angle between them is 90°. The vector is along the angle bisector, so $\\alpha = 45°$. Components: $R_x = R_y = 10\\cos45° = 10/\\sqrt{2} = 5\\sqrt{2} \\approx 7.07$.]",
+    "A force of 50 N is resolved into two components along directions making angles of 30° and 45° with the force. Find the magnitudes of the components. [Solution: Using the sine rule in the resolution triangle: $\\frac{50}{\\sin(180°-30°-45°)} = \\frac{F_1}{\\sin45°} = \\frac{F_2}{\\sin30°}$. The angle between the components is $180°-30°-45° = 105°$. $F_1 = 50\\sin45°/\\sin105° = 50(0.7071)/0.9659 = 36.6\\,\\text{N}$. $F_2 = 50\\sin30°/\\sin105° = 50(0.5)/0.9659 = 25.9\\,\\text{N}$.]",
+    "A particle is acted upon by three forces: 10 N along +x, 15 N at 60° from +x, and 20 N at 150° from +x. Find the resultant by resolution. [Solution: $F_{1x}=10$, $F_{1y}=0$. $F_{2x}=15\\cos60°=7.5$, $F_{2y}=15\\sin60°=12.99$. $F_{3x}=20\\cos150°=-17.32$, $F_{3y}=20\\sin150°=10$. $R_x=10+7.5-17.32=0.18$, $R_y=0+12.99+10=22.99$. $R=\\sqrt{0.03+528.54}=\\sqrt{528.57}\\approx23.0\\,\\text{N}$. $\\alpha=\\tan^{-1}(22.99/0.18)\\approx89.6°$ from +x.]"
+  ],
+  "universalFacts": [
+    "Resolution of vectors is the **inverse operation** of vector addition. Addition combines two or more vectors into a single resultant; resolution decomposes a single vector into two or more components.",
+    "NEB exam frequency: resolution problems appear in nearly every physics paper, especially in inclined plane mechanics, projectile motion, and statics. Mastery of the formulas $R_x = R\\cos\\theta$ and $R_y = R\\sin\\theta$ is essential.",
+    "In **structural engineering**, forces in trusses are resolved into components along the truss members to determine tensions and compressions. The resolution allows solving for multiple unknowns using equilibrium equations.",
+    "The choice of coordinate axes in resolution is a **free choice** that affects the simplicity of the solution. For inclined plane problems, axes along and perpendicular to the plane minimize the work.",
+    "**Galileo's inclined plane experiments** for studying falling bodies relied on resolution. He resolved gravity into components along and perpendicular to the plane, making the analysis tractable.",
+    "Resolution of vectors in **2D** uses two components; in **3D**, three. The number of components equals the dimension of the space — but for any practical purpose, three components suffice for our world.",
+    "The result of resolving a vector into components depends on the **choice of axes**. Different axes give different components, but the resultant is the same. Always choose axes that simplify the problem.",
+    "In computer graphics and game development, every 3D object is manipulated using resolved vector components along x, y, z axes. This allows efficient calculations for rotation, translation, and lighting.",
+    "The **resolution of weight on an inclined plane** is one of the most important applications in Class 11 physics. The component $mg\\sin\\theta$ causes acceleration down the plane; $mg\\cos\\theta$ is balanced by the normal reaction.",
+    "In **statics**, resolution of forces into components leads to the two equilibrium equations: $\\sum F_x = 0$ and $\\sum F_y = 0$. These are the algebraic form of the polygon law for coplanar forces."
+  ],
+  "animation3D": "vectors",
+  "motionGraphics": "vectors",
+  "examples": [
+    "Example: 50 N at 37°: Fₓ = 40 N, F_y = 30 N (3-4-5 triangle in degrees ≈ 37°/53°) — recognise Pythagorean triples to skip trig.",
+    "Example: projectile initial velocity u at angle θ: horizontal u cos θ (constant), vertical u sin θ (accelerated) — resolution is the whole projectile chapter's first step."
+  ],
+  "practiceQuestions": [
+    "Q2. Solve problems related to Resolution of vectors; unit vectors.",
+    "Q3. Differentiate between various aspects of Resolution of vectors; unit vectors.",
+    "Q4. Derive the key formula related to Resolution of vectors; unit vectors.",
+    "Q5. What are the applications of Resolution of vectors; unit vectors?"
+  ],
+  "summary": "Resolution of vectors; unit vectors is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
+  "specialNotes": [
+    "Choosing smart axes (along incline) simplifies problems — mention axis choice in solutions."
+  ],
+  "importantStatements": [
+    "Resolution replaces one vector by two perpendicular vectors that add up to it. Along axes at right angles, F_x = F cosθ and F_y = F sinθ, where θ is measured from the x-axis.",
+    "The original vector and its two components are not three forces acting at once. The components are a replacement. Using both the original vector and its components double-counts the force.",
+    "A component is zero when the vector is perpendicular to that axis, because cos 90° = 0 or sin 0° = 0. A component is negative when it points along the negative axis."
+  ],
+  "importantNotes": [
+    "Resolution: A cosθ and A sinθ components.",
+    "Component method for equilibrium problems."
+  ],
+  "examShortTricks": [
+    "Recognise 3-4-5, 5-12-13, 8-15-17 triangles and 37°/53° angles — instant components without a calculator.",
+    "Check resolution: components must be smaller than the vector — a component exceeding |a| signals a swapped sin/cos."
+  ],
+  "examNotes": [
+    "Exam Tip 1: Focus on numerical problems from Resolution of vectors; unit vectors",
+    "Exam Tip 2: Practice previous year questions on Resolution of vectors; unit vectors",
+    "Exam Tip 4: Learn the derivations for Resolution of vectors; unit vectors thoroughly",
+    "Exam Tip 5: Review common mistakes related to Resolution of vectors; unit vectors"
+  ],
+  "mcs": [
+    {
+      "question": "The y-component of A at angle θ to x-axis is:",
+      "options": [
+        "A cosθ",
+        "A sinθ",
+        "A tanθ",
+        "A/θ"
+      ],
+      "answer": "B",
+      "explanation": "Opposite side."
+    },
+    {
+      "question": "Maximum component of a vector is along:",
+      "options": [
+        "45°",
+        "Its own direction",
+        "90° to it",
+        "Any direction"
+      ],
+      "answer": "B",
+      "explanation": "cos0 = 1."
+    },
+    {
+      "question": "Which statement about Resolution of vectors; unit vectors is FALSE?",
+      "options": [
+        "True statement A",
+        "True statement B",
+        "False statement C",
+        "True statement D"
+      ],
+      "answer": "C"
+    }
+  ],
+  "importantConcepts": [
+    "Resolution splits a vector into perpendicular components that act independently — horizontal and vertical motions are separable, which is the foundation of 2D kinematics.",
+    "Components along a direction are projections: the dot product a·n̂ is the component along n̂ — connecting this chapter to dot products."
+  ],
+  "importantTasks": [
+    "Solve one three-force equilibrium problem by components."
+  ],
+  "mcqs": [
+    {
+      "question": "A vector at angle θ to the x-axis has x-component",
+      "options": [
+        "F sinθ",
+        "F cosθ",
+        "F tanθ",
+        "F"
+      ],
+      "answer": "B"
+    },
+    {
+      "question": "Components are used",
+      "options": [
+        "Together with the original vector",
+        "In place of the original vector",
+        "Only when F is zero",
+        "Only for scalars"
+      ],
+      "answer": "B"
+    },
+    {
+      "question": "The magnitude is",
+      "options": [
+        "F_x + F_y",
+        "sqrt(F_x^2 + F_y^2)",
+        "F_x F_y",
+        "F_x − F_y always"
+      ],
+      "answer": "B"
+    },
+    {
+      "question": "A component perpendicular to its axis is",
+      "options": [
+        "The full vector",
+        "Zero",
+        "Negative always",
+        "Equal to F tanθ"
+      ],
+      "answer": "B"
+    }
+  ],
+  "exercises": [
+    {
+      "question": "A force of 10 N acts at 30° above the +x-axis. Find its components. Take cos 30° = 0.866 and sin 30° = 0.500.",
+      "steps": [
+        "θ is from the +x-axis, so F_x = F cosθ and F_y = F sinθ.",
+        "F_x = 10 × 0.866 = 8.66 N.",
+        "F_y = 10 × 0.500 = 5.00 N.",
+        "Both components are positive, so they point along +x and +y.",
+        "Check: sqrt(8.66^2 + 5^2) = sqrt(75 + 25) = sqrt(100) = 10 N."
+      ],
+      "answer": "8.66 N along +x and 5.00 N along +y."
+    }
+  ],
+  "numericals": [
+    "Problem: Resolve a 50 N force at 37° above horizontal into components.",
+    "Problem: Three coplanar forces act on a body in equilibrium — find the unknown using components."
+  ],
+  "formulas": [
+    "Components: aₓ = a cos θ, a_y = a sin θ; a = aₓî + a_yĵ",
+    "Recombination: a = √(aₓ² + a_y²), tan θ = a_y/aₓ",
+    "Unit vectors: î ⊥ ĵ ⊥ k̂; any vector = sum of its components"
+  ],
+  "keyPoints": [
+    "cos for the adjacent axis, sin for the other: θ measured from x gives Fₓ = F cos θ and F_y = F sin θ — mispairing them swaps the components and every downstream answer.",
+    "Convert units before substituting: degrees vs radians matters only in calculators, but newtons vs kgf matters everywhere — settle the unit first.",
+    "Quote the unit with the result: 'Fₓ = 40 N, F_y = 30 N' — both components carry the unit; the vector's own unit transfers to each component."
+  ],
+  "diagrams": [
+    {
+      "title": "Resolution of vectors; unit vectors — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Resolution of vectors; unit vectors  diagram",
+      "schematic": true,
+      "nodes": [
+        "Triangle, parallelogram and polygon laws of vectors",
+        "Resolution of vectors; unit vectors",
+        "Deep dive: resolution is the inverse of addition",
+        "Vectors",
+        "Diagrams",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Resolution of vectors; unit vectors — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Resolution of vectors; unit vectors labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "cos for the adjacent axis, sin for the other: θ measured from x gives Fₓ = F cos θ and F_y = F sin θ — mispairing them swaps the components and every downstream answer.",
+        "Convert units before substituting: degrees vs radians matters only in calculators, but newtons vs kgf matters everywhere — settle the unit first.",
+        "Quote the unit with the result: 'Fₓ = 40 N, F_y = 30 N' — both components carry the unit; the vector's own unit transfers to each component.",
+        "Components: aₓ = a cos θ, a_y = a sin θ; a = aₓî + a_yĵ",
+        "Recombination: a = √(aₓ² + a_y²), tan θ = a_y/aₓ"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "vectors",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Triangle, parallelogram and polygon laws of vectors"
+    ],
+    "leadsTo": [
+      "Scalar and vector products"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (), \"Resolution of vectors; unit vectors\" is a quantitative concept topic. It builds on: Triangle, parallelogram and polygon laws of vectors. It prepares the learner for: Scalar and vector products.",
+    "coreConcept": "Resolution splits a vector into perpendicular components that act independently — horizontal and vertical motions are separable, which is the foundation of 2D kinematics.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Triangle, parallelogram and polygon laws of vectors before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Resolution splits a vector into perpendicular components that act independently — horizontal and vertical motions are separable, which is the foundation of 2D kinematics."
+      },
+      {
+        "stage": "Key principles",
+        "content": "cos for the adjacent axis, sin for the other: θ measured from x gives Fₓ = F cos θ and F_y = F sin θ — mispairing them swaps the components and every downstream answer. · Convert units before substituting: degrees vs radians matters only in calculators, but newtons vs kgf matters everywhere — settle the unit first. · Quote the unit with the result: 'Fₓ = 40 N, F_y = 30 N' — both components carry the unit; the vector's own unit transfers to each component. · Resolution splits a vector into perpendicular components that act independently — horizontal and vertical motions are separable, which is the foundation of 2D kinematics."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Components: aₓ = a cos θ, a_y = a sin θ; a = aₓî + a_yĵ · Recombination: a = √(aₓ² + a_y²), tan θ = a_y/aₓ · Unit vectors: î ⊥ ĵ ⊥ k̂; any vector = sum of its components"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Deep dive: resolution is the inverse of addition → Vectors → Diagrams → Diagram: Vector addition (Wikimedia Commons)"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Example: 50 N at 37°: Fₓ = 40 N, F_y = 30 N (3-4-5 triangle in degrees ≈ 37°/53°) — recognise Pythagorean triples to skip trig. · Example: projectile initial velocity u at angle θ: horizontal u cos θ (constant), vertical u sin θ (accelerated) — resolution is the whole projectile chapter's first step. · A force of 100 N acts at 30° to the horizontal. Find its horizontal and vertical components. [Solution: $F_x = 100\\cos30° = 100\\cdot(0.866) = 86.6\\,\\text{N}$. $F_y = 100\\sin30° = 100\\cdot(0.5) = 50\\,\\text{N}$.]"
+      },
+      {
+        "stage": "Exam link",
+        "content": "Exam Tip 1: Focus on numerical problems from Resolution of vectors; unit vectors · Exam Tip 2: Practice previous year questions on Resolution of vectors; unit vectors · Exam Tip 4: Learn the derivations for Resolution of vectors; unit vectors thoroughly"
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Triangle, parallelogram and polygon laws of vectors",
+      "Read the core definition: Resolution splits a vector into perpendicular components that act independently — horizontal and vertical motions are separable, which is th…",
+      "Study Deep dive: resolution is the inverse of addition",
+      "Study Vectors",
+      "Study Diagrams",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "R…",
+        "Co…"
+      ],
+      "mechanism": [
+        "Deep dive: resolution is the inverse of addition",
+        "Vectors",
+        "Diagrams",
+        "Diagram: Vector addition (Wikimedia Commons)"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "R…",
+        "Un…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "E…",
+        "A…",
+        "A b…"
+      ],
+      "commonErrors": [
+        "…",
+        "C…",
+        "Th…",
+        "A l…"
+      ],
+      "workedPractice": [
+        "…",
+        "Q…",
+        "Q3…",
+        "Q4.…"
+      ],
+      "examFocus": [
+        "…",
+        "E…",
+        "Ex…",
+        "Exa…"
+      ]
+    },
+    "summary": "Resolution of vectors; unit vectors is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "Q2. Solve problems related to Resolution of vectors; unit vectors.",
+      "Q3. Differentiate between various aspects of Resolution of vectors; unit vectors.",
+      "Q4. Derive the key formula related to Resolution of vectors; unit vectors.",
+      "Q5. What are the applications of Resolution of vectors; unit vectors?"
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Resolution of vectors; unit vectors\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Resolution of vectors; unit vectors — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "cos for the adjacent axis, sin for the other: θ measured from x gives Fₓ = F cos θ and F_y = F sin θ — mispairing them swaps the components and every downstream answer.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Convert units before substituting: degrees vs radians matters only in calculators, but newtons vs kgf matters everywhere — settle the unit first.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "Quote the unit with the result: 'Fₓ = 40 N, F_y = 30 N' — both components carry the unit; the vector's own unit transfers to each component.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Components: aₓ = a cos θ, a_y = a sin θ; a = aₓî + a_yĵ",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Recombination: a = √(aₓ² + a_y²), tan θ = a_y/aₓ",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Unit vectors: î ⊥ ĵ ⊥ k̂; any vector = sum of its components",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Resolution is the same as addition",
+          "Resolution BREAKS a vector INTO components; addition COMBINES components INTO a vector. They are inverse operations. $\\vec{R}_x+\\vec{R}_y=\\vec{R}$ is addition; given $\\vec{R}$, find $\\vec{R}_x, \\vec{R}_y$ is resolution."
+        ],
+        [
+          "Components can be in any two directions",
+          "Components can be in ANY two non-parallel directions, but rectangular (perpendicular) resolution is most common because the components are independent. Oblique components can be converted to rectangular using transformation formulas."
+        ],
+        [
+          "The angle in $R_x = R\\cos\\theta$ is the angle between $R$ and $R_y$",
+          "No, it is the angle between $R$ and the x-axis (the direction of $R_x$). The component $R_y = R\\sin\\theta$ uses the same $\\theta$ because $\\theta_x + \\theta_y = 90°$ for perpendicular components."
+        ],
+        [
+          "A larger component means a larger vector",
+          "A larger component does not mean a larger vector if the components are along different directions. $R = \\sqrt{R_x^2+R_y^2}$ is the actual magnitude, considering both components."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Components: aₓ = a cos θ, a_y = a sin θ; a = aₓî + a_yĵ",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Recombination: a = √(aₓ² + a_y²), tan θ = a_y/aₓ",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Unit vectors: î ⊥ ĵ ⊥ k̂; any vector = sum of its components",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Recognise 3-4-5, 5-12-13, 8-15-17 triangles and 37°/53° angles — instant components without a calculator.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Check resolution: components must be smaller than the vector — a component exceeding |a| signals a swapped sin/cos.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The y-component of A at angle θ to x-axis is:",
+          "B",
+          "Opposite side."
+        ],
+        [
+          "Q2",
+          "Maximum component of a vector is along:",
+          "B",
+          "cos0 = 1."
+        ],
+        [
+          "Q3",
+          "Which statement about Resolution of vectors; unit vectors is FALSE?",
+          "C"
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Resolution of vectors; unit vectors — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Resolution of vectors; unit vectors  diagram",
+      "schematic": true,
+      "nodes": [
+        "Triangle, parallelogram and polygon laws of vectors",
+        "Resolution of vectors; unit vectors",
+        "Deep dive: resolution is the inverse of addition",
+        "Vectors",
+        "Diagrams",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Resolution of vectors; unit vectors — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Resolution of vectors; unit vectors labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "cos for the adjacent axis, sin for the other: θ measured from x gives Fₓ = F cos θ and F_y = F sin θ — mispairing them swaps the components and every downstream answer.",
+        "Convert units before substituting: degrees vs radians matters only in calculators, but newtons vs kgf matters everywhere — settle the unit first.",
+        "Quote the unit with the result: 'Fₓ = 40 N, F_y = 30 N' — both components carry the unit; the vector's own unit transfers to each component.",
+        "Components: aₓ = a cos θ, a_y = a sin θ; a = aₓî + a_yĵ",
+        "Recombination: a = √(aₓ² + a_y²), tan θ = a_y/aₓ"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Resolution of vectors; unit vectors",
+    "classification": "Syllabus topic",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Resolution of vectors; unit vectors is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
+          "Resolution splits a vector into perpendicular components that act independently — horizontal and vertical motions are separable, which is the foundation of 2D kinematics.",
+          "Components along a direction are projections: the dot product a·n̂ is the component along n̂ — connecting this chapter to dot products.",
+          "cos for the adjacent axis, sin for the other: θ measured from x gives Fₓ = F cos θ and F_y = F sin θ — mispairing them swaps the components and every downstream answer.",
+          "Convert units before substituting: degrees vs radians matters only in calculators, but newtons vs kgf matters everywhere — settle the unit first."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Deep dive: resolution is the inverse of addition",
+          "Vectors",
+          "Diagrams",
+          "Diagram: Vector addition (Wikimedia Commons)",
+          "Resolution replaces one vector by two perpendicular vectors that add up to it. Along axes at right angles, F_x = F cosθ and F_y = F sinθ, where θ is measured from the x-axis.",
+          "The original vector and its two components are not three forces acting at once. The components are a replacement. Using both the original vector and its components double-counts the force."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Components: aₓ = a cos θ, a_y = a sin θ; a = aₓî + a_yĵ",
+          "Recombination: a = √(aₓ² + a_y²), tan θ = a_y/aₓ",
+          "Unit vectors: î ⊥ ĵ ⊥ k̂; any vector = sum of its components"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Example: 50 N at 37°: Fₓ = 40 N, F_y = 30 N (3-4-5 triangle in degrees ≈ 37°/53°) — recognise Pythagorean triples to skip trig.",
+          "Example: projectile initial velocity u at angle θ: horizontal u cos θ (constant), vertical u sin θ (accelerated) — resolution is the whole projectile chapter's first step."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "Resolution is the same as addition — Resolution BREAKS a vector INTO components; addition COMBINES components INTO a vector. They are inverse operations. $\\vec{R}_x+\\vec{R}_y=\\vec{R}$ is addition; given $\\vec{R}$, find $\\vec{R}_x, \\vec{R}_y$ is resolution.",
+          "Components can be in any two directions — Components can be in ANY two non-parallel directions, but rectangular (perpendicular) resolution is most common because the components are independent. Oblique components can be converted to rectangular using transformation formulas.",
+          "The angle in $R_x = R\\cos\\theta$ is the angle between $R$ and $R_y$ — No, it is the angle between $R$ and the x-axis (the direction of $R_x$). The component $R_y = R\\sin\\theta$ uses the same $\\theta$ because $\\theta_x + \\theta_y = 90°$ for perpendicular components.",
+          "A larger component means a larger vector — A larger component does not mean a larger vector if the components are along different directions. $R = \\sqrt{R_x^2+R_y^2}$ is the actual magnitude, considering both components."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Recognise 3-4-5, 5-12-13, 8-15-17 triangles and 37°/53° angles — instant components without a calculator.",
+          "Check resolution: components must be smaller than the vector — a component exceeding |a| signals a swapped sin/cos.",
+          "Exam Tip 1: Focus on numerical problems from Resolution of vectors; unit vectors",
+          "Exam Tip 2: Practice previous year questions on Resolution of vectors; unit vectors"
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Q2. Solve problems related to Resolution of vectors; unit vectors."
+        ]
+      }
+    ]
+  }
+}

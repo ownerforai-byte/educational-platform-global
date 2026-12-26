@@ -1,0 +1,658 @@
+{
+  "title": "Ideal Gas and the Ideal Gas Equation: Universal Gas Constant and its Significance",
+  "unitSlug": "states-of-matter",
+  "topicSlug": "ideal-gas-and-ideal-gas-equation-universal-gas-constant-and-its-significance",
+  "topicTitle": "Ideal gas and ideal gas equation; universal gas constant and its significance",
+  "relevance": 100,
+  "notes": [
+    "### 1. Meaning of an ideal gas",
+    "An ideal (perfect) gas is a hypothetical gas that obeys the gas laws and PV = nRT exactly under all conditions. Its molecules are point masses with no volume and no intermolecular forces, and collisions are perfectly elastic. No real gas is ideal, but every gas approaches ideal behaviour at **low pressure and high temperature**.",
+    "### 2. The ideal gas equation",
+    "```svg One constant, every gas — R across the unit systems\n<svg viewBox=\"0 0 640 280\" font-family=\"Segoe UI\" font-size=\"14\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"280\" fill=\"#ffffff\"/><rect x=\"200\" y=\"50\" width=\"240\" height=\"54\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/><text x=\"320\" y=\"84\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"18\">PV = nRT</text><g font-size=\"13\" fill=\"#111827\" text-anchor=\"middle\"><rect x=\"70\" y=\"170\" width=\"140\" height=\"46\" rx=\"8\" fill=\"#f0fdf4\" stroke=\"#166534\"/><text x=\"140\" y=\"190\">8.314 J</text><text x=\"140\" y=\"207\" fill=\"#6b7280\" font-size=\"11\">Pa, m&#179; (SI)</text><rect x=\"250\" y=\"170\" width=\"140\" height=\"46\" rx=\"8\" fill=\"#fefce8\" stroke=\"#a16207\"/><text x=\"320\" y=\"190\">0.0821 L atm</text><text x=\"320\" y=\"207\" fill=\"#6b7280\" font-size=\"11\">chemistry numericals</text><rect x=\"430\" y=\"170\" width=\"140\" height=\"46\" rx=\"8\" fill=\"#fdf2f8\" stroke=\"#be185d\"/><text x=\"500\" y=\"190\">1.987 cal</text><text x=\"500\" y=\"207\" fill=\"#6b7280\" font-size=\"11\">thermodynamics</text></g><text x=\"320\" y=\"255\" text-anchor=\"middle\" fill=\"#6b7280\" font-size=\"13\">same constant, different costumes — match R to your units</text></svg>\n```",
+    "From Boyle (V ∝ 1/P), Charles (V ∝ T) and Avogadro (V ∝ n): $V\\propto\\frac{nT}{P}$, hence $PV=nRT$. Useful forms: $PV=\\frac{m}{M}RT$ (mass m, molar mass M), $PM=dRT$ (density d) and $P=CRT$ for molar concentration C.",
+    "### 3. Meaning and value of R (universal gas constant)",
+    "### Deep dive — R: one constant, many costumes\n\nR = PV/nT is the same for every ideal gas — that is what makes it *universal*. Its numerical value depends only on units: **8.314 J mol⁻¹K⁻¹** (SI), **0.0821 L atm mol⁻¹K⁻¹** (chemistry working units), 8.314 kPa·dm³, 1.987 cal, and 62.36 L mmHg. The ideal gas itself is hypothetical: zero molecular volume, zero attractions. Real gases obey it best at **low pressure and high temperature** — exactly where both corrections vanish. Two standard uses: **molar-mass determination** (M = mRT/PV from a weighed gas sample) and **density** (d = PM/RT, so density is proportional to molar mass at fixed T and P — the basis of Graham's effusion comparisons).",
+    "**R in its unit costumes**\n\n| Units of P, V | Value of R | Use |\n|---|---|---|\n| Pa, m&#179; | 8.314 J mol&#8315;&#185;K&#8315;&#185; | SI calculations, energy |\n| atm, L | 0.0821 L atm mol&#8315;&#185;K&#8315;&#185; | Standard chemistry numericals |\n| kPa, dm&#179; | 8.314 kPa dm&#179; mol&#8315;&#185;K&#8315;&#185; | SI-pressure variants |\n| cal | 1.987 cal mol&#8315;&#185;K&#8315;&#185; | Thermodynamics |\n| mmHg, L | 62.36 L mmHg mol&#8315;&#185;K&#8315;&#185; | Barometric data |",
+    "For one mole of an ideal gas R = PV/T is the same for every gas — hence *universal*. Physically R is the work done when 1 mol of ideal gas expands at constant pressure per kelvin of temperature rise. Values: R = 8.314 J K⁻¹ mol⁻¹ = 8.314 × 10⁷ erg K⁻¹ mol⁻¹ = 0.0821 L atm K⁻¹ mol⁻¹ = 2 cal K⁻¹ mol⁻¹. Related constant: Boltzmann constant k = R/N_A = 1.38 × 10⁻²³ J K⁻¹ (R is per mole, k is per molecule).",
+    "### 4. Significance of R",
+    "• Independent of the nature of the gas, it links P, V, T, n with energy — the bridge between the gas laws and thermodynamics (ΔH = ΔU + ΔnRT).",
+    "• Mean kinetic energy of 1 mol of any gas = (3/2)RT; R also appears in the Arrhenius equation and in Cp − Cv = R.",
+    "• It fixes the molar volume: from V = RT/P, 1 mol occupies 22.4 L at STP.",
+    "### 5. Applications",
+    "• Determining molar mass and density of gases and volatile liquids (Dumas and Victor Meyer methods) using PM = dRT.",
+    "• Calculating gas volumes for stoichiometry, cylinder contents and gas storage, and calibrating flow meters and gas thermometers.",
+    "• Basis of chemical-engineering calculations (compressor design, pipelines, airbags), of the kinetic theory and of thermodynamic work terms for gases.",
+    "### 6. Limitations",
+    "• PV = nRT is exact only for an ideal gas; real gases deviate measurably, and grossly at high pressure or near the critical temperature.",
+    "• Both central assumptions are unattainable — molecules always have finite size and always attract one another (otherwise no gas could be liquefied).",
+    "• It cannot describe condensation, critical phenomena or the liquid state, and fails for associating (H-bonded) or highly polar gases even at ordinary pressure.",
+    "• R is constant only for an ideal gas; for a real gas PV/T varies with pressure, so the van der Waals equation or Z = PV/nRT corrections are needed.",
+    "**Fact.** Ideal gas equation PV = nRT; from kinetic theory P = ⅓ (Nm/m)⟨c²⟩, so PV = ⅓N m⟨c²⟩.",
+    "**Fact.** r.m.s. speed c_rms = √(3RT/M); mean kinetic energy per mole = 3RT/2, per molecule = 3k_BT/2.",
+    "**Fact.** Real gases deviate near condensation; Van der Waals: (P + a n²/V²)(V − nb) = nRT.",
+    "## States of matter",
+    "Solids hold particles in fixed positions (definite shape and volume), liquids flow while keeping volume, gases fill any container. Kinetic theory explains this by particle energy versus attraction. Gas laws: PV = nRT; Boyle, Charles and Dalton's law follow. Real gases deviate at high pressure because particles have volume and attractions. Vapour pressure rises with temperature until it equals atmospheric pressure - the boiling point. Changes of state absorb or release latent heat.",
+    "### Diagram: Ideal gas and ideal gas equation universal - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Ideal gas and ideal gas equation universal - figure 2 reaction scheme\">\n<rect x=\"70\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reactant</text>\n  <rect x=\"250\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">conditions</text>\n  <rect x=\"430\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">product</text>\n  <polyline points=\"210,120 230,120 230,120 244,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,120 236,115 236,125\" fill=\"#4a5568\"/>\n  <polyline points=\"390,120 410,120 410,120 424,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,120 416,115 416,125\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Ideal gas and ideal gas equation universal - figure 2</text>\n</svg>\n```",
+    "### Diagram: Ideal gas and ideal gas equation universal - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Ideal gas and ideal gas equation universal - figure 3 comparison table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observation</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reason</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">colour</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">changes</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">ions</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">gas/solid</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">bonds</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">released</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">exothermic</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Ideal gas and ideal gas equation universal - figure 3</text>\n</svg>\n```",
+    "### Diagram: Ideal gas and ideal gas equation universal - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Ideal gas and ideal gas equation universal - figure 4 structure layers\">\n<rect x=\"140\" y=\"60\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"84\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">shell - outer</text>\n  <rect x=\"140\" y=\"102\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"126\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">subshell - s, p, d</text>\n  <rect x=\"140\" y=\"144\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"168\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">orbital - 2 electrons</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Ideal gas and ideal gas equation universal - figure 4</text>\n</svg>\n```",
+    "### Diagram: Ideal gas and ideal gas equation universal - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Ideal gas and ideal gas equation universal - figure 5 composition\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 242.9,222.8 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"247.1\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">40%</text>\n  <path d=\"M190,150 L242.9,222.8 A90,90 0 0 1 104.4,177.8 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"207.1\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,177.8 A90,90 0 0 1 137.1,77.2 Z\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"132.9\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <path d=\"M190,150 L137.1,77.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"92.9\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">10%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element A</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element B</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element C</text>\n  <rect x=\"330\" y=\"170\" width=\"14\" height=\"14\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"182\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">other</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Ideal gas and ideal gas equation universal - figure 5</text>\n</svg>\n```"
+  ],
+  "confusion": [
+    "❌ An ideal gas is merely a light gas such as hydrogen. ✅ Ideality is about behaviour (no forces, no molecular volume), not mass; hydrogen merely approaches it best.",
+    "❌ R changes from gas to gas. ✅ R is universal; only the real-gas constants a and b differ between gases.",
+    "❌ R and k are the same constant. ✅ k = R/N_A is the per-molecule (Boltzmann) constant.",
+    "❌ PV = nRT works at 100 atm without error. ✅ Deviation becomes severe (Z ≠ 1) and the van der Waals equation is required."
+  ],
+  "practice": [
+    "Explain why R is called universal and give its value in three sets of units.",
+    "Calculate the molar mass of a gas of density 1.25 g L⁻¹ at 27 °C and 1 atm.",
+    "Find the volume occupied by 8 g of oxygen at 27 °C and 750 mm Hg.",
+    "Discuss the significance of R in the kinetic theory and in thermodynamics.",
+    "State the limitations of the ideal gas equation."
+  ],
+  "formulas": [
+    "$$PV=nRT,\\qquad PV=\\frac{m}{M}RT,\\qquad PM=dRT,\\qquad P=CRT$$",
+    "$$R=8.314\\ \\text{J K}^{-1}\\text{mol}^{-1}=0.0821\\ \\text{L atm K}^{-1}\\text{mol}^{-1}=2\\ \\text{cal K}^{-1}\\text{mol}^{-1}$$",
+    "$$k=\\frac{R}{N_{A}}=1.38\\times10^{-23}\\ \\text{J K}^{-1},\\quad KE_{\\text{molar}}=\\frac{3}{2}RT,\\quad C_{p}-C_{v}=R$$",
+    "Ideal gas law: PV = nRT — e.g. 1 mol at 273 K and 1 atm occupies 22.4 L; rearranged, it converts any two knowns into the third unknown.",
+    "RMS speed via R: c_rms = √(3RT/M) — the same R that sets molar volume also sets molecular speed; 300 K gives ~515 m/s for N₂.",
+    "Molar KE: 3RT/2 = 3.7 kJ/mol at 300 K for ANY ideal gas — identical for He and Xe, the cleanest statement of temperature's meaning."
+  ],
+  "universalFacts": [
+    "1 mol of ideal gas occupies 22.4 L at STP (273 K, 1 atm) and 22.7 L at 273 K, 1 bar.",
+    "R = 8.314 J K⁻¹ mol⁻¹ = 0.0821 L atm K⁻¹ mol⁻¹ = 1.987 cal K⁻¹ mol⁻¹.",
+    "Cp − Cv = R shows the molar heat capacity at constant pressure always exceeds that at constant volume.",
+    "Ideal gas equation PV = nRT; from kinetic theory P = ⅓ (Nm/m)⟨c²⟩, so PV = ⅓N m⟨c²⟩.",
+    "r.m.s. speed c_rms = √(3RT/M); mean kinetic energy per mole = 3RT/2, per molecule = 3k_BT/2.",
+    "Real gases deviate near condensation; Van der Waals: (P + a n²/V²)(V − nb) = nRT."
+  ],
+  "examples": [
+    "**Problem:** Molar mass of a gas with d = 1.25 g L⁻¹ at 27 °C and 1 atm. **Solution:** M = dRT/P = (1.25 × 0.0821 × 300)/1 ≈ 30.8 g mol⁻¹.",
+    "**Problem:** Volume of 8 g O₂ at 27 °C and 750 mm Hg. **Solution:** n = 0.25 mol; V = nRT/P = (0.25 × 0.0821 × 300)/(750/760) ≈ 6.24 L."
+  ],
+  "importantNotes": [
+    "Convert T to kelvin and match R to the units used (8.314 with Pa and m³; 0.0821 with atm and L).",
+    "Describe 'ideal' as a limiting concept: real gases approach it as P → 0 and T → ∞.",
+    "Quote R's physical significance (work per mole per kelvin), not only its numerical value."
+  ],
+  "visualType": "ideal-gas",
+  "keyPoints": [
+    "Ideal gas: a gas obeying PV = nRT at all temperatures and pressures — a fiction that real gases approach at low P and high T, where molecular volume and attractions stop mattering.",
+    "The ideal gas equation packs four laws: Boyle (P ∝ 1/V at constant T), Charles (V ∝ T at constant P), Avogadro (V ∝ n at constant T, P) — one equation, three experiments.",
+    "Universal gas constant R = 8.314 J/K·mol = 0.0821 L·atm/K·mol — the same constant in two unit systems; pick the one that matches your pressure and volume units or the answer fails dimensional checks.",
+    "R's significance: it is the work done per mole per kelvin (8.314 J) — connecting the mechanical (PV) and thermal (T) worlds, which is why it appears in kinetics, thermodynamics AND electrochemistry."
+  ],
+  "practiceQuestions": [
+    "Derive PV = nRT by combining Boyle's, Charles' and Avogadro's laws in one line each.",
+    "Calculate the molar mass of a gas: 0.5 g occupies 280 cm³ at STP.",
+    "State the two values of R with units and when each is used."
+  ],
+  "numericals": [
+    "Problem: Find the volume of 4 g He at 27 °C and 2 atm.",
+    "Problem: A 10 L tank holds 2 mol gas at 300 K — find the pressure."
+  ],
+  "mcqs": [
+    {
+      "question": "Which of the following is a distinct sub-topic under \"Ideal gas and ideal gas equation; universal gas constant …\"?",
+      "options": [
+        "Ideal gas",
+        "Ideal gas equation",
+        "Unrelated topic",
+        "None of the above"
+      ],
+      "answer": "Ideal gas",
+      "explanation": "Ideal gas is listed among the official sub-ideas of Ideal gas and ideal gas equation; universal gas constant …; the others are not part of this topic."
+    },
+    {
+      "question": "A common examiner point on \"Ideal gas and ideal gas equation; universal gas constant …\" is that a statement is only valid when its condition of applicability is met. Is that TRUE or FALSE?",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": "True",
+      "explanation": "Every NEB rule has a scope (e.g. a specific range, temperature, or sign convention); stating the condition earns full marks."
+    }
+  ],
+  "source": "generated",
+  "generatedAt": "2026-09-10T13:48:26.104Z",
+  "bounds": [
+    "Limit to remember: ideal gas equation pv = nrt; from kinetic theory p = ⅓ (nm/m)⟨c²⟩, so pv = ⅓n m⟨c²⟩."
+  ],
+  "summary": "Ideal gas and ideal gas equation; universal gas constant … (States of Matter, Chemistry, class-11-notes) covers Ideal gas, ideal gas equation, universal gas constant. Master the standard form, the sub-ideas and one worked example; most exam questions on this topic are built from exactly these.",
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Derive and apply the ideal gas equation.",
+      "steps": [
+        "PV = nRT from Boyle + Charles + Avogadro",
+        "R = 8.314 J/molK (SI) or 0.0821 L·atm/molK",
+        "Special case: STP molar volume 22.4 L",
+        "Solve for the missing variable"
+      ],
+      "answer": "PV = nRT unifies the gas laws; R is the universal constant."
+    }
+  ],
+  "examNotes": [
+    "State units of R in both SI and L·atm forms."
+  ],
+  "specialNotes": [
+    "Always convert °C→K and mass→moles before substitution."
+  ],
+  "mcs": [
+    {
+      "question": "The value of R in SI units is:",
+      "options": [
+        "0.0821",
+        "8.314",
+        "1.987",
+        "6.022"
+      ],
+      "answer": "B",
+      "explanation": "J/molK."
+    },
+    {
+      "question": "At STP one mole of gas occupies:",
+      "options": [
+        "22.4 L",
+        "11.2 L",
+        "24 L",
+        "2.24 L"
+      ],
+      "answer": "A",
+      "explanation": "Molar volume."
+    }
+  ],
+  "importantTasks": [
+    "Solve three PV = nRT problems selecting the correct R units."
+  ],
+  "importantConcepts": [
+    "R's universality is the experimental fact behind Avogadro's law: one constant for all gases means equal n gives equal V at the same P and T."
+  ],
+  "examShortTricks": [
+    "Derivation chain: \"Boyle + Charles + Avogadro → PV = nRT\". R table: 0.0821 (L·atm), 8.314 (J), 2 (cal). Density trick: d = PM/RT. Kelvin check before plugging."
+  ],
+  "importantStatements": [
+    "\"The ideal gas equation PV = nRT combines Boyle's law, Charles's law and Avogadro's law; the constant R has the same value for all gases.\""
+  ],
+  "diagrams": [
+    {
+      "caption": "States of matter — solid liquid gas",
+      "imageUrl": null,
+      "searchQuery": "states of matter solid liquid gas particle arrangement"
+    },
+    {
+      "caption": "Phase diagram — water",
+      "imageUrl": null,
+      "searchQuery": "phase diagram water triple point critical point"
+    },
+    {
+      "caption": "Gas laws graphs (PV, VT, PT)",
+      "imageUrl": null,
+      "searchQuery": "Boyle Charles Gay-Lussac law graphs diagram"
+    },
+    {
+      "caption": "Kinetic molecular theory",
+      "imageUrl": null,
+      "searchQuery": "kinetic molecular theory gas particle motion diagram"
+    },
+    {
+      "caption": "van der Waals equation",
+      "imageUrl": null,
+      "searchQuery": "van der Waals real gas deviation ideal diagram"
+    },
+    {
+      "caption": "Vapour pressure and boiling",
+      "imageUrl": null,
+      "searchQuery": "vapour pressure temperature boiling point diagram"
+    },
+    {
+      "caption": "Crystalline vs amorphous solid",
+      "imageUrl": null,
+      "searchQuery": "crystalline amorphous solid structure comparison diagram"
+    },
+    {
+      "caption": "Intermolecular forces comparison",
+      "imageUrl": null,
+      "searchQuery": "intermolecular forces London dipole hydrogen bond comparison"
+    },
+    {
+      "caption": "Effusion and diffusion of gases",
+      "imageUrl": null,
+      "searchQuery": "effusion diffusion gas Graham's law diagram"
+    },
+    {
+      "caption": "Surface tension and capillarity",
+      "imageUrl": null,
+      "searchQuery": "surface tension capillary rise meniscus diagram"
+    },
+    {
+      "caption": "Ionic crystal lattice structure (NaCl)",
+      "imageUrl": null,
+      "searchQuery": "sodium chloride ionic crystal lattice structure diagram"
+    },
+    {
+      "title": "Ideal gas and ideal gas equation; universal gas constant and its significance — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Ideal gas and ideal gas equation; universal gas constant and its significance States of Matter diagram",
+      "schematic": true,
+      "nodes": [
+        "Gas laws: Boyle's law, Charles' law, Avogadro's law, combined gas equation, Dalton's law of partial pressure, Graham's law of diffusion",
+        "Ideal gas and ideal gas equation; universal gas constant and its significance",
+        "1. Meaning of an ideal gas",
+        "2. The ideal gas equation",
+        "3. Meaning and value of R (universal gas constant)",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Ideal gas and ideal gas equation; universal gas constant and its significance — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Ideal gas and ideal gas equation; universal gas constant and its significance labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Ideal gas: a gas obeying PV = nRT at all temperatures and pressures — a fiction that real gases approach at low P and high T, where molecular volume and attractions stop mattering.",
+        "The ideal gas equation packs four laws: Boyle (P ∝ 1/V at constant T), Charles (V ∝ T at constant P), Avogadro (V ∝ n at constant T, P) — one equation, three experiments.",
+        "Universal gas constant R = 8.314 J/K·mol = 0.0821 L·atm/K·mol — the same constant in two unit systems; pick the one that matches your pressure and volume units or the answer fails dimensional checks.",
+        "$$PV=nRT,\\qquad PV=\\frac{m}{M}RT,\\qquad PM=dRT,\\qquad P=CRT$$",
+        "$$R=8.314\\ \\text{J K}^{-1}\\text{mol}^{-1}=0.0821\\ \\text{L atm K}^{-1}\\text{mol}^{-1}=2\\ \\text{cal K}^{-1}\\text{mol}^{-1}$$"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "states-of-matter",
+    "syllabusIndex": 57,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Gaseous state: Kinetic theory of gas and its postulates",
+      "Gas laws: Boyle's law, Charles' law, Avogadro's law, combined gas equation, Dalton's law of partial pressure, Graham's law of diffusion"
+    ],
+    "leadsTo": [
+      "Deviation of real gas from ideality (solving related numerical problems based on gas laws)",
+      "Liquid state: physical properties of liquids — evaporation and condensation, vapour pressure and boiling point, surface tension and viscosity (qualitative idea only)",
+      "Liquid crystals and their applications"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "States of Matter",
+    "nebPriorityScore": 66,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 57,
+    "nebQuestionNumbers": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group A MCQ (1 mark) / Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (States of Matter), \"Ideal gas and ideal gas equation; universal gas constant and its significance\" is a quantitative concept topic. It builds on: Gaseous state: Kinetic theory of gas and its postulates; Gas laws: Boyle's law, Charles' law, Avogadro's law, combined gas equation, Dalton's law of partial pressure, Graham's law of diffusion. It prepares the learner for: Deviation of real gas from ideality (solving related numerical problems based on gas laws); Liquid state: physical properties of liquids — evaporation and condensation, vapour pressure and boiling point, surface tension and viscosity (qualitative idea only). NEB asks it through Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "R's universality is the experimental fact behind Avogadro's law: one constant for all gases means equal n gives equal V at the same P and T.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Gaseous state: Kinetic theory of gas and its postulates and Gas laws: Boyle's law, Charles' law, Avogadro's law, combined gas equation, Dalton's law of partial pressure, Graham's law of diffusion before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "R's universality is the experimental fact behind Avogadro's law: one constant for all gases means equal n gives equal V at the same P and T."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Ideal gas: a gas obeying PV = nRT at all temperatures and pressures — a fiction that real gases approach at low P and high T, where molecular volume and attractions stop mattering. · The ideal gas equation packs four laws: Boyle (P ∝ 1/V at constant T), Charles (V ∝ T at constant P), Avogadro (V ∝ n at constant T, P) — one equation, three experiments. · Universal gas constant R = 8.314 J/K·mol = 0.0821 L·atm/K·mol — the same constant in two unit systems; pick the one that matches your pressure and volume units or the answer fails dimensional checks. · R's significance: it is the work done per mole per kelvin (8.314 J) — connecting the mechanical (PV) and thermal (T) worlds, which is why it appears in kinetics, thermodynamics AND electrochemistry."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "$$PV=nRT,\\qquad PV=\\frac{m}{M}RT,\\qquad PM=dRT,\\qquad P=CRT$$ · $$R=8.314\\ \\text{J K}^{-1}\\text{mol}^{-1}=0.0821\\ \\text{L atm K}^{-1}\\text{mol}^{-1}=2\\ \\text{cal K}^{-1}\\text{mol}^{-1}$$ · $$k=\\frac{R}{N_{A}}=1.38\\times10^{-23}\\ \\text{J K}^{-1},\\quad KE_{\\text{molar}}=\\frac{3}{2}RT,\\quad C_{p}-C_{v}=R$$ · Ideal gas law: PV = nRT — e.g. 1 mol at 273 K and 1 atm occupies 22.4 L; rearranged, it converts any two knowns into the third unknown."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Meaning of an ideal gas → 2. The ideal gas equation → 3. Meaning and value of R (universal gas constant) → Deep dive — R: one constant, many costumes"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Covers only: ideal gas, ideal gas equation, universal gas constant, its significance (within States of Matter). · Out of scope here: topics of neighbouring units in Chemistry — don't mix them. · State the limit / condition where a formula or rule stops being valid before applying it."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Problem: Molar mass of a gas with d = 1.25 g L⁻¹ at 27 °C and 1 atm. Solution: M = dRT/P = (1.25 × 0.0821 × 300)/1 ≈ 30.8 g mol⁻¹. · Problem: Volume of 8 g O₂ at 27 °C and 750 mm Hg. Solution: n = 0.25 mol; V = nRT/P = (0.25 × 0.0821 × 300)/(750/760) ≈ 6.24 L. · Explain why R is called universal and give its value in three sets of units."
+      },
+      {
+        "stage": "Exam link",
+        "content": "State units of R in both SI and L·atm forms. · Derivation chain: \"Boyle + Charles + Avogadro → PV = nRT\". R table: 0.0821 (L·atm), 8.314 (J), 2 (cal). Density trick: d = PM/RT. Kelvin check before plugging."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Gas laws: Boyle's law, Charles' law, Avogadro's law, combined gas equation, Dalton's law of partial pressure, Graham's law of diffusion",
+      "Read the core definition: R's universality is the experimental fact behind Avogadro's law: one constant for all gases means equal n gives equal V at the same P and T.",
+      "Study 1. Meaning of an ideal gas",
+      "Study 2. The ideal gas equation",
+      "Study 3. Meaning and value of R (universal gas constant)",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "R…"
+      ],
+      "mechanism": [
+        "1. Meaning of an ideal gas",
+        "2. The ideal gas equation",
+        "3. Meaning and value of R (universal gas constant)",
+        "Deep dive — R: one constant, many costumes"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "$…",
+        "$$…",
+        "Ide…",
+        "RMS…",
+        "Molar…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "O…",
+        "St…",
+        "Lim…"
+      ],
+      "applications": [
+        "…",
+        "*…",
+        "Ex…",
+        "Cal…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…",
+        "❌ P…"
+      ],
+      "workedPractice": [
+        "…",
+        "C…",
+        "St…",
+        "Der…"
+      ],
+      "examFocus": [
+        "…",
+        "D…"
+      ]
+    },
+    "summary": "Ideal gas and ideal gas equation; universal gas constant … (States of Matter, Chemistry, class-11-notes) covers Ideal gas, ideal gas equation, universal gas constant. Master the standard form, the sub-ideas and one worked example; most exam questions on this topic are built from exactly these."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "Derive PV = nRT by combining Boyle's, Charles' and Avogadro's laws in one line each.",
+      "Calculate the molar mass of a gas: 0.5 g occupies 280 cm³ at STP.",
+      "State the two values of R with units and when each is used.",
+      "**Problem:** Molar mass of a gas with d = 1.25 g L⁻¹ at 27 °C and 1 atm. **Solution:** M = dRT/P = (1.25 × 0.0821 × 300)/1 ≈ 30.8 g mol⁻¹.",
+      "**Problem:** Volume of 8 g O₂ at 27 °C and 750 mm Hg. **Solution:** n = 0.25 mol; V = nRT/P = (0.25 × 0.0821 × 300)/(750/760) ≈ 6.24 L."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Ideal gas and ideal gas equation; universal gas constant and its significance\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Ideal gas and ideal gas equation; universal gas constant and its significance — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Ideal gas: a gas obeying PV = nRT at all temperatures and pressures — a fiction that real gases approach at low P and high T, where molecular volume and attractions stop mattering.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "The ideal gas equation packs four laws: Boyle (P ∝ 1/V at constant T), Charles (V ∝ T at constant P), Avogadro (V ∝ n at constant T, P) — one equation, three experiments.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "Universal gas constant R = 8.314 J/K·mol = 0.0821 L·atm/K·mol — the same constant in two unit systems; pick the one that matches your pressure and volume units or the answer fails dimensional checks.",
+          "concept"
+        ],
+        [
+          "Key point 4",
+          "R's significance: it is the work done per mole per kelvin (8.314 J) — connecting the mechanical (PV) and thermal (T) worlds, which is why it appears in kinetics, thermodynamics AND electrochemistry.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "$$PV=nRT,\\qquad PV=\\frac{m}{M}RT,\\qquad PM=dRT,\\qquad P=CRT$$",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "$$R=8.314\\ \\text{J K}^{-1}\\text{mol}^{-1}=0.0821\\ \\text{L atm K}^{-1}\\text{mol}^{-1}=2\\ \\text{cal K}^{-1}\\text{mol}^{-1}$$",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ An ideal gas is merely a light gas such as hydrogen. ✅ Ideality is about behaviour (no forces, no molecular volume), not mass; hydrogen merely approaches it best."
+        ],
+        [
+          "Common error",
+          "❌ R changes from gas to gas. ✅ R is universal; only the real-gas constants a and b differ between gases."
+        ],
+        [
+          "Common error",
+          "❌ R and k are the same constant. ✅ k = R/N_A is the per-molecule (Boltzmann) constant."
+        ],
+        [
+          "Common error",
+          "❌ PV = nRT works at 100 atm without error. ✅ Deviation becomes severe (Z ≠ 1) and the van der Waals equation is required."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "$$PV=nRT,\\qquad PV=\\frac{m}{M}RT,\\qquad PM=dRT,\\qquad P=CRT$$",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "$$R=8.314\\ \\text{J K}^{-1}\\text{mol}^{-1}=0.0821\\ \\text{L atm K}^{-1}\\text{mol}^{-1}=2\\ \\text{cal K}^{-1}\\text{mol}^{-1}$$",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "$$k=\\frac{R}{N_{A}}=1.38\\times10^{-23}\\ \\text{J K}^{-1},\\quad KE_{\\text{molar}}=\\frac{3}{2}RT,\\quad C_{p}-C_{v}=R$$",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Derivation chain: \"Boyle + Charles + Avogadro → PV = nRT\". R table: 0.0821 (L·atm), 8.314 (J), 2 (cal). Density trick: d = PM/RT. Kelvin check before plugging.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The value of R in SI units is:",
+          "B",
+          "J/molK."
+        ],
+        [
+          "Q2",
+          "At STP one mole of gas occupies:",
+          "A",
+          "Molar volume."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Pressure–volume relation",
+      "type": "curve-graph",
+      "xAxis": "Volume (V)",
+      "yAxis": "Pressure (P)",
+      "relation": "PV = constant at fixed temperature (Boyle's law)",
+      "shapeDescription": "Rectangular hyperbola; shifts outward at higher temperature",
+      "examUse": "Explain gas-law numericals and graph-based MCQs",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Ideal gas and ideal gas equation; universal gas constant and its significance — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Ideal gas and ideal gas equation; universal gas constant and its significance States of Matter diagram",
+      "schematic": true,
+      "nodes": [
+        "Gas laws: Boyle's law, Charles' law, Avogadro's law, combined gas equation, Dalton's law of partial pressure, Graham's law of diffusion",
+        "Ideal gas and ideal gas equation; universal gas constant and its significance",
+        "1. Meaning of an ideal gas",
+        "2. The ideal gas equation",
+        "3. Meaning and value of R (universal gas constant)",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Ideal gas and ideal gas equation; universal gas constant and its significance — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Ideal gas and ideal gas equation; universal gas constant and its significance labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Ideal gas: a gas obeying PV = nRT at all temperatures and pressures — a fiction that real gases approach at low P and high T, where molecular volume and attractions stop mattering.",
+        "The ideal gas equation packs four laws: Boyle (P ∝ 1/V at constant T), Charles (V ∝ T at constant P), Avogadro (V ∝ n at constant T, P) — one equation, three experiments.",
+        "Universal gas constant R = 8.314 J/K·mol = 0.0821 L·atm/K·mol — the same constant in two unit systems; pick the one that matches your pressure and volume units or the answer fails dimensional checks.",
+        "$$PV=nRT,\\qquad PV=\\frac{m}{M}RT,\\qquad PM=dRT,\\qquad P=CRT$$",
+        "$$R=8.314\\ \\text{J K}^{-1}\\text{mol}^{-1}=0.0821\\ \\text{L atm K}^{-1}\\text{mol}^{-1}=2\\ \\text{cal K}^{-1}\\text{mol}^{-1}$$"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Ideal gas and ideal gas equation; universal gas constant and its significance",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "R's universality is the experimental fact behind Avogadro's law: one constant for all gases means equal n gives equal V at the same P and T.",
+          "Ideal gas: a gas obeying PV = nRT at all temperatures and pressures — a fiction that real gases approach at low P and high T, where molecular volume and attractions stop mattering.",
+          "The ideal gas equation packs four laws: Boyle (P ∝ 1/V at constant T), Charles (V ∝ T at constant P), Avogadro (V ∝ n at constant T, P) — one equation, three experiments."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Meaning of an ideal gas",
+          "2. The ideal gas equation",
+          "3. Meaning and value of R (universal gas constant)",
+          "Deep dive — R: one constant, many costumes",
+          "\"The ideal gas equation PV = nRT combines Boyle's law, Charles's law and Avogadro's law; the constant R has the same value for all gases.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "$$PV=nRT,\\qquad PV=\\frac{m}{M}RT,\\qquad PM=dRT,\\qquad P=CRT$$",
+          "$$R=8.314\\ \\text{J K}^{-1}\\text{mol}^{-1}=0.0821\\ \\text{L atm K}^{-1}\\text{mol}^{-1}=2\\ \\text{cal K}^{-1}\\text{mol}^{-1}$$",
+          "$$k=\\frac{R}{N_{A}}=1.38\\times10^{-23}\\ \\text{J K}^{-1},\\quad KE_{\\text{molar}}=\\frac{3}{2}RT,\\quad C_{p}-C_{v}=R$$",
+          "Ideal gas law: PV = nRT — e.g. 1 mol at 273 K and 1 atm occupies 22.4 L; rearranged, it converts any two knowns into the third unknown.",
+          "RMS speed via R: c_rms = √(3RT/M) — the same R that sets molar volume also sets molecular speed; 300 K gives ~515 m/s for N₂."
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "**Problem:** Molar mass of a gas with d = 1.25 g L⁻¹ at 27 °C and 1 atm. **Solution:** M = dRT/P = (1.25 × 0.0821 × 300)/1 ≈ 30.8 g mol⁻¹.",
+          "**Problem:** Volume of 8 g O₂ at 27 °C and 750 mm Hg. **Solution:** n = 0.25 mol; V = nRT/P = (0.25 × 0.0821 × 300)/(750/760) ≈ 6.24 L."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ An ideal gas is merely a light gas such as hydrogen. ✅ Ideality is about behaviour (no forces, no molecular volume), not mass; hydrogen merely approaches it best.",
+          "❌ R changes from gas to gas. ✅ R is universal; only the real-gas constants a and b differ between gases.",
+          "❌ R and k are the same constant. ✅ k = R/N_A is the per-molecule (Boltzmann) constant.",
+          "❌ PV = nRT works at 100 atm without error. ✅ Deviation becomes severe (Z ≠ 1) and the van der Waals equation is required."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Derivation chain: \"Boyle + Charles + Avogadro → PV = nRT\". R table: 0.0821 (L·atm), 8.314 (J), 2 (cal). Density trick: d = PM/RT. Kelvin check before plugging.",
+          "State units of R in both SI and L·atm forms."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "Derive PV = nRT by combining Boyle's, Charles' and Avogadro's laws in one line each.",
+          "Calculate the molar mass of a gas: 0.5 g occupies 280 cm³ at STP."
+        ]
+      }
+    ]
+  }
+}

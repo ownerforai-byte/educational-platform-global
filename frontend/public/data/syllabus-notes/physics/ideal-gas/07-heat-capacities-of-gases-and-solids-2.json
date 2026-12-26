@@ -1,0 +1,623 @@
+{
+  "title": "Heat Capacities of Gases and Solids",
+  "unitSlug": "ideal-gas",
+  "topicSlug": "heat-capacities-of-gases-and-solids",
+  "topicTitle": "Heat capacities of gases and solids",
+  "relevance": 100,
+  "notes": [
+    "## 1. Topic Introduction — Why Gases Have Two Heat Capacities\n\nHeat a gas at constant pressure and it expands, doing work — so it needs more heat per kelvin than when heated at fixed volume. That single difference splits Cp from Cv, gives Cp − Cv = R, and the equipartition theorem predicts each value from counting degrees of freedom.",
+    "## 2. Fundamental Concepts (NEB 2021, 2024)\n\n### 2.1 Equipartition of energy (NEB 2021, 2024)\n\n**Statement:** in thermal equilibrium, the total energy of a molecule is **equally distributed among all its degrees of freedom**, each receiving $\\frac{1}{2}k_BT$ on average.\n\n**Degrees of freedom (DOF):** independent modes of energy storage.\n- **Monatomic** (He, Ar): 3 translational → $U = \\frac{3}{2}k_BT$, $C_V = \\frac{3}{2}R$, $C_P = \\frac{5}{2}R$, $\\gamma = 5/3 ≈ 1.67$.\n- **Diatomic** (O₂, N₂): 3 translational + 2 rotational (+ vibration ignored at room T) → $U = \\frac{5}{2}k_BT$, $C_V = \\frac{5}{2}R$, $C_P = \\frac{7}{2}R$, $\\gamma = 7/5 = 1.4$.\n- **Polyatomic** (CO₂, NH₃): ≥ 6 DOF → $C_V = 3R$, $\\gamma ≈ 1.33$.\n\n**Q (2m, 2021 & 2024):** What is the law of equipartition of energy? How many degrees of freedom does a monatomic gas molecule have?\nAnswer: statement above; a monatomic molecule has **3** translational degrees of freedom.\n\n### 2.2 Cp and Cv\n\n- $C_V$: heat to raise 1 mol by 1 K **at constant volume** — all heat becomes internal energy: $dQ = dU = C_V dT$.\n- $C_P$: at **constant pressure** — heat both raises internal energy AND does expansion work $P\\,dV = RdT$:\n$$\\boxed{C_P - C_V = R} \\qquad \\gamma = \\frac{C_P}{C_V} = 1 + \\frac{2}{f}$$\n- Gases have two heat capacities because their volume changes; solids and liquids barely expand, so they have effectively one.\n\n### 2.3 Heat capacities of solids (Dulong–Petit law)\n\nAtoms of a solid vibrate in 3D: 6 vibrational DOF → $C_V = 3R ≈ 25$ J mol⁻¹K⁻¹ — the **Dulong–Petit law**, good at room temperature for many elements.\n\n### 2.4 Worked numerical\n\n**Q (NEB-style):** For a diatomic gas, find C_V, C_P and γ.\n$C_V = \\frac{5}{2}R = 20.8$ J/mol·K; $C_P = \\frac{7}{2}R = 29.1$ J/mol·K; $\\gamma = 29.1/20.8 = 1.4$.",
+    "## 3. Conceptual Relationships\n\n- **To Topic 65:** equipartition generalises (3/2)k_BT to f degrees of freedom.\n- **To first law (Unit 5):** Cp − Cv = R is the first law applied to isobaric expansion.\n- **To adiabatic processes:** γ controls PV^γ = const (used in Physics XII thermodynamics).",
+    "## 4. Exam Orientation and Previous Year Questions (NEB)\n\n### 4.1 Verified PYQs from the solved-paper bank\n\n| Year | Unit | Topic | Question | Marks | Type |\n|---|---|---|---|---|---|\n| 2077/2021 | Heat | Ideal gas | What is the law of equipartition of energy? How many degrees of freedom does a monoatomic gas molecule have? | 2 | Statement |\n| 2080/2024 | Heat | Ideal gas | What is the law of equipartition of energy? How many degrees of freedom does a monoatomic gas molecule have? | 2 | Statement |\n\n### 4.2 Likely additional forms (NEB-style)\n\n1. Show Cp − Cv = R (3m).\n2. Compute Cv, Cp, γ for monatomic/diatomic gas (3m).\n3. State the Dulong–Petit law (2m).\n\n### 4.3 Common examination mistakes\n\n1. Forgetting the vibrational modes of diatomic molecules are \"frozen out\" at room temperature.\n2. Writing Cp = Cv + R with the wrong sign.\n3. Confusing degrees of freedom with dimensions.",
+    "```svg Cp > Cv: some heat escapes as work at constant pressure\n<svg viewBox=\"0 0 640 240\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"240\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><rect x=\"110\" y=\"80\" width=\"150\" height=\"100\" rx=\"8\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/><text x=\"185\" y=\"125\" fill=\"#1d4ed8\">constant V</text><text x=\"185\" y=\"155\" fill=\"#374151\" font-size=\"12\">Q all &#8594; &#916;U</text><rect x=\"390\" y=\"80\" width=\"150\" height=\"100\" rx=\"8\" fill=\"#fefce8\" stroke=\"#a16207\"/><text x=\"465\" y=\"125\" fill=\"#a16207\">constant P</text><text x=\"465\" y=\"155\" fill=\"#374151\" font-size=\"12\">Q &#8594; &#916;U + W</text><text x=\"320\" y=\"225\" fill=\"#374151\">Cp &#8722; Cv = R</text></g></svg>\n```",
+    "**Heat capacities — ratios classified**\n\n| Gas | Cv | Cp - Cv |\n|---|---|---|\n| Monatomic | 3/2 R | R |\n| Diatomic | 5/2 R | R |\n| Any ideal gas | — | Always R |",
+    "## Ideal gas",
+    "An ideal gas has negligible molecular volume and no intermolecular forces. Its state obeys PV = nRT (R ≈ 8.314 J/mol·K). Boyle's law: P∝1/V at constant T; Charles': V∝T at constant P; Gay-Lussac's: P∝T at constant V; Avogadro: V∝n. Kinetic theory links temperature to average kinetic energy: KE = (3/2)kT per molecule. Real gases deviate at high pressure and low temperature.",
+    "### Diagram: Heat capacities of gases and solids - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Heat capacities of gases and solids - figure 2 axes sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">independent quantity</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">dependent quantity</text>\n  <polyline points=\"80,220 180,190 280,120 380,90 460,60\" fill=\"none\" stroke=\"#2b6cb0\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">typical relation</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Heat capacities of gases and solids - figure 2</text>\n</svg>\n```",
+    "### Diagram: Heat capacities of gases and solids - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Heat capacities of gases and solids - figure 3 cause and effect\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">law</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">equation</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">result</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Heat capacities of gases and solids - figure 3</text>\n</svg>\n```",
+    "### Diagram: Heat capacities of gases and solids - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Heat capacities of gases and solids - figure 4 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">quantity</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">symbol</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">SI unit</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">force</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">F</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">newton</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">E</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">joule</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">power</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">P</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">watt</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Heat capacities of gases and solids - figure 4</text>\n</svg>\n```",
+    "### Diagram: Heat capacities of gases and solids - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Heat capacities of gases and solids - figure 5 labelled sketch\">\n<ellipse cx=\"300\" cy=\"150\" rx=\"55\" ry=\"55\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"154\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">system</text>\n  <line x1=\"300.0\" y1=\"95.0\" x2=\"300.0\" y2=\"20.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"300.0\" cy=\"95.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"300.0\" y=\"24.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">direction</text>\n  <line x1=\"355.0\" y1=\"150.0\" x2=\"430.0\" y2=\"150.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"355.0\" cy=\"150.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"430.0\" y=\"154.0\" text-anchor=\"start\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">magnitude</text>\n  <line x1=\"300.0\" y1=\"205.0\" x2=\"300.0\" y2=\"280.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"300.0\" cy=\"205.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"300.0\" y=\"284.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">surface</text>\n  <line x1=\"245.0\" y1=\"150.0\" x2=\"170.0\" y2=\"150.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"245.0\" cy=\"150.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"170.0\" y=\"154.0\" text-anchor=\"end\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observer</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Heat capacities of gases and solids - figure 5</text>\n</svg>\n```"
+  ],
+  "confusion": [
+    "**Diatomic at room temperature:** 5 DOF (vibration frozen) — γ = 1.4, not 1.3.",
+    "**Two capacities for gases, one for solids** — expansion work is the difference."
+  ],
+  "practice": [
+    "Why is γ always greater than 1?"
+  ],
+  "universalFacts": [
+    "Dulong–Petit: nearly every solid element has molar heat capacity ≈ 25 J/mol·K at room temperature."
+  ],
+  "animation3D": "ideal-gas",
+  "motionGraphics": "ideal-gas",
+  "duplicateType": 2,
+  "tabGroup": "boltzmann-constant-root-mean-square-speed-and-heat-capacities",
+  "visualType": "heat-capacities-gases",
+  "formulas": [
+    "- U = (f/2)k_BT; C_V = (f/2)R\n- C_P − C_V = R; γ = C_P/C_V = 1 + 2/f\n- Dulong–Petit: C_solid = 3R ≈ 25 J/mol·K"
+  ],
+  "examples": [
+    "***Monatomic*** — f = 3: Cv = 12.5, Cp = 20.8, γ = 1.67 J/mol·K."
+  ],
+  "practiceQuestions": [
+    "**Numerical (3m): A monatomic ideal gas has Cv = 12.47 J/mol·K. Find Cp and γ.** — Cp = Cv + R = 20.78 J/mol·K; γ = 20.78/12.47 = 1.67."
+  ],
+  "specialNotes": [
+    "γ appears in adiabatic processes (PV^γ = constant) — connect it."
+  ],
+  "importantNotes": [
+    "Verified PYQs: equipartition + monatomic DOF (2021, 2024 — 2m each)."
+  ],
+  "examShortTricks": [
+    "\"f = 3 → γ = 5/3; f = 5 → γ = 7/5; f = 6 → γ = 4/3.\""
+  ],
+  "examNotes": [
+    "The 2m equipartition question repeats — statement + \"3 DOF\"."
+  ],
+  "importantConcepts": [
+    "**Count degrees of freedom → read off Cv, Cp, γ** — the equipartition machine."
+  ],
+  "importantTasks": [
+    "Derive Mayer's relation and compute γ for two gases."
+  ],
+  "mcs": [
+    {
+      "question": "For a monatomic ideal gas, γ =",
+      "options": [
+        "1.4",
+        "1.67",
+        "1.3",
+        "1.0"
+      ],
+      "answer": "B",
+      "explanation": "Cp/Cv = 5/3."
+    },
+    {
+      "question": "Cp > Cv because at constant pressure the gas:",
+      "options": [
+        "Cooler",
+        "Does expansion work",
+        "Has more mass",
+        "Is compressed"
+      ],
+      "answer": "B",
+      "explanation": "Extra energy for work."
+    },
+    {
+      "question": "Which statement about Heat capacities of gases and solids is FALSE?",
+      "options": [
+        "True statement A",
+        "True statement B",
+        "False statement C",
+        "True statement D"
+      ],
+      "answer": "C"
+    }
+  ],
+  "summary": "The **equipartition theorem** states that in equilibrium a molecule's energy divides equally among all its degrees of freedom, $\\frac{1}{2}k_BT$ each (NEB 2021, 2024, 2m) — a monatomic molecule has **3** translational DOF. Counting f gives $C_V = \\frac{f}{2}R$ directly; heating at constant pressure must additionally supply expansion work $R\\,dT$, giving **Cp − Cv = R** and $\\gamma = 1 + 2/f$: monatomic (f = 3) γ = 5/3, diatomic (f = 5) γ = 1.4, polyatomic γ ≈ 1.33. Gases need two heat capacities because they expand; solids, barely expanding, obey the **Dulong–Petit law** $C ≈ 3R ≈ 25$ J mol⁻¹K⁻¹.",
+  "source": "skeleton-v2",
+  "enrichedContent": {
+    "notes": [
+      "## 1. Topic Introduction — Why Gases Have Two Heat Capacities\n\nHeat a gas at constant pressure and it expands, doing work — so it needs more heat per kelvin than when heated at fixed volume. That single difference splits Cp from Cv, gives Cp − Cv = R, and the equipartition theorem predicts each value from counting degrees of freedom.",
+      "## 2. Fundamental Concepts (NEB 2021, 2024)\n\n### 2.1 Equipartition of energy (NEB 2021, 2024)\n\n**Statement:** in thermal equilibrium, the total energy of a molecule is **equally distributed among all its degrees of freedom**, each receiving $\\frac{1}{2}k_BT$ on average.\n\n**Degrees of freedom (DOF):** independent modes of energy storage.\n- **Monatomic** (He, Ar): 3 translational → $U = \\frac{3}{2}k_BT$, $C_V = \\frac{3}{2}R$, $C_P = \\frac{5}{2}R$, $\\gamma = 5/3 ≈ 1.67$.\n- **Diatomic** (O₂, N₂): 3 translational + 2 rotational (+ vibration ignored at room T) → $U = \\frac{5}{2}k_BT$, $C_V = \\frac{5}{2}R$, $C_P = \\frac{7}{2}R$, $\\gamma = 7/5 = 1.4$.\n- **Polyatomic** (CO₂, NH₃): ≥ 6 DOF → $C_V = 3R$, $\\gamma ≈ 1.33$.\n\n**Q (2m, 2021 & 2024):** What is the law of equipartition of energy? How many degrees of freedom does a monatomic gas molecule have?\nAnswer: statement above; a monatomic molecule has **3** translational degrees of freedom.\n\n### 2.2 Cp and Cv\n\n- $C_V$: heat to raise 1 mol by 1 K **at constant volume** — all heat becomes internal energy: $dQ = dU = C_V dT$.\n- $C_P$: at **constant pressure** — heat both raises internal energy AND does expansion work $P\\,dV = RdT$:\n$$\\boxed{C_P - C_V = R} \\qquad \\gamma = \\frac{C_P}{C_V} = 1 + \\frac{2}{f}$$\n- Gases have two heat capacities because their volume changes; solids and liquids barely expand, so they have effectively one.\n\n### 2.3 Heat capacities of solids (Dulong–Petit law)\n\nAtoms of a solid vibrate in 3D: 6 vibrational DOF → $C_V = 3R ≈ 25$ J mol⁻¹K⁻¹ — the **Dulong–Petit law**, good at room temperature for many elements.\n\n### 2.4 Worked numerical\n\n**Q (NEB-style):** For a diatomic gas, find C_V, C_P and γ.\n$C_V = \\frac{5}{2}R = 20.8$ J/mol·K; $C_P = \\frac{7}{2}R = 29.1$ J/mol·K; $\\gamma = 29.1/20.8 = 1.4$.",
+      "## 3. Conceptual Relationships\n\n- **To Topic 65:** equipartition generalises (3/2)k_BT to f degrees of freedom.\n- **To first law (Unit 5):** Cp − Cv = R is the first law applied to isobaric expansion.\n- **To adiabatic processes:** γ controls PV^γ = const (used in Physics XII thermodynamics).",
+      "## 4. Exam Orientation and Previous Year Questions (NEB)\n\n### 4.1 Verified PYQs from the solved-paper bank\n\n| Year | Unit | Topic | Question | Marks | Type |\n|---|---|---|---|---|---|\n| 2077/2021 | Heat | Ideal gas | What is the law of equipartition of energy? How many degrees of freedom does a monoatomic gas molecule have? | 2 | Statement |\n| 2080/2024 | Heat | Ideal gas | What is the law of equipartition of energy? How many degrees of freedom does a monoatomic gas molecule have? | 2 | Statement |\n\n### 4.2 Likely additional forms (NEB-style)\n\n1. Show Cp − Cv = R (3m).\n2. Compute Cv, Cp, γ for monatomic/diatomic gas (3m).\n3. State the Dulong–Petit law (2m).\n\n### 4.3 Common examination mistakes\n\n1. Forgetting the vibrational modes of diatomic molecules are \"frozen out\" at room temperature.\n2. Writing Cp = Cv + R with the wrong sign.\n3. Confusing degrees of freedom with dimensions.",
+      "```svg Cp > Cv: some heat escapes as work at constant pressure\n<svg viewBox=\"0 0 640 240\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"240\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><rect x=\"110\" y=\"80\" width=\"150\" height=\"100\" rx=\"8\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/><text x=\"185\" y=\"125\" fill=\"#1d4ed8\">constant V</text><text x=\"185\" y=\"155\" fill=\"#374151\" font-size=\"12\">Q all &#8594; &#916;U</text><rect x=\"390\" y=\"80\" width=\"150\" height=\"100\" rx=\"8\" fill=\"#fefce8\" stroke=\"#a16207\"/><text x=\"465\" y=\"125\" fill=\"#a16207\">constant P</text><text x=\"465\" y=\"155\" fill=\"#374151\" font-size=\"12\">Q &#8594; &#916;U + W</text><text x=\"320\" y=\"225\" fill=\"#374151\">Cp &#8722; Cv = R</text></g></svg>\n```",
+      "**Heat capacities — ratios classified**\n\n| Gas | Cv | Cp - Cv |\n|---|---|---|\n| Monatomic | 3/2 R | R |\n| Diatomic | 5/2 R | R |\n| Any ideal gas | — | Always R |"
+    ],
+    "confusion": [
+      "**Diatomic at room temperature:** 5 DOF (vibration frozen) — γ = 1.4, not 1.3.",
+      "**Two capacities for gases, one for solids** — expansion work is the difference."
+    ],
+    "keyPoints": [
+      "Equipartition: (1/2)k_BT per degree of freedom.",
+      "Cp − Cv = R; γ = 1 + 2/f."
+    ],
+    "importantConcepts": [
+      "**Count degrees of freedom → read off Cv, Cp, γ** — the equipartition machine."
+    ],
+    "examples": [
+      "***Monatomic*** — f = 3: Cv = 12.5, Cp = 20.8, γ = 1.67 J/mol·K."
+    ],
+    "universalFacts": [
+      "Dulong–Petit: nearly every solid element has molar heat capacity ≈ 25 J/mol·K at room temperature."
+    ],
+    "importantStatements": [
+      "\"In thermal equilibrium the energy of a molecule is equally divided among its degrees of freedom, each getting (1/2)k_BT.\""
+    ],
+    "importantNotes": [
+      "Verified PYQs: equipartition + monatomic DOF (2021, 2024 — 2m each)."
+    ],
+    "examShortTricks": [
+      "\"f = 3 → γ = 5/3; f = 5 → γ = 7/5; f = 6 → γ = 4/3.\""
+    ],
+    "examNotes": [
+      "The 2m equipartition question repeats — statement + \"3 DOF\"."
+    ],
+    "formulas": [
+      "- U = (f/2)k_BT; C_V = (f/2)R\n- C_P − C_V = R; γ = C_P/C_V = 1 + 2/f\n- Dulong–Petit: C_solid = 3R ≈ 25 J/mol·K"
+    ],
+    "practice": [
+      "Why is γ always greater than 1?"
+    ],
+    "practiceQuestions": [
+      "**Numerical (3m): A monatomic ideal gas has Cv = 12.47 J/mol·K. Find Cp and γ.** — Cp = Cv + R = 20.78 J/mol·K; γ = 20.78/12.47 = 1.67."
+    ]
+  },
+  "keyPoints": [
+    "C_p − C_v = R for ideal gases and γ = C_p/C_v = 1 + 2/f (f = degrees of freedom): monatomic f = 3 → γ = 5/3; diatomic f = 5 → γ = 7/5 — the γ values that decide adiabatic behaviour and sound speed."
+  ],
+  "importantStatements": [
+    "\"In thermal equilibrium the energy of a molecule is equally divided among its degrees of freedom, each getting (1/2)k_BT.\""
+  ],
+  "mcqs": [
+    {
+      "question": "Equipartition gives each degree of freedom energy:",
+      "options": [
+        "k_BT",
+        "(1/2)k_BT",
+        "(3/2)k_BT",
+        "2k_BT"
+      ],
+      "answer": "B",
+      "explanation": "Per DOF."
+    },
+    {
+      "question": "A monatomic molecule has how many DOF?",
+      "options": [
+        "2",
+        "3",
+        "5",
+        "6"
+      ],
+      "answer": "B",
+      "explanation": "Three translations (NEB 2021/2024)."
+    },
+    {
+      "question": "Cp − Cv equals:",
+      "options": [
+        "0",
+        "k_B",
+        "R",
+        "2R"
+      ],
+      "answer": "C",
+      "explanation": "Expansion work per kelvin."
+    },
+    {
+      "question": "γ for a diatomic gas is:",
+      "options": [
+        "5/3",
+        "7/5",
+        "4/3",
+        "1"
+      ],
+      "answer": "B",
+      "explanation": "f = 5 → 1 + 2/5."
+    },
+    {
+      "question": "Cv of a monatomic gas is:",
+      "options": [
+        "(3/2)R",
+        "(5/2)R",
+        "3R",
+        "R"
+      ],
+      "answer": "A",
+      "explanation": "12.47 J/mol·K."
+    },
+    {
+      "question": "Gases have two heat capacities because:",
+      "options": [
+        "They are light",
+        "They expand and do work",
+        "They are compressible",
+        "Of collisions"
+      ],
+      "answer": "B",
+      "explanation": "P dV ≠ 0 at constant P."
+    },
+    {
+      "question": "The Dulong–Petit law gives solid molar heat capacity ≈",
+      "options": [
+        "R",
+        "1.5R",
+        "3R",
+        "6R"
+      ],
+      "answer": "C",
+      "explanation": "≈25 J/mol·K."
+    },
+    {
+      "question": "γ is always:",
+      "options": [
+        "< 1",
+        "= 1",
+        "> 1",
+        "Negative"
+      ],
+      "answer": "C",
+      "explanation": "Cp > Cv always."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Distinguish Cp and Cv for gases and explain γ.",
+      "steps": [
+        "Cv — constant volume heat capacity; Cv = (3/2)R per mole (monatomic)",
+        "Cp — constant pressure; Cp = Cv + R (Mayer's relation)",
+        "γ = Cp/Cv = 5/3 monatomic, 7/5 diatomic",
+        "Why Cp > Cv — expansion work"
+      ],
+      "answer": "Constant-pressure heating must also do expansion work, so Cp exceeds Cv by R."
+    }
+  ],
+  "numericals": [
+    "Problem: Compute Cv and Cp for one mole of a monatomic ideal gas.",
+    "Problem: Heat 2 moles of a diatomic gas through 20 K at constant pressure — find Q."
+  ],
+  "diagrams": [
+    {
+      "title": "Heat capacities of gases and solids — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Heat capacities of gases and solids Ideal Gas diagram",
+      "schematic": true,
+      "nodes": [
+        "Boltzmann constant, root mean square speed",
+        "Heat capacities of gases and solids",
+        "1. Topic Introduction — Why Gases Have Two Heat Capacities",
+        "2. Fundamental Concepts (NEB 2021, 2024)",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Heat capacities of gases and solids — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Heat capacities of gases and solids labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "C_p − C_v = R for ideal gases and γ = C_p/C_v = 1 + 2/f (f = degrees of freedom): monatomic f = 3 → γ = 5/3; diatomic f = 5 → γ = 7/5 — the γ values that decide adiabatic behaviour and sound speed.",
+        "- U = (f/2)k_BT; C_V = (f/2)R\n- C_P − C_V = R; γ = C_P/C_V = 1 + 2/f\n- Dulong–Petit: C_solid = 3R ≈ 25 J/mol·K"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "ideal-gas",
+    "syllabusIndex": 15,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Derivation of pressure exerted by gas",
+      "Average translational kinetic energy of gas molecule",
+      "Boltzmann constant, root mean square speed"
+    ],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Ideal Gas",
+    "nebPriorityScore": 87,
+    "nebPriorityTier": "high",
+    "nebPriorityRank": 15,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Ideal Gas), \"Heat capacities of gases and solids\" is a quantitative concept topic. It builds on: Average translational kinetic energy of gas molecule; Boltzmann constant, root mean square speed. It completes the unit's conceptual chain. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Count degrees of freedom → read off Cv, Cp, γ — the equipartition machine.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Average translational kinetic energy of gas molecule and Boltzmann constant, root mean square speed before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Count degrees of freedom → read off Cv, Cp, γ — the equipartition machine."
+      },
+      {
+        "stage": "Key principles",
+        "content": "C_p − C_v = R for ideal gases and γ = C_p/C_v = 1 + 2/f (f = degrees of freedom): monatomic f = 3 → γ = 5/3; diatomic f = 5 → γ = 7/5 — the γ values that decide adiabatic behaviour and sound speed. · Count degrees of freedom → read off Cv, Cp, γ — the equipartition machine."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- U = (f/2)k_BT; C_V = (f/2)R\n- C_P − C_V = R; γ = C_P/C_V = 1 + 2/f\n- Dulong–Petit: C_solid = 3R ≈ 25 J/mol·K"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Why Gases Have Two Heat Capacities → 2. Fundamental Concepts (NEB 2021, 2024) → 3. Conceptual Relationships → 4. Exam Orientation and Previous Year Questions (NEB)"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Monatomic — f = 3: Cv = 12.5, Cp = 20.8, γ = 1.67 J/mol·K. · Why is γ always greater than 1?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "The 2m equipartition question repeats — statement + \"3 DOF\". · \"f = 3 → γ = 5/3; f = 5 → γ = 7/5; f = 6 → γ = 4/3.\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Boltzmann constant, root mean square speed",
+      "Read the core definition: Count degrees of freedom → read off Cv, Cp, γ — the equipartition machine.",
+      "Study 1. Topic Introduction — Why Gases Have Two Heat Capacities",
+      "Study 2. Fundamental Concepts (NEB 2021, 2024)",
+      "Study 3. Conceptual Relationships",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Why Gases Have Two Heat Capacities",
+        "2. Fundamental Concepts (NEB 2021, 2024)",
+        "3. Conceptual Relationships",
+        "4. Exam Orientation and Previous Year Questions (NEB)"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "W…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "D…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "The **equipartition theorem** states that in equilibrium a molecule's energy divides equally among all its degrees of freedom, $\\frac{1}{2}k_BT$ each (NEB 2021, 2024, 2m) — a monatomic molecule has **3** translational DOF. Counting f gives $C_V = \\frac{f}{2}R$ directly; heating at constant pressure must additionally supply expansion work $R\\,dT$, giving **Cp − Cv = R** and $\\gamma = 1 + 2/f$: monatomic (f = 3) γ = 5/3, diatomic (f = 5) γ = 1.4, polyatomic γ ≈ 1.33. Gases need two heat capacities because they expand; solids, barely expanding, obey the **Dulong–Petit law** $C ≈ 3R ≈ 25$ J mol⁻¹K⁻¹."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**Numerical (3m): A monatomic ideal gas has Cv = 12.47 J/mol·K. Find Cp and γ.** — Cp = Cv + R = 20.78 J/mol·K; γ = 20.78/12.47 = 1.67.",
+      "***Monatomic*** — f = 3: Cv = 12.5, Cp = 20.8, γ = 1.67 J/mol·K.",
+      "Explain: C_p − C_v = R for ideal gases and γ = C_p/C_v = 1 + 2/f (f = degrees of freedom): monatomic f = 3 → γ = 5/3; diatomic f = 5 → γ = 7/5 — the γ values that decide adiabatic behaviour and sound speed."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Heat capacities of gases and solids\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Heat capacities of gases and solids — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "C_p − C_v = R for ideal gases and γ = C_p/C_v = 1 + 2/f (f = degrees of freedom): monatomic f = 3 → γ = 5/3; diatomic f = 5 → γ = 7/5 — the γ values that decide adiabatic behaviour and sound speed.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- U = (f/2)k_BT; C_V = (f/2)R\n- C_P − C_V = R; γ = C_P/C_V = 1 + 2/f\n- Dulong–Petit: C_solid = 3R ≈ 25 J/mol·K",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Count degrees of freedom → read off Cv, Cp, γ — the equipartition machine.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Diatomic at room temperature",
+          "5 DOF (vibration frozen) — γ = 1.4, not 1.3."
+        ],
+        [
+          "Two capacities for gases, one for solids",
+          "expansion work is the difference."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- U = (f/2)k_BT; C_V = (f/2)R\n- C_P − C_V = R; γ = C_P/C_V = 1 + 2/f\n- Dulong–Petit: C_solid = 3R ≈ 25 J/mol·K",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "\"f = 3 → γ = 5/3; f = 5 → γ = 7/5; f = 6 → γ = 4/3.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "For a monatomic ideal gas, γ =",
+          "B",
+          "Cp/Cv = 5/3."
+        ],
+        [
+          "Q2",
+          "Cp > Cv because at constant pressure the gas:",
+          "B",
+          "Extra energy for work."
+        ],
+        [
+          "Q3",
+          "Which statement about Heat capacities of gases and solids is FALSE?",
+          "C"
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Temperature–time heating curve",
+      "type": "line-graph",
+      "xAxis": "Time (with constant heat input)",
+      "yAxis": "Temperature (°C)",
+      "relation": "Flat plateaus occur during phase change (latent heat)",
+      "shapeDescription": "Rising line, horizontal plateau, rising line again",
+      "examUse": "Distinguish specific heat from latent heat",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Heat capacities of gases and solids — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Heat capacities of gases and solids Ideal Gas diagram",
+      "schematic": true,
+      "nodes": [
+        "Boltzmann constant, root mean square speed",
+        "Heat capacities of gases and solids",
+        "1. Topic Introduction — Why Gases Have Two Heat Capacities",
+        "2. Fundamental Concepts (NEB 2021, 2024)",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Heat capacities of gases and solids — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Heat capacities of gases and solids labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "C_p − C_v = R for ideal gases and γ = C_p/C_v = 1 + 2/f (f = degrees of freedom): monatomic f = 3 → γ = 5/3; diatomic f = 5 → γ = 7/5 — the γ values that decide adiabatic behaviour and sound speed.",
+        "- U = (f/2)k_BT; C_V = (f/2)R\n- C_P − C_V = R; γ = C_P/C_V = 1 + 2/f\n- Dulong–Petit: C_solid = 3R ≈ 25 J/mol·K"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Heat capacities of gases and solids",
+    "classification": "NEB high priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "The **equipartition theorem** states that in equilibrium a molecule's energy divides equally among all its degrees of freedom, $\\frac{1}{2}k_BT$ each (NEB 2021, 2024, 2m) — a monatomic molecule has **3** translational DOF. Counting f gives $C_V = \\frac{f}{2}R$ directly; heating at constant pressure must additionally supply expansion work $R\\,dT$, giving **Cp − Cv = R** and $\\gamma = 1 + 2/f$: monatomic (f = 3) γ = 5/3, diatomic (f = 5) γ = 1.4, polyatomic γ ≈ 1.33. Gases need two heat capacities because they expand; solids, barely expanding, obey the **Dulong–Petit law** $C ≈ 3R ≈ 25$ J mol⁻¹K⁻¹.",
+          "**Count degrees of freedom → read off Cv, Cp, γ** — the equipartition machine.",
+          "C_p − C_v = R for ideal gases and γ = C_p/C_v = 1 + 2/f (f = degrees of freedom): monatomic f = 3 → γ = 5/3; diatomic f = 5 → γ = 7/5 — the γ values that decide adiabatic behaviour and sound speed."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Why Gases Have Two Heat Capacities",
+          "2. Fundamental Concepts (NEB 2021, 2024)",
+          "3. Conceptual Relationships",
+          "4. Exam Orientation and Previous Year Questions (NEB)",
+          "\"In thermal equilibrium the energy of a molecule is equally divided among its degrees of freedom, each getting (1/2)k_BT.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- U = (f/2)k_BT; C_V = (f/2)R\n- C_P − C_V = R; γ = C_P/C_V = 1 + 2/f\n- Dulong–Petit: C_solid = 3R ≈ 25 J/mol·K"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***Monatomic*** — f = 3: Cv = 12.5, Cp = 20.8, γ = 1.67 J/mol·K."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**Diatomic at room temperature:** 5 DOF (vibration frozen) — γ = 1.4, not 1.3.",
+          "**Two capacities for gases, one for solids** — expansion work is the difference."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"f = 3 → γ = 5/3; f = 5 → γ = 7/5; f = 6 → γ = 4/3.\"",
+          "The 2m equipartition question repeats — statement + \"3 DOF\"."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**Numerical (3m): A monatomic ideal gas has Cv = 12.47 J/mol·K. Find Cp and γ.** — Cp = Cv + R = 20.78 J/mol·K; γ = 20.78/12.47 = 1.67."
+        ]
+      }
+    ]
+  }
+}

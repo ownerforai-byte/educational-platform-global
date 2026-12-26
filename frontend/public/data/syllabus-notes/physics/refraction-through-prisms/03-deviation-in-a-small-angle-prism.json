@@ -1,0 +1,542 @@
+{
+  "title": "Deviation in a Small-Angle (Thin) Prism",
+  "unitSlug": "refraction-through-prisms",
+  "topicSlug": "deviation-in-a-small-angle-prism",
+  "topicTitle": "Deviation in a small-angle (thin) prism",
+  "relevance": 90,
+  "notes": [
+    "**Small-angle prism definition:** A prism with a refracting angle $A \\leq 10°$ (typically 2°–10°) is called a thin or small-angle prism. The approximation $\\sin\\theta \\approx \\theta$ (radians) is valid for such angles.",
+    "**Derivation of $\\delta = (n-1)A$:** From the prism formula at minimum deviation: $n = \\frac{\\sin\\frac{A+\\delta}{2}}{\\sin\\frac{A}{2}}$. For small angles: $\\sin x \\approx x$, so $n \\approx \\frac{(A+\\delta)/2}{A/2} = \\frac{A+\\delta}{A} = 1 + \\frac{\\delta}{A}$. Therefore: $\\boxed{\\delta \\approx (n-1)A}$.",
+    "**Independent of angle of incidence:** Unlike the general prism formula, the thin-prism deviation $\\delta = (n-1)A$ does NOT depend on the angle of incidence $i$. This is because for small $A$, the ray passes nearly symmetrically regardless of $i$.",
+    "**Why independence matters:** In a thin prism, even if the incident ray is not at the minimum deviation position, the deviation is approximately the same. This makes thin prisms useful in optical instruments where precise alignment is difficult.",
+    "**Dispersion by a thin prism:** Since $n$ varies with wavelength: $\\delta_v = (n_v - 1)A$ and $\\delta_r = (n_r - 1)A$. The angular dispersion (separation between violet and red) is: $\\boxed{\\delta_v - \\delta_r = (n_v - n_r)A}$.",
+    "**Dispersive power:** The dispersive power of the prism material is $\\omega = \\frac{n_v - n_r}{n_y - 1}$, where $n_y$ is the refractive index for yellow (sodium D line). The mean deviation is $\\delta_y = (n_y - 1)A$. Therefore: $\\boxed{\\omega = \\frac{\\delta_v - \\delta_r}{\\delta_y}}$.",
+    "**Combined thin prisms — achromatic combination:** Two thin prisms of different materials can be combined to produce deviation WITHOUT dispersion (achromatic): $(n_{v1} - n_{r1})A_1 = (n_{v2} - n_{r2})A_2$. The deviations cancel for dispersion while the mean deviations add.",
+    "**Combined thin prisms — direct-vision prism:** Two thin prisms can be arranged to produce dispersion WITHOUT net deviation (direct vision): $(n_{y1} - 1)A_1 = (n_{y2} - 1)A_2$ but $(n_{v1} - n_{r1})A_1 \\neq (n_{v2} - n_{r2})A_2$. This is used in spectrometers to view a spectrum without deviating the central ray.",
+    "**Practical applications:** Thin prisms are used in (1) binoculars for image erection, (2) spectrometers for approximate dispersion measurements, (3) optical compensators in interferometers, (4) prism goggles for vision correction (prismatic lenses).",
+    "**Deviation is small but measurable:** For crown glass ($n = 1.52$) and $A = 5°$: $\\delta = (1.52 - 1) \\times 5° = 2.6°$. This small deviation is easily measured with a spectrometer and used to find $n$ accurately.",
+    "**Limitation of the approximation:** The formula $\\delta = (n-1)A$ has about 1% error for $A = 10°$ and $n = 1.5$. For $A = 60°$ (a typical large prism), the error is ~15% — the thin-prism formula is completely inapplicable.",
+    "**Connection to lenses:** A thin prism deflects light by a constant angle. A thin lens can be thought of as many thin prisms arranged base-to-base (convex) or tip-to-tip (concave). The deviation at each \"prism\" varies with distance from the axis, producing focusing.",
+    "**NEB exam focus:** Derive $\\delta = (n-1)A$ from the general prism formula using the small-angle approximation. Calculate angular dispersion and dispersive power for thin prisms. Solve combination problems (achromatic and direct-vision).",
+    "**Numerical example — crown glass prism:** $A = 6°$, $n_r = 1.514$, $n_y = 1.517$, $n_v = 1.523$. $\\delta_r = (1.514-1) \\times 6 = 3.084°$. $\\delta_y = 3.102°$. $\\delta_v = 3.138°$. Angular dispersion $= 3.138 - 3.084 = 0.054°$. Dispersive power $\\omega = 0.054/3.102 = 0.0174$.",
+    "**Reverse calculation — finding A from known δ:** If a thin prism produces a deviation of 3° for light of wavelength 589 nm and the material has $n = 1.52$: $A = \\delta/(n-1) = 3°/0.52 = 5.77° \\approx 5°46'$. This is a typical prism angle for measuring refractive index.",
+    "**Thin prism — behaviour classified**\n\n| Aspect | Result | Reason |\n|---|---|---|\n| Deviation | d = (n-1)A | Independent of incidence (small) |\n| Dispersion | Split by n differences | Spectra |",
+    "## Prisms",
+    "A prism bends light twice; the deviation depends on the apex angle A and the refractive index: n = sin((A+Dm)/2)/sin(A/2) at minimum deviation Dm. White light disperses into a spectrum because n varies with wavelength (violet bends more than red), giving the rainbow and prism spectrum.",
+    "### Diagram: Deviation in a small angle prism - figure 1\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Deviation in a small angle prism - figure 1 axes sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">independent quantity</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">dependent quantity</text>\n  <polyline points=\"80,220 180,190 280,120 380,90 460,60\" fill=\"none\" stroke=\"#2b6cb0\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">typical relation</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Deviation in a small angle prism - figure 1</text>\n</svg>\n```",
+    "### Diagram: Deviation in a small angle prism - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Deviation in a small angle prism - figure 2 cause and effect\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">law</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">equation</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">result</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Deviation in a small angle prism - figure 2</text>\n</svg>\n```",
+    "### Diagram: Deviation in a small angle prism - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Deviation in a small angle prism - figure 3 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">quantity</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">symbol</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">SI unit</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">force</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">F</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">newton</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">E</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">joule</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">power</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">P</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">watt</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Deviation in a small angle prism - figure 3</text>\n</svg>\n```",
+    "### Diagram: Deviation in a small angle prism - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Deviation in a small angle prism - figure 4 labelled sketch\">\n<ellipse cx=\"300\" cy=\"150\" rx=\"55\" ry=\"55\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"154\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">system</text>\n  <line x1=\"300.0\" y1=\"95.0\" x2=\"300.0\" y2=\"20.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"300.0\" cy=\"95.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"300.0\" y=\"24.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">direction</text>\n  <line x1=\"355.0\" y1=\"150.0\" x2=\"430.0\" y2=\"150.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"355.0\" cy=\"150.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"430.0\" y=\"154.0\" text-anchor=\"start\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">magnitude</text>\n  <line x1=\"300.0\" y1=\"205.0\" x2=\"300.0\" y2=\"280.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"300.0\" cy=\"205.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"300.0\" y=\"284.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">surface</text>\n  <line x1=\"245.0\" y1=\"150.0\" x2=\"170.0\" y2=\"150.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"245.0\" cy=\"150.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"170.0\" y=\"154.0\" text-anchor=\"end\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observer</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Deviation in a small angle prism - figure 4</text>\n</svg>\n```",
+    "### Diagram: Deviation in a small angle prism - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Deviation in a small angle prism - figure 5 process order\">\n<line x1=\"40\" y1=\"150\" x2=\"560\" y2=\"150\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"566,150 554,145 554,155\" fill=\"#4a5568\"/>\n  <circle cx=\"60\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"60\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">setup</text>\n  <text x=\"60\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">define</text>\n  <circle cx=\"180\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"180\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observe</text>\n  <text x=\"180\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">measure</text>\n  <circle cx=\"300\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"300\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">apply</text>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">formula</text>\n  <circle cx=\"420\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"420\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">check</text>\n  <text x=\"420\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">units</text>\n  <circle cx=\"540\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"540\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">conclude</text>\n  <text x=\"540\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">answer</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Deviation in a small angle prism - figure 5</text>\n</svg>\n```"
+  ],
+  "confusion": [
+    "❌ The thin-prism formula $\\delta = (n-1)A$ works for ANY prism angle. ✅ It is only valid for small $A$ (typically $A \\leq 10°$). For larger angles, use the full formula $n = \\sin\\frac{A+\\delta}{2}/\\sin\\frac{A}{2}$.",
+    "❌ The deviation through a thin prism depends on the angle of incidence. ✅ For a thin prism, the deviation is approximately INDEPENDENT of the angle of incidence. This is a key distinguishing feature from a thick prism.",
+    "❌ A thin prism produces no dispersion. ✅ A thin prism DOES produce dispersion — different wavelengths deviate by slightly different amounts. The dispersion is smaller than for a thick prism, but it is nonzero.",
+    "❌ Two thin prisms always cancel each other's deviation. ✅ Two thin prisms can be arranged to cancel deviation (direct-vision) or cancel dispersion (achromatic), but not both simultaneously with the same materials.",
+    "❌ The dispersive power $\\omega$ depends on the prism angle $A$. ✅ Dispersive power is a PROPERTY OF THE MATERIAL, not the prism geometry. $\\omega = (n_v - n_r)/(n_y - 1)$ depends only on refractive indices.",
+    "❌ For a thin prism, $\\delta_{min} \\neq (n-1)A$. ✅ For a thin prism, $\\delta_{min} \\approx \\delta \\approx (n-1)A$. The minimum deviation is approximately the same as the deviation at any angle of incidence.",
+    "❌ A combination of two thin prisms can eliminate both deviation and dispersion. ✅ This is impossible with two prisms of different materials. You can eliminate dispersion (achromatic) OR deviation (direct-vision), but not both simultaneously."
+  ],
+  "practice": [
+    "A thin prism of angle $A = 4°$ produces a deviation of 2.2°. Find the refractive index. $\\delta = (n-1)A \\Rightarrow n - 1 = \\delta/A = 2.2/4 = 0.55$. $n = 1.55$. This is typical of flint glass.",
+    "A crown glass thin prism ($n_r = 1.514$, $n_v = 1.524$) has $A = 5°$. Find the angular dispersion and dispersive power. $\\delta_v - \\delta_r = (n_v - n_r)A = (1.524 - 1.514) \\times 5 = 0.05°$. Using $n_y \\approx 1.519$: $\\omega = \\frac{0.010}{0.519} = 0.0193$.",
+    "Two thin prisms are combined to form an achromatic system. Prism 1 (crown glass: $n_r = 1.514$, $n_v = 1.524$, $n_y = 1.519$) has $A_1 = 4°$. Prism 2 (flint glass: $n_r = 1.613$, $n_v = 1.632$, $n_y = 1.620$) has unknown $A_2$. For achromatism: $(n_{v1} - n_{r1})A_1 = (n_{v2} - n_{r2})A_2$. $(0.010)(4°) = (0.019)A_2$. $A_2 = 0.040/0.019 = 2.11° \\approx 2°7'$.",
+    "A direct-vision prism is made by combining a crown glass prism ($A_1 = 5°$, $n_y = 1.517$) with a flint glass prism ($n_y = 1.620$). Find the flint prism angle for zero net deviation. For zero deviation: $(n_{y1}-1)A_1 = (n_{y2}-1)A_2$. $(0.517)(5°) = (0.620)A_2$. $A_2 = 2.585/0.620 = 4.17° \\approx 4°10'$.",
+    "A thin prism deviates a ray by 3.5°. If the prism angle is 7°, find $n$. $n = 1 + \\delta/A = 1 + 3.5/7 = 1.50$. The material is crown glass or similar.",
+    "Show that for a thin prism, the deviation is nearly independent of the angle of incidence. At small $A$, the internal angles $r_1$ and $r_2$ are both small. By Snell's law: $i \\approx nr_1$ and $e \\approx nr_2$. Since $r_1 + r_2 = A$ (approximately), $i + e \\approx nA$. Therefore $\\delta = i + e - A \\approx (n-1)A$, independent of $i$."
+  ],
+  "universalFacts": [
+    "The thin-prism approximation $\\delta = (n-1)A$ is one of the simplest formulas in geometric optics. Despite its simplicity, it is accurate enough for many practical applications in optical instrument design.",
+    "Achromatic prism combinations were invented by Chester Moore Hall in the 1730s. He discovered that two prisms of different glass types could cancel dispersion while preserving deviation, enabling the first true color-corrected telescopes.",
+    "The dispersive power $\\omega$ is a dimensionless quantity that characterizes the \"rainbow strength\" of a glass. Crown glasses have $\\omega \\approx 0.016$–0.018; flint glasses have $\\omega \\approx 0.028$–0.040.",
+    "Thin prisms are used in ophthalmology as prismatic lenses to correct double vision (diplopia). A prism of deviation 2–10° bends light to align the images seen by each eye.",
+    "In fiber optics, a thin prism can be used as a wavelength splitter because different colors are deviated by different amounts. This principle is used in dense wavelength-division multiplexing (DWDM) systems."
+  ],
+  "animation3D": "refraction-through-prisms",
+  "motionGraphics": "refraction-through-prisms",
+  "visualType": "vsepr-theory",
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Derive the prism relations for minimum deviation.",
+      "steps": [
+        "A = r₁ + r₂; δ = (i₁ + i₂) − A",
+        "At minimum deviation: i₁ = i₂, r₁ = r₂ = A/2",
+        "n = sin((A+δ_m)/2)/sin(A/2)",
+        "Deviation in a thin prism: δ = (n−1)A"
+      ],
+      "answer": "Minimum-deviation geometry yields the refractive index directly."
+    },
+    {
+      "id": "2",
+      "question": "Explain dispersion, dispersive power and achromatism.",
+      "steps": [
+        "Dispersion — n varies with wavelength (violet bends most)",
+        "Dispersive power ω = (n_v − n_r)/(n_y − 1)",
+        "Angular dispersion = (n_v − n_r)A",
+        "Achromatic combination: ω₁A₁ + ω₂A₂ = 0 — opposite prisms cancel dispersion"
+      ],
+      "answer": "Different wavelengths refract differently; achromatic pairs cancel the colour spread."
+    }
+  ],
+  "examNotes": [
+    "For thin prisms use δ = (n−1)A directly; for the general case use the minimum-deviation formula — know when each applies."
+  ],
+  "mcs": [
+    {
+      "question": "Violet light deviates more than red because violet's n is:",
+      "options": [
+        "Smaller",
+        "Larger",
+        "Equal",
+        "Zero"
+      ],
+      "answer": "B",
+      "explanation": "Stronger refraction."
+    },
+    {
+      "question": "At minimum deviation, the ray inside the prism is:",
+      "options": [
+        "Along the base",
+        "Parallel to the base",
+        "Perpendicular to base",
+        "Random"
+      ],
+      "answer": "B",
+      "explanation": "Symmetric passage."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "Violet light deviates more than red because violet's n is:",
+      "options": [
+        "Smaller",
+        "Larger",
+        "Equal",
+        "Zero"
+      ],
+      "answer": "B",
+      "explanation": "Stronger refraction."
+    },
+    {
+      "question": "At minimum deviation, the ray inside the prism is:",
+      "options": [
+        "Along the base",
+        "Parallel to the base",
+        "Perpendicular to base",
+        "Random"
+      ],
+      "answer": "B",
+      "explanation": "Symmetric passage."
+    }
+  ],
+  "practiceQuestions": [
+    "Question bank: prism + dispersion + achromatism."
+  ],
+  "specialNotes": [
+    "Rainbow formation is dispersion + internal reflection in droplets — link it for application marks."
+  ],
+  "importantNotes": [
+    "n = sin((A+δ_m)/2)/sin(A/2); thin prism δ = (n−1)A.",
+    "Thin-prism dispersion and its cure: δ_v − δ_r = (μ_v − μ_r)A, cancelled by an inverted flint prism meeting ω₁A₁ + ω₂A₂ = 0 — the thin-angle prism is where the achromatic condition lives."
+  ],
+  "numericals": [
+    "Problem: A prism of A = 60° shows minimum deviation of 40°. Find n.",
+    "Problem: A crown glass prism of 4° is combined with flint glass — find the flint angle for achromatism (given dispersive powers)."
+  ],
+  "importantTasks": [
+    "Find n from minimum deviation and design one achromatic pair."
+  ],
+  "formulas": [
+    "- δ = (n − 1)A\n- i ≈ n r₁; e ≈ n r₂ (small angles)\n- r₁ + r₂ = A"
+  ],
+  "keyPoints": [
+    "δ = (n − 1)A for small-angle prisms."
+  ],
+  "importantConcepts": [
+    "**Deviating power = (n − 1)A** — the product that rates a thin prism."
+  ],
+  "examples": [
+    "Thin prism worked: A = 4°, n = 1.5 → δ = (n − 1)A = 0.5 × 4° = 2° — the small-angle formula δ = (μ − 1)A replaces the full sine machinery whenever A is a few degrees."
+  ],
+  "examShortTricks": [
+    "\"δ = 0.5 × A for crown glass (n = 1.5).\""
+  ],
+  "importantStatements": [
+    "\"For a small-angled prism the deviation is independent of the angle of incidence and equals (n − 1)A.\""
+  ],
+  "summary": "Small-angle prism definition: A prism with a refracting angle $A \\leq 10°$ (typically 2°–10°) is called a thin or small-angle prism. The approximation $\\sin\\theta \\approx \\theta$ (radians) is valid for such angles.",
+  "diagrams": [
+    {
+      "title": "Deviation in a small-angle (thin) prism — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Deviation in a small-angle (thin) prism Refraction through Prisms diagram",
+      "schematic": true,
+      "nodes": [
+        "Relation between the angle of prism, minimum deviation and refractive index",
+        "Deviation in a small-angle (thin) prism",
+        "Prisms",
+        "Diagram: Deviation in a small angle prism - figure 1",
+        "Diagram: Deviation in a small angle prism - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Deviation in a small-angle (thin) prism — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Deviation in a small-angle (thin) prism labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "δ = (n − 1)A for small-angle prisms.",
+        "- δ = (n − 1)A\n- i ≈ n r₁; e ≈ n r₂ (small angles)\n- r₁ + r₂ = A"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "refraction-through-prisms",
+    "syllabusIndex": 95,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Minimum deviation condition",
+      "Relation between the angle of prism, minimum deviation and refractive index"
+    ],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Refraction through Prisms",
+    "nebPriorityScore": 50,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 95,
+    "nebQuestionNumbers": "Group A MCQ (1 mark) · Group B SAQ (5 marks)",
+    "askingPattern": "Group A MCQ (1 mark) / Group B SAQ (5 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Refraction through Prisms), \"Deviation in a small-angle (thin) prism\" is a quantitative concept topic. It builds on: Minimum deviation condition; Relation between the angle of prism, minimum deviation and refractive index. It completes the unit's conceptual chain. NEB asks it through Group A MCQ (1 mark) · Group B SAQ (5 marks).",
+    "coreConcept": "Deviating power = (n − 1)A — the product that rates a thin prism.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Minimum deviation condition and Relation between the angle of prism, minimum deviation and refractive index before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Deviating power = (n − 1)A — the product that rates a thin prism."
+      },
+      {
+        "stage": "Key principles",
+        "content": "δ = (n − 1)A for small-angle prisms. · Deviating power = (n − 1)A — the product that rates a thin prism."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- δ = (n − 1)A\n- i ≈ n r₁; e ≈ n r₂ (small angles)\n- r₁ + r₂ = A"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Prisms → Diagram: Deviation in a small angle prism - figure 1 → Diagram: Deviation in a small angle prism - figure 2 → Diagram: Deviation in a small angle prism - figure 3"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Thin prism worked: A = 4°, n = 1.5 → δ = (n − 1)A = 0.5 × 4° = 2° — the small-angle formula δ = (μ − 1)A replaces the full sine machinery whenever A is a few degrees. · A thin prism of angle $A = 4°$ produces a deviation of 2.2°. Find the refractive index. $\\delta = (n-1)A \\Rightarrow n - 1 = \\delta/A = 2.2/4 = 0.55$. $n = 1.55$. This is typical of flint glass. · A crown glass thin prism ($n_r = 1.514$, $n_v = 1.524$) has $A = 5°$. Find the angular dispersion and dispersive power. $\\delta_v - \\delta_r = (n_v - n_r)A = (1.524 - 1.514) \\times 5 = 0.05°$. Using $n_y \\approx 1.519$: $\\omega = \\frac{0.010}{0.519} = 0.0193$."
+      },
+      {
+        "stage": "Exam link",
+        "content": "For thin prisms use δ = (n−1)A directly; for the general case use the minimum-deviation formula — know when each applies. · \"δ = 0.5 × A for crown glass (n = 1.5).\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Relation between the angle of prism, minimum deviation and refractive index",
+      "Read the core definition: Deviating power = (n − 1)A — the product that rates a thin prism.",
+      "Study Prisms",
+      "Study Diagram: Deviation in a small angle prism - figure 1",
+      "Study Diagram: Deviation in a small angle prism - figure 2",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group A MCQ (1 mark) · Group B SAQ (5 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "Prisms",
+        "Diagram: Deviation in a small angle prism - figure 1",
+        "Diagram: Deviation in a small angle prism - figure 2",
+        "Diagram: Deviation in a small angle prism - figure 3"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "A…",
+        "A…",
+        "Two…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…",
+        "❌ T…"
+      ],
+      "workedPractice": [
+        "…",
+        "D…",
+        "Ex…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "Small-angle prism definition: A prism with a refracting angle $A \\leq 10°$ (typically 2°–10°) is called a thin or small-angle prism. The approximation $\\sin\\theta \\approx \\theta$ (radians) is valid for such angles."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "Question bank: prism + dispersion + achromatism.",
+      "Thin prism worked: A = 4°, n = 1.5 → δ = (n − 1)A = 0.5 × 4° = 2° — the small-angle formula δ = (μ − 1)A replaces the full sine machinery whenever A is a few degrees.",
+      "Explain: δ = (n − 1)A for small-angle prisms."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Deviation in a small-angle (thin) prism\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group A MCQ (1 mark) · Group B SAQ (5 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Deviation in a small-angle (thin) prism — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "δ = (n − 1)A for small-angle prisms.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- δ = (n − 1)A\n- i ≈ n r₁; e ≈ n r₂ (small angles)\n- r₁ + r₂ = A",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Deviating power = (n − 1)A — the product that rates a thin prism.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ The thin-prism formula $\\delta = (n-1)A$ works for ANY prism angle. ✅ It is only valid for small $A$ (typically $A \\leq 10°$). For larger angles, use the full formula $n = \\sin\\frac{A+\\delta}{2}/\\sin\\frac{A}{2}$."
+        ],
+        [
+          "Common error",
+          "❌ The deviation through a thin prism depends on the angle of incidence. ✅ For a thin prism, the deviation is approximately INDEPENDENT of the angle of incidence. This is a key distinguishing feature from a thick prism."
+        ],
+        [
+          "❌ A thin prism produces no dispersion. ✅ A thin prism DOES produce dispersion",
+          "different wavelengths deviate by slightly different amounts. The dispersion is smaller than for a thick prism, but it is nonzero."
+        ],
+        [
+          "Common error",
+          "❌ Two thin prisms always cancel each other's deviation. ✅ Two thin prisms can be arranged to cancel deviation (direct-vision) or cancel dispersion (achromatic), but not both simultaneously with the same materials."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- δ = (n − 1)A\n- i ≈ n r₁; e ≈ n r₂ (small angles)\n- r₁ + r₂ = A",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "\"δ = 0.5 × A for crown glass (n = 1.5).\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Violet light deviates more than red because violet's n is:",
+          "B",
+          "Stronger refraction."
+        ],
+        [
+          "Q2",
+          "At minimum deviation, the ray inside the prism is:",
+          "B",
+          "Symmetric passage."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Deviation in a small-angle (thin) prism — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Deviation in a small-angle (thin) prism Refraction through Prisms diagram",
+      "schematic": true,
+      "nodes": [
+        "Relation between the angle of prism, minimum deviation and refractive index",
+        "Deviation in a small-angle (thin) prism",
+        "Prisms",
+        "Diagram: Deviation in a small angle prism - figure 1",
+        "Diagram: Deviation in a small angle prism - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Deviation in a small-angle (thin) prism — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Deviation in a small-angle (thin) prism labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "δ = (n − 1)A for small-angle prisms.",
+        "- δ = (n − 1)A\n- i ≈ n r₁; e ≈ n r₂ (small angles)\n- r₁ + r₂ = A"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Deviation in a small-angle (thin) prism",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Small-angle prism definition: A prism with a refracting angle $A \\leq 10°$ (typically 2°–10°) is called a thin or small-angle prism. The approximation $\\sin\\theta \\approx \\theta$ (radians) is valid for such angles.",
+          "**Deviating power = (n − 1)A** — the product that rates a thin prism.",
+          "δ = (n − 1)A for small-angle prisms."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Prisms",
+          "Diagram: Deviation in a small angle prism - figure 1",
+          "Diagram: Deviation in a small angle prism - figure 2",
+          "Diagram: Deviation in a small angle prism - figure 3",
+          "\"For a small-angled prism the deviation is independent of the angle of incidence and equals (n − 1)A.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- δ = (n − 1)A\n- i ≈ n r₁; e ≈ n r₂ (small angles)\n- r₁ + r₂ = A"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Thin prism worked: A = 4°, n = 1.5 → δ = (n − 1)A = 0.5 × 4° = 2° — the small-angle formula δ = (μ − 1)A replaces the full sine machinery whenever A is a few degrees."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ The thin-prism formula $\\delta = (n-1)A$ works for ANY prism angle. ✅ It is only valid for small $A$ (typically $A \\leq 10°$). For larger angles, use the full formula $n = \\sin\\frac{A+\\delta}{2}/\\sin\\frac{A}{2}$.",
+          "❌ The deviation through a thin prism depends on the angle of incidence. ✅ For a thin prism, the deviation is approximately INDEPENDENT of the angle of incidence. This is a key distinguishing feature from a thick prism.",
+          "❌ A thin prism produces no dispersion. ✅ A thin prism DOES produce dispersion — different wavelengths deviate by slightly different amounts. The dispersion is smaller than for a thick prism, but it is nonzero.",
+          "❌ Two thin prisms always cancel each other's deviation. ✅ Two thin prisms can be arranged to cancel deviation (direct-vision) or cancel dispersion (achromatic), but not both simultaneously with the same materials."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"δ = 0.5 × A for crown glass (n = 1.5).\"",
+          "For thin prisms use δ = (n−1)A directly; for the general case use the minimum-deviation formula — know when each applies."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group A MCQ (1 mark) · Group B SAQ (5 marks)",
+          "Question bank: prism + dispersion + achromatism."
+        ]
+      }
+    ]
+  }
+}

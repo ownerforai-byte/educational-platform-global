@@ -1,0 +1,703 @@
+{
+  "title": "Nucleus: Discovery of Nucleus",
+  "unitSlug": "nuclear-physics",
+  "topicSlug": "nucleus-discovery-of-nucleus",
+  "topicTitle": "Nucleus: discovery of nucleus",
+  "relevance": 100,
+  "notes": [
+    "## 1. Topic Introduction — Finding the Needle in the Atom\n\nThomson's \"plum pudding\" atom filled space with positive charge. Rutherford's gold-foil experiment blew it apart: nearly all the mass and all the positive charge sit in a tiny, dense **nucleus** — an object 10⁻¹⁵ m across holding 99.9% of the atom's mass.",
+    "## 2. Fundamental Concepts\n\n### 2.1 Rutherford's scattering experiment (1911)\n\nα-particles (helium nuclei) were fired at a thin gold foil (~10⁻⁷ m, a few hundred atoms thick):\n- **Most passed straight through** — the atom is mostly empty space.\n- **A few deflected by large angles (>90°)** — some encountered a small, massive, positively charged core.\n\nRutherford concluded: a tiny **nucleus** (radius ~10⁻¹⁵ m vs atomic radius ~10⁻¹⁰ m) contains all positive charge and nearly all mass; electrons orbit far outside.\n\n### 2.2 Nuclear composition\n\n- **Protons:** charge +e, mass 1.673×10⁻²⁷ kg; number = atomic number Z.\n- **Neutrons:** charge 0, mass 1.675×10⁻²⁷ kg; number N = A − Z, where A is the mass number.\n- **Nucleons** = protons + neutrons (A of them). Nuclear charge = +Ze.\n\n### 2.3 Nuclear properties\n\n- **Nuclear density** is enormous (~2×10¹⁷ kg/m³) and roughly **constant for all nuclei** — mass ∝ volume.\n- Nuclear forces bind nucleons against electrical repulsion — short-range, strongly attractive.\n\n### 2.4 Worked numerical\n\n**Q (NEB-style):** Estimate the density of nuclear matter, taking a nucleon's mass as 1.67×10⁻²⁷ kg and the nuclear radius as R = 1.2×10⁻¹⁵ A^(1/3) m for A = 1.\n$$\\rho = \\frac{Am_n}{\\frac{4}{3}\\pi R^3} = \\frac{1.67\\times10^{-27}}{\\frac{4}{3}\\pi(1.2\\times10^{-15})^3} ≈ 2.3\\times10^{17} \\text{ kg/m}^3$$\n— a teaspoon of nuclear matter would weigh ~a billion tonnes.",
+    "### Deep dive: what the scattering angles really said\n\nRutherford's team fired alpha particles at gold foil and watched the angles. Most alphas sailed straight through — the atom is mostly empty. About 1 in 8000 bounced back through large angles, which Thomson's plum-pudding model could not produce at any rate. Geiger–Marsden maths then forced a tiny, dense, positive nucleus: the rebound probability implied a collision distance of order $10^{-14}$ m, ten thousand times smaller than the atom. The Coulomb repulsion $F = kq_1q_2/r^2$ at that distance is enormous, which is why a head-on alpha can reverse. The experiment is the template for all scattering physics — the same logic later probed the nucleus with electrons.",
+    "**Observations and conclusions**\n\n| Observation | Fraction | Conclusion |\n|---|---|---|\n| Alphas pass straight through | most (&gt; 99%) | atom mostly empty space |\n| Small deflections | some | positive charge concentrated, not spread |\n| Large-angle rebound | &#8776; 1 in 8000 | tiny, dense, positive nucleus |\n| Backward scattering (90&#176;+) | very rare | impossible in plum-pudding model |",
+    "**Scale of the nuclear atom**\n\n| Quantity | Value | Ratio |\n|---|---|---|\n| Atomic radius | &#8776; 10&#8315;&#185;&#8320; m | 1 |\n| Nuclear radius | &#8776; 10&#8315;&#185;&#8304; m | 1/10,000 |\n| Volume fraction of nucleus | $10^−12$ | nearly all mass, almost no volume |\n| Density of nuclear matter | &#8776; 2&#215;10&#185;&#8311; kg/m&#179; | &#8776; 10&#185;&#8308; &#215; water |",
+    "```svg Rutherford scattering — most pass, few bounce\n<svg viewBox=\"0 0 640 300\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"300\" fill=\"#ffffff\"/><circle cx=\"420\" cy=\"150\" r=\"10\" fill=\"#a16207\"/><text x=\"420\" y=\"185\" text-anchor=\"middle\" fill=\"#a16207\">nucleus</text><path d=\"M80 140 L 405 145\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><path d=\"M435 155 L 610 155\" stroke=\"#166534\" stroke-width=\"2\"/><path d=\"M415 145 C 460 90, 520 70, 600 60\" fill=\"none\" stroke=\"#991b1b\" stroke-width=\"2\"/><path d=\"M420 165 C 470 210, 530 230, 600 245\" fill=\"none\" stroke=\"#a16207\" stroke-width=\"2\"/><text x=\"90\" y=\"128\" fill=\"#1d4ed8\">&#945;-beam</text><text x=\"560\" y=\"175\" fill=\"#166534\">most pass</text><text x=\"540\" y=\"50\" fill=\"#991b1b\">few rebound</text><text x=\"540\" y=\"265\" fill=\"#a16207\">small deflections</text><text x=\"320\" y=\"290\" text-anchor=\"middle\" fill=\"#6b7280\" font-size=\"12\">Coulomb repulsion from a tiny positive core explains every angle</text></svg>\n```",
+    "## 3. Conceptual Relationships\n\n- **To Topic 106:** density's constancy follows from R ∝ A^(1/3).\n- **To Topic 107:** A and Z label isotopes — same Z, different A.\n- **To Topic 109:** nuclear forces explain the binding energy.",
+    "## 4. Exam Orientation and Previous Year Questions (NEB)\n\n### 4.1 Verified PYQs from the solved-paper bank\n\nNo verified PYQ for this exact topic in the bank. Practise the Rutherford conclusions and the nuclear-density estimate as **NEB-style practice** (2–3m).\n\n### 4.2 Likely question forms\n\n1. Describe Rutherford's experiment and its conclusions (3–4m).\n2. Why is most of the atom empty space? (2m)\n3. Nuclear density estimate (3m).\n\n### 4.3 Common examination mistakes\n\n1. Saying α-particles were \"reflected by electrons\" — electrons are far too light.\n2. Confusing atomic (10⁻¹⁰ m) with nuclear (10⁻¹⁵ m) dimensions — a factor of 10⁵.\n3. Omitting the observation-to-inference chain in the experiment description.",
+    "```svg Plum pudding vs nuclear atom — which survives the test\n<svg viewBox=\"0 0 640 240\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"240\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><circle cx=\"160\" cy=\"110\" r=\"55\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/><g fill=\"#991b1b\"><circle cx=\"140\" cy=\"95\" r=\"4\"/><circle cx=\"180\" cy=\"105\" r=\"4\"/><circle cx=\"150\" cy=\"130\" r=\"4\"/><circle cx=\"185\" cy=\"130\" r=\"4\"/></g><text x=\"160\" y=\"195\" fill=\"#1d4ed8\">Thomson: charge spread out</text><circle cx=\"470\" cy=\"110\" r=\"55\" fill=\"none\" stroke=\"#166534\"/><circle cx=\"470\" cy=\"110\" r=\"6\" fill=\"#991b1b\"/><text x=\"470\" y=\"195\" fill=\"#166534\">Rutherford: tiny dense core</text></g><text x=\"320\" y=\"35\" text-anchor=\"middle\" fill=\"#6b7280\" font-size=\"12\">only the nuclear model predicts large-angle scattering</text></svg>\n```",
+    "## Nuclear physics",
+    "The nucleus holds protons and neutrons bound by the strong force; mass defect Δm = Zmp + Nmn − M converts to binding energy E = Δmc². Radioactivity: alpha (helium nucleus), beta (electron/positron), gamma (photon) decay with half-life T½ (N = N0(1/2)^(t/T½)). Fission splits heavy nuclei releasing energy (reactors); fusion joins light ones (stars, and the sun's proton-proton chain). Radiation harms cells, so shielding and distance are safeguards.",
+    "### Diagram: Nucleus discovery of nucleus - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Nucleus discovery of nucleus - figure 3 axes sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">independent quantity</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">dependent quantity</text>\n  <polyline points=\"80,220 180,190 280,120 380,90 460,60\" fill=\"none\" stroke=\"#2b6cb0\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">typical relation</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Nucleus discovery of nucleus - figure 3</text>\n</svg>\n```",
+    "### Diagram: Nucleus discovery of nucleus - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Nucleus discovery of nucleus - figure 4 cause and effect\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">law</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">equation</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">result</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Nucleus discovery of nucleus - figure 4</text>\n</svg>\n```",
+    "### Diagram: Nucleus discovery of nucleus - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Nucleus discovery of nucleus - figure 5 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">quantity</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">symbol</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">SI unit</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">force</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">F</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">newton</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">E</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">joule</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">power</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">P</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">watt</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Nucleus discovery of nucleus - figure 5</text>\n</svg>\n```"
+  ],
+  "specificConditions": [
+    "Alpha Particle Source: Rutherford used alpha particles (helium nuclei, +2e charge, ~5 MeV energy) from radioactive decay (radium/polonium).",
+    "Thin Foil: Gold foil used because gold is highly malleable — can be made extremely thin (~400 atoms thick) so alpha particles interact with at most one atom.",
+    "Point Charge Approximation: Alpha particle treated as point charge; nucleus treated as point charge — valid since distances are much larger than nuclear/alpha sizes."
+  ],
+  "formulas": [
+    "- R = R₀A^(1/3), R₀ ≈ 1.2 fm\n- ρ_nucleus ≈ 2×10¹⁷ kg/m³\n- N = A − Z"
+  ],
+  "keyPoints": [
+    "Rutherford: mostly empty atom; tiny dense positive nucleus; Z protons, N = A − Z neutrons."
+  ],
+  "importantStatements": [
+    "\"Nearly all the mass and all the positive charge of an atom are concentrated in a tiny central nucleus.\""
+  ],
+  "importantNotes": [
+    "No verified PYQ; NEB-style practice (Rutherford description 3–4m, density 3m)."
+  ],
+  "examShortTricks": [
+    "\"R ∝ A^(1/3); density constant — quote both.\""
+  ],
+  "examNotes": [
+    "Present the experiment as observation → inference, point by point."
+  ],
+  "examples": [
+    "***Gold foil*** — ~1 in 8000 α-particles deflected >90°."
+  ],
+  "practiceQuestions": [
+    "**Numerical (3m): Show nuclear density is independent of A.** — Mass ∝ A, volume ∝ R³ ∝ A (since R ∝ A^(1/3)), so ρ = mass/volume is constant ≈ 2×10¹⁷ kg/m³."
+  ],
+  "practice": [
+    "Why did Rutherford use gold foil?"
+  ],
+  "universalFacts": [
+    "Nuclear density ~2×10¹⁷ kg/m³ is nearly the same for every nucleus from helium to uranium."
+  ],
+  "confusion": [
+    "**Nucleus vs atom size:** 10⁻¹⁵ m vs 10⁻¹⁰ m — the nucleus is 100,000× smaller but holds ~all the mass.",
+    "**Electrons cannot deflect α-particles** — they are ~7300× lighter."
+  ],
+  "mcs": [
+    {
+      "question": "In Rutherford's experiment, most alpha particles:",
+      "options": [
+        "Bounced back",
+        "Passed straight through",
+        "Were absorbed",
+        "Stopped in foil"
+      ],
+      "answer": "B",
+      "explanation": "Atom is mostly empty space — most alpha particles pass without interaction."
+    },
+    {
+      "question": "The nucleus contains nearly all the:",
+      "options": [
+        "Volume of atom",
+        "Mass of atom",
+        "Electrons of atom",
+        "Space of atom"
+      ],
+      "answer": "B",
+      "explanation": "Protons and neutrons in nucleus account for ~99.97% of atomic mass."
+    },
+    {
+      "question": "Nuclear radius is proportional to:",
+      "options": [
+        "A",
+        "A^(1/3)",
+        "A²",
+        "1/A"
+      ],
+      "answer": "B",
+      "explanation": "R = R₀A^(1/3) — radius proportional to cube root of mass number."
+    },
+    {
+      "question": "Alpha particle has charge:",
+      "options": [
+        "+e",
+        "+2e",
+        "-2e",
+        "0"
+      ],
+      "answer": "B",
+      "explanation": "Alpha particle is helium nucleus: 2 protons, charge +2e."
+    },
+    {
+      "question": "Distance of closest approach for head-on collision:",
+      "options": [
+        "Increases with alpha energy",
+        "Decreases with alpha energy",
+        "Independent of energy",
+        "Equals nuclear radius"
+      ],
+      "answer": "B",
+      "explanation": "d ∝ 1/K — higher energy alpha penetrates closer to nucleus."
+    }
+  ],
+  "animation3D": "rutherford-scattering",
+  "motionGraphics": "atomic-models",
+  "visualType": "nuclear-atom",
+  "summary": "Rutherford fired α-particles at thin gold foil: most passed undeflected (the atom is mostly empty space), but ~1 in 8000 suffered large-angle deflections — impossible unless a tiny, massive, positive **nucleus** concentrated the charge and mass. The nucleus (R ~ 10⁻¹⁵ m, vs atom 10⁻¹⁰ m) holds Z protons and N = A − Z neutrons, bound by the short-range strong nuclear force. Its radius scales as R = 1.2A^(1/3) fm, so mass ∝ volume and **nuclear density ≈ 2×10¹⁷ kg/m³** — constant for all nuclei, denser than any everyday matter by a factor of 10¹⁴.",
+  "source": "skeleton-v2",
+  "enrichedContent": {
+    "notes": [
+      "## 1. Topic Introduction — Finding the Needle in the Atom\n\nThomson's \"plum pudding\" atom filled space with positive charge. Rutherford's gold-foil experiment blew it apart: nearly all the mass and all the positive charge sit in a tiny, dense **nucleus** — an object 10⁻¹⁵ m across holding 99.9% of the atom's mass.",
+      "## 2. Fundamental Concepts\n\n### 2.1 Rutherford's scattering experiment (1911)\n\nα-particles (helium nuclei) were fired at a thin gold foil (~10⁻⁷ m, a few hundred atoms thick):\n- **Most passed straight through** — the atom is mostly empty space.\n- **A few deflected by large angles (>90°)** — some encountered a small, massive, positively charged core.\n\nRutherford concluded: a tiny **nucleus** (radius ~10⁻¹⁵ m vs atomic radius ~10⁻¹⁰ m) contains all positive charge and nearly all mass; electrons orbit far outside.\n\n### 2.2 Nuclear composition\n\n- **Protons:** charge +e, mass 1.673×10⁻²⁷ kg; number = atomic number Z.\n- **Neutrons:** charge 0, mass 1.675×10⁻²⁷ kg; number N = A − Z, where A is the mass number.\n- **Nucleons** = protons + neutrons (A of them). Nuclear charge = +Ze.\n\n### 2.3 Nuclear properties\n\n- **Nuclear density** is enormous (~2×10¹⁷ kg/m³) and roughly **constant for all nuclei** — mass ∝ volume.\n- Nuclear forces bind nucleons against electrical repulsion — short-range, strongly attractive.\n\n### 2.4 Worked numerical\n\n**Q (NEB-style):** Estimate the density of nuclear matter, taking a nucleon's mass as 1.67×10⁻²⁷ kg and the nuclear radius as R = 1.2×10⁻¹⁵ A^(1/3) m for A = 1.\n$$\\rho = \\frac{Am_n}{\\frac{4}{3}\\pi R^3} = \\frac{1.67\\times10^{-27}}{\\frac{4}{3}\\pi(1.2\\times10^{-15})^3} ≈ 2.3\\times10^{17} \\text{ kg/m}^3$$\n— a teaspoon of nuclear matter would weigh ~a billion tonnes.",
+      "### Deep dive: what the scattering angles really said\n\nRutherford's team fired alpha particles at gold foil and watched the angles. Most alphas sailed straight through — the atom is mostly empty. About 1 in 8000 bounced back through large angles, which Thomson's plum-pudding model could not produce at any rate. Geiger–Marsden maths then forced a tiny, dense, positive nucleus: the rebound probability implied a collision distance of order $10^{-14}$ m, ten thousand times smaller than the atom. The Coulomb repulsion $F = kq_1q_2/r^2$ at that distance is enormous, which is why a head-on alpha can reverse. The experiment is the template for all scattering physics — the same logic later probed the nucleus with electrons.",
+      "**Observations and conclusions**\n\n| Observation | Fraction | Conclusion |\n|---|---|---|\n| Alphas pass straight through | most (&gt; 99%) | atom mostly empty space |\n| Small deflections | some | positive charge concentrated, not spread |\n| Large-angle rebound | &#8776; 1 in 8000 | tiny, dense, positive nucleus |\n| Backward scattering (90&#176;+) | very rare | impossible in plum-pudding model |",
+      "**Scale of the nuclear atom**\n\n| Quantity | Value | Ratio |\n|---|---|---|\n| Atomic radius | &#8776; 10&#8315;&#185;&#8320; m | 1 |\n| Nuclear radius | &#8776; 10&#8315;&#185;&#8304; m | 1/10,000 |\n| Volume fraction of nucleus | $10^−12$ | nearly all mass, almost no volume |\n| Density of nuclear matter | &#8776; 2&#215;10&#185;&#8311; kg/m&#179; | &#8776; 10&#185;&#8308; &#215; water |",
+      "```svg Rutherford scattering — most pass, few bounce\n<svg viewBox=\"0 0 640 300\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"300\" fill=\"#ffffff\"/><circle cx=\"420\" cy=\"150\" r=\"10\" fill=\"#a16207\"/><text x=\"420\" y=\"185\" text-anchor=\"middle\" fill=\"#a16207\">nucleus</text><path d=\"M80 140 L 405 145\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><path d=\"M435 155 L 610 155\" stroke=\"#166534\" stroke-width=\"2\"/><path d=\"M415 145 C 460 90, 520 70, 600 60\" fill=\"none\" stroke=\"#991b1b\" stroke-width=\"2\"/><path d=\"M420 165 C 470 210, 530 230, 600 245\" fill=\"none\" stroke=\"#a16207\" stroke-width=\"2\"/><text x=\"90\" y=\"128\" fill=\"#1d4ed8\">&#945;-beam</text><text x=\"560\" y=\"175\" fill=\"#166534\">most pass</text><text x=\"540\" y=\"50\" fill=\"#991b1b\">few rebound</text><text x=\"540\" y=\"265\" fill=\"#a16207\">small deflections</text><text x=\"320\" y=\"290\" text-anchor=\"middle\" fill=\"#6b7280\" font-size=\"12\">Coulomb repulsion from a tiny positive core explains every angle</text></svg>\n```",
+      "## 3. Conceptual Relationships\n\n- **To Topic 106:** density's constancy follows from R ∝ A^(1/3).\n- **To Topic 107:** A and Z label isotopes — same Z, different A.\n- **To Topic 109:** nuclear forces explain the binding energy.",
+      "## 4. Exam Orientation and Previous Year Questions (NEB)\n\n### 4.1 Verified PYQs from the solved-paper bank\n\nNo verified PYQ for this exact topic in the bank. Practise the Rutherford conclusions and the nuclear-density estimate as **NEB-style practice** (2–3m).\n\n### 4.2 Likely question forms\n\n1. Describe Rutherford's experiment and its conclusions (3–4m).\n2. Why is most of the atom empty space? (2m)\n3. Nuclear density estimate (3m).\n\n### 4.3 Common examination mistakes\n\n1. Saying α-particles were \"reflected by electrons\" — electrons are far too light.\n2. Confusing atomic (10⁻¹⁰ m) with nuclear (10⁻¹⁵ m) dimensions — a factor of 10⁵.\n3. Omitting the observation-to-inference chain in the experiment description.",
+      "```svg Plum pudding vs nuclear atom — which survives the test\n<svg viewBox=\"0 0 640 240\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"240\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><circle cx=\"160\" cy=\"110\" r=\"55\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/><g fill=\"#991b1b\"><circle cx=\"140\" cy=\"95\" r=\"4\"/><circle cx=\"180\" cy=\"105\" r=\"4\"/><circle cx=\"150\" cy=\"130\" r=\"4\"/><circle cx=\"185\" cy=\"130\" r=\"4\"/></g><text x=\"160\" y=\"195\" fill=\"#1d4ed8\">Thomson: charge spread out</text><circle cx=\"470\" cy=\"110\" r=\"55\" fill=\"none\" stroke=\"#166534\"/><circle cx=\"470\" cy=\"110\" r=\"6\" fill=\"#991b1b\"/><text x=\"470\" y=\"195\" fill=\"#166534\">Rutherford: tiny dense core</text></g><text x=\"320\" y=\"35\" text-anchor=\"middle\" fill=\"#6b7280\" font-size=\"12\">only the nuclear model predicts large-angle scattering</text></svg>\n```"
+    ],
+    "confusion": [
+      "**Nucleus vs atom size:** 10⁻¹⁵ m vs 10⁻¹⁰ m — the nucleus is 100,000× smaller but holds ~all the mass.",
+      "**Electrons cannot deflect α-particles** — they are ~7300× lighter."
+    ],
+    "keyPoints": [
+      "Rutherford: mostly empty atom; tiny dense positive nucleus; Z protons, N = A − Z neutrons."
+    ],
+    "importantConcepts": [
+      "**Large-angle α scattering proved the nucleus** — like a cannonball bouncing off tissue paper."
+    ],
+    "examples": [
+      "***Gold foil*** — ~1 in 8000 α-particles deflected >90°."
+    ],
+    "universalFacts": [
+      "Nuclear density ~2×10¹⁷ kg/m³ is nearly the same for every nucleus from helium to uranium."
+    ],
+    "importantStatements": [
+      "\"Nearly all the mass and all the positive charge of an atom are concentrated in a tiny central nucleus.\""
+    ],
+    "importantNotes": [
+      "No verified PYQ; NEB-style practice (Rutherford description 3–4m, density 3m)."
+    ],
+    "examShortTricks": [
+      "\"R ∝ A^(1/3); density constant — quote both.\""
+    ],
+    "examNotes": [
+      "Present the experiment as observation → inference, point by point."
+    ],
+    "formulas": [
+      "- R = R₀A^(1/3), R₀ ≈ 1.2 fm\n- ρ_nucleus ≈ 2×10¹⁷ kg/m³\n- N = A − Z"
+    ],
+    "practice": [
+      "Why did Rutherford use gold foil?"
+    ],
+    "practiceQuestions": [
+      "**Numerical (3m): Show nuclear density is independent of A.** — Mass ∝ A, volume ∝ R³ ∝ A (since R ∝ A^(1/3)), so ρ = mass/volume is constant ≈ 2×10¹⁷ kg/m³."
+    ]
+  },
+  "importantConcepts": [
+    "**Large-angle α scattering proved the nucleus** — like a cannonball bouncing off tissue paper."
+  ],
+  "mcqs": [
+    {
+      "question": "Most α-particles passed straight through because the atom is:",
+      "options": [
+        "Solid",
+        "Mostly empty space",
+        "Charged negative",
+        "Very heavy"
+      ],
+      "answer": "B",
+      "explanation": "Rutherford's key observation."
+    },
+    {
+      "question": "The nuclear radius is of the order of:",
+      "options": [
+        "10⁻¹⁰ m",
+        "10⁻¹⁵ m",
+        "10⁻⁸ m",
+        "10⁻³ m"
+      ],
+      "answer": "B",
+      "explanation": "Femtometres."
+    },
+    {
+      "question": "Nuclear density is:",
+      "options": [
+        "Proportional to A",
+        "Nearly constant",
+        "Proportional to A²",
+        "Zero"
+      ],
+      "answer": "B",
+      "explanation": "R ∝ A^(1/3)."
+    },
+    {
+      "question": "The number of neutrons is:",
+      "options": [
+        "Z",
+        "A",
+        "A − Z",
+        "Z − A"
+      ],
+      "answer": "C",
+      "explanation": "Mass minus atomic number."
+    },
+    {
+      "question": "Large-angle α scattering was caused by:",
+      "options": [
+        "Electrons",
+        "The positive nucleus",
+        "Photons",
+        "Neutrons only"
+      ],
+      "answer": "B",
+      "explanation": "Coulomb repulsion."
+    },
+    {
+      "question": "R = R₀A^(1/3) with R₀ ≈",
+      "options": [
+        "1.2 fm",
+        "1.2 nm",
+        "1.2 pm",
+        "12 fm"
+      ],
+      "answer": "A",
+      "explanation": "Femtometres."
+    },
+    {
+      "question": "The nucleus contains:",
+      "options": [
+        "Protons only",
+        "Protons and neutrons",
+        "Electrons and protons",
+        "Neutrons only"
+      ],
+      "answer": "B",
+      "explanation": "Nucleons."
+    },
+    {
+      "question": "Nuclear matter's density is about:",
+      "options": [
+        "10³ kg/m³",
+        "10⁶ kg/m³",
+        "2×10¹⁷ kg/m³",
+        "10²⁷ kg/m³"
+      ],
+      "answer": "C",
+      "explanation": "Astonishingly dense."
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Nucleus: discovery of nucleus",
+    "classification": "NEB low priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Rutherford fired α-particles at thin gold foil: most passed undeflected (the atom is mostly empty space), but ~1 in 8000 suffered large-angle deflections — impossible unless a tiny, massive, positive **nucleus** concentrated the charge and mass. The nucleus (R ~ 10⁻¹⁵ m, vs atom 10⁻¹⁰ m) holds Z protons and N = A − Z neutrons, bound by the short-range strong nuclear force. Its radius scales as R = 1.2A^(1/3) fm, so mass ∝ volume and **nuclear density ≈ 2×10¹⁷ kg/m³** — constant for all nuclei, denser than any everyday matter by a factor of 10¹⁴.",
+          "**Large-angle α scattering proved the nucleus** — like a cannonball bouncing off tissue paper.",
+          "Rutherford: mostly empty atom; tiny dense positive nucleus; Z protons, N = A − Z neutrons."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Finding the Needle in the Atom",
+          "2. Fundamental Concepts",
+          "Deep dive: what the scattering angles really said",
+          "3. Conceptual Relationships",
+          "\"Nearly all the mass and all the positive charge of an atom are concentrated in a tiny central nucleus.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- R = R₀A^(1/3), R₀ ≈ 1.2 fm\n- ρ_nucleus ≈ 2×10¹⁷ kg/m³\n- N = A − Z",
+          "Alpha Particle Source: Rutherford used alpha particles (helium nuclei, +2e charge, ~5 MeV energy) from radioactive decay (radium/polonium).",
+          "Thin Foil: Gold foil used because gold is highly malleable — can be made extremely thin (~400 atoms thick) so alpha particles interact with at most one atom.",
+          "Point Charge Approximation: Alpha particle treated as point charge; nucleus treated as point charge — valid since distances are much larger than nuclear/alpha sizes."
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***Gold foil*** — ~1 in 8000 α-particles deflected >90°."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**Nucleus vs atom size:** 10⁻¹⁵ m vs 10⁻¹⁰ m — the nucleus is 100,000× smaller but holds ~all the mass.",
+          "**Electrons cannot deflect α-particles** — they are ~7300× lighter."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"R ∝ A^(1/3); density constant — quote both.\"",
+          "Present the experiment as observation → inference, point by point."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks)",
+          "**Numerical (3m): Show nuclear density is independent of A.** — Mass ∝ A, volume ∝ R³ ∝ A (since R ∝ A^(1/3)), so ρ = mass/volume is constant ≈ 2×10¹⁷ kg/m³."
+        ]
+      }
+    ]
+  },
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Describe the nucleus, nuclear density and isotopes.",
+      "steps": [
+        "Rutherford's scattering → tiny dense nucleus; R = R₀A^(1/3)",
+        "Nuclear density ≈ 2.3×10¹⁷ kg/m³ — same for all nuclei",
+        "Isotopes — same Z, different A; isobars — same A",
+        "Mass number and atomic number notation"
+      ],
+      "answer": "The nucleus packs nearly all mass into a tiny radius; isotopes share chemistry but differ in nuclear properties."
+    },
+    {
+      "id": "2",
+      "question": "Explain Einstein's mass–energy relation, mass defect and binding energy.",
+      "steps": [
+        "E = mc² — mass-energy equivalence",
+        "Mass defect Δm = Zm_p + Nm_n − M_nucleus",
+        "BE = Δm·c²; BE/nucleon — stability curve peaks near Fe-56",
+        "Creation/annihilation — pair production and gamma annihilation"
+      ],
+      "answer": "Missing mass appears as binding energy; binding energy per nucleon measures nuclear stability."
+    }
+  ],
+  "specialNotes": [
+    "Nuclear density being constant explains R ∝ A^(1/3) — connect the two facts."
+  ],
+  "numericals": [
+    "Problem: Find the radius of an A = 125 nucleus (R₀ = 1.2 fm).",
+    "Problem: A mass defect of 0.2 u — find the binding energy in MeV (1 u = 931.5 MeV)."
+  ],
+  "importantTasks": [
+    "Compute one nuclear radius and one binding energy."
+  ],
+  "diagrams": [
+    {
+      "title": "Nucleus: discovery of nucleus — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Nucleus: discovery of nucleus Nuclear Physics diagram",
+      "schematic": true,
+      "nodes": [
+        "Nuclear Physics",
+        "Nucleus: discovery of nucleus",
+        "1. Topic Introduction — Finding the Needle in the Atom",
+        "2. Fundamental Concepts",
+        "Deep dive: what the scattering angles really said",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Nucleus: discovery of nucleus — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Nucleus: discovery of nucleus labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Rutherford: mostly empty atom; tiny dense positive nucleus; Z protons, N = A − Z neutrons.",
+        "- R = R₀A^(1/3), R₀ ≈ 1.2 fm\n- ρ_nucleus ≈ 2×10¹⁷ kg/m³\n- N = A − Z"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "nuclear-physics",
+    "syllabusIndex": 108,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [
+      "Nuclear density; mass number; atomic number",
+      "Atomic mass; isotopes",
+      "Einstein's mass-energy relation"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Nuclear Physics",
+    "nebPriorityScore": 42,
+    "nebPriorityTier": "low",
+    "nebPriorityRank": 108,
+    "nebQuestionNumbers": "Group B SAQ (5 marks)",
+    "askingPattern": "Group B SAQ (5 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Nuclear Physics), \"Nucleus: discovery of nucleus\" is a quantitative concept topic. It is an entry concept of this unit. It prepares the learner for: Nuclear density; mass number; atomic number; Atomic mass; isotopes. NEB asks it through Group B SAQ (5 marks).",
+    "coreConcept": "Large-angle α scattering proved the nucleus — like a cannonball bouncing off tissue paper.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: Nuclear Physics."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Large-angle α scattering proved the nucleus — like a cannonball bouncing off tissue paper."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Rutherford: mostly empty atom; tiny dense positive nucleus; Z protons, N = A − Z neutrons. · Large-angle α scattering proved the nucleus — like a cannonball bouncing off tissue paper."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- R = R₀A^(1/3), R₀ ≈ 1.2 fm\n- ρ_nucleus ≈ 2×10¹⁷ kg/m³\n- N = A − Z · Alpha Particle Source: Rutherford used alpha particles (helium nuclei, +2e charge, ~5 MeV energy) from radioactive decay (radium/polonium). · Thin Foil: Gold foil used because gold is highly malleable — can be made extremely thin (~400 atoms thick) so alpha particles interact with at most one atom. · Point Charge Approximation: Alpha particle treated as point charge; nucleus treated as point charge — valid since distances are much larger than nuclear/alpha sizes."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Finding the Needle in the Atom → 2. Fundamental Concepts → Deep dive: what the scattering angles really said → 3. Conceptual Relationships"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Alpha Particle Source: Rutherford used alpha particles (helium nuclei, +2e charge, ~5 MeV energy) from radioactive decay (radium/polonium). · Thin Foil: Gold foil used because gold is highly malleable — can be made extremely thin (~400 atoms thick) so alpha particles interact with at most one atom. · Point Charge Approximation: Alpha particle treated as point charge; nucleus treated as point charge — valid since distances are much larger than nuclear/alpha sizes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Gold foil — ~1 in 8000 α-particles deflected >90°. · Why did Rutherford use gold foil?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "Present the experiment as observation → inference, point by point. · \"R ∝ A^(1/3); density constant — quote both.\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Nuclear Physics",
+      "Read the core definition: Large-angle α scattering proved the nucleus — like a cannonball bouncing off tissue paper.",
+      "Study 1. Topic Introduction — Finding the Needle in the Atom",
+      "Study 2. Fundamental Concepts",
+      "Study Deep dive: what the scattering angles really said",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Finding the Needle in the Atom",
+        "2. Fundamental Concepts",
+        "Deep dive: what the scattering angles really said",
+        "3. Conceptual Relationships"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "A…",
+        "Th…",
+        "Poi…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "T…",
+        "Po…"
+      ],
+      "applications": [
+        "…",
+        "W…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "D…",
+        "Ex…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "Rutherford fired α-particles at thin gold foil: most passed undeflected (the atom is mostly empty space), but ~1 in 8000 suffered large-angle deflections — impossible unless a tiny, massive, positive **nucleus** concentrated the charge and mass. The nucleus (R ~ 10⁻¹⁵ m, vs atom 10⁻¹⁰ m) holds Z protons and N = A − Z neutrons, bound by the short-range strong nuclear force. Its radius scales as R = 1.2A^(1/3) fm, so mass ∝ volume and **nuclear density ≈ 2×10¹⁷ kg/m³** — constant for all nuclei, denser than any everyday matter by a factor of 10¹⁴."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**Numerical (3m): Show nuclear density is independent of A.** — Mass ∝ A, volume ∝ R³ ∝ A (since R ∝ A^(1/3)), so ρ = mass/volume is constant ≈ 2×10¹⁷ kg/m³.",
+      "***Gold foil*** — ~1 in 8000 α-particles deflected >90°.",
+      "Explain: Rutherford: mostly empty atom; tiny dense positive nucleus; Z protons, N = A − Z neutrons."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Nucleus: discovery of nucleus\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Nucleus: discovery of nucleus — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Rutherford: mostly empty atom; tiny dense positive nucleus; Z protons, N = A − Z neutrons.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- R = R₀A^(1/3), R₀ ≈ 1.2 fm\n- ρ_nucleus ≈ 2×10¹⁷ kg/m³\n- N = A − Z",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Large-angle α scattering proved the nucleus — like a cannonball bouncing off tissue paper.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Nucleus vs atom size",
+          "10⁻¹⁵ m vs 10⁻¹⁰ m — the nucleus is 100,000× smaller but holds ~all the mass."
+        ],
+        [
+          "Electrons cannot deflect α-particles",
+          "they are ~7300× lighter."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- R = R₀A^(1/3), R₀ ≈ 1.2 fm\n- ρ_nucleus ≈ 2×10¹⁷ kg/m³\n- N = A − Z",
+          "State symbols and conditions"
+        ],
+        [
+          "Condition / bound",
+          "Alpha Particle Source: Rutherford used alpha particles (helium nuclei, +2e charge, ~5 MeV energy) from radioactive decay (radium/polonium).",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Thin Foil: Gold foil used because gold is highly malleable — can be made extremely thin (~400 atoms thick) so alpha particles interact with at most one atom.",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Point Charge Approximation: Alpha particle treated as point charge; nucleus treated as point charge — valid since distances are much larger than nuclear/alpha sizes.",
+          "Check before applying"
+        ],
+        [
+          "Exam shortcut",
+          "\"R ∝ A^(1/3); density constant — quote both.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "In Rutherford's experiment, most alpha particles:",
+          "B",
+          "Atom is mostly empty space — most alpha particles pass without interaction."
+        ],
+        [
+          "Q2",
+          "The nucleus contains nearly all the:",
+          "B",
+          "Protons and neutrons in nucleus account for ~99.97% of atomic mass."
+        ],
+        [
+          "Q3",
+          "Nuclear radius is proportional to:",
+          "B",
+          "R = R₀A^(1/3) — radius proportional to cube root of mass number."
+        ],
+        [
+          "Q4",
+          "Alpha particle has charge:",
+          "B",
+          "Alpha particle is helium nucleus: 2 protons, charge +2e."
+        ],
+        [
+          "Q5",
+          "Distance of closest approach for head-on collision:",
+          "B",
+          "d ∝ 1/K — higher energy alpha penetrates closer to nucleus."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Nucleus: discovery of nucleus — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Nucleus: discovery of nucleus Nuclear Physics diagram",
+      "schematic": true,
+      "nodes": [
+        "Nuclear Physics",
+        "Nucleus: discovery of nucleus",
+        "1. Topic Introduction — Finding the Needle in the Atom",
+        "2. Fundamental Concepts",
+        "Deep dive: what the scattering angles really said",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Nucleus: discovery of nucleus — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Nucleus: discovery of nucleus labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Rutherford: mostly empty atom; tiny dense positive nucleus; Z protons, N = A − Z neutrons.",
+        "- R = R₀A^(1/3), R₀ ≈ 1.2 fm\n- ρ_nucleus ≈ 2×10¹⁷ kg/m³\n- N = A − Z"
+      ],
+      "source": "hd-enrichment"
+    }
+  ]
+}

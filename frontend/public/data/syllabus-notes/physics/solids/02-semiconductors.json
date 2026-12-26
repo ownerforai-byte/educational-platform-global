@@ -1,0 +1,680 @@
+{
+  "title": "Intrinsic and Extrinsic Semiconductors",
+  "unitSlug": "solids",
+  "topicSlug": "semiconductors",
+  "topicTitle": "Intrinsic and Extrinsic Semiconductors",
+  "relevance": 100,
+  "animation3D": "solids",
+  "motionGraphics": "band-theory",
+  "visualType": "semiconductor-doping",
+  "summary": "Semiconductors have electrical conductivity between conductors and insulators. Intrinsic semiconductors are pure (e.g., Si, Ge) with equal electron and hole concentrations generated thermally across the band gap. Extrinsic semiconductors are doped with impurities: n-type adds donor electrons (group V), p-type adds acceptor holes (group III). Doping dramatically increases conductivity and enables diode/transistor action.",
+  "notes": [
+    "Band Theory Basis: Semiconductors have a small forbidden energy gap E_g between valence band (full at 0 K) and conduction band (empty at 0 K). For Si: E_g = 1.12 eV; Ge: E_g = 0.67 eV. Thermal energy kT ≈ 0.026 eV at 300 K allows some electrons to jump the gap.",
+    "Intrinsic Semiconductor: Pure crystal with no impurities. At T > 0 K, thermal excitation creates electron-hole pairs: n_i = p_i = √(N_c N_v) exp(-E_g/2kT). Conductivity σ = n_i e (μ_e + μ_h). For Si at 300 K: n_i ≈ 1.5 × 10¹⁰ cm⁻³.",
+    "n-Type Semiconductor: Doped with pentavalent (group V) atoms (P, As, Sb) having 5 valence electrons. Four bond with Si; fifth is loosely bound (donor level E_d just below E_c). Ionization energy ~0.05 eV → nearly all donors ionized at room T. Majority carriers: electrons; minority: holes. n_n ≈ N_d ≫ p_n.",
+    "p-Type Semiconductor: Doped with trivalent (group III) atoms (B, Al, Ga) having 3 valence electrons. Creates vacancy (acceptor level E_a just above E_v). Electrons from valence band fill acceptor levels, creating mobile holes. Majority carriers: holes; minority: electrons. p_p ≈ N_a ≫ n_p.",
+    "Mass Action Law: In thermal equilibrium, np = n_i² regardless of doping type or level. Increasing majority carrier concentration suppresses minority carriers via recombination. Fundamental relation for device analysis.",
+    "Fermi Level Position: Intrinsic: E_F lies near mid-gap. n-type: E_F shifts toward conduction band (closer to E_c). p-type: E_F shifts toward valence band (closer to E_v). Heavy doping can push E_F into bands (degenerate semiconductor).",
+    "Conductivity Control: σ = e(nμ_e + pμ_h). Doping adjusts n or p over many orders of magnitude (10¹⁰ to 10¹⁹ cm⁻³). Mobility μ decreases at high doping due to impurity scattering. Optimal doping balances carrier density and mobility.",
+    "Temperature Dependence: Low T: freeze-out region (carriers not ionized). Medium T: extrinsic region (all dopants ionized, n ≈ N_d or p ≈ N_a). High T: intrinsic region (thermally generated pairs dominate over dopants). Device operation typically in extrinsic region.",
+    "Applications: p-n junctions (diodes, LEDs, solar cells), bipolar transistors (npn/pnp), MOSFETs (CMOS logic), integrated circuits. Modern electronics relies entirely on controlled doping of silicon.",
+    "**Semiconductors — classified by doping**\n\n| Type | Dopant | Carriers |\n|---|---|---|\n| Intrinsic | None | Electron = hole |\n| n-type | Pentavalent (P, As) | Electrons majority |\n| p-type | Trivalent (B, Al) | Holes majority |",
+    "## Solids",
+    "Amorphous solids (glass, plastic) have no long-range order; crystalline solids do, with unit cells repeated in lattices (simple cubic, BCC, FCC). Density depends on packing; anisotropy (different behaviour in different directions) distinguishes crystals from amorphous solids. Elasticity, thermal expansion and electrical conductivity are all explained from the lattice of atoms bonded in position.",
+    "### Diagram: Semiconductors - figure 1\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Semiconductors - figure 1 axes sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">independent quantity</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">dependent quantity</text>\n  <polyline points=\"80,220 180,190 280,120 380,90 460,60\" fill=\"none\" stroke=\"#2b6cb0\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">typical relation</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Semiconductors - figure 1</text>\n</svg>\n```",
+    "### Diagram: Semiconductors - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Semiconductors - figure 2 cause and effect\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">law</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">equation</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">result</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Semiconductors - figure 2</text>\n</svg>\n```",
+    "### Diagram: Semiconductors - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Semiconductors - figure 3 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">quantity</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">symbol</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">SI unit</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">force</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">F</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">newton</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">E</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">joule</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">power</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">P</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">watt</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Semiconductors - figure 3</text>\n</svg>\n```",
+    "### Diagram: Semiconductors - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Semiconductors - figure 4 labelled sketch\">\n<ellipse cx=\"300\" cy=\"150\" rx=\"55\" ry=\"55\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"154\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">system</text>\n  <line x1=\"300.0\" y1=\"95.0\" x2=\"300.0\" y2=\"20.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"300.0\" cy=\"95.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"300.0\" y=\"24.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">direction</text>\n  <line x1=\"355.0\" y1=\"150.0\" x2=\"430.0\" y2=\"150.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"355.0\" cy=\"150.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"430.0\" y=\"154.0\" text-anchor=\"start\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">magnitude</text>\n  <line x1=\"300.0\" y1=\"205.0\" x2=\"300.0\" y2=\"280.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"300.0\" cy=\"205.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"300.0\" y=\"284.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">surface</text>\n  <line x1=\"245.0\" y1=\"150.0\" x2=\"170.0\" y2=\"150.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"245.0\" cy=\"150.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"170.0\" y=\"154.0\" text-anchor=\"end\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observer</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Semiconductors - figure 4</text>\n</svg>\n```",
+    "### Diagram: Semiconductors - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Semiconductors - figure 5 process order\">\n<line x1=\"40\" y1=\"150\" x2=\"560\" y2=\"150\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"566,150 554,145 554,155\" fill=\"#4a5568\"/>\n  <circle cx=\"60\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"60\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">setup</text>\n  <text x=\"60\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">define</text>\n  <circle cx=\"180\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"180\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observe</text>\n  <text x=\"180\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">measure</text>\n  <circle cx=\"300\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"300\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">apply</text>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">formula</text>\n  <circle cx=\"420\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"420\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">check</text>\n  <text x=\"420\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">units</text>\n  <circle cx=\"540\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"540\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">conclude</text>\n  <text x=\"540\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">answer</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Semiconductors - figure 5</text>\n</svg>\n```"
+  ],
+  "specificConditions": [
+    "Thermal Equilibrium Assumed: Mass action law np = n_i² and Fermi level definitions apply only at equilibrium. Non-equilibrium (illumination, bias) requires quasi-Fermi levels.",
+    "Non-Degenerate Doping: Standard formulas assume Boltzmann statistics (E_F at least 3kT from band edges). Heavy doping (>10¹⁸ cm⁻³) requires Fermi-Dirac statistics.",
+    "Complete Ionization at Room T: Shallow donors/acceptors fully ionized above ~100 K. Deep-level impurities may remain partially ionized and act as recombination centers.",
+    "Single Crystal Required: Polycrystalline or amorphous materials have grain boundary states that trap carriers and reduce effective mobility. Device-grade semiconductors are single crystals."
+  ],
+  "formulas": [
+    "Intrinsic carrier concentration: $n_i = \\sqrt{N_c N_v} \\exp\\left(-\\frac{E_g}{2kT}\\right)$",
+    "Mass action law: np = n_i² — doping n-type raises n and FORCES p down proportionally; a phosphorus-doped Si with n = 10²² /m³ has p = (1.5 × 10¹⁶)²/10²² ≈ 2 × 10¹⁰ /m³ — a million-fold majority/minority imbalance.",
+    "Conductivity: $\\sigma = e(n\\mu_e + p\\mu_h)$",
+    "n-type (complete ionization): $n_n \\approx N_d$, $p_n = n_i^2 / N_d$",
+    "p-type (complete ionization): $p_p \\approx N_a$, $n_p = n_i^2 / N_a$",
+    "Resistivity: $\\rho = \\frac{1}{\\sigma}$"
+  ],
+  "keyPoints": [
+    "Intrinsic: pure semiconductor, n = p = n_i, conductivity limited by E_g.",
+    "n-type: group V dopants donate electrons; n ≫ p; E_F near E_c.",
+    "p-type: group III dopants create holes; p ≫ n; E_F near E_v.",
+    "Mass action law np = n_i² holds always at equilibrium.",
+    "Doping controls conductivity over 9+ orders of magnitude.",
+    "Device function depends on spatial variation of doping profiles."
+  ],
+  "importantStatements": [],
+  "importantNotes": [
+    "Silicon dominates industry due to stable native oxide (SiO₂) enabling MOS technology; GaAs used for high-frequency/optoelectronic applications.",
+    "Typical doping: 10¹⁵–10¹⁸ cm⁻³ (one impurity per 10⁶–10⁹ host atoms). Extremely precise control achieved via ion implantation.",
+    "Mobility values for Si at 300 K: μ_e ≈ 1350 cm²/V·s, μ_h ≈ 480 cm²/V·s. Electrons ~3× more mobile than holes.",
+    "NEB frequently asks distinction between intrinsic/extrinsic, n-type/p-type, and explanation of mass action law."
+  ],
+  "examShortTricks": [
+    "Intrinsic: pure crystal, n = p = n_i, Fermi level mid-gap. Extrinsic: doped, majority carriers set by the dopant — quote np = n_i² as the law connecting them and the whole doping chapter is one equation.",
+    "n-type: donor (group V), electrons major, E_F↑.",
+    "p-type: acceptor (group III), holes major, E_F↓.",
+    "np = n_i² always at equilibrium: multiply the majority and minority concentrations in ANY doped sample and you recover the intrinsic square — the identity that makes diode physics predictable.",
+    "More doping → higher σ but lower μ at very high levels."
+  ],
+  "examNotes": [
+    "Draw energy band diagrams showing E_c, E_v, E_F, E_d/E_a for each type.",
+    "Calculate carrier concentrations given doping level and n_i.",
+    "Explain why conductivity increases with doping but mobility eventually decreases.",
+    "Describe how p-n junction forms from joining p-type and n-type regions."
+  ],
+  "examples": [
+    "Si doped with P at N_d = 10¹⁶ cm⁻³: n ≈ 10¹⁶ cm⁻³, p = (1.5×10¹⁰)²/10¹⁶ = 2.25×10⁴ cm⁻³. σ = 1.6×10⁻¹⁹ × 10¹⁶ × 1350 ≈ 2.16 (Ω·cm)⁻¹.",
+    "Ge at 300 K: n_i ≈ 2.4×10¹³ cm⁻³ (much higher than Si due to smaller E_g). More sensitive to temperature.",
+    "Compensated semiconductor: N_d = 10¹⁶, N_a = 10¹⁵ → net n-type with n ≈ 9×10¹⁵ cm⁻³. Net doping determines carrier type.",
+    "Degenerate Si: N_d > 10¹⁹ cm⁻³ → E_F enters conduction band. Behaves like metal; used for ohmic contacts."
+  ],
+  "practiceQuestions": [
+    "Q1. Distinguish between intrinsic and extrinsic semiconductors.",
+    "Q2. Explain formation of n-type and p-type semiconductors with energy band diagrams.",
+    "Q3. State and explain the mass action law for semiconductors.",
+    "Q4. Calculate electron and hole concentrations in Si doped with 10¹⁷ cm⁻³ boron at 300 K.",
+    "Q5. Why does conductivity of intrinsic semiconductor increase with temperature?",
+    "Q6. How does position of Fermi level change with doping type and concentration?"
+  ],
+  "practice": [
+    "Sketch band diagrams for intrinsic, n-type, and p-type semiconductors.",
+    "Compute n, p, σ for given doping levels using mass action law.",
+    "Identify donor vs acceptor impurities from periodic table groups.",
+    "Predict effect of temperature changes on carrier concentrations.",
+    "Relate doping profiles to device characteristics (diode, transistor)."
+  ],
+  "universalFacts": [
+    "First transistor (point-contact) invented at Bell Labs in 1947 by Bardeen, Brattain, and Shockley (Nobel 1956).",
+    "Modern CPUs contain >50 billion transistors on single chip, each with gate length <5 nm.",
+    "Silicon wafer purity: 99.9999999% ('nine nines'). One impurity per billion atoms still matters.",
+    "Photovoltaic effect in p-n junctions converts sunlight directly to electricity; efficiency record >47% for multi-junction cells."
+  ],
+  "confusion": [
+    "Thinking n-type means negative charge: Material is electrically neutral; 'n' refers to negative charge carriers (electrons), not net charge.",
+    "Believing holes are real particles: Holes are absence of electrons behaving as positive quasiparticles with effective mass.",
+    "Assuming doping adds free carriers without limit: Compensation, solubility limits, and defect formation constrain achievable doping.",
+    "Confusing intrinsic carrier density with doping level: n_i depends only on T and E_g; doping sets n or p independently.",
+    "Thinking higher doping always improves devices: Excessive doping causes tunneling, reduced lifetime, and contact degradation."
+  ],
+  "mcs": [
+    {
+      "question": "In an n-type semiconductor, majority carriers are:",
+      "options": [
+        "Holes",
+        "Electrons",
+        "Protons",
+        "Neutrons"
+      ],
+      "answer": "B",
+      "explanation": "n-type doping introduces donor atoms that release free electrons as majority carriers."
+    },
+    {
+      "question": "The mass action law states that at equilibrium:",
+      "options": [
+        "n = p",
+        "np = n_i²",
+        "n + p = constant",
+        "n/p = n_i"
+      ],
+      "answer": "B",
+      "explanation": "Product of electron and hole concentrations equals square of intrinsic concentration."
+    },
+    {
+      "question": "p-type semiconductors are created by doping with:",
+      "options": [
+        "Pentavalent atoms",
+        "Trivalent atoms",
+        "Tetravalent atoms",
+        "Hexavalent atoms"
+      ],
+      "answer": "B",
+      "explanation": "Trivalent (group III) atoms like boron create acceptor levels and generate holes."
+    },
+    {
+      "question": "In intrinsic semiconductor at room temperature:",
+      "options": [
+        "n > p",
+        "p > n",
+        "n = p = n_i",
+        "n = p = 0"
+      ],
+      "answer": "C",
+      "explanation": "Pure semiconductor has equal thermally generated electrons and holes."
+    },
+    {
+      "question": "Adding donor impurities to silicon makes it:",
+      "options": [
+        "p-type",
+        "n-type",
+        "Insulator",
+        "Superconductor"
+      ],
+      "answer": "B",
+      "explanation": "Donors (group V) provide extra electrons, creating n-type material."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Explain energy bands and classify solids as conductors, insulators and semiconductors.",
+      "steps": [
+        "Band formation — atomic levels broaden in crystals",
+        "Conduction band, valence band, forbidden gap",
+        "Conductor — overlapping bands; insulator — large gap (~5 eV+); semiconductor — small gap (~1 eV)",
+        "Temperature behaviour differs"
+      ],
+      "answer": "Band gaps determine electrical classification; semiconductors have small, thermally bridgeable gaps."
+    },
+    {
+      "id": "2",
+      "question": "Distinguish intrinsic and extrinsic semiconductors.",
+      "steps": [
+        "Intrinsic — pure Si/Ge; electron–hole pairs equal",
+        "n-type — pentavalent doping (P, As): electrons majority",
+        "p-type — trivalent doping (B, Al): holes majority",
+        "Majority/minority carriers and neutrality"
+      ],
+      "answer": "Doping creates majority carriers: electrons in n-type, holes in p-type."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "Silicon's band gap is about:",
+      "options": [
+        "0.01 eV",
+        "1.1 eV",
+        "5 eV",
+        "10 eV"
+      ],
+      "answer": "B",
+      "explanation": "Small-gap semiconductor."
+    },
+    {
+      "question": "Phosphorus doping in silicon gives:",
+      "options": [
+        "p-type",
+        "n-type",
+        "intrinsic",
+        "insulator"
+      ],
+      "answer": "B",
+      "explanation": "Pentavalent donor."
+    }
+  ],
+  "specialNotes": [
+    "Donors give electrons (n-type); acceptors give holes (p-type) — remember by charge of majority carrier."
+  ],
+  "numericals": [
+    "Conceptual: explain why a semiconductor's resistance falls with temperature while a metal's rises."
+  ],
+  "importantTasks": [
+    "Draw three band diagrams and explain n/p doping."
+  ],
+  "importantConcepts": [
+    "The band gap divides conductors from insulators: silicon's 1.1 eV gap lets thermal energy free some electrons; diamond's 5.5 eV gap keeps everything bound — the gap is the whole story. Example: silicon doubles its carrier count roughly every 10 K; diamond barely changes.",
+    "Doping is chemistry at parts per million: one phosphorus atom per million silicon atoms adds a mobile electron (n-type); boron adds a mobile hole (p-type). Example: the doped crystal conducts 10⁶ times better than pure silicon — impurity as amplifier.",
+    "The p-n junction is a one-way valve: forward bias collapses the depletion layer and current flows; reverse bias widens it to near-blocking. Example: the diode's exponential I–V turns AC into DC in every charger."
+  ],
+  "diagrams": [
+    {
+      "title": "Intrinsic and Extrinsic Semiconductors — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Intrinsic and Extrinsic Semiconductors  diagram",
+      "schematic": true,
+      "nodes": [
+        "Intrinsic and Extrinsic Semiconductors",
+        "Solids",
+        "Diagram: Semiconductors - figure 1",
+        "Diagram: Semiconductors - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Intrinsic and Extrinsic Semiconductors — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Intrinsic and Extrinsic Semiconductors labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Intrinsic: pure semiconductor, n = p = n_i, conductivity limited by E_g.",
+        "n-type: group V dopants donate electrons; n ≫ p; E_F near E_c.",
+        "p-type: group III dopants create holes; p ≫ n; E_F near E_v.",
+        "Intrinsic carrier concentration: $n_i = \\sqrt{N_c N_v} \\exp\\left(-\\frac{E_g}{2kT}\\right)$",
+        "Mass action law: np = n_i² — doping n-type raises n and FORCES p down proportionally; a phosphorus-doped Si with n = 10²² /m³ has p = (1.5 × 10¹⁶)²/10²² ≈ 2 × 10¹⁰ /m³ — a million-fold majority/minority imbalance."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "solids",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (), \"Intrinsic and Extrinsic Semiconductors\" is a quantitative concept topic. It is an entry concept of this unit. It completes the unit's conceptual chain.",
+    "coreConcept": "The band gap divides conductors from insulators: silicon's 1.1 eV gap lets thermal energy free some electrons; diamond's 5.5 eV gap keeps everything bound — the gap is the whole story. Example: silicon doubles its carrier count roughly every 10 K; diamond barely changes.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: ."
+      },
+      {
+        "stage": "Core concept",
+        "content": "The band gap divides conductors from insulators: silicon's 1.1 eV gap lets thermal energy free some electrons; diamond's 5.5 eV gap keeps everything bound — the gap is the whole story. Example: silicon doubles its carrier count roughly every 10 K; diamond barely changes."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Intrinsic: pure semiconductor, n = p = n_i, conductivity limited by E_g. · n-type: group V dopants donate electrons; n ≫ p; E_F near E_c. · p-type: group III dopants create holes; p ≫ n; E_F near E_v. · Mass action law np = n_i² holds always at equilibrium."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Intrinsic carrier concentration: $n_i = \\sqrt{N_c N_v} \\exp\\left(-\\frac{E_g}{2kT}\\right)$ · Mass action law: np = n_i² — doping n-type raises n and FORCES p down proportionally; a phosphorus-doped Si with n = 10²² /m³ has p = (1.5 × 10¹⁶)²/10²² ≈ 2 × 10¹⁰ /m³ — a million-fold majority/minority imbalance. · Conductivity: $\\sigma = e(n\\mu_e + p\\mu_h)$ · n-type (complete ionization): $n_n \\approx N_d$, $p_n = n_i^2 / N_d$"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Solids → Diagram: Semiconductors - figure 1 → Diagram: Semiconductors - figure 2 → Diagram: Semiconductors - figure 3"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Thermal Equilibrium Assumed: Mass action law np = n_i² and Fermi level definitions apply only at equilibrium. Non-equilibrium (illumination, bias) requires quasi-Fermi levels. · Non-Degenerate Doping: Standard formulas assume Boltzmann statistics (E_F at least 3kT from band edges). Heavy doping (>10¹⁸ cm⁻³) requires Fermi-Dirac statistics. · Complete Ionization at Room T: Shallow donors/acceptors fully ionized above ~100 K. Deep-level impurities may remain partially ionized and act as recombination centers."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Si doped with P at N_d = 10¹⁶ cm⁻³: n ≈ 10¹⁶ cm⁻³, p = (1.5×10¹⁰)²/10¹⁶ = 2.25×10⁴ cm⁻³. σ = 1.6×10⁻¹⁹ × 10¹⁶ × 1350 ≈ 2.16 (Ω·cm)⁻¹. · Ge at 300 K: n_i ≈ 2.4×10¹³ cm⁻³ (much higher than Si due to smaller E_g). More sensitive to temperature. · Compensated semiconductor: N_d = 10¹⁶, N_a = 10¹⁵ → net n-type with n ≈ 9×10¹⁵ cm⁻³. Net doping determines carrier type."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Draw energy band diagrams showing E_c, E_v, E_F, E_d/E_a for each type. · Calculate carrier concentrations given doping level and n_i. · Explain why conductivity increases with doping but mobility eventually decreases."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite:",
+      "Read the core definition: The band gap divides conductors from insulators: silicon's 1.1 eV gap lets thermal energy free some electrons; diamond's 5.5 eV gap keeps ev…",
+      "Study Solids",
+      "Study Diagram: Semiconductors - figure 1",
+      "Study Diagram: Semiconductors - figure 2",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "T…",
+        "Do…"
+      ],
+      "mechanism": [
+        "Solids",
+        "Diagram: Semiconductors - figure 1",
+        "Diagram: Semiconductors - figure 2",
+        "Diagram: Semiconductors - figure 3"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "M…",
+        "Co…",
+        "n-t…",
+        "p-ty…",
+        "Resis…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "N…",
+        "Co…",
+        "Sin…"
+      ],
+      "applications": [
+        "…",
+        "G…",
+        "Co…",
+        "Deg…"
+      ],
+      "commonErrors": [
+        "…",
+        "B…",
+        "As…",
+        "Con…"
+      ],
+      "workedPractice": [
+        "…",
+        "Q…",
+        "Q3…",
+        "Q4.…"
+      ],
+      "examFocus": [
+        "…",
+        "C…",
+        "Ex…",
+        "Des…"
+      ]
+    },
+    "summary": "Semiconductors have electrical conductivity between conductors and insulators. Intrinsic semiconductors are pure (e.g., Si, Ge) with equal electron and hole concentrations generated thermally across the band gap. Extrinsic semiconductors are doped with impurities: n-type adds donor electrons (group V), p-type adds acceptor holes (group III). Doping dramatically increases conductivity and enables diode/transistor action."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "Q1. Distinguish between intrinsic and extrinsic semiconductors.",
+      "Q2. Explain formation of n-type and p-type semiconductors with energy band diagrams.",
+      "Q3. State and explain the mass action law for semiconductors.",
+      "Q4. Calculate electron and hole concentrations in Si doped with 10¹⁷ cm⁻³ boron at 300 K.",
+      "Q5. Why does conductivity of intrinsic semiconductor increase with temperature?"
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Intrinsic and Extrinsic Semiconductors\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Intrinsic and Extrinsic Semiconductors — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Intrinsic: pure semiconductor, n = p = n_i, conductivity limited by E_g.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "n-type: group V dopants donate electrons; n ≫ p; E_F near E_c.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "p-type: group III dopants create holes; p ≫ n; E_F near E_v.",
+          "concept"
+        ],
+        [
+          "Key point 4",
+          "Mass action law np = n_i² holds always at equilibrium.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Intrinsic carrier concentration: $n_i = \\sqrt{N_c N_v} \\exp\\left(-\\frac{E_g}{2kT}\\right)$",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Mass action law: np = n_i² — doping n-type raises n and FORCES p down proportionally; a phosphorus-doped Si with n = 10²² /m³ has p = (1.5 × 10¹⁶)²/10²² ≈ 2 × 10¹⁰ /m³ — a million-fold majority/minority imbalance.",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Thinking n-type means negative charge",
+          "Material is electrically neutral; 'n' refers to negative charge carriers (electrons), not net charge."
+        ],
+        [
+          "Believing holes are real particles",
+          "Holes are absence of electrons behaving as positive quasiparticles with effective mass."
+        ],
+        [
+          "Assuming doping adds free carriers without limit",
+          "Compensation, solubility limits, and defect formation constrain achievable doping."
+        ],
+        [
+          "Confusing intrinsic carrier density with doping level",
+          "n_i depends only on T and E_g; doping sets n or p independently."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Intrinsic carrier concentration: $n_i = \\sqrt{N_c N_v} \\exp\\left(-\\frac{E_g}{2kT}\\right)$",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Mass action law: np = n_i² — doping n-type raises n and FORCES p down proportionally; a phosphorus-doped Si with n = 10²² /m³ has p = (1.5 × 10¹⁶)²/10²² ≈ 2 × 10¹⁰ /m³ — a million-fold majority/minority imbalance.",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Conductivity: $\\sigma = e(n\\mu_e + p\\mu_h)$",
+          "State symbols and conditions"
+        ],
+        [
+          "Condition / bound",
+          "Thermal Equilibrium Assumed: Mass action law np = n_i² and Fermi level definitions apply only at equilibrium. Non-equilibrium (illumination, bias) requires quasi-Fermi levels.",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Non-Degenerate Doping: Standard formulas assume Boltzmann statistics (E_F at least 3kT from band edges). Heavy doping (>10¹⁸ cm⁻³) requires Fermi-Dirac statistics.",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Complete Ionization at Room T: Shallow donors/acceptors fully ionized above ~100 K. Deep-level impurities may remain partially ionized and act as recombination centers.",
+          "Check before applying"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "In an n-type semiconductor, majority carriers are:",
+          "B",
+          "n-type doping introduces donor atoms that release free electrons as majority carriers."
+        ],
+        [
+          "Q2",
+          "The mass action law states that at equilibrium:",
+          "B",
+          "Product of electron and hole concentrations equals square of intrinsic concentration."
+        ],
+        [
+          "Q3",
+          "p-type semiconductors are created by doping with:",
+          "B",
+          "Trivalent (group III) atoms like boron create acceptor levels and generate holes."
+        ],
+        [
+          "Q4",
+          "In intrinsic semiconductor at room temperature:",
+          "C",
+          "Pure semiconductor has equal thermally generated electrons and holes."
+        ],
+        [
+          "Q5",
+          "Adding donor impurities to silicon makes it:",
+          "B",
+          "Donors (group V) provide extra electrons, creating n-type material."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Force–acceleration relation",
+      "type": "line-graph",
+      "xAxis": "Net force (N)",
+      "yAxis": "Acceleration (m/s²)",
+      "relation": "F = ma (linear through origin, slope = 1/m)",
+      "shapeDescription": "Straight line through origin; steeper for smaller mass",
+      "examUse": "Interpret slope and predict change when mass doubles",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Intrinsic and Extrinsic Semiconductors — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Intrinsic and Extrinsic Semiconductors  diagram",
+      "schematic": true,
+      "nodes": [
+        "Intrinsic and Extrinsic Semiconductors",
+        "Solids",
+        "Diagram: Semiconductors - figure 1",
+        "Diagram: Semiconductors - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Intrinsic and Extrinsic Semiconductors — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Intrinsic and Extrinsic Semiconductors labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Intrinsic: pure semiconductor, n = p = n_i, conductivity limited by E_g.",
+        "n-type: group V dopants donate electrons; n ≫ p; E_F near E_c.",
+        "p-type: group III dopants create holes; p ≫ n; E_F near E_v.",
+        "Intrinsic carrier concentration: $n_i = \\sqrt{N_c N_v} \\exp\\left(-\\frac{E_g}{2kT}\\right)$",
+        "Mass action law: np = n_i² — doping n-type raises n and FORCES p down proportionally; a phosphorus-doped Si with n = 10²² /m³ has p = (1.5 × 10¹⁶)²/10²² ≈ 2 × 10¹⁰ /m³ — a million-fold majority/minority imbalance."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Intrinsic and Extrinsic Semiconductors",
+    "classification": "Syllabus topic",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Semiconductors have electrical conductivity between conductors and insulators. Intrinsic semiconductors are pure (e.g., Si, Ge) with equal electron and hole concentrations generated thermally across the band gap. Extrinsic semiconductors are doped with impurities: n-type adds donor electrons (group V), p-type adds acceptor holes (group III). Doping dramatically increases conductivity and enables diode/transistor action.",
+          "The band gap divides conductors from insulators: silicon's 1.1 eV gap lets thermal energy free some electrons; diamond's 5.5 eV gap keeps everything bound — the gap is the whole story. Example: silicon doubles its carrier count roughly every 10 K; diamond barely changes.",
+          "Doping is chemistry at parts per million: one phosphorus atom per million silicon atoms adds a mobile electron (n-type); boron adds a mobile hole (p-type). Example: the doped crystal conducts 10⁶ times better than pure silicon — impurity as amplifier.",
+          "The p-n junction is a one-way valve: forward bias collapses the depletion layer and current flows; reverse bias widens it to near-blocking. Example: the diode's exponential I–V turns AC into DC in every charger.",
+          "Intrinsic: pure semiconductor, n = p = n_i, conductivity limited by E_g.",
+          "n-type: group V dopants donate electrons; n ≫ p; E_F near E_c."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Solids",
+          "Diagram: Semiconductors - figure 1",
+          "Diagram: Semiconductors - figure 2",
+          "Diagram: Semiconductors - figure 3"
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Intrinsic carrier concentration: $n_i = \\sqrt{N_c N_v} \\exp\\left(-\\frac{E_g}{2kT}\\right)$",
+          "Mass action law: np = n_i² — doping n-type raises n and FORCES p down proportionally; a phosphorus-doped Si with n = 10²² /m³ has p = (1.5 × 10¹⁶)²/10²² ≈ 2 × 10¹⁰ /m³ — a million-fold majority/minority imbalance.",
+          "Conductivity: $\\sigma = e(n\\mu_e + p\\mu_h)$",
+          "n-type (complete ionization): $n_n \\approx N_d$, $p_n = n_i^2 / N_d$",
+          "p-type (complete ionization): $p_p \\approx N_a$, $n_p = n_i^2 / N_a$",
+          "Thermal Equilibrium Assumed: Mass action law np = n_i² and Fermi level definitions apply only at equilibrium. Non-equilibrium (illumination, bias) requires quasi-Fermi levels."
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Si doped with P at N_d = 10¹⁶ cm⁻³: n ≈ 10¹⁶ cm⁻³, p = (1.5×10¹⁰)²/10¹⁶ = 2.25×10⁴ cm⁻³. σ = 1.6×10⁻¹⁹ × 10¹⁶ × 1350 ≈ 2.16 (Ω·cm)⁻¹.",
+          "Ge at 300 K: n_i ≈ 2.4×10¹³ cm⁻³ (much higher than Si due to smaller E_g). More sensitive to temperature.",
+          "Compensated semiconductor: N_d = 10¹⁶, N_a = 10¹⁵ → net n-type with n ≈ 9×10¹⁵ cm⁻³. Net doping determines carrier type.",
+          "Degenerate Si: N_d > 10¹⁹ cm⁻³ → E_F enters conduction band. Behaves like metal; used for ohmic contacts."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "Thinking n-type means negative charge: Material is electrically neutral; 'n' refers to negative charge carriers (electrons), not net charge.",
+          "Believing holes are real particles: Holes are absence of electrons behaving as positive quasiparticles with effective mass.",
+          "Assuming doping adds free carriers without limit: Compensation, solubility limits, and defect formation constrain achievable doping.",
+          "Confusing intrinsic carrier density with doping level: n_i depends only on T and E_g; doping sets n or p independently."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Intrinsic: pure crystal, n = p = n_i, Fermi level mid-gap. Extrinsic: doped, majority carriers set by the dopant — quote np = n_i² as the law connecting them and the whole doping chapter is one equation.",
+          "n-type: donor (group V), electrons major, E_F↑.",
+          "p-type: acceptor (group III), holes major, E_F↓.",
+          "Draw energy band diagrams showing E_c, E_v, E_F, E_d/E_a for each type.",
+          "Calculate carrier concentrations given doping level and n_i."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Q1. Distinguish between intrinsic and extrinsic semiconductors.",
+          "Q2. Explain formation of n-type and p-type semiconductors with energy band diagrams."
+        ]
+      }
+    ]
+  }
+}

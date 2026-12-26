@@ -1,0 +1,752 @@
+{
+  "title": "Motion in a Vertical Circle",
+  "unitSlug": "circular-motion",
+  "topicSlug": "motion-in-a-vertical-circle",
+  "topicTitle": "Motion in a vertical circle",
+  "relevance": 100,
+  "notes": [
+    "## 1. Topic Introduction — The Circle That Fights Gravity\n\nWhirl a bucket of water overhead and nothing spills — provided you spin fast enough. Motion in a vertical circle differs from every previous case because gravity's pull along the radius changes constantly: strongest at the bottom, weakest at the top. The minimum speeds at those two points decide whether the loop is completed.",
+    "## 2. Fundamental Concepts\n\n### 2.1 The changing tension\n\nA bob of mass $m$ on a string of length $r$ moves in a vertical circle with speed $v$. Tension must supply centripetal force together with (or against) gravity's radial component:\n\n- **At the lowest point:** tension and gravity oppose radially: $T_{bottom} - mg = \\dfrac{mv_B^2}{r} \\Rightarrow T_{bottom} = \\dfrac{mv_B^2}{r} + mg$ — **maximum tension**.\n- **At the highest point:** gravity and tension both point inward: $T_{top} + mg = \\dfrac{mv_T^2}{r} \\Rightarrow T_{top} = \\dfrac{mv_T^2}{r} - mg$ — **minimum tension**.\n\n### 2.2 Minimum speeds\n\n**At the top** the string can only pull, not push. The loop is completed only if $T_{top} \\ge 0$:\n$$\\frac{mv_T^2}{r} \\ge mg \\Rightarrow \\boxed{v_{T,min} = \\sqrt{gr}}$$\nAt this speed $T_{top} = 0$ — gravity alone provides the centripetal force.\n\n**At the bottom**, energy conservation between top and bottom ($\\frac{1}{2}mv_B^2 = \\frac{1}{2}mv_T^2 + mg\\cdot 2r$) gives:\n$$v_{B,min} = \\sqrt{5gr}$$\nand the corresponding minimum bottom tension $T = 6mg$.\n\n**If the bob is on a light rod** (or inside a tube), it cannot fall away — $v_{T,min} = 0$; the rod can push.\n\n### 2.3 Worked numerical (NEB 2024)\n\n**Q (3m, 2024):** A stone is whirled in a vertical circle of radius 1 m. What is the minimum velocity it must have at the top of the circle to complete the loop? (g = 9.8 m/s²)\n$$v_{T,min} = \\sqrt{gr} = \\sqrt{9.8 \\times 1} = 3.13 \\text{ m/s}$$\n\n**Q (NEB-style):** For that stone, find the minimum speed at the bottom.\n$v_{B,min} = \\sqrt{5gr} = \\sqrt{5 \\times 9.8 \\times 1} = \\sqrt{49} = 7$ m/s.",
+    "## 3. Conceptual Relationships\n\n- **To Topic 24:** $F_c$ here is supplied by tension plus gravity's radial component — the general principle applied.\n- **To Conservation of energy (Topic 19):** speed differences between top and bottom come purely from the 2r height change.\n- **To real rides:** roller-coaster loops and vertical carousels obey the same $v_{top} \\ge \\sqrt{gr}$ condition (with normal force replacing tension).",
+    "## 4. Exam Orientation and Previous Year Questions (NEB)\n\n### 4.1 Verified PYQs from the solved-paper bank\n\n| Year | Unit | Topic | Question | Marks | Type |\n|---|---|---|---|---|---|\n| 2080/2024 | Mechanics | Circular motion | A stone is whirled in a vertical circle of radius 1 m. What is the minimum velocity it must have at the top of the circle to complete the loop? (g = 9.8 m/s²) | 3 | Numerical |\n\n### 4.2 Model answer\n\n**Q (3m, 2024):** At the top, for the loop to be completed the string must remain taut: $T + mg = mv^2/r$ with $T \\ge 0$. The limiting case $T = 0$ gives $mg = mv^2/r$, so $v_{min} = \\sqrt{gr} = \\sqrt{9.8 \\times 1} = 3.13$ m/s.\n\n### 4.3 Common examination mistakes\n\n1. Quoting $\\sqrt{5gr}$ when the question asks for the **top** speed (that is the bottom speed).\n2. Forgetting that $T_{top} = 0$ is the limiting condition, not $T = mg$.\n3. Missing the height difference $2r$ in the energy step.",
+    "```svg Vertical circle — tension largest at the bottom\n<svg viewBox=\"0 0 640 280\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"280\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><circle cx=\"320\" cy=\"140\" r=\"90\" fill=\"none\" stroke=\"#9ca3af\" stroke-width=\"1.5\"/><circle cx=\"320\" cy=\"50\" r=\"8\" fill=\"#1d4ed8\"/><circle cx=\"320\" cy=\"230\" r=\"8\" fill=\"#991b1b\"/><text x=\"390\" y=\"55\" fill=\"#1d4ed8\">top: T = mv&#178;/r &#8722; mg</text><text x=\"390\" y=\"240\" fill=\"#991b1b\">bottom: T = mv&#178;/r + mg</text><text x=\"320\" y=\"265\" fill=\"#6b7280\" font-size=\"12\">minimum top speed: &#8730;(gr)</text></g></svg>\n```",
+    "**Vertical circle — critical points classified**\n\n| Point | Tension/force | Condition |\n|---|---|---|\n| Top | Minimum | v >= sqrt(gr) |\n| Bottom | Maximum | T - mg = mv^2/r |\n| Side | Intermediate | Radial + tangential parts |",
+    "## Circular motion",
+    "Uniform circular motion keeps speed constant while direction changes, so there IS acceleration (centripetal, toward the centre) = v²/r, caused by a net inward force. Angular velocity ω = 2π/T, and linear speed v = rω. In a vertical circle the speed and tension vary with the angle; banking and friction supply the centripetal force for vehicles, and gravity does it for orbits.",
+    "## Diagrams",
+    "### Diagram: Circular motion (Wikimedia Commons)\n\n![Circular motion (Wikimedia Commons)](https://commons.wikimedia.org/wiki/Special:FilePath/Circular_motion.svg)",
+    "### Diagram: Motion in a vertical circle - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Motion in a vertical circle - figure 3 axes sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">independent quantity</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">dependent quantity</text>\n  <polyline points=\"80,220 180,190 280,120 380,90 460,60\" fill=\"none\" stroke=\"#2b6cb0\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">typical relation</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Motion in a vertical circle - figure 3</text>\n</svg>\n```",
+    "### Diagram: Motion in a vertical circle - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Motion in a vertical circle - figure 4 cause and effect\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">law</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">equation</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">result</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Motion in a vertical circle - figure 4</text>\n</svg>\n```",
+    "### Diagram: Motion in a vertical circle - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Motion in a vertical circle - figure 5 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">quantity</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">symbol</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">SI unit</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">force</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">F</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">newton</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">E</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">joule</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">power</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">P</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">watt</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Motion in a vertical circle - figure 5</text>\n</svg>\n```"
+  ],
+  "confusion": [
+    "**Top vs bottom minimum speeds:** top needs √(gr); bottom needs √(5gr) — five times the energy scale.",
+    "**String vs rod:** a string can only pull (v_top ≥ √gr); a rod can push (v_top ≥ 0)."
+  ],
+  "practice": [
+    "Why is tension greatest at the bottom of the swing?"
+  ],
+  "universalFacts": [
+    "Water stays in a bucket swung overhead for the same reason: at √(gr) the water presses on the bucket bottom, not the other way."
+  ],
+  "animation3D": "circular-motion",
+  "motionGraphics": "circular-motion",
+  "examples": [
+    "***NEB 2024*** — r = 1 m: v_top,min = √9.8 = 3.13 m/s."
+  ],
+  "practiceQuestions": [
+    "**Numerical (4m): A 0.2 kg bob completes a vertical loop of radius 0.5 m with the minimum possible top speed. Find v_top, v_bottom and the maximum tension.** — v_top = √(9.8×0.5) = 2.21 m/s; v_bottom = √5 × 2.21 = 4.95 m/s; T_max = mv_B²/r + mg = 0.2×49/0.5 + 1.96 = 19.6 + 1.96 = 21.6 N (= 6mg ✓ since 6×1.96 = 11.8... check: mv_B²/r = 0.2×(4.95²)/0.5 = 9.8 N; +mg = 1.96 → T = 11.76 N = 6mg ✓)."
+  ],
+  "formulas": [
+    "- T_top = mv_T²/r − mg; T_bottom = mv_B²/r + mg\n- v_T,min = √(gr); v_B,min = √(5gr)\n- Energy: ½mv_B² = ½mv_T² + 2mgr"
+  ],
+  "keyPoints": [
+    "$T_{top} = mv_T^2/r - mg$; $T_{bottom} = mv_B^2/r + mg$.",
+    "$v_{T,min} = \\sqrt{gr}$; $v_{B,min} = \\sqrt{5gr}$; $T_{bottom,max} = 6mg$ at the limit."
+  ],
+  "summary": "In a vertical circle gravity's radial pull changes with position, so tension varies: $T_{bottom} = mv_B^2/r + mg$ (maximum) and $T_{top} = mv_T^2/r - mg$ (minimum). A string can only pull, so the loop completes only if $T_{top} \\ge 0$, giving the minimum top speed $v_T = \\sqrt{gr}$ — for r = 1 m that is 3.13 m/s (NEB 2024). Energy conservation across the 2r height difference then fixes the minimum bottom speed $v_B = \\sqrt{5gr}$, where the bottom tension reaches $6mg$. A rod or a roller-coaster track can push, so its minimum top speed is zero.",
+  "specialNotes": [
+    "The factor √(5gr) for minimum bottom speed (string) is the single most tested result in NEB exams.",
+    "Always distinguish between string (T ≥ 0) and rod (T can be negative / pushing).",
+    "If the string goes slack, the body becomes a projectile — follow parabolic path.",
+    "T_bottom = 6mg only when v_bottom = √(5gr) — this is the minimum case.",
+    "NEB frequently asks: 'Find the minimum speed at the bottom to complete the vertical circle'."
+  ],
+  "importantStatements": [
+    "\"At the highest point, gravity itself acts as the centripetal force in the limiting case.\""
+  ],
+  "importantNotes": [
+    "Verified PYQ: minimum top velocity (2024, 3m)."
+  ],
+  "examShortTricks": [
+    "\"Top: √(gr). Bottom: √(5gr). Tension at bottom limit: 6mg.\""
+  ],
+  "examNotes": [
+    "The 2024 question is the direct one-liner √(gr) — but know the full tension analysis for 5m variants."
+  ],
+  "mcs": [
+    {
+      "question": "The minimum speed at the top of a vertical circle (string of length L) is:",
+      "options": [
+        "√(gL)",
+        "√(2gL)",
+        "√(5gL)",
+        "√(gL/2)"
+      ],
+      "answer": "A"
+    },
+    {
+      "question": "The minimum speed at the bottom to complete a vertical circle (string) is:",
+      "options": [
+        "√(2gr)",
+        "√(3gr)",
+        "√(4gr)",
+        "√(5gr)"
+      ],
+      "answer": "D"
+    },
+    {
+      "question": "A rigid rod of length L has a bob at its end. The minimum speed at the bottom to complete the circle is:",
+      "options": [
+        "√(2gL)",
+        "√(3gL)",
+        "√(4gL)",
+        "√(5gL)"
+      ],
+      "answer": "A"
+    },
+    {
+      "question": "At the minimum speed case (string), the tension at the bottom is:",
+      "options": [
+        "3mg",
+        "4mg",
+        "5mg",
+        "6mg"
+      ],
+      "answer": "D"
+    },
+    {
+      "question": "If the string goes slack at the top of a vertical circle, the bob will:",
+      "options": [
+        "Fall straight down",
+        "Move tangentially",
+        "Follow a parabolic path",
+        "Continue in a circle"
+      ],
+      "answer": "C"
+    }
+  ],
+  "importantConcepts": [
+    "**The taut-string condition:** the loop survives only if $T_{top} \\ge 0$, i.e. gravity alone can bend the path at the top."
+  ],
+  "importantTasks": [
+    "Derive v_top(min) = √(gr) from the force equation at the top.",
+    "Derive v_bottom(min) = √(5gr) using energy conservation.",
+    "Solve 5 problems finding tension at the top and bottom.",
+    "Compare string and rod cases — show different minimum speeds.",
+    "Solve 2 problems where the string goes slack before reaching the top."
+  ],
+  "simulation": {
+    "title": "Vertical Circle Simulator",
+    "description": "Simulate a bob on a string or rod rotating in a vertical plane. Watch how speed, tension, and energy change at every point. Toggle between string and rod modes to see the critical difference. Visualize the energy bar chart in real time.",
+    "parameters": [
+      {
+        "name": "m",
+        "label": "Mass (kg)",
+        "default": 0.5,
+        "min": 0.1,
+        "max": 5
+      },
+      {
+        "name": "r",
+        "label": "String/rod length (m)",
+        "default": 1,
+        "min": 0.2,
+        "max": 5
+      },
+      {
+        "name": "v_bottom",
+        "label": "Initial speed at bottom (m/s)",
+        "default": 8,
+        "min": 0,
+        "max": 20
+      },
+      {
+        "name": "mode",
+        "label": "Constraint type",
+        "default": "string",
+        "options": [
+          "string",
+          "rod"
+        ]
+      }
+    ],
+    "outputs": [
+      "v_top = √(v_bottom² − 4gr) — speed at the top",
+      "T_top = mv_top²/r − mg — tension at the top",
+      "T_bottom = mv_bottom²/r + mg — tension at the bottom",
+      "KE_bottom = ½mv_bottom², PE_bottom = 0",
+      "KE_top = ½mv_top², PE_top = mg·2r",
+      "Condition check: v_bottom ≥ √(5gr) for string, ≥ √(2gr) for rod"
+    ],
+    "visualElements": [
+      "Animated bob rotating in vertical circle",
+      "Tension vector arrow changing length at each position",
+      "Speed indicator with numerical value",
+      "Energy bar chart: KE, PE, Total (real-time updating)",
+      "Threshold indicator: shows minimum required v_bottom for completion",
+      "String slack indicator: turns red when T < 0 (string mode only)"
+    ]
+  },
+  "mindmap": {
+    "centralConcept": "Motion in a vertical circle",
+    "classification": "NEB high priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "In a vertical circle gravity's radial pull changes with position, so tension varies: $T_{bottom} = mv_B^2/r + mg$ (maximum) and $T_{top} = mv_T^2/r - mg$ (minimum). A string can only pull, so the loop completes only if $T_{top} \\ge 0$, giving the minimum top speed $v_T = \\sqrt{gr}$ — for r = 1 m that is 3.13 m/s (NEB 2024). Energy conservation across the 2r height difference then fixes the minimum bottom speed $v_B = \\sqrt{5gr}$, where the bottom tension reaches $6mg$. A rod or a roller-coaster track can push, so its minimum top speed is zero.",
+          "**The taut-string condition:** the loop survives only if $T_{top} \\ge 0$, i.e. gravity alone can bend the path at the top.",
+          "$T_{top} = mv_T^2/r - mg$; $T_{bottom} = mv_B^2/r + mg$.",
+          "$v_{T,min} = \\sqrt{gr}$; $v_{B,min} = \\sqrt{5gr}$; $T_{bottom,max} = 6mg$ at the limit."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — The Circle That Fights Gravity",
+          "2. Fundamental Concepts",
+          "3. Conceptual Relationships",
+          "4. Exam Orientation and Previous Year Questions (NEB)",
+          "\"At the highest point, gravity itself acts as the centripetal force in the limiting case.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- T_top = mv_T²/r − mg; T_bottom = mv_B²/r + mg\n- v_T,min = √(gr); v_B,min = √(5gr)\n- Energy: ½mv_B² = ½mv_T² + 2mgr",
+          "**Energy Conservation (No Non-Conservative Work):** Total mechanical energy ($K + U$) is conserved if only gravity and tension act (tension does zero work). $v^2 = u^2 - 2gh$ where $h = R(1 - \\cos\\theta)$ from the lowest point.",
+          "**String vs. Rod Constraint:**\n        - **String:** Can only pull (tension $T \\ge 0$). If $T \\to 0$, the string goes slack and the particle follows a parabolic projectile path until the string tightens again.\n        - **Rigid Rod:** Can push or pull ($T$ can be negative/compressive). The particle completes the circle even if speed at top is zero (but $v_{top} \\ge 0$ is required).",
+          "**Critical Speeds (String):** $v_{top} \\ge \\sqrt{gR}$ (taut string at top); $v_{bottom} \\ge \\sqrt{5gR}$ (minimum to complete circle). At the horizontal point ($\\theta=90^\\circ$), minimum speed is $\\sqrt{2gR}$ for the string to remain taut."
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***NEB 2024*** — r = 1 m: v_top,min = √9.8 = 3.13 m/s."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**Top vs bottom minimum speeds:** top needs √(gr); bottom needs √(5gr) — five times the energy scale.",
+          "**String vs rod:** a string can only pull (v_top ≥ √gr); a rod can push (v_top ≥ 0)."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"Top: √(gr). Bottom: √(5gr). Tension at bottom limit: 6mg.\"",
+          "The 2024 question is the direct one-liner √(gr) — but know the full tension analysis for 5m variants."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks)",
+          "**Numerical (4m): A 0.2 kg bob completes a vertical loop of radius 0.5 m with the minimum possible top speed. Find v_top, v_bottom and the maximum tension.** — v_top = √(9.8×0.5) = 2.21 m/s; v_bottom = √5 × 2.21 = 4.95 m/s; T_max = mv_B²/r + mg = 0.2×49/0.5 + 1.96 = 19.6 + 1.96 = 21.6 N (= 6mg ✓ since 6×1.96 = 11.8... check: mv_B²/r = 0.2×(4.95²)/0.5 = 9.8 N; +mg = 1.96 → T = 11.76 N = 6mg ✓)."
+        ]
+      }
+    ]
+  },
+  "duplicateType": 2,
+  "tabGroup": "vertical-circle",
+  "specificConditions": [
+    "**Energy Conservation (No Non-Conservative Work):** Total mechanical energy ($K + U$) is conserved if only gravity and tension act (tension does zero work). $v^2 = u^2 - 2gh$ where $h = R(1 - \\cos\\theta)$ from the lowest point.",
+    "**String vs. Rod Constraint:**\n        - **String:** Can only pull (tension $T \\ge 0$). If $T \\to 0$, the string goes slack and the particle follows a parabolic projectile path until the string tightens again.\n        - **Rigid Rod:** Can push or pull ($T$ can be negative/compressive). The particle completes the circle even if speed at top is zero (but $v_{top} \\ge 0$ is required).",
+    "**Critical Speeds (String):** $v_{top} \\ge \\sqrt{gR}$ (taut string at top); $v_{bottom} \\ge \\sqrt{5gR}$ (minimum to complete circle). At the horizontal point ($\\theta=90^\\circ$), minimum speed is $\\sqrt{2gR}$ for the string to remain taut."
+  ],
+  "visualType": "vertical-circle",
+  "source": "skeleton-v2",
+  "enrichedContent": {
+    "notes": [
+      "## 1. Topic Introduction — The Circle That Fights Gravity\n\nWhirl a bucket of water overhead and nothing spills — provided you spin fast enough. Motion in a vertical circle differs from every previous case because gravity's pull along the radius changes constantly: strongest at the bottom, weakest at the top. The minimum speeds at those two points decide whether the loop is completed.",
+      "## 2. Fundamental Concepts\n\n### 2.1 The changing tension\n\nA bob of mass $m$ on a string of length $r$ moves in a vertical circle with speed $v$. Tension must supply centripetal force together with (or against) gravity's radial component:\n\n- **At the lowest point:** tension and gravity oppose radially: $T_{bottom} - mg = \\dfrac{mv_B^2}{r} \\Rightarrow T_{bottom} = \\dfrac{mv_B^2}{r} + mg$ — **maximum tension**.\n- **At the highest point:** gravity and tension both point inward: $T_{top} + mg = \\dfrac{mv_T^2}{r} \\Rightarrow T_{top} = \\dfrac{mv_T^2}{r} - mg$ — **minimum tension**.\n\n### 2.2 Minimum speeds\n\n**At the top** the string can only pull, not push. The loop is completed only if $T_{top} \\ge 0$:\n$$\\frac{mv_T^2}{r} \\ge mg \\Rightarrow \\boxed{v_{T,min} = \\sqrt{gr}}$$\nAt this speed $T_{top} = 0$ — gravity alone provides the centripetal force.\n\n**At the bottom**, energy conservation between top and bottom ($\\frac{1}{2}mv_B^2 = \\frac{1}{2}mv_T^2 + mg\\cdot 2r$) gives:\n$$v_{B,min} = \\sqrt{5gr}$$\nand the corresponding minimum bottom tension $T = 6mg$.\n\n**If the bob is on a light rod** (or inside a tube), it cannot fall away — $v_{T,min} = 0$; the rod can push.\n\n### 2.3 Worked numerical (NEB 2024)\n\n**Q (3m, 2024):** A stone is whirled in a vertical circle of radius 1 m. What is the minimum velocity it must have at the top of the circle to complete the loop? (g = 9.8 m/s²)\n$$v_{T,min} = \\sqrt{gr} = \\sqrt{9.8 \\times 1} = 3.13 \\text{ m/s}$$\n\n**Q (NEB-style):** For that stone, find the minimum speed at the bottom.\n$v_{B,min} = \\sqrt{5gr} = \\sqrt{5 \\times 9.8 \\times 1} = \\sqrt{49} = 7$ m/s.",
+      "## 3. Conceptual Relationships\n\n- **To Topic 24:** $F_c$ here is supplied by tension plus gravity's radial component — the general principle applied.\n- **To Conservation of energy (Topic 19):** speed differences between top and bottom come purely from the 2r height change.\n- **To real rides:** roller-coaster loops and vertical carousels obey the same $v_{top} \\ge \\sqrt{gr}$ condition (with normal force replacing tension).",
+      "## 4. Exam Orientation and Previous Year Questions (NEB)\n\n### 4.1 Verified PYQs from the solved-paper bank\n\n| Year | Unit | Topic | Question | Marks | Type |\n|---|---|---|---|---|---|\n| 2080/2024 | Mechanics | Circular motion | A stone is whirled in a vertical circle of radius 1 m. What is the minimum velocity it must have at the top of the circle to complete the loop? (g = 9.8 m/s²) | 3 | Numerical |\n\n### 4.2 Model answer\n\n**Q (3m, 2024):** At the top, for the loop to be completed the string must remain taut: $T + mg = mv^2/r$ with $T \\ge 0$. The limiting case $T = 0$ gives $mg = mv^2/r$, so $v_{min} = \\sqrt{gr} = \\sqrt{9.8 \\times 1} = 3.13$ m/s.\n\n### 4.3 Common examination mistakes\n\n1. Quoting $\\sqrt{5gr}$ when the question asks for the **top** speed (that is the bottom speed).\n2. Forgetting that $T_{top} = 0$ is the limiting condition, not $T = mg$.\n3. Missing the height difference $2r$ in the energy step.",
+      "```svg Vertical circle — tension largest at the bottom\n<svg viewBox=\"0 0 640 280\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"280\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><circle cx=\"320\" cy=\"140\" r=\"90\" fill=\"none\" stroke=\"#9ca3af\" stroke-width=\"1.5\"/><circle cx=\"320\" cy=\"50\" r=\"8\" fill=\"#1d4ed8\"/><circle cx=\"320\" cy=\"230\" r=\"8\" fill=\"#991b1b\"/><text x=\"390\" y=\"55\" fill=\"#1d4ed8\">top: T = mv&#178;/r &#8722; mg</text><text x=\"390\" y=\"240\" fill=\"#991b1b\">bottom: T = mv&#178;/r + mg</text><text x=\"320\" y=\"265\" fill=\"#6b7280\" font-size=\"12\">minimum top speed: &#8730;(gr)</text></g></svg>\n```",
+      "**Vertical circle — critical points classified**\n\n| Point | Tension/force | Condition |\n|---|---|---|\n| Top | Minimum | v >= sqrt(gr) |\n| Bottom | Maximum | T - mg = mv^2/r |\n| Side | Intermediate | Radial + tangential parts |"
+    ],
+    "confusion": [
+      "**Top vs bottom minimum speeds:** top needs √(gr); bottom needs √(5gr) — five times the energy scale.",
+      "**String vs rod:** a string can only pull (v_top ≥ √gr); a rod can push (v_top ≥ 0)."
+    ],
+    "keyPoints": [
+      "$T_{top} = mv_T^2/r - mg$; $T_{bottom} = mv_B^2/r + mg$.",
+      "$v_{T,min} = \\sqrt{gr}$; $v_{B,min} = \\sqrt{5gr}$; $T_{bottom,max} = 6mg$ at the limit."
+    ],
+    "importantConcepts": [
+      "**The taut-string condition:** the loop survives only if $T_{top} \\ge 0$, i.e. gravity alone can bend the path at the top."
+    ],
+    "examples": [
+      "***NEB 2024*** — r = 1 m: v_top,min = √9.8 = 3.13 m/s."
+    ],
+    "universalFacts": [
+      "Water stays in a bucket swung overhead for the same reason: at √(gr) the water presses on the bucket bottom, not the other way."
+    ],
+    "importantStatements": [
+      "\"At the highest point, gravity itself acts as the centripetal force in the limiting case.\""
+    ],
+    "importantNotes": [
+      "Verified PYQ: minimum top velocity (2024, 3m)."
+    ],
+    "examShortTricks": [
+      "\"Top: √(gr). Bottom: √(5gr). Tension at bottom limit: 6mg.\""
+    ],
+    "examNotes": [
+      "The 2024 question is the direct one-liner √(gr) — but know the full tension analysis for 5m variants."
+    ],
+    "formulas": [
+      "- T_top = mv_T²/r − mg; T_bottom = mv_B²/r + mg\n- v_T,min = √(gr); v_B,min = √(5gr)\n- Energy: ½mv_B² = ½mv_T² + 2mgr"
+    ],
+    "practice": [
+      "Why is tension greatest at the bottom of the swing?"
+    ],
+    "practiceQuestions": [
+      "**Numerical (4m): A 0.2 kg bob completes a vertical loop of radius 0.5 m with the minimum possible top speed. Find v_top, v_bottom and the maximum tension.** — v_top = √(9.8×0.5) = 2.21 m/s; v_bottom = √5 × 2.21 = 4.95 m/s; T_max = mv_B²/r + mg = 0.2×49/0.5 + 1.96 = 19.6 + 1.96 = 21.6 N (= 6mg ✓ since 6×1.96 = 11.8... check: mv_B²/r = 0.2×(4.95²)/0.5 = 9.8 N; +mg = 1.96 → T = 11.76 N = 6mg ✓)."
+    ]
+  },
+  "mcqs": [
+    {
+      "question": "The minimum speed at the top of a vertical circle (string) is:",
+      "options": [
+        "√(2gr)",
+        "√(gr)",
+        "√(5gr)",
+        "2√(gr)"
+      ],
+      "answer": "B",
+      "explanation": "T = 0 limit: mg = mv²/r."
+    },
+    {
+      "question": "The minimum speed at the bottom of a vertical circle is:",
+      "options": [
+        "√(gr)",
+        "√(2gr)",
+        "√(5gr)",
+        "√(3gr)"
+      ],
+      "answer": "C",
+      "explanation": "Energy across 2r height gives √(5gr)."
+    },
+    {
+      "question": "NEB 2024: r = 1 m, g = 9.8 — minimum top speed:",
+      "options": [
+        "3.13 m/s",
+        "4.43 m/s",
+        "7.0 m/s",
+        "9.8 m/s"
+      ],
+      "answer": "A",
+      "explanation": "√9.8 = 3.13 m/s."
+    },
+    {
+      "question": "At the lowest point the tension is:",
+      "options": [
+        "Minimum",
+        "Maximum",
+        "Zero",
+        "Equal to mg"
+      ],
+      "answer": "B",
+      "explanation": "T = mv²/r + mg — both terms add."
+    },
+    {
+      "question": "At the limiting top speed the tension is:",
+      "options": [
+        "mg",
+        "6mg",
+        "Zero",
+        "mv²/r"
+      ],
+      "answer": "C",
+      "explanation": "T = 0 defines the limit."
+    },
+    {
+      "question": "With a rigid rod instead of a string, the minimum top speed is:",
+      "options": [
+        "√(gr)",
+        "√(5gr)",
+        "Zero",
+        "√(2gr)"
+      ],
+      "answer": "C",
+      "explanation": "The rod can push; no falling-away condition."
+    },
+    {
+      "question": "For the minimum loop, the maximum (bottom) tension equals:",
+      "options": [
+        "mg",
+        "2mg",
+        "5mg",
+        "6mg"
+      ],
+      "answer": "D",
+      "explanation": "T = mv_B²/r + mg = 5mg + mg = 6mg."
+    },
+    {
+      "question": "Water stays in an overhead-swung bucket because:",
+      "options": [
+        "Air pressure holds it",
+        "At the top the bucket bottom pushes it inward",
+        "Gravity is absent",
+        "Centrifugal force pushes it up"
+      ],
+      "answer": "B",
+      "explanation": "The bucket supplies the inward normal force above √(gr)."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Analyse motion in a vertical circle and banked tracks.",
+      "steps": [
+        "Vertical circle: tension max at bottom (T = mv²/r + mg), min at top (T = mv²/r − mg)",
+        "Minimum top speed for string contact: √(gr)",
+        "Banked track (frictionless): tanθ = v²/rg",
+        "With friction: v²max/rg = (μ + tanθ)/(1 − μ tanθ)"
+      ],
+      "answer": "Vertical-circle tensions differ top/bottom; banking supplies the centripetal component via the normal reaction."
+    }
+  ],
+  "numericals": [
+    "Problem: A bucket of water is whirled in a vertical circle of radius 1 m. Find the minimum speed at the top to keep water in (g = 10).",
+    "Problem: A road bends at 20° for 20 m/s. Find the banking angle's requirement or verify (g = 10)."
+  ],
+  "diagrams": [
+    {
+      "title": "Motion in a vertical circle — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Motion in a vertical circle Circular Motion diagram",
+      "schematic": true,
+      "nodes": [
+        "Conical pendulum",
+        "Motion in a vertical circle",
+        "1. Topic Introduction — The Circle That Fights Gravity",
+        "2. Fundamental Concepts",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Motion in a vertical circle — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Motion in a vertical circle labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "$T_{top} = mv_T^2/r - mg$; $T_{bottom} = mv_B^2/r + mg$.",
+        "$v_{T,min} = \\sqrt{gr}$; $v_{B,min} = \\sqrt{5gr}$; $T_{bottom,max} = 6mg$ at the limit.",
+        "- T_top = mv_T²/r − mg; T_bottom = mv_B²/r + mg\n- v_T,min = √(gr); v_B,min = √(5gr)\n- Energy: ½mv_B² = ½mv_T² + 2mgr"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "circular-motion",
+    "syllabusIndex": 36,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Relation between angular and linear velocity and acceleration",
+      "Centripetal acceleration and centripetal force",
+      "Conical pendulum"
+    ],
+    "leadsTo": [
+      "Applications of banking"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Circular Motion",
+    "nebPriorityScore": 75,
+    "nebPriorityTier": "high",
+    "nebPriorityRank": 36,
+    "nebQuestionNumbers": "Group B SAQ (5 marks)",
+    "askingPattern": "Group B SAQ (5 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Circular Motion), \"Motion in a vertical circle\" is a quantitative concept topic. It builds on: Centripetal acceleration and centripetal force; Conical pendulum. It prepares the learner for: Applications of banking. NEB asks it through Group B SAQ (5 marks).",
+    "coreConcept": "The taut-string condition: the loop survives only if $T_{top} \\ge 0$, i.e. gravity alone can bend the path at the top.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Centripetal acceleration and centripetal force and Conical pendulum before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "The taut-string condition: the loop survives only if $T_{top} \\ge 0$, i.e. gravity alone can bend the path at the top."
+      },
+      {
+        "stage": "Key principles",
+        "content": "$T_{top} = mv_T^2/r - mg$; $T_{bottom} = mv_B^2/r + mg$. · $v_{T,min} = \\sqrt{gr}$; $v_{B,min} = \\sqrt{5gr}$; $T_{bottom,max} = 6mg$ at the limit. · The taut-string condition: the loop survives only if $T_{top} \\ge 0$, i.e. gravity alone can bend the path at the top."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- T_top = mv_T²/r − mg; T_bottom = mv_B²/r + mg\n- v_T,min = √(gr); v_B,min = √(5gr)\n- Energy: ½mv_B² = ½mv_T² + 2mgr · Energy Conservation (No Non-Conservative Work): Total mechanical energy ($K + U$) is conserved if only gravity and tension act (tension does zero work). $v^2 = u^2 - 2gh$ where $h = R(1 - \\cos\\theta)$ from the lowest point. · String vs. Rod Constraint:\n        - String: Can only pull (tension $T \\ge 0$). If $T \\to 0$, the string goes slack and the particle follows a parabolic projectile path until the string tightens again.\n        - Rigid Rod: Can push or pull ($T$ can be negative/compressive). The particle completes the circle even if speed at top is zero (but $v_{top} \\ge 0$ is required). · Critical Speeds (String): $v_{top} \\ge \\sqrt{gR}$ (taut string at top); $v_{bottom} \\ge \\sqrt{5gR}$ (minimum to complete circle). At the horizontal point ($\\theta=90^\\circ$), minimum speed is $\\sqrt{2gR}$ for the string to remain taut."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — The Circle That Fights Gravity → 2. Fundamental Concepts → 3. Conceptual Relationships → 4. Exam Orientation and Previous Year Questions (NEB)"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Energy Conservation (No Non-Conservative Work): Total mechanical energy ($K + U$) is conserved if only gravity and tension act (tension does zero work). $v^2 = u^2 - 2gh$ where $h = R(1 - \\cos\\theta)$ from the lowest point. · String vs. Rod Constraint:\n        - String: Can only pull (tension $T \\ge 0$). If $T \\to 0$, the string goes slack and the particle follows a parabolic projectile path until the string tightens again.\n        - Rigid Rod: Can push or pull ($T$ can be negative/compressive). The particle completes the circle even if speed at top is zero (but $v_{top} \\ge 0$ is required). · Critical Speeds (String): $v_{top} \\ge \\sqrt{gR}$ (taut string at top); $v_{bottom} \\ge \\sqrt{5gR}$ (minimum to complete circle). At the horizontal point ($\\theta=90^\\circ$), minimum speed is $\\sqrt{2gR}$ for the string to remain taut."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "NEB 2024 — r = 1 m: v_top,min = √9.8 = 3.13 m/s. · Why is tension greatest at the bottom of the swing?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "The 2024 question is the direct one-liner √(gr) — but know the full tension analysis for 5m variants. · \"Top: √(gr). Bottom: √(5gr). Tension at bottom limit: 6mg.\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Conical pendulum",
+      "Read the core definition: The taut-string condition: the loop survives only if $T_{top} \\ge 0$, i.e. gravity alone can bend the path at the top.",
+      "Study 1. Topic Introduction — The Circle That Fights Gravity",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Conceptual Relationships",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — The Circle That Fights Gravity",
+        "2. Fundamental Concepts",
+        "3. Conceptual Relationships",
+        "4. Exam Orientation and Previous Year Questions (NEB)"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "*…",
+        "**…",
+        "**C…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "*…",
+        "**…"
+      ],
+      "applications": [
+        "…",
+        "W…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "A…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "In a vertical circle gravity's radial pull changes with position, so tension varies: $T_{bottom} = mv_B^2/r + mg$ (maximum) and $T_{top} = mv_T^2/r - mg$ (minimum). A string can only pull, so the loop completes only if $T_{top} \\ge 0$, giving the minimum top speed $v_T = \\sqrt{gr}$ — for r = 1 m that is 3.13 m/s (NEB 2024). Energy conservation across the 2r height difference then fixes the minimum bottom speed $v_B = \\sqrt{5gr}$, where the bottom tension reaches $6mg$. A rod or a roller-coaster track can push, so its minimum top speed is zero."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**Numerical (4m): A 0.2 kg bob completes a vertical loop of radius 0.5 m with the minimum possible top speed. Find v_top, v_bottom and the maximum tension.** — v_top = √(9.8×0.5) = 2.21 m/s; v_bottom = √5 × 2.21 = 4.95 m/s; T_max = mv_B²/r + mg = 0.2×49/0.5 + 1.96 = 19.6 + 1.96 = 21.6 N (= 6mg ✓ since 6×1.96 = 11.8... check: mv_B²/r = 0.2×(4.95²)/0.5 = 9.8 N; +mg = 1.96 → T = 11.76 N = 6mg ✓).",
+      "***NEB 2024*** — r = 1 m: v_top,min = √9.8 = 3.13 m/s.",
+      "Explain: $T_{top} = mv_T^2/r - mg$; $T_{bottom} = mv_B^2/r + mg$.",
+      "Explain: $v_{T,min} = \\sqrt{gr}$; $v_{B,min} = \\sqrt{5gr}$; $T_{bottom,max} = 6mg$ at the limit."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Motion in a vertical circle\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Motion in a vertical circle — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "$T_{top} = mv_T^2/r - mg$; $T_{bottom} = mv_B^2/r + mg$.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "$v_{T,min} = \\sqrt{gr}$; $v_{B,min} = \\sqrt{5gr}$; $T_{bottom,max} = 6mg$ at the limit.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- T_top = mv_T²/r − mg; T_bottom = mv_B²/r + mg\n- v_T,min = √(gr); v_B,min = √(5gr)\n- Energy: ½mv_B² = ½mv_T² + 2mgr",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "The taut-string condition: the loop survives only if $T_{top} \\ge 0$, i.e. gravity alone can bend the path at the top.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Top vs bottom minimum speeds",
+          "top needs √(gr); bottom needs √(5gr) — five times the energy scale."
+        ],
+        [
+          "String vs rod",
+          "a string can only pull (v_top ≥ √gr); a rod can push (v_top ≥ 0)."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- T_top = mv_T²/r − mg; T_bottom = mv_B²/r + mg\n- v_T,min = √(gr); v_B,min = √(5gr)\n- Energy: ½mv_B² = ½mv_T² + 2mgr",
+          "State symbols and conditions"
+        ],
+        [
+          "Condition / bound",
+          "Energy Conservation (No Non-Conservative Work): Total mechanical energy ($K + U$) is conserved if only gravity and tension act (tension does zero work). $v^2 = u^2 - 2gh$ where $h = R(1 - \\cos\\theta)$ from the lowest poi…",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "String vs. Rod Constraint:\n        - String: Can only pull (tension $T \\ge 0$). If $T \\to 0$, the string goes slack and the particle follows a parabolic projectile path until the string tightens again.\n        - Rigid Ro…",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Critical Speeds (String): $v_{top} \\ge \\sqrt{gR}$ (taut string at top); $v_{bottom} \\ge \\sqrt{5gR}$ (minimum to complete circle). At the horizontal point ($\\theta=90^\\circ$), minimum speed is $\\sqrt{2gR}$ for the string…",
+          "Check before applying"
+        ],
+        [
+          "Exam shortcut",
+          "\"Top: √(gr). Bottom: √(5gr). Tension at bottom limit: 6mg.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The minimum speed at the top of a vertical circle (string of length L) is:",
+          "A"
+        ],
+        [
+          "Q2",
+          "The minimum speed at the bottom to complete a vertical circle (string) is:",
+          "D"
+        ],
+        [
+          "Q3",
+          "A rigid rod of length L has a bob at its end. The minimum speed at the bottom to complete the circle is:",
+          "A"
+        ],
+        [
+          "Q4",
+          "At the minimum speed case (string), the tension at the bottom is:",
+          "D"
+        ],
+        [
+          "Q5",
+          "If the string goes slack at the top of a vertical circle, the bob will:",
+          "C"
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Velocity–time relation",
+      "type": "line-graph",
+      "xAxis": "Time (s)",
+      "yAxis": "Velocity (m/s)",
+      "relation": "Slope gives acceleration; area under curve gives displacement",
+      "shapeDescription": "Straight line for uniform acceleration; curved for non-uniform acceleration",
+      "examUse": "Read slope and area in 5-mark SAQ / 8-mark LAQ",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Motion in a vertical circle — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Motion in a vertical circle Circular Motion diagram",
+      "schematic": true,
+      "nodes": [
+        "Conical pendulum",
+        "Motion in a vertical circle",
+        "1. Topic Introduction — The Circle That Fights Gravity",
+        "2. Fundamental Concepts",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Motion in a vertical circle — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Motion in a vertical circle labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "$T_{top} = mv_T^2/r - mg$; $T_{bottom} = mv_B^2/r + mg$.",
+        "$v_{T,min} = \\sqrt{gr}$; $v_{B,min} = \\sqrt{5gr}$; $T_{bottom,max} = 6mg$ at the limit.",
+        "- T_top = mv_T²/r − mg; T_bottom = mv_B²/r + mg\n- v_T,min = √(gr); v_B,min = √(5gr)\n- Energy: ½mv_B² = ½mv_T² + 2mgr"
+      ],
+      "source": "hd-enrichment"
+    }
+  ]
+}

@@ -1,0 +1,576 @@
+{
+  "title": "General principles of extraction of metals: concentration…",
+  "unitSlug": "chemistry-of-metals",
+  "topicSlug": "general-principles-of-extraction-of-metals-concentration-calcination-and-roasting-smelting-carbo",
+  "topicTitle": "General principles of extraction of metals: concentration, calcination and roasting, smelting, carbon reduction, thermite and electrochemical reduction",
+  "relevance": 100,
+  "source": "generated",
+  "generatedAt": "2026-09-10T13:48:26.104Z",
+  "notes": [
+    "## 1. Topic Introduction — From Rock to Metal\n\nThis topic is the engine room of the unit: how a concentrated ore becomes a metal. Four verbs carry it — **calcination** (heat the carbonate), **roasting** (heat the sulphide in air), **smelting with carbon reduction** (coke does the chemistry), and **electrochemical reduction** (electrons do what coke cannot). NEB 2024 asked three of these directly; the thermite reaction and Hall–Héroult complete the picture.",
+    "## 2. Fundamental Concepts\n\n### 2.1 Concentration (dressing) of the ore\n\n- **Gravity/washing** — lighter gangue washes away (oxide ores, gold).\n- **Magnetic separation** — magnetite (Fe₃O₄) pulled from silica by a magnet belt.\n- **Froth flotation** — for sulphides: powdered ore + water + pine oil + air; sulphide particles are wetted by oil and ride the froth, silicate gangue is wetted by water and sinks. (Verified PYQ NEB 2024.)\n\n### 2.2 Calcination vs roasting\n\n| Basis | Calcination | Roasting |\n|---|---|---|\n| Ore type | carbonates, hydrated oxides | sulphides |\n| Air | absent/limited | in excess air |\n| Chemistry | thermal decomposition | oxidation to oxide + SO₂ |\n| Example | ZnCO₃ → ZnO + CO₂; Al₂O₃·2H₂O → Al₂O₃ | 2ZnS + 3O₂ → 2ZnO + 2SO₂ |\n| Purpose | porous oxide, drive off H₂O/CO₂ | oxide form + volatile As/Sb removal |\n\n### 2.3 Reduction of the oxide\n\n- **Carbon reduction (smelting):** coke at 1000–1500 °C — ZnO + C → Zn + CO; Fe₂O₃ + 3CO → 2Fe + 3CO₂ (CO made in situ: C + O₂ → CO₂, CO₂ + C → 2CO).\n- **Thermite:** Al reduces less active oxides, 2Al + Fe₂O₃ → Al₂O₃ + 2Fe (ΔH ≈ −850 kJ) — molten iron for track welding; also the proof that Al is a stronger oxygen-lover than Fe.\n- **Electrochemical reduction:** for Na, K, Mg, Ca, Al — molten salt electrolysis (Downs cell, Hall–Héroult). Aluminium cannot be won by carbon reduction (NEB 2022): needs ~2000 °C, forms Al₄C₃ — so Al₂O₃ is dissolved in molten cryolite Na₃AlF₆ (~950 °C) and electrolysed: cathode 2Al³⁺ + 6e⁻ → 2Al, anode 3O²⁻ → 1½O₂ + 6e⁻ (carbon anodes burn away).",
+    "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Example |\n|---|---|---|\n| **Calcination** | Heating the ore without/with little air to decompose carbonates | CaCO₃ → CaO + CO₂ |\n| **Roasting** | Heating the sulphide ore in excess air below the melting point | 2PbS + 3O₂ → 2PbO + 2SO₂ |\n| **Smelting** | Melting the roasted ore with flux and reductant to yield metal + slag | blast furnace |\n| **Thermite process** | Reduction of metal oxides by aluminium powder | Fe₂O₃ + 2Al |\n| **Froth flotation** | Concentration of sulphide ores by oil-wetted air bubbles | ZnS, PbS, CuFeS₂ |",
+    "## 4. Detailed Explanation\n\n### 4.1 Froth flotation — surface chemistry doing the sorting\n\n- Sulphide surfaces are hydrophobic once pine oil adsorbs; blown air attaches bubbles to the sulphide grains and floats them as a mineralised froth, while water-wetted silica sinks. Collectors (xanthates) and depressants fine-tune which sulphide floats — one plant can separate ZnS from PbS from FeS₂.\n\n### 4.2 Why roast below the melting point\n\n- Roasting must leave the charge porous and solid so the furnace gas (O₂) reaches every grain; melting would glaze the charge and trap unroasted cores. \"Roasting in excess air below the melting point\" is the definitional phrase NEB wants.\n\n### 4.3 The thermite temperature\n\n- The reaction Al + Fe₂O₃ releases ~850 kJ per mole of Fe₂O₃ with no external heat once started — the iron produced is white-hot molten (mp 1538 °C exceeded), which is why field railway welders pour it straight into the joint mould.\n\n### 4.4 Hall–Héroult in numbers\n\n- Electrolyte: Al₂O₃ ~2–5 % in molten cryolite + CaF₂, ~950–980 °C; steel cell with carbon lining = cathode; consumable carbon anodes; cell voltage ~4–5 V, current ~100–400 kA. Oxygen formed oxidises the anode (CO₂), so anodes are replaced continuously.",
+    "## 5. Comparison Tables\n\n**Reduction methods by metal**\n\n| Metal | Oxide | Reductant | Why |\n|---|---|---|---|\n| Fe, Zn, Pb, Cu | Fe₂O₃, ZnO, PbO | C / CO | oxide reducible at furnace T |\n| Cr, Mn | Cr₂O₃, MnO₂ | Al (thermite) | C gives carbides; Al stronger |\n| Na, Mg, Ca | NaCl, MgCl₂, CaCl₂ | electrolysis | ΔG too negative for C |\n| Al | Al₂O₃ | electrolysis (cryolite) | 2000 °C + Al₄C₃ problem |",
+    "## 6. Common Confusions\n\n**Calcination is not \"heating in air\":** the defining difference from roasting is the **absence of excess air** — calcination decomposes, roasting oxidises.",
+    "**Thermite does not extract aluminium:** it *consumes* aluminium to make iron; aluminium itself must be electrolysed first. The exam question \"why is Al not extracted by carbon reduction\" is answered with temperature + carbide, not with thermite.",
+    "**Smelting vs roasting:** roasting is a solid-gas oxidation below melting point; smelting melts the charge and separates metal from slag.",
+    "## 7. Exam Application\n\n**Verified PYQ NEB 2024 (2m): Distinguish between calcination and roasting with one example of each.** — **Calcination** is heating the ore in the absence or limited supply of air below its melting point, used for carbonate and hydrated ores: zinc carbonate decomposes to the oxide, ZnCO₃ → ZnO + CO₂↑, and hydrated alumina loses water. **Roasting** is heating the sulphide ore in **excess air** below its melting point, oxidising the sulphide to the oxide and driving off sulphur dioxide: 2ZnS + 3O₂ → 2ZnO + 2SO₂↑. Both leave the oxide needed for reduction, but calcination is decomposition without air and roasting is oxidation with air.",
+    "**Verified PYQ NEB 2024 (2m): What is froth flotation? For which ores is it used?** — **Froth flotation** is a concentration process for finely powdered **sulphide** ores: the ore is agitated with water, pine oil and a collector; air is blown through, and sulphide particles, preferentially wetted by the oil, attach to the air bubbles and rise as a mineralised froth that is skimmed off, while the siliceous gangue, wetted by water, sinks to the bottom. It is used for zinc blende (ZnS), galena (PbS) and copper pyrites (CuFeS₂).",
+    "**Verified PYQ NEB 2024 (3m): Describe the Hall-Heroult process for the extraction of aluminium.** — Purified bauxite (Al₂O₃) is dissolved at ~2–5 % in **molten cryolite** (Na₃AlF₆) with some CaF₂, which lowers the working temperature to about 950–980 °C (pure Al₂O₃ would melt at 2050 °C). The electrolytic cell is a steel tank lined with carbon that serves as the **cathode**; thick carbon blocks dipped into the melt are the **anodes**. On passing a large direct current, aluminium is deposited at the cathode: Al³⁺ + 3e⁻ → Al (tapped from the bottom), and at the anode oxygen is liberated which burns the carbon away: 2O²⁻ − 4e⁻ → O₂, C + O₂ → CO₂ — hence the anodes are continuously replaced. Overall: 2Al₂O₃ → 4Al + 3O₂.",
+    "**Verified PYQ NEB 2022 (2m): Explain why aluminium cannot be extracted by carbon reduction of its oxide but is obtained by the electrolysis of a solution of alumina in molten cryolite.** — Aluminium has a very large affinity for oxygen: Al₂O₃ has an extremely negative free energy of formation, so carbon reduction would require a temperature of about 2000 °C, and at such temperatures the aluminium produced reacts with the coke forming aluminium carbide (Al₄C₃) — the yield is poor and the process impractical. Instead, Al₂O₃ is dissolved in molten cryolite (Na₃AlF₆), which lowers the melting point to ~950 °C and increases conductivity, and the melt is electrolysed: Al³⁺ is discharged at the carbon-lined cathode as molten metal, so the electrical work does what carbon cannot.",
+    "```svg Thermodynamic rationale — Ellingham-style reasoning for Al vs Na extraction\n<svg viewBox=\"0 0 640 260\" font-family=\"Segoe UI\" font-size=\"14\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" fill=\"#ffffff\"/><g font-size=\"14\" fill=\"#111827\"><text x=\"60\" y=\"70\">Al&#8322;O&#8323;: &#916;G formation very negative &#8594; very stable</text><text x=\"60\" y=\"100\">C cannot reduce Al&#8322;O&#8323; economically (needs &gt;2000&#176;C)</text><text x=\"60\" y=\"130\">&#8594; electrolytic reduction (Hall-H&#233;roult) instead</text></g><text x=\"320\" y=\"200\" text-anchor=\"middle\" fill=\"#6b7280\" font-size=\"13\">Na similarly: electrolysis of molten NaCl (Downs cell), not carbon reduction</text></svg>\n```",
+    "## Chemistry of metals",
+    "Metals tend to lose electrons forming cations; reactivity decreases down the electrochemical series (K > Na > Ca > Mg > Al > Zn > Fe > Pb > H > Cu > Ag > Au). Displacement reactions follow that order. Metal oxides are generally basic (Na2O + H2O → 2NaOH); amphoteric ones (Al2O3, ZnO) react with acid and base. Extraction (metallurgy) reduces ores: roasting, calcination and reduction by carbon or electrolysis.",
+    "### Diagram: General principles of extraction of metals concentration - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"General principles of extraction of metals concentration - figure 2 reaction scheme\">\n<rect x=\"70\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reactant</text>\n  <rect x=\"250\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">conditions</text>\n  <rect x=\"430\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">product</text>\n  <polyline points=\"210,120 230,120 230,120 244,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,120 236,115 236,125\" fill=\"#4a5568\"/>\n  <polyline points=\"390,120 410,120 410,120 424,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,120 416,115 416,125\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">General principles of extraction of metals concentration - figure 2</text>\n</svg>\n```",
+    "### Diagram: General principles of extraction of metals concentration - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"General principles of extraction of metals concentration - figure 3 comparison table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observation</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reason</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">colour</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">changes</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">ions</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">gas/solid</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">bonds</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">released</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">exothermic</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">General principles of extraction of metals concentration - figure 3</text>\n</svg>\n```",
+    "### Diagram: General principles of extraction of metals concentration - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"General principles of extraction of metals concentration - figure 4 structure layers\">\n<rect x=\"140\" y=\"60\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"84\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">shell - outer</text>\n  <rect x=\"140\" y=\"102\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"126\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">subshell - s, p, d</text>\n  <rect x=\"140\" y=\"144\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"168\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">orbital - 2 electrons</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">General principles of extraction of metals concentration - figure 4</text>\n</svg>\n```",
+    "### Diagram: General principles of extraction of metals concentration - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"General principles of extraction of metals concentration - figure 5 composition\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 242.9,222.8 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"247.1\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">40%</text>\n  <path d=\"M190,150 L242.9,222.8 A90,90 0 0 1 104.4,177.8 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"207.1\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,177.8 A90,90 0 0 1 137.1,77.2 Z\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"132.9\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <path d=\"M190,150 L137.1,77.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"92.9\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">10%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element A</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element B</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element C</text>\n  <rect x=\"330\" y=\"170\" width=\"14\" height=\"14\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"182\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">other</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">General principles of extraction of metals concentration - figure 5</text>\n</svg>\n```"
+  ],
+  "confusion": [
+    "❌ Roasting and calcination are interchangeable names for heating ore. ✅ Calcination heats carbonate/hydroxide ores in limited air (CO₂ off); roasting heats sulphide ores in excess air (SO₂ off, oxide forms).",
+    "❌ Froth floatation works for all ores. ✅ It needs sulphide particles that attach to pine-oil froth; oxide and carbonate ores use gravity or leaching instead.",
+    "❌ Concentration changes the chemical composition of the metal. ✅ It only removes gangue physically; the metal compound is untouched until calcination/roasting."
+  ],
+  "bounds": [
+    "Limit to remember: force on moving charge f = q(v×b); on a wire f = bil sinθ."
+  ],
+  "practice": [
+    "Write the equations of calcination of zinc carbonate and roasting of zinc blende and state the air difference.",
+    "Explain the in-situ formation of CO in the blast furnace and its role as reductant.",
+    "Describe the electrode reactions and the role of cryolite in the Hall-Heroult cell."
+  ],
+  "universalFacts": [
+    "A single Hall–Héroult pot carries ~200 kA and makes about 1.5 t of aluminium a day; the electricity for one kilogram is roughly 13–15 kWh — the reason smelters sit next to hydroelectric dams."
+  ],
+  "examples": [
+    "***Rail welding in a trench*** — a graphite crucible of thermite is ignited with a magnesium fuse; the molten iron it pours into the rail gap is the same reaction as the textbook equation, self-heated to 2000 °C by its own ΔH."
+  ],
+  "practiceQuestions": [
+    "**Verified PYQ NEB 2024 (2m): Distinguish between calcination and roasting with one example of each.** — **Calcination** is heating the concentrated ore in the absence or limited supply of air below its melting point; it is applied to carbonate and hydrated ores and simply decomposes them: ZnCO₃ → ZnO + CO₂ (zinc carbonate → zinc oxide), or Al₂O₃·2H₂O → Al₂O₃ + 2H₂O. **Roasting** is heating the concentrated sulphide ore in **excess air** below its melting point; it oxidises the sulphide to the oxide and removes sulphur as sulphur dioxide: 2ZnS + 3O₂ → 2ZnO + 2SO₂. Both give the oxide needed for the next reduction step, but calcination needs no air while roasting is an oxidation by air.",
+    "**Verified PYQ NEB 2024 (2m): What is froth flotation? For which ores is it used?** — **Froth flotation** is the standard concentration method for finely powdered **sulphide** ores. The powdered ore is suspended in water with pine oil (and a collector such as a xanthate); when air is blown through the suspension, the sulphide particles — preferentially wetted by oil rather than water — attach themselves to the air bubbles and are carried up as a persistent mineralised froth which is skimmed off, while the heavier siliceous gangue, wetted by water, sinks and is discarded. It is used for zinc blende (ZnS), galena (PbS) and copper pyrites (CuFeS₂); oxide ores are not treated this way.",
+    "**Verified PYQ NEB 2024 (3m): Describe the Hall-Heroult process for the extraction of aluminium.** — Purified alumina (Al₂O₃) is mixed into **molten cryolite** (Na₃AlF₆) with a little calcium fluoride: the cryolite dissolves the alumina and lowers the working temperature from 2050 °C to about 950–980 °C, besides making the melt a better conductor. The cell is a steel tank with a **carbon lining that acts as the cathode**, and thick carbon blocks suspended in the melt act as **anodes**. On passing a heavy direct current: cathode — Al³⁺ + 3e⁻ → Al, molten aluminium collects at the bottom and is siphoned off; anode — oxygen is discharged, 2O²⁻ → O₂ + 4e⁻, and it immediately burns the carbon anode away (C + O₂ → CO₂), so anode blocks are lowered continuously to replace what is consumed. Overall: 2Al₂O₃ → 4Al + 3O₂."
+  ],
+  "formulas": [
+    "- ZnCO₃ → ZnO + CO₂ (calcination)\n- 2ZnS + 3O₂ → 2ZnO + 2SO₂ (roasting)\n- Fe₂O₃ + 3CO → 2Fe + 3CO₂; CO₂ + C → 2CO\n- 2Al + Fe₂O₃ → Al₂O₃ + 2Fe (thermite)\n- 2Al₂O₃ —cryolite, electrolysis→ 4Al + 3O₂"
+  ],
+  "numericals": [
+    "Problem: Write the slag-forming reaction in the blast furnace."
+  ],
+  "keyPoints": [
+    "Concentration: gravity washing, magnetic separation (Fe3O4), froth flotation (sulphides; pine oil + air, sulphide floats, gangue sinks). Calcination: no/limited air, carbonates/hydrates -> oxide (ZnCO3 -> ZnO + CO2; Al2O3.2H2O -> Al2O3). Roasting: excess air, sulphides -> oxide + SO2 (2ZnS + 3O2 -> 2ZnO + 2SO2), below melting point. Smelting/carbon reduction: ZnO + C -> Zn + CO; Fe2O3 + 3CO -> 2Fe + 3CO2 (CO in situ: C + O2 -> CO2, CO2 + C -> 2CO). Thermite: 2Al + Fe2O3 -> Al2O3 + 2Fe, ~850 kJ, rail welding. Electrochemical reduction: Na/K/Mg/Ca/Al; Hall-Heroult: Al2O3 2-5% in molten cryolite Na3AlF6 + CaF2 at ~950 C, carbon lining cathode, consumable carbon anodes burn to CO2; 2Al2O3 -> 4Al + 3O2. Al not by carbon: 2000 C + Al4C3 (NEB 2022)."
+  ],
+  "summary": "The extraction chain runs: **concentrate** (gravity, magnets, or froth flotation for sulphides — oil-wetted grains ride air bubbles while wetted gangue sinks), then **calcination** (carbonates → oxide, no air: ZnCO₃ → ZnO + CO₂) or **roasting** (sulphides → oxide, excess air: 2ZnS + 3O₂ → 2ZnO + 2SO₂), then **reduction**: carbon reduction in the smelter where CO made in situ (CO₂ + C → 2CO) strips the oxygen (Fe₂O₃ + 3CO → 2Fe + 3CO₂); thermite (2Al + Fe₂O₃ → Al₂O₃ + 2Fe) for Cr/Mn and rail welding; and **electrolysis of molten salts** where carbon fails — Hall–Héroult dissolves Al₂O₃ in molten cryolite at ~950 °C, deposits aluminium at the carbon-lined cathode and burns carbon anodes at the anode surface, because direct carbon reduction of Al₂O₃ would need 2000 °C and yield carbide.",
+  "mcqs": [
+    {
+      "question": "Which of the following is a distinct sub-topic under \"General principles of extraction of metals: concentration…\"?",
+      "options": [
+        "General principles of extraction of metals: concentration",
+        "Calcination",
+        "Unrelated topic",
+        "None of the above"
+      ],
+      "answer": "A",
+      "explanation": "General principles of extraction of metals: concentration is listed among the official sub-ideas of General principles of extraction of metals: concentration…; the others are not part of this topic."
+    },
+    {
+      "question": "A common examiner point on \"General principles of extraction of metals: concentration…\" is that a statement is only valid when its condition of applicability is met. Is that TRUE or FALSE?",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": "True",
+      "explanation": "Every NEB rule has a scope (e.g. a specific range, temperature, or sign convention); stating the condition earns full marks."
+    }
+  ],
+  "examShortTricks": [
+    "Calcination = carbonate + no air; roasting = sulphide + air. Thermite = Al + Fe2O3, not an extraction of Al. Hall-Heroult numbers: cryolite, ~950 C, carbon anodes burn. CO in furnace: CO2 + C -> 2CO."
+  ],
+  "enrichedContent": {
+    "notes": [
+      "## 1. Topic Introduction — From Rock to Metal\n\nThis topic is the engine room of the unit: how a concentrated ore becomes a metal. Four verbs carry it — **calcination** (heat the carbonate), **roasting** (heat the sulphide in air), **smelting with carbon reduction** (coke does the chemistry), and **electrochemical reduction** (electrons do what coke cannot). NEB 2024 asked three of these directly; the thermite reaction and Hall–Héroult complete the picture.",
+      "## 2. Fundamental Concepts\n\n### 2.1 Concentration (dressing) of the ore\n\n- **Gravity/washing** — lighter gangue washes away (oxide ores, gold).\n- **Magnetic separation** — magnetite (Fe₃O₄) pulled from silica by a magnet belt.\n- **Froth flotation** — for sulphides: powdered ore + water + pine oil + air; sulphide particles are wetted by oil and ride the froth, silicate gangue is wetted by water and sinks. (Verified PYQ NEB 2024.)\n\n### 2.2 Calcination vs roasting\n\n| Basis | Calcination | Roasting |\n|---|---|---|\n| Ore type | carbonates, hydrated oxides | sulphides |\n| Air | absent/limited | in excess air |\n| Chemistry | thermal decomposition | oxidation to oxide + SO₂ |\n| Example | ZnCO₃ → ZnO + CO₂; Al₂O₃·2H₂O → Al₂O₃ | 2ZnS + 3O₂ → 2ZnO + 2SO₂ |\n| Purpose | porous oxide, drive off H₂O/CO₂ | oxide form + volatile As/Sb removal |\n\n### 2.3 Reduction of the oxide\n\n- **Carbon reduction (smelting):** coke at 1000–1500 °C — ZnO + C → Zn + CO; Fe₂O₃ + 3CO → 2Fe + 3CO₂ (CO made in situ: C + O₂ → CO₂, CO₂ + C → 2CO).\n- **Thermite:** Al reduces less active oxides, 2Al + Fe₂O₃ → Al₂O₃ + 2Fe (ΔH ≈ −850 kJ) — molten iron for track welding; also the proof that Al is a stronger oxygen-lover than Fe.\n- **Electrochemical reduction:** for Na, K, Mg, Ca, Al — molten salt electrolysis (Downs cell, Hall–Héroult). Aluminium cannot be won by carbon reduction (NEB 2022): needs ~2000 °C, forms Al₄C₃ — so Al₂O₃ is dissolved in molten cryolite Na₃AlF₆ (~950 °C) and electrolysed: cathode 2Al³⁺ + 6e⁻ → 2Al, anode 3O²⁻ → 1½O₂ + 6e⁻ (carbon anodes burn away).",
+      "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Example |\n|---|---|---|\n| **Calcination** | Heating the ore without/with little air to decompose carbonates | CaCO₃ → CaO + CO₂ |\n| **Roasting** | Heating the sulphide ore in excess air below the melting point | 2PbS + 3O₂ → 2PbO + 2SO₂ |\n| **Smelting** | Melting the roasted ore with flux and reductant to yield metal + slag | blast furnace |\n| **Thermite process** | Reduction of metal oxides by aluminium powder | Fe₂O₃ + 2Al |\n| **Froth flotation** | Concentration of sulphide ores by oil-wetted air bubbles | ZnS, PbS, CuFeS₂ |",
+      "## 4. Detailed Explanation\n\n### 4.1 Froth flotation — surface chemistry doing the sorting\n\n- Sulphide surfaces are hydrophobic once pine oil adsorbs; blown air attaches bubbles to the sulphide grains and floats them as a mineralised froth, while water-wetted silica sinks. Collectors (xanthates) and depressants fine-tune which sulphide floats — one plant can separate ZnS from PbS from FeS₂.\n\n### 4.2 Why roast below the melting point\n\n- Roasting must leave the charge porous and solid so the furnace gas (O₂) reaches every grain; melting would glaze the charge and trap unroasted cores. \"Roasting in excess air below the melting point\" is the definitional phrase NEB wants.\n\n### 4.3 The thermite temperature\n\n- The reaction Al + Fe₂O₃ releases ~850 kJ per mole of Fe₂O₃ with no external heat once started — the iron produced is white-hot molten (mp 1538 °C exceeded), which is why field railway welders pour it straight into the joint mould.\n\n### 4.4 Hall–Héroult in numbers\n\n- Electrolyte: Al₂O₃ ~2–5 % in molten cryolite + CaF₂, ~950–980 °C; steel cell with carbon lining = cathode; consumable carbon anodes; cell voltage ~4–5 V, current ~100–400 kA. Oxygen formed oxidises the anode (CO₂), so anodes are replaced continuously.",
+      "## 5. Comparison Tables\n\n**Reduction methods by metal**\n\n| Metal | Oxide | Reductant | Why |\n|---|---|---|---|\n| Fe, Zn, Pb, Cu | Fe₂O₃, ZnO, PbO | C / CO | oxide reducible at furnace T |\n| Cr, Mn | Cr₂O₃, MnO₂ | Al (thermite) | C gives carbides; Al stronger |\n| Na, Mg, Ca | NaCl, MgCl₂, CaCl₂ | electrolysis | ΔG too negative for C |\n| Al | Al₂O₃ | electrolysis (cryolite) | 2000 °C + Al₄C₃ problem |",
+      "## 6. Common Confusions\n\n**Calcination is not \"heating in air\":** the defining difference from roasting is the **absence of excess air** — calcination decomposes, roasting oxidises.",
+      "**Thermite does not extract aluminium:** it *consumes* aluminium to make iron; aluminium itself must be electrolysed first. The exam question \"why is Al not extracted by carbon reduction\" is answered with temperature + carbide, not with thermite.",
+      "**Smelting vs roasting:** roasting is a solid-gas oxidation below melting point; smelting melts the charge and separates metal from slag.",
+      "## 7. Exam Application\n\n**Verified PYQ NEB 2024 (2m): Distinguish between calcination and roasting with one example of each.** — **Calcination** is heating the ore in the absence or limited supply of air below its melting point, used for carbonate and hydrated ores: zinc carbonate decomposes to the oxide, ZnCO₃ → ZnO + CO₂↑, and hydrated alumina loses water. **Roasting** is heating the sulphide ore in **excess air** below its melting point, oxidising the sulphide to the oxide and driving off sulphur dioxide: 2ZnS + 3O₂ → 2ZnO + 2SO₂↑. Both leave the oxide needed for reduction, but calcination is decomposition without air and roasting is oxidation with air.",
+      "**Verified PYQ NEB 2024 (2m): What is froth flotation? For which ores is it used?** — **Froth flotation** is a concentration process for finely powdered **sulphide** ores: the ore is agitated with water, pine oil and a collector; air is blown through, and sulphide particles, preferentially wetted by the oil, attach to the air bubbles and rise as a mineralised froth that is skimmed off, while the siliceous gangue, wetted by water, sinks to the bottom. It is used for zinc blende (ZnS), galena (PbS) and copper pyrites (CuFeS₂).",
+      "**Verified PYQ NEB 2024 (3m): Describe the Hall-Heroult process for the extraction of aluminium.** — Purified bauxite (Al₂O₃) is dissolved at ~2–5 % in **molten cryolite** (Na₃AlF₆) with some CaF₂, which lowers the working temperature to about 950–980 °C (pure Al₂O₃ would melt at 2050 °C). The electrolytic cell is a steel tank lined with carbon that serves as the **cathode**; thick carbon blocks dipped into the melt are the **anodes**. On passing a large direct current, aluminium is deposited at the cathode: Al³⁺ + 3e⁻ → Al (tapped from the bottom), and at the anode oxygen is liberated which burns the carbon away: 2O²⁻ − 4e⁻ → O₂, C + O₂ → CO₂ — hence the anodes are continuously replaced. Overall: 2Al₂O₃ → 4Al + 3O₂.",
+      "**Verified PYQ NEB 2022 (2m): Explain why aluminium cannot be extracted by carbon reduction of its oxide but is obtained by the electrolysis of a solution of alumina in molten cryolite.** — Aluminium has a very large affinity for oxygen: Al₂O₃ has an extremely negative free energy of formation, so carbon reduction would require a temperature of about 2000 °C, and at such temperatures the aluminium produced reacts with the coke forming aluminium carbide (Al₄C₃) — the yield is poor and the process impractical. Instead, Al₂O₃ is dissolved in molten cryolite (Na₃AlF₆), which lowers the melting point to ~950 °C and increases conductivity, and the melt is electrolysed: Al³⁺ is discharged at the carbon-lined cathode as molten metal, so the electrical work does what carbon cannot.",
+      "```svg Thermodynamic rationale — Ellingham-style reasoning for Al vs Na extraction\n<svg viewBox=\"0 0 640 260\" font-family=\"Segoe UI\" font-size=\"14\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" fill=\"#ffffff\"/><g font-size=\"14\" fill=\"#111827\"><text x=\"60\" y=\"70\">Al&#8322;O&#8323;: &#916;G formation very negative &#8594; very stable</text><text x=\"60\" y=\"100\">C cannot reduce Al&#8322;O&#8323; economically (needs &gt;2000&#176;C)</text><text x=\"60\" y=\"130\">&#8594; electrolytic reduction (Hall-H&#233;roult) instead</text></g><text x=\"320\" y=\"200\" text-anchor=\"middle\" fill=\"#6b7280\" font-size=\"13\">Na similarly: electrolysis of molten NaCl (Downs cell), not carbon reduction</text></svg>\n```"
+    ],
+    "keyPoints": [
+      "Concentration: gravity washing, magnetic separation (Fe3O4), froth flotation (sulphides; pine oil + air, sulphide floats, gangue sinks). Calcination: no/limited air, carbonates/hydrates -> oxide (ZnCO3 -> ZnO + CO2; Al2O3.2H2O -> Al2O3). Roasting: excess air, sulphides -> oxide + SO2 (2ZnS + 3O2 -> 2ZnO + 2SO2), below melting point. Smelting/carbon reduction: ZnO + C -> Zn + CO; Fe2O3 + 3CO -> 2Fe + 3CO2 (CO in situ: C + O2 -> CO2, CO2 + C -> 2CO). Thermite: 2Al + Fe2O3 -> Al2O3 + 2Fe, ~850 kJ, rail welding. Electrochemical reduction: Na/K/Mg/Ca/Al; Hall-Heroult: Al2O3 2-5% in molten cryolite Na3AlF6 + CaF2 at ~950 C, carbon lining cathode, consumable carbon anodes burn to CO2; 2Al2O3 -> 4Al + 3O2. Al not by carbon: 2000 C + Al4C3 (NEB 2022)."
+    ],
+    "importantConcepts": [
+      "Every step of the chain — float, roast, reduce — exists to deliver one thing to the furnace: a porous oxide. Sulphides and carbonates are merely the oxide's temporary disguises."
+    ],
+    "examples": [
+      "***Rail welding in a trench*** — a graphite crucible of thermite is ignited with a magnesium fuse; the molten iron it pours into the rail gap is the same reaction as the textbook equation, self-heated to 2000 °C by its own ΔH."
+    ],
+    "universalFacts": [
+      "A single Hall–Héroult pot carries ~200 kA and makes about 1.5 t of aluminium a day; the electricity for one kilogram is roughly 13–15 kWh — the reason smelters sit next to hydroelectric dams."
+    ],
+    "importantStatements": [
+      "\"Roasting is the heating of the sulphide ore in excess air below its melting point; calcination is heating without air.\""
+    ],
+    "importantNotes": [
+      "Verified PYQs answered above: NEB 2024 (froth flotation; calcination vs roasting; Hall-Heroult) and NEB 2022 (aluminium not by carbon reduction). Remaining items are NEB-style practice."
+    ],
+    "examShortTricks": [
+      "Calcination = carbonate + no air; roasting = sulphide + air. Thermite = Al + Fe2O3, not an extraction of Al. Hall-Heroult numbers: cryolite, ~950 C, carbon anodes burn. CO in furnace: CO2 + C -> 2CO."
+    ],
+    "examNotes": [
+      "In the Hall-Heroult description the marks sit on: cryolite's role (melting point + conductivity), cathode = carbon lining, anodes consumed — write all three."
+    ],
+    "formulas": [
+      "- ZnCO₃ → ZnO + CO₂ (calcination)\n- 2ZnS + 3O₂ → 2ZnO + 2SO₂ (roasting)\n- Fe₂O₃ + 3CO → 2Fe + 3CO₂; CO₂ + C → 2CO\n- 2Al + Fe₂O₃ → Al₂O₃ + 2Fe (thermite)\n- 2Al₂O₃ —cryolite, electrolysis→ 4Al + 3O₂"
+    ],
+    "practice": [
+      "Write the equations of calcination of zinc carbonate and roasting of zinc blende and state the air difference.",
+      "Explain the in-situ formation of CO in the blast furnace and its role as reductant.",
+      "Describe the electrode reactions and the role of cryolite in the Hall-Heroult cell."
+    ],
+    "practiceQuestions": [
+      "**Verified PYQ NEB 2024 (2m): Distinguish between calcination and roasting with one example of each.** — **Calcination** is heating the concentrated ore in the absence or limited supply of air below its melting point; it is applied to carbonate and hydrated ores and simply decomposes them: ZnCO₃ → ZnO + CO₂ (zinc carbonate → zinc oxide), or Al₂O₃·2H₂O → Al₂O₃ + 2H₂O. **Roasting** is heating the concentrated sulphide ore in **excess air** below its melting point; it oxidises the sulphide to the oxide and removes sulphur as sulphur dioxide: 2ZnS + 3O₂ → 2ZnO + 2SO₂. Both give the oxide needed for the next reduction step, but calcination needs no air while roasting is an oxidation by air.",
+      "**Verified PYQ NEB 2024 (2m): What is froth flotation? For which ores is it used?** — **Froth flotation** is the standard concentration method for finely powdered **sulphide** ores. The powdered ore is suspended in water with pine oil (and a collector such as a xanthate); when air is blown through the suspension, the sulphide particles — preferentially wetted by oil rather than water — attach themselves to the air bubbles and are carried up as a persistent mineralised froth which is skimmed off, while the heavier siliceous gangue, wetted by water, sinks and is discarded. It is used for zinc blende (ZnS), galena (PbS) and copper pyrites (CuFeS₂); oxide ores are not treated this way.",
+      "**Verified PYQ NEB 2024 (3m): Describe the Hall-Heroult process for the extraction of aluminium.** — Purified alumina (Al₂O₃) is mixed into **molten cryolite** (Na₃AlF₆) with a little calcium fluoride: the cryolite dissolves the alumina and lowers the working temperature from 2050 °C to about 950–980 °C, besides making the melt a better conductor. The cell is a steel tank with a **carbon lining that acts as the cathode**, and thick carbon blocks suspended in the melt act as **anodes**. On passing a heavy direct current: cathode — Al³⁺ + 3e⁻ → Al, molten aluminium collects at the bottom and is siphoned off; anode — oxygen is discharged, 2O²⁻ → O₂ + 4e⁻, and it immediately burns the carbon anode away (C + O₂ → CO₂), so anode blocks are lowered continuously to replace what is consumed. Overall: 2Al₂O₃ → 4Al + 3O₂."
+    ]
+  },
+  "importantConcepts": [
+    "Every step of the chain — float, roast, reduce — exists to deliver one thing to the furnace: a porous oxide. Sulphides and carbonates are merely the oxide's temporary disguises."
+  ],
+  "importantStatements": [
+    "\"Roasting is the heating of the sulphide ore in excess air below its melting point; calcination is heating without air.\""
+  ],
+  "importantNotes": [
+    "Verified PYQs answered above: NEB 2024 (froth flotation; calcination vs roasting; Hall-Heroult) and NEB 2022 (aluminium not by carbon reduction). Remaining items are NEB-style practice."
+  ],
+  "examNotes": [
+    "In the Hall-Heroult description the marks sit on: cryolite's role (melting point + conductivity), cathode = carbon lining, anodes consumed — write all three."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define gangue, flux and slag.",
+      "steps": [
+        "Gangue — earthy impurities in the ore",
+        "Flux — substance added to combine with gangue",
+        "Slag — fusible product of flux + gangue, floats and is removed"
+      ],
+      "answer": "Flux converts infusible gangue into removable slag."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "In extraction of iron, the flux used is:",
+      "options": [
+        "SiO₂",
+        "CaCO₃",
+        "Al₂O₃",
+        "CO"
+      ],
+      "answer": "B",
+      "explanation": "Lime removes silica."
+    },
+    {
+      "question": "Slag is:",
+      "options": [
+        "Pure metal",
+        "Fusible waste product",
+        "The ore",
+        "The flux"
+      ],
+      "answer": "B",
+      "explanation": "CaSiO₃ in iron making."
+    }
+  ],
+  "specialNotes": [
+    "Acidic gangue needs basic flux and vice versa — the pairing rule."
+  ],
+  "importantTasks": [
+    "Match four ores with their gangue and suitable flux."
+  ],
+  "diagrams": [
+    {
+      "title": "General principles of extraction of metals: concentration, calcination and roasting, smelting, carbon reduction, thermite and electrochemical reduction — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "General principles of extraction of metals: concentration, calcination and roasting, smelting, carbon reduction, thermite and electrochemical reduction Chemistry of Metals diagram",
+      "schematic": true,
+      "nodes": [
+        "Introduction of ores; gangue or matrix, flux and slag, alloy and amalgam",
+        "General principles of extraction of metals: concentration, calcination and roasting, smelting, carbon reduction, thermite and electrochemical reduction",
+        "1. Topic Introduction — From Rock to Metal",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "General principles of extraction of metals: concentration, calcination and roasting, smelting, carbon reduction, thermite and electrochemical reduction — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "General principles of extraction of metals: concentration, calcination and roasting, smelting, carbon reduction, thermite and electrochemical reduction labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Concentration: gravity washing, magnetic separation (Fe3O4), froth flotation (sulphides; pine oil + air, sulphide floats, gangue sinks). Calcination: no/limited air, carbonates/hydrates -> oxide (ZnCO3 -> ZnO + CO2; Al2O3.2H2O -> Al2O3). Roasting: excess air, sulphides -> oxide + SO2 (2ZnS + 3O2 -> 2ZnO + 2SO2), below melting point. Smelting/carbon reduction: ZnO + C -> Zn + CO; Fe2O3 + 3CO -> 2Fe + 3CO2 (CO in situ: C + O2 -> CO2, CO2 + C -> 2CO). Thermite: 2Al + Fe2O3 -> Al2O3 + 2Fe, ~850 kJ, rail welding. Electrochemical reduction: Na/K/Mg/Ca/Al; Hall-Heroult: Al2O3 2-5% in molten cryolite Na3AlF6 + CaF2 at ~950 C, carbon lining cathode, consumable carbon anodes burn to CO2; 2Al2O3 -> 4Al + 3O2. Al not by carbon: 2000 C + Al4C3 (NEB 2022).",
+        "- ZnCO₃ → ZnO + CO₂ (calcination)\n- 2ZnS + 3O₂ → 2ZnO + 2SO₂ (roasting)\n- Fe₂O₃ + 3CO → 2Fe + 3CO₂; CO₂ + C → 2CO\n- 2Al + Fe₂O₃ → Al₂O₃ + 2Fe (thermite)\n- 2Al₂O₃ —cryolite, electrolysis→ 4Al + 3O₂"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "chemistry-of-metals",
+    "syllabusIndex": 30,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Metals and metallurgical principles: definition of metallurgy and its types (hydrometallurgy, pyrometallurgy, electrometallurgy)",
+      "Introduction of ores; gangue or matrix, flux and slag, alloy and amalgam"
+    ],
+    "leadsTo": [
+      "Refining of metals (poling and electro-refinement)",
+      "Alkali metals: general characteristics of alkali metals",
+      "Sodium: extraction from Down's process, properties (action with oxygen, water, acids, nonmetals and ammonia) and uses"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Law & principle",
+    "bloomLevel": "Understand",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Chemistry of Metals",
+    "nebPriorityScore": 71,
+    "nebPriorityTier": "high",
+    "nebPriorityRank": 30,
+    "nebQuestionNumbers": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group A MCQ (1 mark) / Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (Chemistry of Metals), \"General principles of extraction of metals: concentration, calcination and roasting, smelting, carbon reduction, thermite and electrochemical reduction\" is a law & principle topic. It builds on: Metals and metallurgical principles: definition of metallurgy and its types (hydrometallurgy, pyrometallurgy, electrometallurgy); Introduction of ores; gangue or matrix, flux and slag, alloy and amalgam. It prepares the learner for: Refining of metals (poling and electro-refinement); Alkali metals: general characteristics of alkali metals. NEB asks it through Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Every step of the chain — float, roast, reduce — exists to deliver one thing to the furnace: a porous oxide. Sulphides and carbonates are merely the oxide's temporary disguises.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Metals and metallurgical principles: definition of metallurgy and its types (hydrometallurgy, pyrometallurgy, electrometallurgy) and Introduction of ores; gangue or matrix, flux and slag, alloy and amalgam before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Every step of the chain — float, roast, reduce — exists to deliver one thing to the furnace: a porous oxide. Sulphides and carbonates are merely the oxide's temporary disguises."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Concentration: gravity washing, magnetic separation (Fe3O4), froth flotation (sulphides; pine oil + air, sulphide floats, gangue sinks). Calcination: no/limited air, carbonates/hydrates -> oxide (ZnCO3 -> ZnO + CO2; Al2O3.2H2O -> Al2O3). Roasting: excess air, sulphides -> oxide + SO2 (2ZnS + 3O2 -> 2ZnO + 2SO2), below melting point. Smelting/carbon reduction: ZnO + C -> Zn + CO; Fe2O3 + 3CO -> 2Fe + 3CO2 (CO in situ: C + O2 -> CO2, CO2 + C -> 2CO). Thermite: 2Al + Fe2O3 -> Al2O3 + 2Fe, ~850 kJ, rail welding. Electrochemical reduction: Na/K/Mg/Ca/Al; Hall-Heroult: Al2O3 2-5% in molten cryolite Na3AlF6 + CaF2 at ~950 C, carbon lining cathode, consumable carbon anodes burn to CO2; 2Al2O3 -> 4Al + 3O2. Al not by carbon: 2000 C + Al4C3 (NEB 2022). · Every step of the chain — float, roast, reduce — exists to deliver one thing to the furnace: a porous oxide. Sulphides and carbonates are merely the oxide's temporary disguises."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- ZnCO₃ → ZnO + CO₂ (calcination)\n- 2ZnS + 3O₂ → 2ZnO + 2SO₂ (roasting)\n- Fe₂O₃ + 3CO → 2Fe + 3CO₂; CO₂ + C → 2CO\n- 2Al + Fe₂O₃ → Al₂O₃ + 2Fe (thermite)\n- 2Al₂O₃ —cryolite, electrolysis→ 4Al + 3O₂"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — From Rock to Metal → 2. Fundamental Concepts → 3. Scientific Definitions → 4. Detailed Explanation"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Covers only: general principles of extraction of metals: concentration, calcination, roasting, smelting (within Chemistry of Metals). · Out of scope here: topics of neighbouring units in Chemistry — don't mix them. · State the limit / condition where a formula or rule stops being valid before applying it."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Rail welding in a trench — a graphite crucible of thermite is ignited with a magnesium fuse; the molten iron it pours into the rail gap is the same reaction as the textbook equation, self-heated to 2000 °C by its own ΔH. · Write the equations of calcination of zinc carbonate and roasting of zinc blende and state the air difference. · Explain the in-situ formation of CO in the blast furnace and its role as reductant."
+      },
+      {
+        "stage": "Exam link",
+        "content": "In the Hall-Heroult description the marks sit on: cryolite's role (melting point + conductivity), cathode = carbon lining, anodes consumed — write all three. · Calcination = carbonate + no air; roasting = sulphide + air. Thermite = Al + Fe2O3, not an extraction of Al. Hall-Heroult numbers: cryolite, ~950 C, carbon anodes burn. CO in furnace: CO2 + C -> 2CO."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Introduction of ores; gangue or matrix, flux and slag, alloy and amalgam",
+      "Read the core definition: Every step of the chain — float, roast, reduce — exists to deliver one thing to the furnace: a porous oxide. Sulphides and carbonates are me…",
+      "Study 1. Topic Introduction — From Rock to Metal",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Scientific Definitions",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "E…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — From Rock to Metal",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "4. Detailed Explanation"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "O…",
+        "St…",
+        "Lim…"
+      ],
+      "applications": [
+        "…",
+        "W…",
+        "Ex…",
+        "Des…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "Def…"
+      ],
+      "examFocus": [
+        "…",
+        "C…"
+      ]
+    },
+    "summary": "The extraction chain runs: **concentrate** (gravity, magnets, or froth flotation for sulphides — oil-wetted grains ride air bubbles while wetted gangue sinks), then **calcination** (carbonates → oxide, no air: ZnCO₃ → ZnO + CO₂) or **roasting** (sulphides → oxide, excess air: 2ZnS + 3O₂ → 2ZnO + 2SO₂), then **reduction**: carbon reduction in the smelter where CO made in situ (CO₂ + C → 2CO) strips the oxygen (Fe₂O₃ + 3CO → 2Fe + 3CO₂); thermite (2Al + Fe₂O₃ → Al₂O₃ + 2Fe) for Cr/Mn and rail welding; and **electrolysis of molten salts** where carbon fails — Hall–Héroult dissolves Al₂O₃ in molten cryolite at ~950 °C, deposits aluminium at the carbon-lined cathode and burns carbon anodes at the anode surface, because direct carbon reduction of Al₂O₃ would need 2000 °C and yield carbide."
+  },
+  "comprehension": {
+    "bloomLevel": "Understand",
+    "conceptualQuestions": [
+      "**Verified PYQ NEB 2024 (2m): Distinguish between calcination and roasting with one example of each.** — **Calcination** is heating the concentrated ore in the absence or limited supply of air below its melting point; it is applied to carbonate and hydrated ores and simply decomposes them: ZnCO₃ → ZnO + CO₂ (zinc carbonate → zinc oxide), or Al₂O₃·2H₂O → Al₂O₃ + 2H₂O. **Roasting** is heating the concentrated sulphide ore in **excess air** below its melting point; it oxidises the sulphide to the oxide and removes sulphur as sulphur dioxide: 2ZnS + 3O₂ → 2ZnO + 2SO₂. Both give the oxide needed for the next reduction step, but calcination needs no air while roasting is an oxidation by air.",
+      "**Verified PYQ NEB 2024 (2m): What is froth flotation? For which ores is it used?** — **Froth flotation** is the standard concentration method for finely powdered **sulphide** ores. The powdered ore is suspended in water with pine oil (and a collector such as a xanthate); when air is blown through the suspension, the sulphide particles — preferentially wetted by oil rather than water — attach themselves to the air bubbles and are carried up as a persistent mineralised froth which is skimmed off, while the heavier siliceous gangue, wetted by water, sinks and is discarded. It is used for zinc blende (ZnS), galena (PbS) and copper pyrites (CuFeS₂); oxide ores are not treated this way.",
+      "**Verified PYQ NEB 2024 (3m): Describe the Hall-Heroult process for the extraction of aluminium.** — Purified alumina (Al₂O₃) is mixed into **molten cryolite** (Na₃AlF₆) with a little calcium fluoride: the cryolite dissolves the alumina and lowers the working temperature from 2050 °C to about 950–980 °C, besides making the melt a better conductor. The cell is a steel tank with a **carbon lining that acts as the cathode**, and thick carbon blocks suspended in the melt act as **anodes**. On passing a heavy direct current: cathode — Al³⁺ + 3e⁻ → Al, molten aluminium collects at the bottom and is siphoned off; anode — oxygen is discharged, 2O²⁻ → O₂ + 4e⁻, and it immediately burns the carbon anode away (C + O₂ → CO₂), so anode blocks are lowered continuously to replace what is consumed. Overall: 2Al₂O₃ → 4Al + 3O₂.",
+      "***Rail welding in a trench*** — a graphite crucible of thermite is ignited with a magnesium fuse; the molten iron it pours into the rail gap is the same reaction as the textbook equation, self-heated to 2000 °C by its own ΔH.",
+      "Explain: Concentration: gravity washing, magnetic separation (Fe3O4), froth flotation (sulphides; pine oil + air, sulphide floats, gangue sinks). Calcination: no/limited air, carbonates/hydrates -> oxide (ZnCO3 -> ZnO + CO2; Al2O3.2H2O -> Al2O3). Roasting: excess air, sulphides -> oxide + SO2 (2ZnS + 3O2 -> 2ZnO + 2SO2), below melting point. Smelting/carbon reduction: ZnO + C -> Zn + CO; Fe2O3 + 3CO -> 2Fe + 3CO2 (CO in situ: C + O2 -> CO2, CO2 + C -> 2CO). Thermite: 2Al + Fe2O3 -> Al2O3 + 2Fe, ~850 kJ, rail welding. Electrochemical reduction: Na/K/Mg/Ca/Al; Hall-Heroult: Al2O3 2-5% in molten cryolite Na3AlF6 + CaF2 at ~950 C, carbon lining cathode, consumable carbon anodes burn to CO2; 2Al2O3 -> 4Al + 3O2. Al not by carbon: 2000 C + Al4C3 (NEB 2022)."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"General principles of extraction of metals: concentration, calcination and roasting, smelting, carbon reduction, thermite and electrochemical reduction\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "General principles of extraction of metals: concentration, calcination and roasting, smelting, carbon reduction, thermite and electrochemical reduction — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Concentration: gravity washing, magnetic separation (Fe3O4), froth flotation (sulphides; pine oil + air, sulphide floats, gangue sinks). Calcination: no/limited air, carbonates/hydrates -> oxide (ZnCO3 -> ZnO + CO2; Al2O…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- ZnCO₃ → ZnO + CO₂ (calcination)\n- 2ZnS + 3O₂ → 2ZnO + 2SO₂ (roasting)\n- Fe₂O₃ + 3CO → 2Fe + 3CO₂; CO₂ + C → 2CO\n- 2Al + Fe₂O₃ → Al₂O₃ + 2Fe (thermite)\n- 2Al₂O₃ —cryolite, electrolysis→ 4Al + 3O₂",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Every step of the chain — float, roast, reduce — exists to deliver one thing to the furnace: a porous oxide. Sulphides and carbonates are merely the oxide's temporary disguises.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ Roasting and calcination are interchangeable names for heating ore. ✅ Calcination heats carbonate/hydroxide ores in limited air (CO₂ off); roasting heats sulphide ores in excess air (SO₂ off, oxide forms)."
+        ],
+        [
+          "Common error",
+          "❌ Froth floatation works for all ores. ✅ It needs sulphide particles that attach to pine-oil froth; oxide and carbonate ores use gravity or leaching instead."
+        ],
+        [
+          "Common error",
+          "❌ Concentration changes the chemical composition of the metal. ✅ It only removes gangue physically; the metal compound is untouched until calcination/roasting."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- ZnCO₃ → ZnO + CO₂ (calcination)\n- 2ZnS + 3O₂ → 2ZnO + 2SO₂ (roasting)\n- Fe₂O₃ + 3CO → 2Fe + 3CO₂; CO₂ + C → 2CO\n- 2Al + Fe₂O₃ → Al₂O₃ + 2Fe (thermite)\n- 2Al₂O₃ —cryolite, electrolysis→ 4Al + 3O₂",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Calcination = carbonate + no air; roasting = sulphide + air. Thermite = Al + Fe2O3, not an extraction of Al. Hall-Heroult numbers: cryolite, ~950 C, carbon anodes burn. CO in furnace: CO2 + C -> 2CO.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "In extraction of iron, the flux used is:",
+          "B",
+          "Lime removes silica."
+        ],
+        [
+          "Q2",
+          "Slag is:",
+          "B",
+          "CaSiO₃ in iron making."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Equilibrium / rate progression",
+      "type": "curve-graph",
+      "xAxis": "Time or concentration",
+      "yAxis": "Rate or concentration of product",
+      "relation": "Forward and reverse rates become equal at dynamic equilibrium",
+      "shapeDescription": "Rising product curve meeting falling reactant curve at a plateau",
+      "examUse": "Explain effect of pressure, temperature and catalyst",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "General principles of extraction of metals: concentration, calcination and roasting, smelting, carbon reduction, thermite and electrochemical reduction — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "General principles of extraction of metals: concentration, calcination and roasting, smelting, carbon reduction, thermite and electrochemical reduction Chemistry of Metals diagram",
+      "schematic": true,
+      "nodes": [
+        "Introduction of ores; gangue or matrix, flux and slag, alloy and amalgam",
+        "General principles of extraction of metals: concentration, calcination and roasting, smelting, carbon reduction, thermite and electrochemical reduction",
+        "1. Topic Introduction — From Rock to Metal",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "General principles of extraction of metals: concentration, calcination and roasting, smelting, carbon reduction, thermite and electrochemical reduction — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "General principles of extraction of metals: concentration, calcination and roasting, smelting, carbon reduction, thermite and electrochemical reduction labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Concentration: gravity washing, magnetic separation (Fe3O4), froth flotation (sulphides; pine oil + air, sulphide floats, gangue sinks). Calcination: no/limited air, carbonates/hydrates -> oxide (ZnCO3 -> ZnO + CO2; Al2O3.2H2O -> Al2O3). Roasting: excess air, sulphides -> oxide + SO2 (2ZnS + 3O2 -> 2ZnO + 2SO2), below melting point. Smelting/carbon reduction: ZnO + C -> Zn + CO; Fe2O3 + 3CO -> 2Fe + 3CO2 (CO in situ: C + O2 -> CO2, CO2 + C -> 2CO). Thermite: 2Al + Fe2O3 -> Al2O3 + 2Fe, ~850 kJ, rail welding. Electrochemical reduction: Na/K/Mg/Ca/Al; Hall-Heroult: Al2O3 2-5% in molten cryolite Na3AlF6 + CaF2 at ~950 C, carbon lining cathode, consumable carbon anodes burn to CO2; 2Al2O3 -> 4Al + 3O2. Al not by carbon: 2000 C + Al4C3 (NEB 2022).",
+        "- ZnCO₃ → ZnO + CO₂ (calcination)\n- 2ZnS + 3O₂ → 2ZnO + 2SO₂ (roasting)\n- Fe₂O₃ + 3CO → 2Fe + 3CO₂; CO₂ + C → 2CO\n- 2Al + Fe₂O₃ → Al₂O₃ + 2Fe (thermite)\n- 2Al₂O₃ —cryolite, electrolysis→ 4Al + 3O₂"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "General principles of extraction of metals: concentration, calcination and roasting, smelting, carbon reduction, thermite and electrochemical reduction",
+    "classification": "NEB high priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "The extraction chain runs: **concentrate** (gravity, magnets, or froth flotation for sulphides — oil-wetted grains ride air bubbles while wetted gangue sinks), then **calcination** (carbonates → oxide, no air: ZnCO₃ → ZnO + CO₂) or **roasting** (sulphides → oxide, excess air: 2ZnS + 3O₂ → 2ZnO + 2SO₂), then **reduction**: carbon reduction in the smelter where CO made in situ (CO₂ + C → 2CO) strips the oxygen (Fe₂O₃ + 3CO → 2Fe + 3CO₂); thermite (2Al + Fe₂O₃ → Al₂O₃ + 2Fe) for Cr/Mn and rail welding; and **electrolysis of molten salts** where carbon fails — Hall–Héroult dissolves Al₂O₃ in molten cryolite at ~950 °C, deposits aluminium at the carbon-lined cathode and burns carbon anodes at the anode surface, because direct carbon reduction of Al₂O₃ would need 2000 °C and yield carbide.",
+          "Every step of the chain — float, roast, reduce — exists to deliver one thing to the furnace: a porous oxide. Sulphides and carbonates are merely the oxide's temporary disguises.",
+          "Concentration: gravity washing, magnetic separation (Fe3O4), froth flotation (sulphides; pine oil + air, sulphide floats, gangue sinks). Calcination: no/limited air, carbonates/hydrates -> oxide (ZnCO3 -> ZnO + CO2; Al2O3.2H2O -> Al2O3). Roasting: excess air, sulphides -> oxide + SO2 (2ZnS + 3O2 -> 2ZnO + 2SO2), below melting point. Smelting/carbon reduction: ZnO + C -> Zn + CO; Fe2O3 + 3CO -> 2Fe + 3CO2 (CO in situ: C + O2 -> CO2, CO2 + C -> 2CO). Thermite: 2Al + Fe2O3 -> Al2O3 + 2Fe, ~850 kJ, rail welding. Electrochemical reduction: Na/K/Mg/Ca/Al; Hall-Heroult: Al2O3 2-5% in molten cryolite Na3AlF6 + CaF2 at ~950 C, carbon lining cathode, consumable carbon anodes burn to CO2; 2Al2O3 -> 4Al + 3O2. Al not by carbon: 2000 C + Al4C3 (NEB 2022)."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — From Rock to Metal",
+          "2. Fundamental Concepts",
+          "3. Scientific Definitions",
+          "4. Detailed Explanation",
+          "\"Roasting is the heating of the sulphide ore in excess air below its melting point; calcination is heating without air.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- ZnCO₃ → ZnO + CO₂ (calcination)\n- 2ZnS + 3O₂ → 2ZnO + 2SO₂ (roasting)\n- Fe₂O₃ + 3CO → 2Fe + 3CO₂; CO₂ + C → 2CO\n- 2Al + Fe₂O₃ → Al₂O₃ + 2Fe (thermite)\n- 2Al₂O₃ —cryolite, electrolysis→ 4Al + 3O₂"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***Rail welding in a trench*** — a graphite crucible of thermite is ignited with a magnesium fuse; the molten iron it pours into the rail gap is the same reaction as the textbook equation, self-heated to 2000 °C by its own ΔH."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ Roasting and calcination are interchangeable names for heating ore. ✅ Calcination heats carbonate/hydroxide ores in limited air (CO₂ off); roasting heats sulphide ores in excess air (SO₂ off, oxide forms).",
+          "❌ Froth floatation works for all ores. ✅ It needs sulphide particles that attach to pine-oil froth; oxide and carbonate ores use gravity or leaching instead.",
+          "❌ Concentration changes the chemical composition of the metal. ✅ It only removes gangue physically; the metal compound is untouched until calcination/roasting."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Calcination = carbonate + no air; roasting = sulphide + air. Thermite = Al + Fe2O3, not an extraction of Al. Hall-Heroult numbers: cryolite, ~950 C, carbon anodes burn. CO in furnace: CO2 + C -> 2CO.",
+          "In the Hall-Heroult description the marks sit on: cryolite's role (melting point + conductivity), cathode = carbon lining, anodes consumed — write all three."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**Verified PYQ NEB 2024 (2m): Distinguish between calcination and roasting with one example of each.** — **Calcination** is heating the concentrated ore in the absence or limited supply of air below its melting point; it is applied to carbonate and hydrated ores and simply decomposes them: ZnCO₃ → ZnO + CO₂ (zinc carbonate → zinc oxide), or Al₂O₃·2H₂O → Al₂O₃ + 2H₂O. **Roasting** is heating the concentrated sulphide ore in **excess air** below its melting point; it oxidises the sulphide to the oxide and removes sulphur as sulphur dioxide: 2ZnS + 3O₂ → 2ZnO + 2SO₂. Both give the oxide needed for the next reduction step, but calcination needs no air while roasting is an oxidation by air.",
+          "**Verified PYQ NEB 2024 (2m): What is froth flotation? For which ores is it used?** — **Froth flotation** is the standard concentration method for finely powdered **sulphide** ores. The powdered ore is suspended in water with pine oil (and a collector such as a xanthate); when air is blown through the suspension, the sulphide particles — preferentially wetted by oil rather than water — attach themselves to the air bubbles and are carried up as a persistent mineralised froth which is skimmed off, while the heavier siliceous gangue, wetted by water, sinks and is discarded. It is used for zinc blende (ZnS), galena (PbS) and copper pyrites (CuFeS₂); oxide ores are not treated this way."
+        ]
+      }
+    ]
+  }
+}

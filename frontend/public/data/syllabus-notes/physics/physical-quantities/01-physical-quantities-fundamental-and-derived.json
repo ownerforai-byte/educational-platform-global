@@ -1,0 +1,609 @@
+{
+  "title": "Physical Quantities — Fundamental & Derived",
+  "notes": [
+    "A physical quantity is a property that can be measured. The report of a measurement has a numerical value and a unit. A number without a unit is not a finished physics answer, except for a pure ratio.",
+    "The SI base quantities used here are length, mass, time, electric current, temperature, amount of substance and luminous intensity. Their base units are the metre, kilogram, second, ampere, kelvin, mole and candela.",
+    "A derived quantity is built from base quantities by multiplication or division. Speed is length over time, so its unit is m/s. Force is mass times acceleration, so the newton is kg m/s^2.",
+    "A plane angle in radians is a ratio of two lengths, so it is dimensionless. That does not make the angle unimportant. It means no extra base unit is required for it in the SI list used in class.",
+    "Prefixes scale a unit by a power of ten. The kilometre is 10^3 m, the millimetre is 10^-3 m, and the micrometre is 10^-6 m. Convert to base units before you multiply.",
+    "Two quantities may be added only when they have the same dimension and are expressed in the same unit. Adding 2 m to 30 cm requires converting 30 cm to 0.30 m first.",
+    "**SI base quantities — the classified seven**\n\n| Quantity | Unit | Symbol |\n|---|---|---|\n| Length | metre | m |\n| Mass | kilogram | kg |\n| Time | second | s |\n| Current | ampere | A |\n| Temperature | kelvin | K |\n| Luminous intensity | candela | cd |\n| Amount of substance | mole | mol |",
+    "## Physical quantities and measurement",
+    "A physical quantity is anything measurable - length, mass, time, temperature. Fundamental quantities are independent base units (7 in SI: m, kg, s, A, K, mol, cd); derived quantities combine them (speed = m/s, force = kg·m/s²). Dimensional analysis checks equations and converts units, but cannot check dimensionless constants. Precision is repeatability; accuracy is closeness to the true value; significant figures communicate how far a measurement can be trusted, and errors are systematic or random.",
+    "### Diagram: Physical quantities fundamental and derived - figure 1\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Physical quantities fundamental and derived - figure 1 axes sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">independent quantity</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">dependent quantity</text>\n  <polyline points=\"80,220 180,190 280,120 380,90 460,60\" fill=\"none\" stroke=\"#2b6cb0\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">typical relation</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Physical quantities fundamental and derived - figure 1</text>\n</svg>\n```",
+    "### Diagram: Physical quantities fundamental and derived - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Physical quantities fundamental and derived - figure 2 cause and effect\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">law</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">equation</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">result</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Physical quantities fundamental and derived - figure 2</text>\n</svg>\n```",
+    "### Diagram: Physical quantities fundamental and derived - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Physical quantities fundamental and derived - figure 3 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">quantity</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">symbol</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">SI unit</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">force</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">F</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">newton</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">E</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">joule</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">power</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">P</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">watt</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Physical quantities fundamental and derived - figure 3</text>\n</svg>\n```",
+    "### Diagram: Physical quantities fundamental and derived - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Physical quantities fundamental and derived - figure 4 labelled sketch\">\n<ellipse cx=\"300\" cy=\"150\" rx=\"55\" ry=\"55\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"154\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">system</text>\n  <line x1=\"300.0\" y1=\"95.0\" x2=\"300.0\" y2=\"20.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"300.0\" cy=\"95.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"300.0\" y=\"24.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">direction</text>\n  <line x1=\"355.0\" y1=\"150.0\" x2=\"430.0\" y2=\"150.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"355.0\" cy=\"150.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"430.0\" y=\"154.0\" text-anchor=\"start\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">magnitude</text>\n  <line x1=\"300.0\" y1=\"205.0\" x2=\"300.0\" y2=\"280.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"300.0\" cy=\"205.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"300.0\" y=\"284.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">surface</text>\n  <line x1=\"245.0\" y1=\"150.0\" x2=\"170.0\" y2=\"150.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"245.0\" cy=\"150.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"170.0\" y=\"154.0\" text-anchor=\"end\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observer</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Physical quantities fundamental and derived - figure 4</text>\n</svg>\n```",
+    "### Diagram: Physical quantities fundamental and derived - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Physical quantities fundamental and derived - figure 5 process order\">\n<line x1=\"40\" y1=\"150\" x2=\"560\" y2=\"150\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"566,150 554,145 554,155\" fill=\"#4a5568\"/>\n  <circle cx=\"60\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"60\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">setup</text>\n  <text x=\"60\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">define</text>\n  <circle cx=\"180\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"180\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observe</text>\n  <text x=\"180\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">measure</text>\n  <circle cx=\"300\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"300\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">apply</text>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">formula</text>\n  <circle cx=\"420\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"420\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">check</text>\n  <text x=\"420\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">units</text>\n  <circle cx=\"540\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"540\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">conclude</text>\n  <text x=\"540\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">answer</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Physical quantities fundamental and derived - figure 5</text>\n</svg>\n```"
+  ],
+  "examples": [
+    "A physical quantity is a property that can be measured. The report of a measurement has a numerical value and a unit. A number without a unit is not a finished physics answer, except for a pure ratio.",
+    "The SI base quantities used here are length, mass, time, electric current, temperature, amount of substance and luminous intensity. Their base units are the metre, kilogram, second, ampere, kelvin, mole and candela.",
+    "Express a force of 5.0 N in base SI units and state the base quantities involved."
+  ],
+  "practiceQuestions": [
+    "Name four base SI units.",
+    "Why is the newton a derived unit?",
+    "When may two quantities be added?"
+  ],
+  "formulas": [
+    "Derived unit = combination of base units",
+    "Derived units from base ones: speed = distance/time = m/s; force = mass × acceleration = kg·m/s² = 1 N; energy = force × distance = kg·m²/s² = 1 J — each derived unit is its defining equation read out loud."
+  ],
+  "keyPoints": [
+    "Seven SI base quantities with units: length (metre), mass (kilogram), time (second), current (ampere), temperature (kelvin), amount (mole), luminous intensity (candela) — everything else is built from these.",
+    "Derived quantities inherit base units: speed = m/s, force = kg·m/s² (the newton), energy = kg·m²/s² (the joule) — write the unit in the final line of every numerical answer."
+  ],
+  "summary": "Physical Quantities — Fundamental & Derived covers essential principles and applications.",
+  "specialNotes": [
+    "Amount of substance is the mole, not the mass.",
+    "Current is a base quantity even though it is measured with derived effects."
+  ],
+  "importantStatements": [
+    "A physical quantity is a property that can be measured. The report of a measurement has a numerical value and a unit. A number without a unit is not a finished physics answer, except for a pure ratio.",
+    "The SI base quantities used here are length, mass, time, electric current, temperature, amount of substance and luminous intensity. Their base units are the metre, kilogram, second, ampere, kelvin, mole and candela.",
+    "A derived quantity is built from base quantities by multiplication or division. Speed is length over time, so its unit is m/s. Force is mass times acceleration, so the newton is kg m/s^2."
+  ],
+  "importantNotes": [
+    "Write the unit in the final line: 'v = 12 m/s' earns full credit, bare 'v = 12' does not — the unit is part of the answer, and dimensional slips show up there first.",
+    "A prefix sits on the unit, not on the dimension."
+  ],
+  "examShortTricks": [
+    "Convert every term to SI before substituting.",
+    "A ratio of like quantities has no unit."
+  ],
+  "examNotes": [
+    "Definition, then formula, then substitution.",
+    "A vector answer is incomplete without its direction."
+  ],
+  "mcs": [
+    {
+      "question": "The SI unit of mass is",
+      "options": [
+        "The gram",
+        "The kilogram",
+        "The newton",
+        "The mole"
+      ],
+      "answer": "B"
+    },
+    {
+      "question": "Speed is",
+      "options": [
+        "A base quantity",
+        "A derived quantity",
+        "Dimensionless",
+        "A prefix"
+      ],
+      "answer": "B"
+    },
+    {
+      "question": "A radian is",
+      "options": [
+        "A base unit of the seven",
+        "A ratio of two lengths",
+        "A unit of force",
+        "The same as a kilogram"
+      ],
+      "answer": "B"
+    },
+    {
+      "question": "2 m + 30 cm equals",
+      "options": [
+        "32 m",
+        "2.30 m",
+        "32 cm",
+        "An illegal sum that cannot be converted"
+      ],
+      "answer": "B"
+    }
+  ],
+  "importantConcepts": [
+    "Base quantity — one of the seven independently defined pillars of SI: length (m), mass (kg), time (s), current (A), temperature (K), amount of substance (mol), luminous intensity (cd). Example: the metre is defined by fixing c = 299,792,458 m/s and the second via caesium transitions — two base units already locked to constants of nature.",
+    "Derived quantity — built from base quantities by definition equations: speed (m/s), force (kg·m/s² = N), energy (kg·m²/s² = J), pressure (N/m² = Pa). Example: density = mass/volume gives kg/m³ — water's 1,000 kg/m³ is a derived quantity carrying no hidden constants.",
+    "SI unit — the agreed unit of each quantity, base or derived: N, J, W, Pa, Hz — all traceable to the seven bases. Example: 1 W = 1 J/s = 1 kg·m²/s³; every SI unit unfolds into base units, which is the machinery behind dimensional checking.",
+    "Prefix — decimal multipliers on units: milli (10⁻³), centi (10⁻²), kilo (10³), mega (10⁶), giga (10⁹), nano (10⁻⁹), pico (10⁻¹²). Example: 470 nF capacitors and 2.4 GHz processors sit eleven orders apart on the same prefix ladder — fluency in prefixes is half of practical units work."
+  ],
+  "importantTasks": [
+    "Copy the worked example and hide the result until the last step.",
+    "Name the unit of every term in the formula."
+  ],
+  "confusion": [
+    "Mass and weight are different quantities. The kilogram is the unit of mass.",
+    "A dimensionless quantity can still be physical, as a radian angle is.",
+    "The newton is derived, not a base unit.",
+    "Temperature in a formula is the kelvin scale when the formula was built that way."
+  ],
+  "practice": [
+    "Write Derived unit = combination of base units and say what each symbol means.",
+    "Mark the known values, then substitute one step at a time.",
+    "Finish with the number, the unit, and the direction when the quantity has one."
+  ],
+  "universalFacts": [
+    "Derived unit = combination of base units",
+    "Speed's unit is m/s: distance (m) over time (s) — read the defining equation aloud and the unit writes itself; the same recipe gives N = kg·m/s² and J = N·m."
+  ],
+  "animation3D": "physics",
+  "motionGraphics": "physics",
+  "duplicateType": 1,
+  "mcqs": [
+    {
+      "question": "The SI unit of mass is",
+      "options": [
+        "The gram",
+        "The kilogram",
+        "The newton",
+        "The mole"
+      ],
+      "answer": "B"
+    },
+    {
+      "question": "Speed is",
+      "options": [
+        "A base quantity",
+        "A derived quantity",
+        "Dimensionless",
+        "A prefix"
+      ],
+      "answer": "B"
+    },
+    {
+      "question": "A radian is",
+      "options": [
+        "A base unit of the seven",
+        "A ratio of two lengths",
+        "A unit of force",
+        "The same as a kilogram"
+      ],
+      "answer": "B"
+    },
+    {
+      "question": "2 m + 30 cm equals",
+      "options": [
+        "32 m",
+        "2.30 m",
+        "32 cm",
+        "An illegal sum that cannot be converted"
+      ],
+      "answer": "B"
+    }
+  ],
+  "exercises": [
+    {
+      "question": "Express a force of 5.0 N in base SI units and state the base quantities involved.",
+      "steps": [
+        "One newton is the force that gives 1 kg an acceleration of 1 m/s^2.",
+        "So 1 N = 1 kg m/s^2.",
+        "5.0 N = 5.0 kg m/s^2.",
+        "The base quantities in that unit are mass, length and time.",
+        "No extra prefix remains."
+      ],
+      "answer": "5.0 kg m/s^2, from mass, length and time."
+    }
+  ],
+  "relevance": 94,
+  "unitSlug": "physical-quantities",
+  "topicSlug": "01-physical-quantities-fundamental-and-derived",
+  "topicTitle": "Physical Quantities — Fundamental & Derived",
+  "numericals": [
+    "Problem: A student measures a wire's length five times: 10.2, 10.3, 10.1, 10.2, 10.3 cm. Compute the mean and comment on precision."
+  ],
+  "diagrams": [
+    {
+      "title": "Physical Quantities — Fundamental & Derived — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Physical Quantities — Fundamental & Derived  diagram",
+      "schematic": true,
+      "nodes": [
+        "Physical Quantities — Fundamental & Derived",
+        "Physical quantities and measurement",
+        "Diagram: Physical quantities fundamental and derived - figure 1",
+        "Diagram: Physical quantities fundamental and derived - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Physical Quantities — Fundamental & Derived — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Physical Quantities — Fundamental & Derived labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Seven SI base quantities with units: length (metre), mass (kilogram), time (second), current (ampere), temperature (kelvin), amount (mole), luminous intensity (candela) — everything else is built from these.",
+        "Derived quantities inherit base units: speed = m/s, force = kg·m/s² (the newton), energy = kg·m²/s² (the joule) — write the unit in the final line of every numerical answer.",
+        "Derived unit = combination of base units",
+        "Derived units from base ones: speed = distance/time = m/s; force = mass × acceleration = kg·m/s² = 1 N; energy = force × distance = kg·m²/s² = 1 J — each derived unit is its defining equation read out loud."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "physical-quantities",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Derivation & proof",
+    "bloomLevel": "Apply",
+    "difficulty": "Advanced",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (), \"Physical Quantities — Fundamental & Derived\" is a derivation & proof topic. It is an entry concept of this unit. It completes the unit's conceptual chain.",
+    "coreConcept": "Base quantity — one of the seven independently defined pillars of SI: length (m), mass (kg), time (s), current (A), temperature (K), amount of substance (mol), luminous intensity (cd). Example: the metre is defined by fixing c = 299,792,458 m/s and the second via caesium transitions — two base units already locked to constants of nature.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: ."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Base quantity — one of the seven independently defined pillars of SI: length (m), mass (kg), time (s), current (A), temperature (K), amount of substance (mol), luminous intensity (cd). Example: the metre is defined by fixing c = 299,792,458 m/s and the second via caesium transitions — two base units already locked to constants of nature."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Seven SI base quantities with units: length (metre), mass (kilogram), time (second), current (ampere), temperature (kelvin), amount (mole), luminous intensity (candela) — everything else is built from these. · Derived quantities inherit base units: speed = m/s, force = kg·m/s² (the newton), energy = kg·m²/s² (the joule) — write the unit in the final line of every numerical answer. · Base quantity — one of the seven independently defined pillars of SI: length (m), mass (kg), time (s), current (A), temperature (K), amount of substance (mol), luminous intensity (cd). Example: the metre is defined by fixing c = 299,792,458 m/s and the second via caesium transitions — two base units already locked to constants of nature. · Derived quantity — built from base quantities by definition equations: speed (m/s), force (kg·m/s² = N), energy (kg·m²/s² = J), pressure (N/m² = Pa). Example: density = mass/volume gives kg/m³ — water's 1,000 kg/m³ is a derived quantity carrying no hidden constants."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Derived unit = combination of base units · Derived units from base ones: speed = distance/time = m/s; force = mass × acceleration = kg·m/s² = 1 N; energy = force × distance = kg·m²/s² = 1 J — each derived unit is its defining equation read out loud."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Physical quantities and measurement → Diagram: Physical quantities fundamental and derived - figure 1 → Diagram: Physical quantities fundamental and derived - figure 2 → Diagram: Physical quantities fundamental and derived - figure 3"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "A physical quantity is a property that can be measured. The report of a measurement has a numerical value and a unit. A number without a unit is not a finished physics answer, except for a pure ratio. · The SI base quantities used here are length, mass, time, electric current, temperature, amount of substance and luminous intensity. Their base units are the metre, kilogram, second, ampere, kelvin, mole and candela. · Express a force of 5.0 N in base SI units and state the base quantities involved."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Definition, then formula, then substitution. · A vector answer is incomplete without its direction. · Recall the formula for Physical Quantities — Fundamental & Derived."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite:",
+      "Read the core definition: Base quantity — one of the seven independently defined pillars of SI: length (m), mass (kg), time (s), current (A), temperature (K), amount…",
+      "Study Physical quantities and measurement",
+      "Study Diagram: Physical quantities fundamental and derived - figure 1",
+      "Study Diagram: Physical quantities fundamental and derived - figure 2",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "B…",
+        "De…"
+      ],
+      "mechanism": [
+        "Physical quantities and measurement",
+        "Diagram: Physical quantities fundamental and derived - figure 1",
+        "Diagram: Physical quantities fundamental and derived - figure 2",
+        "Diagram: Physical quantities fundamental and derived - figure 3"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "D…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "T…",
+        "Ex…",
+        "Wri…"
+      ],
+      "commonErrors": [
+        "…",
+        "A…",
+        "Th…",
+        "Tem…"
+      ],
+      "workedPractice": [
+        "…",
+        "Q…",
+        "Na…",
+        "Why…"
+      ],
+      "examFocus": [
+        "…",
+        "A…",
+        "Re…",
+        "Con…"
+      ]
+    },
+    "summary": "Physical Quantities — Fundamental & Derived covers essential principles and applications."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "Name four base SI units.",
+      "Why is the newton a derived unit?",
+      "When may two quantities be added?"
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Physical Quantities — Fundamental & Derived\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Physical Quantities — Fundamental & Derived — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Seven SI base quantities with units: length (metre), mass (kilogram), time (second), current (ampere), temperature (kelvin), amount (mole), luminous intensity (candela) — everything else is built from these.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Derived quantities inherit base units: speed = m/s, force = kg·m/s² (the newton), energy = kg·m²/s² (the joule) — write the unit in the final line of every numerical answer.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Derived unit = combination of base units",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Derived units from base ones: speed = distance/time = m/s; force = mass × acceleration = kg·m/s² = 1 N; energy = force × distance = kg·m²/s² = 1 J — each derived unit is its defining equation read out loud.",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Base quantity — one of the seven independently defined pillars of SI: length (m), mass (kg), time (s), current (A), temperature (K), amount of substance (mol), luminous intensity (cd). Example: the metre is defined by fi…",
+          "definition"
+        ],
+        [
+          "Core concept",
+          "Derived quantity — built from base quantities by definition equations: speed (m/s), force (kg·m/s² = N), energy (kg·m²/s² = J), pressure (N/m² = Pa). Example: density = mass/volume gives kg/m³ — water's 1,000 kg/m³ is a…",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "Mass and weight are different quantities. The kilogram is the unit of mass."
+        ],
+        [
+          "Common error",
+          "A dimensionless quantity can still be physical, as a radian angle is."
+        ],
+        [
+          "Common error",
+          "The newton is derived, not a base unit."
+        ],
+        [
+          "Common error",
+          "Temperature in a formula is the kelvin scale when the formula was built that way."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Derived unit = combination of base units",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Derived units from base ones: speed = distance/time = m/s; force = mass × acceleration = kg·m/s² = 1 N; energy = force × distance = kg·m²/s² = 1 J — each derived unit is its defining equation read out loud.",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Convert every term to SI before substituting.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "A ratio of like quantities has no unit.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The SI unit of mass is",
+          "B"
+        ],
+        [
+          "Q2",
+          "Speed is",
+          "B"
+        ],
+        [
+          "Q3",
+          "A radian is",
+          "B"
+        ],
+        [
+          "Q4",
+          "2 m + 30 cm equals",
+          "B"
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Force–acceleration relation",
+      "type": "line-graph",
+      "xAxis": "Net force (N)",
+      "yAxis": "Acceleration (m/s²)",
+      "relation": "F = ma (linear through origin, slope = 1/m)",
+      "shapeDescription": "Straight line through origin; steeper for smaller mass",
+      "examUse": "Interpret slope and predict change when mass doubles",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Physical Quantities — Fundamental & Derived — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Physical Quantities — Fundamental & Derived  diagram",
+      "schematic": true,
+      "nodes": [
+        "Physical Quantities — Fundamental & Derived",
+        "Physical quantities and measurement",
+        "Diagram: Physical quantities fundamental and derived - figure 1",
+        "Diagram: Physical quantities fundamental and derived - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Physical Quantities — Fundamental & Derived — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Physical Quantities — Fundamental & Derived labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Seven SI base quantities with units: length (metre), mass (kilogram), time (second), current (ampere), temperature (kelvin), amount (mole), luminous intensity (candela) — everything else is built from these.",
+        "Derived quantities inherit base units: speed = m/s, force = kg·m/s² (the newton), energy = kg·m²/s² (the joule) — write the unit in the final line of every numerical answer.",
+        "Derived unit = combination of base units",
+        "Derived units from base ones: speed = distance/time = m/s; force = mass × acceleration = kg·m/s² = 1 N; energy = force × distance = kg·m²/s² = 1 J — each derived unit is its defining equation read out loud."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Physical Quantities — Fundamental & Derived",
+    "classification": "Syllabus topic",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Base quantity — one of the seven independently defined pillars of SI: length (m), mass (kg), time (s), current (A), temperature (K), amount of substance (mol), luminous intensity (cd). Example: the metre is defined by fixing c = 299,792,458 m/s and the second via caesium transitions — two base units already locked to constants of nature.",
+          "Derived quantity — built from base quantities by definition equations: speed (m/s), force (kg·m/s² = N), energy (kg·m²/s² = J), pressure (N/m² = Pa). Example: density = mass/volume gives kg/m³ — water's 1,000 kg/m³ is a derived quantity carrying no hidden constants.",
+          "SI unit — the agreed unit of each quantity, base or derived: N, J, W, Pa, Hz — all traceable to the seven bases. Example: 1 W = 1 J/s = 1 kg·m²/s³; every SI unit unfolds into base units, which is the machinery behind dimensional checking.",
+          "Seven SI base quantities with units: length (metre), mass (kilogram), time (second), current (ampere), temperature (kelvin), amount (mole), luminous intensity (candela) — everything else is built from these.",
+          "Derived quantities inherit base units: speed = m/s, force = kg·m/s² (the newton), energy = kg·m²/s² (the joule) — write the unit in the final line of every numerical answer."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Physical quantities and measurement",
+          "Diagram: Physical quantities fundamental and derived - figure 1",
+          "Diagram: Physical quantities fundamental and derived - figure 2",
+          "Diagram: Physical quantities fundamental and derived - figure 3",
+          "A physical quantity is a property that can be measured. The report of a measurement has a numerical value and a unit. A number without a unit is not a finished physics answer, except for a pure ratio.",
+          "The SI base quantities used here are length, mass, time, electric current, temperature, amount of substance and luminous intensity. Their base units are the metre, kilogram, second, ampere, kelvin, mole and candela."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Derived unit = combination of base units",
+          "Derived units from base ones: speed = distance/time = m/s; force = mass × acceleration = kg·m/s² = 1 N; energy = force × distance = kg·m²/s² = 1 J — each derived unit is its defining equation read out loud."
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "A physical quantity is a property that can be measured. The report of a measurement has a numerical value and a unit. A number without a unit is not a finished physics answer, except for a pure ratio.",
+          "The SI base quantities used here are length, mass, time, electric current, temperature, amount of substance and luminous intensity. Their base units are the metre, kilogram, second, ampere, kelvin, mole and candela.",
+          "Express a force of 5.0 N in base SI units and state the base quantities involved."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "Mass and weight are different quantities. The kilogram is the unit of mass.",
+          "A dimensionless quantity can still be physical, as a radian angle is.",
+          "The newton is derived, not a base unit.",
+          "Temperature in a formula is the kelvin scale when the formula was built that way."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Convert every term to SI before substituting.",
+          "A ratio of like quantities has no unit.",
+          "Definition, then formula, then substitution.",
+          "A vector answer is incomplete without its direction."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": []
+      }
+    ]
+  }
+}

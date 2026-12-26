@@ -1,0 +1,640 @@
+{
+  "title": "Energy of charged capacitor",
+  "unitSlug": "capacitor",
+  "topicSlug": "energy-of-charged-capacitor",
+  "topicTitle": "Energy of charged capacitor",
+  "relevance": 100,
+  "source": "generated",
+  "generatedAt": "2026-09-10T13:48:26.104Z",
+  "notes": [
+    "## 1. Topic Introduction — Energy Held in Empty Space\n\nA charged capacitor stores energy in the electric field between its plates — no moving parts, no chemistry. Discharge it through a flash lamp or a defibrillator and the field's work arrives in a burst. U = ½CV² is the formula NEB keeps testing.",
+    "## 2. Fundamental Concepts (NEB 2022, 2024)\n\n### 2.1 Deriving the stored energy\n\nCharging a capacitor is a gradual process: when charge q has been transferred, the remaining work pushes charge against potential v = q/C. The total work is the area under the Q–V straight line:\n$$W = \\int_0^Q \\frac{q}{C}dq = \\frac{1}{2}\\frac{Q^2}{C} = \\frac{1}{2}CV^2 = \\frac{1}{2}QV$$\n— stored as field energy between the plates. The ½ appears because the *average* voltage during charging is V/2.\n\n### 2.2 Energy density\n\nThe energy per unit volume of an electric field:\n$$u = \\frac{1}{2}\\varepsilon_0 E^2$$\n— energy lives in the field itself, a fact that generalises to electromagnetic waves.\n\n### 2.3 Worked numericals\n\n**Q (3m, 2022):** A capacitor of capacitance 6 μF is charged to a potential difference of 100 V. Calculate the energy stored.\n$$U = \\frac{1}{2}CV^2 = \\frac{1}{2} \\times 6\\times10^{-6} \\times (100)^2 = \\frac{1}{2} \\times 6\\times10^{-6} \\times 10^4 = 0.03 \\text{ J}$$\n\n**Q (2m, 2024):** A 12 μF capacitor is charged to 100 V. How much energy is stored in it?\n$$U = \\frac{1}{2} \\times 12\\times10^{-6} \\times 10^4 = 0.06 \\text{ J}$$\n\n**Q (NEB-style):** A 2 μF capacitor stores 0.01 J. Find the charge.\n$Q = \\sqrt{2UC} = \\sqrt{2 \\times 0.01 \\times 2\\times10^{-6}} = \\sqrt{4\\times10^{-8}} = 2\\times10^{-4}$ C = 200 μC.",
+    "## 3. Conceptual Relationships\n\n- **To Topic 90:** U = ½QV is the area under the charging curve — potential energy language.\n- **To Topic 93/94:** C sets the storage capacity.\n- **To fields:** energy density ½ε₀E² makes field energy a real, localised physical quantity.",
+    "## 4. Exam Orientation and Previous Year Questions (NEB)\n\n### 4.1 Verified PYQs from the solved-paper bank\n\n| Year | Unit | Topic | Question | Marks | Type |\n|---|---|---|---|---|---|\n| 2078/2022 | Electricity | Capacitor | A capacitor of capacitance 6 μF is charged to a potential difference of 100 V. Calculate the energy stored in it. | 3 | Numerical |\n| 2080/2024 | Electricity | Capacitor | A 12 μF capacitor is charged to 100 V. How much energy is stored in it? | 2 | Numerical |\n\n### 4.2 Likely additional forms (NEB-style)\n\n1. Derive U = ½CV² (3–4m).\n2. Find Q or V from stored energy (2–3m).\n3. State the energy density of an electric field (2m).\n\n### 4.3 Common examination mistakes\n\n1. Dropping the ½ — writing U = CV².\n2. Forgetting to square V.\n3. Mixing μF and F — 6 μF is 6×10⁻⁶ F.",
+    "```svg Energy stored = ½CV² = Q²/2C\n<svg viewBox=\"0 0 640 220\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"220\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><path d=\"M120 170 L 420 80 L 420 170 Z\" fill=\"#eff6ff\" opacity=\"0.6\"/><line x1=\"120\" y1=\"170\" x2=\"420\" y2=\"80\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><text x=\"270\" y=\"140\" fill=\"#1d4ed8\">U = &#189;QV</text><text x=\"90\" y=\"60\" fill=\"#111827\">V</text><text x=\"470\" y=\"200\" fill=\"#111827\">Q</text><text x=\"320\" y=\"210\" fill=\"#6b7280\" font-size=\"12\">the charge builds against its own voltage — hence the half</text></g></svg>\n```",
+    "**Capacitor energy — forms classified**\n\n| Form | Formula | Best when |\n|---|---|---|\n| Charge form | U = Q^2/2C | Q known |\n| Voltage form | U = 1/2 C V^2 | V known |\n| Mixed | U = 1/2 QV | Always true |",
+    "## Capacitors",
+    "Two conductors separated by a dielectric store charge: Q = CV, C = ε0A/d (parallel plates), energy U = ½CV² = Q²/2C. Series: 1/C = Σ1/Ci; parallel: C = ΣCi. A dielectric increases C by factor k. Capacitors block DC but pass AC - used in filters, tuning and timing circuits.",
+    "### Diagram: Energy of charged capacitor - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Energy of charged capacitor - figure 2 axes sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">independent quantity</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">dependent quantity</text>\n  <polyline points=\"80,220 180,190 280,120 380,90 460,60\" fill=\"none\" stroke=\"#2b6cb0\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">typical relation</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Energy of charged capacitor - figure 2</text>\n</svg>\n```",
+    "### Diagram: Energy of charged capacitor - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Energy of charged capacitor - figure 3 cause and effect\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">law</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">equation</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">result</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Energy of charged capacitor - figure 3</text>\n</svg>\n```",
+    "### Diagram: Energy of charged capacitor - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Energy of charged capacitor - figure 4 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">quantity</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">symbol</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">SI unit</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">force</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">F</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">newton</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">E</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">joule</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">power</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">P</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">watt</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Energy of charged capacitor - figure 4</text>\n</svg>\n```",
+    "### Diagram: Energy of charged capacitor - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Energy of charged capacitor - figure 5 labelled sketch\">\n<ellipse cx=\"300\" cy=\"150\" rx=\"55\" ry=\"55\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"154\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">system</text>\n  <line x1=\"300.0\" y1=\"95.0\" x2=\"300.0\" y2=\"20.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"300.0\" cy=\"95.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"300.0\" y=\"24.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">direction</text>\n  <line x1=\"355.0\" y1=\"150.0\" x2=\"430.0\" y2=\"150.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"355.0\" cy=\"150.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"430.0\" y=\"154.0\" text-anchor=\"start\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">magnitude</text>\n  <line x1=\"300.0\" y1=\"205.0\" x2=\"300.0\" y2=\"280.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"300.0\" cy=\"205.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"300.0\" y=\"284.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">surface</text>\n  <line x1=\"245.0\" y1=\"150.0\" x2=\"170.0\" y2=\"150.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"245.0\" cy=\"150.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"170.0\" y=\"154.0\" text-anchor=\"end\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observer</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Energy of charged capacitor - figure 5</text>\n</svg>\n```"
+  ],
+  "confusion": [
+    "**The ½ is real:** U = ½CV² = ½QV = Q²/2C — three equivalent forms.",
+    "**Energy sits in the field**, not \"on the plates\" — density ½ε₀E²."
+  ],
+  "bounds": [
+    "Limit to remember: capacitance c = q/v; parallel-plate c = ε₀a/d (larger with dielectric: c = ε₀εᵣa/d)."
+  ],
+  "practice": [
+    "Why does a capacitor deliver its energy faster than a battery?"
+  ],
+  "universalFacts": [
+    "A defibrillator's ~200 J arrives from a capacitor of a few hundred μF charged to nearly a kilovolt."
+  ],
+  "examples": [
+    "***NEB 2022*** — 6 μF at 100 V: 0.03 J. ***NEB 2024*** — 12 μF at 100 V: 0.06 J."
+  ],
+  "practiceQuestions": [
+    "**Numerical (3m): Find the energy in a 100 μF capacitor at 50 V.** — U = ½ × 10⁻⁴ × 2500 = 0.125 J."
+  ],
+  "formulas": [
+    "- U = ½CV² = ½QV = Q²/2C\n- Energy density: u = ½ε₀E²"
+  ],
+  "numericals": [
+    "Find the energy density in a vacuum field of 1.0 × 10^6 V/m. Use ε0 = 8.85 × 10^−12."
+  ],
+  "keyPoints": [
+    "U = ½CV² = ½QV = Q²/2C: three faces of the same energy — pick V-form for fixed voltage (battery connected), Q-form for fixed charge (battery removed); the choice decides whether a dielectric raises or lowers the stored energy."
+  ],
+  "summary": "Charging a capacitor stores energy in its electric field: integrating the charging work gives $U = \\frac{1}{2}CV^2 = \\frac{1}{2}QV = \\frac{Q^2}{2C}$ — the ½ because the average charging voltage is V/2. NEB 2022's 6 μF at 100 V stores 0.03 J (3m); NEB 2024's 12 μF at 100 V stores 0.06 J (2m). Per unit volume the field holds $u = \\frac{1}{2}\\varepsilon_0 E^2$ — energy localised in space itself, the seed idea of electromagnetic waves. Discharged rapidly (flash, defibrillator), the field's work arrives in a burst no battery can match.",
+  "mcqs": [
+    {
+      "question": "Energy stored in a capacitor is:",
+      "options": [
+        "CV²",
+        "½CV²",
+        "2CV²",
+        "½C²V"
+      ],
+      "answer": "B",
+      "explanation": "Three equivalent forms."
+    },
+    {
+      "question": "NEB 2022: 6 μF at 100 V stores:",
+      "options": [
+        "0.03 J",
+        "0.06 J",
+        "0.6 J",
+        "3 J"
+      ],
+      "answer": "A",
+      "explanation": "½ × 6×10⁻⁶ × 10⁴."
+    },
+    {
+      "question": "NEB 2024: 12 μF at 100 V stores:",
+      "options": [
+        "0.03 J",
+        "0.06 J",
+        "0.6 J",
+        "1.2 J"
+      ],
+      "answer": "B",
+      "explanation": "½ × 12×10⁻⁶ × 10⁴."
+    },
+    {
+      "question": "The ½ in U = ½CV² arises because:",
+      "options": [
+        "Of energy loss",
+        "Average voltage is V/2 during charging",
+        "C changes",
+        "Of the dielectric"
+      ],
+      "answer": "B",
+      "explanation": "Q–V line area."
+    },
+    {
+      "question": "Energy density of an electric field is:",
+      "options": [
+        "ε₀E²",
+        "½ε₀E²",
+        "2ε₀E²",
+        "E²/ε₀"
+      ],
+      "answer": "B",
+      "explanation": "Field energy per volume."
+    },
+    {
+      "question": "U in terms of Q and C:",
+      "options": [
+        "Q²C",
+        "Q²/2C",
+        "QC",
+        "Q/C"
+      ],
+      "answer": "B",
+      "explanation": "Eliminate V."
+    },
+    {
+      "question": "A charged capacitor's energy resides:",
+      "options": [
+        "On the positive plate",
+        "On the negative plate",
+        "In the field between plates",
+        "In the wires"
+      ],
+      "answer": "C",
+      "explanation": "Field energy."
+    },
+    {
+      "question": "Doubling V at fixed C multiplies U by:",
+      "options": [
+        "2",
+        "4",
+        "8",
+        "16"
+      ],
+      "answer": "B",
+      "explanation": "V² dependence."
+    }
+  ],
+  "importantStatements": [
+    "\"The energy stored in a charged capacitor is half the product of its capacitance and the square of the potential difference.\""
+  ],
+  "examNotes": [
+    "Quote all three equivalent forms; the derivation from Q–V area earns full marks."
+  ],
+  "examShortTricks": [
+    "\"U = ½ × μF × V² — watch the exponents.\""
+  ],
+  "specialNotes": [
+    "A sketched sign convention is part of the data.",
+    "A dimensionless ratio still needs the two quantities named."
+  ],
+  "importantNotes": [
+    "Verified PYQs: 0.03 J (2022, 3m); 0.06 J (2024, 2m)."
+  ],
+  "importantConcepts": [
+    "**Average voltage V/2 during charging** is where the ½ comes from."
+  ],
+  "importantTasks": [
+    "Copy the worked example and hide the result until the last step.",
+    "Name the unit of every term in the formula."
+  ],
+  "mcs": [
+    {
+      "question": "Energy density in vacuum is",
+      "options": [
+        "(1/2) ε0 E^2",
+        "ε0 E",
+        "C V",
+        "Q/V"
+      ],
+      "answer": "A"
+    },
+    {
+      "question": "Doubling E multiplies the energy density by",
+      "options": [
+        "2",
+        "4",
+        "1/2",
+        "ε0"
+      ],
+      "answer": "B"
+    },
+    {
+      "question": "U = (1/2) Q V is",
+      "options": [
+        "Wrong by definition",
+        "Equivalent to (1/2) C V^2",
+        "The battery work with no half",
+        "A magnetic energy"
+      ],
+      "answer": "B"
+    },
+    {
+      "question": "The energy is stored",
+      "options": [
+        "In the field between the plates",
+        "Only in the connecting wire",
+        "As kinetic energy of the plates",
+        "In the battery after disconnection"
+      ],
+      "answer": "A"
+    }
+  ],
+  "exercises": [
+    {
+      "question": "Find the energy density in a vacuum field of 1.0 × 10^6 V/m. Use ε0 = 8.85 × 10^−12.",
+      "steps": [
+        "u = (1/2) ε0 E^2.",
+        "E^2 = 1.0 × 10^12.",
+        "ε0 E^2 = 8.85.",
+        "Half of that is 4.4 J/m^3.",
+        "The density depends on the field, not on which capacitor produced it."
+      ],
+      "answer": "4.4 J/m^3."
+    }
+  ],
+  "enrichedContent": {
+    "notes": [
+      "## 1. Topic Introduction — Energy Held in Empty Space\n\nA charged capacitor stores energy in the electric field between its plates — no moving parts, no chemistry. Discharge it through a flash lamp or a defibrillator and the field's work arrives in a burst. U = ½CV² is the formula NEB keeps testing.",
+      "## 2. Fundamental Concepts (NEB 2022, 2024)\n\n### 2.1 Deriving the stored energy\n\nCharging a capacitor is a gradual process: when charge q has been transferred, the remaining work pushes charge against potential v = q/C. The total work is the area under the Q–V straight line:\n$$W = \\int_0^Q \\frac{q}{C}dq = \\frac{1}{2}\\frac{Q^2}{C} = \\frac{1}{2}CV^2 = \\frac{1}{2}QV$$\n— stored as field energy between the plates. The ½ appears because the *average* voltage during charging is V/2.\n\n### 2.2 Energy density\n\nThe energy per unit volume of an electric field:\n$$u = \\frac{1}{2}\\varepsilon_0 E^2$$\n— energy lives in the field itself, a fact that generalises to electromagnetic waves.\n\n### 2.3 Worked numericals\n\n**Q (3m, 2022):** A capacitor of capacitance 6 μF is charged to a potential difference of 100 V. Calculate the energy stored.\n$$U = \\frac{1}{2}CV^2 = \\frac{1}{2} \\times 6\\times10^{-6} \\times (100)^2 = \\frac{1}{2} \\times 6\\times10^{-6} \\times 10^4 = 0.03 \\text{ J}$$\n\n**Q (2m, 2024):** A 12 μF capacitor is charged to 100 V. How much energy is stored in it?\n$$U = \\frac{1}{2} \\times 12\\times10^{-6} \\times 10^4 = 0.06 \\text{ J}$$\n\n**Q (NEB-style):** A 2 μF capacitor stores 0.01 J. Find the charge.\n$Q = \\sqrt{2UC} = \\sqrt{2 \\times 0.01 \\times 2\\times10^{-6}} = \\sqrt{4\\times10^{-8}} = 2\\times10^{-4}$ C = 200 μC.",
+      "## 3. Conceptual Relationships\n\n- **To Topic 90:** U = ½QV is the area under the charging curve — potential energy language.\n- **To Topic 93/94:** C sets the storage capacity.\n- **To fields:** energy density ½ε₀E² makes field energy a real, localised physical quantity.",
+      "## 4. Exam Orientation and Previous Year Questions (NEB)\n\n### 4.1 Verified PYQs from the solved-paper bank\n\n| Year | Unit | Topic | Question | Marks | Type |\n|---|---|---|---|---|---|\n| 2078/2022 | Electricity | Capacitor | A capacitor of capacitance 6 μF is charged to a potential difference of 100 V. Calculate the energy stored in it. | 3 | Numerical |\n| 2080/2024 | Electricity | Capacitor | A 12 μF capacitor is charged to 100 V. How much energy is stored in it? | 2 | Numerical |\n\n### 4.2 Likely additional forms (NEB-style)\n\n1. Derive U = ½CV² (3–4m).\n2. Find Q or V from stored energy (2–3m).\n3. State the energy density of an electric field (2m).\n\n### 4.3 Common examination mistakes\n\n1. Dropping the ½ — writing U = CV².\n2. Forgetting to square V.\n3. Mixing μF and F — 6 μF is 6×10⁻⁶ F.",
+      "```svg Energy stored = ½CV² = Q²/2C\n<svg viewBox=\"0 0 640 220\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"220\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><path d=\"M120 170 L 420 80 L 420 170 Z\" fill=\"#eff6ff\" opacity=\"0.6\"/><line x1=\"120\" y1=\"170\" x2=\"420\" y2=\"80\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><text x=\"270\" y=\"140\" fill=\"#1d4ed8\">U = &#189;QV</text><text x=\"90\" y=\"60\" fill=\"#111827\">V</text><text x=\"470\" y=\"200\" fill=\"#111827\">Q</text><text x=\"320\" y=\"210\" fill=\"#6b7280\" font-size=\"12\">the charge builds against its own voltage — hence the half</text></g></svg>\n```",
+      "**Capacitor energy — forms classified**\n\n| Form | Formula | Best when |\n|---|---|---|\n| Charge form | U = Q^2/2C | Q known |\n| Voltage form | U = 1/2 C V^2 | V known |\n| Mixed | U = 1/2 QV | Always true |"
+    ],
+    "confusion": [
+      "**The ½ is real:** U = ½CV² = ½QV = Q²/2C — three equivalent forms.",
+      "**Energy sits in the field**, not \"on the plates\" — density ½ε₀E²."
+    ],
+    "keyPoints": [
+      "U = ½CV² = ½QV = Q²/2C."
+    ],
+    "importantConcepts": [
+      "**Average voltage V/2 during charging** is where the ½ comes from."
+    ],
+    "examples": [
+      "***NEB 2022*** — 6 μF at 100 V: 0.03 J. ***NEB 2024*** — 12 μF at 100 V: 0.06 J."
+    ],
+    "universalFacts": [
+      "A defibrillator's ~200 J arrives from a capacitor of a few hundred μF charged to nearly a kilovolt."
+    ],
+    "importantStatements": [
+      "\"The energy stored in a charged capacitor is half the product of its capacitance and the square of the potential difference.\""
+    ],
+    "importantNotes": [
+      "Verified PYQs: 0.03 J (2022, 3m); 0.06 J (2024, 2m)."
+    ],
+    "examShortTricks": [
+      "\"U = ½ × μF × V² — watch the exponents.\""
+    ],
+    "examNotes": [
+      "Quote all three equivalent forms; the derivation from Q–V area earns full marks."
+    ],
+    "formulas": [
+      "- U = ½CV² = ½QV = Q²/2C\n- Energy density: u = ½ε₀E²"
+    ],
+    "practice": [
+      "Why does a capacitor deliver its energy faster than a battery?"
+    ],
+    "practiceQuestions": [
+      "**Numerical (3m): Find the energy in a 100 μF capacitor at 50 V.** — U = ½ × 10⁻⁴ × 2500 = 0.125 J."
+    ]
+  },
+  "diagrams": [
+    {
+      "title": "Energy of charged capacitor — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Energy of charged capacitor Capacitor diagram",
+      "schematic": true,
+      "nodes": [
+        "Combination of capacitors",
+        "Energy of charged capacitor",
+        "1. Topic Introduction — Energy Held in Empty Space",
+        "2. Fundamental Concepts (NEB 2022, 2024)",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Energy of charged capacitor — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Energy of charged capacitor labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "U = ½CV² = ½QV = Q²/2C: three faces of the same energy — pick V-form for fixed voltage (battery connected), Q-form for fixed charge (battery removed); the choice decides whether a dielectric raises or lowers the stored energy.",
+        "- U = ½CV² = ½QV = Q²/2C\n- Energy density: u = ½ε₀E²"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "capacitor",
+    "syllabusIndex": 56,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Capacitance and capacitor",
+      "Parallel plate capacitor",
+      "Combination of capacitors"
+    ],
+    "leadsTo": [
+      "Effect of a dielectric: polarization and displacement"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Capacitor",
+    "nebPriorityScore": 67,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 56,
+    "nebQuestionNumbers": "Group B SAQ (5 marks)",
+    "askingPattern": "Group B SAQ (5 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Capacitor), \"Energy of charged capacitor\" is a quantitative concept topic. It builds on: Parallel plate capacitor; Combination of capacitors. It prepares the learner for: Effect of a dielectric: polarization and displacement. NEB asks it through Group B SAQ (5 marks).",
+    "coreConcept": "Average voltage V/2 during charging is where the ½ comes from.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Parallel plate capacitor and Combination of capacitors before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Average voltage V/2 during charging is where the ½ comes from."
+      },
+      {
+        "stage": "Key principles",
+        "content": "U = ½CV² = ½QV = Q²/2C: three faces of the same energy — pick V-form for fixed voltage (battery connected), Q-form for fixed charge (battery removed); the choice decides whether a dielectric raises or lowers the stored energy. · Average voltage V/2 during charging is where the ½ comes from."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- U = ½CV² = ½QV = Q²/2C\n- Energy density: u = ½ε₀E²"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Energy Held in Empty Space → 2. Fundamental Concepts (NEB 2022, 2024) → 3. Conceptual Relationships → 4. Exam Orientation and Previous Year Questions (NEB)"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Covers only: energy of charged capacitor (within Capacitor). · Out of scope here: topics of neighbouring units in Physics — don't mix them. · State the limit / condition where a formula or rule stops being valid before applying it."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "NEB 2022 — 6 μF at 100 V: 0.03 J. NEB 2024 — 12 μF at 100 V: 0.06 J. · Why does a capacitor deliver its energy faster than a battery?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "Quote all three equivalent forms; the derivation from Q–V area earns full marks. · \"U = ½ × μF × V² — watch the exponents.\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Combination of capacitors",
+      "Read the core definition: Average voltage V/2 during charging is where the ½ comes from.",
+      "Study 1. Topic Introduction — Energy Held in Empty Space",
+      "Study 2. Fundamental Concepts (NEB 2022, 2024)",
+      "Study 3. Conceptual Relationships",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Energy Held in Empty Space",
+        "2. Fundamental Concepts (NEB 2022, 2024)",
+        "3. Conceptual Relationships",
+        "4. Exam Orientation and Previous Year Questions (NEB)"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "O…",
+        "St…",
+        "Lim…"
+      ],
+      "applications": [
+        "…",
+        "W…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "F…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "Charging a capacitor stores energy in its electric field: integrating the charging work gives $U = \\frac{1}{2}CV^2 = \\frac{1}{2}QV = \\frac{Q^2}{2C}$ — the ½ because the average charging voltage is V/2. NEB 2022's 6 μF at 100 V stores 0.03 J (3m); NEB 2024's 12 μF at 100 V stores 0.06 J (2m). Per unit volume the field holds $u = \\frac{1}{2}\\varepsilon_0 E^2$ — energy localised in space itself, the seed idea of electromagnetic waves. Discharged rapidly (flash, defibrillator), the field's work arrives in a burst no battery can match."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**Numerical (3m): Find the energy in a 100 μF capacitor at 50 V.** — U = ½ × 10⁻⁴ × 2500 = 0.125 J.",
+      "***NEB 2022*** — 6 μF at 100 V: 0.03 J. ***NEB 2024*** — 12 μF at 100 V: 0.06 J.",
+      "Explain: U = ½CV² = ½QV = Q²/2C: three faces of the same energy — pick V-form for fixed voltage (battery connected), Q-form for fixed charge (battery removed); the choice decides whether a dielectric raises or lowers the stored energy."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Energy of charged capacitor\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Energy of charged capacitor — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "U = ½CV² = ½QV = Q²/2C: three faces of the same energy — pick V-form for fixed voltage (battery connected), Q-form for fixed charge (battery removed); the choice decides whether a dielectric raises or lowers the stored e…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- U = ½CV² = ½QV = Q²/2C\n- Energy density: u = ½ε₀E²",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Average voltage V/2 during charging is where the ½ comes from.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "The ½ is real",
+          "U = ½CV² = ½QV = Q²/2C — three equivalent forms."
+        ],
+        [
+          "Energy sits in the field, not \"on the plates\"",
+          "density ½ε₀E²."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- U = ½CV² = ½QV = Q²/2C\n- Energy density: u = ½ε₀E²",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "\"U = ½ × μF × V² — watch the exponents.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Energy density in vacuum is",
+          "A"
+        ],
+        [
+          "Q2",
+          "Doubling E multiplies the energy density by",
+          "B"
+        ],
+        [
+          "Q3",
+          "U = (1/2) Q V is",
+          "B"
+        ],
+        [
+          "Q4",
+          "The energy is stored",
+          "A"
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Energy of charged capacitor — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Energy of charged capacitor Capacitor diagram",
+      "schematic": true,
+      "nodes": [
+        "Combination of capacitors",
+        "Energy of charged capacitor",
+        "1. Topic Introduction — Energy Held in Empty Space",
+        "2. Fundamental Concepts (NEB 2022, 2024)",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Energy of charged capacitor — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Energy of charged capacitor labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "U = ½CV² = ½QV = Q²/2C: three faces of the same energy — pick V-form for fixed voltage (battery connected), Q-form for fixed charge (battery removed); the choice decides whether a dielectric raises or lowers the stored energy.",
+        "- U = ½CV² = ½QV = Q²/2C\n- Energy density: u = ½ε₀E²"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Energy of charged capacitor",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Charging a capacitor stores energy in its electric field: integrating the charging work gives $U = \\frac{1}{2}CV^2 = \\frac{1}{2}QV = \\frac{Q^2}{2C}$ — the ½ because the average charging voltage is V/2. NEB 2022's 6 μF at 100 V stores 0.03 J (3m); NEB 2024's 12 μF at 100 V stores 0.06 J (2m). Per unit volume the field holds $u = \\frac{1}{2}\\varepsilon_0 E^2$ — energy localised in space itself, the seed idea of electromagnetic waves. Discharged rapidly (flash, defibrillator), the field's work arrives in a burst no battery can match.",
+          "**Average voltage V/2 during charging** is where the ½ comes from.",
+          "U = ½CV² = ½QV = Q²/2C: three faces of the same energy — pick V-form for fixed voltage (battery connected), Q-form for fixed charge (battery removed); the choice decides whether a dielectric raises or lowers the stored energy."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Energy Held in Empty Space",
+          "2. Fundamental Concepts (NEB 2022, 2024)",
+          "3. Conceptual Relationships",
+          "4. Exam Orientation and Previous Year Questions (NEB)",
+          "\"The energy stored in a charged capacitor is half the product of its capacitance and the square of the potential difference.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- U = ½CV² = ½QV = Q²/2C\n- Energy density: u = ½ε₀E²"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***NEB 2022*** — 6 μF at 100 V: 0.03 J. ***NEB 2024*** — 12 μF at 100 V: 0.06 J."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**The ½ is real:** U = ½CV² = ½QV = Q²/2C — three equivalent forms.",
+          "**Energy sits in the field**, not \"on the plates\" — density ½ε₀E²."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"U = ½ × μF × V² — watch the exponents.\"",
+          "Quote all three equivalent forms; the derivation from Q–V area earns full marks."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks)",
+          "**Numerical (3m): Find the energy in a 100 μF capacitor at 50 V.** — U = ½ × 10⁻⁴ × 2500 = 0.125 J."
+        ]
+      }
+    ]
+  }
+}

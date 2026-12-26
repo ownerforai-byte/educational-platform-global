@@ -1,0 +1,554 @@
+{
+  "title": "Discovery of the Electron — Cathode Rays",
+  "unitSlug": "atomic-structure",
+  "topicSlug": "discovery-of-electron-and-its-properties",
+  "topicTitle": "Discovery Of Electron And Its Properties",
+  "relevance": 80,
+  "notes": [
+    "### Focus of this tab",
+    "The discovery of the electron through cathode-ray experiments — the first subatomic particle, and the starting point of every atomic model. (It sits in this unit as the experimental foundation of electronic structure.)",
+    "### The cathode-ray tube experiments",
+    "• A gas at low pressure (≈10⁻² atm) in a discharge tube with ≈10 000 V across the electrodes emits rays from the cathode that travel in straight lines (shadow of the Maltese cross), carry momentum (paddle-wheel rotation) and heat the target.",
+    "• **Electric field:** the rays bend toward the positive plate → negatively charged.",
+    "• **Magnetic field:** they bend in the direction expected for negative charges.",
+    "• The deflection is independent of the gas and cathode material → the particle is a universal constituent of all matter.",
+    "### Thomson's measurements (1897)",
+    "Crossed E and B fields (velocity selector): undeflected when Eq = Bqv → v = E/B. Then switching off B gives the deflection, yielding e/m = 1.76 × 10¹¹ C kg⁻¹ — about 1837 times larger than the hydrogen ion's e/m. Since the charge is later shown to be the same unit charge, the particle must be ≈1837 times lighter than hydrogen: a new particle, the electron.",
+    "### Millikan's oil-drop experiment (1909)",
+    "Balancing the electric force against the weight of a charged oil drop gave the charge of a single electron: e = 1.602 × 10⁻¹⁹ C (quantised — all drops carry integer multiples of e). Combined with e/m, the electron mass is m = 9.109 × 10⁻³¹ kg (0.000549 u).",
+    "### Why this matters for the atomic models",
+    "Once atoms contain light negative electrons, something positive must balance them — the direct motivation for Thomson's plum-pudding model and then Rutherford's nucleus. The electron also completes the electronic-structure story: its arrangement in orbitals is what this unit's quantum numbers describe.",
+    "**Cathode rays — properties classified**\n\n| Property class | Behaviour | Significance |\n|---|---|---|\n| Path | Straight line, cast shadows | Wave-like travel |\n| Field response | Deflected by E and B fields | Negatively charged |\n| Material dependence | Independent of gas/electrode | Universal constituent |\n| Effect on matter | Fluorescence, X-ray production | Energy carriers |",
+    "## Atomic structure",
+    "Atoms have a nucleus (protons + neutrons) and electrons. Bohr's model allowed only fixed orbits with angular momentum h/2π, explaining hydrogen's line spectrum: energy level En = -13.6/n² eV. Quantum numbers (n, l, m, s) describe orbitals; the Aufbau principle, Pauli exclusion and Hund's rule fill them. Heisenberg's uncertainty principle ended the fixed-orbit picture - electrons live in probability clouds.",
+    "### Diagram: Discovery of electron and its properties - figure 1\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Discovery of electron and its properties - figure 1 reaction scheme\">\n<rect x=\"70\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reactant</text>\n  <rect x=\"250\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">conditions</text>\n  <rect x=\"430\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">product</text>\n  <polyline points=\"210,120 230,120 230,120 244,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,120 236,115 236,125\" fill=\"#4a5568\"/>\n  <polyline points=\"390,120 410,120 410,120 424,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,120 416,115 416,125\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Discovery of electron and its properties - figure 1</text>\n</svg>\n```",
+    "### Diagram: Discovery of electron and its properties - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Discovery of electron and its properties - figure 2 comparison table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observation</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reason</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">colour</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">changes</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">ions</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">gas/solid</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">bonds</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">released</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">exothermic</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Discovery of electron and its properties - figure 2</text>\n</svg>\n```",
+    "### Diagram: Discovery of electron and its properties - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Discovery of electron and its properties - figure 3 structure layers\">\n<rect x=\"140\" y=\"60\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"84\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">shell - outer</text>\n  <rect x=\"140\" y=\"102\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"126\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">subshell - s, p, d</text>\n  <rect x=\"140\" y=\"144\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"168\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">orbital - 2 electrons</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Discovery of electron and its properties - figure 3</text>\n</svg>\n```",
+    "### Diagram: Discovery of electron and its properties - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Discovery of electron and its properties - figure 4 composition\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 242.9,222.8 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"247.1\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">40%</text>\n  <path d=\"M190,150 L242.9,222.8 A90,90 0 0 1 104.4,177.8 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"207.1\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,177.8 A90,90 0 0 1 137.1,77.2 Z\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"132.9\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <path d=\"M190,150 L137.1,77.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"92.9\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">10%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element A</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element B</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element C</text>\n  <rect x=\"330\" y=\"170\" width=\"14\" height=\"14\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"182\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">other</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Discovery of electron and its properties - figure 4</text>\n</svg>\n```",
+    "### Diagram: Discovery of electron and its properties - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Discovery of electron and its properties - figure 5 trend sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">down the group</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">property</text>\n  <polyline points=\"80,80 180,110 280,140 380,175 460,205\" fill=\"none\" stroke=\"#b7791f\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">gradual change</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Discovery of electron and its properties - figure 5</text>\n</svg>\n```"
+  ],
+  "confusion": [
+    "❌ Cathode rays are electromagnetic waves. ✅ They are streams of charged particles — waves are not deflected by E/B fields.",
+    "❌ The cathode-ray properties depend on the gas used. ✅ They are independent of gas and electrode material, which is why the particle is universal.",
+    "❌ Millikan measured e/m. ✅ He measured e alone; Thomson had already measured e/m."
+  ],
+  "practice": [
+    "List five properties of cathode rays and the conclusion drawn from each.",
+    "How did Thomson determine e/m with crossed electric and magnetic fields?",
+    "Describe Millikan's oil-drop experiment and its result.",
+    "Why does the identical e/m for different cathode materials prove a universal particle?"
+  ],
+  "formulas": [
+    "$$\\frac{e}{m}=1.76\\times10^{11}\\ \\text{C kg}^{-1};\\quad e=1.602\\times10^{-19}\\ \\text{C};\\quad m_{e}=9.109\\times10^{-31}\\ \\text{kg}$$",
+    "$$Eq=Bqv\\ (\\text{velocity selector condition})$$"
+  ],
+  "universalFacts": [
+    "The electron is ≈1837 times lighter than a hydrogen atom — the lightest known charged particle.",
+    "Thomson received the 1906 Nobel Prize; Millikan the 1923 Nobel Prize.",
+    "Cathode rays travel in straight lines but are deflected by fields — the basis of the old CRT television."
+  ],
+  "examples": [
+    "**Problem:** An electron beam passes undeflected through E = 3.4 × 10⁴ V/m and B = 2 × 10⁻³ T. Find its speed. **Solution:** v = E/B = 1.7 × 10⁷ m s⁻¹."
+  ],
+  "importantNotes": [
+    "Distinguish the three milestones: cathode rays (nature), e/m (Thomson), e (Millikan).",
+    "Link the electron's discovery to the need for positive charge in the atom."
+  ],
+  "mcqs": [
+    {
+      "question": "The charge-to-mass ratio of the electron is:",
+      "options": [
+        "1.76 × 10¹¹ C kg⁻¹",
+        "9.1 × 10⁻³¹ C kg⁻¹",
+        "1.6 × 10⁻¹⁹ C kg⁻¹",
+        "1.76 × 10⁻¹¹ C kg⁻¹"
+      ],
+      "answer": "A"
+    }
+  ],
+  "visualType": "cathode-ray",
+  "source": "ravikishan",
+  "filename": "21-electron-and-cathode-rays.json",
+  "keyPoints": [],
+  "importantStatements": [
+    "The electron's charge-to-mass ratio (e/m = 1.76 × 10¹¹ C/kg) is identical for cathode rays from any gas or metal, proving the electron is a universal constituent of all matter.",
+    "Millikan's oil-drop experiment fixed the electron's charge as 1.602 × 10⁻¹⁹ C; combined with Thomson's e/m this gives the electron mass 9.1 × 10⁻³¹ kg, about 1/1837 of a proton."
+  ],
+  "examShortTricks": [],
+  "importantConcepts": [],
+  "practiceQuestions": [],
+  "summary": "The Electron — Discovery & Properties of Cathode Rays covers essential principles and applications.",
+  "specialNotes": [
+    "Cathode-ray properties are independent of the gas and the cathode metal — this universality is the key evidence that electrons are building blocks of all atoms.",
+    "At very low pressure (~10⁻⁴ atm) rays travel unimpeded; at higher pressure they are scattered — mention the pressure condition in long answers."
+  ],
+  "examNotes": [
+    "For 'properties of cathode rays', give four: straight-line travel, negative deflection in E and B fields, eject cathode material, penetrate thin metal foils.",
+    "e/m = 1.759 × 10¹¹ C kg⁻¹ (Thomson) and e = 1.602 × 10⁻¹⁹ C (Millikan) — quote both values when asked for the electron's discovery chain."
+  ],
+  "importantTasks": [
+    "Draw the discharge-tube labelling: cathode, anode, slits, electric plates, fluorescent screen.",
+    "Rehearse the derivation chain: Thomson's e/m → Millikan's e → electron mass m = e ÷ (e/m)."
+  ],
+  "animation3D": "chemistry",
+  "motionGraphics": "chemistry",
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Describe the properties of cathode rays.",
+      "steps": [
+        "Travel straight, cast shadows",
+        "Deflected by fields toward the positive plate",
+        "Same e/m regardless of gas → universal electron",
+        "Produce fluorescence and X-rays on glass"
+      ],
+      "answer": "Cathode rays are streams of electrons with a fixed charge-to-mass ratio."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "Cathode rays consist of:",
+      "options": [
+        "Protons",
+        "Electrons",
+        "Neutrons",
+        "Photons"
+      ],
+      "answer": "B",
+      "explanation": "Thomson's discovery."
+    },
+    {
+      "question": "Cathode ray e/m ratio:",
+      "options": [
+        "Varies with gas",
+        "Is constant",
+        "Is zero",
+        "Depends on voltage"
+      ],
+      "answer": "B",
+      "explanation": "Universal particle."
+    }
+  ],
+  "numericals": [
+    "Problem: State how cathode rays behave in an electric field and what that proves about their charge."
+  ],
+  "diagrams": [
+    {
+      "caption": "Rutherford nuclear model",
+      "imageUrl": null,
+      "searchQuery": "Rutherford nuclear model gold foil experiment diagram"
+    },
+    {
+      "caption": "Bohr's atomic model energy levels",
+      "imageUrl": null,
+      "searchQuery": "Bohr atomic model energy levels hydrogen spectrum"
+    },
+    {
+      "caption": "Electron orbitals s p d f",
+      "imageUrl": null,
+      "searchQuery": "electron orbitals s p d f shape diagram"
+    },
+    {
+      "caption": "Aufbau principle orbital filling",
+      "imageUrl": null,
+      "searchQuery": "Aufbau principle orbital filling order diagram"
+    },
+    {
+      "caption": "de Broglie wave-particle duality",
+      "imageUrl": null,
+      "searchQuery": "de Broglie wave particle duality electron diagram"
+    },
+    {
+      "caption": "Heisenberg uncertainty principle",
+      "imageUrl": null,
+      "searchQuery": "Heisenberg uncertainty principle diagram"
+    },
+    {
+      "caption": "Electromagnetic spectrum and atomic spectra",
+      "imageUrl": null,
+      "searchQuery": "hydrogen emission spectrum Balmer Lyman series diagram"
+    },
+    {
+      "caption": "Quantum numbers diagram",
+      "imageUrl": null,
+      "searchQuery": "quantum numbers n l m s atomic orbital diagram"
+    },
+    {
+      "caption": "Electron configuration periodic table",
+      "imageUrl": null,
+      "searchQuery": "electron configuration periodic table period block diagram"
+    },
+    {
+      "caption": "Photoelectric effect",
+      "imageUrl": null,
+      "searchQuery": "photoelectric effect Einstein photon energy diagram"
+    },
+    {
+      "caption": "Thomson plum pudding model vs Rutherford",
+      "imageUrl": null,
+      "searchQuery": "Thomson plum pudding Rutherford model comparison"
+    },
+    {
+      "title": "Discovery Of Electron And Its Properties — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Discovery Of Electron And Its Properties  diagram",
+      "schematic": true,
+      "nodes": [
+        "Discovery Of Electron And Its Properties",
+        "Focus of this tab",
+        "The cathode-ray tube experiments",
+        "Thomson's measurements (1897)",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Discovery Of Electron And Its Properties — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Discovery Of Electron And Its Properties labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "$$\\frac{e}{m}=1.76\\times10^{11}\\ \\text{C kg}^{-1};\\quad e=1.602\\times10^{-19}\\ \\text{C};\\quad m_{e}=9.109\\times10^{-31}\\ \\text{kg}$$",
+        "$$Eq=Bqv\\ (\\text{velocity selector condition})$$"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "atomic-structure",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (), \"Discovery Of Electron And Its Properties\" is a quantitative concept topic. It is an entry concept of this unit. It completes the unit's conceptual chain.",
+    "coreConcept": "Definition and significance of The Electron — Discovery & Properties of Cathode Rays.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: ."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Definition and significance of The Electron — Discovery & Properties of Cathode Rays."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Connection of The Electron — Discovery & Properties of Cathode Rays to other topics · Definition and significance of The Electron — Discovery & Properties of Cathode Rays."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "$$\\frac{e}{m}=1.76\\times10^{11}\\ \\text{C kg}^{-1};\\quad e=1.602\\times10^{-19}\\ \\text{C};\\quad m_{e}=9.109\\times10^{-31}\\ \\text{kg}$$ · $$Eq=Bqv\\ (\\text{velocity selector condition})$$"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Focus of this tab → The cathode-ray tube experiments → Thomson's measurements (1897) → Millikan's oil-drop experiment (1909)"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Problem: An electron beam passes undeflected through E = 3.4 × 10⁴ V/m and B = 2 × 10⁻³ T. Find its speed. Solution: v = E/B = 1.7 × 10⁷ m s⁻¹. · List five properties of cathode rays and the conclusion drawn from each. · How did Thomson determine e/m with crossed electric and magnetic fields?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "For 'properties of cathode rays', give four: straight-line travel, negative deflection in E and B fields, eject cathode material, penetrate thin metal foils. · e/m = 1.759 × 10¹¹ C kg⁻¹ (Thomson) and e = 1.602 × 10⁻¹⁹ C (Millikan) — quote both values when asked for the electron's discovery chain. · Recall the formula for The Electron — Discovery & Properties of Cathode Rays."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite:",
+      "Read the core definition: Definition and significance of The Electron — Discovery & Properties of Cathode Rays.",
+      "Study Focus of this tab",
+      "Study The cathode-ray tube experiments",
+      "Study Thomson's measurements (1897)",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "D…"
+      ],
+      "mechanism": [
+        "Focus of this tab",
+        "The cathode-ray tube experiments",
+        "Thomson's measurements (1897)",
+        "Millikan's oil-drop experiment (1909)"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "$…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "L…",
+        "Ho…",
+        "Des…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…"
+      ],
+      "workedPractice": [
+        "…",
+        "Q…",
+        "De…"
+      ],
+      "examFocus": [
+        "…",
+        "e…",
+        "Re…"
+      ]
+    },
+    "summary": "The Electron — Discovery & Properties of Cathode Rays covers essential principles and applications."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**Problem:** An electron beam passes undeflected through E = 3.4 × 10⁴ V/m and B = 2 × 10⁻³ T. Find its speed. **Solution:** v = E/B = 1.7 × 10⁷ m s⁻¹.",
+      "Explain: Connection of The Electron — Discovery & Properties of Cathode Rays to other topics"
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Discovery Of Electron And Its Properties\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Discovery Of Electron And Its Properties — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "$$\\frac{e}{m}=1.76\\times10^{11}\\ \\text{C kg}^{-1};\\quad e=1.602\\times10^{-19}\\ \\text{C};\\quad m_{e}=9.109\\times10^{-31}\\ \\text{kg}$$",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "$$Eq=Bqv\\ (\\text{velocity selector condition})$$",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "❌ Cathode rays are electromagnetic waves. ✅ They are streams of charged particles",
+          "waves are not deflected by E/B fields."
+        ],
+        [
+          "Common error",
+          "❌ The cathode-ray properties depend on the gas used. ✅ They are independent of gas and electrode material, which is why the particle is universal."
+        ],
+        [
+          "Common error",
+          "❌ Millikan measured e/m. ✅ He measured e alone; Thomson had already measured e/m."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "$$\\frac{e}{m}=1.76\\times10^{11}\\ \\text{C kg}^{-1};\\quad e=1.602\\times10^{-19}\\ \\text{C};\\quad m_{e}=9.109\\times10^{-31}\\ \\text{kg}$$",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "$$Eq=Bqv\\ (\\text{velocity selector condition})$$",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Cathode rays consist of:",
+          "B",
+          "Thomson's discovery."
+        ],
+        [
+          "Q2",
+          "Cathode ray e/m ratio:",
+          "B",
+          "Universal particle."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Discovery Of Electron And Its Properties — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Discovery Of Electron And Its Properties  diagram",
+      "schematic": true,
+      "nodes": [
+        "Discovery Of Electron And Its Properties",
+        "Focus of this tab",
+        "The cathode-ray tube experiments",
+        "Thomson's measurements (1897)",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Discovery Of Electron And Its Properties — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Discovery Of Electron And Its Properties labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "$$\\frac{e}{m}=1.76\\times10^{11}\\ \\text{C kg}^{-1};\\quad e=1.602\\times10^{-19}\\ \\text{C};\\quad m_{e}=9.109\\times10^{-31}\\ \\text{kg}$$",
+        "$$Eq=Bqv\\ (\\text{velocity selector condition})$$"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Discovery Of Electron And Its Properties",
+    "classification": "Syllabus topic",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": []
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Focus of this tab",
+          "The cathode-ray tube experiments",
+          "Thomson's measurements (1897)",
+          "Millikan's oil-drop experiment (1909)",
+          "The electron's charge-to-mass ratio (e/m = 1.76 × 10¹¹ C/kg) is identical for cathode rays from any gas or metal, proving the electron is a universal constituent of all matter.",
+          "Millikan's oil-drop experiment fixed the electron's charge as 1.602 × 10⁻¹⁹ C; combined with Thomson's e/m this gives the electron mass 9.1 × 10⁻³¹ kg, about 1/1837 of a proton."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "$$\\frac{e}{m}=1.76\\times10^{11}\\ \\text{C kg}^{-1};\\quad e=1.602\\times10^{-19}\\ \\text{C};\\quad m_{e}=9.109\\times10^{-31}\\ \\text{kg}$$",
+          "$$Eq=Bqv\\ (\\text{velocity selector condition})$$"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "**Problem:** An electron beam passes undeflected through E = 3.4 × 10⁴ V/m and B = 2 × 10⁻³ T. Find its speed. **Solution:** v = E/B = 1.7 × 10⁷ m s⁻¹."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ Cathode rays are electromagnetic waves. ✅ They are streams of charged particles — waves are not deflected by E/B fields.",
+          "❌ The cathode-ray properties depend on the gas used. ✅ They are independent of gas and electrode material, which is why the particle is universal.",
+          "❌ Millikan measured e/m. ✅ He measured e alone; Thomson had already measured e/m."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "For 'properties of cathode rays', give four: straight-line travel, negative deflection in E and B fields, eject cathode material, penetrate thin metal foils.",
+          "e/m = 1.759 × 10¹¹ C kg⁻¹ (Thomson) and e = 1.602 × 10⁻¹⁹ C (Millikan) — quote both values when asked for the electron's discovery chain."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": []
+      }
+    ]
+  }
+}

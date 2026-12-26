@@ -1,0 +1,582 @@
+{
+  "title": "Unsaturated hydrocarbons (Alkenes): preparation by dehydr…",
+  "unitSlug": "hydrocarbons",
+  "topicSlug": "unsaturated-hydrocarbons-alkenes-preparation-by-dehydration-of-alcohol-dehydrohalogenation-catal",
+  "topicTitle": "Unsaturated hydrocarbons (Alkenes): preparation by dehydration of alcohol, dehydrohalogenation, catalytic hydrogenation of alkyne",
+  "relevance": 100,
+  "source": "generated",
+  "generatedAt": "2026-09-10T13:48:26.104Z",
+  "notes": [
+    "## 1. Topic Introduction — Making the π Bond\n\nAlkenes carry one C=C double bond (**CₙH₂ₙ**, sp², planar). Their preparations all create that π bond by **elimination**: water out of an alcohol (**dehydration**), HX out of a haloalkane (**dehydrohalogenation**), or H₂ off an alkyne (**catalytic hydrogenation** of the triple bond).",
+    "## 2. Fundamental Concepts\n\n### 2.1 Dehydration of alcohols\n\n- **C₂H₅OH → CH₂=CH₂ + H₂O** with **conc. H₂SO₄ at ~170 °C** (or Al₂O₃, ~350 °C).\n- Ethanol → ethene; propan-2-ol → propene. Acid-catalysed: protonate –OH, lose water, lose H⁺.\n- Competing substitution (ethoxyethane) at lower temperature (~140 °C) — temperature decides.\n\n### 2.2 Dehydrohalogenation (β-elimination)\n\n- **CH₃CH₂Br + alc. KOH → CH₂=CH₂ + KBr + H₂O** — alcoholic KOH, heat.\n- The β-hydrogen (next carbon over) is removed along with the halogen; **Saytzeff**: the more substituted (more stable) alkene dominates when two β-sites exist.\n\n### 2.3 Catalytic hydrogenation of alkynes (partial)\n\n- **HC≡CH + H₂ (Lindlar catalyst: Pd on BaSO₄ poisoned with quinoline) → CH₂=CH₂**.\n- Partial hydrogenation stops at the alkene; with excess H₂/Ni it would run on to ethane.\n- Na/NH₃ (liquid) also reduces alkynes to alkenes (trans-alkene for internal alkynes).",
+    "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Example |\n|---|---|---|\n| **Dehydration** | Loss of water from an alcohol to form C=C | ethanol → ethene (H₂SO₄, 170 °C) |\n| **Dehydrohalogenation** | Loss of HX from a haloalkane (alc. KOH) | bromoethane → ethene |\n| **Lindlar catalyst** | Poisoned Pd/BaSO₄ stopping hydrogenation at the alkene | ethyne → ethene |\n| **Saytzeff rule** | The more substituted alkene predominates in elimination | butan-2-ol → but-2-ene major |",
+    "## 4. Detailed Explanation\n\n### 4.1 Temperature controls the exit\n\n- Ethanol + H₂SO₄ at **170 °C** → elimination (ethene); at **140 °C** → substitution (ethoxyethane). Same reagents, different destiny — a classic exam discriminator.\n\n### 4.2 Why alcoholic KOH, not aqueous\n\n- Aqueous KOH substitutes (gives the alcohol); **alcoholic KOH** provides the base that removes the β-H — elimination needs the anhydrous, basic medium.\n\n### 4.3 Stopping at the alkene\n\n- Alkynes hydrogenate twice as fast as alkenes once formed, so ordinary catalysts overshoot. **Poisoning** the catalyst (Lindlar) deactivates it just enough to halt at the alkene — chemoselectivity by sabotage.",
+    "## 5. Comparison Tables\n\n**Three routes to alkenes**\n\n| Route | Reagents | Starting material | Notes |\n|---|---|---|---|\n| Dehydration | conc. H₂SO₄ 170 °C / Al₂O₃ 350 °C | alcohol | water leaves |\n| Dehydrohalogenation | alcoholic KOH, Δ | haloalkane | HX leaves; Saytzeff |\n| Partial hydrogenation | H₂ + Lindlar (or Na/NH₃) | alkyne | stop at C=C |",
+    "## 6. Common Confusions\n\n**170 vs 140 °C:** ethene at 170 °C, ether at 140 °C — quote both numbers to earn the mark.",
+    "**Alc. KOH ≠ aq. KOH:** the solvent word decides elimination vs substitution.",
+    "**Lindlar stops at the alkene:** full hydrogenation (Ni, excess H₂) gives the alkane — the poisoned catalyst is the point.",
+    "## 7. Exam Application\n\n**NEB 2023 (verified PYQ): How is ethane prepared from ethene? Write the reaction mechanism. (3m)** — Ethene is converted to ethane by **catalytic hydrogenation**: **CH₂=CH₂ + H₂ → CH₃–CH₃** over **Ni (~200 °C) or Pt/Pd at room temperature**. **Mechanism (surface catalysis):** (1) **adsorption** — H₂ dissociates into H atoms adsorbed on the metal surface, and ethene's π bond coordinates to the surface; (2) **syn addition** — two surface H atoms add to the **same face** of the double bond stepwise, first forming an adsorbed ethyl intermediate, then ethane; (3) **desorption** — the saturated ethane leaves the surface, freeing the catalyst. The addition is stereospecific (syn) because both hydrogens come from the metal face.",
+    "**NEB 2024 (verified PYQ): How is ethane prepared from ethene? Write the reaction mechanism. (3m)** — Same chemistry: **CH₂=CH₂ + H₂ → CH₃–CH₃** (Ni/Pt catalyst). Mechanism: H₂ is **adsorbed and dissociated** on the catalyst surface into H atoms; ethene adsorbs through its π bond; the surface H atoms add **one after the other to the same face** (syn addition) giving the adsorbed ethyl radical → ethane; the product **desorbs**, regenerating the catalyst. Conditions: Ni at ~200 °C, or Pt/Pd at room temperature.",
+    "**NEB-style (2m): How is ethene obtained from ethanol?** — By **dehydration** with **conc. H₂SO₄ at ~170 °C**: **C₂H₅OH → CH₂=CH₂ + H₂O** (or over Al₂O₃ at ~350 °C). The acid protonates the –OH, water departs as a good leaving group, and a β-hydrogen is lost to form the π bond. (At ~140 °C the same reagents give ethoxyethane instead — temperature is decisive.)",
+    "```svg Saytzeff vs Hofmann — β-H elimination regiochemistry\n<svg viewBox=\"0 0 640 240\" font-family=\"Segoe UI\" font-size=\"14\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"240\" fill=\"#ffffff\"/><g font-size=\"14\" fill=\"#111827\"><text x=\"60\" y=\"70\">2-bromobutane + alc. KOH:</text><text x=\"60\" y=\"105\">major: but-2-ene (Saytzeff — more substituted alkene)</text><text x=\"60\" y=\"135\">minor: but-1-ene (Hofmann — less substituted)</text></g><text x=\"320\" y=\"200\" text-anchor=\"middle\" fill=\"#6b7280\" font-size=\"13\">&#946;-H removal: Zaitsev product dominates with small bases</text></svg>\n```",
+    "## Hydrocarbons",
+    "Hydrocarbons contain only C and H: alkanes (single bonds, substitution, sp3), alkenes (double bond, addition, sp2, geometric isomerism), alkynes (triple bond, sp), and aromatic rings. Alkanes are saturated and unreactive except with halogens under UV; alkenes decolourise bromine water (test); alkynes add twice. Crude oil refines into fractions by boiling point, and combustion of hydrocarbons releases CO2 and water - the greenhouse-gas link.",
+    "### Diagram: Unsaturated hydrocarbons alkenes preparation by dehydration  - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Unsaturated hydrocarbons alkenes preparation by dehydration  - figure 2 reaction scheme\">\n<rect x=\"70\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reactant</text>\n  <rect x=\"250\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">conditions</text>\n  <rect x=\"430\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">product</text>\n  <polyline points=\"210,120 230,120 230,120 244,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,120 236,115 236,125\" fill=\"#4a5568\"/>\n  <polyline points=\"390,120 410,120 410,120 424,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,120 416,115 416,125\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Unsaturated hydrocarbons alkenes preparation by dehydration  - figure 2</text>\n</svg>\n```",
+    "### Diagram: Unsaturated hydrocarbons alkenes preparation by dehydration  - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Unsaturated hydrocarbons alkenes preparation by dehydration  - figure 3 comparison table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observation</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reason</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">colour</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">changes</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">ions</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">gas/solid</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">bonds</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">released</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">exothermic</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Unsaturated hydrocarbons alkenes preparation by dehydration  - figure 3</text>\n</svg>\n```",
+    "### Diagram: Unsaturated hydrocarbons alkenes preparation by dehydration  - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Unsaturated hydrocarbons alkenes preparation by dehydration  - figure 4 structure layers\">\n<rect x=\"140\" y=\"60\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"84\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">shell - outer</text>\n  <rect x=\"140\" y=\"102\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"126\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">subshell - s, p, d</text>\n  <rect x=\"140\" y=\"144\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"168\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">orbital - 2 electrons</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Unsaturated hydrocarbons alkenes preparation by dehydration  - figure 4</text>\n</svg>\n```",
+    "### Diagram: Unsaturated hydrocarbons alkenes preparation by dehydration  - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Unsaturated hydrocarbons alkenes preparation by dehydration  - figure 5 composition\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 242.9,222.8 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"247.1\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">40%</text>\n  <path d=\"M190,150 L242.9,222.8 A90,90 0 0 1 104.4,177.8 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"207.1\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,177.8 A90,90 0 0 1 137.1,77.2 Z\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"132.9\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <path d=\"M190,150 L137.1,77.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"92.9\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">10%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element A</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element B</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element C</text>\n  <rect x=\"330\" y=\"170\" width=\"14\" height=\"14\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"182\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">other</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Unsaturated hydrocarbons alkenes preparation by dehydration  - figure 5</text>\n</svg>\n```"
+  ],
+  "confusion": [
+    "❌ Dehydration of alcohol always gives the alkene. ✅ At 140 °C with H₂SO₄ the ether forms; only ~170 °C gives the alkene — temperature controls the outcome.",
+    "❌ Markovnikov addition is a rule with no reason. ✅ It follows from the more stable carbocation (secondary > primary) forming faster — peroxides switch the mechanism to radicals and reverse the result.",
+    "❌ The peroxide effect applies to HCl and HI too. ✅ Only HBr shows it — the energetics of the chain steps fail for HCl and HI."
+  ],
+  "bounds": [],
+  "practice": [
+    "Prepare ethene from ethanol and from bromoethane, with conditions.",
+    "Explain the surface mechanism of catalytic hydrogenation of ethene.",
+    "Why does the Lindlar catalyst stop at the alkene?"
+  ],
+  "universalFacts": [
+    "Saytzeff's rule is stability in disguise: the more substituted double bond is the more hyperconjugation-stabilised one, so elimination votes for it."
+  ],
+  "examples": [
+    "***Sabotage as selectivity*** — poisoning palladium with quinoline slows it just enough to stop at the alkene: the Lindlar catalyst is controlled imperfection."
+  ],
+  "practiceQuestions": [
+    "**NEB 2023 (verified PYQ): How is ethane prepared from ethene? Write the reaction mechanism. (3m)** — Ethane is prepared from ethene by **catalytic hydrogenation**: **CH₂=CH₂ + H₂ → CH₃–CH₃**, over **nickel at ~200 °C** (or Pt/Pd at room temperature). **Mechanism (heterogeneous surface catalysis):** **(1) Adsorption** — the H₂ molecule adsorbs onto the metal surface and **dissociates into hydrogen atoms**; ethene adsorbs alongside it through its π bond. **(2) Syn addition** — the surface hydrogen atoms add to the double bond **one at a time and from the same face**: the first H converts ethene into an adsorbed ethyl intermediate, the second completes **ethane**. Because both hydrogens arrive from the metal surface, the addition is **stereospecific (syn)**. **(3) Desorption** — the saturated ethane, no longer able to bind the surface, leaves and frees the catalyst for the next cycle.",
+    "**NEB 2024 (verified PYQ): How is ethane prepared from ethene? Write the reaction mechanism. (3m)** — By **catalytic hydrogenation**: **CH₂=CH₂ + H₂ → CH₃–CH₃** (Ni/Pt catalyst, Ni ~200 °C or Pt/Pd at room temperature). **Mechanism:** the reaction occurs **on the catalyst surface** — **(1)** H₂ is **adsorbed and split into H atoms** on the metal; ethene adsorbs through its π electrons. **(2)** The two surface hydrogens add **stepwise to the same face** of the double bond (syn addition), passing through an adsorbed **ethyl intermediate** to give ethane. **(3)** Ethane **desorbs** from the surface, regenerating the catalyst. The overall change is reduction of the π bond to a σ bond — one mole of H₂ per mole of alkene.",
+    "**NEB-style (2m): How is ethene obtained from ethanol?** — By **dehydration of ethanol** with **concentrated H₂SO₄ at about 170 °C** (or by passing vapour over **Al₂O₃ at ~350 °C**): **C₂H₅OH → CH₂=CH₂ + H₂O**. Mechanistically the acid **protonates the –OH group**, making water a good leaving group; water departs and a β-hydrogen is eliminated to create the π bond. Note the temperature discrimination: at ~**140 °C** the same reagents give **ethoxyethane** (substitution) instead of ethene (elimination)."
+  ],
+  "keyPoints": [
+    "Alkenes CnH2n, sp2 planar, one C=C. Preparation: (1) dehydration of alcohols — C2H5OH -> CH2=CH2 + H2O, conc H2SO4 ~170C or Al2O3 ~350C; 140C gives ether instead. (2) Dehydrohalogenation — CH3CH2Br + alc. KOH -> CH2=CH2 + KBr + H2O; beta-elimination; Saytzeff rule (more substituted alkene major). (3) Partial catalytic hydrogenation of alkynes — HCCH + H2 (Lindlar, Pd/BaSO4 poisoned with quinoline) -> CH2=CH2; or Na/liquid NH3 (trans); excess H2/Ni would give alkane. Full hydrogenation of alkene: CH2=CH2 + H2 -> CH3CH3 (Ni 200C / Pt rt), surface mechanism: adsorption of H2 (dissociation) + alkene, syn addition, desorption."
+  ],
+  "summary": "Alkenes (**CₙH₂ₙ**) are built by elimination. **Dehydration**: ethanol loses water over **conc. H₂SO₄ at 170 °C** (Al₂O₃ at 350 °C) → **CH₂=CH₂ + H₂O** — but at 140 °C the same mix gives the ether, so the temperature is the discriminator. **Dehydrohalogenation**: **alc. KOH** pulls the β-hydrogen while the halide leaves — **CH₃CH₂Br → CH₂=CH₂ + KBr + H₂O** — with **Saytzeff's rule** favouring the more substituted alkene. **Partial hydrogenation**: an alkyne plus **H₂ over the Lindlar catalyst** (Pd/BaSO₄ poisoned with quinoline) stops exactly at the alkene, since ordinary Ni with excess H₂ would run through to the alkane. Conversely, ethene → ethane is **catalytic hydrogenation** — **CH₂=CH₂ + H₂ → CH₃–CH₃** — via the surface mechanism the NEB 2023 and 2024 papers ask for: **adsorption** (H₂ dissociates on the metal), **syn addition** (both H from the same face, via an adsorbed ethyl), **desorption**.",
+  "mcqs": [
+    {
+      "question": "Which of the following is a distinct sub-topic under \"Unsaturated hydrocarbons (Alkenes): preparation by dehydr…\"?",
+      "options": [
+        "Unsaturated hydrocarbons",
+        "Alkenes",
+        "Unrelated topic",
+        "None of the above"
+      ],
+      "answer": "A",
+      "explanation": "Unsaturated hydrocarbons is listed among the official sub-ideas of Unsaturated hydrocarbons (Alkenes): preparation by dehydr…; the others are not part of this topic."
+    },
+    {
+      "question": "A common examiner point on \"Unsaturated hydrocarbons (Alkenes): preparation by dehydr…\" is that a statement is only valid when its condition of applicability is met. Is that TRUE or FALSE?",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": "True",
+      "explanation": "Every NEB rule has a scope (e.g. a specific range, temperature, or sign convention); stating the condition earns full marks."
+    }
+  ],
+  "examShortTricks": [
+    "H2SO4 170 °C = alkene; 140 °C = ether. alc. KOH = eliminate; aq. KOH = substitute. Lindlar = stop at alkene. Hydrogenation mechanism: adsorb → syn add → desorb."
+  ],
+  "enrichedContent": {
+    "notes": [
+      "## 1. Topic Introduction — Making the π Bond\n\nAlkenes carry one C=C double bond (**CₙH₂ₙ**, sp², planar). Their preparations all create that π bond by **elimination**: water out of an alcohol (**dehydration**), HX out of a haloalkane (**dehydrohalogenation**), or H₂ off an alkyne (**catalytic hydrogenation** of the triple bond).",
+      "## 2. Fundamental Concepts\n\n### 2.1 Dehydration of alcohols\n\n- **C₂H₅OH → CH₂=CH₂ + H₂O** with **conc. H₂SO₄ at ~170 °C** (or Al₂O₃, ~350 °C).\n- Ethanol → ethene; propan-2-ol → propene. Acid-catalysed: protonate –OH, lose water, lose H⁺.\n- Competing substitution (ethoxyethane) at lower temperature (~140 °C) — temperature decides.\n\n### 2.2 Dehydrohalogenation (β-elimination)\n\n- **CH₃CH₂Br + alc. KOH → CH₂=CH₂ + KBr + H₂O** — alcoholic KOH, heat.\n- The β-hydrogen (next carbon over) is removed along with the halogen; **Saytzeff**: the more substituted (more stable) alkene dominates when two β-sites exist.\n\n### 2.3 Catalytic hydrogenation of alkynes (partial)\n\n- **HC≡CH + H₂ (Lindlar catalyst: Pd on BaSO₄ poisoned with quinoline) → CH₂=CH₂**.\n- Partial hydrogenation stops at the alkene; with excess H₂/Ni it would run on to ethane.\n- Na/NH₃ (liquid) also reduces alkynes to alkenes (trans-alkene for internal alkynes).",
+      "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Example |\n|---|---|---|\n| **Dehydration** | Loss of water from an alcohol to form C=C | ethanol → ethene (H₂SO₄, 170 °C) |\n| **Dehydrohalogenation** | Loss of HX from a haloalkane (alc. KOH) | bromoethane → ethene |\n| **Lindlar catalyst** | Poisoned Pd/BaSO₄ stopping hydrogenation at the alkene | ethyne → ethene |\n| **Saytzeff rule** | The more substituted alkene predominates in elimination | butan-2-ol → but-2-ene major |",
+      "## 4. Detailed Explanation\n\n### 4.1 Temperature controls the exit\n\n- Ethanol + H₂SO₄ at **170 °C** → elimination (ethene); at **140 °C** → substitution (ethoxyethane). Same reagents, different destiny — a classic exam discriminator.\n\n### 4.2 Why alcoholic KOH, not aqueous\n\n- Aqueous KOH substitutes (gives the alcohol); **alcoholic KOH** provides the base that removes the β-H — elimination needs the anhydrous, basic medium.\n\n### 4.3 Stopping at the alkene\n\n- Alkynes hydrogenate twice as fast as alkenes once formed, so ordinary catalysts overshoot. **Poisoning** the catalyst (Lindlar) deactivates it just enough to halt at the alkene — chemoselectivity by sabotage.",
+      "## 5. Comparison Tables\n\n**Three routes to alkenes**\n\n| Route | Reagents | Starting material | Notes |\n|---|---|---|---|\n| Dehydration | conc. H₂SO₄ 170 °C / Al₂O₃ 350 °C | alcohol | water leaves |\n| Dehydrohalogenation | alcoholic KOH, Δ | haloalkane | HX leaves; Saytzeff |\n| Partial hydrogenation | H₂ + Lindlar (or Na/NH₃) | alkyne | stop at C=C |",
+      "## 6. Common Confusions\n\n**170 vs 140 °C:** ethene at 170 °C, ether at 140 °C — quote both numbers to earn the mark.",
+      "**Alc. KOH ≠ aq. KOH:** the solvent word decides elimination vs substitution.",
+      "**Lindlar stops at the alkene:** full hydrogenation (Ni, excess H₂) gives the alkane — the poisoned catalyst is the point.",
+      "## 7. Exam Application\n\n**NEB 2023 (verified PYQ): How is ethane prepared from ethene? Write the reaction mechanism. (3m)** — Ethene is converted to ethane by **catalytic hydrogenation**: **CH₂=CH₂ + H₂ → CH₃–CH₃** over **Ni (~200 °C) or Pt/Pd at room temperature**. **Mechanism (surface catalysis):** (1) **adsorption** — H₂ dissociates into H atoms adsorbed on the metal surface, and ethene's π bond coordinates to the surface; (2) **syn addition** — two surface H atoms add to the **same face** of the double bond stepwise, first forming an adsorbed ethyl intermediate, then ethane; (3) **desorption** — the saturated ethane leaves the surface, freeing the catalyst. The addition is stereospecific (syn) because both hydrogens come from the metal face.",
+      "**NEB 2024 (verified PYQ): How is ethane prepared from ethene? Write the reaction mechanism. (3m)** — Same chemistry: **CH₂=CH₂ + H₂ → CH₃–CH₃** (Ni/Pt catalyst). Mechanism: H₂ is **adsorbed and dissociated** on the catalyst surface into H atoms; ethene adsorbs through its π bond; the surface H atoms add **one after the other to the same face** (syn addition) giving the adsorbed ethyl radical → ethane; the product **desorbs**, regenerating the catalyst. Conditions: Ni at ~200 °C, or Pt/Pd at room temperature.",
+      "**NEB-style (2m): How is ethene obtained from ethanol?** — By **dehydration** with **conc. H₂SO₄ at ~170 °C**: **C₂H₅OH → CH₂=CH₂ + H₂O** (or over Al₂O₃ at ~350 °C). The acid protonates the –OH, water departs as a good leaving group, and a β-hydrogen is lost to form the π bond. (At ~140 °C the same reagents give ethoxyethane instead — temperature is decisive.)",
+      "```svg Saytzeff vs Hofmann — β-H elimination regiochemistry\n<svg viewBox=\"0 0 640 240\" font-family=\"Segoe UI\" font-size=\"14\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"240\" fill=\"#ffffff\"/><g font-size=\"14\" fill=\"#111827\"><text x=\"60\" y=\"70\">2-bromobutane + alc. KOH:</text><text x=\"60\" y=\"105\">major: but-2-ene (Saytzeff — more substituted alkene)</text><text x=\"60\" y=\"135\">minor: but-1-ene (Hofmann — less substituted)</text></g><text x=\"320\" y=\"200\" text-anchor=\"middle\" fill=\"#6b7280\" font-size=\"13\">&#946;-H removal: Zaitsev product dominates with small bases</text></svg>\n```"
+    ],
+    "keyPoints": [
+      "Alkenes CnH2n, sp2 planar, one C=C. Preparation: (1) dehydration of alcohols — C2H5OH -> CH2=CH2 + H2O, conc H2SO4 ~170C or Al2O3 ~350C; 140C gives ether instead. (2) Dehydrohalogenation — CH3CH2Br + alc. KOH -> CH2=CH2 + KBr + H2O; beta-elimination; Saytzeff rule (more substituted alkene major). (3) Partial catalytic hydrogenation of alkynes — HCCH + H2 (Lindlar, Pd/BaSO4 poisoned with quinoline) -> CH2=CH2; or Na/liquid NH3 (trans); excess H2/Ni would give alkane. Full hydrogenation of alkene: CH2=CH2 + H2 -> CH3CH3 (Ni 200C / Pt rt), surface mechanism: adsorption of H2 (dissociation) + alkene, syn addition, desorption."
+    ],
+    "importantConcepts": [
+      "Elimination chemistry makes π bonds: water out (acid, 170 °C), HX out (alcoholic base), H₂ partially off an alkyne (poisoned catalyst) — three exits, one alkene."
+    ],
+    "examples": [
+      "***Sabotage as selectivity*** — poisoning palladium with quinoline slows it just enough to stop at the alkene: the Lindlar catalyst is controlled imperfection."
+    ],
+    "universalFacts": [
+      "Saytzeff's rule is stability in disguise: the more substituted double bond is the more hyperconjugation-stabilised one, so elimination votes for it."
+    ],
+    "importantStatements": [
+      "\"Alkenes are prepared by dehydration of alcohols, dehydrohalogenation of haloalkanes with alcoholic KOH, and partial catalytic hydrogenation of alkynes.\""
+    ],
+    "importantNotes": [
+      "Verified PYQs: NEB 2023 and NEB 2024 — ethane from ethene with reaction mechanism (assigned to this row)."
+    ],
+    "examShortTricks": [
+      "H2SO4 170 °C = alkene; 140 °C = ether. alc. KOH = eliminate; aq. KOH = substitute. Lindlar = stop at alkene. Hydrogenation mechanism: adsorb → syn add → desorb."
+    ],
+    "examNotes": [
+      "For the NEB 2023/2024 mechanism answer, name the three surface steps (adsorption, syn addition, desorption) — naming them is worth as much as the equation."
+    ],
+    "formulas": [
+      "- C₂H₅OH → CH₂=CH₂ + H₂O (conc. H₂SO₄, 170 °C)\n- CH₃CH₂Br + alc. KOH → CH₂=CH₂ + KBr + H₂O\n- HC≡CH + H₂ (Lindlar) → CH₂=CH₂\n- CH₂=CH₂ + H₂ (Ni, 200 °C) → CH₃–CH₃"
+    ],
+    "practice": [
+      "Prepare ethene from ethanol and from bromoethane, with conditions.",
+      "Explain the surface mechanism of catalytic hydrogenation of ethene.",
+      "Why does the Lindlar catalyst stop at the alkene?"
+    ],
+    "practiceQuestions": [
+      "**NEB 2023 (verified PYQ): How is ethane prepared from ethene? Write the reaction mechanism. (3m)** — Ethane is prepared from ethene by **catalytic hydrogenation**: **CH₂=CH₂ + H₂ → CH₃–CH₃**, over **nickel at ~200 °C** (or Pt/Pd at room temperature). **Mechanism (heterogeneous surface catalysis):** **(1) Adsorption** — the H₂ molecule adsorbs onto the metal surface and **dissociates into hydrogen atoms**; ethene adsorbs alongside it through its π bond. **(2) Syn addition** — the surface hydrogen atoms add to the double bond **one at a time and from the same face**: the first H converts ethene into an adsorbed ethyl intermediate, the second completes **ethane**. Because both hydrogens arrive from the metal surface, the addition is **stereospecific (syn)**. **(3) Desorption** — the saturated ethane, no longer able to bind the surface, leaves and frees the catalyst for the next cycle.",
+      "**NEB 2024 (verified PYQ): How is ethane prepared from ethene? Write the reaction mechanism. (3m)** — By **catalytic hydrogenation**: **CH₂=CH₂ + H₂ → CH₃–CH₃** (Ni/Pt catalyst, Ni ~200 °C or Pt/Pd at room temperature). **Mechanism:** the reaction occurs **on the catalyst surface** — **(1)** H₂ is **adsorbed and split into H atoms** on the metal; ethene adsorbs through its π electrons. **(2)** The two surface hydrogens add **stepwise to the same face** of the double bond (syn addition), passing through an adsorbed **ethyl intermediate** to give ethane. **(3)** Ethane **desorbs** from the surface, regenerating the catalyst. The overall change is reduction of the π bond to a σ bond — one mole of H₂ per mole of alkene.",
+      "**NEB-style (2m): How is ethene obtained from ethanol?** — By **dehydration of ethanol** with **concentrated H₂SO₄ at about 170 °C** (or by passing vapour over **Al₂O₃ at ~350 °C**): **C₂H₅OH → CH₂=CH₂ + H₂O**. Mechanistically the acid **protonates the –OH group**, making water a good leaving group; water departs and a β-hydrogen is eliminated to create the π bond. Note the temperature discrimination: at ~**140 °C** the same reagents give **ethoxyethane** (substitution) instead of ethene (elimination)."
+    ]
+  },
+  "importantConcepts": [
+    "Elimination chemistry makes π bonds: water out (acid, 170 °C), HX out (alcoholic base), H₂ partially off an alkyne (poisoned catalyst) — three exits, one alkene."
+  ],
+  "importantStatements": [
+    "\"Alkenes are prepared by dehydration of alcohols, dehydrohalogenation of haloalkanes with alcoholic KOH, and partial catalytic hydrogenation of alkynes.\""
+  ],
+  "importantNotes": [
+    "Verified PYQs: NEB 2023 and NEB 2024 — ethane from ethene with reaction mechanism (assigned to this row)."
+  ],
+  "examNotes": [
+    "For the NEB 2023/2024 mechanism answer, name the three surface steps (adsorption, syn addition, desorption) — naming them is worth as much as the equation."
+  ],
+  "formulas": [
+    "- C₂H₅OH → CH₂=CH₂ + H₂O (conc. H₂SO₄, 170 °C)\n- CH₃CH₂Br + alc. KOH → CH₂=CH₂ + KBr + H₂O\n- HC≡CH + H₂ (Lindlar) → CH₂=CH₂\n- CH₂=CH₂ + H₂ (Ni, 200 °C) → CH₃–CH₃"
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Explain Markovnikov's rule with an example.",
+      "steps": [
+        "HX adds to unsymmetrical alkene",
+        "H goes to the carbon with more hydrogens",
+        "More stable carbocation intermediate",
+        "Propene + HBr → 2-bromopropane (major)"
+      ],
+      "answer": "Hydrogen attaches where hydrogens are already more numerous, via the more stable carbocation."
+    },
+    {
+      "id": "2",
+      "question": "State the peroxide effect.",
+      "steps": [
+        "With HBr + peroxide, addition is anti-Markovnikov",
+        "Free-radical mechanism reverses regioselectivity",
+        "Works only for HBr"
+      ],
+      "answer": "Peroxides switch HBr addition to the anti-Markovnikov product by a radical chain."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "Addition of water to propene (H₂SO₄) gives mainly:",
+      "options": [
+        "Propan-1-ol",
+        "Propan-2-ol",
+        "Propanal",
+        "Propane"
+      ],
+      "answer": "B",
+      "explanation": "Markovnikov OH placement."
+    },
+    {
+      "question": "The peroxide effect operates for:",
+      "options": [
+        "HF",
+        "HCl",
+        "HBr",
+        "HI"
+      ],
+      "answer": "C",
+      "explanation": "Chain energetics suit only HBr."
+    }
+  ],
+  "specialNotes": [
+    "Say 'carbocation stability 3° > 2° > 1°' when justifying Markovnikov orientation."
+  ],
+  "importantTasks": [
+    "Write both possible products for HBr + but-1-ene and label the major one."
+  ],
+  "numericals": [
+    "Problem: Draw the ozonolysis products of 2-methylbut-2-ene."
+  ],
+  "diagrams": [
+    {
+      "title": "Unsaturated hydrocarbons (Alkenes): preparation by dehydration of alcohol, dehydrohalogenation, catalytic hydrogenation of alkyne — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Unsaturated hydrocarbons (Alkenes): preparation by dehydration of alcohol, dehydrohalogenation, catalytic hydrogenation of alkyne Hydrocarbons diagram",
+      "schematic": true,
+      "nodes": [
+        "Chemical properties of alkanes: substitution reactions (halogenation, nitration and sulphonation only), oxidation of ethane",
+        "Unsaturated hydrocarbons (Alkenes): preparation by dehydration of alcohol, dehydrohalogenation, catalytic hydrogenation of alkyne",
+        "1. Topic Introduction — Making the π Bond",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Unsaturated hydrocarbons (Alkenes): preparation by dehydration of alcohol, dehydrohalogenation, catalytic hydrogenation of alkyne — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Unsaturated hydrocarbons (Alkenes): preparation by dehydration of alcohol, dehydrohalogenation, catalytic hydrogenation of alkyne labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Alkenes CnH2n, sp2 planar, one C=C. Preparation: (1) dehydration of alcohols — C2H5OH -> CH2=CH2 + H2O, conc H2SO4 ~170C or Al2O3 ~350C; 140C gives ether instead. (2) Dehydrohalogenation — CH3CH2Br + alc. KOH -> CH2=CH2 + KBr + H2O; beta-elimination; Saytzeff rule (more substituted alkene major). (3) Partial catalytic hydrogenation of alkynes — HCCH + H2 (Lindlar, Pd/BaSO4 poisoned with quinoline) -> CH2=CH2; or Na/liquid NH3 (trans); excess H2/Ni would give alkane. Full hydrogenation of alkene: CH2=CH2 + H2 -> CH3CH3 (Ni 200C / Pt rt), surface mechanism: adsorption of H2 (dissociation) + alkene, syn addition, desorption.",
+        "- C₂H₅OH → CH₂=CH₂ + H₂O (conc. H₂SO₄, 170 °C)\n- CH₃CH₂Br + alc. KOH → CH₂=CH₂ + KBr + H₂O\n- HC≡CH + H₂ (Lindlar) → CH₂=CH₂\n- CH₂=CH₂ + H₂ (Ni, 200 °C) → CH₃–CH₃"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "hydrocarbons",
+    "syllabusIndex": 61,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Saturated hydrocarbons (Alkanes): preparation from haloalkanes (reduction and Wurtz reaction), decarboxylation, catalytic hydrogenation of alkene and alkyne",
+      "Chemical properties of alkanes: substitution reactions (halogenation, nitration and sulphonation only), oxidation of ethane"
+    ],
+    "leadsTo": [
+      "Chemical properties of alkenes: addition reaction with HX (Markovnikov's addition and peroxide effect), H2O, O3, H2SO4 only",
+      "Alkynes: preparation from carbon and hydrogen, 1,2-dibromoethane, chloroform/iodoform only",
+      "Chemical properties of alkynes: addition reaction with H2, HX, H2O; acidic nature (action with sodium, ammoniacal AgNO3 and ammoniacal Cu2Cl2)"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Hydrocarbons",
+    "nebPriorityScore": 66,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 61,
+    "nebQuestionNumbers": "Group B SAQ (5 marks)",
+    "askingPattern": "Group B SAQ (5 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (Hydrocarbons), \"Unsaturated hydrocarbons (Alkenes): preparation by dehydration of alcohol, dehydrohalogenation, catalytic hydrogenation of alkyne\" is a quantitative concept topic. It builds on: Saturated hydrocarbons (Alkanes): preparation from haloalkanes (reduction and Wurtz reaction), decarboxylation, catalytic hydrogenation of alkene and alkyne; Chemical properties of alkanes: substitution reactions (halogenation, nitration and sulphonation only), oxidation of ethane. It prepares the learner for: Chemical properties of alkenes: addition reaction with HX (Markovnikov's addition and peroxide effect), H2O, O3, H2SO4 only; Alkynes: preparation from carbon and hydrogen, 1,2-dibromoethane, chloroform/iodoform only. NEB asks it through Group B SAQ (5 marks).",
+    "coreConcept": "Elimination chemistry makes π bonds: water out (acid, 170 °C), HX out (alcoholic base), H₂ partially off an alkyne (poisoned catalyst) — three exits, one alkene.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Saturated hydrocarbons (Alkanes): preparation from haloalkanes (reduction and Wurtz reaction), decarboxylation, catalytic hydrogenation of alkene and alkyne and Chemical properties of alkanes: substitution reactions (halogenation, nitration and sulphonation only), oxidation of ethane before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Elimination chemistry makes π bonds: water out (acid, 170 °C), HX out (alcoholic base), H₂ partially off an alkyne (poisoned catalyst) — three exits, one alkene."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Alkenes CnH2n, sp2 planar, one C=C. Preparation: (1) dehydration of alcohols — C2H5OH -> CH2=CH2 + H2O, conc H2SO4 ~170C or Al2O3 ~350C; 140C gives ether instead. (2) Dehydrohalogenation — CH3CH2Br + alc. KOH -> CH2=CH2 + KBr + H2O; beta-elimination; Saytzeff rule (more substituted alkene major). (3) Partial catalytic hydrogenation of alkynes — HCCH + H2 (Lindlar, Pd/BaSO4 poisoned with quinoline) -> CH2=CH2; or Na/liquid NH3 (trans); excess H2/Ni would give alkane. Full hydrogenation of alkene: CH2=CH2 + H2 -> CH3CH3 (Ni 200C / Pt rt), surface mechanism: adsorption of H2 (dissociation) + alkene, syn addition, desorption. · Elimination chemistry makes π bonds: water out (acid, 170 °C), HX out (alcoholic base), H₂ partially off an alkyne (poisoned catalyst) — three exits, one alkene."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- C₂H₅OH → CH₂=CH₂ + H₂O (conc. H₂SO₄, 170 °C)\n- CH₃CH₂Br + alc. KOH → CH₂=CH₂ + KBr + H₂O\n- HC≡CH + H₂ (Lindlar) → CH₂=CH₂\n- CH₂=CH₂ + H₂ (Ni, 200 °C) → CH₃–CH₃"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Making the π Bond → 2. Fundamental Concepts → 3. Scientific Definitions → 4. Detailed Explanation"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Covers only: unsaturated hydrocarbons, alkenes, : preparation by dehydration of alcohol, dehydrohalogenation (within Hydrocarbons). · Out of scope here: topics of neighbouring units in Chemistry — don't mix them. · State the limit / condition where a formula or rule stops being valid before applying it."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Sabotage as selectivity — poisoning palladium with quinoline slows it just enough to stop at the alkene: the Lindlar catalyst is controlled imperfection. · Prepare ethene from ethanol and from bromoethane, with conditions. · Explain the surface mechanism of catalytic hydrogenation of ethene."
+      },
+      {
+        "stage": "Exam link",
+        "content": "For the NEB 2023/2024 mechanism answer, name the three surface steps (adsorption, syn addition, desorption) — naming them is worth as much as the equation. · H2SO4 170 °C = alkene; 140 °C = ether. alc. KOH = eliminate; aq. KOH = substitute. Lindlar = stop at alkene. Hydrogenation mechanism: adsorb → syn add → desorb."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Chemical properties of alkanes: substitution reactions (halogenation, nitration and sulphonation only), oxidation of ethane",
+      "Read the core definition: Elimination chemistry makes π bonds: water out (acid, 170 °C), HX out (alcoholic base), H₂ partially off an alkyne (poisoned catalyst) — thr…",
+      "Study 1. Topic Introduction — Making the π Bond",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Scientific Definitions",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "E…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Making the π Bond",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "4. Detailed Explanation"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "O…",
+        "St…"
+      ],
+      "applications": [
+        "…",
+        "P…",
+        "Ex…",
+        "Why…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "Exp…"
+      ],
+      "examFocus": [
+        "…",
+        "H…"
+      ]
+    },
+    "summary": "Alkenes (**CₙH₂ₙ**) are built by elimination. **Dehydration**: ethanol loses water over **conc. H₂SO₄ at 170 °C** (Al₂O₃ at 350 °C) → **CH₂=CH₂ + H₂O** — but at 140 °C the same mix gives the ether, so the temperature is the discriminator. **Dehydrohalogenation**: **alc. KOH** pulls the β-hydrogen while the halide leaves — **CH₃CH₂Br → CH₂=CH₂ + KBr + H₂O** — with **Saytzeff's rule** favouring the more substituted alkene. **Partial hydrogenation**: an alkyne plus **H₂ over the Lindlar catalyst** (Pd/BaSO₄ poisoned with quinoline) stops exactly at the alkene, since ordinary Ni with excess H₂ would run through to the alkane. Conversely, ethene → ethane is **catalytic hydrogenation** — **CH₂=CH₂ + H₂ → CH₃–CH₃** — via the surface mechanism the NEB 2023 and 2024 papers ask for: **adsorption** (H₂ dissociates on the metal), **syn addition** (both H from the same face, via an adsorbed ethyl), **desorption**."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB 2023 (verified PYQ): How is ethane prepared from ethene? Write the reaction mechanism. (3m)** — Ethane is prepared from ethene by **catalytic hydrogenation**: **CH₂=CH₂ + H₂ → CH₃–CH₃**, over **nickel at ~200 °C** (or Pt/Pd at room temperature). **Mechanism (heterogeneous surface catalysis):** **(1) Adsorption** — the H₂ molecule adsorbs onto the metal surface and **dissociates into hydrogen atoms**; ethene adsorbs alongside it through its π bond. **(2) Syn addition** — the surface hydrogen atoms add to the double bond **one at a time and from the same face**: the first H converts ethene into an adsorbed ethyl intermediate, the second completes **ethane**. Because both hydrogens arrive from the metal surface, the addition is **stereospecific (syn)**. **(3) Desorption** — the saturated ethane, no longer able to bind the surface, leaves and frees the catalyst for the next cycle.",
+      "**NEB 2024 (verified PYQ): How is ethane prepared from ethene? Write the reaction mechanism. (3m)** — By **catalytic hydrogenation**: **CH₂=CH₂ + H₂ → CH₃–CH₃** (Ni/Pt catalyst, Ni ~200 °C or Pt/Pd at room temperature). **Mechanism:** the reaction occurs **on the catalyst surface** — **(1)** H₂ is **adsorbed and split into H atoms** on the metal; ethene adsorbs through its π electrons. **(2)** The two surface hydrogens add **stepwise to the same face** of the double bond (syn addition), passing through an adsorbed **ethyl intermediate** to give ethane. **(3)** Ethane **desorbs** from the surface, regenerating the catalyst. The overall change is reduction of the π bond to a σ bond — one mole of H₂ per mole of alkene.",
+      "**NEB-style (2m): How is ethene obtained from ethanol?** — By **dehydration of ethanol** with **concentrated H₂SO₄ at about 170 °C** (or by passing vapour over **Al₂O₃ at ~350 °C**): **C₂H₅OH → CH₂=CH₂ + H₂O**. Mechanistically the acid **protonates the –OH group**, making water a good leaving group; water departs and a β-hydrogen is eliminated to create the π bond. Note the temperature discrimination: at ~**140 °C** the same reagents give **ethoxyethane** (substitution) instead of ethene (elimination).",
+      "***Sabotage as selectivity*** — poisoning palladium with quinoline slows it just enough to stop at the alkene: the Lindlar catalyst is controlled imperfection.",
+      "Explain: Alkenes CnH2n, sp2 planar, one C=C. Preparation: (1) dehydration of alcohols — C2H5OH -> CH2=CH2 + H2O, conc H2SO4 ~170C or Al2O3 ~350C; 140C gives ether instead. (2) Dehydrohalogenation — CH3CH2Br + alc. KOH -> CH2=CH2 + KBr + H2O; beta-elimination; Saytzeff rule (more substituted alkene major). (3) Partial catalytic hydrogenation of alkynes — HCCH + H2 (Lindlar, Pd/BaSO4 poisoned with quinoline) -> CH2=CH2; or Na/liquid NH3 (trans); excess H2/Ni would give alkane. Full hydrogenation of alkene: CH2=CH2 + H2 -> CH3CH3 (Ni 200C / Pt rt), surface mechanism: adsorption of H2 (dissociation) + alkene, syn addition, desorption."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Unsaturated hydrocarbons (Alkenes): preparation by dehydration of alcohol, dehydrohalogenation, catalytic hydrogenation of alkyne\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Unsaturated hydrocarbons (Alkenes): preparation by dehydration of alcohol, dehydrohalogenation, catalytic hydrogenation of alkyne — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Alkenes CnH2n, sp2 planar, one C=C. Preparation: (1) dehydration of alcohols — C2H5OH -> CH2=CH2 + H2O, conc H2SO4 ~170C or Al2O3 ~350C; 140C gives ether instead. (2) Dehydrohalogenation — CH3CH2Br + alc. KOH -> CH2=CH2…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- C₂H₅OH → CH₂=CH₂ + H₂O (conc. H₂SO₄, 170 °C)\n- CH₃CH₂Br + alc. KOH → CH₂=CH₂ + KBr + H₂O\n- HC≡CH + H₂ (Lindlar) → CH₂=CH₂\n- CH₂=CH₂ + H₂ (Ni, 200 °C) → CH₃–CH₃",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Elimination chemistry makes π bonds: water out (acid, 170 °C), HX out (alcoholic base), H₂ partially off an alkyne (poisoned catalyst) — three exits, one alkene.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "❌ Dehydration of alcohol always gives the alkene. ✅ At 140 °C with H₂SO₄ the ether forms; only ~170 °C gives the alkene",
+          "temperature controls the outcome."
+        ],
+        [
+          "❌ Markovnikov addition is a rule with no reason. ✅ It follows from the more stable carbocation (secondary > primary) forming faster",
+          "peroxides switch the mechanism to radicals and reverse the result."
+        ],
+        [
+          "❌ The peroxide effect applies to HCl and HI too. ✅ Only HBr shows it",
+          "the energetics of the chain steps fail for HCl and HI."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- C₂H₅OH → CH₂=CH₂ + H₂O (conc. H₂SO₄, 170 °C)\n- CH₃CH₂Br + alc. KOH → CH₂=CH₂ + KBr + H₂O\n- HC≡CH + H₂ (Lindlar) → CH₂=CH₂\n- CH₂=CH₂ + H₂ (Ni, 200 °C) → CH₃–CH₃",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "H2SO4 170 °C = alkene; 140 °C = ether. alc. KOH = eliminate; aq. KOH = substitute. Lindlar = stop at alkene. Hydrogenation mechanism: adsorb → syn add → desorb.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Addition of water to propene (H₂SO₄) gives mainly:",
+          "B",
+          "Markovnikov OH placement."
+        ],
+        [
+          "Q2",
+          "The peroxide effect operates for:",
+          "C",
+          "Chain energetics suit only HBr."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Unsaturated hydrocarbons (Alkenes): preparation by dehydration of alcohol, dehydrohalogenation, catalytic hydrogenation of alkyne — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Unsaturated hydrocarbons (Alkenes): preparation by dehydration of alcohol, dehydrohalogenation, catalytic hydrogenation of alkyne Hydrocarbons diagram",
+      "schematic": true,
+      "nodes": [
+        "Chemical properties of alkanes: substitution reactions (halogenation, nitration and sulphonation only), oxidation of ethane",
+        "Unsaturated hydrocarbons (Alkenes): preparation by dehydration of alcohol, dehydrohalogenation, catalytic hydrogenation of alkyne",
+        "1. Topic Introduction — Making the π Bond",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Unsaturated hydrocarbons (Alkenes): preparation by dehydration of alcohol, dehydrohalogenation, catalytic hydrogenation of alkyne — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Unsaturated hydrocarbons (Alkenes): preparation by dehydration of alcohol, dehydrohalogenation, catalytic hydrogenation of alkyne labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Alkenes CnH2n, sp2 planar, one C=C. Preparation: (1) dehydration of alcohols — C2H5OH -> CH2=CH2 + H2O, conc H2SO4 ~170C or Al2O3 ~350C; 140C gives ether instead. (2) Dehydrohalogenation — CH3CH2Br + alc. KOH -> CH2=CH2 + KBr + H2O; beta-elimination; Saytzeff rule (more substituted alkene major). (3) Partial catalytic hydrogenation of alkynes — HCCH + H2 (Lindlar, Pd/BaSO4 poisoned with quinoline) -> CH2=CH2; or Na/liquid NH3 (trans); excess H2/Ni would give alkane. Full hydrogenation of alkene: CH2=CH2 + H2 -> CH3CH3 (Ni 200C / Pt rt), surface mechanism: adsorption of H2 (dissociation) + alkene, syn addition, desorption.",
+        "- C₂H₅OH → CH₂=CH₂ + H₂O (conc. H₂SO₄, 170 °C)\n- CH₃CH₂Br + alc. KOH → CH₂=CH₂ + KBr + H₂O\n- HC≡CH + H₂ (Lindlar) → CH₂=CH₂\n- CH₂=CH₂ + H₂ (Ni, 200 °C) → CH₃–CH₃"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Unsaturated hydrocarbons (Alkenes): preparation by dehydration of alcohol, dehydrohalogenation, catalytic hydrogenation of alkyne",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Alkenes (**CₙH₂ₙ**) are built by elimination. **Dehydration**: ethanol loses water over **conc. H₂SO₄ at 170 °C** (Al₂O₃ at 350 °C) → **CH₂=CH₂ + H₂O** — but at 140 °C the same mix gives the ether, so the temperature is the discriminator. **Dehydrohalogenation**: **alc. KOH** pulls the β-hydrogen while the halide leaves — **CH₃CH₂Br → CH₂=CH₂ + KBr + H₂O** — with **Saytzeff's rule** favouring the more substituted alkene. **Partial hydrogenation**: an alkyne plus **H₂ over the Lindlar catalyst** (Pd/BaSO₄ poisoned with quinoline) stops exactly at the alkene, since ordinary Ni with excess H₂ would run through to the alkane. Conversely, ethene → ethane is **catalytic hydrogenation** — **CH₂=CH₂ + H₂ → CH₃–CH₃** — via the surface mechanism the NEB 2023 and 2024 papers ask for: **adsorption** (H₂ dissociates on the metal), **syn addition** (both H from the same face, via an adsorbed ethyl), **desorption**.",
+          "Elimination chemistry makes π bonds: water out (acid, 170 °C), HX out (alcoholic base), H₂ partially off an alkyne (poisoned catalyst) — three exits, one alkene.",
+          "Alkenes CnH2n, sp2 planar, one C=C. Preparation: (1) dehydration of alcohols — C2H5OH -> CH2=CH2 + H2O, conc H2SO4 ~170C or Al2O3 ~350C; 140C gives ether instead. (2) Dehydrohalogenation — CH3CH2Br + alc. KOH -> CH2=CH2 + KBr + H2O; beta-elimination; Saytzeff rule (more substituted alkene major). (3) Partial catalytic hydrogenation of alkynes — HCCH + H2 (Lindlar, Pd/BaSO4 poisoned with quinoline) -> CH2=CH2; or Na/liquid NH3 (trans); excess H2/Ni would give alkane. Full hydrogenation of alkene: CH2=CH2 + H2 -> CH3CH3 (Ni 200C / Pt rt), surface mechanism: adsorption of H2 (dissociation) + alkene, syn addition, desorption."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Making the π Bond",
+          "2. Fundamental Concepts",
+          "3. Scientific Definitions",
+          "4. Detailed Explanation",
+          "\"Alkenes are prepared by dehydration of alcohols, dehydrohalogenation of haloalkanes with alcoholic KOH, and partial catalytic hydrogenation of alkynes.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- C₂H₅OH → CH₂=CH₂ + H₂O (conc. H₂SO₄, 170 °C)\n- CH₃CH₂Br + alc. KOH → CH₂=CH₂ + KBr + H₂O\n- HC≡CH + H₂ (Lindlar) → CH₂=CH₂\n- CH₂=CH₂ + H₂ (Ni, 200 °C) → CH₃–CH₃"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***Sabotage as selectivity*** — poisoning palladium with quinoline slows it just enough to stop at the alkene: the Lindlar catalyst is controlled imperfection."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ Dehydration of alcohol always gives the alkene. ✅ At 140 °C with H₂SO₄ the ether forms; only ~170 °C gives the alkene — temperature controls the outcome.",
+          "❌ Markovnikov addition is a rule with no reason. ✅ It follows from the more stable carbocation (secondary > primary) forming faster — peroxides switch the mechanism to radicals and reverse the result.",
+          "❌ The peroxide effect applies to HCl and HI too. ✅ Only HBr shows it — the energetics of the chain steps fail for HCl and HI."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "H2SO4 170 °C = alkene; 140 °C = ether. alc. KOH = eliminate; aq. KOH = substitute. Lindlar = stop at alkene. Hydrogenation mechanism: adsorb → syn add → desorb.",
+          "For the NEB 2023/2024 mechanism answer, name the three surface steps (adsorption, syn addition, desorption) — naming them is worth as much as the equation."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks)",
+          "**NEB 2023 (verified PYQ): How is ethane prepared from ethene? Write the reaction mechanism. (3m)** — Ethane is prepared from ethene by **catalytic hydrogenation**: **CH₂=CH₂ + H₂ → CH₃–CH₃**, over **nickel at ~200 °C** (or Pt/Pd at room temperature). **Mechanism (heterogeneous surface catalysis):** **(1) Adsorption** — the H₂ molecule adsorbs onto the metal surface and **dissociates into hydrogen atoms**; ethene adsorbs alongside it through its π bond. **(2) Syn addition** — the surface hydrogen atoms add to the double bond **one at a time and from the same face**: the first H converts ethene into an adsorbed ethyl intermediate, the second completes **ethane**. Because both hydrogens arrive from the metal surface, the addition is **stereospecific (syn)**. **(3) Desorption** — the saturated ethane, no longer able to bind the surface, leaves and frees the catalyst for the next cycle.",
+          "**NEB 2024 (verified PYQ): How is ethane prepared from ethene? Write the reaction mechanism. (3m)** — By **catalytic hydrogenation**: **CH₂=CH₂ + H₂ → CH₃–CH₃** (Ni/Pt catalyst, Ni ~200 °C or Pt/Pd at room temperature). **Mechanism:** the reaction occurs **on the catalyst surface** — **(1)** H₂ is **adsorbed and split into H atoms** on the metal; ethene adsorbs through its π electrons. **(2)** The two surface hydrogens add **stepwise to the same face** of the double bond (syn addition), passing through an adsorbed **ethyl intermediate** to give ethane. **(3)** Ethane **desorbs** from the surface, regenerating the catalyst. The overall change is reduction of the π bond to a σ bond — one mole of H₂ per mole of alkene."
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,536 @@
+{
+  "title": "Verifying Whole-Number Ratios from Experimental Data",
+  "unitSlug": "stoichiometry",
+  "topicSlug": "laws-of-stoichiometry",
+  "topicTitle": "Laws of stoichiometry",
+  "relevance": 80,
+  "notes": [
+    "### Focus of this tab",
+    "The computational skill behind all the combination laws: converting raw percentage/mass data into whole-number ratios — the shared method of definite, multiple and reciprocal proportions, and of empirical-formula work.",
+    "### The standard five-step method",
+    "```svg Percent → moles → ratio → whole numbers → formula\n<svg viewBox=\"0 0 640 260\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" fill=\"#ffffff\"/><g font-size=\"13\" text-anchor=\"middle\"><rect x=\"40\" y=\"90\" width=\"100\" height=\"50\" rx=\"8\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/><text x=\"90\" y=\"112\" fill=\"#1d4ed8\">%</text><text x=\"90\" y=\"130\" fill=\"#6b7280\" font-size=\"11\">60, 40</text><rect x=\"170\" y=\"90\" width=\"100\" height=\"50\" rx=\"8\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/><text x=\"220\" y=\"112\" fill=\"#1d4ed8\">moles</text><text x=\"220\" y=\"130\" fill=\"#6b7280\" font-size=\"11\">3, 2.5</text><rect x=\"300\" y=\"90\" width=\"100\" height=\"50\" rx=\"8\" fill=\"#fefce8\" stroke=\"#a16207\"/><text x=\"350\" y=\"112\" fill=\"#a16207\">ratio</text><text x=\"350\" y=\"130\" fill=\"#6b7280\" font-size=\"11\">1.2 : 1</text><rect x=\"430\" y=\"90\" width=\"90\" height=\"50\" rx=\"8\" fill=\"#fefce8\" stroke=\"#a16207\"/><text x=\"475\" y=\"112\" fill=\"#a16207\">whole</text><text x=\"475\" y=\"130\" fill=\"#6b7280\" font-size=\"11\">6 : 5</text><rect x=\"550\" y=\"90\" width=\"60\" height=\"50\" rx=\"8\" fill=\"#f0fdf4\" stroke=\"#166534\"/><text x=\"580\" y=\"120\" fill=\"#166534\">M&#8326;O&#8325;</text></g><g stroke=\"#374151\" stroke-width=\"2\"><line x1=\"140\" y1=\"115\" x2=\"165\" y2=\"115\"/><line x1=\"270\" y1=\"115\" x2=\"295\" y2=\"115\"/><line x1=\"400\" y1=\"115\" x2=\"425\" y2=\"115\"/><line x1=\"520\" y1=\"115\" x2=\"545\" y2=\"115\"/></g><text x=\"320\" y=\"210\" text-anchor=\"middle\" fill=\"#6b7280\">fractions 0.5, 1.33, 1.5, 1.67 &#8594; multiply by 2, 3, 2, 3</text></svg>\n```",
+    "(1) Take the percentage of each element as mass in 100 g (or use the given masses). (2) Divide each mass by the atomic mass of that element → moles. (3) Divide all values by the smallest. (4) If the ratios are still fractional (e.g. 1 : 1.5, 1 : 1.33, 1 : 1.67), multiply the whole set by 2, 3 or 4 respectively to clear fractions. (5) Interpret: the whole-number ratio is the atomic ratio in the compound.",
+    "### Worked pattern 1 — a binary oxide",
+    "### Deep dive — the five-step ratio machine\n\n(1) Take each percentage as grams in 100 g of compound. (2) Divide by the atomic mass → moles of each element. (3) Divide all by the smallest → preliminary ratio. (4) If fractions remain (0.5, 1.33, 1.5, 1.67), multiply by 2, 3, 2, 3 respectively → whole numbers. (5) Read off the empirical formula; with a molar mass, divide to get the molecular formula. Worked: 60% metal (A = 20) and 40% O → 3 mol metal : 2.5 mol O → divide by 2.5 → 1.2 : 1 → ×5 → 6 : 5 → A₆O₅. The same machine verifies the combination laws: run it on CO and CO₂ and the oxygen ratio 1:2 pops out automatically.",
+    "**The five steps — with the fraction multipliers**\n\n| Step | Operation | Example (60% M, 40% O) |\n|---|---|---|\n| 1 | % &#8594; grams (per 100 g) | 60 g M, 40 g O |\n| 2 | Divide by atomic mass | 60/20 = 3; 40/16 = 2.5 |\n| 3 | Divide by smallest | 1.2 : 1 |\n| 4 | Clear fractions (&#215;2,3,2,3) | &#215;5 &#8594; 6 : 5 |\n| 5 | Empirical formula | M&#8326;O&#8325; |",
+    "An oxide contains 60% metal and 40% oxygen (atomic mass of metal = 48). Metal = 60/48 = 1.25; O = 40/16 = 2.5. Divide by 1.25 → M : O = 1 : 2 → formula MO₂. (With 70% metal it would be 1.46 : 1.875 → 1 : 1.28… → careful: re-check data, since real ratios must resolve.)",
+    "### Worked pattern 2 — two oxides checked against multiple proportions",
+    "Oxide A: 46.7% N; oxide B: 30.4% N. Per gram of nitrogen: A has 46.7/53.3 = 0.876 g O; B has 30.4/69.6 = 0.437 g O. Ratio 0.876 : 0.437 = 2 : 1 — a whole-number ratio, so the data obey the law of multiple proportions (NO₂-type and NO-type oxides).",
+    "### Recognising the intended multiplier",
+    "• ×2 for halves: 1 : 1.5, 1 : 2.5.",
+    "• ×3 for thirds: 1 : 1.33, 1 : 1.67, 1 : 2.33.",
+    "• ×4 for quarters: 1 : 1.25, 1 : 1.75.",
+    "### Error awareness (limitations of the method)",
+    "Real analytical data carry errors, so ratios like 1 : 1.48 may 'want' to be 1 : 1.5 while 1 : 1.35 may be measurement noise around 1 : 1.33. Judgement (and significant figures) decide; non-stoichiometric compounds (Fe₀.₉₃O) will never resolve exactly, and the method assumes the compound is a true formula compound.",
+    "## Stoichiometry",
+    "Stoichiometry computes amounts from balanced equations: mole ratios from coefficients, mass/moles/volume conversions, limiting reagent (the reactant that runs out first), theoretical versus actual yield, and percentage yield. Molarity M = mol solute / L solution for concentration; dilution uses M1V1 = M2V2. Empirical formula comes from percentage composition; molecular formula = (empirical)n from molar mass.",
+    "### Diagram: Laws of stoichiometry - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Laws of stoichiometry - figure 2 reaction scheme\">\n<rect x=\"70\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reactant</text>\n  <rect x=\"250\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">conditions</text>\n  <rect x=\"430\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">product</text>\n  <polyline points=\"210,120 230,120 230,120 244,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,120 236,115 236,125\" fill=\"#4a5568\"/>\n  <polyline points=\"390,120 410,120 410,120 424,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,120 416,115 416,125\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Laws of stoichiometry - figure 2</text>\n</svg>\n```",
+    "### Diagram: Laws of stoichiometry - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Laws of stoichiometry - figure 3 comparison table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observation</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reason</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">colour</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">changes</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">ions</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">gas/solid</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">bonds</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">released</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">exothermic</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Laws of stoichiometry - figure 3</text>\n</svg>\n```",
+    "### Diagram: Laws of stoichiometry - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Laws of stoichiometry - figure 4 structure layers\">\n<rect x=\"140\" y=\"60\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"84\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">shell - outer</text>\n  <rect x=\"140\" y=\"102\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"126\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">subshell - s, p, d</text>\n  <rect x=\"140\" y=\"144\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"168\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">orbital - 2 electrons</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Laws of stoichiometry - figure 4</text>\n</svg>\n```",
+    "### Diagram: Laws of stoichiometry - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Laws of stoichiometry - figure 5 composition\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 242.9,222.8 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"247.1\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">40%</text>\n  <path d=\"M190,150 L242.9,222.8 A90,90 0 0 1 104.4,177.8 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"207.1\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,177.8 A90,90 0 0 1 137.1,77.2 Z\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"132.9\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <path d=\"M190,150 L137.1,77.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"92.9\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">10%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element A</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element B</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element C</text>\n  <rect x=\"330\" y=\"170\" width=\"14\" height=\"14\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"182\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">other</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Laws of stoichiometry - figure 5</text>\n</svg>\n```"
+  ],
+  "confusion": [
+    "❌ Any near-integer ratio may be rounded freely. ✅ Round only with analytical justification; 1 : 1.9 is not 1 : 2 in a berthollide.",
+    "❌ The ratio is of masses. ✅ After dividing by atomic masses, the ratio is of *atoms* (moles), not grams.",
+    "❌ Multiplying changes the formula. ✅ Scaling the whole ratio set preserves it (2 : 4 is the same as 1 : 2)."
+  ],
+  "practice": [
+    "Describe the five-step method of converting percentage composition into a whole-number atomic ratio.",
+    "An oxide of a metal (atomic mass 56) contains 69.9% metal. Find its formula.",
+    "Two oxides of nitrogen contain 30.4% and 46.7% nitrogen. Verify the law of multiple proportions.",
+    "Which multipliers clear the ratios 1 : 1.33 and 1 : 1.25?"
+  ],
+  "formulas": [
+    "$$n=\\frac{\\%\\text{ element}}{100\\times A_{\\text{element}}};\\qquad \\text{divide all by the smallest, then clear fractions}$$"
+  ],
+  "universalFacts": [
+    "This is exactly the arithmetic that produces empirical formulas from combustion data.",
+    "Cannizzaro used whole-number ratios of molecular weights to sort atomic masses in 1858.",
+    "The 'divide by smallest' step is the single most-omitted step in exam scripts."
+  ],
+  "examples": [
+    "**Problem:** A hydrocarbon gives C : H mass ratio 6 : 1. Find the empirical formula. **Solution:** C = 6/12 = 0.5; H = 1/1 = 1 → divide by 0.5 → C : H = 1 : 2 → CH₂."
+  ],
+  "importantNotes": [
+    "Always divide by atomic masses before comparing — comparing raw masses is the classic wrong method.",
+    "State the multiplier used when clearing fractions (×2, ×3, ×4)."
+  ],
+  "mcqs": [
+    {
+      "question": "A compound has 75% carbon and 25% hydrogen. Its empirical formula is:",
+      "options": [
+        "CH₂",
+        "CH₄",
+        "C₂H₆",
+        "CH₃"
+      ],
+      "answer": "B"
+    }
+  ],
+  "visualType": "empirical-formula",
+  "tabGroup": "Stoichiometry-Learner-Notes",
+  "source": "ravikishan",
+  "duplicateType": 2,
+  "filename": "05-verifying-whole-number-ratios.json",
+  "exercises": [
+    {
+      "id": "1",
+      "question": "State the laws of stoichiometry (conservation, definite, multiple, reciprocal proportions).",
+      "steps": [
+        "Conservation of mass — total mass unchanged in reactions (Lavoisier)",
+        "Definite proportions — a compound has fixed mass ratios (Proust)",
+        "Multiple proportions — two elements form several compounds with simple whole-number ratios (Dalton)",
+        "Reciprocal proportions — combining ratios are related simply"
+      ],
+      "answer": "Four mass-relationship laws underpin all stoichiometric calculation."
+    }
+  ],
+  "examNotes": [
+    "Each law needs a statement + a named example — the pair is the answer."
+  ],
+  "mcs": [
+    {
+      "question": "CO and CO₂ demonstrate:",
+      "options": [
+        "Definite proportions",
+        "Multiple proportions",
+        "Reciprocal",
+        "Conservation"
+      ],
+      "answer": "B",
+      "explanation": "Fixed oxygen ratio 1:2."
+    },
+    {
+      "question": "The law of definite proportions was given by:",
+      "options": [
+        "Dalton",
+        "Proust",
+        "Lavoisier",
+        "Avogadro"
+      ],
+      "answer": "B",
+      "explanation": "Constant composition."
+    }
+  ],
+  "practiceQuestions": [
+    "Question bank: four laws + examples."
+  ],
+  "specialNotes": [
+    "Cite water's H:O = 1:8 everywhere for definite proportions — the standard example."
+  ],
+  "numericals": [
+    "Problem: CO and CO₂ illustrate which law? Show the ratio.",
+    "Problem: 10 g of CaCO₃ gives 5.6 g CaO — verify the law of conservation of mass with CO₂ mass."
+  ],
+  "importantTasks": [
+    "Match the four laws of stoichiometry to named examples."
+  ],
+  "keyPoints": [
+    "Empirical formula from percentages: assume 100 g → masses = percentages → divide by atomic masses → divide by the smallest → whole numbers. Example: 40 % Ca, 12 % C, 48 % O → 1 : 1 : 3 → CaCO₃.",
+    "Whole-number forcing: ratios like 1 : 1.33 multiply by 3 (1 : 4); 1 : 1.5 by 2 (2 : 3) — the multiplier is the smallest number that clears the fractions."
+  ],
+  "importantConcepts": [
+    "Empirical vs molecular: the empirical formula is the simplest ratio; the molecular formula is a whole-number multiple (n = M/empirical mass). Example: CH₂O (empirical, mass 30) × 2 = C₂H₄O₂ (molecular, M = 60 — acetic acid).",
+    "The whole-number step is experimental noise's correction: real analysis gives 1 : 1.97, not 1 : 2 — round sensibly, not blindly. Example: 1 : 2.02 rounds to 1 : 2; 1 : 1.33 must multiply by 3."
+  ],
+  "examShortTricks": [
+    "Tabulate: element | % | ÷ atomic mass | ÷ smallest | ratio — five columns, one formula; speed comes from the table.",
+    "Always finish by stating both formulas when the molar mass is given — half the marks sit in the molecular formula."
+  ],
+  "importantStatements": [
+    "The empirical formula of a compound gives the simplest whole-number ratio of atoms of each element.",
+    "The molecular formula is an integral multiple of the empirical formula, the multiplier being the ratio of molar mass to empirical formula mass."
+  ],
+  "summary": "The computational skill behind all the combination laws: converting raw percentage/mass data into whole-number ratios — the shared method of definite, multiple and reciprocal proportions, and of empirical-formula work.",
+  "diagrams": [
+    {
+      "title": "Laws of stoichiometry — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Laws of stoichiometry  diagram",
+      "schematic": true,
+      "nodes": [
+        "Dalton's atomic theory and its postulates",
+        "Laws of stoichiometry",
+        "Focus of this tab",
+        "The standard five-step method",
+        "Worked pattern 1 — a binary oxide",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Laws of stoichiometry — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Laws of stoichiometry labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Empirical formula from percentages: assume 100 g → masses = percentages → divide by atomic masses → divide by the smallest → whole numbers. Example: 40 % Ca, 12 % C, 48 % O → 1 : 1 : 3 → CaCO₃.",
+        "Whole-number forcing: ratios like 1 : 1.33 multiply by 3 (1 : 4); 1 : 1.5 by 2 (2 : 3) — the multiplier is the smallest number that clears the fractions.",
+        "$$n=\\frac{\\%\\text{ element}}{100\\times A_{\\text{element}}};\\qquad \\text{divide all by the smallest, then clear fractions}$$"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "stoichiometry",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Dalton's atomic theory and its postulates"
+    ],
+    "leadsTo": [
+      "Avogadro's law and some deductions: molecular mass and vapour density, molecular mass and volume of gas, molecular mass and number of particles",
+      "Mole and its relation with mass, volume and number of particles",
+      "Calculations based on mole concept"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Law & principle",
+    "bloomLevel": "Understand",
+    "difficulty": "Intermediate",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (), \"Laws of stoichiometry\" is a law & principle topic. It builds on: Dalton's atomic theory and its postulates. It prepares the learner for: Avogadro's law and some deductions: molecular mass and vapour density, molecular mass and volume of gas, molecular mass and number of particles; Mole and its relation with mass, volume and number of particles.",
+    "coreConcept": "Empirical vs molecular: the empirical formula is the simplest ratio; the molecular formula is a whole-number multiple (n = M/empirical mass). Example: CH₂O (empirical, mass 30) × 2 = C₂H₄O₂ (molecular, M = 60 — acetic acid).",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Dalton's atomic theory and its postulates before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Empirical vs molecular: the empirical formula is the simplest ratio; the molecular formula is a whole-number multiple (n = M/empirical mass). Example: CH₂O (empirical, mass 30) × 2 = C₂H₄O₂ (molecular, M = 60 — acetic acid)."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Empirical formula from percentages: assume 100 g → masses = percentages → divide by atomic masses → divide by the smallest → whole numbers. Example: 40 % Ca, 12 % C, 48 % O → 1 : 1 : 3 → CaCO₃. · Whole-number forcing: ratios like 1 : 1.33 multiply by 3 (1 : 4); 1 : 1.5 by 2 (2 : 3) — the multiplier is the smallest number that clears the fractions. · Empirical vs molecular: the empirical formula is the simplest ratio; the molecular formula is a whole-number multiple (n = M/empirical mass). Example: CH₂O (empirical, mass 30) × 2 = C₂H₄O₂ (molecular, M = 60 — acetic acid). · The whole-number step is experimental noise's correction: real analysis gives 1 : 1.97, not 1 : 2 — round sensibly, not blindly. Example: 1 : 2.02 rounds to 1 : 2; 1 : 1.33 must multiply by 3."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "$$n=\\frac{\\%\\text{ element}}{100\\times A_{\\text{element}}};\\qquad \\text{divide all by the smallest, then clear fractions}$$"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Focus of this tab → The standard five-step method → Worked pattern 1 — a binary oxide → Deep dive — the five-step ratio machine"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Problem: A hydrocarbon gives C : H mass ratio 6 : 1. Find the empirical formula. Solution: C = 6/12 = 0.5; H = 1/1 = 1 → divide by 0.5 → C : H = 1 : 2 → CH₂. · Describe the five-step method of converting percentage composition into a whole-number atomic ratio. · An oxide of a metal (atomic mass 56) contains 69.9% metal. Find its formula."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Each law needs a statement + a named example — the pair is the answer. · Tabulate: element | % | ÷ atomic mass | ÷ smallest | ratio — five columns, one formula; speed comes from the table. · Always finish by stating both formulas when the molar mass is given — half the marks sit in the molecular formula."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Dalton's atomic theory and its postulates",
+      "Read the core definition: Empirical vs molecular: the empirical formula is the simplest ratio; the molecular formula is a whole-number multiple (n = M/empirical mass)…",
+      "Study Focus of this tab",
+      "Study The standard five-step method",
+      "Study Worked pattern 1 — a binary oxide",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "E…",
+        "Th…"
+      ],
+      "mechanism": [
+        "Focus of this tab",
+        "The standard five-step method",
+        "Worked pattern 1 — a binary oxide",
+        "Deep dive — the five-step ratio machine"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "D…",
+        "An…",
+        "Two…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…"
+      ],
+      "workedPractice": [
+        "…",
+        "S…"
+      ],
+      "examFocus": [
+        "…",
+        "T…",
+        "Al…"
+      ]
+    },
+    "summary": "The computational skill behind all the combination laws: converting raw percentage/mass data into whole-number ratios — the shared method of definite, multiple and reciprocal proportions, and of empirical-formula work."
+  },
+  "comprehension": {
+    "bloomLevel": "Understand",
+    "conceptualQuestions": [
+      "Question bank: four laws + examples.",
+      "**Problem:** A hydrocarbon gives C : H mass ratio 6 : 1. Find the empirical formula. **Solution:** C = 6/12 = 0.5; H = 1/1 = 1 → divide by 0.5 → C : H = 1 : 2 → CH₂.",
+      "Explain: Empirical formula from percentages: assume 100 g → masses = percentages → divide by atomic masses → divide by the smallest → whole numbers. Example: 40 % Ca, 12 % C, 48 % O → 1 : 1 : 3 → CaCO₃.",
+      "Explain: Whole-number forcing: ratios like 1 : 1.33 multiply by 3 (1 : 4); 1 : 1.5 by 2 (2 : 3) — the multiplier is the smallest number that clears the fractions."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Laws of stoichiometry\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Laws of stoichiometry — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Empirical formula from percentages: assume 100 g → masses = percentages → divide by atomic masses → divide by the smallest → whole numbers. Example: 40 % Ca, 12 % C, 48 % O → 1 : 1 : 3 → CaCO₃.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Whole-number forcing: ratios like 1 : 1.33 multiply by 3 (1 : 4); 1 : 1.5 by 2 (2 : 3) — the multiplier is the smallest number that clears the fractions.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "$$n=\\frac{\\%\\text{ element}}{100\\times A_{\\text{element}}};\\qquad \\text{divide all by the smallest, then clear fractions}$$",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Empirical vs molecular: the empirical formula is the simplest ratio; the molecular formula is a whole-number multiple (n = M/empirical mass). Example: CH₂O (empirical, mass 30) × 2 = C₂H₄O₂ (molecular, M = 60 — acetic ac…",
+          "definition"
+        ],
+        [
+          "Core concept",
+          "The whole-number step is experimental noise's correction: real analysis gives 1 : 1.97, not 1 : 2 — round sensibly, not blindly. Example: 1 : 2.02 rounds to 1 : 2; 1 : 1.33 must multiply by 3.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "❌ Any near-integer ratio may be rounded freely. ✅ Round only with analytical justification; 1",
+          "1.9 is not 1 — 2 in a berthollide."
+        ],
+        [
+          "Common error",
+          "❌ The ratio is of masses. ✅ After dividing by atomic masses, the ratio is of atoms (moles), not grams."
+        ],
+        [
+          "❌ Multiplying changes the formula. ✅ Scaling the whole ratio set preserves it (2",
+          "4 is the same as 1 — 2)."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "$$n=\\frac{\\%\\text{ element}}{100\\times A_{\\text{element}}};\\qquad \\text{divide all by the smallest, then clear fractions}$$",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Tabulate: element | % | ÷ atomic mass | ÷ smallest | ratio — five columns, one formula; speed comes from the table.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Always finish by stating both formulas when the molar mass is given — half the marks sit in the molecular formula.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "CO and CO₂ demonstrate:",
+          "B",
+          "Fixed oxygen ratio 1:2."
+        ],
+        [
+          "Q2",
+          "The law of definite proportions was given by:",
+          "B",
+          "Constant composition."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Laws of stoichiometry — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Laws of stoichiometry  diagram",
+      "schematic": true,
+      "nodes": [
+        "Dalton's atomic theory and its postulates",
+        "Laws of stoichiometry",
+        "Focus of this tab",
+        "The standard five-step method",
+        "Worked pattern 1 — a binary oxide",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Laws of stoichiometry — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Laws of stoichiometry labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Empirical formula from percentages: assume 100 g → masses = percentages → divide by atomic masses → divide by the smallest → whole numbers. Example: 40 % Ca, 12 % C, 48 % O → 1 : 1 : 3 → CaCO₃.",
+        "Whole-number forcing: ratios like 1 : 1.33 multiply by 3 (1 : 4); 1 : 1.5 by 2 (2 : 3) — the multiplier is the smallest number that clears the fractions.",
+        "$$n=\\frac{\\%\\text{ element}}{100\\times A_{\\text{element}}};\\qquad \\text{divide all by the smallest, then clear fractions}$$"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Laws of stoichiometry",
+    "classification": "Syllabus topic",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "The computational skill behind all the combination laws: converting raw percentage/mass data into whole-number ratios — the shared method of definite, multiple and reciprocal proportions, and of empirical-formula work.",
+          "Empirical vs molecular: the empirical formula is the simplest ratio; the molecular formula is a whole-number multiple (n = M/empirical mass). Example: CH₂O (empirical, mass 30) × 2 = C₂H₄O₂ (molecular, M = 60 — acetic acid).",
+          "The whole-number step is experimental noise's correction: real analysis gives 1 : 1.97, not 1 : 2 — round sensibly, not blindly. Example: 1 : 2.02 rounds to 1 : 2; 1 : 1.33 must multiply by 3.",
+          "Empirical formula from percentages: assume 100 g → masses = percentages → divide by atomic masses → divide by the smallest → whole numbers. Example: 40 % Ca, 12 % C, 48 % O → 1 : 1 : 3 → CaCO₃.",
+          "Whole-number forcing: ratios like 1 : 1.33 multiply by 3 (1 : 4); 1 : 1.5 by 2 (2 : 3) — the multiplier is the smallest number that clears the fractions."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Focus of this tab",
+          "The standard five-step method",
+          "Worked pattern 1 — a binary oxide",
+          "Deep dive — the five-step ratio machine",
+          "The empirical formula of a compound gives the simplest whole-number ratio of atoms of each element.",
+          "The molecular formula is an integral multiple of the empirical formula, the multiplier being the ratio of molar mass to empirical formula mass."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "$$n=\\frac{\\%\\text{ element}}{100\\times A_{\\text{element}}};\\qquad \\text{divide all by the smallest, then clear fractions}$$"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "**Problem:** A hydrocarbon gives C : H mass ratio 6 : 1. Find the empirical formula. **Solution:** C = 6/12 = 0.5; H = 1/1 = 1 → divide by 0.5 → C : H = 1 : 2 → CH₂."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ Any near-integer ratio may be rounded freely. ✅ Round only with analytical justification; 1 : 1.9 is not 1 : 2 in a berthollide.",
+          "❌ The ratio is of masses. ✅ After dividing by atomic masses, the ratio is of *atoms* (moles), not grams.",
+          "❌ Multiplying changes the formula. ✅ Scaling the whole ratio set preserves it (2 : 4 is the same as 1 : 2)."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Tabulate: element | % | ÷ atomic mass | ÷ smallest | ratio — five columns, one formula; speed comes from the table.",
+          "Always finish by stating both formulas when the molar mass is given — half the marks sit in the molecular formula.",
+          "Each law needs a statement + a named example — the pair is the answer."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Question bank: four laws + examples."
+        ]
+      }
+    ]
+  }
+}

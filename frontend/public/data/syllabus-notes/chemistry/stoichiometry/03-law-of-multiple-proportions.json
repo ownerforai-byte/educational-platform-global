@@ -1,0 +1,526 @@
+{
+  "title": "Law of Multiple Proportions — Dalton's Law with Worked Data",
+  "unitSlug": "stoichiometry",
+  "topicSlug": "laws-of-stoichiometry",
+  "topicTitle": "Laws of stoichiometry",
+  "relevance": 85,
+  "notes": [
+    "### Focus of this tab",
+    "Dalton's own law: the full statement, the standard data sets (CO/CO₂, H₂O/H₂O₂, nitrogen oxides) and the method of showing whole-number ratios — the NEB calculation pattern.",
+    "### Statement and history",
+    "```svg The nitrogen-oxide ladder — 1:2:3:4:5\n<svg viewBox=\"0 0 640 280\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"280\" fill=\"#ffffff\"/><g fill=\"#1d4ed8\"><rect x=\"90\" y=\"200\" width=\"70\" height=\"20\"/><rect x=\"190\" y=\"180\" width=\"70\" height=\"40\"/><rect x=\"290\" y=\"160\" width=\"70\" height=\"60\"/><rect x=\"390\" y=\"140\" width=\"70\" height=\"80\"/><rect x=\"490\" y=\"120\" width=\"70\" height=\"100\"/></g><g font-size=\"13\" fill=\"#111827\" text-anchor=\"middle\"><text x=\"125\" y=\"240\">N&#8322;O: 8</text><text x=\"225\" y=\"240\">NO: 16</text><text x=\"325\" y=\"240\">N&#8322;O&#8323;: 24</text><text x=\"425\" y=\"240\">NO&#8322;: 32</text><text x=\"525\" y=\"240\">N&#8322;O&#8325;: 40</text></g><text x=\"320\" y=\"60\" text-anchor=\"middle\" fill=\"#374151\">grams of oxygen combined with a fixed 28 g of nitrogen</text><text x=\"320\" y=\"92\" text-anchor=\"middle\" fill=\"#1d4ed8\">8 : 16 : 24 : 32 : 40 = 1 : 2 : 3 : 4 : 5</text></svg>\n```",
+    "'When two elements combine to form more than one compound, the masses of one element that combine with a fixed mass of the other are in the ratio of small whole numbers.' Proposed by John Dalton (1803) — in fact the law is the strongest historical evidence for his atomic theory, since whole-number ratios are what whole atoms give.",
+    "### Standard data sets",
+    "### Deep dive — the data sets that made Dalton famous\n\nThe classic verifications: **carbon oxides** — in CO, 12 g C carries 16 g O; in CO₂, 12 g C carries 32 g O; oxygen ratio 16:32 = 1:2. **Iron oxides** — FeO (Fe:O = 56:16) and Fe₂O₃ (112:48 = 56:24); oxygen per 56 g Fe: 16:24 = 2:3. **Nitrogen oxides** — N₂O, NO, N₂O₃, NO₂, N₂O₅ give oxygen masses 8, 16, 24, 32, 40 per 28 g N — the 1:2:3:4:5 ladder, the most beautiful whole-number series in chemistry. **Sulfur oxides** — SO₂ and SO₃: oxygen per 32 g S = 32:48 = 2:3. Each series is only explicable if the combining units are discrete atoms in whole-number counts.",
+    "**Multiple proportions — the standard series**\n\n| Pair/series | Fixed element mass | Other element masses | Ratio |\n|---|---|---|---|\n| CO, CO&#8322; | 12 g C | 16, 32 g O | 1 : 2 |\n| FeO, Fe&#8322;O&#8323; | 56 g Fe | 16, 24 g O | 2 : 3 |\n| N&#8322;O &#8594; N&#8322;O&#8325; | 28 g N | 8, 16, 24, 32, 40 g O | 1:2:3:4:5 |\n| SO&#8322;, SO&#8323; | 32 g S | 32, 48 g O | 2 : 3 |",
+    "• **Carbon oxides:** in CO, 12 g C combines with 16 g O; in CO₂, 12 g C with 32 g O. Fixed carbon → oxygen ratio 16 : 32 = 1 : 2.",
+    "• **Hydrogen oxides:** H₂O (2 g H : 16 g O) and H₂O₂ (2 g H : 32 g O) → 1 : 2.",
+    "• **Sulphur oxides:** SO₂ (32 g S : 32 g O) and SO₃ (32 g S : 48 g O) → 2 : 3.",
+    "• **Nitrogen oxides:** N₂O, NO, N₂O₃, NO₂, N₂O₅ — with a fixed mass of nitrogen, oxygen masses stand in 1 : 2 : 3 : 4 : 5.",
+    "• **Iron chlorides:** FeCl₂ and FeCl₃ — chlorine ratio 2 : 3 for fixed iron.",
+    "### The calculation method (do it in this order)",
+    "(1) Choose a fixed mass of one element (usually 1 g or the atomic mass). (2) Compute the mass of the other element combined with that fixed mass in each compound (divide/multiply proportionally). (3) Divide the masses by the smallest to get the simple ratio; multiply up if fractions appear.",
+    "### Why it works and where it stops",
+    "Atoms combine as whole units: one C with one or two O atoms — hence 1 : 2. The law needs accurate analysis (small errors destroy the whole-number pattern), applies to *pure* compounds of the same two elements, and says nothing about structure or bonding.",
+    "## Stoichiometry",
+    "Stoichiometry computes amounts from balanced equations: mole ratios from coefficients, mass/moles/volume conversions, limiting reagent (the reactant that runs out first), theoretical versus actual yield, and percentage yield. Molarity M = mol solute / L solution for concentration; dilution uses M1V1 = M2V2. Empirical formula comes from percentage composition; molecular formula = (empirical)n from molar mass.",
+    "### Diagram: Laws of stoichiometry - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Laws of stoichiometry - figure 2 reaction scheme\">\n<rect x=\"70\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reactant</text>\n  <rect x=\"250\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">conditions</text>\n  <rect x=\"430\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">product</text>\n  <polyline points=\"210,120 230,120 230,120 244,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,120 236,115 236,125\" fill=\"#4a5568\"/>\n  <polyline points=\"390,120 410,120 410,120 424,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,120 416,115 416,125\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Laws of stoichiometry - figure 2</text>\n</svg>\n```",
+    "### Diagram: Laws of stoichiometry - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Laws of stoichiometry - figure 3 comparison table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observation</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reason</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">colour</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">changes</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">ions</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">gas/solid</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">bonds</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">released</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">exothermic</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Laws of stoichiometry - figure 3</text>\n</svg>\n```",
+    "### Diagram: Laws of stoichiometry - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Laws of stoichiometry - figure 4 structure layers\">\n<rect x=\"140\" y=\"60\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"84\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">shell - outer</text>\n  <rect x=\"140\" y=\"102\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"126\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">subshell - s, p, d</text>\n  <rect x=\"140\" y=\"144\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"168\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">orbital - 2 electrons</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Laws of stoichiometry - figure 4</text>\n</svg>\n```",
+    "### Diagram: Laws of stoichiometry - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Laws of stoichiometry - figure 5 composition\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 242.9,222.8 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"247.1\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">40%</text>\n  <path d=\"M190,150 L242.9,222.8 A90,90 0 0 1 104.4,177.8 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"207.1\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,177.8 A90,90 0 0 1 137.1,77.2 Z\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"132.9\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <path d=\"M190,150 L137.1,77.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"92.9\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">10%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element A</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element B</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element C</text>\n  <rect x=\"330\" y=\"170\" width=\"14\" height=\"14\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"182\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">other</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Laws of stoichiometry - figure 5</text>\n</svg>\n```"
+  ],
+  "confusion": [
+    "❌ The law compares masses of both elements. ✅ One element's mass is held fixed; the other's varies in whole-number ratios.",
+    "❌ CO and CO₂ show definite proportions. ✅ Each compound separately follows definite proportions; the *pair* demonstrates multiple proportions.",
+    "❌ Any ratio qualifies as 'small whole number'. ✅ It must be genuinely integral (1 : 2, 2 : 3); 1 : 1.49 signals analytical error."
+  ],
+  "practice": [
+    "State the law of multiple proportions and verify it with CO and CO₂ data.",
+    "Two oxides of a metal contain 50% and 40% oxygen. Show that the data obey the law.",
+    "Explain how the law supports Dalton's atomic theory.",
+    "Why does the law fail for non-stoichiometric compounds?"
+  ],
+  "formulas": [
+    "$$\\frac{m_{O}\\ (\\text{in oxide 2})}{m_{O}\\ (\\text{in oxide 1})}=\\frac{\\text{simple integer}}{1}\\ (\\text{fixed mass of the other element})$$"
+  ],
+  "universalFacts": [
+    "The law was published in Dalton's 'New System of Chemical Philosophy' (1808).",
+    "Nitrogen's five oxides give the textbook 1 : 2 : 3 : 4 : 5 ladder.",
+    "The law historically convinced chemists that atoms combine in whole numbers."
+  ],
+  "examples": [
+    "**Problem:** Two oxides of metal M contain 50% and 40% oxygen respectively. Show multiple proportions. **Solution:** per 100 g: oxide 1 has 50 g M : 50 g O → per 1 g M, 1 g O; oxide 2 has 60 g M : 40 g O → per 1 g M, 0.667 g O. Ratio of oxygen masses = 1 : 0.667 = 3 : 2 — a simple whole-number ratio."
+  ],
+  "importantNotes": [
+    "Fix the mass of one element before comparing — the most common methodological mark.",
+    "Present the final ratio in smallest whole numbers (3 : 2, not 1.5 : 1)."
+  ],
+  "mcqs": [
+    {
+      "question": "The law of multiple proportions was given by:",
+      "options": [
+        "Proust",
+        "Dalton",
+        "Gay-Lussac",
+        "Avogadro"
+      ],
+      "answer": "B"
+    }
+  ],
+  "visualType": "multiple-proportions",
+  "tabGroup": "Stoichiometry-Learner-Notes",
+  "source": "ravikishan",
+  "duplicateType": 2,
+  "filename": "03-law-of-multiple-proportions.json",
+  "exercises": [
+    {
+      "id": "1",
+      "question": "State the laws of stoichiometry (conservation, definite, multiple, reciprocal proportions).",
+      "steps": [
+        "Conservation of mass — total mass unchanged in reactions (Lavoisier)",
+        "Definite proportions — a compound has fixed mass ratios (Proust)",
+        "Multiple proportions — two elements form several compounds with simple whole-number ratios (Dalton)",
+        "Reciprocal proportions — combining ratios are related simply"
+      ],
+      "answer": "Four mass-relationship laws underpin all stoichiometric calculation."
+    }
+  ],
+  "examNotes": [
+    "Each law needs a statement + a named example — the pair is the answer."
+  ],
+  "mcs": [
+    {
+      "question": "CO and CO₂ demonstrate:",
+      "options": [
+        "Definite proportions",
+        "Multiple proportions",
+        "Reciprocal",
+        "Conservation"
+      ],
+      "answer": "B",
+      "explanation": "Fixed oxygen ratio 1:2."
+    },
+    {
+      "question": "The law of definite proportions was given by:",
+      "options": [
+        "Dalton",
+        "Proust",
+        "Lavoisier",
+        "Avogadro"
+      ],
+      "answer": "B",
+      "explanation": "Constant composition."
+    }
+  ],
+  "practiceQuestions": [
+    "Question bank: four laws + examples."
+  ],
+  "specialNotes": [
+    "Cite water's H:O = 1:8 everywhere for definite proportions — the standard example."
+  ],
+  "numericals": [
+    "Problem: CO and CO₂ illustrate which law? Show the ratio.",
+    "Problem: 10 g of CaCO₃ gives 5.6 g CaO — verify the law of conservation of mass with CO₂ mass."
+  ],
+  "importantTasks": [
+    "Match the four laws of stoichiometry to named examples."
+  ],
+  "keyPoints": [
+    "Two elements forming several compounds use masses in simple whole-number ratios: carbon with oxygen gives CO (C:O = 12:16) and CO₂ (12:32) — oxygen ratio 1:2."
+  ],
+  "importantConcepts": [
+    "Multiple proportions is Dalton's theory made data: fixed atoms combine as units, so extra atoms arrive in whole numbers. Example: N₂O, NO, N₂O₃, NO₂, N₂O₅ — five nitrogen oxides, oxygen masses 1:2:3:4:5 for fixed nitrogen — the law's textbook exhibit.",
+    "The law presupposes definite proportions: each compound must first be definite before multiples can be compared — the two laws form a sequence."
+  ],
+  "examShortTricks": [
+    "Compute the ratio table: fix one element's mass, divide the other's masses across compounds, reduce to small integers — the numerical proof.",
+    "Name the compound pair (CO/CO₂ or N₂O/NO) and quote the ratio — one concrete pair carries the answer."
+  ],
+  "importantStatements": [
+    "When two elements combine to form more than one compound, the masses of one that combine with a fixed mass of the other are in simple whole-number ratios.",
+    "The law follows from atoms combining as indivisible whole units."
+  ],
+  "summary": "Dalton's own law: the full statement, the standard data sets (CO/CO₂, H₂O/H₂O₂, nitrogen oxides) and the method of showing whole-number ratios — the NEB calculation pattern.",
+  "diagrams": [
+    {
+      "title": "Laws of stoichiometry — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Laws of stoichiometry  diagram",
+      "schematic": true,
+      "nodes": [
+        "Dalton's atomic theory and its postulates",
+        "Laws of stoichiometry",
+        "Focus of this tab",
+        "Statement and history",
+        "Standard data sets",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Laws of stoichiometry — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Laws of stoichiometry labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Two elements forming several compounds use masses in simple whole-number ratios: carbon with oxygen gives CO (C:O = 12:16) and CO₂ (12:32) — oxygen ratio 1:2.",
+        "$$\\frac{m_{O}\\ (\\text{in oxide 2})}{m_{O}\\ (\\text{in oxide 1})}=\\frac{\\text{simple integer}}{1}\\ (\\text{fixed mass of the other element})$$"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "stoichiometry",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Dalton's atomic theory and its postulates"
+    ],
+    "leadsTo": [
+      "Avogadro's law and some deductions: molecular mass and vapour density, molecular mass and volume of gas, molecular mass and number of particles",
+      "Mole and its relation with mass, volume and number of particles",
+      "Calculations based on mole concept"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Law & principle",
+    "bloomLevel": "Understand",
+    "difficulty": "Intermediate",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (), \"Laws of stoichiometry\" is a law & principle topic. It builds on: Dalton's atomic theory and its postulates. It prepares the learner for: Avogadro's law and some deductions: molecular mass and vapour density, molecular mass and volume of gas, molecular mass and number of particles; Mole and its relation with mass, volume and number of particles.",
+    "coreConcept": "Multiple proportions is Dalton's theory made data: fixed atoms combine as units, so extra atoms arrive in whole numbers. Example: N₂O, NO, N₂O₃, NO₂, N₂O₅ — five nitrogen oxides, oxygen masses 1:2:3:4:5 for fixed nitrogen — the law's textbook exhibit.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Dalton's atomic theory and its postulates before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Multiple proportions is Dalton's theory made data: fixed atoms combine as units, so extra atoms arrive in whole numbers. Example: N₂O, NO, N₂O₃, NO₂, N₂O₅ — five nitrogen oxides, oxygen masses 1:2:3:4:5 for fixed nitrogen — the law's textbook exhibit."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Two elements forming several compounds use masses in simple whole-number ratios: carbon with oxygen gives CO (C:O = 12:16) and CO₂ (12:32) — oxygen ratio 1:2. · Multiple proportions is Dalton's theory made data: fixed atoms combine as units, so extra atoms arrive in whole numbers. Example: N₂O, NO, N₂O₃, NO₂, N₂O₅ — five nitrogen oxides, oxygen masses 1:2:3:4:5 for fixed nitrogen — the law's textbook exhibit. · The law presupposes definite proportions: each compound must first be definite before multiples can be compared — the two laws form a sequence."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "$$\\frac{m_{O}\\ (\\text{in oxide 2})}{m_{O}\\ (\\text{in oxide 1})}=\\frac{\\text{simple integer}}{1}\\ (\\text{fixed mass of the other element})$$"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Focus of this tab → Statement and history → Standard data sets → Deep dive — the data sets that made Dalton famous"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Problem: Two oxides of metal M contain 50% and 40% oxygen respectively. Show multiple proportions. Solution: per 100 g: oxide 1 has 50 g M : 50 g O → per 1 g M, 1 g O; oxide 2 has 60 g M : 40 g O → per 1 g M, 0.667 g O. Ratio of oxygen masses = 1 : 0.667 = 3 : 2 — a simple whole-number ratio. · State the law of multiple proportions and verify it with CO and CO₂ data. · Two oxides of a metal contain 50% and 40% oxygen. Show that the data obey the law."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Each law needs a statement + a named example — the pair is the answer. · Compute the ratio table: fix one element's mass, divide the other's masses across compounds, reduce to small integers — the numerical proof. · Name the compound pair (CO/CO₂ or N₂O/NO) and quote the ratio — one concrete pair carries the answer."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Dalton's atomic theory and its postulates",
+      "Read the core definition: Multiple proportions is Dalton's theory made data: fixed atoms combine as units, so extra atoms arrive in whole numbers. Example: N₂O, NO, N…",
+      "Study Focus of this tab",
+      "Study Statement and history",
+      "Study Standard data sets",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "M…",
+        "Th…"
+      ],
+      "mechanism": [
+        "Focus of this tab",
+        "Statement and history",
+        "Standard data sets",
+        "Deep dive — the data sets that made Dalton famous"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "S…",
+        "Tw…",
+        "Exp…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…"
+      ],
+      "workedPractice": [
+        "…",
+        "S…"
+      ],
+      "examFocus": [
+        "…",
+        "C…",
+        "Na…"
+      ]
+    },
+    "summary": "Dalton's own law: the full statement, the standard data sets (CO/CO₂, H₂O/H₂O₂, nitrogen oxides) and the method of showing whole-number ratios — the NEB calculation pattern."
+  },
+  "comprehension": {
+    "bloomLevel": "Understand",
+    "conceptualQuestions": [
+      "Question bank: four laws + examples.",
+      "**Problem:** Two oxides of metal M contain 50% and 40% oxygen respectively. Show multiple proportions. **Solution:** per 100 g: oxide 1 has 50 g M : 50 g O → per 1 g M, 1 g O; oxide 2 has 60 g M : 40 g O → per 1 g M, 0.667 g O. Ratio of oxygen masses = 1 : 0.667 = 3 : 2 — a simple whole-number ratio.",
+      "Explain: Two elements forming several compounds use masses in simple whole-number ratios: carbon with oxygen gives CO (C:O = 12:16) and CO₂ (12:32) — oxygen ratio 1:2."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Laws of stoichiometry\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Laws of stoichiometry — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Two elements forming several compounds use masses in simple whole-number ratios: carbon with oxygen gives CO (C:O = 12:16) and CO₂ (12:32) — oxygen ratio 1:2.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "$$\\frac{m_{O}\\ (\\text{in oxide 2})}{m_{O}\\ (\\text{in oxide 1})}=\\frac{\\text{simple integer}}{1}\\ (\\text{fixed mass of the other element})$$",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Multiple proportions is Dalton's theory made data: fixed atoms combine as units, so extra atoms arrive in whole numbers. Example: N₂O, NO, N₂O₃, NO₂, N₂O₅ — five nitrogen oxides, oxygen masses 1:2:3:4:5 for fixed nitroge…",
+          "definition"
+        ],
+        [
+          "Core concept",
+          "The law presupposes definite proportions: each compound must first be definite before multiples can be compared — the two laws form a sequence.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ The law compares masses of both elements. ✅ One element's mass is held fixed; the other's varies in whole-number ratios."
+        ],
+        [
+          "Common error",
+          "❌ CO and CO₂ show definite proportions. ✅ Each compound separately follows definite proportions; the pair demonstrates multiple proportions."
+        ],
+        [
+          "❌ Any ratio qualifies as 'small whole number'. ✅ It must be genuinely integral (1",
+          "2, 2 — 3); 1 — 1.49 signals analytical error."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "$$\\frac{m_{O}\\ (\\text{in oxide 2})}{m_{O}\\ (\\text{in oxide 1})}=\\frac{\\text{simple integer}}{1}\\ (\\text{fixed mass of the other element})$$",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Compute the ratio table: fix one element's mass, divide the other's masses across compounds, reduce to small integers — the numerical proof.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Name the compound pair (CO/CO₂ or N₂O/NO) and quote the ratio — one concrete pair carries the answer.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "CO and CO₂ demonstrate:",
+          "B",
+          "Fixed oxygen ratio 1:2."
+        ],
+        [
+          "Q2",
+          "The law of definite proportions was given by:",
+          "B",
+          "Constant composition."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Laws of stoichiometry — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Laws of stoichiometry  diagram",
+      "schematic": true,
+      "nodes": [
+        "Dalton's atomic theory and its postulates",
+        "Laws of stoichiometry",
+        "Focus of this tab",
+        "Statement and history",
+        "Standard data sets",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Laws of stoichiometry — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Laws of stoichiometry labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Two elements forming several compounds use masses in simple whole-number ratios: carbon with oxygen gives CO (C:O = 12:16) and CO₂ (12:32) — oxygen ratio 1:2.",
+        "$$\\frac{m_{O}\\ (\\text{in oxide 2})}{m_{O}\\ (\\text{in oxide 1})}=\\frac{\\text{simple integer}}{1}\\ (\\text{fixed mass of the other element})$$"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Laws of stoichiometry",
+    "classification": "Syllabus topic",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Dalton's own law: the full statement, the standard data sets (CO/CO₂, H₂O/H₂O₂, nitrogen oxides) and the method of showing whole-number ratios — the NEB calculation pattern.",
+          "Multiple proportions is Dalton's theory made data: fixed atoms combine as units, so extra atoms arrive in whole numbers. Example: N₂O, NO, N₂O₃, NO₂, N₂O₅ — five nitrogen oxides, oxygen masses 1:2:3:4:5 for fixed nitrogen — the law's textbook exhibit.",
+          "The law presupposes definite proportions: each compound must first be definite before multiples can be compared — the two laws form a sequence.",
+          "Two elements forming several compounds use masses in simple whole-number ratios: carbon with oxygen gives CO (C:O = 12:16) and CO₂ (12:32) — oxygen ratio 1:2."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Focus of this tab",
+          "Statement and history",
+          "Standard data sets",
+          "Deep dive — the data sets that made Dalton famous",
+          "When two elements combine to form more than one compound, the masses of one that combine with a fixed mass of the other are in simple whole-number ratios.",
+          "The law follows from atoms combining as indivisible whole units."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "$$\\frac{m_{O}\\ (\\text{in oxide 2})}{m_{O}\\ (\\text{in oxide 1})}=\\frac{\\text{simple integer}}{1}\\ (\\text{fixed mass of the other element})$$"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "**Problem:** Two oxides of metal M contain 50% and 40% oxygen respectively. Show multiple proportions. **Solution:** per 100 g: oxide 1 has 50 g M : 50 g O → per 1 g M, 1 g O; oxide 2 has 60 g M : 40 g O → per 1 g M, 0.667 g O. Ratio of oxygen masses = 1 : 0.667 = 3 : 2 — a simple whole-number ratio."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ The law compares masses of both elements. ✅ One element's mass is held fixed; the other's varies in whole-number ratios.",
+          "❌ CO and CO₂ show definite proportions. ✅ Each compound separately follows definite proportions; the *pair* demonstrates multiple proportions.",
+          "❌ Any ratio qualifies as 'small whole number'. ✅ It must be genuinely integral (1 : 2, 2 : 3); 1 : 1.49 signals analytical error."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Compute the ratio table: fix one element's mass, divide the other's masses across compounds, reduce to small integers — the numerical proof.",
+          "Name the compound pair (CO/CO₂ or N₂O/NO) and quote the ratio — one concrete pair carries the answer.",
+          "Each law needs a statement + a named example — the pair is the answer."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Question bank: four laws + examples."
+        ]
+      }
+    ]
+  }
+}

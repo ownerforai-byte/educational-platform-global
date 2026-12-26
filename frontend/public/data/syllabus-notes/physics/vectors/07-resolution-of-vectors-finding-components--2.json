@@ -1,0 +1,630 @@
+{
+  "title": "Resolution of Vectors — Finding Components",
+  "notes": [
+    "When several vectors lie in one plane, resolve each one into x and y components, then add the components separately. Components along the same line add as ordinary signed numbers.",
+    "R_x is the sum of every F cosθ, with a minus sign if that component points along the negative axis. R_y is the sum of every F sinθ, with the same care about signs.",
+    "The resultant magnitude is sqrt(R_x^2 + R_y^2). The angle with the +x-axis satisfies tanα = |R_y / R_x|, and the quadrant follows the signs of R_x and R_y.",
+    "This component method is the working form of the polygon law. Drawing the polygon is the picture. Adding components is the calculation.",
+    "A vector along the negative x-axis has F_x = −F and F_y = 0. A vector straight down has F_x = 0 and F_y = −F. Leaving these signs out is the usual arithmetic error.",
+    "If the axes are rotated, the components change but the resultant vector does not. Choose axes that set as many angles as possible to 0° or 90°.",
+    "**Finding components: method (classified)**\n\n| Step | Action | Check |\n|---|---|---|\n| 1 | Draw the vector to scale | Correct quadrant |\n| 2 | Drop perpendiculars on chosen axes | Right angles marked |\n| 3 | Label A cosθ and A sinθ | Adjacent = cos |\n| 4 | Verify: squares add to A² | Numerical check |",
+    "**Worked patterns**\n\n| Given | Components | Note |\n|---|---|---|\n| A at 30° | (0.87A, 0.5A) | Memorise ratios |\n| A at 60° | (0.5A, 0.87A) | Swap of 30° |\n| A at 45° | (0.71A, 0.71A) | Equal components |\n| A along −y | (0, −A) | Signs matter |",
+    "```svg 30-60-90 component ratios\n<svg viewBox=\"0 0 640 180\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"180\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><path d=\"M150 130 L 450 130\" stroke=\"#374151\" stroke-width=\"2\"/><path d=\"M150 130 L 150 40\" stroke=\"#374151\" stroke-width=\"2\"/><path d=\"M150 130 L 400 55\" stroke=\"#1d4ed8\" stroke-width=\"3\"/><text x=\"300\" y=\"150\" fill=\"#a16207\" font-size=\"12\">0.87A</text><text x=\"440\" y=\"90\" fill=\"#166534\" font-size=\"12\">0.5A</text><text x=\"320\" y=\"170\" fill=\"#6b7280\" font-size=\"12\">θ = 30°: long horizontal, short vertical</text></g></svg>\n```",
+    "**Component work — exam tasks classified**\n\n| Task | Method | Trap |\n|---|---|---|\n| Find components | Resolve with cos/sin | Angle measured from which axis? |\n| Rebuild vector | Sum components | Signs of quadrants |\n| Net of many | Add component-wise | Never add magnitudes directly |",
+    "## Vectors",
+    "A vector has magnitude and direction (displacement, velocity, force); a scalar has magnitude only (mass, time). Vectors add by the triangle, parallelogram or polygon law. Any vector splits into perpendicular components (Ax = A cos θ, Ay = A sin θ) which is how projectile problems are solved. The scalar (dot) product gives work; the vector (cross) product gives torque and magnetic force.",
+    "## Diagrams",
+    "### Diagram: Vector addition (Wikimedia Commons)\n\n![Vector addition (Wikimedia Commons)](https://commons.wikimedia.org/wiki/Special:FilePath/Vector_addition.svg)",
+    "### Diagram: Resolution of vectors finding components - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Resolution of vectors finding components - figure 3 axes sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">independent quantity</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">dependent quantity</text>\n  <polyline points=\"80,220 180,190 280,120 380,90 460,60\" fill=\"none\" stroke=\"#2b6cb0\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">typical relation</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Resolution of vectors finding components - figure 3</text>\n</svg>\n```",
+    "### Diagram: Resolution of vectors finding components - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Resolution of vectors finding components - figure 4 cause and effect\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">law</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">equation</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">result</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Resolution of vectors finding components - figure 4</text>\n</svg>\n```",
+    "### Diagram: Resolution of vectors finding components - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Resolution of vectors finding components - figure 5 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">quantity</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">symbol</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">SI unit</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">force</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">F</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">newton</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">E</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">joule</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">power</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">P</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">watt</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Resolution of vectors finding components - figure 5</text>\n</svg>\n```"
+  ],
+  "examples": [
+    "When several vectors lie in one plane, resolve each one into x and y components, then add the components separately. Components along the same line add as ordinary signed numbers.",
+    "R_x is the sum of every F cosθ, with a minus sign if that component points along the negative axis. R_y is the sum of every F sinθ, with the same care about signs.",
+    "Two forces act at a point: 8.0 N along +x, and 6.0 N along +y. Find the resultant."
+  ],
+  "practiceQuestions": [
+    "What is added to get R_x?",
+    "How is the quadrant chosen?",
+    "When is the component method the same as the polygon law?"
+  ],
+  "formulas": [
+    "Rₓ = ΣF cos θ: sum of every x-component with signs — east-positive, west-negative; the sum is the resultant's x-component, nothing more.",
+    "R_y = ΣF sin θ: sum of every y-component — north-positive, south-negative; a vector pointing south contributes a negative sin term automatically.",
+    "R = √(Rₓ² + R_y²): the Pythagorean recombination — 3.66 and 13.66 give 14.1 N; the magnitude never depends on the order of addition, which is the point of components."
+  ],
+  "keyPoints": [
+    "Resolve every vector before adding: mixing a 30° vector's full magnitude with another's component is the commonest route to a wrong resultant.",
+    "Add the x-components and the y-components separately — opposite directions cancel through the signs, never through extra reasoning.",
+    "Then find R and the angle: R = √(Rₓ² + R_y²) and θ = tan⁻¹(R_y/Rₓ), corrected into the quadrant the signs demand."
+  ],
+  "summary": "Resolution of Vectors — Finding Components covers essential principles and applications.",
+  "specialNotes": [
+    "Three forces in equilibrium have R_x = 0 and R_y = 0.",
+    "Keep one pair of axes for the whole sum."
+  ],
+  "importantStatements": [
+    "When several vectors lie in one plane, resolve each one into x and y components, then add the components separately. Components along the same line add as ordinary signed numbers.",
+    "R_x is the sum of every F cosθ, with a minus sign if that component points along the negative axis. R_y is the sum of every F sinθ, with the same care about signs.",
+    "The resultant magnitude is sqrt(R_x^2 + R_y^2). The angle with the +x-axis satisfies tanα = |R_y / R_x|, and the quadrant follows the signs of R_x and R_y."
+  ],
+  "importantNotes": [
+    "Write a small table: vector, F_x, F_y.",
+    "Quote the direction as an angle from a named axis."
+  ],
+  "examShortTricks": [
+    "Signs first, then Pythagoras: attach ± to every component from its quadrant, add algebraically, and only then square and add — a sign lost at the start is invisible at the end.",
+    "A vector on an axis has only one non-zero component."
+  ],
+  "examNotes": [
+    "Definition, then formula, then substitution.",
+    "A vector answer is incomplete without its direction."
+  ],
+  "mcs": [
+    {
+      "question": "R_x is",
+      "options": [
+        "The sum of the magnitudes",
+        "The signed sum of the x-components",
+        "Always the largest force",
+        "F sinθ for every vector"
+      ],
+      "answer": "B"
+    },
+    {
+      "question": "The quadrant of the resultant comes from",
+      "options": [
+        "The larger magnitude alone",
+        "The signs of R_x and R_y",
+        "The first vector only",
+        "A rule that α is always acute"
+      ],
+      "answer": "B"
+    },
+    {
+      "question": "A downward vector contributes",
+      "options": [
+        "A negative y-component",
+        "A negative x-component always",
+        "Nothing",
+        "A positive y-component"
+      ],
+      "answer": "A"
+    },
+    {
+      "question": "Adding magnitudes of differently directed vectors",
+      "options": [
+        "Is the component method",
+        "Is not allowed",
+        "Gives R_x",
+        "Fixes the quadrant"
+      ],
+      "answer": "B"
+    }
+  ],
+  "importantConcepts": [
+    "Resolving several vectors — resolve EVERY vector into components before adding anything: no exceptions, no shortcuts. Example: 10 N at 30° + 10 N at 120° → (8.66, 5) + (−5, 8.66) = (3.66, 13.66), not '10 + 10 = 20 N'.",
+    "Adding x-components and y-components — Rₓ = ΣF cos θ, R_y = ΣF sin θ, each with its own sign from the quadrant. Example: the two vectors above give Rₓ = 3.66 N, R_y = 13.66 N; opposite-pointing contributions subtract automatically once signs are attached.",
+    "Resultant and angle — R = √(Rₓ² + R_y²), θ = tan⁻¹(R_y/Rₓ) with the quadrant taken from the SIGNS. Example: √(3.66² + 13.66²) ≈ 14.1 N at 75°; tan⁻¹ of a negative ratio must be corrected into the correct quadrant, not read blindly off the calculator."
+  ],
+  "importantTasks": [
+    "Copy the worked example and hide the result until the last step.",
+    "Name the unit of every term in the formula."
+  ],
+  "confusion": [
+    "You cannot add the magnitudes of vectors that point in different directions.",
+    "tanα needs the quadrant. A calculator's arctan may sit in the wrong one.",
+    "Summing F cosθ and then also adding the original F double-counts.",
+    "Opposite components cancel before the square root is taken."
+  ],
+  "practice": [
+    "Write R_x = Σ F cosθ and say what each symbol means.",
+    "Mark the known values, then substitute one step at a time.",
+    "Finish with the number, the unit, and the direction when the quantity has one."
+  ],
+  "universalFacts": [
+    "Rₓ = ΣF cos θ holds for any number of vectors, in any order — addition of components is commutative where direct vector addition is error-prone.",
+    "R_y = ΣF sin θ completes the pair: together with Rₓ it fully determines the resultant — two scalars encode everything a vector addition knows."
+  ],
+  "animation3D": "physics",
+  "motionGraphics": "physics",
+  "mcqs": [
+    {
+      "question": "R_x is",
+      "options": [
+        "The sum of the magnitudes",
+        "The signed sum of the x-components",
+        "Always the largest force",
+        "F sinθ for every vector"
+      ],
+      "answer": "B"
+    },
+    {
+      "question": "The quadrant of the resultant comes from",
+      "options": [
+        "The larger magnitude alone",
+        "The signs of R_x and R_y",
+        "The first vector only",
+        "A rule that α is always acute"
+      ],
+      "answer": "B"
+    },
+    {
+      "question": "A downward vector contributes",
+      "options": [
+        "A negative y-component",
+        "A negative x-component always",
+        "Nothing",
+        "A positive y-component"
+      ],
+      "answer": "A"
+    },
+    {
+      "question": "Adding magnitudes of differently directed vectors",
+      "options": [
+        "Is the component method",
+        "Is not allowed",
+        "Gives R_x",
+        "Fixes the quadrant"
+      ],
+      "answer": "B"
+    }
+  ],
+  "exercises": [
+    {
+      "question": "Two forces act at a point: 8.0 N along +x, and 6.0 N along +y. Find the resultant.",
+      "steps": [
+        "R_x = 8.0 N and R_y = 6.0 N.",
+        "R = sqrt(8.0^2 + 6.0^2) = sqrt(64 + 36) = sqrt(100) = 10 N.",
+        "tanα = R_y / R_x = 6/8 = 0.75.",
+        "α = arctan(0.75) ≈ 37°.",
+        "Both components are positive, so the resultant is 10 N at about 37° above the +x-axis."
+      ],
+      "answer": "10 N at about 37° above the +x-axis."
+    }
+  ],
+  "relevance": 94,
+  "unitSlug": "vectors",
+  "topicSlug": "07-resolution-of-vectors-finding-components",
+  "topicTitle": "Resolution of Vectors — Finding Components",
+  "numericals": [
+    "Problem: Resolve a 50 N force at 37° above horizontal into components.",
+    "Problem: Three coplanar forces act on a body in equilibrium — find the unknown using components."
+  ],
+  "diagrams": [
+    {
+      "title": "Resolution of Vectors — Finding Components — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Resolution of Vectors — Finding Components Vectors diagram",
+      "schematic": true,
+      "nodes": [
+        "Triangle, parallelogram and polygon laws of vectors",
+        "Resolution of Vectors — Finding Components",
+        "Vectors",
+        "Diagrams",
+        "Diagram: Vector addition (Wikimedia Commons)",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Resolution of Vectors — Finding Components — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Resolution of Vectors — Finding Components labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Resolve every vector before adding: mixing a 30° vector's full magnitude with another's component is the commonest route to a wrong resultant.",
+        "Add the x-components and the y-components separately — opposite directions cancel through the signs, never through extra reasoning.",
+        "Then find R and the angle: R = √(Rₓ² + R_y²) and θ = tan⁻¹(R_y/Rₓ), corrected into the quadrant the signs demand.",
+        "Rₓ = ΣF cos θ: sum of every x-component with signs — east-positive, west-negative; the sum is the resultant's x-component, nothing more.",
+        "R_y = ΣF sin θ: sum of every y-component — north-positive, south-negative; a vector pointing south contributes a negative sin term automatically."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "vectors",
+    "syllabusIndex": 63,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Triangle, parallelogram and polygon laws of vectors"
+    ],
+    "leadsTo": [
+      "Scalar and vector products"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Vectors",
+    "nebPriorityScore": 58,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 63,
+    "nebQuestionNumbers": "Group A MCQ (1 mark) · Group B SAQ (5 marks)",
+    "askingPattern": "Group A MCQ (1 mark) / Group B SAQ (5 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Vectors), \"Resolution of Vectors — Finding Components\" is a quantitative concept topic. It builds on: Triangle, parallelogram and polygon laws of vectors. It prepares the learner for: Scalar and vector products. NEB asks it through Group A MCQ (1 mark) · Group B SAQ (5 marks).",
+    "coreConcept": "Resolving several vectors — resolve EVERY vector into components before adding anything: no exceptions, no shortcuts. Example: 10 N at 30° + 10 N at 120° → (8.66, 5) + (−5, 8.66) = (3.66, 13.66), not '10 + 10 = 20 N'.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Triangle, parallelogram and polygon laws of vectors before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Resolving several vectors — resolve EVERY vector into components before adding anything: no exceptions, no shortcuts. Example: 10 N at 30° + 10 N at 120° → (8.66, 5) + (−5, 8.66) = (3.66, 13.66), not '10 + 10 = 20 N'."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Resolve every vector before adding: mixing a 30° vector's full magnitude with another's component is the commonest route to a wrong resultant. · Add the x-components and the y-components separately — opposite directions cancel through the signs, never through extra reasoning. · Then find R and the angle: R = √(Rₓ² + R_y²) and θ = tan⁻¹(R_y/Rₓ), corrected into the quadrant the signs demand. · Resolving several vectors — resolve EVERY vector into components before adding anything: no exceptions, no shortcuts. Example: 10 N at 30° + 10 N at 120° → (8.66, 5) + (−5, 8.66) = (3.66, 13.66), not '10 + 10 = 20 N'."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Rₓ = ΣF cos θ: sum of every x-component with signs — east-positive, west-negative; the sum is the resultant's x-component, nothing more. · R_y = ΣF sin θ: sum of every y-component — north-positive, south-negative; a vector pointing south contributes a negative sin term automatically. · R = √(Rₓ² + R_y²): the Pythagorean recombination — 3.66 and 13.66 give 14.1 N; the magnitude never depends on the order of addition, which is the point of components."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Vectors → Diagrams → Diagram: Vector addition (Wikimedia Commons) → Diagram: Resolution of vectors finding components - figure 3"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "When several vectors lie in one plane, resolve each one into x and y components, then add the components separately. Components along the same line add as ordinary signed numbers. · R_x is the sum of every F cosθ, with a minus sign if that component points along the negative axis. R_y is the sum of every F sinθ, with the same care about signs. · Two forces act at a point: 8.0 N along +x, and 6.0 N along +y. Find the resultant."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Definition, then formula, then substitution. · A vector answer is incomplete without its direction. · Recall the formula for Resolution of Vectors — Finding Components."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Triangle, parallelogram and polygon laws of vectors",
+      "Read the core definition: Resolving several vectors — resolve EVERY vector into components before adding anything: no exceptions, no shortcuts. Example: 10 N at 30° +…",
+      "Study Vectors",
+      "Study Diagrams",
+      "Study Diagram: Vector addition (Wikimedia Commons)",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group A MCQ (1 mark) · Group B SAQ (5 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "R…",
+        "Ad…"
+      ],
+      "mechanism": [
+        "Vectors",
+        "Diagrams",
+        "Diagram: Vector addition (Wikimedia Commons)",
+        "Diagram: Resolution of vectors finding components - figure 3"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "R…",
+        "R…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "R…",
+        "Tw…",
+        "Wri…"
+      ],
+      "commonErrors": [
+        "…",
+        "t…",
+        "Su…",
+        "Opp…"
+      ],
+      "workedPractice": [
+        "…",
+        "Q…",
+        "Wh…",
+        "How…"
+      ],
+      "examFocus": [
+        "…",
+        "A…",
+        "Re…",
+        "Sig…"
+      ]
+    },
+    "summary": "Resolution of Vectors — Finding Components covers essential principles and applications."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "What is added to get R_x?",
+      "How is the quadrant chosen?",
+      "When is the component method the same as the polygon law?"
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Resolution of Vectors — Finding Components\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group A MCQ (1 mark) · Group B SAQ (5 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Resolution of Vectors — Finding Components — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Resolve every vector before adding: mixing a 30° vector's full magnitude with another's component is the commonest route to a wrong resultant.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Add the x-components and the y-components separately — opposite directions cancel through the signs, never through extra reasoning.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "Then find R and the angle: R = √(Rₓ² + R_y²) and θ = tan⁻¹(R_y/Rₓ), corrected into the quadrant the signs demand.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Rₓ = ΣF cos θ: sum of every x-component with signs — east-positive, west-negative; the sum is the resultant's x-component, nothing more.",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "R_y = ΣF sin θ: sum of every y-component — north-positive, south-negative; a vector pointing south contributes a negative sin term automatically.",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "R = √(Rₓ² + R_y²): the Pythagorean recombination — 3.66 and 13.66 give 14.1 N; the magnitude never depends on the order of addition, which is the point of components.",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "You cannot add the magnitudes of vectors that point in different directions."
+        ],
+        [
+          "Common error",
+          "tanα needs the quadrant. A calculator's arctan may sit in the wrong one."
+        ],
+        [
+          "Common error",
+          "Summing F cosθ and then also adding the original F double-counts."
+        ],
+        [
+          "Common error",
+          "Opposite components cancel before the square root is taken."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Rₓ = ΣF cos θ: sum of every x-component with signs — east-positive, west-negative; the sum is the resultant's x-component, nothing more.",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "R_y = ΣF sin θ: sum of every y-component — north-positive, south-negative; a vector pointing south contributes a negative sin term automatically.",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "R = √(Rₓ² + R_y²): the Pythagorean recombination — 3.66 and 13.66 give 14.1 N; the magnitude never depends on the order of addition, which is the point of components.",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Signs first, then Pythagoras: attach ± to every component from its quadrant, add algebraically, and only then square and add — a sign lost at the start is invisible at the end.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "A vector on an axis has only one non-zero component.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "R_x is",
+          "B"
+        ],
+        [
+          "Q2",
+          "The quadrant of the resultant comes from",
+          "B"
+        ],
+        [
+          "Q3",
+          "A downward vector contributes",
+          "A"
+        ],
+        [
+          "Q4",
+          "Adding magnitudes of differently directed vectors",
+          "B"
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Resolution of Vectors — Finding Components — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Resolution of Vectors — Finding Components Vectors diagram",
+      "schematic": true,
+      "nodes": [
+        "Triangle, parallelogram and polygon laws of vectors",
+        "Resolution of Vectors — Finding Components",
+        "Vectors",
+        "Diagrams",
+        "Diagram: Vector addition (Wikimedia Commons)",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Resolution of Vectors — Finding Components — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Resolution of Vectors — Finding Components labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Resolve every vector before adding: mixing a 30° vector's full magnitude with another's component is the commonest route to a wrong resultant.",
+        "Add the x-components and the y-components separately — opposite directions cancel through the signs, never through extra reasoning.",
+        "Then find R and the angle: R = √(Rₓ² + R_y²) and θ = tan⁻¹(R_y/Rₓ), corrected into the quadrant the signs demand.",
+        "Rₓ = ΣF cos θ: sum of every x-component with signs — east-positive, west-negative; the sum is the resultant's x-component, nothing more.",
+        "R_y = ΣF sin θ: sum of every y-component — north-positive, south-negative; a vector pointing south contributes a negative sin term automatically."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Resolution of Vectors — Finding Components",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Resolving several vectors — resolve EVERY vector into components before adding anything: no exceptions, no shortcuts. Example: 10 N at 30° + 10 N at 120° → (8.66, 5) + (−5, 8.66) = (3.66, 13.66), not '10 + 10 = 20 N'.",
+          "Adding x-components and y-components — Rₓ = ΣF cos θ, R_y = ΣF sin θ, each with its own sign from the quadrant. Example: the two vectors above give Rₓ = 3.66 N, R_y = 13.66 N; opposite-pointing contributions subtract automatically once signs are attached.",
+          "Resultant and angle — R = √(Rₓ² + R_y²), θ = tan⁻¹(R_y/Rₓ) with the quadrant taken from the SIGNS. Example: √(3.66² + 13.66²) ≈ 14.1 N at 75°; tan⁻¹ of a negative ratio must be corrected into the correct quadrant, not read blindly off the calculator.",
+          "Resolve every vector before adding: mixing a 30° vector's full magnitude with another's component is the commonest route to a wrong resultant.",
+          "Add the x-components and the y-components separately — opposite directions cancel through the signs, never through extra reasoning."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Vectors",
+          "Diagrams",
+          "Diagram: Vector addition (Wikimedia Commons)",
+          "Diagram: Resolution of vectors finding components - figure 3",
+          "When several vectors lie in one plane, resolve each one into x and y components, then add the components separately. Components along the same line add as ordinary signed numbers.",
+          "R_x is the sum of every F cosθ, with a minus sign if that component points along the negative axis. R_y is the sum of every F sinθ, with the same care about signs."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Rₓ = ΣF cos θ: sum of every x-component with signs — east-positive, west-negative; the sum is the resultant's x-component, nothing more.",
+          "R_y = ΣF sin θ: sum of every y-component — north-positive, south-negative; a vector pointing south contributes a negative sin term automatically.",
+          "R = √(Rₓ² + R_y²): the Pythagorean recombination — 3.66 and 13.66 give 14.1 N; the magnitude never depends on the order of addition, which is the point of components."
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "When several vectors lie in one plane, resolve each one into x and y components, then add the components separately. Components along the same line add as ordinary signed numbers.",
+          "R_x is the sum of every F cosθ, with a minus sign if that component points along the negative axis. R_y is the sum of every F sinθ, with the same care about signs.",
+          "Two forces act at a point: 8.0 N along +x, and 6.0 N along +y. Find the resultant."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "You cannot add the magnitudes of vectors that point in different directions.",
+          "tanα needs the quadrant. A calculator's arctan may sit in the wrong one.",
+          "Summing F cosθ and then also adding the original F double-counts.",
+          "Opposite components cancel before the square root is taken."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Signs first, then Pythagoras: attach ± to every component from its quadrant, add algebraically, and only then square and add — a sign lost at the start is invisible at the end.",
+          "A vector on an axis has only one non-zero component.",
+          "Definition, then formula, then substitution.",
+          "A vector answer is incomplete without its direction."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group A MCQ (1 mark) · Group B SAQ (5 marks)"
+        ]
+      }
+    ]
+  }
+}

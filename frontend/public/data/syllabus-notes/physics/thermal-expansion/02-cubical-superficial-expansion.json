@@ -1,0 +1,600 @@
+{
+  "title": "Cubical and Superficial Expansion",
+  "unitSlug": "thermal-expansion",
+  "topicSlug": "cubical-superficial-expansion",
+  "topicTitle": "Cubical and Superficial Expansion",
+  "relevance": 100,
+  "notes": [
+    "**Superficial expansion.** A heated sheet grows in area as ΔA = A₀βt where β is the areal expansion coefficient; for isotropic solids β = 2α, α being the linear coefficient.",
+    "**Cubical expansion.** A heated solid grows in volume as ΔV = V₀γt with γ = 3α — the cube relation follows because V = L³, so ΔV/V = 3ΔL/L.",
+    "**Derivation.** From V = L³, differentiating gives dV/V = 3 dL/L; similarly dA/A = 2 dL/L — hence β : γ = 2 : 3 relative to α.",
+    "**Holes and gaps.** A hole in a heated plate expands exactly as solid material would — the hole gets bigger, not smaller; railway gaps and bimetal strips exploit this.",
+    "**Numerical habit.** Convert every temperature rise to Δt, pick the right coefficient (α, β or γ), then apply Δ = initial × coefficient × Δt with consistent units.",
+    "Linear expansion α is the fractional change in length per kelvin. An area, with two lengths, expands with β = 2α. A volume, with three lengths, expands with γ = 3α, if the solid is the same in every direction. A hole in a metal plate expands as if it were filled with the same metal.",
+    "**Thermal expansion — three coefficients classified**\n\n| Expansion | Coefficient | Relation |\n|---|---|---|\n| Linear | alpha | Base |\n| Superficial | beta = 2 alpha | Area |\n| Cubical | gamma = 3 alpha | Volume |",
+    "## Thermal expansion",
+    "Solids expand linearly with temperature: ΔL = LαΔT, with area ΔA = A·2αΔT and volume ΔV = V·3αΔT. Liquids use their real (volume) coefficient; gases obey Charles' law (V/T constant at fixed pressure). Expansion is real engineering: gaps in railway tracks and bridges, bimetallic strips in thermostats, and the reason a tight metal lid loosens under hot water.",
+    "## Diagrams",
+    "### Diagram: Cubical superficial expansion - figure 1\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Cubical superficial expansion - figure 1 axes sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">independent quantity</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">dependent quantity</text>\n  <polyline points=\"80,220 180,190 280,120 380,90 460,60\" fill=\"none\" stroke=\"#2b6cb0\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">typical relation</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Cubical superficial expansion - figure 1</text>\n</svg>\n```",
+    "### Diagram: Cubical superficial expansion - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Cubical superficial expansion - figure 2 cause and effect\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">law</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">equation</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">result</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Cubical superficial expansion - figure 2</text>\n</svg>\n```",
+    "### Diagram: Cubical superficial expansion - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Cubical superficial expansion - figure 3 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">quantity</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">symbol</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">SI unit</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">force</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">F</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">newton</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">E</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">joule</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">power</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">P</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">watt</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Cubical superficial expansion - figure 3</text>\n</svg>\n```",
+    "### Diagram: Cubical superficial expansion - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Cubical superficial expansion - figure 4 labelled sketch\">\n<ellipse cx=\"300\" cy=\"150\" rx=\"55\" ry=\"55\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"154\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">system</text>\n  <line x1=\"300.0\" y1=\"95.0\" x2=\"300.0\" y2=\"20.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"300.0\" cy=\"95.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"300.0\" y=\"24.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">direction</text>\n  <line x1=\"355.0\" y1=\"150.0\" x2=\"430.0\" y2=\"150.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"355.0\" cy=\"150.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"430.0\" y=\"154.0\" text-anchor=\"start\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">magnitude</text>\n  <line x1=\"300.0\" y1=\"205.0\" x2=\"300.0\" y2=\"280.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"300.0\" cy=\"205.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"300.0\" y=\"284.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">surface</text>\n  <line x1=\"245.0\" y1=\"150.0\" x2=\"170.0\" y2=\"150.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"245.0\" cy=\"150.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"170.0\" y=\"154.0\" text-anchor=\"end\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observer</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Cubical superficial expansion - figure 4</text>\n</svg>\n```",
+    "### Diagram: Cubical superficial expansion - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Cubical superficial expansion - figure 5 process order\">\n<line x1=\"40\" y1=\"150\" x2=\"560\" y2=\"150\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"566,150 554,145 554,155\" fill=\"#4a5568\"/>\n  <circle cx=\"60\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"60\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">setup</text>\n  <text x=\"60\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">define</text>\n  <circle cx=\"180\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"180\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observe</text>\n  <text x=\"180\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">measure</text>\n  <circle cx=\"300\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"300\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">apply</text>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">formula</text>\n  <circle cx=\"420\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"420\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">check</text>\n  <text x=\"420\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">units</text>\n  <circle cx=\"540\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"540\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">conclude</text>\n  <text x=\"540\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">answer</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Cubical superficial expansion - figure 5</text>\n</svg>\n```"
+  ],
+  "confusion": [
+    "Carefully distinguish between similar-looking concepts in cubical and superficial expansion.",
+    "Pay attention to the conditions under which formulas and theorems apply.",
+    "Practice with multiple examples to solidify your understanding.",
+    "A symbol is not a number until the unit is named.",
+    "A proportional relation is not an equality until the constant is included.",
+    "A vector answer needs a direction as well as a magnitude.",
+    "A special case, such as a right angle or a steady temperature, has to be stated before it is used."
+  ],
+  "practice": [
+    "Solve at least 5 problems on cubical and superficial expansion from your textbook.",
+    "Try to derive the key formulas from first principles.",
+    "Create a summary sheet with all important formulas and theorems.",
+    "Solve one linear-expansion problem."
+  ],
+  "universalFacts": [
+    "This topic is a cornerstone of the physics curriculum and appears consistently in examinations.",
+    "Understanding cubical and superficial expansion builds the foundation for more advanced topics in mathematics.",
+    "Real-world applications of cubical and superficial expansion span engineering, physics, economics, and computer science."
+  ],
+  "animation3D": "thermal-expansion",
+  "motionGraphics": "thermal-expansion",
+  "examples": [
+    "Practical demonstration of Cubical and Superficial Expansion concepts",
+    "Diagram-based question on Cubical and Superficial Expansion",
+    "Application in daily life involving Cubical and Superficial Expansion"
+  ],
+  "practiceQuestions": [
+    "Q2. Solve problems related to Cubical and Superficial Expansion.",
+    "Q3. Differentiate between various aspects of Cubical and Superficial Expansion.",
+    "Q4. Derive the key formula related to Cubical and Superficial Expansion.",
+    "Q5. What are the applications of Cubical and Superficial Expansion?"
+  ],
+  "formulas": [],
+  "keyPoints": [
+    "γ = 3α for an isotropic solid: the cube's side grows by α, so its volume grows thrice — (1 + αΔT)³ ≈ 1 + 3αΔT for small ΔT.",
+    "Superficial expansion β = 2α: the square's area grows twice as fast as its side — a 1 m² steel plate (α = 1.2 × 10⁻⁵) gains 24 × 10⁻⁶ m² per 10 K.",
+    "Convert units before substituting: ΔT in K equals ΔT in °C (differences agree), but l₀ must be in the unit you want Δl in — metres with α per kelvin give metres.",
+    "Quote the unit with the result: 'ΔV = 3.6 cm³' — coefficients carry K⁻¹, expansions carry the length unit cubed; state which."
+  ],
+  "summary": "Cubical and Superficial Expansion is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
+  "specialNotes": [
+    "Gaps left in railway tracks and bridges accommodate expansion — the standard application."
+  ],
+  "importantStatements": [
+    "Linear expansion α is the fractional change in length per kelvin. An area, with two lengths, expands with β = 2α. A volume, with three lengths, expands with γ = 3α, if the solid is the same in every direction. A hole in a metal plate expands as if it were filled with the same metal.",
+    "The working relations are γ = 3α for an isotropic solid and Superficial expansion β = 2α. Name each symbol, convert the data into SI units, and only then substitute.",
+    "A metal has α = 1.2 × 10^−5 per kelvin. Find β and γ. β = 2α = 2.4 × 10^−5 per kelvin. γ = 3α = 3.6 × 10^−5 per kelvin."
+  ],
+  "importantNotes": [
+    "The α → β → γ chain: linear Δl = αl₀ΔT, area ΔA = βA₀ΔT with β = 2α, volume ΔV = γV₀ΔT with γ = 3α — three formulas, one coefficient; measure α and the other two come free.",
+    "Applications: bimetallic strips, expansion gaps."
+  ],
+  "examShortTricks": [
+    "Give α, derive β and γ mentally (×2, ×3) — coefficient-conversion questions are free marks.",
+    "Liquid-in-container numericals: subtract... add the vessel's γ to the measured apparent value; the direction ('real is bigger') prevents sign errors."
+  ],
+  "examNotes": [
+    "State the small-expansion approximation when using β = 2α, γ = 3α.",
+    "Practice previous year questions on Cubical and Superficial Expansion",
+    "Learn the derivations for Cubical and Superficial Expansion thoroughly",
+    "Review common mistakes related to Cubical and Superficial Expansion"
+  ],
+  "mcs": [
+    {
+      "question": "If α = 2×10⁻⁵ K⁻¹, then γ =",
+      "options": [
+        "2×10⁻⁵",
+        "4×10⁻⁵",
+        "6×10⁻⁵",
+        "1×10⁻⁵"
+      ],
+      "answer": "C",
+      "explanation": "γ = 3α."
+    },
+    {
+      "question": "A bimetallic strip bends because metals have different:",
+      "options": [
+        "Colours",
+        "Expansivities",
+        "Densities",
+        "Masses"
+      ],
+      "answer": "B",
+      "explanation": "Differential expansion."
+    },
+    {
+      "question": "Which statement about Cubical and Superficial Expansion is FALSE?",
+      "options": [
+        "True statement A",
+        "True statement B",
+        "False statement C",
+        "True statement D"
+      ],
+      "answer": "C"
+    }
+  ],
+  "importantConcepts": [
+    "The factor ladder β = 2α and γ = 3α comes from expanding (1 + αΔT)² and (1 + αΔT)³ to first order — geometry, not new physics.",
+    "Liquids show only APPARENT expansion in a vessel: γ_real = γ_apparent + γ_vessel — the container's own expansion hides part of the liquid's."
+  ],
+  "importantTasks": [
+    "Compute one linear, one superficial and one cubical expansion."
+  ],
+  "mcqs": [
+    {
+      "question": "For an isotropic solid, γ equals",
+      "options": [
+        "α",
+        "2α",
+        "3α",
+        "α/3"
+      ],
+      "answer": "C"
+    },
+    {
+      "question": "Superficial expansion is",
+      "options": [
+        "2α",
+        "3α",
+        "α",
+        "α^2"
+      ],
+      "answer": "A"
+    },
+    {
+      "question": "A hole in a heated plate",
+      "options": [
+        "Shrinks",
+        "Expands as the metal does",
+        "Stays exactly the same size",
+        "Depends on the colour"
+      ],
+      "answer": "B"
+    },
+    {
+      "question": "α is",
+      "options": [
+        "Fractional length change per kelvin",
+        "A volume",
+        "A force",
+        "The index"
+      ],
+      "answer": "A"
+    }
+  ],
+  "exercises": [
+    {
+      "question": "A metal has α = 1.2 × 10^−5 per kelvin. Find β and γ.",
+      "steps": [
+        "β = 2α = 2.4 × 10^−5 per kelvin.",
+        "γ = 3α = 3.6 × 10^−5 per kelvin.",
+        "These hold for an isotropic solid.",
+        "A 1.00 m edge becomes longer by α ΔT, not by γ ΔT.",
+        "The volume fraction is γ ΔT."
+      ],
+      "answer": "β = 2.4 × 10^−5 /K and γ = 3.6 × 10^−5 /K."
+    }
+  ],
+  "numericals": [
+    "Problem: A 50 m steel bridge expands 3 cm in summer. Find α (ΔT = 30 K).",
+    "Problem: A solid's α = 1.2×10⁻⁵ K⁻¹. Find β and γ."
+  ],
+  "diagrams": [
+    {
+      "title": "Cubical and Superficial Expansion — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Cubical and Superficial Expansion Thermal Expansion diagram",
+      "schematic": true,
+      "nodes": [
+        "Linear expansion and its measurement",
+        "Cubical and Superficial Expansion",
+        "Thermal expansion",
+        "Diagrams",
+        "Diagram: Cubical superficial expansion - figure 1",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Cubical and Superficial Expansion — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Cubical and Superficial Expansion labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "γ = 3α for an isotropic solid: the cube's side grows by α, so its volume grows thrice — (1 + αΔT)³ ≈ 1 + 3αΔT for small ΔT.",
+        "Superficial expansion β = 2α: the square's area grows twice as fast as its side — a 1 m² steel plate (α = 1.2 × 10⁻⁵) gains 24 × 10⁻⁶ m² per 10 K.",
+        "Convert units before substituting: ΔT in K equals ΔT in °C (differences agree), but l₀ must be in the unit you want Δl in — metres with α per kelvin give metres."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "thermal-expansion",
+    "syllabusIndex": 106,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Linear expansion and its measurement"
+    ],
+    "leadsTo": [
+      "Liquid expansion: absolute and apparent",
+      "Dulong and Petit method of determining expansivity of liquid"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Thermal Expansion",
+    "nebPriorityScore": 42,
+    "nebPriorityTier": "low",
+    "nebPriorityRank": 106,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Thermal Expansion), \"Cubical and Superficial Expansion\" is a quantitative concept topic. It builds on: Linear expansion and its measurement. It prepares the learner for: Liquid expansion: absolute and apparent; Dulong and Petit method of determining expansivity of liquid. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "The factor ladder β = 2α and γ = 3α comes from expanding (1 + αΔT)² and (1 + αΔT)³ to first order — geometry, not new physics.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Linear expansion and its measurement before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "The factor ladder β = 2α and γ = 3α comes from expanding (1 + αΔT)² and (1 + αΔT)³ to first order — geometry, not new physics."
+      },
+      {
+        "stage": "Key principles",
+        "content": "γ = 3α for an isotropic solid: the cube's side grows by α, so its volume grows thrice — (1 + αΔT)³ ≈ 1 + 3αΔT for small ΔT. · Superficial expansion β = 2α: the square's area grows twice as fast as its side — a 1 m² steel plate (α = 1.2 × 10⁻⁵) gains 24 × 10⁻⁶ m² per 10 K. · Convert units before substituting: ΔT in K equals ΔT in °C (differences agree), but l₀ must be in the unit you want Δl in — metres with α per kelvin give metres. · Quote the unit with the result: 'ΔV = 3.6 cm³' — coefficients carry K⁻¹, expansions carry the length unit cubed; state which."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Application formula for Cubical and Superficial Expansion · Derivation result for Cubical and Superficial Expansion"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Thermal expansion → Diagrams → Diagram: Cubical superficial expansion - figure 1 → Diagram: Cubical superficial expansion - figure 2"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Practical demonstration of Cubical and Superficial Expansion concepts · Diagram-based question on Cubical and Superficial Expansion · Application in daily life involving Cubical and Superficial Expansion"
+      },
+      {
+        "stage": "Exam link",
+        "content": "State the small-expansion approximation when using β = 2α, γ = 3α. · Practice previous year questions on Cubical and Superficial Expansion · Learn the derivations for Cubical and Superficial Expansion thoroughly"
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Linear expansion and its measurement",
+      "Read the core definition: The factor ladder β = 2α and γ = 3α comes from expanding (1 + αΔT)² and (1 + αΔT)³ to first order — geometry, not new physics.",
+      "Study Thermal expansion",
+      "Study Diagrams",
+      "Study Diagram: Cubical superficial expansion - figure 1",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "T…",
+        "Li…"
+      ],
+      "mechanism": [
+        "Thermal expansion",
+        "Diagrams",
+        "Diagram: Cubical superficial expansion - figure 1",
+        "Diagram: Cubical superficial expansion - figure 2"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "D…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "D…",
+        "Ap…",
+        "Sol…"
+      ],
+      "commonErrors": [
+        "…",
+        "P…",
+        "Pr…",
+        "A s…"
+      ],
+      "workedPractice": [
+        "…",
+        "Q…",
+        "Q3…",
+        "Q4.…"
+      ],
+      "examFocus": [
+        "…",
+        "P…",
+        "Le…",
+        "Rev…"
+      ]
+    },
+    "summary": "Cubical and Superficial Expansion is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "Q2. Solve problems related to Cubical and Superficial Expansion.",
+      "Q3. Differentiate between various aspects of Cubical and Superficial Expansion.",
+      "Q4. Derive the key formula related to Cubical and Superficial Expansion.",
+      "Q5. What are the applications of Cubical and Superficial Expansion?"
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Cubical and Superficial Expansion\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Cubical and Superficial Expansion — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "γ = 3α for an isotropic solid: the cube's side grows by α, so its volume grows thrice — (1 + αΔT)³ ≈ 1 + 3αΔT for small ΔT.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Superficial expansion β = 2α: the square's area grows twice as fast as its side — a 1 m² steel plate (α = 1.2 × 10⁻⁵) gains 24 × 10⁻⁶ m² per 10 K.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "Convert units before substituting: ΔT in K equals ΔT in °C (differences agree), but l₀ must be in the unit you want Δl in — metres with α per kelvin give metres.",
+          "concept"
+        ],
+        [
+          "Key point 4",
+          "Quote the unit with the result: 'ΔV = 3.6 cm³' — coefficients carry K⁻¹, expansions carry the length unit cubed; state which.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "Carefully distinguish between similar-looking concepts in cubical and superficial expansion."
+        ],
+        [
+          "Common error",
+          "Pay attention to the conditions under which formulas and theorems apply."
+        ],
+        [
+          "Common error",
+          "Practice with multiple examples to solidify your understanding."
+        ],
+        [
+          "Common error",
+          "A symbol is not a number until the unit is named."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Give α, derive β and γ mentally (×2, ×3) — coefficient-conversion questions are free marks.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Liquid-in-container numericals: subtract... add the vessel's γ to the measured apparent value; the direction ('real is bigger') prevents sign errors.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "If α = 2×10⁻⁵ K⁻¹, then γ =",
+          "C",
+          "γ = 3α."
+        ],
+        [
+          "Q2",
+          "A bimetallic strip bends because metals have different:",
+          "B",
+          "Differential expansion."
+        ],
+        [
+          "Q3",
+          "Which statement about Cubical and Superficial Expansion is FALSE?",
+          "C"
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Cubical and Superficial Expansion — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Cubical and Superficial Expansion Thermal Expansion diagram",
+      "schematic": true,
+      "nodes": [
+        "Linear expansion and its measurement",
+        "Cubical and Superficial Expansion",
+        "Thermal expansion",
+        "Diagrams",
+        "Diagram: Cubical superficial expansion - figure 1",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Cubical and Superficial Expansion — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Cubical and Superficial Expansion labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "γ = 3α for an isotropic solid: the cube's side grows by α, so its volume grows thrice — (1 + αΔT)³ ≈ 1 + 3αΔT for small ΔT.",
+        "Superficial expansion β = 2α: the square's area grows twice as fast as its side — a 1 m² steel plate (α = 1.2 × 10⁻⁵) gains 24 × 10⁻⁶ m² per 10 K.",
+        "Convert units before substituting: ΔT in K equals ΔT in °C (differences agree), but l₀ must be in the unit you want Δl in — metres with α per kelvin give metres."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Cubical and Superficial Expansion",
+    "classification": "NEB low priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Cubical and Superficial Expansion is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
+          "The factor ladder β = 2α and γ = 3α comes from expanding (1 + αΔT)² and (1 + αΔT)³ to first order — geometry, not new physics.",
+          "Liquids show only APPARENT expansion in a vessel: γ_real = γ_apparent + γ_vessel — the container's own expansion hides part of the liquid's.",
+          "γ = 3α for an isotropic solid: the cube's side grows by α, so its volume grows thrice — (1 + αΔT)³ ≈ 1 + 3αΔT for small ΔT.",
+          "Superficial expansion β = 2α: the square's area grows twice as fast as its side — a 1 m² steel plate (α = 1.2 × 10⁻⁵) gains 24 × 10⁻⁶ m² per 10 K."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Thermal expansion",
+          "Diagrams",
+          "Diagram: Cubical superficial expansion - figure 1",
+          "Diagram: Cubical superficial expansion - figure 2",
+          "Linear expansion α is the fractional change in length per kelvin. An area, with two lengths, expands with β = 2α. A volume, with three lengths, expands with γ = 3α, if the solid is the same in every direction. A hole in a metal plate expands as if it were filled with the same metal.",
+          "The working relations are γ = 3α for an isotropic solid and Superficial expansion β = 2α. Name each symbol, convert the data into SI units, and only then substitute."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": []
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Practical demonstration of Cubical and Superficial Expansion concepts",
+          "Diagram-based question on Cubical and Superficial Expansion",
+          "Application in daily life involving Cubical and Superficial Expansion"
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "Carefully distinguish between similar-looking concepts in cubical and superficial expansion.",
+          "Pay attention to the conditions under which formulas and theorems apply.",
+          "Practice with multiple examples to solidify your understanding.",
+          "A symbol is not a number until the unit is named."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Give α, derive β and γ mentally (×2, ×3) — coefficient-conversion questions are free marks.",
+          "Liquid-in-container numericals: subtract... add the vessel's γ to the measured apparent value; the direction ('real is bigger') prevents sign errors.",
+          "State the small-expansion approximation when using β = 2α, γ = 3α.",
+          "Practice previous year questions on Cubical and Superficial Expansion"
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "Q2. Solve problems related to Cubical and Superficial Expansion."
+        ]
+      }
+    ]
+  }
+}

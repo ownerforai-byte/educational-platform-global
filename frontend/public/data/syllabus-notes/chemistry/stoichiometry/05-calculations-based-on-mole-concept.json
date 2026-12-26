@@ -1,0 +1,690 @@
+{
+  "title": "Calculations Based on Mole Concept",
+  "unitSlug": "stoichiometry",
+  "topicSlug": "calculations-based-on-mole-concept",
+  "topicTitle": "Calculations based on mole concept",
+  "relevance": 100,
+  "notes": [
+    "## 1. Topic Introduction — Every Calculation Is a Mole Hop\n\nMass–mass, mass–volume, mass–particles, solution concentration — all stoichiometric calculations follow one route: **convert the given quantity to moles, apply the equation's mole ratio, convert to the required quantity**. Master the hop and every numerical becomes bookkeeping.",
+    "## 2. Fundamental Concepts\n\n### 2.1 The universal algorithm\n\n1. Write the **balanced equation**.\n2. Convert the given quantity to **moles** (÷M for mass, ÷22.4 for gas volume at STP, ÷Nₐ for particles, ×V(L) for molarity).\n3. Multiply by the **mole ratio** (coefficients).\n4. Convert moles of the required species to the asked unit (×M, ×22.4, ×Nₐ, ÷V).\n\n### 2.2 Worked numericals\n\n**Q (NEB 2024, 2m):** 4 g of NaOH is dissolved in water to make 250 mL of solution. Calculate its molarity. (NaOH = 40)\n- n(NaOH) = 4/40 = 0.1 mol\n- V = 250 mL = 0.25 L\n- M = n/V = 0.1/0.25 = **0.4 M**\n\n**Q (NEB-style):** What mass of CO₂ is released when 100 g of CaCO₃ is completely decomposed? (CaCO₃ → CaO + CO₂)\n- n(CaCO₃) = 100/100 = 1 mol → n(CO₂) = 1 mol → m = 1 × 44 = **44 g**.\n\n**Q (NEB-style):** What volume of H₂ at STP is produced when 6.5 g of Zn reacts with excess HCl? (Zn + 2HCl → ZnCl₂ + H₂; Zn = 65)\n- n(Zn) = 6.5/65 = 0.1 mol → n(H₂) = 0.1 mol → V = 0.1 × 22.4 = **2.24 L**.\n\n**Q (NEB-style):** How many mL of 0.05 M H₂SO₄ neutralise 25 mL of 0.1 M NaOH?\n- 2NaOH + H₂SO₄ → Na₂SO₄ + 2H₂O; ratio NaOH:H₂SO₄ = 2:1\n- n(NaOH) = 0.1 × 0.025 = 2.5 × 10⁻³ mol → n(H₂SO₄) = 1.25 × 10⁻³ mol\n- V = n/M = 1.25 × 10⁻³/0.05 = 0.025 L = **25 mL**.\n\n### 2.3 Molarity vs molality — similarities and differences\n\n**Similarities:** both are concentration units; both use moles of solute; both convert to/from moles in numericals.\n**Differences:** molarity = mol solute per **litre of solution** (M), temperature-dependent (solution expands); molality = mol solute per **kg of solvent** (m), temperature-independent. Dilution changes molarity but never molality.\n\n### 2.4 Mass–mass vs mass–volume stoichiometry\n\n**Similarities:** both need the balanced equation and the mole hop.\n**Differences:** mass–mass ends with ×M (grams); mass–volume ends with ×22.4 L at STP for gases — and only gases.",
+    "## 3. Conceptual Relationships\n\n- **To the mole (Topic 4):** the hop is only as good as your n = m/M reflex.\n- **To limiting reactant (Topic 6):** when both reactants are quantified, the limiting one caps the yield.\n- **To titration (practicals):** M₁V₁/n₁ = M₂V₂/n₂ is this algorithm in solution form.",
+    "## 4. Exam Orientation and Previous Year Questions (NEB)\n\n### 4.1 Verified PYQs from the solved-paper bank\n\n| Year | Unit | Topic | Question | Marks | Type |\n|---|---|---|---|---|---|\n| 2080/2024 | Stoichiometry | Concentration | 4 g of NaOH dissolved in water to make 250 mL of solution — calculate molarity. (NaOH = 40) | 2 | Numerical |\n\n### 4.2 Likely additional forms (NEB-style)\n\n1. Mass–mass calculation from a balanced equation (2–3m).\n2. Gas volume at STP from a given mass (2m).\n3. Molarity or dilution numerical (2m).\n\n### 4.3 Common examination mistakes\n\n1. Using mL instead of L in M = n/V — always convert to litres.\n2. Skipping the balanced equation and guessing ratios.\n3. Applying 22.4 L to non-STP conditions.",
+    "```svg Mole-concept worked example — CaCO3 to CO2 at STP\n<svg viewBox=\"0 0 640 260\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><rect x=\"70\" y=\"70\" width=\"220\" height=\"100\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/><text x=\"180\" y=\"100\" fill=\"#1d4ed8\">given: 50 g CaCO&#8323;</text><text x=\"180\" y=\"125\" fill=\"#374151\" font-size=\"12\">n = 50/100 = 0.5 mol</text><text x=\"180\" y=\"150\" fill=\"#374151\" font-size=\"12\">CaCO&#8323; &#8594; CaO + CO&#8322; (1:1)</text><rect x=\"350\" y=\"70\" width=\"220\" height=\"100\" rx=\"10\" fill=\"#f0fdf4\" stroke=\"#166534\"/><text x=\"460\" y=\"100\" fill=\"#166534\">want: V(CO&#8322;) at STP</text><text x=\"460\" y=\"125\" fill=\"#374151\" font-size=\"12\">V = 0.5 &#215; 22.4 L</text><text x=\"460\" y=\"150\" fill=\"#374151\" font-size=\"12\">= 11.2 L</text></g><text x=\"320\" y=\"225\" text-anchor=\"middle\" fill=\"#6b7280\">mole ratio from the balanced equation converts between species</text></svg>\n```",
+    "**Mole conversions — the map classified**\n\n| From | Through | To |\n|---|---|---|\n| Mass | Molar mass | Moles |\n| Moles | 6.022 x 10^23 | Particles |\n| Gas volume | 22.4 L at STP | Moles |\n| Solution | Molarity x volume | Moles |",
+    "## Stoichiometry",
+    "Stoichiometry computes amounts from balanced equations: mole ratios from coefficients, mass/moles/volume conversions, limiting reagent (the reactant that runs out first), theoretical versus actual yield, and percentage yield. Molarity M = mol solute / L solution for concentration; dilution uses M1V1 = M2V2. Empirical formula comes from percentage composition; molecular formula = (empirical)n from molar mass.",
+    "### Diagram: Calculations based on mole concept - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Calculations based on mole concept - figure 2 reaction scheme\">\n<rect x=\"70\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reactant</text>\n  <rect x=\"250\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">conditions</text>\n  <rect x=\"430\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">product</text>\n  <polyline points=\"210,120 230,120 230,120 244,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,120 236,115 236,125\" fill=\"#4a5568\"/>\n  <polyline points=\"390,120 410,120 410,120 424,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,120 416,115 416,125\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Calculations based on mole concept - figure 2</text>\n</svg>\n```",
+    "### Diagram: Calculations based on mole concept - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Calculations based on mole concept - figure 3 comparison table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observation</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reason</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">colour</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">changes</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">ions</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">gas/solid</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">bonds</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">released</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">exothermic</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Calculations based on mole concept - figure 3</text>\n</svg>\n```",
+    "### Diagram: Calculations based on mole concept - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Calculations based on mole concept - figure 4 structure layers\">\n<rect x=\"140\" y=\"60\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"84\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">shell - outer</text>\n  <rect x=\"140\" y=\"102\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"126\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">subshell - s, p, d</text>\n  <rect x=\"140\" y=\"144\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"168\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">orbital - 2 electrons</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Calculations based on mole concept - figure 4</text>\n</svg>\n```",
+    "### Diagram: Calculations based on mole concept - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Calculations based on mole concept - figure 5 composition\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 242.9,222.8 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"247.1\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">40%</text>\n  <path d=\"M190,150 L242.9,222.8 A90,90 0 0 1 104.4,177.8 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"207.1\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,177.8 A90,90 0 0 1 137.1,77.2 Z\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"132.9\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <path d=\"M190,150 L137.1,77.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"92.9\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">10%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element A</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element B</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element C</text>\n  <rect x=\"330\" y=\"170\" width=\"14\" height=\"14\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"182\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">other</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Calculations based on mole concept - figure 5</text>\n</svg>\n```"
+  ],
+  "specificConditions": [
+    "STP Definition: Standard Temperature and Pressure = 0°C (273.15 K) and 1 atm (101.325 kPa). Molar volume 22.4 L applies ONLY at STP. At other conditions use PV = nRT.",
+    "Ideal Gas Assumption: Molar volume and simple gas stoichiometry assume ideal behavior. Real gases deviate at high pressure or low temperature.",
+    "Balanced Equation Required: All stoichiometric calculations must start with a correctly balanced chemical equation. Unbalanced equations give wrong mole ratios.",
+    "Consistent Units: Always convert to moles first, then to target units. Mixing grams and liters without conversion causes errors."
+  ],
+  "formulas": [
+    "- M = n/V(L) (molarity)\n- m = molality = n solute/kg solvent\n- M₁V₁ = M₂V₂ (dilution)\n- M₁V₁/n₁ = M₂V₂/n₂ (titration, coefficients n)"
+  ],
+  "keyPoints": [
+    "Algorithm: balance → moles → ratio → convert. Molarity M = n/V(L). Mass–mass uses M; gas volumes use 22.4 L at STP; particles use Nₐ."
+  ],
+  "importantStatements": [
+    "\"Balanced chemical equations give mole ratios, not mass ratios.\""
+  ],
+  "importantNotes": [
+    "Verified PYQ 2024 (2m): molarity of 4 g NaOH in 250 mL = 0.4 M."
+  ],
+  "examShortTricks": [
+    "\"Balance → moles → ratio → unit. Write the four steps and NEB gives method marks even if arithmetic slips.\""
+  ],
+  "examNotes": [
+    "State units at every step — lost units are the top cause of lost marks in numericals."
+  ],
+  "examples": [
+    "***4 g NaOH in 250 mL*** — 0.1 mol in 0.25 L = 0.4 M (NEB 2024): the standard molarity question."
+  ],
+  "practiceQuestions": [
+    "**NEB 2024 (2m): 4 g of NaOH is dissolved in water to make 250 mL of solution. Calculate its molarity. (NaOH = 40)** — n = 4/40 = 0.1 mol; V = 0.25 L; M = 0.1/0.25 = **0.4 M**."
+  ],
+  "practice": [
+    "What volume of 0.5 M HCl neutralises 20 mL of 0.5 M NaOH?"
+  ],
+  "universalFacts": [
+    "Every stoichiometry numerical, from Class 11 to industrial engineering, is the same four-step hop."
+  ],
+  "confusion": [
+    "**Molarity vs molality:** M = mol/L *solution*; m = mol/kg *solvent*. Only molality ignores temperature.",
+    "**Dilution:** M₁V₁ = M₂V₂ conserves moles of solute — volumes are additive only approximately, moles exactly."
+  ],
+  "mcs": [
+    {
+      "question": "Number of moles in 36 g water is:",
+      "options": [
+        "1 mol",
+        "2 mol",
+        "3 mol",
+        "0.5 mol"
+      ],
+      "answer": "B",
+      "explanation": "n = m/M = 36/18 = 2 mol."
+    },
+    {
+      "question": "Volume of 1 mol gas at STP is:",
+      "options": [
+        "11.2 L",
+        "22.4 L",
+        "24.5 L",
+        "44.8 L"
+      ],
+      "answer": "B",
+      "explanation": "Standard molar volume at STP (0°C, 1 atm) = 22.4 L."
+    },
+    {
+      "question": "Empirical formula of glucose (C₆H₁₂O₆) is:",
+      "options": [
+        "C₆H₁₂O₆",
+        "CH₂O",
+        "C₂H₄O₂",
+        "CHO"
+      ],
+      "answer": "B",
+      "explanation": "Simplest ratio: divide all subscripts by 6 → CH₂O."
+    },
+    {
+      "question": "In 2H₂ + O₂ → 2H₂O, if 4 mol H₂ and 3 mol O₂ react, limiting reagent is:",
+      "options": [
+        "H₂",
+        "O₂",
+        "Both equal",
+        "Neither"
+      ],
+      "answer": "A",
+      "explanation": "H₂/O₂ ratio needed = 2:1. Available 4:3. H₂ needs 2 mol O₂ but 3 available → H₂ limits."
+    },
+    {
+      "question": "Percentage yield is calculated as:",
+      "options": [
+        "Theoretical/Actual × 100",
+        "Actual/Theoretical × 100",
+        "(Actual−Theoretical)/Theoretical × 100",
+        "Actual + Theoretical"
+      ],
+      "answer": "B",
+      "explanation": "% yield = (actual yield / theoretical yield) × 100."
+    }
+  ],
+  "source": "skeleton-v2",
+  "enrichedContent": {
+    "notes": [
+      "## 1. Topic Introduction — Every Calculation Is a Mole Hop\n\nMass–mass, mass–volume, mass–particles, solution concentration — all stoichiometric calculations follow one route: **convert the given quantity to moles, apply the equation's mole ratio, convert to the required quantity**. Master the hop and every numerical becomes bookkeeping.",
+      "## 2. Fundamental Concepts\n\n### 2.1 The universal algorithm\n\n1. Write the **balanced equation**.\n2. Convert the given quantity to **moles** (÷M for mass, ÷22.4 for gas volume at STP, ÷Nₐ for particles, ×V(L) for molarity).\n3. Multiply by the **mole ratio** (coefficients).\n4. Convert moles of the required species to the asked unit (×M, ×22.4, ×Nₐ, ÷V).\n\n### 2.2 Worked numericals\n\n**Q (NEB 2024, 2m):** 4 g of NaOH is dissolved in water to make 250 mL of solution. Calculate its molarity. (NaOH = 40)\n- n(NaOH) = 4/40 = 0.1 mol\n- V = 250 mL = 0.25 L\n- M = n/V = 0.1/0.25 = **0.4 M**\n\n**Q (NEB-style):** What mass of CO₂ is released when 100 g of CaCO₃ is completely decomposed? (CaCO₃ → CaO + CO₂)\n- n(CaCO₃) = 100/100 = 1 mol → n(CO₂) = 1 mol → m = 1 × 44 = **44 g**.\n\n**Q (NEB-style):** What volume of H₂ at STP is produced when 6.5 g of Zn reacts with excess HCl? (Zn + 2HCl → ZnCl₂ + H₂; Zn = 65)\n- n(Zn) = 6.5/65 = 0.1 mol → n(H₂) = 0.1 mol → V = 0.1 × 22.4 = **2.24 L**.\n\n**Q (NEB-style):** How many mL of 0.05 M H₂SO₄ neutralise 25 mL of 0.1 M NaOH?\n- 2NaOH + H₂SO₄ → Na₂SO₄ + 2H₂O; ratio NaOH:H₂SO₄ = 2:1\n- n(NaOH) = 0.1 × 0.025 = 2.5 × 10⁻³ mol → n(H₂SO₄) = 1.25 × 10⁻³ mol\n- V = n/M = 1.25 × 10⁻³/0.05 = 0.025 L = **25 mL**.\n\n### 2.3 Molarity vs molality — similarities and differences\n\n**Similarities:** both are concentration units; both use moles of solute; both convert to/from moles in numericals.\n**Differences:** molarity = mol solute per **litre of solution** (M), temperature-dependent (solution expands); molality = mol solute per **kg of solvent** (m), temperature-independent. Dilution changes molarity but never molality.\n\n### 2.4 Mass–mass vs mass–volume stoichiometry\n\n**Similarities:** both need the balanced equation and the mole hop.\n**Differences:** mass–mass ends with ×M (grams); mass–volume ends with ×22.4 L at STP for gases — and only gases.",
+      "## 3. Conceptual Relationships\n\n- **To the mole (Topic 4):** the hop is only as good as your n = m/M reflex.\n- **To limiting reactant (Topic 6):** when both reactants are quantified, the limiting one caps the yield.\n- **To titration (practicals):** M₁V₁/n₁ = M₂V₂/n₂ is this algorithm in solution form.",
+      "## 4. Exam Orientation and Previous Year Questions (NEB)\n\n### 4.1 Verified PYQs from the solved-paper bank\n\n| Year | Unit | Topic | Question | Marks | Type |\n|---|---|---|---|---|---|\n| 2080/2024 | Stoichiometry | Concentration | 4 g of NaOH dissolved in water to make 250 mL of solution — calculate molarity. (NaOH = 40) | 2 | Numerical |\n\n### 4.2 Likely additional forms (NEB-style)\n\n1. Mass–mass calculation from a balanced equation (2–3m).\n2. Gas volume at STP from a given mass (2m).\n3. Molarity or dilution numerical (2m).\n\n### 4.3 Common examination mistakes\n\n1. Using mL instead of L in M = n/V — always convert to litres.\n2. Skipping the balanced equation and guessing ratios.\n3. Applying 22.4 L to non-STP conditions.",
+      "```svg Mole-concept worked example — CaCO3 to CO2 at STP\n<svg viewBox=\"0 0 640 260\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><rect x=\"70\" y=\"70\" width=\"220\" height=\"100\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/><text x=\"180\" y=\"100\" fill=\"#1d4ed8\">given: 50 g CaCO&#8323;</text><text x=\"180\" y=\"125\" fill=\"#374151\" font-size=\"12\">n = 50/100 = 0.5 mol</text><text x=\"180\" y=\"150\" fill=\"#374151\" font-size=\"12\">CaCO&#8323; &#8594; CaO + CO&#8322; (1:1)</text><rect x=\"350\" y=\"70\" width=\"220\" height=\"100\" rx=\"10\" fill=\"#f0fdf4\" stroke=\"#166534\"/><text x=\"460\" y=\"100\" fill=\"#166534\">want: V(CO&#8322;) at STP</text><text x=\"460\" y=\"125\" fill=\"#374151\" font-size=\"12\">V = 0.5 &#215; 22.4 L</text><text x=\"460\" y=\"150\" fill=\"#374151\" font-size=\"12\">= 11.2 L</text></g><text x=\"320\" y=\"225\" text-anchor=\"middle\" fill=\"#6b7280\">mole ratio from the balanced equation converts between species</text></svg>\n```",
+      "**Mole conversions — the map classified**\n\n| From | Through | To |\n|---|---|---|\n| Mass | Molar mass | Moles |\n| Moles | 6.022 x 10^23 | Particles |\n| Gas volume | 22.4 L at STP | Moles |\n| Solution | Molarity x volume | Moles |"
+    ],
+    "confusion": [
+      "**Molarity vs molality:** M = mol/L *solution*; m = mol/kg *solvent*. Only molality ignores temperature.",
+      "**Dilution:** M₁V₁ = M₂V₂ conserves moles of solute — volumes are additive only approximately, moles exactly."
+    ],
+    "keyPoints": [
+      "Algorithm: balance → moles → ratio → convert. Molarity M = n/V(L). Mass–mass uses M; gas volumes use 22.4 L at STP; particles use Nₐ."
+    ],
+    "importantConcepts": [
+      "**Mole ratio from coefficients** — the only legitimate bridge between substances in a numerical."
+    ],
+    "examples": [
+      "***4 g NaOH in 250 mL*** — 0.1 mol in 0.25 L = 0.4 M (NEB 2024): the standard molarity question."
+    ],
+    "universalFacts": [
+      "Every stoichiometry numerical, from Class 11 to industrial engineering, is the same four-step hop."
+    ],
+    "importantStatements": [
+      "\"Balanced chemical equations give mole ratios, not mass ratios.\""
+    ],
+    "importantNotes": [
+      "Verified PYQ 2024 (2m): molarity of 4 g NaOH in 250 mL = 0.4 M."
+    ],
+    "examShortTricks": [
+      "\"Balance → moles → ratio → unit. Write the four steps and NEB gives method marks even if arithmetic slips.\""
+    ],
+    "examNotes": [
+      "State units at every step — lost units are the top cause of lost marks in numericals."
+    ],
+    "formulas": [
+      "- M = n/V(L) (molarity)\n- m = molality = n solute/kg solvent\n- M₁V₁ = M₂V₂ (dilution)\n- M₁V₁/n₁ = M₂V₂/n₂ (titration, coefficients n)"
+    ],
+    "practice": [
+      "What volume of 0.5 M HCl neutralises 20 mL of 0.5 M NaOH?"
+    ],
+    "practiceQuestions": [
+      "**NEB 2024 (2m): 4 g of NaOH is dissolved in water to make 250 mL of solution. Calculate its molarity. (NaOH = 40)** — n = 4/40 = 0.1 mol; V = 0.25 L; M = 0.1/0.25 = **0.4 M**."
+    ]
+  },
+  "importantConcepts": [
+    "**Mole ratio from coefficients** — the only legitimate bridge between substances in a numerical."
+  ],
+  "summary": "All stoichiometric calculations follow one algorithm: **balance the equation, convert to moles, apply the coefficient ratio, convert to the required unit**. Mass uses n = m/M; gas volume at STP uses 22.4 L/mol; particles use Nₐ; solutions use molarity M = n/V(L) (mol per litre of solution, temperature-dependent) rather than molality (mol per kg solvent, temperature-independent). Worked anchors: 4 g NaOH in 250 mL → 0.4 M (NEB 2024); 100 g CaCO₃ → 44 g CO₂; 6.5 g Zn → 2.24 L H₂ at STP.",
+  "mcqs": [
+    {
+      "question": "The first step of any stoichiometric calculation is:",
+      "options": [
+        "Convert to grams",
+        "Balance the equation",
+        "Find molarity",
+        "Weigh the sample"
+      ],
+      "answer": "B",
+      "explanation": "Coefficients give ratios."
+    },
+    {
+      "question": "Molarity is moles of solute per:",
+      "options": [
+        "kg of solvent",
+        "litre of solution",
+        "gram of solution",
+        "mole of solvent"
+      ],
+      "answer": "B",
+      "explanation": "M = n/V(L)."
+    },
+    {
+      "question": "4 g NaOH in 250 mL has molarity:",
+      "options": [
+        "0.1 M",
+        "0.4 M",
+        "0.25 M",
+        "1.6 M"
+      ],
+      "answer": "B",
+      "explanation": "0.1/0.25."
+    },
+    {
+      "question": "100 g CaCO₃ (M = 100) gives CO₂ (M = 44) of mass:",
+      "options": [
+        "22 g",
+        "44 g",
+        "56 g",
+        "100 g"
+      ],
+      "answer": "B",
+      "explanation": "1 mol → 1 mol."
+    },
+    {
+      "question": "6.5 g Zn (65) with excess HCl gives H₂ at STP:",
+      "options": [
+        "1.12 L",
+        "2.24 L",
+        "22.4 L",
+        "4.48 L"
+      ],
+      "answer": "B",
+      "explanation": "0.1 mol × 22.4."
+    },
+    {
+      "question": "Which is temperature-independent?",
+      "options": [
+        "Molarity",
+        "Molality",
+        "Normality of volume-based solutions",
+        "Mole fraction of volume ratios"
+      ],
+      "answer": "B",
+      "explanation": "Mass-based."
+    },
+    {
+      "question": "Moles of H₂SO₄ neutralised by 0.1 mol NaOH:",
+      "options": [
+        "0.1",
+        "0.05",
+        "0.2",
+        "0.025"
+      ],
+      "answer": "B",
+      "explanation": "2:1 ratio."
+    },
+    {
+      "question": "Dilution conserves:",
+      "options": [
+        "Volume",
+        "Molarity",
+        "Moles of solute",
+        "Density"
+      ],
+      "answer": "C",
+      "explanation": "M₁V₁ = M₂V₂."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Apply the mole concept to mass–volume–particle conversions.",
+      "steps": [
+        "n = given mass / molar mass",
+        "n × 22.4 L = volume at STP",
+        "n × 6.022×10²³ = particles",
+        "Chain conversions both ways"
+      ],
+      "answer": "The mole links grams, litres (STP) and particle counts."
+    }
+  ],
+  "specialNotes": [
+    "22.4 L applies only to gases at STP — the classic misuse error."
+  ],
+  "numericals": [
+    "Problem: Find the volume at STP of 8 g O₂ and the number of molecules.",
+    "Problem: How many grams of CaCO₃ contain 3 × 10²³ oxygen atoms?"
+  ],
+  "importantTasks": [
+    "Solve three mass↔mole↔volume↔particles conversion problems."
+  ],
+  "diagrams": [
+    {
+      "title": "Calculations based on mole concept — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Calculations based on mole concept Stoichiometry diagram",
+      "schematic": true,
+      "nodes": [
+        "Mole and its relation with mass, volume and number of particles",
+        "Calculations based on mole concept",
+        "1. Topic Introduction — Every Calculation Is a Mole Hop",
+        "2. Fundamental Concepts",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Calculations based on mole concept — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Calculations based on mole concept labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Algorithm: balance → moles → ratio → convert. Molarity M = n/V(L). Mass–mass uses M; gas volumes use 22.4 L at STP; particles use Nₐ.",
+        "- M = n/V(L) (molarity)\n- m = molality = n solute/kg solvent\n- M₁V₁ = M₂V₂ (dilution)\n- M₁V₁/n₁ = M₂V₂/n₂ (titration, coefficients n)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "stoichiometry",
+    "syllabusIndex": 51,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Laws of stoichiometry",
+      "Avogadro's law and some deductions: molecular mass and vapour density, molecular mass and volume of gas, molecular mass and number of particles",
+      "Mole and its relation with mass, volume and number of particles"
+    ],
+    "leadsTo": [
+      "Limiting reactant and excess reactant",
+      "Theoretical yield, experimental yield and % yield",
+      "Calculation of empirical and molecular formula from % composition (solving related numerical problems)"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Worked application & numericals",
+    "bloomLevel": "Apply",
+    "difficulty": "Advanced",
+    "nebContentArea": "Stoichiometry",
+    "nebPriorityScore": 66,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 51,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (Stoichiometry), \"Calculations based on mole concept\" is a worked application & numericals topic. It builds on: Avogadro's law and some deductions: molecular mass and vapour density, molecular mass and volume of gas, molecular mass and number of particles; Mole and its relation with mass, volume and number of particles. It prepares the learner for: Limiting reactant and excess reactant; Theoretical yield, experimental yield and % yield. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Mole ratio from coefficients — the only legitimate bridge between substances in a numerical.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Avogadro's law and some deductions: molecular mass and vapour density, molecular mass and volume of gas, molecular mass and number of particles and Mole and its relation with mass, volume and number of particles before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Mole ratio from coefficients — the only legitimate bridge between substances in a numerical."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Algorithm: balance → moles → ratio → convert. Molarity M = n/V(L). Mass–mass uses M; gas volumes use 22.4 L at STP; particles use Nₐ. · Mole ratio from coefficients — the only legitimate bridge between substances in a numerical."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- M = n/V(L) (molarity)\n- m = molality = n solute/kg solvent\n- M₁V₁ = M₂V₂ (dilution)\n- M₁V₁/n₁ = M₂V₂/n₂ (titration, coefficients n) · STP Definition: Standard Temperature and Pressure = 0°C (273.15 K) and 1 atm (101.325 kPa). Molar volume 22.4 L applies ONLY at STP. At other conditions use PV = nRT. · Ideal Gas Assumption: Molar volume and simple gas stoichiometry assume ideal behavior. Real gases deviate at high pressure or low temperature. · Balanced Equation Required: All stoichiometric calculations must start with a correctly balanced chemical equation. Unbalanced equations give wrong mole ratios."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Every Calculation Is a Mole Hop → 2. Fundamental Concepts → 3. Conceptual Relationships → 4. Exam Orientation and Previous Year Questions (NEB)"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "STP Definition: Standard Temperature and Pressure = 0°C (273.15 K) and 1 atm (101.325 kPa). Molar volume 22.4 L applies ONLY at STP. At other conditions use PV = nRT. · Ideal Gas Assumption: Molar volume and simple gas stoichiometry assume ideal behavior. Real gases deviate at high pressure or low temperature. · Balanced Equation Required: All stoichiometric calculations must start with a correctly balanced chemical equation. Unbalanced equations give wrong mole ratios."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "4 g NaOH in 250 mL — 0.1 mol in 0.25 L = 0.4 M (NEB 2024): the standard molarity question. · What volume of 0.5 M HCl neutralises 20 mL of 0.5 M NaOH?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "State units at every step — lost units are the top cause of lost marks in numericals. · \"Balance → moles → ratio → unit. Write the four steps and NEB gives method marks even if arithmetic slips.\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Mole and its relation with mass, volume and number of particles",
+      "Read the core definition: Mole ratio from coefficients — the only legitimate bridge between substances in a numerical.",
+      "Study 1. Topic Introduction — Every Calculation Is a Mole Hop",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Conceptual Relationships",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Every Calculation Is a Mole Hop",
+        "2. Fundamental Concepts",
+        "3. Conceptual Relationships",
+        "4. Exam Orientation and Previous Year Questions (NEB)"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "S…",
+        "Id…",
+        "Bal…",
+        "Cons…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "I…",
+        "Ba…",
+        "Con…"
+      ],
+      "applications": [
+        "…",
+        "W…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "A…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "All stoichiometric calculations follow one algorithm: **balance the equation, convert to moles, apply the coefficient ratio, convert to the required unit**. Mass uses n = m/M; gas volume at STP uses 22.4 L/mol; particles use Nₐ; solutions use molarity M = n/V(L) (mol per litre of solution, temperature-dependent) rather than molality (mol per kg solvent, temperature-independent). Worked anchors: 4 g NaOH in 250 mL → 0.4 M (NEB 2024); 100 g CaCO₃ → 44 g CO₂; 6.5 g Zn → 2.24 L H₂ at STP."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB 2024 (2m): 4 g of NaOH is dissolved in water to make 250 mL of solution. Calculate its molarity. (NaOH = 40)** — n = 4/40 = 0.1 mol; V = 0.25 L; M = 0.1/0.25 = **0.4 M**.",
+      "***4 g NaOH in 250 mL*** — 0.1 mol in 0.25 L = 0.4 M (NEB 2024): the standard molarity question.",
+      "Explain: Algorithm: balance → moles → ratio → convert. Molarity M = n/V(L). Mass–mass uses M; gas volumes use 22.4 L at STP; particles use Nₐ."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Calculations based on mole concept\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Calculations based on mole concept — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Algorithm: balance → moles → ratio → convert. Molarity M = n/V(L). Mass–mass uses M; gas volumes use 22.4 L at STP; particles use Nₐ.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- M = n/V(L) (molarity)\n- m = molality = n solute/kg solvent\n- M₁V₁ = M₂V₂ (dilution)\n- M₁V₁/n₁ = M₂V₂/n₂ (titration, coefficients n)",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Mole ratio from coefficients — the only legitimate bridge between substances in a numerical.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Molarity vs molality",
+          "M = mol/L solution; m = mol/kg solvent. Only molality ignores temperature."
+        ],
+        [
+          "Dilution",
+          "M₁V₁ = M₂V₂ conserves moles of solute — volumes are additive only approximately, moles exactly."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- M = n/V(L) (molarity)\n- m = molality = n solute/kg solvent\n- M₁V₁ = M₂V₂ (dilution)\n- M₁V₁/n₁ = M₂V₂/n₂ (titration, coefficients n)",
+          "State symbols and conditions"
+        ],
+        [
+          "Condition / bound",
+          "STP Definition: Standard Temperature and Pressure = 0°C (273.15 K) and 1 atm (101.325 kPa). Molar volume 22.4 L applies ONLY at STP. At other conditions use PV = nRT.",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Ideal Gas Assumption: Molar volume and simple gas stoichiometry assume ideal behavior. Real gases deviate at high pressure or low temperature.",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Balanced Equation Required: All stoichiometric calculations must start with a correctly balanced chemical equation. Unbalanced equations give wrong mole ratios.",
+          "Check before applying"
+        ],
+        [
+          "Exam shortcut",
+          "\"Balance → moles → ratio → unit. Write the four steps and NEB gives method marks even if arithmetic slips.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Number of moles in 36 g water is:",
+          "B",
+          "n = m/M = 36/18 = 2 mol."
+        ],
+        [
+          "Q2",
+          "Volume of 1 mol gas at STP is:",
+          "B",
+          "Standard molar volume at STP (0°C, 1 atm) = 22.4 L."
+        ],
+        [
+          "Q3",
+          "Empirical formula of glucose (C₆H₁₂O₆) is:",
+          "B",
+          "Simplest ratio: divide all subscripts by 6 → CH₂O."
+        ],
+        [
+          "Q4",
+          "In 2H₂ + O₂ → 2H₂O, if 4 mol H₂ and 3 mol O₂ react, limiting reagent is:",
+          "A",
+          "H₂/O₂ ratio needed = 2:1. Available 4:3. H₂ needs 2 mol O₂ but 3 available → H₂ limits."
+        ],
+        [
+          "Q5",
+          "Percentage yield is calculated as:",
+          "B",
+          "% yield = (actual yield / theoretical yield) × 100."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Titration pH curve",
+      "type": "sigmoid-curve",
+      "xAxis": "Volume of titrant added",
+      "yAxis": "pH",
+      "relation": "Sharp pH jump near the equivalence point",
+      "shapeDescription": "Flat buffer region followed by steep inflection at endpoint",
+      "examUse": "Select indicator and identify equivalence point",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Calculations based on mole concept — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Calculations based on mole concept Stoichiometry diagram",
+      "schematic": true,
+      "nodes": [
+        "Mole and its relation with mass, volume and number of particles",
+        "Calculations based on mole concept",
+        "1. Topic Introduction — Every Calculation Is a Mole Hop",
+        "2. Fundamental Concepts",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Calculations based on mole concept — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Calculations based on mole concept labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Algorithm: balance → moles → ratio → convert. Molarity M = n/V(L). Mass–mass uses M; gas volumes use 22.4 L at STP; particles use Nₐ.",
+        "- M = n/V(L) (molarity)\n- m = molality = n solute/kg solvent\n- M₁V₁ = M₂V₂ (dilution)\n- M₁V₁/n₁ = M₂V₂/n₂ (titration, coefficients n)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Calculations based on mole concept",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "All stoichiometric calculations follow one algorithm: **balance the equation, convert to moles, apply the coefficient ratio, convert to the required unit**. Mass uses n = m/M; gas volume at STP uses 22.4 L/mol; particles use Nₐ; solutions use molarity M = n/V(L) (mol per litre of solution, temperature-dependent) rather than molality (mol per kg solvent, temperature-independent). Worked anchors: 4 g NaOH in 250 mL → 0.4 M (NEB 2024); 100 g CaCO₃ → 44 g CO₂; 6.5 g Zn → 2.24 L H₂ at STP.",
+          "**Mole ratio from coefficients** — the only legitimate bridge between substances in a numerical.",
+          "Algorithm: balance → moles → ratio → convert. Molarity M = n/V(L). Mass–mass uses M; gas volumes use 22.4 L at STP; particles use Nₐ."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Every Calculation Is a Mole Hop",
+          "2. Fundamental Concepts",
+          "3. Conceptual Relationships",
+          "4. Exam Orientation and Previous Year Questions (NEB)",
+          "\"Balanced chemical equations give mole ratios, not mass ratios.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- M = n/V(L) (molarity)\n- m = molality = n solute/kg solvent\n- M₁V₁ = M₂V₂ (dilution)\n- M₁V₁/n₁ = M₂V₂/n₂ (titration, coefficients n)",
+          "STP Definition: Standard Temperature and Pressure = 0°C (273.15 K) and 1 atm (101.325 kPa). Molar volume 22.4 L applies ONLY at STP. At other conditions use PV = nRT.",
+          "Ideal Gas Assumption: Molar volume and simple gas stoichiometry assume ideal behavior. Real gases deviate at high pressure or low temperature.",
+          "Balanced Equation Required: All stoichiometric calculations must start with a correctly balanced chemical equation. Unbalanced equations give wrong mole ratios."
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***4 g NaOH in 250 mL*** — 0.1 mol in 0.25 L = 0.4 M (NEB 2024): the standard molarity question."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**Molarity vs molality:** M = mol/L *solution*; m = mol/kg *solvent*. Only molality ignores temperature.",
+          "**Dilution:** M₁V₁ = M₂V₂ conserves moles of solute — volumes are additive only approximately, moles exactly."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"Balance → moles → ratio → unit. Write the four steps and NEB gives method marks even if arithmetic slips.\"",
+          "State units at every step — lost units are the top cause of lost marks in numericals."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**NEB 2024 (2m): 4 g of NaOH is dissolved in water to make 250 mL of solution. Calculate its molarity. (NaOH = 40)** — n = 4/40 = 0.1 mol; V = 0.25 L; M = 0.1/0.25 = **0.4 M**."
+        ]
+      }
+    ]
+  }
+}

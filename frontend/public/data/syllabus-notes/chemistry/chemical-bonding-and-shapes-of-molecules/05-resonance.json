@@ -1,0 +1,718 @@
+{
+  "title": "Resonance",
+  "unitSlug": "chemical-bonding-and-shapes-of-molecules",
+  "topicSlug": "resonance",
+  "topicTitle": "Resonance",
+  "relevance": 100,
+  "notes": [
+    "## 1. Topic Introduction — The Molecule That Is Two Structures and Neither\n\nOzone's two O–O bonds refuse to behave: experiment says both are 128-ish pm — neither the single-bond 148 pm nor the double-bond 121 pm. No single Lewis structure can draw this. The answer is **resonance**: the real molecule is a hybrid of two valid dot structures, with the true electron distribution being an average no single drawing captures. The double-headed arrow (↔) between them is chemistry's most misread symbol — it does not mean \"flipping between\" but \"simultaneously both\".",
+    "## 2. Fundamental Concepts\n\n### 2.1 Definition and conditions\n\n- **Resonance (mesomerism):** when a single Lewis structure cannot represent a molecule, two or more valid structures (canonical forms) are drawn, and the actual molecule is their **resonance hybrid**.\n- **Conditions:** the canonical forms differ only in the **positions of electrons** (π bonds and lone pairs) — never in the positions of atoms or σ bonds.\n- The hybrid is **more stable** than any single canonical form: the stabilisation is the **resonance energy**.\n\n### 2.2 The standard set\n\n- **O₃:** two forms, double bond left ↔ double bond right; both O–O bonds equal (≈128 pm).\n- **CO₃²⁻:** three forms, the C=O rotating among the three C–O positions; all three C–O bonds identical (≈129 pm).\n- **Benzene C₆H₆:** two Kekulé forms; all six C–C bonds equal (139 pm — between single 154 and double 134); resonance energy ≈ 150 kJ mol⁻¹.\n- **SO₂ / SO₃:** S–O links drawn partly as dative/double hybrids; all S–O bonds equal and intermediate in length.\n- **NO₃⁻, NO₂⁻:** three and two equivalent forms respectively.\n\n### 2.3 Resonance energy and stabilisation\n\n- **Resonance energy = energy of the most stable canonical form − energy of the actual hybrid.** Benzene: the hydrogenation of cyclohexene releases 120 kJ mol⁻¹; \"cyclohexatriene\" would predict 360 kJ mol⁻¹, but benzene releases only ≈208 kJ mol⁻¹ — the shortfall (≈150 kJ mol⁻¹) is resonance energy.\n- Consequences: benzene resists addition (prefers substitution), ozone's bonds are equal, the carbonate anion's charge is spread over three oxygens — each a direct experimental footprint.\n\n### 2.4 Rules for judging canonical forms\n\n- More **covalent bonds**, more **full octets**, **less formal charge** → greater contribution.\n- Negative formal charge on the **more electronegative atom** → greater contribution.\n- Equivalent structures contribute **equally** (O₃'s two forms are equal partners).",
+    "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Value to quote |\n|---|---|---|\n| **Resonance** | Real molecule = hybrid of two or more valid Lewis structures differing only in electron positions | O₃, CO₃²⁻, C₆H₆ |\n| **Canonical (resonating) structure** | One valid contributing Lewis structure | Kekulé forms of benzene |\n| **Resonance hybrid** | Actual electron distribution — weighted average of forms | Benzene: all C–C 139 pm |\n| **Resonance energy** | Stability of hybrid over the most stable single form | Benzene ≈ 150 kJ mol⁻¹ |\n| **Delocalisation** | Electrons spread over three or more atoms rather than two | π cloud of benzene |",
+    "## 4. Detailed Explanation\n\n### 4.1 Ozone — the cleanest example\n\n- Structure I: O=O–O⁻ (FC: +1, 0, −1); Structure II: the mirror image.\n- Neither matches reality: measured O–O = 128 pm, between single (148 pm) and double (121 pm).\n- The hybrid gives each bond **bond order 1.5** and spreads the −1 charge half on each terminal oxygen.\n- Ozone's reactivity (powerful oxidant) reflects the partial charge separation the hybrid describes.\n\n### 4.2 Carbonate — charge spreading in an anion\n\n- Three equivalent forms: the C=O occupies position 1, 2 or 3 in turn.\n- Hybrid: all three C–O bonds identical (129 pm), bond order 1⅓, each oxygen carrying −⅔ of the charge.\n- Consequence in the lab: all three C–O bonds of CO₃²⁻ respond identically — the anion has no \"special\" double-bond oxygen.\n\n### 4.3 Benzene — the resonance that rewrote organic chemistry\n\n- Two Kekulé forms with alternating double bonds; the hybrid has six equal C–C bonds (139 pm).\n- Resonance energy ≈ 150 kJ mol⁻¹ explains: benzene's unusual resistance to addition, its substitution chemistry, and its lower heat of hydrogenation than three isolated double bonds would predict.\n- The π electrons form a continuous ring cloud above and below the plane — delocalisation made visible.",
+    "**Resonance cases and the bond lengths that prove them**\n\n| Molecule | Contributors | Predicted (single formula) | Observed | Meaning |\n|---|---|---|---|---|\n| O&#8323; | 2 equal | 1 single + 1 double | Both 128 pm | Hybrid is real |\n| CO&#8323;&#178;&#8722; | 3 equal | 1 C=O + 2 C&#8211;O | All 129 pm | Charge spread equally |\n| Benzene | 2 Kekul&#233; | 3 C=C + 3 C&#8211;C | All 139 pm | Delocalisation energy ~150 kJ/mol |\n| NO&#8323;&#8722; | 3 equal | 1 N=O + 2 N&#8211;O | All equal | Nitrate symmetry |\n| Carboxylate RCOO&#8722; | 2 equal | C=O + C&#8211;O | Both &#8776; 125 pm | Acid strength basis |",
+    "## 5. Comparison Tables\n\n**Single structure vs resonance hybrid**\n\n| Basis | One canonical form | Resonance hybrid |\n|---|---|---|\n| Electron positions | Fixed | Delocalised |\n| Bond lengths | Single and double distinct | All equal, intermediate |\n| Stability | Lower | Highest (resonance energy gained) |\n| Reactivity | Would add across double bonds | Benzene substitutes; ozone oxidises |\n| Existence | Never exists alone | The only real species |\n\n**Resonance fingerprint table**\n\n| Species | Forms | Bond order (each relevant bond) | Experimental evidence |\n|---|---|---|---|\n| O₃ | 2 | 1.5 | Both O–O = 128 pm |\n| CO₃²⁻ | 3 | 1⅓ | All C–O = 129 pm |\n| C₆H₆ | 2 (Kekulé) | 1.5 | All C–C = 139 pm; RE ≈ 150 kJ mol⁻¹ |\n| SO₂ | ≥2 | ≈1.5 | Equal S–O bonds, dipole ≈1.6 D (bent) |\n| NO₃⁻ | 3 | 1⅓ | Three equal N–O bonds |",
+    "## 6. Common Confusions\n\n**The molecule does not oscillate between forms:** resonance is a static averaging — the hybrid exists all the time; the canonical forms are bookkeeping, never real intermediates.",
+    "**Atoms never move in resonance:** only π electrons and lone pairs shift; any \"structure\" with a relocated H or O is a different molecule (a tautomer), not a resonance form.",
+    "**More forms ≠ more stability automatically:** quality (octets, charge placement) matters; equivalent forms contribute equally regardless of count.",
+    "## 7. Exam Application\n\n**NEB-style (3m): What is resonance? Explain the resonance in ozone with bond-order consequences.** — Resonance: when one Lewis structure cannot describe a molecule, two or more canonical forms are drawn and the real molecule is their hybrid. Ozone: O=O–O⁻ ↔ ⁻O–O=O. Both forms have the same atom positions and differ only in the π bond's side. The hybrid gives each O–O bond order 1.5 — hence both bonds measure 128 pm, between single (148) and double (121), and the negative charge is shared equally by the two terminal oxygens.",
+    "```svg Ozone — two contributors, one hybrid, one measured bond length\n<svg viewBox=\"0 0 640 280\" font-family=\"Segoe UI\" font-size=\"14\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"280\" fill=\"#ffffff\"/><g font-size=\"15\" fill=\"#111827\" text-anchor=\"middle\"><text x=\"110\" y=\"120\">O</text><text x=\"170\" y=\"90\">O</text><text x=\"110\" y=\"150\" fill=\"#1d4ed8\">&#8211;</text><text x=\"145\" y=\"105\" fill=\"#1d4ed8\">=</text></g><text x=\"110\" y=\"190\" text-anchor=\"middle\" fill=\"#374151\">contributor I</text><g font-size=\"15\" fill=\"#111827\" text-anchor=\"middle\"><text x=\"310\" y=\"120\">O</text><text x=\"370\" y=\"90\">O</text><text x=\"330\" y=\"105\" fill=\"#1d4ed8\">=</text><text x=\"372\" y=\"150\" fill=\"#1d4ed8\">&#8211;</text></g><text x=\"340\" y=\"190\" text-anchor=\"middle\" fill=\"#374151\">contributor II</text><text x=\"225\" y=\"120\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"26\">&#8596;</text><text x=\"500\" y=\"105\" text-anchor=\"middle\" fill=\"#166534\" font-size=\"15\">hybrid:</text><text x=\"500\" y=\"130\" text-anchor=\"middle\" fill=\"#166534\" font-size=\"15\">both bonds 128 pm</text><text x=\"500\" y=\"155\" text-anchor=\"middle\" fill=\"#166534\" font-size=\"13\">(single 148, double 110)</text><text x=\"320\" y=\"240\" text-anchor=\"middle\" fill=\"#6b7280\" font-size=\"13\">only &#960; electrons and lone pairs move; atoms and &#963; bonds stay put</text></svg>\n```",
+    "**NEB-style (2m): Why are all three C–O bonds in the carbonate ion identical?** — CO₃²⁻ has three equivalent resonance forms with the C=O on each oxygen in turn. The hybrid delocalises the π bond and the two negative charges over all three oxygens, giving each C–O bond order 1⅓ — all three measure 129 pm.",
+    "**NEB-style (3m): Define resonance energy and estimate it for benzene from hydrogenation data.** — Resonance energy is the extra stability of the hybrid over the most stable single canonical form. Cyclohexene hydrogenates releasing ≈120 kJ mol⁻¹ per double bond; three isolated bonds would release ≈360 kJ mol⁻¹, but benzene releases only ≈208 kJ mol⁻¹. The difference, ≈150 kJ mol⁻¹, is benzene's resonance energy — the energy price of its reluctance to undergo addition.",
+    "## Chemical bonding and shape",
+    "Atoms bond to gain a stable electron arrangement. Ionic bonds transfer electrons (metal + non-metal, e.g. NaCl) giving high melting points and conductivity when dissolved. Covalent bonds share electrons (H2, O2); polar covalent occurs between different electronegativities (HCl). Coordinate bonds donate a lone pair (NH4+). VSEPR predicts shapes from electron-pair repulsion (linear, trigonal planar, tetrahedral, trigonal pyramidal, bent), while hybridisation (sp, sp2, sp3) explains the geometry. Bond order, bond length and bond energy correlate: more bonds → shorter, stronger. Metallic and hydrogen bonds complete the picture.",
+    "### Diagram: Resonance - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Resonance - figure 2 reaction scheme\">\n<rect x=\"70\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reactant</text>\n  <rect x=\"250\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">conditions</text>\n  <rect x=\"430\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">product</text>\n  <polyline points=\"210,120 230,120 230,120 244,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,120 236,115 236,125\" fill=\"#4a5568\"/>\n  <polyline points=\"390,120 410,120 410,120 424,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,120 416,115 416,125\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Resonance - figure 2</text>\n</svg>\n```",
+    "### Diagram: Resonance - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Resonance - figure 3 comparison table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observation</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reason</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">colour</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">changes</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">ions</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">gas/solid</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">bonds</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">released</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">exothermic</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Resonance - figure 3</text>\n</svg>\n```",
+    "### Diagram: Resonance - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Resonance - figure 4 structure layers\">\n<rect x=\"140\" y=\"60\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"84\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">shell - outer</text>\n  <rect x=\"140\" y=\"102\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"126\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">subshell - s, p, d</text>\n  <rect x=\"140\" y=\"144\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"168\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">orbital - 2 electrons</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Resonance - figure 4</text>\n</svg>\n```",
+    "### Diagram: Resonance - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Resonance - figure 5 composition\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 242.9,222.8 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"247.1\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">40%</text>\n  <path d=\"M190,150 L242.9,222.8 A90,90 0 0 1 104.4,177.8 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"207.1\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,177.8 A90,90 0 0 1 137.1,77.2 Z\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"132.9\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <path d=\"M190,150 L137.1,77.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"92.9\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">10%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element A</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element B</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element C</text>\n  <rect x=\"330\" y=\"170\" width=\"14\" height=\"14\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"182\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">other</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Resonance - figure 5</text>\n</svg>\n```"
+  ],
+  "confusion": [
+    "**↔ is not ⇌:** resonance is not an equilibrium between interconverting structures — there is no flipping, only one hybrid.",
+    "**Equal bond lengths are the proof, not a coincidence:** whenever measured bonds sit between single and double values, think resonance — that is the experimental signature."
+  ],
+  "practice": [
+    "Why does benzene undergo electrophilic substitution rather than addition?",
+    "Draw the three resonance forms of the nitrate ion and give each N–O bond order.",
+    "Explain why the two S–O bonds in SO₂ are equal although one is drawn as dative."
+  ],
+  "universalFacts": [
+    "Ozone's partial positive central oxygen and partial negative terminals make it both a strong oxidant and a dipolar molecule — resonance chemistry with weather-scale consequences (the ozone layer)."
+  ],
+  "animation3D": "chemistry",
+  "motionGraphics": "chemistry",
+  "examples": [
+    "***Benzene's ≈150 kJ mol⁻¹ resonance energy*** — measured as the hydrogenation shortfall; the reason benzene substitutes rather than adds."
+  ],
+  "practiceQuestions": [
+    "**NEB-style (3m): What is resonance? Illustrate with the ozone molecule and state the experimental evidence.** — When a single Lewis structure fails to represent a molecule, two or more valid structures (canonical forms) differing only in electron positions are drawn; the real molecule is their **resonance hybrid**. **Ozone:** O=O–O⁻ ↔ ⁻O–O=O — the π bond and the negative charge swap ends. The hybrid assigns each O–O bond **bond order 1.5**. **Evidence:** both measured O–O bonds are equal at ≈128 pm, between the single-bond (148 pm) and double-bond (121 pm) values — impossible for either canonical form alone.",
+    "**NEB-style (3m): Explain the resonance in the carbonate ion and its consequences.** — CO₃²⁻ (24 valence electrons) has three equivalent canonical forms in which the C=O double bond occupies each of the three C–O positions in turn, with the two negative charges residing on the two singly bonded oxygens. The **resonance hybrid** delocalises the π bond and the −2 charge over all three oxygens: every C–O bond has **bond order 1⅓** and the measured length ≈129 pm — identical for all three. Consequences: the anion has no special \"double-bond\" oxygen, all three oxygens carry equal charge (−⅔ each), and its reactions show no positional preference.",
+    "**NEB-style (3m): Define resonance energy. How is benzene's resonance energy estimated from heats of hydrogenation?** — Resonance energy is the difference in stability between the real (hybrid) molecule and its most stable single canonical form. **Estimation:** hydrogenating one C=C in cyclohexene releases ≈120 kJ mol⁻¹; a hypothetical \"cyclohexatriene\" with three isolated double bonds would release ≈360 kJ mol⁻¹. Benzene actually releases only ≈208 kJ mol⁻¹. The shortfall, **≈150 kJ mol⁻¹**, is benzene's resonance energy — the extra stability of the delocalised π cloud, and the reason benzene prefers substitution over addition."
+  ],
+  "formulas": [
+    "- Resonance energy = E(best canonical) − E(hybrid)\n- Bond order (O₃ hybrid) = 1.5; (CO₃²⁻) = 1⅓; (benzene C–C) = 1.5\n- FC = V − (N + ½B) — used to rank canonical forms"
+  ],
+  "keyPoints": [
+    "Resonance: single Lewis structure insufficient → two or more canonical forms (electrons move, atoms never) → real molecule is the more stable hybrid. Examples: O₃ (bond order 1.5, 128 pm), CO₃²⁻ (three forms, 1⅓), benzene (two Kekulé, 139 pm, resonance energy ≈150 kJ mol⁻¹), SO₂, NO₃⁻. Resonance energy = stability of hybrid over best single form. Best forms: most bonds, full octets, least FC, negative FC on EN atom."
+  ],
+  "summary": "When one dot structure cannot tell the truth, chemistry draws several and averages them. **Resonance** lets π electrons and lone pairs — never atoms — take multiple positions: ozone's two forms give both O–O bonds bond order 1.5 (measured 128 pm), the carbonate's three forms equalise all C–O bonds at 129 pm with −⅔ charge on each oxygen, and benzene's two Kekulé forms build a six-membered π cloud with every C–C at 139 pm and a **resonance energy of ≈150 kJ mol⁻¹** — read straight off the hydrogenation shortfall. The hybrid, not any canonical form, is the real molecule: more stable than any single drawing, less eager to add across \"double bonds\", and identifiable in the lab by the fingerprint of equal, intermediate bond lengths. The double-headed arrow means \"simultaneously both\", never \"flipping between\".",
+  "specialNotes": [
+    "More resonance structures → greater stabilisation; the hybrid is never drawn as switching."
+  ],
+  "importantStatements": [
+    "\"When a molecule is represented by two or more Lewis structures that differ only in the distribution of electrons, the actual structure is a resonance hybrid intermediate between them.\""
+  ],
+  "importantNotes": [
+    "No verified NEB PYQ targets resonance directly in the bank for this unit; items above are NEB-style practice built on the same dot-structure skills examined in NEB 2022/2024."
+  ],
+  "examShortTricks": [
+    "Fingerprint: \"equal bonds, intermediate length → resonance.\" Benzene numbers: 139 pm, 150 kJ mol⁻¹. Ozone: 128 pm, bond order 1.5. Carbonate: 129 pm, 1⅓."
+  ],
+  "examNotes": [
+    "Draw both canonical forms with the ↔ arrow, then write one line of hybrid properties (bond order, length, charge spread). Structure–evidence–conclusion is the full-mark shape."
+  ],
+  "mcs": [
+    {
+      "question": "Resonance structures differ only in:",
+      "options": [
+        "Atom positions",
+        "Electron positions",
+        "Molecular formula",
+        "Charge total"
+      ],
+      "answer": "B",
+      "explanation": "Same σ skeleton."
+    },
+    {
+      "question": "The resonance hybrid is:",
+      "options": [
+        "One structure",
+        "Weighted average of structures",
+        "The least stable",
+        "Ionic"
+      ],
+      "answer": "B",
+      "explanation": "More stable than any single form."
+    }
+  ],
+  "importantConcepts": [
+    "Bond order between 1 and 2 plus equal bond lengths is the experimental fingerprint of resonance — quote the measured pm values to convert a theory answer into an evidence answer."
+  ],
+  "importantTasks": [
+    "Draw the three resonance contributors of the carbonate ion (CO₃²⁻) — two single C–O bonds and one C=O in each structure, the negative charge rotating — then state that all three C–O bonds measure identical 129 pm, between single (143 pm) and double (120 pm), proving the real structure is the resonance hybrid, not any one drawing."
+  ],
+  "duplicateType": 2,
+  "tabGroup": "05-resonance",
+  "mcqs": [
+    {
+      "question": "Resonance structures differ in the position of:",
+      "options": [
+        "Atoms",
+        "Sigma bonds",
+        "Electrons only",
+        "Nuclei"
+      ],
+      "answer": "C",
+      "explanation": "Only pi electrons and lone pairs shift."
+    },
+    {
+      "question": "The bond order of each O-O bond in the ozone hybrid is:",
+      "options": [
+        "1",
+        "1.5",
+        "2",
+        "2.5"
+      ],
+      "answer": "B",
+      "explanation": "One single and one double bond averaged."
+    },
+    {
+      "question": "All C-O bonds in CO3 2- measure about:",
+      "options": [
+        "121 pm",
+        "129 pm",
+        "148 pm",
+        "154 pm"
+      ],
+      "answer": "B",
+      "explanation": "Bond order 1 and 1/3 - resonance equalised."
+    },
+    {
+      "question": "The resonance energy of benzene is about:",
+      "options": [
+        "15 kJ/mol",
+        "150 kJ/mol",
+        "360 kJ/mol",
+        "120 kJ/mol"
+      ],
+      "answer": "B",
+      "explanation": "Hydrogenation shortfall vs cyclohexatriene."
+    },
+    {
+      "question": "The double-headed resonance arrow means:",
+      "options": [
+        "Equilibrium between forms",
+        "Simultaneous hybrid",
+        "Reaction direction",
+        "Electron flow"
+      ],
+      "answer": "B",
+      "explanation": "The hybrid exists all the time - no flipping."
+    },
+    {
+      "question": "In resonance, which never changes position?",
+      "options": [
+        "Pi electrons",
+        "Lone pairs",
+        "Atoms",
+        "Formal charges"
+      ],
+      "answer": "C",
+      "explanation": "Sigma framework and atoms are fixed."
+    },
+    {
+      "question": "The best canonical form has:",
+      "options": [
+        "Maximum formal charge",
+        "Fewest covalent bonds",
+        "Full octets and least charge",
+        "Charges on electropositive atoms"
+      ],
+      "answer": "C",
+      "explanation": "Quality rules for weighting contributors."
+    },
+    {
+      "question": "Benzene resists addition because:",
+      "options": [
+        "It is saturated",
+        "Delocalisation would be lost",
+        "It is ionic",
+        "C-C bonds are weak"
+      ],
+      "answer": "B",
+      "explanation": "Preserving the 150 kJ/mol resonance energy."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Explain resonance in the ozone molecule O₃.",
+      "steps": [
+        "Two canonical forms with the double bond on either side",
+        "Real molecule is the resonance hybrid",
+        "Both bonds equal (128 pm), angle ≈ 117°"
+      ],
+      "answer": "O₃ is a hybrid of two forms — equal O–O bonds, intermediate length."
+    },
+    {
+      "id": "2",
+      "question": "Why are all C–O bonds in CO₃²⁻ equal?",
+      "steps": [
+        "Three equivalent canonical forms",
+        "Double bond delocalised over three positions",
+        "Bond order = (2 + 1 + 1)/3 = 1⅓"
+      ],
+      "answer": "The π bond is delocalised; each C–O bond has order 1⅓."
+    },
+    {
+      "id": "3",
+      "question": "State two conditions for resonance to occur.",
+      "steps": [
+        "Same arrangement of atoms in all forms",
+        "Same number of unpaired electrons; only π/lone-pair electrons shift",
+        "Forms of comparable energy"
+      ],
+      "answer": "Fixed σ-skeleton; only electrons move between canonical forms."
+    }
+  ],
+  "visualization": {
+    "type": "3d-model",
+    "component": "VSEPRModeler",
+    "desc": "3D molecular geometry predictor"
+  },
+  "visualType": "resonance",
+  "source": "skeleton-v2",
+  "enrichedContent": {
+    "notes": [
+      "## 1. Topic Introduction — The Molecule That Is Two Structures and Neither\n\nOzone's two O–O bonds refuse to behave: experiment says both are 128-ish pm — neither the single-bond 148 pm nor the double-bond 121 pm. No single Lewis structure can draw this. The answer is **resonance**: the real molecule is a hybrid of two valid dot structures, with the true electron distribution being an average no single drawing captures. The double-headed arrow (↔) between them is chemistry's most misread symbol — it does not mean \"flipping between\" but \"simultaneously both\".",
+      "## 2. Fundamental Concepts\n\n### 2.1 Definition and conditions\n\n- **Resonance (mesomerism):** when a single Lewis structure cannot represent a molecule, two or more valid structures (canonical forms) are drawn, and the actual molecule is their **resonance hybrid**.\n- **Conditions:** the canonical forms differ only in the **positions of electrons** (π bonds and lone pairs) — never in the positions of atoms or σ bonds.\n- The hybrid is **more stable** than any single canonical form: the stabilisation is the **resonance energy**.\n\n### 2.2 The standard set\n\n- **O₃:** two forms, double bond left ↔ double bond right; both O–O bonds equal (≈128 pm).\n- **CO₃²⁻:** three forms, the C=O rotating among the three C–O positions; all three C–O bonds identical (≈129 pm).\n- **Benzene C₆H₆:** two Kekulé forms; all six C–C bonds equal (139 pm — between single 154 and double 134); resonance energy ≈ 150 kJ mol⁻¹.\n- **SO₂ / SO₃:** S–O links drawn partly as dative/double hybrids; all S–O bonds equal and intermediate in length.\n- **NO₃⁻, NO₂⁻:** three and two equivalent forms respectively.\n\n### 2.3 Resonance energy and stabilisation\n\n- **Resonance energy = energy of the most stable canonical form − energy of the actual hybrid.** Benzene: the hydrogenation of cyclohexene releases 120 kJ mol⁻¹; \"cyclohexatriene\" would predict 360 kJ mol⁻¹, but benzene releases only ≈208 kJ mol⁻¹ — the shortfall (≈150 kJ mol⁻¹) is resonance energy.\n- Consequences: benzene resists addition (prefers substitution), ozone's bonds are equal, the carbonate anion's charge is spread over three oxygens — each a direct experimental footprint.\n\n### 2.4 Rules for judging canonical forms\n\n- More **covalent bonds**, more **full octets**, **less formal charge** → greater contribution.\n- Negative formal charge on the **more electronegative atom** → greater contribution.\n- Equivalent structures contribute **equally** (O₃'s two forms are equal partners).",
+      "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Value to quote |\n|---|---|---|\n| **Resonance** | Real molecule = hybrid of two or more valid Lewis structures differing only in electron positions | O₃, CO₃²⁻, C₆H₆ |\n| **Canonical (resonating) structure** | One valid contributing Lewis structure | Kekulé forms of benzene |\n| **Resonance hybrid** | Actual electron distribution — weighted average of forms | Benzene: all C–C 139 pm |\n| **Resonance energy** | Stability of hybrid over the most stable single form | Benzene ≈ 150 kJ mol⁻¹ |\n| **Delocalisation** | Electrons spread over three or more atoms rather than two | π cloud of benzene |",
+      "## 4. Detailed Explanation\n\n### 4.1 Ozone — the cleanest example\n\n- Structure I: O=O–O⁻ (FC: +1, 0, −1); Structure II: the mirror image.\n- Neither matches reality: measured O–O = 128 pm, between single (148 pm) and double (121 pm).\n- The hybrid gives each bond **bond order 1.5** and spreads the −1 charge half on each terminal oxygen.\n- Ozone's reactivity (powerful oxidant) reflects the partial charge separation the hybrid describes.\n\n### 4.2 Carbonate — charge spreading in an anion\n\n- Three equivalent forms: the C=O occupies position 1, 2 or 3 in turn.\n- Hybrid: all three C–O bonds identical (129 pm), bond order 1⅓, each oxygen carrying −⅔ of the charge.\n- Consequence in the lab: all three C–O bonds of CO₃²⁻ respond identically — the anion has no \"special\" double-bond oxygen.\n\n### 4.3 Benzene — the resonance that rewrote organic chemistry\n\n- Two Kekulé forms with alternating double bonds; the hybrid has six equal C–C bonds (139 pm).\n- Resonance energy ≈ 150 kJ mol⁻¹ explains: benzene's unusual resistance to addition, its substitution chemistry, and its lower heat of hydrogenation than three isolated double bonds would predict.\n- The π electrons form a continuous ring cloud above and below the plane — delocalisation made visible.",
+      "**Resonance cases and the bond lengths that prove them**\n\n| Molecule | Contributors | Predicted (single formula) | Observed | Meaning |\n|---|---|---|---|---|\n| O&#8323; | 2 equal | 1 single + 1 double | Both 128 pm | Hybrid is real |\n| CO&#8323;&#178;&#8722; | 3 equal | 1 C=O + 2 C&#8211;O | All 129 pm | Charge spread equally |\n| Benzene | 2 Kekul&#233; | 3 C=C + 3 C&#8211;C | All 139 pm | Delocalisation energy ~150 kJ/mol |\n| NO&#8323;&#8722; | 3 equal | 1 N=O + 2 N&#8211;O | All equal | Nitrate symmetry |\n| Carboxylate RCOO&#8722; | 2 equal | C=O + C&#8211;O | Both &#8776; 125 pm | Acid strength basis |",
+      "## 5. Comparison Tables\n\n**Single structure vs resonance hybrid**\n\n| Basis | One canonical form | Resonance hybrid |\n|---|---|---|\n| Electron positions | Fixed | Delocalised |\n| Bond lengths | Single and double distinct | All equal, intermediate |\n| Stability | Lower | Highest (resonance energy gained) |\n| Reactivity | Would add across double bonds | Benzene substitutes; ozone oxidises |\n| Existence | Never exists alone | The only real species |\n\n**Resonance fingerprint table**\n\n| Species | Forms | Bond order (each relevant bond) | Experimental evidence |\n|---|---|---|---|\n| O₃ | 2 | 1.5 | Both O–O = 128 pm |\n| CO₃²⁻ | 3 | 1⅓ | All C–O = 129 pm |\n| C₆H₆ | 2 (Kekulé) | 1.5 | All C–C = 139 pm; RE ≈ 150 kJ mol⁻¹ |\n| SO₂ | ≥2 | ≈1.5 | Equal S–O bonds, dipole ≈1.6 D (bent) |\n| NO₃⁻ | 3 | 1⅓ | Three equal N–O bonds |",
+      "## 6. Common Confusions\n\n**The molecule does not oscillate between forms:** resonance is a static averaging — the hybrid exists all the time; the canonical forms are bookkeeping, never real intermediates.",
+      "**Atoms never move in resonance:** only π electrons and lone pairs shift; any \"structure\" with a relocated H or O is a different molecule (a tautomer), not a resonance form.",
+      "**More forms ≠ more stability automatically:** quality (octets, charge placement) matters; equivalent forms contribute equally regardless of count.",
+      "## 7. Exam Application\n\n**NEB-style (3m): What is resonance? Explain the resonance in ozone with bond-order consequences.** — Resonance: when one Lewis structure cannot describe a molecule, two or more canonical forms are drawn and the real molecule is their hybrid. Ozone: O=O–O⁻ ↔ ⁻O–O=O. Both forms have the same atom positions and differ only in the π bond's side. The hybrid gives each O–O bond order 1.5 — hence both bonds measure 128 pm, between single (148) and double (121), and the negative charge is shared equally by the two terminal oxygens.",
+      "```svg Ozone — two contributors, one hybrid, one measured bond length\n<svg viewBox=\"0 0 640 280\" font-family=\"Segoe UI\" font-size=\"14\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"280\" fill=\"#ffffff\"/><g font-size=\"15\" fill=\"#111827\" text-anchor=\"middle\"><text x=\"110\" y=\"120\">O</text><text x=\"170\" y=\"90\">O</text><text x=\"110\" y=\"150\" fill=\"#1d4ed8\">&#8211;</text><text x=\"145\" y=\"105\" fill=\"#1d4ed8\">=</text></g><text x=\"110\" y=\"190\" text-anchor=\"middle\" fill=\"#374151\">contributor I</text><g font-size=\"15\" fill=\"#111827\" text-anchor=\"middle\"><text x=\"310\" y=\"120\">O</text><text x=\"370\" y=\"90\">O</text><text x=\"330\" y=\"105\" fill=\"#1d4ed8\">=</text><text x=\"372\" y=\"150\" fill=\"#1d4ed8\">&#8211;</text></g><text x=\"340\" y=\"190\" text-anchor=\"middle\" fill=\"#374151\">contributor II</text><text x=\"225\" y=\"120\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"26\">&#8596;</text><text x=\"500\" y=\"105\" text-anchor=\"middle\" fill=\"#166534\" font-size=\"15\">hybrid:</text><text x=\"500\" y=\"130\" text-anchor=\"middle\" fill=\"#166534\" font-size=\"15\">both bonds 128 pm</text><text x=\"500\" y=\"155\" text-anchor=\"middle\" fill=\"#166534\" font-size=\"13\">(single 148, double 110)</text><text x=\"320\" y=\"240\" text-anchor=\"middle\" fill=\"#6b7280\" font-size=\"13\">only &#960; electrons and lone pairs move; atoms and &#963; bonds stay put</text></svg>\n```",
+      "**NEB-style (2m): Why are all three C–O bonds in the carbonate ion identical?** — CO₃²⁻ has three equivalent resonance forms with the C=O on each oxygen in turn. The hybrid delocalises the π bond and the two negative charges over all three oxygens, giving each C–O bond order 1⅓ — all three measure 129 pm.",
+      "**NEB-style (3m): Define resonance energy and estimate it for benzene from hydrogenation data.** — Resonance energy is the extra stability of the hybrid over the most stable single canonical form. Cyclohexene hydrogenates releasing ≈120 kJ mol⁻¹ per double bond; three isolated bonds would release ≈360 kJ mol⁻¹, but benzene releases only ≈208 kJ mol⁻¹. The difference, ≈150 kJ mol⁻¹, is benzene's resonance energy — the energy price of its reluctance to undergo addition."
+    ],
+    "confusion": [
+      "**↔ is not ⇌:** resonance is not an equilibrium between interconverting structures — there is no flipping, only one hybrid.",
+      "**Equal bond lengths are the proof, not a coincidence:** whenever measured bonds sit between single and double values, think resonance — that is the experimental signature."
+    ],
+    "keyPoints": [
+      "Resonance: single Lewis structure insufficient → two or more canonical forms (electrons move, atoms never) → real molecule is the more stable hybrid. Examples: O₃ (bond order 1.5, 128 pm), CO₃²⁻ (three forms, 1⅓), benzene (two Kekulé, 139 pm, resonance energy ≈150 kJ mol⁻¹), SO₂, NO₃⁻. Resonance energy = stability of hybrid over best single form. Best forms: most bonds, full octets, least FC, negative FC on EN atom."
+    ],
+    "importantConcepts": [
+      "Bond order between 1 and 2 plus equal bond lengths is the experimental fingerprint of resonance — quote the measured pm values to convert a theory answer into an evidence answer."
+    ],
+    "examples": [
+      "***Benzene's ≈150 kJ mol⁻¹ resonance energy*** — measured as the hydrogenation shortfall; the reason benzene substitutes rather than adds."
+    ],
+    "universalFacts": [
+      "Ozone's partial positive central oxygen and partial negative terminals make it both a strong oxidant and a dipolar molecule — resonance chemistry with weather-scale consequences (the ozone layer)."
+    ],
+    "importantStatements": [
+      "\"When a molecule is represented by two or more Lewis structures that differ only in the distribution of electrons, the actual structure is a resonance hybrid intermediate between them.\""
+    ],
+    "importantNotes": [
+      "No verified NEB PYQ targets resonance directly in the bank for this unit; items above are NEB-style practice built on the same dot-structure skills examined in NEB 2022/2024."
+    ],
+    "examShortTricks": [
+      "Fingerprint: \"equal bonds, intermediate length → resonance.\" Benzene numbers: 139 pm, 150 kJ mol⁻¹. Ozone: 128 pm, bond order 1.5. Carbonate: 129 pm, 1⅓."
+    ],
+    "examNotes": [
+      "Draw both canonical forms with the ↔ arrow, then write one line of hybrid properties (bond order, length, charge spread). Structure–evidence–conclusion is the full-mark shape."
+    ],
+    "formulas": [
+      "- Resonance energy = E(best canonical) − E(hybrid)\n- Bond order (O₃ hybrid) = 1.5; (CO₃²⁻) = 1⅓; (benzene C–C) = 1.5\n- FC = V − (N + ½B) — used to rank canonical forms"
+    ],
+    "practice": [
+      "Why does benzene undergo electrophilic substitution rather than addition?",
+      "Draw the three resonance forms of the nitrate ion and give each N–O bond order.",
+      "Explain why the two S–O bonds in SO₂ are equal although one is drawn as dative."
+    ],
+    "practiceQuestions": [
+      "**NEB-style (3m): What is resonance? Illustrate with the ozone molecule and state the experimental evidence.** — When a single Lewis structure fails to represent a molecule, two or more valid structures (canonical forms) differing only in electron positions are drawn; the real molecule is their **resonance hybrid**. **Ozone:** O=O–O⁻ ↔ ⁻O–O=O — the π bond and the negative charge swap ends. The hybrid assigns each O–O bond **bond order 1.5**. **Evidence:** both measured O–O bonds are equal at ≈128 pm, between the single-bond (148 pm) and double-bond (121 pm) values — impossible for either canonical form alone.",
+      "**NEB-style (3m): Explain the resonance in the carbonate ion and its consequences.** — CO₃²⁻ (24 valence electrons) has three equivalent canonical forms in which the C=O double bond occupies each of the three C–O positions in turn, with the two negative charges residing on the two singly bonded oxygens. The **resonance hybrid** delocalises the π bond and the −2 charge over all three oxygens: every C–O bond has **bond order 1⅓** and the measured length ≈129 pm — identical for all three. Consequences: the anion has no special \"double-bond\" oxygen, all three oxygens carry equal charge (−⅔ each), and its reactions show no positional preference.",
+      "**NEB-style (3m): Define resonance energy. How is benzene's resonance energy estimated from heats of hydrogenation?** — Resonance energy is the difference in stability between the real (hybrid) molecule and its most stable single canonical form. **Estimation:** hydrogenating one C=C in cyclohexene releases ≈120 kJ mol⁻¹; a hypothetical \"cyclohexatriene\" with three isolated double bonds would release ≈360 kJ mol⁻¹. Benzene actually releases only ≈208 kJ mol⁻¹. The shortfall, **≈150 kJ mol⁻¹**, is benzene's resonance energy — the extra stability of the delocalised π cloud, and the reason benzene prefers substitution over addition."
+    ]
+  },
+  "mindmap": {
+    "centralConcept": "Resonance",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "When one dot structure cannot tell the truth, chemistry draws several and averages them. **Resonance** lets π electrons and lone pairs — never atoms — take multiple positions: ozone's two forms give both O–O bonds bond order 1.5 (measured 128 pm), the carbonate's three forms equalise all C–O bonds at 129 pm with −⅔ charge on each oxygen, and benzene's two Kekulé forms build a six-membered π cloud with every C–C at 139 pm and a **resonance energy of ≈150 kJ mol⁻¹** — read straight off the hydrogenation shortfall. The hybrid, not any canonical form, is the real molecule: more stable than any single drawing, less eager to add across \"double bonds\", and identifiable in the lab by the fingerprint of equal, intermediate bond lengths. The double-headed arrow means \"simultaneously both\", never \"flipping between\".",
+          "Bond order between 1 and 2 plus equal bond lengths is the experimental fingerprint of resonance — quote the measured pm values to convert a theory answer into an evidence answer.",
+          "Resonance: single Lewis structure insufficient → two or more canonical forms (electrons move, atoms never) → real molecule is the more stable hybrid. Examples: O₃ (bond order 1.5, 128 pm), CO₃²⁻ (three forms, 1⅓), benzene (two Kekulé, 139 pm, resonance energy ≈150 kJ mol⁻¹), SO₂, NO₃⁻. Resonance energy = stability of hybrid over best single form. Best forms: most bonds, full octets, least FC, negative FC on EN atom."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — The Molecule That Is Two Structures and Neither",
+          "2. Fundamental Concepts",
+          "3. Scientific Definitions",
+          "4. Detailed Explanation",
+          "\"When a molecule is represented by two or more Lewis structures that differ only in the distribution of electrons, the actual structure is a resonance hybrid intermediate between them.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- Resonance energy = E(best canonical) − E(hybrid)\n- Bond order (O₃ hybrid) = 1.5; (CO₃²⁻) = 1⅓; (benzene C–C) = 1.5\n- FC = V − (N + ½B) — used to rank canonical forms"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***Benzene's ≈150 kJ mol⁻¹ resonance energy*** — measured as the hydrogenation shortfall; the reason benzene substitutes rather than adds."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**↔ is not ⇌:** resonance is not an equilibrium between interconverting structures — there is no flipping, only one hybrid.",
+          "**Equal bond lengths are the proof, not a coincidence:** whenever measured bonds sit between single and double values, think resonance — that is the experimental signature."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Fingerprint: \"equal bonds, intermediate length → resonance.\" Benzene numbers: 139 pm, 150 kJ mol⁻¹. Ozone: 128 pm, bond order 1.5. Carbonate: 129 pm, 1⅓.",
+          "Draw both canonical forms with the ↔ arrow, then write one line of hybrid properties (bond order, length, charge spread). Structure–evidence–conclusion is the full-mark shape."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks)",
+          "**NEB-style (3m): What is resonance? Illustrate with the ozone molecule and state the experimental evidence.** — When a single Lewis structure fails to represent a molecule, two or more valid structures (canonical forms) differing only in electron positions are drawn; the real molecule is their **resonance hybrid**. **Ozone:** O=O–O⁻ ↔ ⁻O–O=O — the π bond and the negative charge swap ends. The hybrid assigns each O–O bond **bond order 1.5**. **Evidence:** both measured O–O bonds are equal at ≈128 pm, between the single-bond (148 pm) and double-bond (121 pm) values — impossible for either canonical form alone.",
+          "**NEB-style (3m): Explain the resonance in the carbonate ion and its consequences.** — CO₃²⁻ (24 valence electrons) has three equivalent canonical forms in which the C=O double bond occupies each of the three C–O positions in turn, with the two negative charges residing on the two singly bonded oxygens. The **resonance hybrid** delocalises the π bond and the −2 charge over all three oxygens: every C–O bond has **bond order 1⅓** and the measured length ≈129 pm — identical for all three. Consequences: the anion has no special \"double-bond\" oxygen, all three oxygens carry equal charge (−⅔ each), and its reactions show no positional preference."
+        ]
+      }
+    ]
+  },
+  "numericals": [
+    "Problem: Draw three resonance forms of the carbonate ion and explain equal bond lengths."
+  ],
+  "diagrams": [
+    {
+      "caption": "Ionic bond formation (NaCl)",
+      "imageUrl": null,
+      "searchQuery": "ionic bond formation sodium chloride electron transfer diagram"
+    },
+    {
+      "caption": "Covalent bond — shared electron pair",
+      "imageUrl": null,
+      "searchQuery": "covalent bond shared electron pair diagram H2 O2"
+    },
+    {
+      "caption": "VSEPR theory — molecular shapes",
+      "imageUrl": null,
+      "searchQuery": "VSEPR theory molecular geometry linear bent tetrahedral"
+    },
+    {
+      "caption": "Hybridization sp sp2 sp3",
+      "imageUrl": null,
+      "searchQuery": "hybridization sp sp2 sp3 orbital overlap diagram"
+    },
+    {
+      "caption": "Polar vs non-polar molecules",
+      "imageUrl": null,
+      "searchQuery": "polar nonpolar molecule dipole moment diagram"
+    },
+    {
+      "caption": "Hydrogen bonding in water",
+      "imageUrl": null,
+      "searchQuery": "hydrogen bonding water molecules intermolecular diagram"
+    },
+    {
+      "caption": "Metallic bonding electron sea",
+      "imageUrl": null,
+      "searchQuery": "metallic bonding electron sea lattice diagram"
+    },
+    {
+      "caption": "Coordinate (dative) bond",
+      "imageUrl": null,
+      "searchQuery": "coordinate dative covalent bond lone pair diagram"
+    },
+    {
+      "caption": "Lewis dot structure examples",
+      "imageUrl": null,
+      "searchQuery": "Lewis dot structure water ammonia CO2 diagram"
+    },
+    {
+      "caption": "Bond angle in CH4 NH3 H2O",
+      "imageUrl": null,
+      "searchQuery": "bond angle methane ammonia water tetrahedral diagram"
+    },
+    {
+      "caption": "Resonance structures (benzene)",
+      "imageUrl": null,
+      "searchQuery": "benzene resonance structures delocalized electrons diagram"
+    },
+    {
+      "title": "Resonance — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Resonance Chemical Bonding and Shapes of Molecules diagram",
+      "schematic": true,
+      "nodes": [
+        "Lewis dot structure of some common compounds of s and p block elements",
+        "Resonance",
+        "1. Topic Introduction — The Molecule That Is Two Structures and Neither",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Resonance — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Resonance labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Resonance: single Lewis structure insufficient → two or more canonical forms (electrons move, atoms never) → real molecule is the more stable hybrid. Examples: O₃ (bond order 1.5, 128 pm), CO₃²⁻ (three forms, 1⅓), benzene (two Kekulé, 139 pm, resonance energy ≈150 kJ mol⁻¹), SO₂, NO₃⁻. Resonance energy = stability of hybrid over best single form. Best forms: most bonds, full octets, least FC, negative FC on EN atom.",
+        "- Resonance energy = E(best canonical) − E(hybrid)\n- Bond order (O₃ hybrid) = 1.5; (CO₃²⁻) = 1⅓; (benzene C–C) = 1.5\n- FC = V − (N + ½B) — used to rank canonical forms"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "chemical-bonding-and-shapes-of-molecules",
+    "syllabusIndex": 44,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Ionic bond and its properties",
+      "Covalent bond and coordinate covalent bond; properties of covalent compounds",
+      "Lewis dot structure of some common compounds of s and p block elements"
+    ],
+    "leadsTo": [
+      "VSEPR theory and shapes of simple molecules (BeF2, BF3, CH4, CH3Cl, PCl5, SF6, H2O, NH3, CO2, H2S, PH3)",
+      "Elementary idea of Valence Bond Theory",
+      "Hybridization involving s and p orbitals only"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Chemical Bonding and Shapes of Molecules",
+    "nebPriorityScore": 67,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 44,
+    "nebQuestionNumbers": "Group B SAQ (5 marks)",
+    "askingPattern": "Group B SAQ (5 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (Chemical Bonding and Shapes of Molecules), \"Resonance\" is a quantitative concept topic. It builds on: Covalent bond and coordinate covalent bond; properties of covalent compounds; Lewis dot structure of some common compounds of s and p block elements. It prepares the learner for: VSEPR theory and shapes of simple molecules (BeF2, BF3, CH4, CH3Cl, PCl5, SF6, H2O, NH3, CO2, H2S, PH3); Elementary idea of Valence Bond Theory. NEB asks it through Group B SAQ (5 marks).",
+    "coreConcept": "Bond order between 1 and 2 plus equal bond lengths is the experimental fingerprint of resonance — quote the measured pm values to convert a theory answer into an evidence answer.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Covalent bond and coordinate covalent bond; properties of covalent compounds and Lewis dot structure of some common compounds of s and p block elements before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Bond order between 1 and 2 plus equal bond lengths is the experimental fingerprint of resonance — quote the measured pm values to convert a theory answer into an evidence answer."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Resonance: single Lewis structure insufficient → two or more canonical forms (electrons move, atoms never) → real molecule is the more stable hybrid. Examples: O₃ (bond order 1.5, 128 pm), CO₃²⁻ (three forms, 1⅓), benzene (two Kekulé, 139 pm, resonance energy ≈150 kJ mol⁻¹), SO₂, NO₃⁻. Resonance energy = stability of hybrid over best single form. Best forms: most bonds, full octets, least FC, negative FC on EN atom. · Bond order between 1 and 2 plus equal bond lengths is the experimental fingerprint of resonance — quote the measured pm values to convert a theory answer into an evidence answer."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- Resonance energy = E(best canonical) − E(hybrid)\n- Bond order (O₃ hybrid) = 1.5; (CO₃²⁻) = 1⅓; (benzene C–C) = 1.5\n- FC = V − (N + ½B) — used to rank canonical forms"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — The Molecule That Is Two Structures and Neither → 2. Fundamental Concepts → 3. Scientific Definitions → 4. Detailed Explanation"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Benzene's ≈150 kJ mol⁻¹ resonance energy — measured as the hydrogenation shortfall; the reason benzene substitutes rather than adds. · Why does benzene undergo electrophilic substitution rather than addition? · Draw the three resonance forms of the nitrate ion and give each N–O bond order."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Draw both canonical forms with the ↔ arrow, then write one line of hybrid properties (bond order, length, charge spread). Structure–evidence–conclusion is the full-mark shape. · Fingerprint: \"equal bonds, intermediate length → resonance.\" Benzene numbers: 139 pm, 150 kJ mol⁻¹. Ozone: 128 pm, bond order 1.5. Carbonate: 129 pm, 1⅓."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Lewis dot structure of some common compounds of s and p block elements",
+      "Read the core definition: Bond order between 1 and 2 plus equal bond lengths is the experimental fingerprint of resonance — quote the measured pm values to convert a…",
+      "Study 1. Topic Introduction — The Molecule That Is Two Structures and Neither",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Scientific Definitions",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "B…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — The Molecule That Is Two Structures and Neither",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "4. Detailed Explanation"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "W…",
+        "Dr…",
+        "Exp…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "Exp…"
+      ],
+      "examFocus": [
+        "…",
+        "F…"
+      ]
+    },
+    "summary": "When one dot structure cannot tell the truth, chemistry draws several and averages them. **Resonance** lets π electrons and lone pairs — never atoms — take multiple positions: ozone's two forms give both O–O bonds bond order 1.5 (measured 128 pm), the carbonate's three forms equalise all C–O bonds at 129 pm with −⅔ charge on each oxygen, and benzene's two Kekulé forms build a six-membered π cloud with every C–C at 139 pm and a **resonance energy of ≈150 kJ mol⁻¹** — read straight off the hydrogenation shortfall. The hybrid, not any canonical form, is the real molecule: more stable than any single drawing, less eager to add across \"double bonds\", and identifiable in the lab by the fingerprint of equal, intermediate bond lengths. The double-headed arrow means \"simultaneously both\", never \"flipping between\"."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB-style (3m): What is resonance? Illustrate with the ozone molecule and state the experimental evidence.** — When a single Lewis structure fails to represent a molecule, two or more valid structures (canonical forms) differing only in electron positions are drawn; the real molecule is their **resonance hybrid**. **Ozone:** O=O–O⁻ ↔ ⁻O–O=O — the π bond and the negative charge swap ends. The hybrid assigns each O–O bond **bond order 1.5**. **Evidence:** both measured O–O bonds are equal at ≈128 pm, between the single-bond (148 pm) and double-bond (121 pm) values — impossible for either canonical form alone.",
+      "**NEB-style (3m): Explain the resonance in the carbonate ion and its consequences.** — CO₃²⁻ (24 valence electrons) has three equivalent canonical forms in which the C=O double bond occupies each of the three C–O positions in turn, with the two negative charges residing on the two singly bonded oxygens. The **resonance hybrid** delocalises the π bond and the −2 charge over all three oxygens: every C–O bond has **bond order 1⅓** and the measured length ≈129 pm — identical for all three. Consequences: the anion has no special \"double-bond\" oxygen, all three oxygens carry equal charge (−⅔ each), and its reactions show no positional preference.",
+      "**NEB-style (3m): Define resonance energy. How is benzene's resonance energy estimated from heats of hydrogenation?** — Resonance energy is the difference in stability between the real (hybrid) molecule and its most stable single canonical form. **Estimation:** hydrogenating one C=C in cyclohexene releases ≈120 kJ mol⁻¹; a hypothetical \"cyclohexatriene\" with three isolated double bonds would release ≈360 kJ mol⁻¹. Benzene actually releases only ≈208 kJ mol⁻¹. The shortfall, **≈150 kJ mol⁻¹**, is benzene's resonance energy — the extra stability of the delocalised π cloud, and the reason benzene prefers substitution over addition.",
+      "***Benzene's ≈150 kJ mol⁻¹ resonance energy*** — measured as the hydrogenation shortfall; the reason benzene substitutes rather than adds.",
+      "Explain: Resonance: single Lewis structure insufficient → two or more canonical forms (electrons move, atoms never) → real molecule is the more stable hybrid. Examples: O₃ (bond order 1.5, 128 pm), CO₃²⁻ (three forms, 1⅓), benzene (two Kekulé, 139 pm, resonance energy ≈150 kJ mol⁻¹), SO₂, NO₃⁻. Resonance energy = stability of hybrid over best single form. Best forms: most bonds, full octets, least FC, negative FC on EN atom."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Resonance\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Resonance — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Resonance: single Lewis structure insufficient → two or more canonical forms (electrons move, atoms never) → real molecule is the more stable hybrid. Examples: O₃ (bond order 1.5, 128 pm), CO₃²⁻ (three forms, 1⅓), benzen…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- Resonance energy = E(best canonical) − E(hybrid)\n- Bond order (O₃ hybrid) = 1.5; (CO₃²⁻) = 1⅓; (benzene C–C) = 1.5\n- FC = V − (N + ½B) — used to rank canonical forms",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Bond order between 1 and 2 plus equal bond lengths is the experimental fingerprint of resonance — quote the measured pm values to convert a theory answer into an evidence answer.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "↔ is not ⇌",
+          "resonance is not an equilibrium between interconverting structures — there is no flipping, only one hybrid."
+        ],
+        [
+          "Equal bond lengths are the proof, not a coincidence",
+          "whenever measured bonds sit between single and double values, think resonance — that is the experimental signature."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- Resonance energy = E(best canonical) − E(hybrid)\n- Bond order (O₃ hybrid) = 1.5; (CO₃²⁻) = 1⅓; (benzene C–C) = 1.5\n- FC = V − (N + ½B) — used to rank canonical forms",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Fingerprint: \"equal bonds, intermediate length → resonance.\" Benzene numbers: 139 pm, 150 kJ mol⁻¹. Ozone: 128 pm, bond order 1.5. Carbonate: 129 pm, 1⅓.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Resonance structures differ only in:",
+          "B",
+          "Same σ skeleton."
+        ],
+        [
+          "Q2",
+          "The resonance hybrid is:",
+          "B",
+          "More stable than any single form."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Resonance — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Resonance Chemical Bonding and Shapes of Molecules diagram",
+      "schematic": true,
+      "nodes": [
+        "Lewis dot structure of some common compounds of s and p block elements",
+        "Resonance",
+        "1. Topic Introduction — The Molecule That Is Two Structures and Neither",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Resonance — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Resonance labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Resonance: single Lewis structure insufficient → two or more canonical forms (electrons move, atoms never) → real molecule is the more stable hybrid. Examples: O₃ (bond order 1.5, 128 pm), CO₃²⁻ (three forms, 1⅓), benzene (two Kekulé, 139 pm, resonance energy ≈150 kJ mol⁻¹), SO₂, NO₃⁻. Resonance energy = stability of hybrid over best single form. Best forms: most bonds, full octets, least FC, negative FC on EN atom.",
+        "- Resonance energy = E(best canonical) − E(hybrid)\n- Bond order (O₃ hybrid) = 1.5; (CO₃²⁻) = 1⅓; (benzene C–C) = 1.5\n- FC = V − (N + ½B) — used to rank canonical forms"
+      ],
+      "source": "hd-enrichment"
+    }
+  ]
+}

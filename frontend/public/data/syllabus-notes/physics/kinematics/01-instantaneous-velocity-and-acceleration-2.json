@@ -1,0 +1,763 @@
+{
+  "title": "Instantaneous Velocity and Acceleration",
+  "unitSlug": "kinematics",
+  "topicSlug": "instantaneous-velocity-and-acceleration",
+  "topicTitle": "Instantaneous velocity and acceleration",
+  "relevance": 100,
+  "duplicateType": 2,
+  "tabGroup": "instantaneous-velocity-acceleration",
+  "notes": [
+    "## 1. Topic Introduction — From Average to Instantaneous\n\nA car's speedometer does not show its average speed over the whole trip; it shows the velocity **right now**. Defining velocity and acceleration at an instant — as limits of shrinking time intervals — is the conceptual heart of kinematics, and the gateway to calculus-based physics.",
+    "## 2. Fundamental Concepts (NEB 2024)\n\n| Quantity | Definition | Unit | Nature |\n|---|---|---|---|\n| **Position** ($\\vec r$) | Location relative to an origin, with direction | m | Vector |\n| **Displacement** ($\\Delta\\vec r$) | Change of position: final − initial | m | Vector |\n| **Average velocity** | $\\vec v_{av} = \\Delta\\vec r/\\Delta t$ over a finite interval | m/s | Vector |\n| **Instantaneous velocity** | $\\vec v = \\lim_{\\Delta t \\to 0}\\Delta\\vec r/\\Delta t = d\\vec r/dt$ — velocity at an instant | m/s | Vector |\n| **Average acceleration** | $\\vec a_{av} = \\Delta\\vec v/\\Delta t$ | m/s² | Vector |\n| **Instantaneous acceleration** | $\\vec a = \\lim_{\\Delta t\\to 0}\\Delta\\vec v/\\Delta t = d\\vec v/dt$ | m/s² | Vector |\n\n**Key distinctions:**\n- **Speed** (scalar) = path length/time; **velocity** (vector) = displacement/time. A body in circular motion at constant speed has continuously changing velocity.\n- A body can have zero velocity and non-zero acceleration **at an instant** (a ball at the top of its vertical flight: v = 0, a = g downward).\n- Negative acceleration means acceleration opposite to the chosen positive direction — not necessarily \"slowing\".",
+    "## 3. Graphical Meaning\n\n- On a **position–time graph**, instantaneous velocity is the **slope of the tangent** at that instant (average velocity is the slope of the chord).\n- On a **velocity–time graph**, instantaneous acceleration is the slope of the tangent; the **area under the v–t curve** gives displacement.\n\n**Worked numerical (NEB 2014, 3m):** A car accelerates uniformly from rest to 20 m/s in 10 s. Find its acceleration and the distance covered.\n*Given:* u = 0, v = 20 m/s, t = 10 s.\n*Formula:* $a = (v-u)/t$; $s = ut + \\frac{1}{2}at^2$.\n*Substitution:* $a = 20/10 = 2$ m/s²; $s = 0 + \\frac{1}{2}(2)(10^2) = 100$ m.\n*Answer:* **a = 2 m/s², s = 100 m.**",
+    "## 4. Conceptual Relationships\n\n- **To Topic 7:** relative velocity is velocity measured from a moving frame.\n- **To Topic 8:** the equations of motion are the integrals of constant acceleration — the graphical treatment makes this visible.\n- **To Vectors:** velocity and acceleration are vectors; components are handled by resolution.\n- **To Calculus (Maths):** $v = dr/dt$, $a = dv/dt$ — kinematics is applied differentiation.",
+    "## 5. Exam Orientation and Previous Year Questions (NEB)\n\n### 5.1 Verified PYQs from the solved-paper bank\n\n| Year | Unit | Topic | Question | Marks | Type |\n|---|---|---|---|---|---|\n| 2080/2024 | Kinematics | Definitions | Define position, velocity, and acceleration in kinematics. | 2 | Definition |\n| 2071/2014 | Kinematics | Uniform acceleration | A car accelerates uniformly from rest to 20 m s⁻¹ in 10 s. Find its acceleration and the distance covered. | 3 | Numerical |\n\n### 5.2 Model answers\n\n**Q1 (2m, 2024):** **Position** is the location of a body relative to a chosen origin, expressed with direction (a vector, in metres). **Velocity** is the rate of change of position — $v = \\lim_{\\Delta t\\to 0}\\Delta r/\\Delta t = dr/dt$ (m/s). **Acceleration** is the rate of change of velocity — $a = dv/dt$ (m/s²). All three are vector quantities.\n\n**Q2 (3m, 2014):** see worked numerical in §3 — a = 2 m/s², s = 100 m.\n\n### 5.3 Common examination mistakes\n\n1. Confusing speed with velocity — speed has no direction.\n2. Saying a body at the top of vertical flight has zero acceleration — v = 0 but a = g.\n3. Using average velocity when the question asks for instantaneous velocity (tangent slope).\n4. Forgetting that acceleration is a vector — direction must be stated or implied by sign.\n5. Treating \"negative acceleration\" as always deceleration.",
+    "```svg Slope of the tangent is the instantaneous velocity\n<svg viewBox=\"0 0 640 260\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><path d=\"M90 200 C 220 190, 340 150, 540 60\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><line x1=\"300\" y1=\"160\" x2=\"440\" y2=\"80\" stroke=\"#991b1b\" stroke-width=\"2\"/><circle cx=\"370\" cy=\"122\" r=\"5\" fill=\"#111827\"/><text x=\"470\" y=\"70\" fill=\"#991b1b\">tangent</text><text x=\"90\" y=\"45\" fill=\"#111827\">x</text><text x=\"590\" y=\"230\" fill=\"#111827\">t</text><text x=\"320\" y=\"250\" fill=\"#6b7280\" font-size=\"12\">v = dx/dt: slope at the point, not the chord</text></g></svg>\n```",
+    "## Motion",
+    "Kinematics describes motion without its causes. Distance is path length, displacement is straight-line change of position. Average speed = distance/time, average velocity = displacement/time, acceleration = change of velocity/time. For uniform acceleration: v = u + at, s = ut + ½at², v² = u² + 2as (and s = (u+v)t/2). Graphs: the slope of an x-t graph is velocity, of a v-t graph is acceleration, and the area under v-t is displacement. A body falling freely under gravity and a projectile (constant horizontal velocity, accelerated vertical motion) both follow these equations.",
+    "## Diagrams",
+    "### Diagram: Projectile motion (Wikimedia Commons)\n\n![Projectile motion (Wikimedia Commons)](https://commons.wikimedia.org/wiki/Special:FilePath/Projectile_motion.svg)",
+    "### Diagram: Instantaneous velocity and acceleration - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Instantaneous velocity and acceleration - figure 3 axes sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">independent quantity</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">dependent quantity</text>\n  <polyline points=\"80,220 180,190 280,120 380,90 460,60\" fill=\"none\" stroke=\"#2b6cb0\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">typical relation</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Instantaneous velocity and acceleration - figure 3</text>\n</svg>\n```",
+    "### Diagram: Instantaneous velocity and acceleration - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Instantaneous velocity and acceleration - figure 4 cause and effect\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">law</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">equation</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">result</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Instantaneous velocity and acceleration - figure 4</text>\n</svg>\n```",
+    "### Diagram: Instantaneous velocity and acceleration - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Instantaneous velocity and acceleration - figure 5 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">quantity</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">symbol</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">SI unit</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">force</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">F</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">newton</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">E</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">joule</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">power</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">P</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">watt</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Instantaneous velocity and acceleration - figure 5</text>\n</svg>\n```"
+  ],
+  "confusion": [
+    "**Speed vs velocity:** speed is the scalar path-length rate; velocity is the vector displacement rate — equal only in straight-line motion without reversal.",
+    "**Zero velocity vs zero acceleration:** at the top of a vertical throw v = 0 but a = g downward; in uniform velocity motion a = 0."
+  ],
+  "practice": [
+    "Can a body have constant speed and non-zero acceleration?"
+  ],
+  "universalFacts": [
+    "A body can move with increasing speed and decreasing acceleration — acceleration measures how fast velocity changes, not how large velocity is."
+  ],
+  "animation3D": "kinematics",
+  "motionGraphics": "kinematics",
+  "examples": [
+    "***Car from rest to 20 m/s in 10 s*** — a = 2 m/s², s = 100 m (NEB 2014)."
+  ],
+  "practiceQuestions": [
+    "**Numerical (3m): A car moving at 10 m/s accelerates uniformly at 2 m/s² for 4 s. Find the final velocity and distance travelled.** — v = u + at = 10 + 2×4 = 18 m/s; s = ut + ½at² = 10×4 + ½×2×16 = 40 + 16 = 56 m (NEB 2023)."
+  ],
+  "formulas": [
+    "- v = dr/dt; a = dv/dt\n- Average: v_av = Δr/Δt; a_av = Δv/Δt\n- Uniform a: v = u + at; s = ut + ½at²"
+  ],
+  "keyPoints": [
+    "Instantaneous velocity v = dr/dt (slope of x–t tangent); instantaneous acceleration a = dv/dt (slope of v–t tangent).",
+    "Area under v–t graph = displacement.",
+    "Uniform acceleration numericals: a = (v−u)/t; s = ut + ½at²."
+  ],
+  "summary": "Kinematics begins with three vectors: **position** (location from an origin), **velocity** (rate of change of position, $v = dr/dt$) and **acceleration** (rate of change of velocity, $a = dv/dt$). Average values span a finite interval; instantaneous values are their limits as the interval shrinks — the tangent slope on a position–time graph gives instantaneous velocity, the tangent slope on a velocity–time graph gives acceleration, and the area under v–t gives displacement. Speed is velocity without direction; a body can hold zero velocity with full acceleration (top of a vertical throw). Uniform-acceleration numericals flow from $a = (v-u)/t$ and $s = ut + \\frac{1}{2}at^2$ — the NEB 2014 car reaching 20 m/s in 10 s gains a = 2 m/s² and s = 100 m.",
+  "specialNotes": [
+    "Always draw the x–t or v–t sketch in kinematics answers — it organises the physics."
+  ],
+  "importantStatements": [
+    "\"The speedometer reads instantaneous speed; the odometer averages.\""
+  ],
+  "importantNotes": [
+    "Verified PYQs: define position/velocity/acceleration (2024, 2m); uniform-acceleration numerical (2014, 3m)."
+  ],
+  "examShortTricks": [
+    "\"Slope of x–t gives v; slope of v–t gives a; area under v–t gives s.\""
+  ],
+  "examNotes": [
+    "Most-tested: definitions (2024) and two-equation numericals (2014, 2023). Graph-reading questions use slopes and areas."
+  ],
+  "mcs": [
+    {
+      "question": "The instantaneous velocity of a particle is given by:",
+      "options": [
+        "Δx/Δt over a long interval",
+        "dx/dt",
+        "x/t",
+        "Δv/Δt"
+      ],
+      "answer": "B"
+    },
+    {
+      "question": "If x(t) = 5t² m, the instantaneous velocity at t = 3 s is:",
+      "options": [
+        "15 m/s",
+        "30 m/s",
+        "45 m/s",
+        "5 m/s"
+      ],
+      "answer": "B"
+    },
+    {
+      "question": "At the highest point of a ball thrown vertically upward:",
+      "options": [
+        "v = 0 and a = 0",
+        "v = 0 and a = g downward",
+        "v ≠ 0 and a = 0",
+        "v and a are both upward"
+      ],
+      "answer": "B"
+    },
+    {
+      "question": "The displacement of a particle between two times equals:",
+      "options": [
+        "The slope of the v–t graph",
+        "The area under the v–t graph",
+        "The area under the x–t graph",
+        "The slope of the a–t graph"
+      ],
+      "answer": "B"
+    },
+    {
+      "question": "A particle is slowing down when:",
+      "options": [
+        "a is negative",
+        "v is negative",
+        "v and a have opposite signs",
+        "v and a have the same sign"
+      ],
+      "answer": "C"
+    }
+  ],
+  "importantConcepts": [
+    "**The limit is the idea:** instantaneous values are average values over an interval shrunk to zero — the derivative before calculus names it."
+  ],
+  "importantTasks": [
+    "Solve one average-speed vs average-velocity comparison problem."
+  ],
+  "specificConditions": [
+    "**Limit Definition Universality:** Instantaneous velocity $v = dx/dt$ and acceleration $a = dv/dt$ are defined as limits ($\\Delta t \\to 0$). They apply to *any* motion — uniform or non-uniform, constant or variable acceleration. The SUVAT equations ($v = u + at$, etc.) are special cases valid *only* for constant $a$.",
+    "**Graph Duality — Slopes vs Areas:** On $x$-$t$ graph: slope of tangent = $v$. On $v$-$t$ graph: slope of tangent = $a$; area under curve = displacement. On $a$-$t$ graph: area under curve = change in velocity. Mixing up slope/area is the most common graph error.",
+    "**Sign Logic for Speeding/Slowing:** Speeding up $\\Leftrightarrow$ $v$ and $a$ have *same* sign. Slowing down $\\Leftrightarrow$ $v$ and $a$ have *opposite* signs. This is true regardless of coordinate choice. At a turning point ($v=0$), $a \neq 0$ (e.g., ball at top of flight: $v=0$, $a=g$)."
+  ],
+  "source": "skeleton-v2",
+  "mindmap": {
+    "centralConcept": "Instantaneous velocity and acceleration",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Kinematics begins with three vectors: **position** (location from an origin), **velocity** (rate of change of position, $v = dr/dt$) and **acceleration** (rate of change of velocity, $a = dv/dt$). Average values span a finite interval; instantaneous values are their limits as the interval shrinks — the tangent slope on a position–time graph gives instantaneous velocity, the tangent slope on a velocity–time graph gives acceleration, and the area under v–t gives displacement. Speed is velocity without direction; a body can hold zero velocity with full acceleration (top of a vertical throw). Uniform-acceleration numericals flow from $a = (v-u)/t$ and $s = ut + \\frac{1}{2}at^2$ — the NEB 2014 car reaching 20 m/s in 10 s gains a = 2 m/s² and s = 100 m.",
+          "**The limit is the idea:** instantaneous values are average values over an interval shrunk to zero — the derivative before calculus names it.",
+          "Instantaneous velocity v = dr/dt (slope of x–t tangent); instantaneous acceleration a = dv/dt (slope of v–t tangent).",
+          "Area under v–t graph = displacement."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — From Average to Instantaneous",
+          "2. Fundamental Concepts (NEB 2024)",
+          "3. Graphical Meaning",
+          "4. Conceptual Relationships",
+          "\"The speedometer reads instantaneous speed; the odometer averages.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- v = dr/dt; a = dv/dt\n- Average: v_av = Δr/Δt; a_av = Δv/Δt\n- Uniform a: v = u + at; s = ut + ½at²",
+          "**Limit Definition Universality:** Instantaneous velocity $v = dx/dt$ and acceleration $a = dv/dt$ are defined as limits ($\\Delta t \\to 0$). They apply to *any* motion — uniform or non-uniform, constant or variable acceleration. The SUVAT equations ($v = u + at$, etc.) are special cases valid *only* for constant $a$.",
+          "**Graph Duality — Slopes vs Areas:** On $x$-$t$ graph: slope of tangent = $v$. On $v$-$t$ graph: slope of tangent = $a$; area under curve = displacement. On $a$-$t$ graph: area under curve = change in velocity. Mixing up slope/area is the most common graph error.",
+          "**Sign Logic for Speeding/Slowing:** Speeding up $\\Leftrightarrow$ $v$ and $a$ have *same* sign. Slowing down $\\Leftrightarrow$ $v$ and $a$ have *opposite* signs. This is true regardless of coordinate choice. At a turning point ($v=0$), $a \neq 0$ (e.g., ball at top of flight: $v=0$, $a=g$)."
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***Car from rest to 20 m/s in 10 s*** — a = 2 m/s², s = 100 m (NEB 2014)."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**Speed vs velocity:** speed is the scalar path-length rate; velocity is the vector displacement rate — equal only in straight-line motion without reversal.",
+          "**Zero velocity vs zero acceleration:** at the top of a vertical throw v = 0 but a = g downward; in uniform velocity motion a = 0."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"Slope of x–t gives v; slope of v–t gives a; area under v–t gives s.\"",
+          "Most-tested: definitions (2024) and two-equation numericals (2014, 2023). Graph-reading questions use slopes and areas."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**Numerical (3m): A car moving at 10 m/s accelerates uniformly at 2 m/s² for 4 s. Find the final velocity and distance travelled.** — v = u + at = 10 + 2×4 = 18 m/s; s = ut + ½at² = 10×4 + ½×2×16 = 40 + 16 = 56 m (NEB 2023)."
+        ]
+      }
+    ]
+  },
+  "enrichedContent": {
+    "notes": [
+      "## 1. Topic Introduction — From Average to Instantaneous\n\nA car's speedometer does not show its average speed over the whole trip; it shows the velocity **right now**. Defining velocity and acceleration at an instant — as limits of shrinking time intervals — is the conceptual heart of kinematics, and the gateway to calculus-based physics.",
+      "## 2. Fundamental Concepts (NEB 2024)\n\n| Quantity | Definition | Unit | Nature |\n|---|---|---|---|\n| **Position** ($\\vec r$) | Location relative to an origin, with direction | m | Vector |\n| **Displacement** ($\\Delta\\vec r$) | Change of position: final − initial | m | Vector |\n| **Average velocity** | $\\vec v_{av} = \\Delta\\vec r/\\Delta t$ over a finite interval | m/s | Vector |\n| **Instantaneous velocity** | $\\vec v = \\lim_{\\Delta t \\to 0}\\Delta\\vec r/\\Delta t = d\\vec r/dt$ — velocity at an instant | m/s | Vector |\n| **Average acceleration** | $\\vec a_{av} = \\Delta\\vec v/\\Delta t$ | m/s² | Vector |\n| **Instantaneous acceleration** | $\\vec a = \\lim_{\\Delta t\\to 0}\\Delta\\vec v/\\Delta t = d\\vec v/dt$ | m/s² | Vector |\n\n**Key distinctions:**\n- **Speed** (scalar) = path length/time; **velocity** (vector) = displacement/time. A body in circular motion at constant speed has continuously changing velocity.\n- A body can have zero velocity and non-zero acceleration **at an instant** (a ball at the top of its vertical flight: v = 0, a = g downward).\n- Negative acceleration means acceleration opposite to the chosen positive direction — not necessarily \"slowing\".",
+      "## 3. Graphical Meaning\n\n- On a **position–time graph**, instantaneous velocity is the **slope of the tangent** at that instant (average velocity is the slope of the chord).\n- On a **velocity–time graph**, instantaneous acceleration is the slope of the tangent; the **area under the v–t curve** gives displacement.\n\n**Worked numerical (NEB 2014, 3m):** A car accelerates uniformly from rest to 20 m/s in 10 s. Find its acceleration and the distance covered.\n*Given:* u = 0, v = 20 m/s, t = 10 s.\n*Formula:* $a = (v-u)/t$; $s = ut + \\frac{1}{2}at^2$.\n*Substitution:* $a = 20/10 = 2$ m/s²; $s = 0 + \\frac{1}{2}(2)(10^2) = 100$ m.\n*Answer:* **a = 2 m/s², s = 100 m.**",
+      "## 4. Conceptual Relationships\n\n- **To Topic 7:** relative velocity is velocity measured from a moving frame.\n- **To Topic 8:** the equations of motion are the integrals of constant acceleration — the graphical treatment makes this visible.\n- **To Vectors:** velocity and acceleration are vectors; components are handled by resolution.\n- **To Calculus (Maths):** $v = dr/dt$, $a = dv/dt$ — kinematics is applied differentiation.",
+      "## 5. Exam Orientation and Previous Year Questions (NEB)\n\n### 5.1 Verified PYQs from the solved-paper bank\n\n| Year | Unit | Topic | Question | Marks | Type |\n|---|---|---|---|---|---|\n| 2080/2024 | Kinematics | Definitions | Define position, velocity, and acceleration in kinematics. | 2 | Definition |\n| 2071/2014 | Kinematics | Uniform acceleration | A car accelerates uniformly from rest to 20 m s⁻¹ in 10 s. Find its acceleration and the distance covered. | 3 | Numerical |\n\n### 5.2 Model answers\n\n**Q1 (2m, 2024):** **Position** is the location of a body relative to a chosen origin, expressed with direction (a vector, in metres). **Velocity** is the rate of change of position — $v = \\lim_{\\Delta t\\to 0}\\Delta r/\\Delta t = dr/dt$ (m/s). **Acceleration** is the rate of change of velocity — $a = dv/dt$ (m/s²). All three are vector quantities.\n\n**Q2 (3m, 2014):** see worked numerical in §3 — a = 2 m/s², s = 100 m.\n\n### 5.3 Common examination mistakes\n\n1. Confusing speed with velocity — speed has no direction.\n2. Saying a body at the top of vertical flight has zero acceleration — v = 0 but a = g.\n3. Using average velocity when the question asks for instantaneous velocity (tangent slope).\n4. Forgetting that acceleration is a vector — direction must be stated or implied by sign.\n5. Treating \"negative acceleration\" as always deceleration.",
+      "```svg Slope of the tangent is the instantaneous velocity\n<svg viewBox=\"0 0 640 260\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><path d=\"M90 200 C 220 190, 340 150, 540 60\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><line x1=\"300\" y1=\"160\" x2=\"440\" y2=\"80\" stroke=\"#991b1b\" stroke-width=\"2\"/><circle cx=\"370\" cy=\"122\" r=\"5\" fill=\"#111827\"/><text x=\"470\" y=\"70\" fill=\"#991b1b\">tangent</text><text x=\"90\" y=\"45\" fill=\"#111827\">x</text><text x=\"590\" y=\"230\" fill=\"#111827\">t</text><text x=\"320\" y=\"250\" fill=\"#6b7280\" font-size=\"12\">v = dx/dt: slope at the point, not the chord</text></g></svg>\n```"
+    ],
+    "confusion": [
+      "**Speed vs velocity:** speed is the scalar path-length rate; velocity is the vector displacement rate — equal only in straight-line motion without reversal.",
+      "**Zero velocity vs zero acceleration:** at the top of a vertical throw v = 0 but a = g downward; in uniform velocity motion a = 0."
+    ],
+    "keyPoints": [
+      "Instantaneous velocity v = dr/dt (slope of x–t tangent); instantaneous acceleration a = dv/dt (slope of v–t tangent).",
+      "Area under v–t graph = displacement.",
+      "Uniform acceleration numericals: a = (v−u)/t; s = ut + ½at²."
+    ],
+    "importantConcepts": [
+      "**The limit is the idea:** instantaneous values are average values over an interval shrunk to zero — the derivative before calculus names it."
+    ],
+    "examples": [
+      "***Car from rest to 20 m/s in 10 s*** — a = 2 m/s², s = 100 m (NEB 2014)."
+    ],
+    "universalFacts": [
+      "A body can move with increasing speed and decreasing acceleration — acceleration measures how fast velocity changes, not how large velocity is."
+    ],
+    "importantStatements": [
+      "\"The speedometer reads instantaneous speed; the odometer averages.\""
+    ],
+    "importantNotes": [
+      "Verified PYQs: define position/velocity/acceleration (2024, 2m); uniform-acceleration numerical (2014, 3m)."
+    ],
+    "examShortTricks": [
+      "\"Slope of x–t gives v; slope of v–t gives a; area under v–t gives s.\""
+    ],
+    "examNotes": [
+      "Most-tested: definitions (2024) and two-equation numericals (2014, 2023). Graph-reading questions use slopes and areas."
+    ],
+    "formulas": [
+      "- v = dr/dt; a = dv/dt\n- Average: v_av = Δr/Δt; a_av = Δv/Δt\n- Uniform a: v = u + at; s = ut + ½at²"
+    ],
+    "practice": [
+      "Can a body have constant speed and non-zero acceleration?"
+    ],
+    "practiceQuestions": [
+      "**Numerical (3m): A car moving at 10 m/s accelerates uniformly at 2 m/s² for 4 s. Find the final velocity and distance travelled.** — v = u + at = 10 + 2×4 = 18 m/s; s = ut + ½at² = 10×4 + ½×2×16 = 40 + 16 = 56 m (NEB 2023)."
+    ]
+  },
+  "mcqs": [
+    {
+      "question": "Instantaneous velocity is:",
+      "options": [
+        "Total distance/total time",
+        "The limit of Δr/Δt as Δt → 0",
+        "Always equal to speed",
+        "The area under the x–t graph"
+      ],
+      "answer": "B",
+      "explanation": "It is the derivative dr/dt — the tangent slope of the position–time graph."
+    },
+    {
+      "question": "At the highest point of a ball thrown vertically upward:",
+      "options": [
+        "v = 0, a = 0",
+        "v = 0, a = g downward",
+        "v = g, a = 0",
+        "v maximum, a = g"
+      ],
+      "answer": "B",
+      "explanation": "Velocity vanishes at the top but gravity keeps acting — a = 9.8 m/s² downward."
+    },
+    {
+      "question": "The area under a velocity–time graph gives:",
+      "options": [
+        "Acceleration",
+        "Displacement",
+        "Jerk",
+        "Force"
+      ],
+      "answer": "B",
+      "explanation": "∫v dt = displacement."
+    },
+    {
+      "question": "A car goes from rest to 20 m/s in 10 s. Its acceleration is:",
+      "options": [
+        "1 m/s²",
+        "2 m/s²",
+        "5 m/s²",
+        "20 m/s²"
+      ],
+      "answer": "B",
+      "explanation": "a = (20 − 0)/10 = 2 m/s² (NEB 2014)."
+    },
+    {
+      "question": "Which pair are both vectors?",
+      "options": [
+        "Speed and distance",
+        "Velocity and acceleration",
+        "Distance and displacement",
+        "Speed and acceleration"
+      ],
+      "answer": "B",
+      "explanation": "Velocity and acceleration both carry direction; speed and distance are scalars."
+    },
+    {
+      "question": "A body with negative acceleration:",
+      "options": [
+        "Always moves backward",
+        "Has acceleration opposite to the chosen positive direction",
+        "Must be slowing in every frame",
+        "Has zero velocity"
+      ],
+      "answer": "B",
+      "explanation": "The sign is relative to the axis choice — 'deceleration' depends on the direction of motion."
+    },
+    {
+      "question": "Average velocity over an interval equals the slope of:",
+      "options": [
+        "The tangent to the x–t graph",
+        "The chord of the x–t graph",
+        "The tangent to the v–t graph",
+        "The area under v–t"
+      ],
+      "answer": "B",
+      "explanation": "Average velocity is Δr/Δt — the chord slope; instantaneous is the tangent."
+    },
+    {
+      "question": "A body in uniform circular motion has:",
+      "options": [
+        "Constant velocity",
+        "Constant speed and changing velocity",
+        "Zero acceleration",
+        "Constant acceleration magnitude and direction"
+      ],
+      "answer": "B",
+      "explanation": "Speed is constant but direction changes continuously — velocity changes, so acceleration exists."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Distinguish distance/displacement and speed/velocity.",
+      "steps": [
+        "Distance — path length, scalar; displacement — change in position, vector",
+        "Speed — distance/time; velocity — displacement/time",
+        "Example: round trip — distance 2πr, displacement 0"
+      ],
+      "answer": "Direction separates the vector pair from the scalar pair."
+    },
+    {
+      "id": "2",
+      "question": "Define instantaneous velocity and acceleration.",
+      "steps": [
+        "Instantaneous velocity — limit of Δx/Δt as Δt→0 (slope of x–t graph)",
+        "Acceleration — rate of change of velocity (slope of v–t graph)",
+        "Graph reading: slopes and areas"
+      ],
+      "answer": "Graph slopes give instantaneous rates; areas under v–t give displacement."
+    }
+  ],
+  "numericals": [
+    "Problem: A car travels 60 km east in 1 h, then 40 km west in 0.5 h. Find average speed and average velocity."
+  ],
+  "diagrams": [
+    {
+      "caption": "Displacement-time graph",
+      "imageUrl": null,
+      "searchQuery": "displacement time graph uniform non-uniform motion"
+    },
+    {
+      "caption": "Velocity-time graph",
+      "imageUrl": null,
+      "searchQuery": "velocity time graph uniform acceleration diagram"
+    },
+    {
+      "caption": "Projectile motion parabola",
+      "imageUrl": null,
+      "searchQuery": "projectile motion parabolic path components diagram"
+    },
+    {
+      "caption": "Relative velocity of two objects",
+      "imageUrl": null,
+      "searchQuery": "relative velocity two objects moving diagram"
+    },
+    {
+      "caption": "Uniform circular motion",
+      "imageUrl": null,
+      "searchQuery": "uniform circular motion centripetal acceleration diagram"
+    },
+    {
+      "caption": "Free body diagram — free fall",
+      "imageUrl": null,
+      "searchQuery": "free fall diagram gravitational acceleration g"
+    },
+    {
+      "caption": "Vector addition — parallelogram law",
+      "imageUrl": null,
+      "searchQuery": "vector addition parallelogram law triangle law diagram"
+    },
+    {
+      "caption": "Equations of motion derivation",
+      "imageUrl": null,
+      "searchQuery": "equations of motion v u at s ut diagram"
+    },
+    {
+      "caption": "Frame of reference — inertial",
+      "imageUrl": null,
+      "searchQuery": "inertial non-inertial frame of reference diagram"
+    },
+    {
+      "caption": "Components of a vector",
+      "imageUrl": null,
+      "searchQuery": "vector components horizontal vertical resolution diagram"
+    },
+    {
+      "caption": "Range and maximum height of projectile",
+      "imageUrl": null,
+      "searchQuery": "projectile range maximum height angle 45 diagram"
+    },
+    {
+      "title": "Instantaneous velocity and acceleration — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Instantaneous velocity and acceleration Kinematics diagram",
+      "schematic": true,
+      "nodes": [
+        "Kinematics",
+        "Instantaneous velocity and acceleration",
+        "1. Topic Introduction — From Average to Instantaneous",
+        "2. Fundamental Concepts (NEB 2024)",
+        "3. Graphical Meaning",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Instantaneous velocity and acceleration — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Instantaneous velocity and acceleration labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Instantaneous velocity v = dr/dt (slope of x–t tangent); instantaneous acceleration a = dv/dt (slope of v–t tangent).",
+        "Area under v–t graph = displacement.",
+        "Uniform acceleration numericals: a = (v−u)/t; s = ut + ½at².",
+        "- v = dr/dt; a = dv/dt\n- Average: v_av = Δr/Δt; a_av = Δv/Δt\n- Uniform a: v = u + at; s = ut + ½at²"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "kinematics",
+    "syllabusIndex": 44,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [
+      "Relative velocity",
+      "Equation of motion (graphical treatment)",
+      "Motion of a freely falling body"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Kinematics",
+    "nebPriorityScore": 67,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 44,
+    "nebQuestionNumbers": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group A MCQ (1 mark) / Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Kinematics), \"Instantaneous velocity and acceleration\" is a quantitative concept topic. It is an entry concept of this unit. It prepares the learner for: Relative velocity; Equation of motion (graphical treatment). NEB asks it through Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "The limit is the idea: instantaneous values are average values over an interval shrunk to zero — the derivative before calculus names it.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: Kinematics."
+      },
+      {
+        "stage": "Core concept",
+        "content": "The limit is the idea: instantaneous values are average values over an interval shrunk to zero — the derivative before calculus names it."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Instantaneous velocity v = dr/dt (slope of x–t tangent); instantaneous acceleration a = dv/dt (slope of v–t tangent). · Area under v–t graph = displacement. · Uniform acceleration numericals: a = (v−u)/t; s = ut + ½at². · The limit is the idea: instantaneous values are average values over an interval shrunk to zero — the derivative before calculus names it."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- v = dr/dt; a = dv/dt\n- Average: v_av = Δr/Δt; a_av = Δv/Δt\n- Uniform a: v = u + at; s = ut + ½at² · Limit Definition Universality: Instantaneous velocity $v = dx/dt$ and acceleration $a = dv/dt$ are defined as limits ($\\Delta t \\to 0$). They apply to any motion — uniform or non-uniform, constant or variable acceleration. The SUVAT equations ($v = u + at$, etc.) are special cases valid only for constant $a$. · Graph Duality — Slopes vs Areas: On $x$-$t$ graph: slope of tangent = $v$. On $v$-$t$ graph: slope of tangent = $a$; area under curve = displacement. On $a$-$t$ graph: area under curve = change in velocity. Mixing up slope/area is the most common graph error. · Sign Logic for Speeding/Slowing: Speeding up $\\Leftrightarrow$ $v$ and $a$ have same sign. Slowing down $\\Leftrightarrow$ $v$ and $a$ have opposite signs. This is true regardless of coordinate choice. At a turning point ($v=0$), $a \neq 0$ (e.g., ball at top of flight: $v=0$, $a=g$)."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — From Average to Instantaneous → 2. Fundamental Concepts (NEB 2024) → 3. Graphical Meaning → 4. Conceptual Relationships"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Limit Definition Universality: Instantaneous velocity $v = dx/dt$ and acceleration $a = dv/dt$ are defined as limits ($\\Delta t \\to 0$). They apply to any motion — uniform or non-uniform, constant or variable acceleration. The SUVAT equations ($v = u + at$, etc.) are special cases valid only for constant $a$. · Graph Duality — Slopes vs Areas: On $x$-$t$ graph: slope of tangent = $v$. On $v$-$t$ graph: slope of tangent = $a$; area under curve = displacement. On $a$-$t$ graph: area under curve = change in velocity. Mixing up slope/area is the most common graph error. · Sign Logic for Speeding/Slowing: Speeding up $\\Leftrightarrow$ $v$ and $a$ have same sign. Slowing down $\\Leftrightarrow$ $v$ and $a$ have opposite signs. This is true regardless of coordinate choice. At a turning point ($v=0$), $a \neq 0$ (e.g., ball at top of flight: $v=0$, $a=g$)."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Car from rest to 20 m/s in 10 s — a = 2 m/s², s = 100 m (NEB 2014). · Can a body have constant speed and non-zero acceleration?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "Most-tested: definitions (2024) and two-equation numericals (2014, 2023). Graph-reading questions use slopes and areas. · \"Slope of x–t gives v; slope of v–t gives a; area under v–t gives s.\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Kinematics",
+      "Read the core definition: The limit is the idea: instantaneous values are average values over an interval shrunk to zero — the derivative before calculus names it.",
+      "Study 1. Topic Introduction — From Average to Instantaneous",
+      "Study 2. Fundamental Concepts (NEB 2024)",
+      "Study 3. Graphical Meaning",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — From Average to Instantaneous",
+        "2. Fundamental Concepts (NEB 2024)",
+        "3. Graphical Meaning",
+        "4. Conceptual Relationships"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "*…",
+        "**…",
+        "**S…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "*…",
+        "**…"
+      ],
+      "applications": [
+        "…",
+        "C…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "D…",
+        "De…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "Kinematics begins with three vectors: **position** (location from an origin), **velocity** (rate of change of position, $v = dr/dt$) and **acceleration** (rate of change of velocity, $a = dv/dt$). Average values span a finite interval; instantaneous values are their limits as the interval shrinks — the tangent slope on a position–time graph gives instantaneous velocity, the tangent slope on a velocity–time graph gives acceleration, and the area under v–t gives displacement. Speed is velocity without direction; a body can hold zero velocity with full acceleration (top of a vertical throw). Uniform-acceleration numericals flow from $a = (v-u)/t$ and $s = ut + \\frac{1}{2}at^2$ — the NEB 2014 car reaching 20 m/s in 10 s gains a = 2 m/s² and s = 100 m."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**Numerical (3m): A car moving at 10 m/s accelerates uniformly at 2 m/s² for 4 s. Find the final velocity and distance travelled.** — v = u + at = 10 + 2×4 = 18 m/s; s = ut + ½at² = 10×4 + ½×2×16 = 40 + 16 = 56 m (NEB 2023).",
+      "***Car from rest to 20 m/s in 10 s*** — a = 2 m/s², s = 100 m (NEB 2014).",
+      "Explain: Instantaneous velocity v = dr/dt (slope of x–t tangent); instantaneous acceleration a = dv/dt (slope of v–t tangent).",
+      "Explain: Area under v–t graph = displacement.",
+      "Explain: Uniform acceleration numericals: a = (v−u)/t; s = ut + ½at²."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Instantaneous velocity and acceleration\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Instantaneous velocity and acceleration — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Instantaneous velocity v = dr/dt (slope of x–t tangent); instantaneous acceleration a = dv/dt (slope of v–t tangent).",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Area under v–t graph = displacement.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "Uniform acceleration numericals: a = (v−u)/t; s = ut + ½at².",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- v = dr/dt; a = dv/dt\n- Average: v_av = Δr/Δt; a_av = Δv/Δt\n- Uniform a: v = u + at; s = ut + ½at²",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "The limit is the idea: instantaneous values are average values over an interval shrunk to zero — the derivative before calculus names it.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Speed vs velocity",
+          "speed is the scalar path-length rate; velocity is the vector displacement rate — equal only in straight-line motion without reversal."
+        ],
+        [
+          "Zero velocity vs zero acceleration",
+          "at the top of a vertical throw v = 0 but a = g downward; in uniform velocity motion a = 0."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- v = dr/dt; a = dv/dt\n- Average: v_av = Δr/Δt; a_av = Δv/Δt\n- Uniform a: v = u + at; s = ut + ½at²",
+          "State symbols and conditions"
+        ],
+        [
+          "Condition / bound",
+          "Limit Definition Universality: Instantaneous velocity $v = dx/dt$ and acceleration $a = dv/dt$ are defined as limits ($\\Delta t \\to 0$). They apply to any motion — uniform or non-uniform, constant or variable acceleratio…",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Graph Duality — Slopes vs Areas: On $x$-$t$ graph: slope of tangent = $v$. On $v$-$t$ graph: slope of tangent = $a$; area under curve = displacement. On $a$-$t$ graph: area under curve = change in velocity. Mixing up slo…",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Sign Logic for Speeding/Slowing: Speeding up $\\Leftrightarrow$ $v$ and $a$ have same sign. Slowing down $\\Leftrightarrow$ $v$ and $a$ have opposite signs. This is true regardless of coordinate choice. At a turning point…",
+          "Check before applying"
+        ],
+        [
+          "Exam shortcut",
+          "\"Slope of x–t gives v; slope of v–t gives a; area under v–t gives s.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The instantaneous velocity of a particle is given by:",
+          "B"
+        ],
+        [
+          "Q2",
+          "If x(t) = 5t² m, the instantaneous velocity at t = 3 s is:",
+          "B"
+        ],
+        [
+          "Q3",
+          "At the highest point of a ball thrown vertically upward:",
+          "B"
+        ],
+        [
+          "Q4",
+          "The displacement of a particle between two times equals:",
+          "B"
+        ],
+        [
+          "Q5",
+          "A particle is slowing down when:",
+          "C"
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Instantaneous velocity and acceleration — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Instantaneous velocity and acceleration Kinematics diagram",
+      "schematic": true,
+      "nodes": [
+        "Kinematics",
+        "Instantaneous velocity and acceleration",
+        "1. Topic Introduction — From Average to Instantaneous",
+        "2. Fundamental Concepts (NEB 2024)",
+        "3. Graphical Meaning",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Instantaneous velocity and acceleration — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Instantaneous velocity and acceleration labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Instantaneous velocity v = dr/dt (slope of x–t tangent); instantaneous acceleration a = dv/dt (slope of v–t tangent).",
+        "Area under v–t graph = displacement.",
+        "Uniform acceleration numericals: a = (v−u)/t; s = ut + ½at².",
+        "- v = dr/dt; a = dv/dt\n- Average: v_av = Δr/Δt; a_av = Δv/Δt\n- Uniform a: v = u + at; s = ut + ½at²"
+      ],
+      "source": "hd-enrichment"
+    }
+  ]
+}

@@ -1,0 +1,613 @@
+{
+  "title": "Combination of Capacitors",
+  "unitSlug": "capacitor",
+  "topicSlug": "combination-of-capacitors",
+  "topicTitle": "Combination of capacitors",
+  "relevance": 100,
+  "notes": [
+    "**Series Combination Theory:** In a series arrangement, capacitors $C_1, C_2, \\dots, C_n$ are connected end-to-end such that an identical magnitude of charge $Q$ is deposited on each plate via electrostatic induction. The total applied voltage across the combination is the sum of individual potential drops: $V = V_1 + V_2 + \\dots + V_n$.",
+    "**Capacitor vs resistor combination rules**\n\n| Arrangement | Capacitors | Resistors |\n|---|---|---|\n| Series | $1/C_s = \\sum 1/C_i$ (shrinks) | $R_s = \\sum R_i$ (grows) |\n| Parallel | $C_p = \\sum C_i$ (grows) | $1/R_p = \\sum 1/R_i$ (shrinks) |\n| Same charge flows? | yes in series | yes in series |\n| Same voltage across? | yes in parallel | yes in parallel |",
+    "### Deep dive: series and parallel are exact opposites\n\nIn series, every plate chain carries the *same charge* Q while voltages divide, so $1/C_s = 1/C_1 + 1/C_2 + ...$ and the equivalent is smaller than the smallest capacitor — the pair behaves like a thinner effective gap. In parallel, all capacitors share the *same voltage* while charges add, so $C_p = C_1 + C_2 + ...$ and the equivalent is larger than the largest. A memory hook: capacitors combine exactly like resistors with the roles of series and parallel swapped. NEB's trick question — two identical capacitors in series store half the energy of one at the same voltage, because $U = \\frac{1}{2}CV^2$ and $C$ halved.",
+    "```svg Series vs parallel capacitors — charge vs voltage bookkeeping\n<svg viewBox=\"0 0 640 280\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"280\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><line x1=\"90\" y1=\"100\" x2=\"160\" y2=\"100\" stroke=\"#374151\" stroke-width=\"2\"/><line x1=\"160\" y1=\"80\" x2=\"160\" y2=\"120\" stroke=\"#1d4ed8\" stroke-width=\"3\"/><line x1=\"175\" y1=\"80\" x2=\"175\" y2=\"120\" stroke=\"#1d4ed8\" stroke-width=\"3\"/><line x1=\"175\" y1=\"100\" x2=\"245\" y2=\"100\" stroke=\"#374151\" stroke-width=\"2\"/><line x1=\"245\" y1=\"80\" x2=\"245\" y2=\"120\" stroke=\"#166534\" stroke-width=\"3\"/><line x1=\"260\" y1=\"80\" x2=\"260\" y2=\"120\" stroke=\"#166534\" stroke-width=\"3\"/><line x1=\"260\" y1=\"100\" x2=\"330\" y2=\"100\" stroke=\"#374151\" stroke-width=\"2\"/><text x=\"210\" y=\"145\" fill=\"#1d4ed8\">series: same Q, V divides</text><line x1=\"90\" y1=\"220\" x2=\"120\" y2=\"220\" stroke=\"#374151\" stroke-width=\"2\"/><line x1=\"120\" y1=\"200\" x2=\"120\" y2=\"240\" stroke=\"#a16207\" stroke-width=\"3\"/><line x1=\"135\" y1=\"200\" x2=\"135\" y2=\"240\" stroke=\"#a16207\" stroke-width=\"3\"/><line x1=\"120\" y1=\"220\" x2=\"300\" y2=\"220\" stroke=\"#374151\" stroke-width=\"2\"/><line x1=\"180\" y1=\"200\" x2=\"180\" y2=\"240\" stroke=\"#166534\" stroke-width=\"3\"/><line x1=\"195\" y1=\"200\" x2=\"195\" y2=\"240\" stroke=\"#166534\" stroke-width=\"3\"/><line x1=\"180\" y1=\"220\" x2=\"300\" y2=\"220\" stroke=\"#374151\" stroke-width=\"2\"/><line x1=\"300\" y1=\"220\" x2=\"300\" y2=\"190\" stroke=\"#374151\" stroke-width=\"2\"/><line x1=\"300\" y1=\"190\" x2=\"90\" y2=\"190\" stroke=\"#374151\" stroke-width=\"2\"/><line x1=\"90\" y1=\"190\" x2=\"90\" y2=\"220\" stroke=\"#374151\" stroke-width=\"2\"/><text x=\"210\" y=\"265\" fill=\"#a16207\">parallel: same V, Q adds</text></g></svg>\n```",
+    "**Equivalent Capacitance (Series):** Since $V_i = \\frac{Q}{C_i}$, substituting yields $V = Q(\\frac{1}{C_1} + \\frac{1}{C_2} + \\dots + \\frac{1}{C_n})$. For an equivalent capacitor $C_s$, $V = \\frac{Q}{C_s}$. Equating gives $\\frac{1}{C_s} = \\frac{1}{C_1} + \\frac{1}{C_2} + \\dots + \\frac{1}{C_n}$. For two capacitors: $C_s = \\frac{C_1 C_2}{C_1 + C_2}$. The equivalent capacitance is always strictly smaller than the smallest individual capacitor in series.",
+    "**Voltage Division in Series:** The potential drop across any capacitor in series is inversely proportional to its capacitance: $V_i \\propto \\frac{1}{C_i}$. For two capacitors: $V_1 = \\frac{C_2}{C_1 + C_2}V$ and $V_2 = \\frac{C_1}{C_1 + C_2}V$.",
+    "**Parallel Combination Theory:** In a parallel arrangement, the positive plates of all capacitors are connected to a common terminal and negative plates to another common terminal. Consequently, the potential difference across every capacitor is identical ($V$), while the total charge supplied by the source splits among them: $Q = Q_1 + Q_2 + \\dots + Q_n$.",
+    "**Equivalent Capacitance (Parallel):** Substituting $Q_i = C_i V$ gives $Q = (C_1 + C_2 + \\dots + C_n)V$. For an equivalent capacitor $C_p$, $Q = C_p V$. Hence, $C_p = C_1 + C_2 + \\dots + C_n$. The equivalent capacitance in parallel is always larger than the greatest individual capacitor in the network.",
+    "**Redistribution of Charge & Loss of Energy:** When two isolated capacitors carrying charges $Q_1 = C_1 V_1$ and $Q_2 = C_2 V_2$ are connected in parallel, charge flows until both reach a common potential $V_c = \\frac{\\text{Total charge}}{\\text{Total capacitance}} = \\frac{C_1 V_1 + C_2 V_2}{C_1 + C_2}$. During charge sharing, some electrostatic energy is irrevocably dissipated as heat and electromagnetic radiation through connecting wires: $\\Delta U = U_i - U_f = \\frac{1}{2}\\frac{C_1 C_2}{C_1 + C_2}(V_1 - V_2)^2 > 0$.",
+    "```svg Two identical capacitors in series — half the energy\n<svg viewBox=\"0 0 640 240\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"240\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><rect x=\"80\" y=\"70\" width=\"220\" height=\"100\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/><text x=\"190\" y=\"100\" fill=\"#1d4ed8\">one capacitor</text><text x=\"190\" y=\"125\" fill=\"#374151\" font-size=\"12\">U = &#189;CV&#178;</text><rect x=\"340\" y=\"70\" width=\"220\" height=\"100\" rx=\"10\" fill=\"#f0fdf4\" stroke=\"#166534\"/><text x=\"450\" y=\"100\" fill=\"#166534\">two in series</text><text x=\"450\" y=\"125\" fill=\"#374151\" font-size=\"12\">C/2 &#8594; U = &#188;CV&#178;</text><text x=\"450\" y=\"150\" fill=\"#6b7280\" font-size=\"12\">half the energy of one</text></g><text x=\"320\" y=\"215\" text-anchor=\"middle\" fill=\"#6b7280\" font-size=\"13\">same V, half the C, half the stored energy</text></svg>\n```",
+    "## Capacitors",
+    "Two conductors separated by a dielectric store charge: Q = CV, C = ε0A/d (parallel plates), energy U = ½CV² = Q²/2C. Series: 1/C = Σ1/Ci; parallel: C = ΣCi. A dielectric increases C by factor k. Capacitors block DC but pass AC - used in filters, tuning and timing circuits.",
+    "### Diagram: Combination of capacitors - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Combination of capacitors - figure 3 axes sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">independent quantity</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">dependent quantity</text>\n  <polyline points=\"80,220 180,190 280,120 380,90 460,60\" fill=\"none\" stroke=\"#2b6cb0\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">typical relation</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Combination of capacitors - figure 3</text>\n</svg>\n```",
+    "### Diagram: Combination of capacitors - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Combination of capacitors - figure 4 cause and effect\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">law</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">equation</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">result</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Combination of capacitors - figure 4</text>\n</svg>\n```",
+    "### Diagram: Combination of capacitors - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Combination of capacitors - figure 5 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">quantity</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">symbol</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">SI unit</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">force</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">F</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">newton</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">E</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">joule</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">power</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">P</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">watt</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Combination of capacitors - figure 5</text>\n</svg>\n```"
+  ],
+  "confusion": [
+    "Confusing series/parallel capacitor rules with resistor rules: Capacitors add directly in parallel ($C_p = \\sum C_i$) and reciprocally in series ($1/C_s = \\sum 1/C_i$), which is the exact mathematical inverse of resistors ($R_s = \\sum R_i$, $1/R_p = \\sum 1/R_i$).",
+    "Assuming energy is conserved during charge sharing: While total charge is strictly conserved ($sum Q_i = \\text{const}$), electrostatic potential energy is NOT conserved. $\\Delta U = \\frac{1}{2}\\frac{C_1 C_2}{C_1+C_2}(V_1-V_2)^2$ is always lost as Joule heat in connecting leads and radiation, regardless of wire resistance.",
+    "Incorrect polarity connection: If opposite-polarity terminals are joined (positive of $C_1$ to negative of $C_2$), initial net charge is $|C_1 V_1 - C_2 V_2|$, yielding $V_c = \\frac{|C_1 V_1 - C_2 V_2|}{C_1 + C_2}$ and greater energy loss: $\\Delta U = \\frac{1}{2}\\frac{C_1 C_2}{C_1 + C_2}(V_1 + V_2)^2$."
+  ],
+  "practice": [
+    "Three capacitors of $2\\,\\mu\\text{F}$, $3\\,\\mu\\text{F}$, and $6\\,\\mu\\text{F}$ are connected (a) in series, (b) in parallel across $100\\text{ V}$. Find $C_{eq}$ and charge in each case. Solution: (a) Series: $\\frac{1}{C_s} = \\frac{1}{2} + \\frac{1}{3} + \\frac{1}{6} = \\frac{3+2+1}{6} = 1 \\implies C_s = 1\\,\\mu\\text{F}$. Charge $Q = C_s V = 10^{-6} \\times 100 = 100\\,\\mu\\text{C}$ on each. (b) Parallel: $C_p = 2 + 3 + 6 = 11\\,\\mu\\text{F}$. Total charge $Q = 11 \\times 100 = 1100\\,\\mu\\text{C}$.",
+    "A $4\\,\\mu\\text{F}$ capacitor is charged to $200\\text{ V}$ and then connected in parallel with an uncharged $2\\,\\mu\\text{F}$ capacitor. Find common potential and energy lost. Solution: $V_c = \\frac{C_1 V_1 + C_2 (0)}{C_1 + C_2} = \\frac{4 \\times 200}{4 + 2} = \\frac{800}{6} = 133.33\\text{ V}$. Energy lost $\\Delta U = \\frac{1}{2}\\frac{C_1 C_2}{C_1 + C_2}(V_1 - 0)^2 = \\frac{1}{2}\\frac{4 \\times 2}{6} \\times 10^{-6} \\times (200)^2 = \\frac{4}{6} \\times 10^{-6} \\times 40000 = 0.0267\\text{ J} = 26.7\\text{ mJ}$."
+  ],
+  "universalFacts": [
+    "The energy loss formula $\\Delta U = \\frac{1}{2}\\frac{C_1 C_2}{C_1 + C_2}(V_1 - V_2)^2$ holds true even for ideal superconducting zero-resistance connecting wires, where the missing energy is radiated away as electromagnetic waves.",
+    "Connecting identical capacitors in series of $N$ units increases the breakdown voltage rating by factor $N$ while reducing overall capacitance to $C/N$."
+  ],
+  "animation3D": "capacitor",
+  "motionGraphics": "capacitor",
+  "examples": [
+    "High-voltage capacitor banks: Utility power sub-stations connect capacitors in series-parallel matrices to improve power factor and withstand tens of kilovolts without breakdown.",
+    "Bypass capacitor networks in ICs: A small 0.1 μF ceramic capacitor in parallel with a 10 μF electrolytic capacitor decouples both high-frequency spikes and low-frequency power supply ripple.",
+    "Marx generator: Charges capacitors in parallel at low DC voltage, then rapidly switches them into series via spark gaps to produce mega-volt pulses for lightning simulation."
+  ],
+  "practiceQuestions": [
+    "Q1. Derive expressions for the equivalent capacitance of three capacitors connected (a) in series, and (b) in parallel.",
+    "Q2. Two capacitors C₁ and C₂ charged to potentials V₁ and V₂ are connected in parallel. Derive the expression for the common potential and the energy dissipated during charge sharing.",
+    "Q3. How would you connect three capacitors of 6 μF each to obtain an equivalent capacitance of (a) 9 μF, (b) 4 μF?",
+    "Q4. Why does charge sharing between two charged capacitors always result in a net loss of electrostatic potential energy?"
+  ],
+  "formulas": [
+    "Series combination: $\\frac{1}{C_s} = \\sum_{i=1}^n \\frac{1}{C_i}$ ; for two: $C_s = \\frac{C_1 C_2}{C_1 + C_2}$",
+    "Parallel combination: $C_p = \\sum_{i=1}^n C_i$",
+    "Common potential on parallel connection: $V_c = \\frac{C_1 V_1 + C_2 V_2}{C_1 + C_2}$",
+    "Energy dissipated on sharing charge: $\\Delta U = \\frac{1}{2}\\frac{C_1 C_2}{C_1 + C_2}(V_1 - V_2)^2$"
+  ],
+  "keyPoints": [
+    "In series connection, charge Q is identical across all capacitors, while potential divides inversely with capacitance.",
+    "In parallel connection, potential difference V is identical across all branches, while charge distributes directly proportional to capacitance.",
+    "Common potential is determined by total charge divided by total capacitance.",
+    "Energy loss during charge sharing depends quadratically on initial voltage difference (V₁ - V₂)²."
+  ],
+  "summary": "Capacitors in series share identical charge with reciprocal addition 1/C_s = ∑ 1/C_i, yielding an equivalent capacitance smaller than any individual unit. Capacitors in parallel share identical voltage with direct addition C_p = ∑ C_i, maximizing charge storage. When two charged capacitors are coupled in parallel, charges redistribute to a common potential V_c = (C₁V₁ + C₂V₂) / (C₁ + C₂), accompanied by energy loss ΔU = ½ [C₁C₂/(C₁+C₂)](V₁ - V₂)² dissipated as heat.",
+  "specialNotes": [
+    "To obtain 9 μF from three 6 μF capacitors: connect two in parallel (12 μF) in series with the third: (12 × 6)/(12 + 6) = 4 μF. For 9 μF: two in series (3 μF) in parallel with the third: 3 + 6 = 9 μF.",
+    "For N identical capacitors of capacitance C: Series combination yields C/N; Parallel combination yields NC. The ratio C_p / C_s = N²."
+  ],
+  "importantStatements": [],
+  "importantNotes": [
+    "In bridge networks of capacitors, if C₁/C₂ = C₃/C₄, the bridge is balanced; no charge flows through the diagonal branch, which can be removed from calculation."
+  ],
+  "examShortTricks": [
+    "Two capacitors in series: product over sum $C_s = (C_1 C_2) / (C_1 + C_2)$.",
+    "Energy loss is always positive: $\\Delta U \\ge 0$, vanishing only when initial voltages are already identical ($V_1 = V_2$).",
+    "Ratio $C_p / C_s = N^2$ for $N$ identical capacitors."
+  ],
+  "examNotes": [
+    "Derivation of common potential and electrostatic energy loss on sharing charges is a prominent 4-mark derivation in NEB exams."
+  ],
+  "mcs": [
+    {
+      "question": "Three capacitors of capacitance 3 μF each are connected in series. The equivalent capacitance of the combination is:",
+      "options": [
+        "9 μF",
+        "1 μF",
+        "3 μF",
+        "0.33 μF"
+      ],
+      "answer": "B",
+      "explanation": "In series, 1/C_s = 1/3 + 1/3 + 1/3 = 3/3 = 1 μF⁻¹, giving C_s = 1 μF."
+    },
+    {
+      "question": "When two charged capacitors at different potentials are connected together by a conducting wire, which quantity is conserved?",
+      "options": [
+        "Total electrostatic energy only",
+        "Total electric charge only",
+        "Both total charge and total energy",
+        "Neither charge nor energy"
+      ],
+      "answer": "B",
+      "explanation": "Electric charge is strictly conserved by the law of conservation of charge. Electrostatic potential energy decreases due to dissipation as heat during current flow."
+    },
+    {
+      "question": "The ratio of equivalent capacitance in parallel to that in series for n identical capacitors is:",
+      "options": [
+        "n",
+        "1/n",
+        "n²",
+        "1/n²"
+      ],
+      "answer": "C",
+      "explanation": "C_p = nC and C_s = C/n. Therefore C_p / C_s = nC / (C/n) = n²."
+    }
+  ],
+  "importantConcepts": [
+    "Series combination: charge invariance and reciprocal capacitance summation.",
+    "Parallel combination: voltage invariance and direct linear capacitance summation.",
+    "Derivation of common potential V_c and energy loss formula ΔU."
+  ],
+  "importantTasks": [
+    "Derive equivalent capacitance formulas for series and parallel networks.",
+    "Derive the common potential V_c and energy loss ΔU when two capacitors share charge.",
+    "Solve mixed bridge and ladder capacitor network numerical problems."
+  ],
+  "duplicateType": 2,
+  "visualType": "parallel-plate-capacitor",
+  "tabGroup": "combination-of-capacitors",
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define capacitance and describe the parallel-plate capacitor.",
+      "steps": [
+        "C = Q/V (farad) — charge stored per volt",
+        "Parallel plate: C = ε₀A/d with dielectric C = Kε₀A/d",
+        "Energy stored U = ½CV² = ½QV = Q²/2C",
+        "Applications — memory, filters, defibrillators"
+      ],
+      "answer": "Capacitance measures charge storage per volt; plate geometry and dielectric set its value."
+    },
+    {
+      "id": "2",
+      "question": "Analyse series and parallel capacitor combinations.",
+      "steps": [
+        "Series: 1/C = 1/C₁ + 1/C₂ — same charge, voltages add",
+        "Parallel: C = C₁ + C₂ — same voltage, charges add",
+        "Compare with resistor rules (opposite)"
+      ],
+      "answer": "Series capacitors share charge; parallel capacitors share voltage — rules opposite to resistors."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "Inserting a dielectric between plates:",
+      "options": [
+        "Decreases C",
+        "Increases C",
+        "No effect",
+        "Discharges"
+      ],
+      "answer": "B",
+      "explanation": "C = Kε₀A/d, K > 1."
+    },
+    {
+      "question": "Energy stored in a capacitor is:",
+      "options": [
+        "CV",
+        "½CV²",
+        "C²V",
+        "2CV²"
+      ],
+      "answer": "B",
+      "explanation": "Area under Q–V curve."
+    }
+  ],
+  "numericals": [
+    "Problem: Two capacitors 2 μF and 3 μF in series across 10 V — find charge and voltage on each.",
+    "Problem: Find the energy stored in a 4 μF capacitor charged to 100 V."
+  ],
+  "diagrams": [
+    {
+      "title": "Combination of capacitors — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Combination of capacitors Capacitor diagram",
+      "schematic": true,
+      "nodes": [
+        "Parallel plate capacitor",
+        "Combination of capacitors",
+        "Deep dive: series and parallel are exact opposites",
+        "Capacitors",
+        "Diagram: Combination of capacitors - figure 3",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Combination of capacitors — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Combination of capacitors labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "In series connection, charge Q is identical across all capacitors, while potential divides inversely with capacitance.",
+        "In parallel connection, potential difference V is identical across all branches, while charge distributes directly proportional to capacitance.",
+        "Common potential is determined by total charge divided by total capacitance.",
+        "Series combination: $\\frac{1}{C_s} = \\sum_{i=1}^n \\frac{1}{C_i}$ ; for two: $C_s = \\frac{C_1 C_2}{C_1 + C_2}$",
+        "Parallel combination: $C_p = \\sum_{i=1}^n C_i$"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "capacitor",
+    "syllabusIndex": 57,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Capacitance and capacitor",
+      "Parallel plate capacitor"
+    ],
+    "leadsTo": [
+      "Energy of charged capacitor",
+      "Effect of a dielectric: polarization and displacement"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Capacitor",
+    "nebPriorityScore": 66,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 57,
+    "nebQuestionNumbers": "Group B SAQ (5 marks)",
+    "askingPattern": "Group B SAQ (5 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Capacitor), \"Combination of capacitors\" is a quantitative concept topic. It builds on: Capacitance and capacitor; Parallel plate capacitor. It prepares the learner for: Energy of charged capacitor; Effect of a dielectric: polarization and displacement. NEB asks it through Group B SAQ (5 marks).",
+    "coreConcept": "Series combination: charge invariance and reciprocal capacitance summation.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Capacitance and capacitor and Parallel plate capacitor before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Series combination: charge invariance and reciprocal capacitance summation."
+      },
+      {
+        "stage": "Key principles",
+        "content": "In series connection, charge Q is identical across all capacitors, while potential divides inversely with capacitance. · In parallel connection, potential difference V is identical across all branches, while charge distributes directly proportional to capacitance. · Common potential is determined by total charge divided by total capacitance. · Energy loss during charge sharing depends quadratically on initial voltage difference (V₁ - V₂)²."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Series combination: $\\frac{1}{C_s} = \\sum_{i=1}^n \\frac{1}{C_i}$ ; for two: $C_s = \\frac{C_1 C_2}{C_1 + C_2}$ · Parallel combination: $C_p = \\sum_{i=1}^n C_i$ · Common potential on parallel connection: $V_c = \\frac{C_1 V_1 + C_2 V_2}{C_1 + C_2}$ · Energy dissipated on sharing charge: $\\Delta U = \\frac{1}{2}\\frac{C_1 C_2}{C_1 + C_2}(V_1 - V_2)^2$"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Deep dive: series and parallel are exact opposites → Capacitors → Diagram: Combination of capacitors - figure 3 → Diagram: Combination of capacitors - figure 4"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "High-voltage capacitor banks: Utility power sub-stations connect capacitors in series-parallel matrices to improve power factor and withstand tens of kilovolts without breakdown. · Bypass capacitor networks in ICs: A small 0.1 μF ceramic capacitor in parallel with a 10 μF electrolytic capacitor decouples both high-frequency spikes and low-frequency power supply ripple. · Marx generator: Charges capacitors in parallel at low DC voltage, then rapidly switches them into series via spark gaps to produce mega-volt pulses for lightning simulation."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Derivation of common potential and electrostatic energy loss on sharing charges is a prominent 4-mark derivation in NEB exams. · Two capacitors in series: product over sum $C_s = (C_1 C_2) / (C_1 + C_2)$. · Energy loss is always positive: $\\Delta U \\ge 0$, vanishing only when initial voltages are already identical ($V_1 = V_2$)."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Parallel plate capacitor",
+      "Read the core definition: Series combination: charge invariance and reciprocal capacitance summation.",
+      "Study Deep dive: series and parallel are exact opposites",
+      "Study Capacitors",
+      "Study Diagram: Combination of capacitors - figure 3",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "S…",
+        "Pa…"
+      ],
+      "mechanism": [
+        "Deep dive: series and parallel are exact opposites",
+        "Capacitors",
+        "Diagram: Combination of capacitors - figure 3",
+        "Diagram: Combination of capacitors - figure 4"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "P…",
+        "Co…",
+        "Ene…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "B…",
+        "Ma…",
+        "Thr…"
+      ],
+      "commonErrors": [
+        "…",
+        "A…",
+        "In…"
+      ],
+      "workedPractice": [
+        "…",
+        "Q…",
+        "Q3…",
+        "Q4.…"
+      ],
+      "examFocus": [
+        "…",
+        "T…",
+        "En…",
+        "Rat…"
+      ]
+    },
+    "summary": "Capacitors in series share identical charge with reciprocal addition 1/C_s = ∑ 1/C_i, yielding an equivalent capacitance smaller than any individual unit. Capacitors in parallel share identical voltage with direct addition C_p = ∑ C_i, maximizing charge storage. When two charged capacitors are coupled in parallel, charges redistribute to a common potential V_c = (C₁V₁ + C₂V₂) / (C₁ + C₂), accompanied by energy loss ΔU = ½ [C₁C₂/(C₁+C₂)](V₁ - V₂)² dissipated as heat."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "Q1. Derive expressions for the equivalent capacitance of three capacitors connected (a) in series, and (b) in parallel.",
+      "Q2. Two capacitors C₁ and C₂ charged to potentials V₁ and V₂ are connected in parallel. Derive the expression for the common potential and the energy dissipated during charge sharing.",
+      "Q3. How would you connect three capacitors of 6 μF each to obtain an equivalent capacitance of (a) 9 μF, (b) 4 μF?",
+      "Q4. Why does charge sharing between two charged capacitors always result in a net loss of electrostatic potential energy?",
+      "High-voltage capacitor banks: Utility power sub-stations connect capacitors in series-parallel matrices to improve power factor and withstand tens of kilovolts without breakdown."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Combination of capacitors\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Combination of capacitors — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "In series connection, charge Q is identical across all capacitors, while potential divides inversely with capacitance.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "In parallel connection, potential difference V is identical across all branches, while charge distributes directly proportional to capacitance.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "Common potential is determined by total charge divided by total capacitance.",
+          "concept"
+        ],
+        [
+          "Key point 4",
+          "Energy loss during charge sharing depends quadratically on initial voltage difference (V₁ - V₂)².",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Series combination: $\\frac{1}{C_s} = \\sum_{i=1}^n \\frac{1}{C_i}$ ; for two: $C_s = \\frac{C_1 C_2}{C_1 + C_2}$",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Parallel combination: $C_p = \\sum_{i=1}^n C_i$",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Confusing series/parallel capacitor rules with resistor rules",
+          "Capacitors add directly in parallel ($C_p = \\sum C_i$) and reciprocally in series ($1/C_s = \\sum 1/C_i$), which is the exact mathematical inverse of resistors ($R_s = \\sum R_i$, $1/R_p = \\sum 1/R_i$)."
+        ],
+        [
+          "Assuming energy is conserved during charge sharing",
+          "While total charge is strictly conserved ($sum Q_i = \\text{const}$), electrostatic potential energy is NOT conserved. $\\Delta U = \\frac{1}{2}\\frac{C_1 C_2}{C_1+C_2}(V_1-V_2)^2$ is always lost as Joule heat in connecting leads and radiation,…"
+        ],
+        [
+          "Incorrect polarity connection",
+          "If opposite-polarity terminals are joined (positive of $C_1$ to negative of $C_2$), initial net charge is $|C_1 V_1 - C_2 V_2|$, yielding $V_c = \\frac{|C_1 V_1 - C_2 V_2|}{C_1 + C_2}$ and greater energy loss — $\\Delta U = \\frac{1}{2}\\frac{C…"
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Series combination: $\\frac{1}{C_s} = \\sum_{i=1}^n \\frac{1}{C_i}$ ; for two: $C_s = \\frac{C_1 C_2}{C_1 + C_2}$",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Parallel combination: $C_p = \\sum_{i=1}^n C_i$",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Common potential on parallel connection: $V_c = \\frac{C_1 V_1 + C_2 V_2}{C_1 + C_2}$",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Two capacitors in series: product over sum $C_s = (C_1 C_2) / (C_1 + C_2)$.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Energy loss is always positive: $\\Delta U \\ge 0$, vanishing only when initial voltages are already identical ($V_1 = V_2$).",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Ratio $C_p / C_s = N^2$ for $N$ identical capacitors.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Three capacitors of capacitance 3 μF each are connected in series. The equivalent capacitance of the combination is:",
+          "B",
+          "In series, 1/C_s = 1/3 + 1/3 + 1/3 = 3/3 = 1 μF⁻¹, giving C_s = 1 μF."
+        ],
+        [
+          "Q2",
+          "When two charged capacitors at different potentials are connected together by a conducting wire, which quantity is conserved?",
+          "B",
+          "Electric charge is strictly conserved by the law of conservation of charge. Electrostatic potential energy decreases due to dissipation as heat during current f…"
+        ],
+        [
+          "Q3",
+          "The ratio of equivalent capacitance in parallel to that in series for n identical capacitors is:",
+          "C",
+          "C_p = nC and C_s = C/n. Therefore C_p / C_s = nC / (C/n) = n²."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Combination of capacitors — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Combination of capacitors Capacitor diagram",
+      "schematic": true,
+      "nodes": [
+        "Parallel plate capacitor",
+        "Combination of capacitors",
+        "Deep dive: series and parallel are exact opposites",
+        "Capacitors",
+        "Diagram: Combination of capacitors - figure 3",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Combination of capacitors — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Combination of capacitors labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "In series connection, charge Q is identical across all capacitors, while potential divides inversely with capacitance.",
+        "In parallel connection, potential difference V is identical across all branches, while charge distributes directly proportional to capacitance.",
+        "Common potential is determined by total charge divided by total capacitance.",
+        "Series combination: $\\frac{1}{C_s} = \\sum_{i=1}^n \\frac{1}{C_i}$ ; for two: $C_s = \\frac{C_1 C_2}{C_1 + C_2}$",
+        "Parallel combination: $C_p = \\sum_{i=1}^n C_i$"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Combination of capacitors",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Capacitors in series share identical charge with reciprocal addition 1/C_s = ∑ 1/C_i, yielding an equivalent capacitance smaller than any individual unit. Capacitors in parallel share identical voltage with direct addition C_p = ∑ C_i, maximizing charge storage. When two charged capacitors are coupled in parallel, charges redistribute to a common potential V_c = (C₁V₁ + C₂V₂) / (C₁ + C₂), accompanied by energy loss ΔU = ½ [C₁C₂/(C₁+C₂)](V₁ - V₂)² dissipated as heat.",
+          "Series combination: charge invariance and reciprocal capacitance summation.",
+          "Parallel combination: voltage invariance and direct linear capacitance summation.",
+          "Derivation of common potential V_c and energy loss formula ΔU.",
+          "In series connection, charge Q is identical across all capacitors, while potential divides inversely with capacitance.",
+          "In parallel connection, potential difference V is identical across all branches, while charge distributes directly proportional to capacitance."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Deep dive: series and parallel are exact opposites",
+          "Capacitors",
+          "Diagram: Combination of capacitors - figure 3",
+          "Diagram: Combination of capacitors - figure 4"
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Series combination: $\\frac{1}{C_s} = \\sum_{i=1}^n \\frac{1}{C_i}$ ; for two: $C_s = \\frac{C_1 C_2}{C_1 + C_2}$",
+          "Parallel combination: $C_p = \\sum_{i=1}^n C_i$",
+          "Common potential on parallel connection: $V_c = \\frac{C_1 V_1 + C_2 V_2}{C_1 + C_2}$",
+          "Energy dissipated on sharing charge: $\\Delta U = \\frac{1}{2}\\frac{C_1 C_2}{C_1 + C_2}(V_1 - V_2)^2$"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "High-voltage capacitor banks: Utility power sub-stations connect capacitors in series-parallel matrices to improve power factor and withstand tens of kilovolts without breakdown.",
+          "Bypass capacitor networks in ICs: A small 0.1 μF ceramic capacitor in parallel with a 10 μF electrolytic capacitor decouples both high-frequency spikes and low-frequency power supply ripple.",
+          "Marx generator: Charges capacitors in parallel at low DC voltage, then rapidly switches them into series via spark gaps to produce mega-volt pulses for lightning simulation."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "Confusing series/parallel capacitor rules with resistor rules: Capacitors add directly in parallel ($C_p = \\sum C_i$) and reciprocally in series ($1/C_s = \\sum 1/C_i$), which is the exact mathematical inverse of resistors ($R_s = \\sum R_i$, $1/R_p = \\sum 1/R_i$).",
+          "Assuming energy is conserved during charge sharing: While total charge is strictly conserved ($sum Q_i = \\text{const}$), electrostatic potential energy is NOT conserved. $\\Delta U = \\frac{1}{2}\\frac{C_1 C_2}{C_1+C_2}(V_1-V_2)^2$ is always lost as Joule heat in connecting leads and radiation, regardless of wire resistance.",
+          "Incorrect polarity connection: If opposite-polarity terminals are joined (positive of $C_1$ to negative of $C_2$), initial net charge is $|C_1 V_1 - C_2 V_2|$, yielding $V_c = \\frac{|C_1 V_1 - C_2 V_2|}{C_1 + C_2}$ and greater energy loss: $\\Delta U = \\frac{1}{2}\\frac{C_1 C_2}{C_1 + C_2}(V_1 + V_2)^2$."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Two capacitors in series: product over sum $C_s = (C_1 C_2) / (C_1 + C_2)$.",
+          "Energy loss is always positive: $\\Delta U \\ge 0$, vanishing only when initial voltages are already identical ($V_1 = V_2$).",
+          "Ratio $C_p / C_s = N^2$ for $N$ identical capacitors.",
+          "Derivation of common potential and electrostatic energy loss on sharing charges is a prominent 4-mark derivation in NEB exams."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks)",
+          "Q1. Derive expressions for the equivalent capacitance of three capacitors connected (a) in series, and (b) in parallel.",
+          "Q2. Two capacitors C₁ and C₂ charged to potentials V₁ and V₂ are connected in parallel. Derive the expression for the common potential and the energy dissipated during charge sharing."
+        ]
+      }
+    ]
+  }
+}

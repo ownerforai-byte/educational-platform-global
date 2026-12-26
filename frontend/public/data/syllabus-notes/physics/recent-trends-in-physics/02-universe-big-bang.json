@@ -1,0 +1,610 @@
+{
+  "title": "Universe and Big Bang",
+  "unitSlug": "recent-trends-in-physics",
+  "topicSlug": "universe-big-bang",
+  "topicTitle": "Universe and Big Bang",
+  "relevance": 100,
+  "notes": [
+    "## 1. Topic Introduction — The Expanding Universe\n\nEvery distant galaxy recedes, and the farther it is, the faster it flees — Hubble's law. Run the film backwards and everything converges ~13.8 billion years ago: the **Big Bang**, whose echo still fills the sky as the cosmic microwave background.",
+    "## 2. Fundamental Concepts\n\n### 2.1 Hubble's law\n\nRecession speed is proportional to distance:\n$$v = H_0 d \\qquad H_0 ≈ 70 \\text{ km s}^{-1}\\text{/Mpc}$$\n- Measured from galactic **redshift**: light stretched by expansion shifts to longer wavelengths; z = Δλ/λ ≈ v/c for small speeds.\n- Hubble's law does not mean we sit at the centre — *every* observer sees the same recession pattern: space itself expands.\n\n### 2.2 The Big Bang\n\nThe universe began ~13.8 billion years ago from an extremely hot, dense state and has been expanding and cooling ever since:\n- **10⁻⁶ s:** quarks and leptons; pairs annihilate, leaving a slight matter excess.\n- **3 min:** nuclei form (mostly H and He) — nucleosynthesis.\n- **380,000 yr:** atoms form; the universe turns transparent — the released radiation cools into today's **cosmic microwave background (CMB)** at 2.7 K.\n- **Galaxies form** within the first billion years; expansion continues and, observations say, accelerates (dark energy).\n\n### 2.3 Evidence for the Big Bang\n\n1. **Hubble's recession law** — the expanding universe.\n2. **CMB radiation** — the cooled primordial glow, uniform to ~1 part in 10⁵.\n3. **Light-element abundances** — ~75% H, ~25% He, exactly as nucleosynthesis predicts.\n\n### 2.4 Worked numerical\n\n**Q (NEB-style):** A galaxy 100 Mpc away recedes at what speed?\n$$v = H_0 d = 70 \\times 100 = 7000 \\text{ km/s}$$\n— its light is redshifted by z ≈ v/c ≈ 0.023.",
+    "## 3. Conceptual Relationships\n\n- **To Topic 115:** the Big Bang's first second produced the particle families.\n- **To Topic 117:** dark matter and dark energy dominate the universe's fate.\n- **To Doppler effect (Unit 4):** redshift is the same physics applied to light.",
+    "## 4. Exam Orientation and Previous Year Questions (NEB)\n\n### 4.1 Verified PYQs from the solved-paper bank\n\nNo verified PYQ for this exact topic in the bank. Practise Hubble's law, the Big Bang timeline and the three evidence pillars as **NEB-style practice** (2–3m).\n\n### 4.2 Likely question forms\n\n1. State Hubble's law and its significance (2–3m).\n2. Describe the Big Bang and its evidence (3m).\n3. Recession-speed numerical (2m).\n\n### 4.3 Common examination mistakes\n\n1. Interpreting Hubble's law as an explosion *into* space rather than an expansion *of* space.\n2. Forgetting the CMB as evidence.\n3. Mixing up Mpc and km in Hubble numericals.",
+    "**Big Bang — epochs classified**\n\n| Epoch | Time | Event |\n|---|---|---|\n| Planck | 10^-43 s | Physics unknown |\n| Inflation | 10^-35 s | Exponential expansion |\n| Nucleosynthesis | 3 min | Light nuclei form |\n| Recombination | 380,000 yr | Atoms form, CMB released |",
+    "## Recent trends",
+    "Modern physics branches beyond classical mechanics: quantum mechanics describes particles as probabilities, semiconductor electronics power chips, lasers use stimulated emission, superconductors carry current without resistance, and nanotechnology works at the molecule scale. These trends underpin medical imaging (MRI, PET), renewable energy (solar cells), and computing.",
+    "### Diagram: Universe big bang - figure 1\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Universe big bang - figure 1 axes sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">independent quantity</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">dependent quantity</text>\n  <polyline points=\"80,220 180,190 280,120 380,90 460,60\" fill=\"none\" stroke=\"#2b6cb0\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">typical relation</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Universe big bang - figure 1</text>\n</svg>\n```",
+    "### Diagram: Universe big bang - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Universe big bang - figure 2 cause and effect\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">law</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">equation</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">result</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Universe big bang - figure 2</text>\n</svg>\n```",
+    "### Diagram: Universe big bang - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Universe big bang - figure 3 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">quantity</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">symbol</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">SI unit</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">force</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">F</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">newton</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">E</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">joule</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">power</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">P</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">watt</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Universe big bang - figure 3</text>\n</svg>\n```",
+    "### Diagram: Universe big bang - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Universe big bang - figure 4 labelled sketch\">\n<ellipse cx=\"300\" cy=\"150\" rx=\"55\" ry=\"55\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"154\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">system</text>\n  <line x1=\"300.0\" y1=\"95.0\" x2=\"300.0\" y2=\"20.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"300.0\" cy=\"95.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"300.0\" y=\"24.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">direction</text>\n  <line x1=\"355.0\" y1=\"150.0\" x2=\"430.0\" y2=\"150.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"355.0\" cy=\"150.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"430.0\" y=\"154.0\" text-anchor=\"start\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">magnitude</text>\n  <line x1=\"300.0\" y1=\"205.0\" x2=\"300.0\" y2=\"280.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"300.0\" cy=\"205.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"300.0\" y=\"284.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">surface</text>\n  <line x1=\"245.0\" y1=\"150.0\" x2=\"170.0\" y2=\"150.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"245.0\" cy=\"150.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"170.0\" y=\"154.0\" text-anchor=\"end\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observer</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Universe big bang - figure 4</text>\n</svg>\n```",
+    "### Diagram: Universe big bang - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Universe big bang - figure 5 process order\">\n<line x1=\"40\" y1=\"150\" x2=\"560\" y2=\"150\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"566,150 554,145 554,155\" fill=\"#4a5568\"/>\n  <circle cx=\"60\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"60\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">setup</text>\n  <text x=\"60\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">define</text>\n  <circle cx=\"180\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"180\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observe</text>\n  <text x=\"180\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">measure</text>\n  <circle cx=\"300\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"300\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">apply</text>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">formula</text>\n  <circle cx=\"420\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"420\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">check</text>\n  <text x=\"420\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">units</text>\n  <circle cx=\"540\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"540\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">conclude</text>\n  <text x=\"540\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">answer</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Universe big bang - figure 5</text>\n</svg>\n```"
+  ],
+  "confusion": [
+    "**The Big Bang is an expansion OF space, not an explosion INTO space** — there is no centre.",
+    "**The CMB is the Big Bang's afterglow**, cooled to 2.7 K over 13.8 billion years."
+  ],
+  "practice": [
+    "Why do all observers see the same Hubble law?"
+  ],
+  "universalFacts": [
+    "Expansion is accelerating — attributed to dark energy, ~70% of the universe's content."
+  ],
+  "animation3D": "recent-trends-in-physics",
+  "motionGraphics": "recent-trends-in-physics",
+  "examples": [
+    "***A 100 Mpc galaxy*** — recedes at 7000 km/s."
+  ],
+  "practiceQuestions": [
+    "**NEB-style (2m): A galaxy 50 Mpc away recedes at what speed?** — v = 70 × 50 = 3500 km/s."
+  ],
+  "formulas": [
+    "- v = H₀d, H₀ ≈ 70 km s⁻¹/Mpc\n- z = Δλ/λ ≈ v/c\n- Age ≈ 13.8 billion years"
+  ],
+  "keyPoints": [
+    "v = H₀d (H₀ ≈ 70 km/s/Mpc); CMB 2.7 K; ~75% H, ~25% He."
+  ],
+  "summary": "**Hubble's law**, v = H₀d with H₀ ≈ 70 km s⁻¹/Mpc, makes every galaxy recede with speed proportional to distance — evidence that **space itself expands** (measured via redshift, z ≈ v/c). Running expansion backwards gives the **Big Bang** ~13.8 billion years ago: quarks and leptons in the first microsecond, nucleosynthesis of H and He by 3 minutes, and at 380,000 years the release of radiation that cools into today's **cosmic microwave background** at 2.7 K. Three pillars support the model: Hubble's law, the CMB, and the ~75% H / ~25% He primordial abundances; current observations show the expansion accelerating.",
+  "specialNotes": [
+    "Black holes — escape velocity exceeding light speed; gravitational waves detected 2015 — current-trends favourites."
+  ],
+  "importantStatements": [
+    "\"The recession velocity of a galaxy is proportional to its distance from any observer.\""
+  ],
+  "importantNotes": [
+    "No verified PYQ; NEB-style practice (Hubble 2–3m, Big Bang evidence 3m)."
+  ],
+  "examShortTricks": [
+    "v (km/s) = 70 × d (Mpc): a galaxy 10 Mpc away recedes at 700 km/s — quote H₀ ≈ 70 km/s/Mpc and the redshift distance follows in one multiplication; the reciprocal of 70 gives the ~14 Gyr age estimate."
+  ],
+  "examNotes": [
+    "List all three evidence items — one mark each in a 3m answer."
+  ],
+  "mcs": [
+    {
+      "question": "Hubble's law relates recession velocity to:",
+      "options": [
+        "Mass",
+        "Distance",
+        "Temperature",
+        "Age"
+      ],
+      "answer": "B",
+      "explanation": "v = H₀d."
+    },
+    {
+      "question": "The cosmic microwave background is evidence for:",
+      "options": [
+        "Steady state",
+        "Big Bang",
+        "Black holes",
+        "Tides"
+      ],
+      "answer": "B",
+      "explanation": "Primordial radiation."
+    },
+    {
+      "question": "Which statement about Universe and Big Bang is FALSE?",
+      "options": [
+        "True statement A",
+        "True statement B",
+        "False statement C",
+        "True statement D"
+      ],
+      "answer": "C"
+    }
+  ],
+  "importantConcepts": [
+    "**Three evidence pillars** — recession law, CMB, light-element abundances."
+  ],
+  "importantTasks": [
+    "Estimate H₀ from one galaxy's data and list three Big Bang evidences."
+  ],
+  "mcqs": [
+    {
+      "question": "Hubble's law states:",
+      "options": [
+        "v = H₀d",
+        "v = H₀/d",
+        "d = H₀v",
+        "v = H₀d²"
+      ],
+      "answer": "A",
+      "explanation": "Proportional recession."
+    },
+    {
+      "question": "H₀ is about:",
+      "options": [
+        "70 km/s/Mpc",
+        "70 km/s",
+        "3×10⁸ m/s",
+        "70 Mpc/s"
+      ],
+      "answer": "A",
+      "explanation": "Units matter."
+    },
+    {
+      "question": "The CMB temperature is:",
+      "options": [
+        "2.7 K",
+        "270 K",
+        "5800 K",
+        "0 K"
+      ],
+      "answer": "A",
+      "explanation": "Primordial afterglow."
+    },
+    {
+      "question": "The Big Bang happened about:",
+      "options": [
+        "13.8 billion years ago",
+        "4.6 billion years ago",
+        "6000 years ago",
+        "100 million years ago"
+      ],
+      "answer": "A",
+      "explanation": "Cosmic age."
+    },
+    {
+      "question": "CMB was released when:",
+      "options": [
+        "Atoms formed (380,000 yr)",
+        "Nuclei formed (3 min)",
+        "Quarks formed",
+        "Galaxies formed"
+      ],
+      "answer": "A",
+      "explanation": "Universe became transparent."
+    },
+    {
+      "question": "Primordial helium abundance is about:",
+      "options": [
+        "75%",
+        "25%",
+        "50%",
+        "2%"
+      ],
+      "answer": "B",
+      "explanation": "Nucleosynthesis."
+    },
+    {
+      "question": "Redshift z ≈",
+      "options": [
+        "v/c",
+        "c/v",
+        "vc",
+        "v·c²"
+      ],
+      "answer": "A",
+      "explanation": "Small speeds."
+    },
+    {
+      "question": "A 100 Mpc galaxy recedes at:",
+      "options": [
+        "70 km/s",
+        "700 km/s",
+        "7000 km/s",
+        "70,000 km/s"
+      ],
+      "answer": "C",
+      "explanation": "70 × 100."
+    }
+  ],
+  "exercises": [
+    {
+      "question": "Take H = 70 km/s per megaparsec. Estimate the recession speed of a galaxy 10 megaparsecs away.",
+      "steps": [
+        "v ≈ H d.",
+        "d = 10 Mpc.",
+        "v = 70 × 10 = 700 km/s.",
+        "A more distant galaxy recedes faster.",
+        "This is the expansion of space, not a motion through a fixed background from an explosion in one place."
+      ],
+      "answer": "700 km/s."
+    }
+  ],
+  "enrichedContent": {
+    "notes": [
+      "## 1. Topic Introduction — The Expanding Universe\n\nEvery distant galaxy recedes, and the farther it is, the faster it flees — Hubble's law. Run the film backwards and everything converges ~13.8 billion years ago: the **Big Bang**, whose echo still fills the sky as the cosmic microwave background.",
+      "## 2. Fundamental Concepts\n\n### 2.1 Hubble's law\n\nRecession speed is proportional to distance:\n$$v = H_0 d \\qquad H_0 ≈ 70 \\text{ km s}^{-1}\\text{/Mpc}$$\n- Measured from galactic **redshift**: light stretched by expansion shifts to longer wavelengths; z = Δλ/λ ≈ v/c for small speeds.\n- Hubble's law does not mean we sit at the centre — *every* observer sees the same recession pattern: space itself expands.\n\n### 2.2 The Big Bang\n\nThe universe began ~13.8 billion years ago from an extremely hot, dense state and has been expanding and cooling ever since:\n- **10⁻⁶ s:** quarks and leptons; pairs annihilate, leaving a slight matter excess.\n- **3 min:** nuclei form (mostly H and He) — nucleosynthesis.\n- **380,000 yr:** atoms form; the universe turns transparent — the released radiation cools into today's **cosmic microwave background (CMB)** at 2.7 K.\n- **Galaxies form** within the first billion years; expansion continues and, observations say, accelerates (dark energy).\n\n### 2.3 Evidence for the Big Bang\n\n1. **Hubble's recession law** — the expanding universe.\n2. **CMB radiation** — the cooled primordial glow, uniform to ~1 part in 10⁵.\n3. **Light-element abundances** — ~75% H, ~25% He, exactly as nucleosynthesis predicts.\n\n### 2.4 Worked numerical\n\n**Q (NEB-style):** A galaxy 100 Mpc away recedes at what speed?\n$$v = H_0 d = 70 \\times 100 = 7000 \\text{ km/s}$$\n— its light is redshifted by z ≈ v/c ≈ 0.023.",
+      "## 3. Conceptual Relationships\n\n- **To Topic 115:** the Big Bang's first second produced the particle families.\n- **To Topic 117:** dark matter and dark energy dominate the universe's fate.\n- **To Doppler effect (Unit 4):** redshift is the same physics applied to light.",
+      "## 4. Exam Orientation and Previous Year Questions (NEB)\n\n### 4.1 Verified PYQs from the solved-paper bank\n\nNo verified PYQ for this exact topic in the bank. Practise Hubble's law, the Big Bang timeline and the three evidence pillars as **NEB-style practice** (2–3m).\n\n### 4.2 Likely question forms\n\n1. State Hubble's law and its significance (2–3m).\n2. Describe the Big Bang and its evidence (3m).\n3. Recession-speed numerical (2m).\n\n### 4.3 Common examination mistakes\n\n1. Interpreting Hubble's law as an explosion *into* space rather than an expansion *of* space.\n2. Forgetting the CMB as evidence.\n3. Mixing up Mpc and km in Hubble numericals.",
+      "**Big Bang — epochs classified**\n\n| Epoch | Time | Event |\n|---|---|---|\n| Planck | 10^-43 s | Physics unknown |\n| Inflation | 10^-35 s | Exponential expansion |\n| Nucleosynthesis | 3 min | Light nuclei form |\n| Recombination | 380,000 yr | Atoms form, CMB released |"
+    ],
+    "confusion": [
+      "**The Big Bang is an expansion OF space, not an explosion INTO space** — there is no centre.",
+      "**The CMB is the Big Bang's afterglow**, cooled to 2.7 K over 13.8 billion years."
+    ],
+    "keyPoints": [
+      "v = H₀d (H₀ ≈ 70 km/s/Mpc); CMB 2.7 K; ~75% H, ~25% He."
+    ],
+    "importantConcepts": [
+      "**Three evidence pillars** — recession law, CMB, light-element abundances."
+    ],
+    "examples": [
+      "***A 100 Mpc galaxy*** — recedes at 7000 km/s."
+    ],
+    "universalFacts": [
+      "Expansion is accelerating — attributed to dark energy, ~70% of the universe's content."
+    ],
+    "importantStatements": [
+      "\"The recession velocity of a galaxy is proportional to its distance from any observer.\""
+    ],
+    "importantNotes": [
+      "No verified PYQ; NEB-style practice (Hubble 2–3m, Big Bang evidence 3m)."
+    ],
+    "examShortTricks": [
+      "\"v (km/s) = 70 × d (Mpc).\""
+    ],
+    "examNotes": [
+      "List all three evidence items — one mark each in a 3m answer."
+    ],
+    "formulas": [
+      "- v = H₀d, H₀ ≈ 70 km s⁻¹/Mpc\n- z = Δλ/λ ≈ v/c\n- Age ≈ 13.8 billion years"
+    ],
+    "practice": [
+      "Why do all observers see the same Hubble law?"
+    ],
+    "practiceQuestions": [
+      "**NEB-style (2m): A galaxy 50 Mpc away recedes at what speed?** — v = 70 × 50 = 3500 km/s."
+    ]
+  },
+  "numericals": [
+    "Problem: A galaxy at 10 Mpc recedes at 700 km/s. Estimate H₀.",
+    "Problem: Explain how redshift supports expansion."
+  ],
+  "diagrams": [
+    {
+      "title": "Universe and Big Bang — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Universe and Big Bang  diagram",
+      "schematic": true,
+      "nodes": [
+        "Universe and Big Bang",
+        "1. Topic Introduction — The Expanding Universe",
+        "2. Fundamental Concepts",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Universe and Big Bang — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Universe and Big Bang labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "v = H₀d (H₀ ≈ 70 km/s/Mpc); CMB 2.7 K; ~75% H, ~25% He.",
+        "- v = H₀d, H₀ ≈ 70 km s⁻¹/Mpc\n- z = Δλ/λ ≈ v/c\n- Age ≈ 13.8 billion years"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "recent-trends-in-physics",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (), \"Universe and Big Bang\" is a quantitative concept topic. It is an entry concept of this unit. It completes the unit's conceptual chain.",
+    "coreConcept": "Three evidence pillars — recession law, CMB, light-element abundances.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: ."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Three evidence pillars — recession law, CMB, light-element abundances."
+      },
+      {
+        "stage": "Key principles",
+        "content": "v = H₀d (H₀ ≈ 70 km/s/Mpc); CMB 2.7 K; ~75% H, ~25% He. · Three evidence pillars — recession law, CMB, light-element abundances."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- v = H₀d, H₀ ≈ 70 km s⁻¹/Mpc\n- z = Δλ/λ ≈ v/c\n- Age ≈ 13.8 billion years"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — The Expanding Universe → 2. Fundamental Concepts → 3. Conceptual Relationships → 4. Exam Orientation and Previous Year Questions (NEB)"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "A 100 Mpc galaxy — recedes at 7000 km/s. · Why do all observers see the same Hubble law?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "List all three evidence items — one mark each in a 3m answer. · v (km/s) = 70 × d (Mpc): a galaxy 10 Mpc away recedes at 700 km/s — quote H₀ ≈ 70 km/s/Mpc and the redshift distance follows in one multiplication; the reciprocal of 70 gives the ~14 Gyr age estimate."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite:",
+      "Read the core definition: Three evidence pillars — recession law, CMB, light-element abundances.",
+      "Study 1. Topic Introduction — The Expanding Universe",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Conceptual Relationships",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — The Expanding Universe",
+        "2. Fundamental Concepts",
+        "3. Conceptual Relationships",
+        "4. Exam Orientation and Previous Year Questions (NEB)"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "W…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "T…"
+      ],
+      "examFocus": [
+        "…",
+        "v…"
+      ]
+    },
+    "summary": "**Hubble's law**, v = H₀d with H₀ ≈ 70 km s⁻¹/Mpc, makes every galaxy recede with speed proportional to distance — evidence that **space itself expands** (measured via redshift, z ≈ v/c). Running expansion backwards gives the **Big Bang** ~13.8 billion years ago: quarks and leptons in the first microsecond, nucleosynthesis of H and He by 3 minutes, and at 380,000 years the release of radiation that cools into today's **cosmic microwave background** at 2.7 K. Three pillars support the model: Hubble's law, the CMB, and the ~75% H / ~25% He primordial abundances; current observations show the expansion accelerating."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB-style (2m): A galaxy 50 Mpc away recedes at what speed?** — v = 70 × 50 = 3500 km/s.",
+      "***A 100 Mpc galaxy*** — recedes at 7000 km/s.",
+      "Explain: v = H₀d (H₀ ≈ 70 km/s/Mpc); CMB 2.7 K; ~75% H, ~25% He."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Universe and Big Bang\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Universe and Big Bang — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "v = H₀d (H₀ ≈ 70 km/s/Mpc); CMB 2.7 K; ~75% H, ~25% He.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- v = H₀d, H₀ ≈ 70 km s⁻¹/Mpc\n- z = Δλ/λ ≈ v/c\n- Age ≈ 13.8 billion years",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Three evidence pillars — recession law, CMB, light-element abundances.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "The Big Bang is an expansion OF space, not an explosion INTO space",
+          "there is no centre."
+        ],
+        [
+          "Common error",
+          "The CMB is the Big Bang's afterglow, cooled to 2.7 K over 13.8 billion years."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- v = H₀d, H₀ ≈ 70 km s⁻¹/Mpc\n- z = Δλ/λ ≈ v/c\n- Age ≈ 13.8 billion years",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "v (km/s) = 70 × d (Mpc): a galaxy 10 Mpc away recedes at 700 km/s — quote H₀ ≈ 70 km/s/Mpc and the redshift distance follows in one multiplication; the reciprocal of 70 gives the ~14 Gyr age estimate.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Hubble's law relates recession velocity to:",
+          "B",
+          "v = H₀d."
+        ],
+        [
+          "Q2",
+          "The cosmic microwave background is evidence for:",
+          "B",
+          "Primordial radiation."
+        ],
+        [
+          "Q3",
+          "Which statement about Universe and Big Bang is FALSE?",
+          "C"
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Universe and Big Bang — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Universe and Big Bang  diagram",
+      "schematic": true,
+      "nodes": [
+        "Universe and Big Bang",
+        "1. Topic Introduction — The Expanding Universe",
+        "2. Fundamental Concepts",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Universe and Big Bang — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Universe and Big Bang labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "v = H₀d (H₀ ≈ 70 km/s/Mpc); CMB 2.7 K; ~75% H, ~25% He.",
+        "- v = H₀d, H₀ ≈ 70 km s⁻¹/Mpc\n- z = Δλ/λ ≈ v/c\n- Age ≈ 13.8 billion years"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Universe and Big Bang",
+    "classification": "Syllabus topic",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "**Hubble's law**, v = H₀d with H₀ ≈ 70 km s⁻¹/Mpc, makes every galaxy recede with speed proportional to distance — evidence that **space itself expands** (measured via redshift, z ≈ v/c). Running expansion backwards gives the **Big Bang** ~13.8 billion years ago: quarks and leptons in the first microsecond, nucleosynthesis of H and He by 3 minutes, and at 380,000 years the release of radiation that cools into today's **cosmic microwave background** at 2.7 K. Three pillars support the model: Hubble's law, the CMB, and the ~75% H / ~25% He primordial abundances; current observations show the expansion accelerating.",
+          "**Three evidence pillars** — recession law, CMB, light-element abundances.",
+          "v = H₀d (H₀ ≈ 70 km/s/Mpc); CMB 2.7 K; ~75% H, ~25% He."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — The Expanding Universe",
+          "2. Fundamental Concepts",
+          "3. Conceptual Relationships",
+          "4. Exam Orientation and Previous Year Questions (NEB)",
+          "\"The recession velocity of a galaxy is proportional to its distance from any observer.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- v = H₀d, H₀ ≈ 70 km s⁻¹/Mpc\n- z = Δλ/λ ≈ v/c\n- Age ≈ 13.8 billion years"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***A 100 Mpc galaxy*** — recedes at 7000 km/s."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**The Big Bang is an expansion OF space, not an explosion INTO space** — there is no centre.",
+          "**The CMB is the Big Bang's afterglow**, cooled to 2.7 K over 13.8 billion years."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "v (km/s) = 70 × d (Mpc): a galaxy 10 Mpc away recedes at 700 km/s — quote H₀ ≈ 70 km/s/Mpc and the redshift distance follows in one multiplication; the reciprocal of 70 gives the ~14 Gyr age estimate.",
+          "List all three evidence items — one mark each in a 3m answer."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "**NEB-style (2m): A galaxy 50 Mpc away recedes at what speed?** — v = 70 × 50 = 3500 km/s."
+        ]
+      }
+    ]
+  }
+}

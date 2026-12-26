@@ -1,0 +1,630 @@
+{
+  "title": "Percentage composition from molecular formula",
+  "unitSlug": "foundation-and-fundamentals",
+  "topicSlug": "percentage-composition-from-molecular-formula",
+  "topicTitle": "Percentage composition from molecular formula",
+  "relevance": 100,
+  "source": "authored-v2",
+  "generatedAt": "2026-11-20T00:00:00.000Z",
+  "notes": [
+    "## 1. Topic Introduction — Weighing a Molecule on Paper\n\nGiven a formula, you can compute exactly what fraction of its mass each element contributes — the **percentage composition**. It is the bridge between formulas and laboratory analysis, and the first step of every empirical-formula problem.",
+    "## 2. Fundamental Concepts (NEB 2024)\n\n### 2.1 The percentage composition formula\n\n$$\\%\\text{ of element} = \\frac{\\text{mass of element in 1 mol of compound}}{\\text{molar mass of compound}} \\times 100$$\n\nThe percentages of all elements sum to 100% — a built-in check.\n\n### 2.2 Worked numericals\n\n**Q (2m, 2024):** Calculate the percentage of nitrogen in urea, CO(NH₂)₂ (C = 12, O = 16, N = 14, H = 1).\n- Molar mass = 12 + 16 + 2(14 + 2×1) = 12 + 16 + 32 = 60 g/mol\n- Mass of N = 2 × 14 = 28 g\n$$\\%N = \\frac{28}{60} \\times 100 ≈ \\boxed{46.7\\%}$$\n— the highest nitrogen content of common fertilisers, which is why urea dominates the market.\n\n**Q (NEB-style):** Find the percentage composition of CaCO₃ (Ca = 40, C = 12, O = 16).\n- M = 40 + 12 + 48 = 100 g/mol\n- %Ca = 40%, %C = 12%, %O = 48% (sums to 100 ✓)\n\n**Q (NEB-style):** Which is the richer iron ore by mass — Fe₂O₃ or Fe₃O₄? (Fe = 56, O = 16)\n- Fe₂O₃: M = 160, %Fe = 112/160 = 70%\n- Fe₃O₄: M = 232, %Fe = 168/232 ≈ 72.4% → **Fe₃O₄** is richer.\n\n### 2.3 Reverse direction — % composition to formula\n\nThe same arithmetic runs backwards: assume 100 g of compound → convert each percentage to moles → divide by the smallest → simplest ratio = **empirical formula** → multiply by n = M/empirical-mass for the **molecular formula** (full treatment in Unit 2, Topic 12).",
+    "## 3. Conceptual Relationships\n\n- **To Topic 3:** molecular formula is the input; empirical/molecular distinction matters.\n- **To stoichiometry (Unit 2):** every mole calculation begins with molar mass from the formula.\n- **To chemistry of metals (Unit 10):** ore richness comparisons use exactly this arithmetic.",
+    "## 4. Exam Orientation and Previous Year Questions (NEB)\n\n### 4.1 Verified PYQs from the solved-paper bank\n\n| Year | Unit | Topic | Question | Marks | Type |\n|---|---|---|---|---|---|\n| 2080/2024 | Foundation | Percentage composition | Calculate the percentage of nitrogen in urea, CO(NH₂)₂. (C = 12, O = 16, N = 14, H = 1) | 2 | Numerical |\n\n### 4.2 Likely additional forms (NEB-style)\n\n1. % composition of a named compound (2m).\n2. Compare two ores/compounds by % of a target element (3m).\n3. Check that percentages sum to 100 (1m).\n\n### 4.3 Common examination mistakes\n\n1. Miscounting atoms in parentheses — CO(NH₂)₂ has TWO NH₂ groups.\n2. Forgetting × 100.\n3. Not checking the total sums to 100%.",
+    "```svg Percent composition from the formula — H2O example\n<svg viewBox=\"0 0 640 240\" font-family=\"Segoe UI\" font-size=\"14\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"240\" fill=\"#ffffff\"/><g font-size=\"14\" fill=\"#111827\"><text x=\"60\" y=\"70\">H&#8322;O: M = 18 g/mol</text><text x=\"60\" y=\"105\">%H = (2&#215;1)/18 &#215; 100 = 11.1%</text><text x=\"60\" y=\"140\">%O = 16/18 &#215; 100 = 88.9%</text></g><text x=\"320\" y=\"210\" text-anchor=\"middle\" fill=\"#6b7280\" font-size=\"13\">%X = (atoms of X &#215; atomic mass) / molar mass &#215; 100</text></svg>\n```",
+    "**Composition problems — method classified**\n\n| Given | Route | Output |\n|---|---|---|\n| Formula | Mass of each element / molar mass | Percentages |\n| Percentages | Assume 100 g, divide by Ar | Moles -> formula |",
+    "## Foundations of chemistry",
+    "Chemistry studies composition, structure and change of matter. Matter is anything with mass and volume; it exists as elements (one kind of atom), compounds (fixed ratio of elements chemically combined) or mixtures (variable ratio, separable physically). Physical changes alter state or form without new substances; chemical changes make new substances. Measurement uses SI units and significant figures, and every chemical question starts with the mole: 1 mol = 6.022×10²³ particles = molar mass in grams.",
+    "### Diagram: Percentage composition from molecular formula - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Percentage composition from molecular formula - figure 2 reaction scheme\">\n<rect x=\"70\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reactant</text>\n  <rect x=\"250\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">conditions</text>\n  <rect x=\"430\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">product</text>\n  <polyline points=\"210,120 230,120 230,120 244,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,120 236,115 236,125\" fill=\"#4a5568\"/>\n  <polyline points=\"390,120 410,120 410,120 424,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,120 416,115 416,125\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Percentage composition from molecular formula - figure 2</text>\n</svg>\n```",
+    "### Diagram: Percentage composition from molecular formula - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Percentage composition from molecular formula - figure 3 comparison table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observation</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reason</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">colour</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">changes</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">ions</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">gas/solid</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">bonds</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">released</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">exothermic</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Percentage composition from molecular formula - figure 3</text>\n</svg>\n```",
+    "### Diagram: Percentage composition from molecular formula - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Percentage composition from molecular formula - figure 4 structure layers\">\n<rect x=\"140\" y=\"60\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"84\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">shell - outer</text>\n  <rect x=\"140\" y=\"102\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"126\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">subshell - s, p, d</text>\n  <rect x=\"140\" y=\"144\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"168\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">orbital - 2 electrons</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Percentage composition from molecular formula - figure 4</text>\n</svg>\n```",
+    "### Diagram: Percentage composition from molecular formula - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Percentage composition from molecular formula - figure 5 composition\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 242.9,222.8 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"247.1\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">40%</text>\n  <path d=\"M190,150 L242.9,222.8 A90,90 0 0 1 104.4,177.8 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"207.1\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,177.8 A90,90 0 0 1 137.1,77.2 Z\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"132.9\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <path d=\"M190,150 L137.1,77.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"92.9\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">10%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element A</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element B</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element C</text>\n  <rect x=\"330\" y=\"170\" width=\"14\" height=\"14\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"182\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">other</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Percentage composition from molecular formula - figure 5</text>\n</svg>\n```"
+  ],
+  "confusion": [
+    "**CO(NH₂)₂ contains two NH₂ units** — count atoms inside parentheses × the subscript outside.",
+    "**Percentages must sum to 100%** — use it as a free answer check."
+  ],
+  "bounds": [],
+  "practice": [
+    "Why does urea dominate the fertiliser market?"
+  ],
+  "universalFacts": [
+    "Fe₃O₄ (72.4% Fe) beats Fe₂O₃ (70% Fe) per kilogram of ore — the kind of comparison smelters actually make."
+  ],
+  "examples": [
+    "***Urea*** — 46.7% nitrogen: the richest common fertiliser (NEB 2024)."
+  ],
+  "practiceQuestions": [
+    "**NEB 2024 (2m): Calculate the percentage of nitrogen in urea, CO(NH₂)₂.** — M = 60 g/mol; N mass = 28 g; %N = 28/60 × 100 ≈ 46.7%."
+  ],
+  "formulas": [
+    "- % element = (mass of element in 1 mol / molar mass) × 100\n- Σ%elements = 100%"
+  ],
+  "numericals": [
+    "H₂SO₄: 2.04 / 32.65 / 65.31 (sum 100).",
+    "Urea: N 46.67, C 20, O 26.67, H 6.67.",
+    "NH₄NO₃: N 35% — poorer per kg than urea.",
+    "40/6.7/53.3 → CH₂O; M_r 180 → C₆H₁₂O₆ (n=6); M_r 90 → C₃H₆O₃ (n=3).",
+    "4.4 g → 8.8 g CO₂ + 3.6 g H₂O: C 54.55%, H 9.09% → C₂H₄O.",
+    "CaCO₃: Ca 40% — audit any limestone claim.",
+    "VD 45 → M_r 90; CH₂O (30) ×3 → C₃H₆O₃ (lactic acid)."
+  ],
+  "keyPoints": [
+    "% element = (element mass per mol / molar mass) × 100. Urea: %N = 46.7%."
+  ],
+  "summary": "**Percentage composition** = (mass of the element in one mole ÷ molar mass) × 100. For urea CO(NH₂)₂: molar mass 60 g/mol, nitrogen mass 28 g → **%N ≈ 46.7%** (NEB 2024, 2m) — the highest of common fertilisers. For CaCO₃ the split is 40/12/48 = 40% Ca, 12% C, 48% O, always summing to 100%. Comparing ores: Fe₃O₄ (72.4% Fe) edges Fe₂O₃ (70%). Run in reverse, the same arithmetic converts percentages to moles to the empirical formula — the gateway to molecular-formula determination in Unit 2.",
+  "mcqs": [
+    {
+      "question": "NEB 2024: %N in urea ≈",
+      "options": [
+        "28%",
+        "46.7%",
+        "60%",
+        "53.3%"
+      ],
+      "answer": "B",
+      "explanation": "28/60 × 100."
+    },
+    {
+      "question": "Molar mass of urea CO(NH₂)₂ =",
+      "options": [
+        "44",
+        "60",
+        "76",
+        "30"
+      ],
+      "answer": "B",
+      "explanation": "12+16+2(16)."
+    },
+    {
+      "question": "%Ca in CaCO₃ =",
+      "options": [
+        "40%",
+        "48%",
+        "12%",
+        "100%"
+      ],
+      "answer": "A",
+      "explanation": "40/100."
+    },
+    {
+      "question": "Percentages of all elements in a compound sum to:",
+      "options": [
+        "50%",
+        "90%",
+        "100%",
+        "Depends"
+      ],
+      "answer": "C",
+      "explanation": "Built-in check."
+    },
+    {
+      "question": "Richer iron ore by mass:",
+      "options": [
+        "Fe₂O₃",
+        "Fe₃O₄",
+        "Both equal",
+        "Neither"
+      ],
+      "answer": "B",
+      "explanation": "72.4% vs 70%."
+    },
+    {
+      "question": "%O in CaCO₃ =",
+      "options": [
+        "16%",
+        "32%",
+        "48%",
+        "64%"
+      ],
+      "answer": "C",
+      "explanation": "48/100."
+    },
+    {
+      "question": "% composition is calculated from:",
+      "options": [
+        "Volume",
+        "Molar mass and formula",
+        "Density only",
+        "Temperature"
+      ],
+      "answer": "B",
+      "explanation": "Per-mole masses."
+    },
+    {
+      "question": "CO(NH₂)₂ has how many N atoms?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": "B",
+      "explanation": "Two NH₂ groups."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "The % of oxygen in H₂SO₄ (H = 1, S = 32, O = 16) is:",
+      "options": [
+        "32.6%",
+        "65.3%",
+        "2.0%",
+        "48.9%"
+      ],
+      "answer": "B",
+      "explanation": "O = 64 of 98 → 64/98 × 100 ≈ 65.3%."
+    },
+    {
+      "question": "An oxide has 43% Na and 57% O. Its empirical formula is (Na = 23, O = 16):",
+      "options": [
+        "NaO",
+        "Na₂O",
+        "NaO₂",
+        "Na₂O₂"
+      ],
+      "answer": "B",
+      "explanation": "Na 1.87, O 3.56 → ÷1.87 → 1 : 1.9 ≈ Na₂O."
+    },
+    {
+      "question": "Percentage composition is used to:",
+      "options": [
+        "Count particles directly",
+        "Check purity and identify formulae",
+        "Measure pressure",
+        "Balance equations"
+      ],
+      "answer": "B",
+      "explanation": "It links measured mass data to formulae and purity checks."
+    }
+  ],
+  "enrichedContent": {
+    "notes": [
+      "## 1. Topic Introduction — Weighing a Molecule on Paper\n\nGiven a formula, you can compute exactly what fraction of its mass each element contributes — the **percentage composition**. It is the bridge between formulas and laboratory analysis, and the first step of every empirical-formula problem.",
+      "## 2. Fundamental Concepts (NEB 2024)\n\n### 2.1 The percentage composition formula\n\n$$\\%\\text{ of element} = \\frac{\\text{mass of element in 1 mol of compound}}{\\text{molar mass of compound}} \\times 100$$\n\nThe percentages of all elements sum to 100% — a built-in check.\n\n### 2.2 Worked numericals\n\n**Q (2m, 2024):** Calculate the percentage of nitrogen in urea, CO(NH₂)₂ (C = 12, O = 16, N = 14, H = 1).\n- Molar mass = 12 + 16 + 2(14 + 2×1) = 12 + 16 + 32 = 60 g/mol\n- Mass of N = 2 × 14 = 28 g\n$$\\%N = \\frac{28}{60} \\times 100 ≈ \\boxed{46.7\\%}$$\n— the highest nitrogen content of common fertilisers, which is why urea dominates the market.\n\n**Q (NEB-style):** Find the percentage composition of CaCO₃ (Ca = 40, C = 12, O = 16).\n- M = 40 + 12 + 48 = 100 g/mol\n- %Ca = 40%, %C = 12%, %O = 48% (sums to 100 ✓)\n\n**Q (NEB-style):** Which is the richer iron ore by mass — Fe₂O₃ or Fe₃O₄? (Fe = 56, O = 16)\n- Fe₂O₃: M = 160, %Fe = 112/160 = 70%\n- Fe₃O₄: M = 232, %Fe = 168/232 ≈ 72.4% → **Fe₃O₄** is richer.\n\n### 2.3 Reverse direction — % composition to formula\n\nThe same arithmetic runs backwards: assume 100 g of compound → convert each percentage to moles → divide by the smallest → simplest ratio = **empirical formula** → multiply by n = M/empirical-mass for the **molecular formula** (full treatment in Unit 2, Topic 12).",
+      "## 3. Conceptual Relationships\n\n- **To Topic 3:** molecular formula is the input; empirical/molecular distinction matters.\n- **To stoichiometry (Unit 2):** every mole calculation begins with molar mass from the formula.\n- **To chemistry of metals (Unit 10):** ore richness comparisons use exactly this arithmetic.",
+      "## 4. Exam Orientation and Previous Year Questions (NEB)\n\n### 4.1 Verified PYQs from the solved-paper bank\n\n| Year | Unit | Topic | Question | Marks | Type |\n|---|---|---|---|---|---|\n| 2080/2024 | Foundation | Percentage composition | Calculate the percentage of nitrogen in urea, CO(NH₂)₂. (C = 12, O = 16, N = 14, H = 1) | 2 | Numerical |\n\n### 4.2 Likely additional forms (NEB-style)\n\n1. % composition of a named compound (2m).\n2. Compare two ores/compounds by % of a target element (3m).\n3. Check that percentages sum to 100 (1m).\n\n### 4.3 Common examination mistakes\n\n1. Miscounting atoms in parentheses — CO(NH₂)₂ has TWO NH₂ groups.\n2. Forgetting × 100.\n3. Not checking the total sums to 100%.",
+      "```svg Percent composition from the formula — H2O example\n<svg viewBox=\"0 0 640 240\" font-family=\"Segoe UI\" font-size=\"14\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"240\" fill=\"#ffffff\"/><g font-size=\"14\" fill=\"#111827\"><text x=\"60\" y=\"70\">H&#8322;O: M = 18 g/mol</text><text x=\"60\" y=\"105\">%H = (2&#215;1)/18 &#215; 100 = 11.1%</text><text x=\"60\" y=\"140\">%O = 16/18 &#215; 100 = 88.9%</text></g><text x=\"320\" y=\"210\" text-anchor=\"middle\" fill=\"#6b7280\" font-size=\"13\">%X = (atoms of X &#215; atomic mass) / molar mass &#215; 100</text></svg>\n```",
+      "**Composition problems — method classified**\n\n| Given | Route | Output |\n|---|---|---|\n| Formula | Mass of each element / molar mass | Percentages |\n| Percentages | Assume 100 g, divide by Ar | Moles -> formula |"
+    ],
+    "confusion": [
+      "**CO(NH₂)₂ contains two NH₂ units** — count atoms inside parentheses × the subscript outside.",
+      "**Percentages must sum to 100%** — use it as a free answer check."
+    ],
+    "keyPoints": [
+      "% element = (element mass per mol / molar mass) × 100. Urea: %N = 46.7%."
+    ],
+    "importantConcepts": [
+      "**% composition runs both ways** — formula → percentages, and percentages → formula."
+    ],
+    "examples": [
+      "***Urea*** — 46.7% nitrogen: the richest common fertiliser (NEB 2024)."
+    ],
+    "universalFacts": [
+      "Fe₃O₄ (72.4% Fe) beats Fe₂O₃ (70% Fe) per kilogram of ore — the kind of comparison smelters actually make."
+    ],
+    "importantStatements": [
+      "\"The percentage composition of a compound is the percentage by mass of each element present in it.\""
+    ],
+    "importantNotes": [
+      "Verified PYQ: %N in urea (2024, 2m)."
+    ],
+    "examShortTricks": [
+      "\"Molar mass first, then element mass, then × 100.\""
+    ],
+    "examNotes": [
+      "Show the molar-mass addition line — it earns method marks."
+    ],
+    "formulas": [
+      "- % element = (mass of element in 1 mol / molar mass) × 100\n- Σ%elements = 100%"
+    ],
+    "practice": [
+      "Why does urea dominate the fertiliser market?"
+    ],
+    "practiceQuestions": [
+      "**NEB 2024 (2m): Calculate the percentage of nitrogen in urea, CO(NH₂)₂.** — M = 60 g/mol; N mass = 28 g; %N = 28/60 × 100 ≈ 46.7%."
+    ]
+  },
+  "importantConcepts": [
+    "**% composition runs both ways** — formula → percentages, and percentages → formula."
+  ],
+  "importantStatements": [
+    "\"The percentage composition of a compound is the percentage by mass of each element present in it.\""
+  ],
+  "importantNotes": [
+    "Verified PYQ: %N in urea (2024, 2m)."
+  ],
+  "examShortTricks": [
+    "\"Molar mass first, then element mass, then × 100.\""
+  ],
+  "examNotes": [
+    "Show the molar-mass addition line — it earns method marks."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Determine percentage composition from a molecular formula.",
+      "steps": [
+        "Compute molar mass",
+        "Mass of each element × count",
+        "Divide by molar mass × 100",
+        "Check totals 100%"
+      ],
+      "answer": "Formula → percentage is simple division once molar mass is known."
+    }
+  ],
+  "specialNotes": [
+    "Reverse use: percentage → empirical formula via mole ratio."
+  ],
+  "importantTasks": [
+    "Compute percentage composition of three fertiliser compounds."
+  ],
+  "diagrams": [
+    {
+      "title": "Percentage composition from molecular formula — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Percentage composition from molecular formula Foundation and Fundamentals diagram",
+      "schematic": true,
+      "nodes": [
+        "Basic concepts of chemistry: atoms, molecules, relative masses of atoms and molecules, atomic mass unit (amu), radicals, molecular formula, empirical formula",
+        "Percentage composition from molecular formula",
+        "1. Topic Introduction — Weighing a Molecule on Paper",
+        "2. Fundamental Concepts (NEB 2024)",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Percentage composition from molecular formula — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Percentage composition from molecular formula labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "% element = (element mass per mol / molar mass) × 100. Urea: %N = 46.7%.",
+        "- % element = (mass of element in 1 mol / molar mass) × 100\n- Σ%elements = 100%"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "foundation-and-fundamentals",
+    "syllabusIndex": 124,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "General introduction of chemistry",
+      "Importance and scope of chemistry",
+      "Basic concepts of chemistry: atoms, molecules, relative masses of atoms and molecules, atomic mass unit (amu), radicals, molecular formula, empirical formula"
+    ],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Foundation and Fundamentals",
+    "nebPriorityScore": 50,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 124,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (Foundation and Fundamentals), \"Percentage composition from molecular formula\" is a quantitative concept topic. It builds on: Importance and scope of chemistry; Basic concepts of chemistry: atoms, molecules, relative masses of atoms and molecules, atomic mass unit (amu), radicals, molecular formula, empirical formula. It completes the unit's conceptual chain. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "% composition runs both ways — formula → percentages, and percentages → formula.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Importance and scope of chemistry and Basic concepts of chemistry: atoms, molecules, relative masses of atoms and molecules, atomic mass unit (amu), radicals, molecular formula, empirical formula before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "% composition runs both ways — formula → percentages, and percentages → formula."
+      },
+      {
+        "stage": "Key principles",
+        "content": "% element = (element mass per mol / molar mass) × 100. Urea: %N = 46.7%. · % composition runs both ways — formula → percentages, and percentages → formula."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- % element = (mass of element in 1 mol / molar mass) × 100\n- Σ%elements = 100%"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Weighing a Molecule on Paper → 2. Fundamental Concepts (NEB 2024) → 3. Conceptual Relationships → 4. Exam Orientation and Previous Year Questions (NEB)"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Covers only: percentage composition from molecular formula (within Foundation and Fundamentals). · Out of scope here: topics of neighbouring units in Chemistry — don't mix them. · State the limit / condition where a formula or rule stops being valid before applying it."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Urea — 46.7% nitrogen: the richest common fertiliser (NEB 2024). · Why does urea dominate the fertiliser market?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "Show the molar-mass addition line — it earns method marks. · \"Molar mass first, then element mass, then × 100.\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Basic concepts of chemistry: atoms, molecules, relative masses of atoms and molecules, atomic mass unit (amu), radicals, molecular formula, empirical formula",
+      "Read the core definition: % composition runs both ways — formula → percentages, and percentages → formula.",
+      "Study 1. Topic Introduction — Weighing a Molecule on Paper",
+      "Study 2. Fundamental Concepts (NEB 2024)",
+      "Study 3. Conceptual Relationships",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Weighing a Molecule on Paper",
+        "2. Fundamental Concepts (NEB 2024)",
+        "3. Conceptual Relationships",
+        "4. Exam Orientation and Previous Year Questions (NEB)"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "O…",
+        "St…"
+      ],
+      "applications": [
+        "…",
+        "W…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "D…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "**Percentage composition** = (mass of the element in one mole ÷ molar mass) × 100. For urea CO(NH₂)₂: molar mass 60 g/mol, nitrogen mass 28 g → **%N ≈ 46.7%** (NEB 2024, 2m) — the highest of common fertilisers. For CaCO₃ the split is 40/12/48 = 40% Ca, 12% C, 48% O, always summing to 100%. Comparing ores: Fe₃O₄ (72.4% Fe) edges Fe₂O₃ (70%). Run in reverse, the same arithmetic converts percentages to moles to the empirical formula — the gateway to molecular-formula determination in Unit 2."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB 2024 (2m): Calculate the percentage of nitrogen in urea, CO(NH₂)₂.** — M = 60 g/mol; N mass = 28 g; %N = 28/60 × 100 ≈ 46.7%.",
+      "***Urea*** — 46.7% nitrogen: the richest common fertiliser (NEB 2024).",
+      "Explain: % element = (element mass per mol / molar mass) × 100. Urea: %N = 46.7%."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Percentage composition from molecular formula\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Percentage composition from molecular formula — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "% element = (element mass per mol / molar mass) × 100. Urea: %N = 46.7%.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- % element = (mass of element in 1 mol / molar mass) × 100\n- Σ%elements = 100%",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "% composition runs both ways — formula → percentages, and percentages → formula.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "CO(NH₂)₂ contains two NH₂ units",
+          "count atoms inside parentheses × the subscript outside."
+        ],
+        [
+          "Percentages must sum to 100%",
+          "use it as a free answer check."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- % element = (mass of element in 1 mol / molar mass) × 100\n- Σ%elements = 100%",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "\"Molar mass first, then element mass, then × 100.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The % of oxygen in H₂SO₄ (H = 1, S = 32, O = 16) is:",
+          "B",
+          "O = 64 of 98 → 64/98 × 100 ≈ 65.3%."
+        ],
+        [
+          "Q2",
+          "An oxide has 43% Na and 57% O. Its empirical formula is (Na = 23, O = 16):",
+          "B",
+          "Na 1.87, O 3.56 → ÷1.87 → 1 : 1.9 ≈ Na₂O."
+        ],
+        [
+          "Q3",
+          "Percentage composition is used to:",
+          "B",
+          "It links measured mass data to formulae and purity checks."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Percentage composition from molecular formula — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Percentage composition from molecular formula Foundation and Fundamentals diagram",
+      "schematic": true,
+      "nodes": [
+        "Basic concepts of chemistry: atoms, molecules, relative masses of atoms and molecules, atomic mass unit (amu), radicals, molecular formula, empirical formula",
+        "Percentage composition from molecular formula",
+        "1. Topic Introduction — Weighing a Molecule on Paper",
+        "2. Fundamental Concepts (NEB 2024)",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Percentage composition from molecular formula — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Percentage composition from molecular formula labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "% element = (element mass per mol / molar mass) × 100. Urea: %N = 46.7%.",
+        "- % element = (mass of element in 1 mol / molar mass) × 100\n- Σ%elements = 100%"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Percentage composition from molecular formula",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "**Percentage composition** = (mass of the element in one mole ÷ molar mass) × 100. For urea CO(NH₂)₂: molar mass 60 g/mol, nitrogen mass 28 g → **%N ≈ 46.7%** (NEB 2024, 2m) — the highest of common fertilisers. For CaCO₃ the split is 40/12/48 = 40% Ca, 12% C, 48% O, always summing to 100%. Comparing ores: Fe₃O₄ (72.4% Fe) edges Fe₂O₃ (70%). Run in reverse, the same arithmetic converts percentages to moles to the empirical formula — the gateway to molecular-formula determination in Unit 2.",
+          "**% composition runs both ways** — formula → percentages, and percentages → formula.",
+          "% element = (element mass per mol / molar mass) × 100. Urea: %N = 46.7%."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Weighing a Molecule on Paper",
+          "2. Fundamental Concepts (NEB 2024)",
+          "3. Conceptual Relationships",
+          "4. Exam Orientation and Previous Year Questions (NEB)",
+          "\"The percentage composition of a compound is the percentage by mass of each element present in it.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- % element = (mass of element in 1 mol / molar mass) × 100\n- Σ%elements = 100%"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***Urea*** — 46.7% nitrogen: the richest common fertiliser (NEB 2024)."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**CO(NH₂)₂ contains two NH₂ units** — count atoms inside parentheses × the subscript outside.",
+          "**Percentages must sum to 100%** — use it as a free answer check."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"Molar mass first, then element mass, then × 100.\"",
+          "Show the molar-mass addition line — it earns method marks."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**NEB 2024 (2m): Calculate the percentage of nitrogen in urea, CO(NH₂)₂.** — M = 60 g/mol; N mass = 28 g; %N = 28/60 × 100 ≈ 46.7%."
+        ]
+      }
+    ]
+  }
+}

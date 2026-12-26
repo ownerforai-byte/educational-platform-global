@@ -1,0 +1,1028 @@
+{
+  "title": "Food Chain, Food Web and Ecological Pyramids",
+  "unitSlug": "ecology",
+  "topicSlug": "food-chain-food-web-trophic-level-ecological-pyramids-productivity",
+  "topicTitle": "Food chain, food web, trophic level, ecological pyramids, productivity",
+  "relevance": 100,
+  "notes": [
+    "## 1. Topic Introduction — How Energy Moves Through Life\n\nEvery ecosystem runs on one currency: energy, entering as sunlight and leaving as heat, passing from plants to herbivores to carnivores. Food chains and webs trace that flow; pyramids depict it; productivity measures it. This topic carries more NEB questions than any other in ecology — including a numerical.",
+    "## 2. Food Chain, Food Web and Trophic Levels\n\n### 2.1 Food chain — the linear energy path\n\n**Grazing food chain (starts with living plants):**\nGrass → Grasshopper → Frog → Snake → Hawk\n(Producer → Primary consumer → Secondary → Tertiary → Top carnivore)\n\n**Detritus food chain (starts with dead matter):**\nDead leaves → Detritivores (earthworm, woodlice) → Decomposer bacteria/fungi → Small carnivores → Top carnivore\n\n| Term | Meaning |\n|---|---|\n| **Trophic level** | Position in the chain (T1 producers, T2 herbivores, T3 carnivores…) |\n| **Standing crop** | Total biomass at a trophic level at a time |\n| **10% law (Lindeman, 1942)** | Only ~10% of energy transfers to the next level; the rest is lost as heat, respiration, excretion |\n\n**Why chains are short:** with only ~10% passing on, after 4–5 transfers too little energy remains to support another level — hence top carnivores are rare.\n\n### 2.2 Food web vs food chain (NEB 2024)\n\n| Basis | Food chain | Food web |\n|---|---|---|\n| Definition | Single linear sequence of who-eats-whom | Interconnected network of many food chains |\n| Structure | One pathway of energy | Many interlocking pathways |\n| Stability | Fragile — remove one link and the chain breaks | Stable — alternative pathways buffer loss |\n| Realism | Theoretical simplification | What nature actually contains |\n| Example | Grass → grasshopper → frog → snake → hawk | Grassland web: grass eaten by insects, rabbits, cattle; each preyed on by several predators |\n\n### 2.3 The ten percent law applied\n\nIf producers fix 10,000 kJ: herbivores get ~1,000 kJ, small carnivores ~100 kJ, top carnivores ~10 kJ. This explains (1) short chains, (2) small top-predator populations, (3) large human grain consumption being more efficient than meat-heavy diets.",
+    "## 3. Ecological Pyramids (NEB 2024 + 2023)\n\n**Definition:** graphical representation of a trophic parameter (number, biomass, energy) with producers at the base and top carnivores at the apex.\n\n| Pyramid | Base → apex | Usually upright? | Can invert? |\n|---|---|---|---|\n| **Pyramid of numbers** | Count of individuals | Usually | **Yes** — one big tree supports thousands of insects (parasitic food chain); a banyan → herbivores → parasites inverts it |\n| **Pyramid of biomass** | Dry weight (g/m²) | Usually in terrestrial systems | **Yes** in aquatic systems — a small standing crop of phytoplankton supports a larger zooplankton mass at a moment in time (fast turnover) |\n| **Pyramid of energy** | Energy (kJ m⁻² yr⁻¹) | **Always upright — never inverted** | Never |\n\n**Why the energy pyramid is always upright (NEB 2024):** energy flows one way — at each transfer ~90% is lost as heat (respiration, excretion, egestion), and heat cannot be recycled back. So each successive level must hold less energy than the one below; a higher level can never contain more energy than its food source. Numbers and biomass are snapshots (invertible); energy is a rate measured over time (never invertible).",
+    "```svg Energy pyramid — the 10 percent rule\n<svg viewBox=\"0 0 640 380\" font-family=\"Segoe UI\" font-size=\"14\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"380\" fill=\"#ffffff\"/><text x=\"320\" y=\"28\" text-anchor=\"middle\" font-size=\"19\" font-weight=\"bold\" fill=\"#14161a\">Energy pyramid — why big predators are rare</text><rect x=\"180\" y=\"60\" width=\"280\" height=\"55\" rx=\"8\" fill=\"#f9a8d4\" stroke=\"#db2777\" stroke-width=\"2.5\"/><text x=\"320\" y=\"95\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#831843\">T3 carnivores — 10 kJ</text><rect x=\"130\" y=\"125\" width=\"380\" height=\"55\" rx=\"8\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2.5\"/><text x=\"320\" y=\"160\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#854d0e\">T2 herbivores — 100 kJ</text><rect x=\"80\" y=\"190\" width=\"480\" height=\"55\" rx=\"8\" fill=\"#bbf7d0\" stroke=\"#16a34a\" stroke-width=\"2.5\"/><text x=\"320\" y=\"225\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#14532d\">T1 producers — 1,000 kJ</text><text x=\"320\" y=\"280\" text-anchor=\"middle\" font-size=\"13\" fill=\"#4b5563\">~90% lost at each transfer as heat, respiration and waste — only ~10% climbs a level.</text><text x=\"320\" y=\"305\" text-anchor=\"middle\" font-size=\"13\" fill=\"#4b5563\">Energy pyramids are ALWAYS upright. Number and biomass pyramids can invert (a tree, a parasite chain).</text></svg>\n```",
+    "## 4. Productivity\n\n| Term | Definition | Unit |\n|---|---|---|\n| **GPP (Gross Primary Productivity)** | Total solar energy fixed by producers | kcal m⁻² yr⁻¹ |\n| **NPP (Net Primary Productivity)** | GPP − plant respiration (R); the energy actually stored, available to consumers | kcal m⁻² yr⁻¹ |\n| **Secondary productivity** | Energy stored by consumers | kcal m⁻² yr⁻¹ |\n\n**NPP = GPP − R** — the most-tested formula in ecology.\n\n### 4.1 Worked example (NEB 2022)\n\nGrassland: GPP = 4800 kcal m⁻² yr⁻¹; plant respiration = 1200 kcal m⁻² yr⁻¹.\n**NPP = 4800 − 1200 = 3600 kcal m⁻² yr⁻¹.**\nIf herbivores consume 20% of NPP: energy reaching herbivores = 0.20 × 3600 = **720 kcal m⁻² yr⁻¹**.\n\n### 4.2 Productivity by ecosystem\n\n| Ecosystem | NPP | Note |\n|---|---|---|\n| Tropical rainforest | Highest terrestrial (~2000+ g/m²/yr) | Warm + wet all year |\n| Coral reefs, estuaries | Very high aquatic | Nutrient-rich shallow water |\n| Open ocean | Low per m², but huge total area | Nutrient-limited |\n| Deserts | Very low | Water-limited |",
+    "**Food chain vs web; GPP vs NPP — the paired concepts**\n\n| Concept pair | First term | Second term | Exam distinction |\n|---|---|---|---|\n| Chain vs web | Food chain: one linear feeding sequence | Food web: interconnected chains | Webs show real ecosystems; chains are teaching models |\n| GPP vs NPP | GPP: total energy fixed by photosynthesis | NPP = GPP &#8722; respiration (R) | Only NPP is available to consumers |\n| Trophic level | Position in feeding sequence (T1, T2...) | Each level loses ~90% of energy | Caps chains at 4-5 levels |\n| Pyramid types | Number, biomass, energy | Energy is always upright | Inverted examples: tree ecosystem (numbers), sea (biomass) |",
+    "## 5. Conceptual Relationships\n\n- **Topic 21 → here:** interactions assemble into feeding links.\n- **Here → Topic 23:** pond and forest ecosystems are worked examples of these flows.\n- **Here → biogeochemical cycles (Topic 24):** energy flows one way and is lost; **matter cycles** — the great asymmetry of ecosystems.\n- **Here → Topic 26:** disrupting pyramids (overfishing top carnivores) and adding nutrients (eutrophication) are human imbalances.",
+    "## 6. Exam Orientation and Previous Year Questions (NEB)\n\n### 6.1 Verified PYQs from the solved-paper bank\n\n| Year | Unit | Topic | Question | Marks | Type |\n|---|---|---|---|---|---|\n| 2080/2024 | Ecology | Food chain/web | Distinguish between a food chain and a food web. What is the ten percent law? | 3 | Difference + definition |\n| 2080/2024 | Ecology | Pyramids | What are ecological pyramids? Explain why the pyramid of energy is always upright. | 3 | Short answer |\n| 2079/2023 | Ecology | Pyramids | Differentiate between the pyramid of numbers and the pyramid of biomass, and state one case in which each becomes inverted. | 2 | Difference |\n| 2078/2022 | Ecology | Productivity | Grassland GPP 4800, respiration 1200 — calculate NPP (and follow-ups). | 3 | Numerical |\n\n### 6.2 Model answers\n\n**Q1 (3m) — Food chain vs food web + ten percent law.**\nAnswer: A **food chain** is a single linear sequence of energy transfer (grass → grasshopper → frog → snake → hawk), while a **food web** is the interconnected network of many food chains in an ecosystem, giving alternative pathways and stability. The **ten percent law (Lindeman)** states that only about 10% of the energy at one trophic level is transferred to the next; ~90% is lost as heat through respiration, excretion and egestion — which is why chains rarely exceed 4–5 levels.\n\n**Q2 (3m) — Ecological pyramids; why energy pyramid is always upright.**\nAnswer: Ecological pyramids graph trophic parameters — numbers, biomass or energy — with producers at the base. The **pyramid of energy is always upright** because energy flows unidirectionally: at each transfer about 90% is dissipated as heat, and heat cannot be recycled, so each higher level necessarily contains less energy than the one below it. Numbers and biomass are momentary snapshots and can invert (one tree → many insects; phytoplankton → zooplankton), but energy is a rate over time and can never increase upward.\n\n**Q3 (2m) — Pyramid of numbers vs biomass + inversion cases.**\nAnswer: The **pyramid of numbers** counts individuals per level (usually upright; inverted when one large tree supports many herbivorous insects and their parasites). The **pyramid of biomass** uses dry weight per level (usually upright on land; inverted in open ocean where a small standing crop of phytoplankton supports a larger zooplankton biomass because phytoplankton reproduce rapidly).\n\n**Q4 (3m) — NPP numerical.**\nAnswer: NPP = GPP − R = 4800 − 1200 = **3600 kcal m⁻² yr⁻¹**. (If asked: energy to herbivores at 20% consumption = 720 kcal m⁻² yr⁻¹; at 10% transfer, secondary consumers receive ~72 kcal m⁻² yr⁻¹.)\n\n### 6.3 Common examination mistakes\n\n1. Inverting the energy pyramid \"like biomass\" — never; give the one-way heat-loss reason.\n2. Writing NPP = GPP + R — it is **minus**.\n3. Confusing trophic level numbering (producers are T1, not T0).\n4. Forgetting units (kcal m⁻² yr⁻¹) in numericals — units carry marks.\n5. Describing the food web as \"a long food chain\" — it is a network, not a chain.",
+    "## Trophic levels and productivity",
+    "A food chain arranges organisms by trophic level: producers (T1) → primary consumers (T2) → secondary (T3) → tertiary (T4). Many chains interlink into a food web, which is more stable than a single chain. Energy transfer is only ~10% per level (10% law), so pyramids of number, biomass and energy are widest at the base. Productivity is gross (GPP, all fixed) versus net (NPP = GPP − respiration, what remains for consumers).",
+    "## Diagrams",
+    "### Diagram: Ecological pyramid (Wikimedia Commons)\n\n![Ecological pyramid (Wikimedia Commons)](https://commons.wikimedia.org/wiki/Special:FilePath/Ecological_pyramid.svg)"
+  ],
+  "confusion": [
+    "**GPP vs NPP:** GPP = total fixed; NPP = GPP − respiration = what's actually stored and available.",
+    "**Standing crop vs productivity:** standing crop = biomass at an instant (snapshot); productivity = rate of production over time (movie).",
+    "**Grazing vs detritus chain:** grazing starts with living plants; detritus starts with dead organic matter — in forests the detritus chain dominates."
+  ],
+  "practice": [
+    "Why is a meat-heavy human diet ecologically expensive?\n\n**Answer.** By the **10% law**, only about one-tenth of the energy at each trophic level reaches the next. Eating grain directly puts a person at T2 and harvests ~10× more energy per hectare than eating grain-fed animals, which puts the person at T3. A meat-heavy diet therefore demands far more land, water and primary production to deliver the same calories — it supports fewer people per hectare and leaves a larger ecological footprint."
+  ],
+  "universalFacts": [
+    "Roughly 1% of sunlight reaching Earth is converted to biomass by photosynthesis."
+  ],
+  "animation3D": "biology",
+  "motionGraphics": "chemistry",
+  "examples": [
+    "***Grassland chain*** — grass → grasshopper → frog → snake → hawk.",
+    "***Banyan-inversion*** — one tree, many insects: inverted number pyramid."
+  ],
+  "practiceQuestions": [
+    "**Short answer (2m):** Define trophic level.\n\n**Answer.** The **position an organism occupies in a food chain**, decided by its source of energy: T1 producers, T2 primary consumers (herbivores), T3 secondary consumers (carnivores), T4 tertiary consumers/top carnivores. Because only ~10% of energy passes upward (Lindeman's 10% law), chains rarely exceed four or five levels."
+  ],
+  "formulas": [
+    "Food chain: Producer (TL1) → Primary consumer (TL2) → Secondary consumer (TL3) → Tertiary consumer (TL4)",
+    "10% rule: only ~10% of energy transfers between trophic levels",
+    "GPP = total photosynthesis; NPP = GPP − plant respiration (R)",
+    "Pyramid of energy: always upright; each level < the one below"
+  ],
+  "keyPoints": [
+    "Food chain: linear energy path; grazing vs detritus; trophic levels T1–T5; 10% law (Lindeman) → chains short, top predators rare.",
+    "Food web: interlocking chains — stable, realistic.",
+    "Pyramids: numbers (invert: tree-insects), biomass (invert: ocean phytoplankton), energy (always upright — heat lost one-way).",
+    "NPP = GPP − R; units kcal m⁻² yr⁻¹. 2022 numerical: 4800 − 1200 = 3600."
+  ],
+  "summary": "Energy moves through ecosystems in food chains — grass → grasshopper → frog → snake → hawk — or, more realistically, in food webs of interlocking chains that buffer species loss. Lindeman's ten percent law governs every step: ~90% of energy is lost as heat, so chains stay short and top predators rare. Ecological pyramids depict this: numbers can invert (one banyan, countless insects), biomass can invert (ocean plankton), but the pyramid of energy is always upright because heat cannot flow back. Productivity quantifies the flow — GPP minus plant respiration gives NPP (4800 − 1200 = 3600 kcal m⁻² yr⁻¹ in the 2022 numerical) — the energy budget on which every consumer, including us, draws.",
+  "specialNotes": [
+    "NEB expects the three ecological pyramids and when each can be inverted.",
+    "The 10% rule and the always-upright energy pyramid are very common exam points.",
+    "NPP = GPP − respiration is a calculation question.",
+    "Give a Nepali food chain (e.g., grass → deer → tiger) and a pond food web.",
+    "Pay attention to key terminology in Food Chain and Food Web.",
+    "Connect this topic to other biological concepts."
+  ],
+  "importantStatements": [
+    "\"Every meal is ten percent of the last one — the tax of thermodynamics.\""
+  ],
+  "importantNotes": [
+    "Four verified PYQs come from this topic (2022–2024) — the highest-yield topic in ecology. Practise the NPP numerical until automatic."
+  ],
+  "examShortTricks": [
+    "\"NPP = GPP − R: Net is after the plant's own rent.\""
+  ],
+  "examNotes": [
+    "Most-tested: food chain vs web + 10% law (2024), energy pyramid upright (2024), numbers vs biomass inversion (2023), NPP numerical (2022).",
+    "Diagram-worthy: grazing + detritus chains, three pyramids side by side, energy flow diagram with heat arrows."
+  ],
+  "mcs": [
+    {
+      "question": "The 10% law was proposed by:",
+      "options": [
+        "Odum",
+        "Lindeman",
+        "Tansley",
+        "Darwin"
+      ],
+      "answer": "B",
+      "explanation": "Lindeman's trophic-dynamics."
+    },
+    {
+      "question": "Which ecological pyramid is ALWAYS upright?",
+      "options": [
+        "Number",
+        "Biomass",
+        "Energy",
+        "All three"
+      ],
+      "answer": "C"
+    },
+    {
+      "question": "Approximately what percentage of energy transfers between trophic levels?",
+      "options": [
+        "1%",
+        "10%",
+        "50%",
+        "90%"
+      ],
+      "answer": "B"
+    },
+    {
+      "question": "NPP is calculated as:",
+      "options": [
+        "GPP + Respiration",
+        "GPP − Respiration",
+        "GPP × Respiration",
+        "GPP / Respiration"
+      ],
+      "answer": "B"
+    },
+    {
+      "question": "An inverted pyramid of numbers occurs when:",
+      "options": [
+        "Producers are small",
+        "One large producer supports many small consumers",
+        "There are no producers",
+        "Energy is high"
+      ],
+      "answer": "B"
+    }
+  ],
+  "importantConcepts": [
+    "**Energy flows, matter cycles:** energy enters once and leaves as heat (one-way); nutrients cycle indefinitely — the fundamental asymmetry that makes ecosystems depend on constant solar input."
+  ],
+  "importantTasks": [
+    "Draw a food chain with four levels and energy values — grass (10,000 J) → grasshopper (1,000) → frog (100) → snake (10), annotating the 90% loss at each arrow.",
+    "Draw a food web with at least six organisms and three interlocking chains — then delete one species on paper and show which alternative paths keep energy flowing to the top predator.",
+    "Explain the three pyramids — draw number, biomass and energy pyramids for a pond, mark which can invert and why (numbers and biomass reflect standing counts; energy reflects flow rate and cannot invert).",
+    "Calculate NPP — given GPP = 2,000 g/m²/yr and plant respiration = 800, compute NPP = 1,200 g/m²/yr and state what fraction is available to herbivores."
+  ],
+  "mcqs": [
+    {
+      "question": "The ten percent law was proposed by:",
+      "options": [
+        "Odum",
+        "Lindeman",
+        "Tansley",
+        "Darwin"
+      ],
+      "answer": "B",
+      "explanation": "Lindeman (1942) quantified trophic energy transfer at roughly 10% per level."
+    },
+    {
+      "question": "Which pyramid can never be inverted?",
+      "options": [
+        "Number",
+        "Biomass",
+        "Energy",
+        "All can"
+      ],
+      "answer": "C",
+      "explanation": "Energy is a one-way flow measured as a rate — each level must have less than the one below."
+    },
+    {
+      "question": "A food web is more stable than a food chain because:",
+      "options": [
+        "It is longer",
+        "Alternative pathways buffer species loss",
+        "It has fewer species",
+        "Energy flows faster"
+      ],
+      "answer": "B",
+      "explanation": "If one prey declines, predators switch — the network redistributes pressure."
+    },
+    {
+      "question": "GPP is 6000 and respiration 2500 kcal m⁻²yr⁻¹. NPP is:",
+      "options": [
+        "8500",
+        "6000",
+        "3500",
+        "2500"
+      ],
+      "answer": "C",
+      "explanation": "NPP = GPP − R = 6000 − 2500 = 3500 kcal m⁻²yr⁻¹."
+    },
+    {
+      "question": "The inverted pyramid of numbers is seen in:",
+      "options": [
+        "Grassland",
+        "One tree supporting many insects",
+        "Ocean plankton",
+        "Desert"
+      ],
+      "answer": "B",
+      "explanation": "A single large tree supports many herbivorous insects and their parasites — apex counts exceed base."
+    },
+    {
+      "question": "In the chain grass→deer→tiger, the tiger is at trophic level:",
+      "options": [
+        "T1",
+        "T2",
+        "T3",
+        "T4"
+      ],
+      "answer": "C",
+      "explanation": "Grass T1, deer T2 (herbivore), tiger T3 (secondary/terminal carnivore)."
+    },
+    {
+      "question": "Detritus food chains begin with:",
+      "options": [
+        "Living green plants",
+        "Dead organic matter",
+        "Top carnivores",
+        "Sunlight"
+      ],
+      "answer": "B",
+      "explanation": "Detritivores and decomposers process dead matter — the dominant chain in forests."
+    },
+    {
+      "question": "If producers fix 10,000 kJ, the energy reaching herbivores is about:",
+      "options": [
+        "10,000 kJ",
+        "1,000 kJ",
+        "100 kJ",
+        "10 kJ"
+      ],
+      "answer": "B",
+      "explanation": "Ten percent law: only ~10% passes each level — 10,000 (T1) → 1,000 kJ (T2 herbivores)."
+    }
+  ],
+  "source": "generated",
+  "generatedAt": "2026-09-10T13:48:26.104Z",
+  "bounds": [],
+  "visualType": "food-chain-energy",
+  "enrichedContent": {
+    "notes": [
+      "## 1. Topic Introduction — How Energy Moves Through Life\n\nEvery ecosystem runs on one currency: energy, entering as sunlight and leaving as heat, passing from plants to herbivores to carnivores. Food chains and webs trace that flow; pyramids depict it; productivity measures it. This topic carries more NEB questions than any other in ecology — including a numerical.",
+      "## 2. Food Chain, Food Web and Trophic Levels\n\n### 2.1 Food chain — the linear energy path\n\n**Grazing food chain (starts with living plants):**\nGrass → Grasshopper → Frog → Snake → Hawk\n(Producer → Primary consumer → Secondary → Tertiary → Top carnivore)\n\n**Detritus food chain (starts with dead matter):**\nDead leaves → Detritivores (earthworm, woodlice) → Decomposer bacteria/fungi → Small carnivores → Top carnivore\n\n| Term | Meaning |\n|---|---|\n| **Trophic level** | Position in the chain (T1 producers, T2 herbivores, T3 carnivores…) |\n| **Standing crop** | Total biomass at a trophic level at a time |\n| **10% law (Lindeman, 1942)** | Only ~10% of energy transfers to the next level; the rest is lost as heat, respiration, excretion |\n\n**Why chains are short:** with only ~10% passing on, after 4–5 transfers too little energy remains to support another level — hence top carnivores are rare.\n\n### 2.2 Food web vs food chain (NEB 2024)\n\n| Basis | Food chain | Food web |\n|---|---|---|\n| Definition | Single linear sequence of who-eats-whom | Interconnected network of many food chains |\n| Structure | One pathway of energy | Many interlocking pathways |\n| Stability | Fragile — remove one link and the chain breaks | Stable — alternative pathways buffer loss |\n| Realism | Theoretical simplification | What nature actually contains |\n| Example | Grass → grasshopper → frog → snake → hawk | Grassland web: grass eaten by insects, rabbits, cattle; each preyed on by several predators |\n\n### 2.3 The ten percent law applied\n\nIf producers fix 10,000 kJ: herbivores get ~1,000 kJ, small carnivores ~100 kJ, top carnivores ~10 kJ. This explains (1) short chains, (2) small top-predator populations, (3) large human grain consumption being more efficient than meat-heavy diets.",
+      "## 3. Ecological Pyramids (NEB 2024 + 2023)\n\n**Definition:** graphical representation of a trophic parameter (number, biomass, energy) with producers at the base and top carnivores at the apex.\n\n| Pyramid | Base → apex | Usually upright? | Can invert? |\n|---|---|---|---|\n| **Pyramid of numbers** | Count of individuals | Usually | **Yes** — one big tree supports thousands of insects (parasitic food chain); a banyan → herbivores → parasites inverts it |\n| **Pyramid of biomass** | Dry weight (g/m²) | Usually in terrestrial systems | **Yes** in aquatic systems — a small standing crop of phytoplankton supports a larger zooplankton mass at a moment in time (fast turnover) |\n| **Pyramid of energy** | Energy (kJ m⁻² yr⁻¹) | **Always upright — never inverted** | Never |\n\n**Why the energy pyramid is always upright (NEB 2024):** energy flows one way — at each transfer ~90% is lost as heat (respiration, excretion, egestion), and heat cannot be recycled back. So each successive level must hold less energy than the one below; a higher level can never contain more energy than its food source. Numbers and biomass are snapshots (invertible); energy is a rate measured over time (never invertible).",
+      "```svg Energy pyramid — the 10 percent rule\n<svg viewBox=\"0 0 640 380\" font-family=\"Segoe UI\" font-size=\"14\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"380\" fill=\"#ffffff\"/><text x=\"320\" y=\"28\" text-anchor=\"middle\" font-size=\"19\" font-weight=\"bold\" fill=\"#14161a\">Energy pyramid — why big predators are rare</text><rect x=\"180\" y=\"60\" width=\"280\" height=\"55\" rx=\"8\" fill=\"#f9a8d4\" stroke=\"#db2777\" stroke-width=\"2.5\"/><text x=\"320\" y=\"95\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#831843\">T3 carnivores — 10 kJ</text><rect x=\"130\" y=\"125\" width=\"380\" height=\"55\" rx=\"8\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2.5\"/><text x=\"320\" y=\"160\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#854d0e\">T2 herbivores — 100 kJ</text><rect x=\"80\" y=\"190\" width=\"480\" height=\"55\" rx=\"8\" fill=\"#bbf7d0\" stroke=\"#16a34a\" stroke-width=\"2.5\"/><text x=\"320\" y=\"225\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#14532d\">T1 producers — 1,000 kJ</text><text x=\"320\" y=\"280\" text-anchor=\"middle\" font-size=\"13\" fill=\"#4b5563\">~90% lost at each transfer as heat, respiration and waste — only ~10% climbs a level.</text><text x=\"320\" y=\"305\" text-anchor=\"middle\" font-size=\"13\" fill=\"#4b5563\">Energy pyramids are ALWAYS upright. Number and biomass pyramids can invert (a tree, a parasite chain).</text></svg>\n```",
+      "## 4. Productivity\n\n| Term | Definition | Unit |\n|---|---|---|\n| **GPP (Gross Primary Productivity)** | Total solar energy fixed by producers | kcal m⁻² yr⁻¹ |\n| **NPP (Net Primary Productivity)** | GPP − plant respiration (R); the energy actually stored, available to consumers | kcal m⁻² yr⁻¹ |\n| **Secondary productivity** | Energy stored by consumers | kcal m⁻² yr⁻¹ |\n\n**NPP = GPP − R** — the most-tested formula in ecology.\n\n### 4.1 Worked example (NEB 2022)\n\nGrassland: GPP = 4800 kcal m⁻² yr⁻¹; plant respiration = 1200 kcal m⁻² yr⁻¹.\n**NPP = 4800 − 1200 = 3600 kcal m⁻² yr⁻¹.**\nIf herbivores consume 20% of NPP: energy reaching herbivores = 0.20 × 3600 = **720 kcal m⁻² yr⁻¹**.\n\n### 4.2 Productivity by ecosystem\n\n| Ecosystem | NPP | Note |\n|---|---|---|\n| Tropical rainforest | Highest terrestrial (~2000+ g/m²/yr) | Warm + wet all year |\n| Coral reefs, estuaries | Very high aquatic | Nutrient-rich shallow water |\n| Open ocean | Low per m², but huge total area | Nutrient-limited |\n| Deserts | Very low | Water-limited |",
+      "**Food chain vs web; GPP vs NPP — the paired concepts**\n\n| Concept pair | First term | Second term | Exam distinction |\n|---|---|---|---|\n| Chain vs web | Food chain: one linear feeding sequence | Food web: interconnected chains | Webs show real ecosystems; chains are teaching models |\n| GPP vs NPP | GPP: total energy fixed by photosynthesis | NPP = GPP &#8722; respiration (R) | Only NPP is available to consumers |\n| Trophic level | Position in feeding sequence (T1, T2...) | Each level loses ~90% of energy | Caps chains at 4-5 levels |\n| Pyramid types | Number, biomass, energy | Energy is always upright | Inverted examples: tree ecosystem (numbers), sea (biomass) |",
+      "## 5. Conceptual Relationships\n\n- **Topic 21 → here:** interactions assemble into feeding links.\n- **Here → Topic 23:** pond and forest ecosystems are worked examples of these flows.\n- **Here → biogeochemical cycles (Topic 24):** energy flows one way and is lost; **matter cycles** — the great asymmetry of ecosystems.\n- **Here → Topic 26:** disrupting pyramids (overfishing top carnivores) and adding nutrients (eutrophication) are human imbalances.",
+      "## 6. Exam Orientation and Previous Year Questions (NEB)\n\n### 6.1 Verified PYQs from the solved-paper bank\n\n| Year | Unit | Topic | Question | Marks | Type |\n|---|---|---|---|---|---|\n| 2080/2024 | Ecology | Food chain/web | Distinguish between a food chain and a food web. What is the ten percent law? | 3 | Difference + definition |\n| 2080/2024 | Ecology | Pyramids | What are ecological pyramids? Explain why the pyramid of energy is always upright. | 3 | Short answer |\n| 2079/2023 | Ecology | Pyramids | Differentiate between the pyramid of numbers and the pyramid of biomass, and state one case in which each becomes inverted. | 2 | Difference |\n| 2078/2022 | Ecology | Productivity | Grassland GPP 4800, respiration 1200 — calculate NPP (and follow-ups). | 3 | Numerical |\n\n### 6.2 Model answers\n\n**Q1 (3m) — Food chain vs food web + ten percent law.**\nAnswer: A **food chain** is a single linear sequence of energy transfer (grass → grasshopper → frog → snake → hawk), while a **food web** is the interconnected network of many food chains in an ecosystem, giving alternative pathways and stability. The **ten percent law (Lindeman)** states that only about 10% of the energy at one trophic level is transferred to the next; ~90% is lost as heat through respiration, excretion and egestion — which is why chains rarely exceed 4–5 levels.\n\n**Q2 (3m) — Ecological pyramids; why energy pyramid is always upright.**\nAnswer: Ecological pyramids graph trophic parameters — numbers, biomass or energy — with producers at the base. The **pyramid of energy is always upright** because energy flows unidirectionally: at each transfer about 90% is dissipated as heat, and heat cannot be recycled, so each higher level necessarily contains less energy than the one below it. Numbers and biomass are momentary snapshots and can invert (one tree → many insects; phytoplankton → zooplankton), but energy is a rate over time and can never increase upward.\n\n**Q3 (2m) — Pyramid of numbers vs biomass + inversion cases.**\nAnswer: The **pyramid of numbers** counts individuals per level (usually upright; inverted when one large tree supports many herbivorous insects and their parasites). The **pyramid of biomass** uses dry weight per level (usually upright on land; inverted in open ocean where a small standing crop of phytoplankton supports a larger zooplankton biomass because phytoplankton reproduce rapidly).\n\n**Q4 (3m) — NPP numerical.**\nAnswer: NPP = GPP − R = 4800 − 1200 = **3600 kcal m⁻² yr⁻¹**. (If asked: energy to herbivores at 20% consumption = 720 kcal m⁻² yr⁻¹; at 10% transfer, secondary consumers receive ~72 kcal m⁻² yr⁻¹.)\n\n### 6.3 Common examination mistakes\n\n1. Inverting the energy pyramid \"like biomass\" — never; give the one-way heat-loss reason.\n2. Writing NPP = GPP + R — it is **minus**.\n3. Confusing trophic level numbering (producers are T1, not T0).\n4. Forgetting units (kcal m⁻² yr⁻¹) in numericals — units carry marks.\n5. Describing the food web as \"a long food chain\" — it is a network, not a chain."
+    ],
+    "confusion": [
+      "**GPP vs NPP:** GPP = total fixed; NPP = GPP − respiration = what's actually stored and available.",
+      "**Standing crop vs productivity:** standing crop = biomass at an instant (snapshot); productivity = rate of production over time (movie).",
+      "**Grazing vs detritus chain:** grazing starts with living plants; detritus starts with dead organic matter — in forests the detritus chain dominates."
+    ],
+    "practice": [
+      "Why is a meat-heavy human diet ecologically expensive?"
+    ],
+    "universalFacts": [
+      "Roughly 1% of sunlight reaching Earth is converted to biomass by photosynthesis."
+    ],
+    "examples": [
+      "***Grassland chain*** — grass → grasshopper → frog → snake → hawk.",
+      "***Banyan-inversion*** — one tree, many insects: inverted number pyramid."
+    ],
+    "practiceQuestions": [
+      "**Short answer (2m): Define trophic level.** — The position an organism occupies in a food chain based on its energy source: T1 producers, T2 primary consumers (herbivores), T3 secondary consumers, T4 tertiary consumers/top carnivores."
+    ],
+    "formulas": [
+      "Food chain: Producer (TL1) → Primary consumer (TL2) → Secondary consumer (TL3) → Tertiary consumer (TL4)",
+      "10% rule: only ~10% of energy transfers between trophic levels",
+      "GPP = total photosynthesis; NPP = GPP − plant respiration (R)",
+      "Pyramid of energy: always upright; each level < the one below"
+    ],
+    "keyPoints": [
+      "Food chain: linear energy path; grazing vs detritus; trophic levels T1–T5; 10% law (Lindeman) → chains short, top predators rare.",
+      "Food web: interlocking chains — stable, realistic.",
+      "Pyramids: numbers (invert: tree-insects), biomass (invert: ocean phytoplankton), energy (always upright — heat lost one-way).",
+      "NPP = GPP − R; units kcal m⁻² yr⁻¹. 2022 numerical: 4800 − 1200 = 3600."
+    ],
+    "summary": "Energy moves through ecosystems in food chains — grass → grasshopper → frog → snake → hawk — or, more realistically, in food webs of interlocking chains that buffer species loss. Lindeman's ten percent law governs every step: ~90% of energy is lost as heat, so chains stay short and top predators rare. Ecological pyramids depict this: numbers can invert (one banyan, countless insects), biomass can invert (ocean plankton), but the pyramid of energy is always upright because heat cannot flow back. Productivity quantifies the flow — GPP minus plant respiration gives NPP (4800 − 1200 = 3600 kcal m⁻² yr⁻¹ in the 2022 numerical) — the energy budget on which every consumer, including us, draws.",
+    "specialNotes": [
+      "NEB expects the three ecological pyramids and when each can be inverted.",
+      "The 10% rule and the always-upright energy pyramid are very common exam points.",
+      "NPP = GPP − respiration is a calculation question.",
+      "Give a Nepali food chain (e.g., grass → deer → tiger) and a pond food web."
+    ],
+    "importantStatements": [
+      "\"Every meal is ten percent of the last one — the tax of thermodynamics.\""
+    ],
+    "importantNotes": [
+      "Four verified PYQs come from this topic (2022–2024) — the highest-yield topic in ecology. Practise the NPP numerical until automatic."
+    ],
+    "examShortTricks": [
+      "\"NPP = GPP − R: Net is after the plant's own rent.\""
+    ],
+    "examNotes": [
+      "Most-tested: food chain vs web + 10% law (2024), energy pyramid upright (2024), numbers vs biomass inversion (2023), NPP numerical (2022).",
+      "Diagram-worthy: grazing + detritus chains, three pyramids side by side, energy flow diagram with heat arrows."
+    ],
+    "mcs": [
+      {
+        "question": "Which ecological pyramid is ALWAYS upright?",
+        "options": [
+          "Number",
+          "Biomass",
+          "Energy",
+          "All three"
+        ],
+        "answer": "C"
+      },
+      {
+        "question": "Approximately what percentage of energy transfers between trophic levels?",
+        "options": [
+          "1%",
+          "10%",
+          "50%",
+          "90%"
+        ],
+        "answer": "B"
+      },
+      {
+        "question": "NPP is calculated as:",
+        "options": [
+          "GPP + Respiration",
+          "GPP − Respiration",
+          "GPP × Respiration",
+          "GPP / Respiration"
+        ],
+        "answer": "B"
+      },
+      {
+        "question": "An inverted pyramid of numbers occurs when:",
+        "options": [
+          "Producers are small",
+          "One large producer supports many small consumers",
+          "There are no producers",
+          "Energy is high"
+        ],
+        "answer": "B"
+      }
+    ],
+    "importantConcepts": [
+      "**Energy flows, matter cycles:** energy enters once and leaves as heat (one-way); nutrients cycle indefinitely — the fundamental asymmetry that makes ecosystems depend on constant solar input."
+    ],
+    "importantTasks": [
+      "Draw a food chain",
+      "Draw a food web",
+      "Explain 3 pyramids",
+      "Calculate NPP",
+      "Explain why energy pyramid is upright"
+    ],
+    "exercises": [
+      {
+        "id": "1",
+        "question": "If a grassland has GPP of 2000 gC/m²/yr and plant respiration of 800 gC/m²/yr, what is the NPP?",
+        "steps": [
+          "NPP = GPP − R",
+          "NPP = 2000 − 800"
+        ],
+        "answer": "NPP = 1200 gC/m²/yr"
+      }
+    ],
+    "visualization": {
+      "type": "simulation",
+      "component": "EcologicalPyramidSim",
+      "desc": "Interactive 3D ecological pyramids (number, biomass, energy) with a food-web editor and a 10% energy-transfer animation."
+    }
+  },
+  "originalContent": {
+    "notes": [
+      "Food chain: a linear sequence of organisms where each is eaten by the next; transfers energy and matter (sun → producer → primary consumer → secondary consumer → tertiary consumer).",
+      "Food web: a network of interconnected food chains; more realistic than a single chain; shows multiple feeding relationships.",
+      "Trophic levels: TL1 producers (autotrophs), TL2 primary consumers (herbivores), TL3 secondary consumers (carnivores), TL4+ tertiary consumers.",
+      "Ecological pyramids: number (pyramid of numbers), biomass (pyramid of biomass), energy (pyramid of energy).",
+      "Pyramid of energy: always upright; each level has less energy than the one below (10% rule).",
+      "Pyramid of numbers: usually upright; can be inverted (e.g., one tree supports many insects).",
+      "Pyramid of biomass: usually upright; can be inverted in aquatic ecosystems (phytoplankton turn over fast).",
+      "Productivity: gross primary productivity (GPP = total photosynthesis), net primary productivity (NPP = GPP − plant respiration).",
+      "Consumer productivity: energy assimilated by consumers per unit time.",
+      "NEB focus: food chain, food web, trophic levels, ecological pyramids, and productivity."
+    ],
+    "confusion": [
+      "A food chain is LINEAR; a food web is a NETWORK of chains (more realistic).",
+      "Producers (plants, phytoplankton) are at trophic level 1; herbivores at level 2; carnivores at level 3+.",
+      "The pyramid of ENERGY is always upright; the pyramids of numbers and biomass CAN be inverted.",
+      "An inverted pyramid of numbers occurs when one large organism supports many small ones (e.g., a tree with many insects).",
+      "An inverted pyramid of biomass occurs in aquatic ecosystems where phytoplankton (producers) have low standing biomass but high turnover.",
+      "The 10% rule: only ~10% of energy transfers from one trophic level to the next; ~90% is lost as heat."
+    ],
+    "practice": [
+      "Draw a food chain for a grassland ecosystem (4 trophic levels).",
+      "Draw a food web for a pond ecosystem.",
+      "Explain the three types of ecological pyramids.",
+      "Calculate NPP from GPP and plant respiration.",
+      "Explain why the pyramid of energy is always upright."
+    ],
+    "universalFacts": [
+      "The 10% rule (Lindeman, 1942) explains why food chains are usually 4–5 trophic levels long.",
+      "A pyramid of energy is ALWAYS upright because energy is lost at each transfer (heat, respiration).",
+      "Phytoplankton in the ocean produce ~50% of Earth's oxygen (GPP of aquatic ecosystems).",
+      "NPP is the energy available to consumers (herbivores) in an ecosystem."
+    ],
+    "examples": [
+      "Grassland food chain: grass → rabbit → fox → eagle (4 trophic levels).",
+      "Pond food web: algae → mosquito larva → frog → snake → eagle; also algae → zooplankton → small fish → big fish.",
+      "Inverted pyramid of numbers: one oak tree (TL1) → many aphids (TL2) → a few ladybirds (TL3).",
+      "Inverted pyramid of biomass: phytoplankton (TL1) → zooplankton (TL2) → small fish (TL3) in the ocean.",
+      "Productivity: GPP = 1000 gC/m²/yr; plant respiration = 500 gC/m²/yr → NPP = 500 gC/m²/yr."
+    ],
+    "practiceQuestions": [
+      "Differentiate a food chain from a food web.",
+      "Explain the three types of ecological pyramids.",
+      "Explain why the pyramid of energy is always upright.",
+      "Calculate NPP from GPP and respiration (given values)."
+    ],
+    "formulas": [
+      "Food chain: Producer (TL1) → Primary consumer (TL2) → Secondary consumer (TL3) → Tertiary consumer (TL4)",
+      "10% rule: only ~10% of energy transfers between trophic levels",
+      "GPP = total photosynthesis; NPP = GPP − plant respiration (R)",
+      "Pyramid of energy: always upright; each level < the one below"
+    ],
+    "keyPoints": [
+      "Food chain = linear; food web = network of chains.",
+      "Trophic levels: TL1 producers, TL2 herbivores, TL3 carnivores, TL4+ top carnivores.",
+      "Three pyramids: number, biomass, energy.",
+      "Pyramid of energy is ALWAYS upright; number and biomass can be inverted.",
+      "10% rule: ~10% energy transfers between levels.",
+      "Productivity: GPP (total), NPP (GPP − respiration).",
+      "NPP is the energy available to herbivores."
+    ],
+    "summary": "Energy and matter flow through ecosystems in food chains (linear) and food webs (networks). Trophic levels (producers → primary consumers → secondary → tertiary) structure these. Ecological pyramids (number, biomass, energy) visualise trophic structure; the pyramid of energy is always upright because ~90% of energy is lost at each transfer (10% rule). Productivity (GPP, NPP) measures the rate of energy capture and availability to consumers. NEB focuses on food chains, food webs, trophic levels, the three pyramids, and productivity calculations.",
+    "specialNotes": [
+      "NEB expects the three ecological pyramids and when each can be inverted.",
+      "The 10% rule and the always-upright energy pyramid are very common exam points.",
+      "NPP = GPP − respiration is a calculation question.",
+      "Give a Nepali food chain (e.g., grass → deer → tiger) and a pond food web."
+    ],
+    "importantStatements": [
+      "A food web is a network of interconnected food chains.",
+      "The pyramid of energy is always upright.",
+      "Only ~10% of energy transfers between trophic levels (10% rule).",
+      "NPP is the energy available to consumers in an ecosystem."
+    ],
+    "importantNotes": [
+      "Memorise the three pyramids (number, biomass, energy).",
+      "Learn when each can be inverted (number, biomass).",
+      "Explain the 10% rule and its significance.",
+      "Calculate NPP from GPP and respiration.",
+      "Draw a Nepali food chain and a pond food web."
+    ],
+    "examShortTricks": [
+      "Energy pyramid = always upright (E-up).",
+      "Number and biomass pyramids = CAN be inverted.",
+      "10% rule = 1 in 10 energy moves up.",
+      "NPP = GPP − R (Respiration)."
+    ],
+    "examNotes": [
+      "Differentiate a food chain from a food web.",
+      "Explain the three ecological pyramids.",
+      "Explain why the pyramid of energy is always upright.",
+      "Draw a food chain and a food web with examples."
+    ],
+    "mcs": [
+      {
+        "question": "Which ecological pyramid is ALWAYS upright?",
+        "options": [
+          "Number",
+          "Biomass",
+          "Energy",
+          "All three"
+        ],
+        "answer": "C"
+      },
+      {
+        "question": "Approximately what percentage of energy transfers between trophic levels?",
+        "options": [
+          "1%",
+          "10%",
+          "50%",
+          "90%"
+        ],
+        "answer": "B"
+      },
+      {
+        "question": "NPP is calculated as:",
+        "options": [
+          "GPP + Respiration",
+          "GPP − Respiration",
+          "GPP × Respiration",
+          "GPP / Respiration"
+        ],
+        "answer": "B"
+      },
+      {
+        "question": "An inverted pyramid of numbers occurs when:",
+        "options": [
+          "Producers are small",
+          "One large producer supports many small consumers",
+          "There are no producers",
+          "Energy is high"
+        ],
+        "answer": "B"
+      }
+    ],
+    "importantConcepts": [
+      "Food chain vs food web",
+      "Trophic levels",
+      "Ecological pyramids (number, biomass, energy)",
+      "10% rule",
+      "GPP and NPP",
+      "Inverted pyramids",
+      "Productivity"
+    ],
+    "importantTasks": [
+      "Draw a food chain",
+      "Draw a food web",
+      "Explain 3 pyramids",
+      "Calculate NPP",
+      "Explain why energy pyramid is upright"
+    ],
+    "exercises": [
+      {
+        "id": "1",
+        "question": "If a grassland has GPP of 2000 gC/m²/yr and plant respiration of 800 gC/m²/yr, what is the NPP?",
+        "steps": [
+          "NPP = GPP − R",
+          "NPP = 2000 − 800"
+        ],
+        "answer": "NPP = 1200 gC/m²/yr"
+      }
+    ],
+    "visualization": {
+      "type": "simulation",
+      "component": "EcologicalPyramidSim",
+      "desc": "Interactive 3D ecological pyramids (number, biomass, energy) with a food-web editor and a 10% energy-transfer animation."
+    }
+  },
+  "exercises": [
+    {
+      "id": "1",
+      "question": "If a grassland has GPP of 2000 gC/m²/yr and plant respiration of 800 gC/m²/yr, what is the NPP?",
+      "steps": [
+        "NPP = GPP − R",
+        "NPP = 2000 − 800"
+      ],
+      "answer": "NPP = 1200 gC/m²/yr"
+    }
+  ],
+  "numericals": [
+    "Energy-flow drill: if producers fix 10,000 kJ, compute energy at T2, T3, T4."
+  ],
+  "diagrams": [
+    {
+      "caption": "Food chain in grassland",
+      "imageUrl": null,
+      "searchQuery": "grassland food chain producer consumer decomposer diagram"
+    },
+    {
+      "caption": "Food web in aquatic ecosystem",
+      "imageUrl": null,
+      "searchQuery": "aquatic ecosystem food web diagram"
+    },
+    {
+      "caption": "Energy flow pyramid",
+      "imageUrl": null,
+      "searchQuery": "ecological pyramid energy biomass number diagram"
+    },
+    {
+      "caption": "Nitrogen cycle",
+      "imageUrl": null,
+      "searchQuery": "nitrogen cycle fixation nitrification denitrification diagram"
+    },
+    {
+      "caption": "Carbon cycle",
+      "imageUrl": null,
+      "searchQuery": "carbon cycle photosynthesis respiration diagram"
+    },
+    {
+      "caption": "Water (hydrological) cycle",
+      "imageUrl": null,
+      "searchQuery": "water cycle evaporation transpiration precipitation diagram"
+    },
+    {
+      "caption": "Ecosystem components (biotic/abiotic)",
+      "imageUrl": null,
+      "searchQuery": "ecosystem biotic abiotic components diagram"
+    },
+    {
+      "caption": "Ecological succession",
+      "imageUrl": null,
+      "searchQuery": "ecological succession primary secondary seral stages"
+    },
+    {
+      "caption": "Population growth curves (J and S)",
+      "imageUrl": null,
+      "searchQuery": "population growth J curve S curve logistic exponential"
+    },
+    {
+      "caption": "Biomes of the world map",
+      "imageUrl": null,
+      "searchQuery": "world biomes map tundra desert rainforest"
+    },
+    {
+      "caption": "Ozone layer and depletion",
+      "imageUrl": null,
+      "searchQuery": "ozone layer depletion CFCs UV radiation diagram"
+    },
+    {
+      "title": "Food chain, food web, trophic level, ecological pyramids, productivity — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Food chain, food web, trophic level, ecological pyramids, productivity Ecology diagram",
+      "schematic": true,
+      "nodes": [
+        "Concept of ecosystem, structural and functional aspects of pond and forest ecosystem",
+        "Food chain, food web, trophic level, ecological pyramids, productivity",
+        "1. Topic Introduction — How Energy Moves Through Life",
+        "2. Food Chain, Food Web and Trophic Levels",
+        "3. Ecological Pyramids (NEB 2024 + 2023)",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Food chain, food web, trophic level, ecological pyramids, productivity — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Food chain, food web, trophic level, ecological pyramids, productivity labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Food chain: linear energy path; grazing vs detritus; trophic levels T1–T5; 10% law (Lindeman) → chains short, top predators rare.",
+        "Food web: interlocking chains — stable, realistic.",
+        "Pyramids: numbers (invert: tree-insects), biomass (invert: ocean phytoplankton), energy (always upright — heat lost one-way).",
+        "Food chain: Producer (TL1) → Primary consumer (TL2) → Secondary consumer (TL3) → Tertiary consumer (TL4)",
+        "10% rule: only ~10% of energy transfers between trophic levels"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "biology",
+    "unitId": "ecology",
+    "syllabusIndex": 29,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Ecosystem ecology: Concept of ecology, biotic and abiotic factors, species interactions",
+      "Concept of ecosystem, structural and functional aspects of pond and forest ecosystem"
+    ],
+    "leadsTo": [
+      "Biogeochemical cycles: carbon and nitrogen cycles; concept of succession",
+      "Ecological adaptation: Concept of adaptation, hydrophytes and xerophytes",
+      "Ecological imbalances: Greenhouse effects and climate change, depletion of ozone layer, acid rain and biological invasion"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "biology",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Ecology",
+    "nebPriorityScore": 64,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 29,
+    "nebQuestionNumbers": "Group B SAQ (5 marks)",
+    "askingPattern": "Group B SAQ (5 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Biology (Ecology), \"Food chain, food web, trophic level, ecological pyramids, productivity\" is a quantitative concept topic. It builds on: Ecosystem ecology: Concept of ecology, biotic and abiotic factors, species interactions; Concept of ecosystem, structural and functional aspects of pond and forest ecosystem. It prepares the learner for: Biogeochemical cycles: carbon and nitrogen cycles; concept of succession; Ecological adaptation: Concept of adaptation, hydrophytes and xerophytes. NEB asks it through Group B SAQ (5 marks).",
+    "coreConcept": "Energy flows, matter cycles: energy enters once and leaves as heat (one-way); nutrients cycle indefinitely — the fundamental asymmetry that makes ecosystems depend on constant solar input.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Ecosystem ecology: Concept of ecology, biotic and abiotic factors, species interactions and Concept of ecosystem, structural and functional aspects of pond and forest ecosystem before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Energy flows, matter cycles: energy enters once and leaves as heat (one-way); nutrients cycle indefinitely — the fundamental asymmetry that makes ecosystems depend on constant solar input."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Food chain: linear energy path; grazing vs detritus; trophic levels T1–T5; 10% law (Lindeman) → chains short, top predators rare. · Food web: interlocking chains — stable, realistic. · Pyramids: numbers (invert: tree-insects), biomass (invert: ocean phytoplankton), energy (always upright — heat lost one-way). · NPP = GPP − R; units kcal m⁻² yr⁻¹. 2022 numerical: 4800 − 1200 = 3600."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Food chain: Producer (TL1) → Primary consumer (TL2) → Secondary consumer (TL3) → Tertiary consumer (TL4) · 10% rule: only ~10% of energy transfers between trophic levels · GPP = total photosynthesis; NPP = GPP − plant respiration (R) · Pyramid of energy: always upright; each level < the one below"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — How Energy Moves Through Life → 2. Food Chain, Food Web and Trophic Levels → 3. Ecological Pyramids (NEB 2024 + 2023) → 4. Productivity"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Covers only: food chain, food web, trophic level, ecological pyramids (within Ecology). · Out of scope here: topics of neighbouring units in Biology — don't mix them. · State the limit / condition where a formula or rule stops being valid before applying it."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Grassland chain — grass → grasshopper → frog → snake → hawk. · Banyan-inversion — one tree, many insects: inverted number pyramid. · Why is a meat-heavy human diet ecologically expensive?\n\nAnswer. By the 10% law, only about one-tenth of the energy at each trophic level reaches the next. Eating grain directly puts a person at T2 and harvests ~10× more energy per hectare than eating grain-fed animals, which puts the person at T3. A meat-heavy diet therefore demands far more land, water and primary production to deliver the same calories — it supports fewer people per hectare and leaves a larger ecological footprint."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Most-tested: food chain vs web + 10% law (2024), energy pyramid upright (2024), numbers vs biomass inversion (2023), NPP numerical (2022). · Diagram-worthy: grazing + detritus chains, three pyramids side by side, energy flow diagram with heat arrows. · \"NPP = GPP − R: Net is after the plant's own rent.\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Concept of ecosystem, structural and functional aspects of pond and forest ecosystem",
+      "Read the core definition: Energy flows, matter cycles: energy enters once and leaves as heat (one-way); nutrients cycle indefinitely — the fundamental asymmetry that…",
+      "Study 1. Topic Introduction — How Energy Moves Through Life",
+      "Study 2. Food Chain, Food Web and Trophic Levels",
+      "Study 3. Ecological Pyramids (NEB 2024 + 2023)",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — How Energy Moves Through Life",
+        "2. Food Chain, Food Web and Trophic Levels",
+        "3. Ecological Pyramids (NEB 2024 + 2023)",
+        "4. Productivity"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "1…",
+        "GP…",
+        "Pyr…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "O…",
+        "St…"
+      ],
+      "applications": [
+        "…",
+        "*…",
+        "Wh…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…",
+        "**…"
+      ],
+      "workedPractice": [
+        "…",
+        "I…"
+      ],
+      "examFocus": [
+        "…",
+        "D…",
+        "\"N…"
+      ]
+    },
+    "summary": "Energy moves through ecosystems in food chains — grass → grasshopper → frog → snake → hawk — or, more realistically, in food webs of interlocking chains that buffer species loss. Lindeman's ten percent law governs every step: ~90% of energy is lost as heat, so chains stay short and top predators rare. Ecological pyramids depict this: numbers can invert (one banyan, countless insects), biomass can invert (ocean plankton), but the pyramid of energy is always upright because heat cannot flow back. Productivity quantifies the flow — GPP minus plant respiration gives NPP (4800 − 1200 = 3600 kcal m⁻² yr⁻¹ in the 2022 numerical) — the energy budget on which every consumer, including us, draws."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**Short answer (2m):** Define trophic level.\n\n**Answer.** The **position an organism occupies in a food chain**, decided by its source of energy: T1 producers, T2 primary consumers (herbivores), T3 secondary consumers (carnivores), T4 tertiary consumers/top carnivores. Because only ~10% of energy passes upward (Lindeman's 10% law), chains rarely exceed four or five levels.",
+      "***Grassland chain*** — grass → grasshopper → frog → snake → hawk.",
+      "***Banyan-inversion*** — one tree, many insects: inverted number pyramid.",
+      "Explain: Food chain: linear energy path; grazing vs detritus; trophic levels T1–T5; 10% law (Lindeman) → chains short, top predators rare.",
+      "Explain: Food web: interlocking chains — stable, realistic."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Food chain, food web, trophic level, ecological pyramids, productivity\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Food chain, food web, trophic level, ecological pyramids, productivity — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Food chain: linear energy path; grazing vs detritus; trophic levels T1–T5; 10% law (Lindeman) → chains short, top predators rare.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Food web: interlocking chains — stable, realistic.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "Pyramids: numbers (invert: tree-insects), biomass (invert: ocean phytoplankton), energy (always upright — heat lost one-way).",
+          "concept"
+        ],
+        [
+          "Key point 4",
+          "NPP = GPP − R; units kcal m⁻² yr⁻¹. 2022 numerical: 4800 − 1200 = 3600.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Food chain: Producer (TL1) → Primary consumer (TL2) → Secondary consumer (TL3) → Tertiary consumer (TL4)",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "10% rule: only ~10% of energy transfers between trophic levels",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "GPP vs NPP",
+          "GPP = total fixed; NPP = GPP − respiration = what's actually stored and available."
+        ],
+        [
+          "Standing crop vs productivity",
+          "standing crop = biomass at an instant (snapshot); productivity = rate of production over time (movie)."
+        ],
+        [
+          "Grazing vs detritus chain",
+          "grazing starts with living plants; detritus starts with dead organic matter — in forests the detritus chain dominates."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Food chain: Producer (TL1) → Primary consumer (TL2) → Secondary consumer (TL3) → Tertiary consumer (TL4)",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "10% rule: only ~10% of energy transfers between trophic levels",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "GPP = total photosynthesis; NPP = GPP − plant respiration (R)",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "\"NPP = GPP − R: Net is after the plant's own rent.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The 10% law was proposed by:",
+          "B",
+          "Lindeman's trophic-dynamics."
+        ],
+        [
+          "Q2",
+          "Which ecological pyramid is ALWAYS upright?",
+          "C"
+        ],
+        [
+          "Q3",
+          "Approximately what percentage of energy transfers between trophic levels?",
+          "B"
+        ],
+        [
+          "Q4",
+          "NPP is calculated as:",
+          "B"
+        ],
+        [
+          "Q5",
+          "An inverted pyramid of numbers occurs when:",
+          "B"
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Food chain, food web, trophic level, ecological pyramids, productivity — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Food chain, food web, trophic level, ecological pyramids, productivity Ecology diagram",
+      "schematic": true,
+      "nodes": [
+        "Concept of ecosystem, structural and functional aspects of pond and forest ecosystem",
+        "Food chain, food web, trophic level, ecological pyramids, productivity",
+        "1. Topic Introduction — How Energy Moves Through Life",
+        "2. Food Chain, Food Web and Trophic Levels",
+        "3. Ecological Pyramids (NEB 2024 + 2023)",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Food chain, food web, trophic level, ecological pyramids, productivity — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Food chain, food web, trophic level, ecological pyramids, productivity labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Food chain: linear energy path; grazing vs detritus; trophic levels T1–T5; 10% law (Lindeman) → chains short, top predators rare.",
+        "Food web: interlocking chains — stable, realistic.",
+        "Pyramids: numbers (invert: tree-insects), biomass (invert: ocean phytoplankton), energy (always upright — heat lost one-way).",
+        "Food chain: Producer (TL1) → Primary consumer (TL2) → Secondary consumer (TL3) → Tertiary consumer (TL4)",
+        "10% rule: only ~10% of energy transfers between trophic levels"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Food chain, food web, trophic level, ecological pyramids, productivity",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Energy moves through ecosystems in food chains — grass → grasshopper → frog → snake → hawk — or, more realistically, in food webs of interlocking chains that buffer species loss. Lindeman's ten percent law governs every step: ~90% of energy is lost as heat, so chains stay short and top predators rare. Ecological pyramids depict this: numbers can invert (one banyan, countless insects), biomass can invert (ocean plankton), but the pyramid of energy is always upright because heat cannot flow back. Productivity quantifies the flow — GPP minus plant respiration gives NPP (4800 − 1200 = 3600 kcal m⁻² yr⁻¹ in the 2022 numerical) — the energy budget on which every consumer, including us, draws.",
+          "**Energy flows, matter cycles:** energy enters once and leaves as heat (one-way); nutrients cycle indefinitely — the fundamental asymmetry that makes ecosystems depend on constant solar input.",
+          "Food chain: linear energy path; grazing vs detritus; trophic levels T1–T5; 10% law (Lindeman) → chains short, top predators rare.",
+          "Food web: interlocking chains — stable, realistic."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — How Energy Moves Through Life",
+          "2. Food Chain, Food Web and Trophic Levels",
+          "3. Ecological Pyramids (NEB 2024 + 2023)",
+          "4. Productivity",
+          "\"Every meal is ten percent of the last one — the tax of thermodynamics.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Food chain: Producer (TL1) → Primary consumer (TL2) → Secondary consumer (TL3) → Tertiary consumer (TL4)",
+          "10% rule: only ~10% of energy transfers between trophic levels",
+          "GPP = total photosynthesis; NPP = GPP − plant respiration (R)",
+          "Pyramid of energy: always upright; each level < the one below"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***Grassland chain*** — grass → grasshopper → frog → snake → hawk.",
+          "***Banyan-inversion*** — one tree, many insects: inverted number pyramid."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**GPP vs NPP:** GPP = total fixed; NPP = GPP − respiration = what's actually stored and available.",
+          "**Standing crop vs productivity:** standing crop = biomass at an instant (snapshot); productivity = rate of production over time (movie).",
+          "**Grazing vs detritus chain:** grazing starts with living plants; detritus starts with dead organic matter — in forests the detritus chain dominates."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"NPP = GPP − R: Net is after the plant's own rent.\"",
+          "Most-tested: food chain vs web + 10% law (2024), energy pyramid upright (2024), numbers vs biomass inversion (2023), NPP numerical (2022).",
+          "Diagram-worthy: grazing + detritus chains, three pyramids side by side, energy flow diagram with heat arrows."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks)",
+          "**Short answer (2m):** Define trophic level.\n\n**Answer.** The **position an organism occupies in a food chain**, decided by its source of energy: T1 producers, T2 primary consumers (herbivores), T3 secondary consumers (carnivores), T4 tertiary consumers/top carnivores. Because only ~10% of energy passes upward (Lindeman's 10% law), chains rarely exceed four or five levels."
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,606 @@
+{
+  "title": "Percentage Composition",
+  "unitSlug": "foundation-and-fundamentals",
+  "topicSlug": "percentage-composition",
+  "topicTitle": "Percentage Composition",
+  "relevance": 100,
+  "notes": [
+    "Matter: anything with mass and volume.",
+    "Atoms: basic unit of elements.",
+    "Molecules: combinations of atoms.",
+    "Mixtures: physical combinations, separable.",
+    "Pure substances: elements and compounds.",
+    "**Composition calculations — classified by question type**\n\n| Question | Route | Output |\n|---|---|---|\n| Percentage of element | mass of element / molar mass x 100 | % composition |\n| Empirical formula | Convert % to moles, simplest ratio | EF |\n| Molecular formula | EF x (molar mass / EF mass) | MF |\n| Water of crystallisation | Mass loss on heating | x in salt.xH2O |",
+    "## Foundations of chemistry",
+    "Chemistry studies composition, structure and change of matter. Matter is anything with mass and volume; it exists as elements (one kind of atom), compounds (fixed ratio of elements chemically combined) or mixtures (variable ratio, separable physically). Physical changes alter state or form without new substances; chemical changes make new substances. Measurement uses SI units and significant figures, and every chemical question starts with the mole: 1 mol = 6.022×10²³ particles = molar mass in grams.",
+    "### Diagram: Percentage composition - figure 1\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Percentage composition - figure 1 reaction scheme\">\n<rect x=\"70\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reactant</text>\n  <rect x=\"250\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">conditions</text>\n  <rect x=\"430\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">product</text>\n  <polyline points=\"210,120 230,120 230,120 244,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,120 236,115 236,125\" fill=\"#4a5568\"/>\n  <polyline points=\"390,120 410,120 410,120 424,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,120 416,115 416,125\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Percentage composition - figure 1</text>\n</svg>\n```",
+    "### Diagram: Percentage composition - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Percentage composition - figure 2 comparison table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observation</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reason</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">colour</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">changes</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">ions</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">gas/solid</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">bonds</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">released</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">exothermic</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Percentage composition - figure 2</text>\n</svg>\n```",
+    "### Diagram: Percentage composition - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Percentage composition - figure 3 structure layers\">\n<rect x=\"140\" y=\"60\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"84\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">shell - outer</text>\n  <rect x=\"140\" y=\"102\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"126\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">subshell - s, p, d</text>\n  <rect x=\"140\" y=\"144\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"168\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">orbital - 2 electrons</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Percentage composition - figure 3</text>\n</svg>\n```",
+    "### Diagram: Percentage composition - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Percentage composition - figure 4 composition\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 242.9,222.8 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"247.1\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">40%</text>\n  <path d=\"M190,150 L242.9,222.8 A90,90 0 0 1 104.4,177.8 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"207.1\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,177.8 A90,90 0 0 1 137.1,77.2 Z\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"132.9\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <path d=\"M190,150 L137.1,77.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"92.9\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">10%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element A</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element B</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element C</text>\n  <rect x=\"330\" y=\"170\" width=\"14\" height=\"14\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"182\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">other</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Percentage composition - figure 4</text>\n</svg>\n```",
+    "### Diagram: Percentage composition - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Percentage composition - figure 5 trend sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">down the group</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">property</text>\n  <polyline points=\"80,80 180,110 280,140 380,175 460,205\" fill=\"none\" stroke=\"#b7791f\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">gradual change</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Percentage composition - figure 5</text>\n</svg>\n```"
+  ],
+  "confusion": [
+    "❌ All cells look the same under a microscope. ✅ Prokaryotic cells lack membrane-bound organelles; eukaryotic cells have them.",
+    "❌ DNA and RNA are identical in structure. ✅ DNA is double-stranded with deoxyribose and thymine; RNA is single-stranded with ribose and uracil.",
+    "❌ Mitosis produces genetically different cells. ✅ Mitosis produces genetically identical diploid daughter cells.",
+    "❌ Meiosis produces identical cells. ✅ Meiosis produces 4 genetically diverse haploid gametes.",
+    "❌ Crossing over occurs in mitosis. ✅ Crossing over occurs in Prophase I of meiosis only.",
+    "❌ All enzymes are proteins. ✅ Most enzymes are proteins; some RNA molecules (ribozymes) also have catalytic activity.",
+    "❌ ATP is the only energy currency. ✅ GTP, UTP, and CTP also serve as energy carriers in specific pathways.",
+    "❌ Photosynthesis occurs in all plant cells. ✅ Photosynthesis occurs only in cells containing chloroplasts (mainly mesophyll).",
+    "❌ Respiration and photosynthesis are opposite processes with same equation. ✅ They are complementary but occur in different organelles and under different conditions.",
+    "❌ Oxygen is produced during respiration. ✅ Oxygen is consumed in aerobic respiration; produced during photosynthesis.",
+    "❌ Food chain shows all feeding relationships. ✅ Food chain is linear; food web shows interconnected feeding relationships.",
+    "❌ 90% of energy is transferred to next trophic level. ✅ Only ~10% energy transfers; ~90% lost as heat.",
+    "❌ Biomagnification decreases toxin concentration up the food chain. ✅ Biomagnification increases toxin concentration at higher trophic levels.",
+    "❌ Carbon cycle only involves plants and animals. ✅ Carbon cycle involves atmosphere, oceans, fossils, rocks, and decomposers.",
+    "❌ Nitrogen fixation only occurs in bacteria. ✅ Some lightning and industrial processes (Haber) also fix nitrogen.",
+    "❌ All fungi are harmful. ✅ Many fungi are beneficial (decomposers, mycorrhizae, food, antibiotics like penicillin).",
+    "❌ Viruses are living organisms. ✅ Viruses are acellular — they cannot reproduce without a host and lack metabolism.",
+    "❌ Bacteria are always harmful. ✅ Most bacteria are harmless or beneficial (gut flora, nitrogen fixation, decomposition).",
+    "❌ Gram-positive and Gram-negative differ only in color. ✅ Gram-positive has thick peptidoglycan layer; Gram-negative has thin layer + outer membrane.",
+    "❌ Natural selection creates perfect organisms. ✅ Natural selection favors traits suited to current environment; environments change.",
+    "❌ Evolution is goal-oriented. ✅ Evolution has no goal; it acts on random variation filtered by selection.",
+    "❌ Homologous and analogous structures mean the same thing. ✅ Homologous = common ancestry (divergent); Analogous = similar function, different origin (convergent).",
+    "❌ Fossils are preserved bones only. ✅ Fossils include impressions, trace fossils, amber-preserved organisms, and molecular fossils.",
+    "❌ Lamarckism is completely wrong. ✅ Lamarck's inheritance of acquired characteristics is largely rejected, but epigenetics shows some environmental effects can be inherited.",
+    "❌ Five-kingdom classification is outdated. ✅ Six-kingdom (adding Archaea) and phylogenetic systems are more current, but five-kingdom remains useful for education.",
+    "❌ Binomial nomenclature names change frequently. ✅ Names are stable once formally published; changes require formal revision by taxonomic authorities.",
+    "❌ All algae are aquatic. ✅ Some algae live in soil, on tree bark, or in symbiotic relationships (lichens).",
+    "❌ Bryophytes have vascular tissue. ✅ Bryophytes (mosses, liverworts, hornworts) lack true vascular tissue (xylem/phloem).",
+    "❌ Gymnosperms produce flowers. ✅ Gymnosperms have naked seeds in cones; angiosperms produce flowers and enclosed seeds.",
+    "❌ Double fertilization occurs in gymnosperms. ✅ Double fertilization (zygote + endosperm) is unique to angiosperms.",
+    "❌ Earthworms have an open circulatory system. ✅ Earthworms have a closed circulatory system with dorsal and ventral vessels.",
+    "❌ Frogs breathe only through lungs. ✅ Frogs use cutaneous respiration (skin), buccal cavity, and lungs.",
+    "❌ Conservation only means protecting animals. ✅ Conservation includes genetic, species, and ecosystem diversity; in-situ and ex-situ strategies.",
+    "❌ In-situ and ex-situ conservation are the same. ✅ In-situ = conservation in natural habitat (national parks); Ex-situ = conservation outside habitat (zoos, seed banks)."
+  ],
+  "practice": [
+    "Practice distinguishing prokaryotic from eukaryotic cells.",
+    "Practice drawing and labeling the fluid mosaic model of the cell membrane.",
+    "Practice explaining the steps of mitosis with diagrams.",
+    "Practice explaining the stages of meiosis and comparing with mitosis.",
+    "Practice calculating chromosome numbers at different stages of cell division.",
+    "Practice drawing chemical structures of carbohydrates, proteins, lipids, and nucleic acids.",
+    "Practice explaining the central dogma: DNA → RNA → protein.",
+    "Practice explaining the steps of transcription and translation.",
+    "Practice drawing food chains and food webs for different ecosystems.",
+    "Practice constructing ecological pyramids (energy, biomass, numbers).",
+    "Practice tracing carbon and nitrogen cycles with all major steps.",
+    "Practice defining and giving examples of symbiotic relationships (mutualism, commensalism, parasitism).",
+    "Practice classifying organisms into five kingdoms with diagnostic features.",
+    "Practice creating dichotomous keys for plant and animal identification.",
+    "Practice distinguishing homologous from analogous structures with examples.",
+    "Practice drawing and labeling the evolutionary tree of humans.",
+    "Practice describing the life cycle of bryophytes, pteridophytes, gymnosperms, and angiosperms.",
+    "Practice explaining double fertilization with diagrams.",
+    "Practice describing the external and internal anatomy of earthworm and frog.",
+    "Practice explaining systems of earthworm (digestive, circulatory, nervous, excretory, reproductive).",
+    "Practice explaining systems of frog (digestive, circulatory, respiratory, excretory, nervous).",
+    "Practice listing sources and effects of air, water, and soil pollution.",
+    "Practice describing control measures for different types of pollution.",
+    "Practice mapping Nepal's national parks and protected areas.",
+    "Practice listing IUCN categories with examples of endangered species in Nepal.",
+    "Practice comparing in-situ and ex-situ conservation strategies."
+  ],
+  "universalFacts": [],
+  "animation3D": "chemistry",
+  "motionGraphics": "chemistry",
+  "examples": [
+    "Percentage composition worked: in H₂O, %H = (2×1)/18 × 100 = 11.1 %, %O = 88.9 % — every 18 g of water carries 2 g of hydrogen, the arithmetic fertiliser bags and ore grades are built on.",
+    "Air's composition is volume-percent, not mass: 78 % N₂ by volume but only ~75 % by mass — a reminder that gas percentages are counted in moles, not grams."
+  ],
+  "practiceQuestions": [
+    "Compute % C in glucose (C₆H₁₂O₆).",
+    "Practice distinguishing prokaryotic from eukaryotic cells.",
+    "Practice drawing and labeling the fluid mosaic model of the cell membrane.",
+    "Practice explaining the steps of mitosis with diagrams.",
+    "Practice explaining the stages of meiosis and comparing with mitosis.",
+    "Practice calculating chromosome numbers at different stages of cell division.",
+    "Practice drawing chemical structures of carbohydrates, proteins, lipids, and nucleic acids.",
+    "Practice explaining the central dogma: DNA → RNA → protein.",
+    "Find the empirical formula from percentage data.",
+    "Practice explaining the steps of transcription and translation.",
+    "Practice drawing food chains and food webs for different ecosystems.",
+    "Practice constructing ecological pyramids (energy, biomass, numbers).",
+    "Practice tracing carbon and nitrogen cycles with all major steps.",
+    "Practice defining and giving examples of symbiotic relationships (mutualism, commensalism, parasitism).",
+    "Compute % C in glucose (C₆H₁₂O₆).",
+    "Practice classifying organisms into five kingdoms with diagnostic features.",
+    "Find the empirical formula from percentage data.",
+    "Practice creating dichotomous keys for plant and animal identification.",
+    "Practice distinguishing homologous from analogous structures with examples.",
+    "Practice drawing and labeling the evolutionary tree of humans.",
+    "Compute % C in glucose (C₆H₁₂O₆).",
+    "Practice describing the life cycle of bryophytes, pteridophytes, gymnosperms, and angiosperms.",
+    "Practice explaining double fertilization with diagrams.",
+    "Find the empirical formula from percentage data.",
+    "Practice describing the external and internal anatomy of earthworm and frog.",
+    "Practice explaining systems of earthworm (digestive, circulatory, nervous, excretory, reproductive).",
+    "Practice explaining systems of frog (digestive, circulatory, respiratory, excretory, nervous).",
+    "Compute % C in glucose (C₆H₁₂O₆).",
+    "Practice listing sources and effects of air, water, and soil pollution.",
+    "Practice describing control measures for different types of pollution.",
+    "Practice mapping Nepal's national parks and protected areas.",
+    "Practice listing IUCN categories with examples of endangered species in Nepal.",
+    "Practice comparing in-situ and ex-situ conservation strategies.",
+    "Find the empirical formula from percentage data."
+  ],
+  "formulas": [],
+  "keyPoints": [],
+  "summary": "Composition calculations — classified by question type\n\n| Question | Route | Output |\n|---|---|---|\n| Percentage of element | mass of element / molar mass x 100 | % composition |\n| Empirical formula | Convert % to moles, simplest ratio | EF |\n| Molecular formula | EF x (molar mass / EF mass) | MF |\n| Water of crystalli…",
+  "specialNotes": [
+    "Percentage composition underpins purity analysis and formula determination — link the two uses."
+  ],
+  "importantStatements": [],
+  "importantNotes": [
+    "Important note regarding 03 percentage composition."
+  ],
+  "examShortTricks": [],
+  "examNotes": [
+    "Percentage questions are 'free marks' — write the formula (% = part/whole × 100) before substituting; the marker looks for it.",
+    "For hydrates, remember water of crystallisation counts in the molar mass (CuSO₄·5H₂O = 249.5, not 159.5)."
+  ],
+  "mcs": [
+    {
+      "question": "% of an element = (mass of element in formula / molar mass) ×",
+      "options": [
+        "10",
+        "100",
+        "1000",
+        "22.4"
+      ],
+      "answer": "B",
+      "explanation": "Standard formula."
+    },
+    {
+      "question": "The % of oxygen in H₂O is:",
+      "options": [
+        "11.1%",
+        "88.9%",
+        "50%",
+        "16%"
+      ],
+      "answer": "B",
+      "explanation": "16/18."
+    }
+  ],
+  "importantTasks": [
+    "Task for studying 03 percentage composition."
+  ],
+  "duplicateType": 2,
+  "tabGroup": "03-percentage-composition",
+  "mcqs": [
+    {
+      "question": "% of an element = (mass of element in formula / molar mass) ×",
+      "options": [
+        "10",
+        "100",
+        "1000",
+        "22.4"
+      ],
+      "answer": "B",
+      "explanation": "Standard formula."
+    },
+    {
+      "question": "The % of oxygen in H₂O is:",
+      "options": [
+        "11.1%",
+        "88.9%",
+        "50%",
+        "16%"
+      ],
+      "answer": "B",
+      "explanation": "16/18."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Calculate the % of nitrogen in NH₄NO₃ (N = 14, H = 1, O = 16).",
+      "steps": [
+        "Molar mass = 2(14) + 4(1) + 14 + 3(16) = 80",
+        "Mass of N = 28",
+        "%N = 28/80 × 100"
+      ],
+      "answer": "35%."
+    },
+    {
+      "id": "2",
+      "question": "Find the % of water of crystallisation in FeSO₄·7H₂O (Fe = 56, S = 32, O = 16, H = 1).",
+      "steps": [
+        "7H₂O = 7 × 18 = 126",
+        "Formula mass = 56 + 32 + 64 + 126 = 278",
+        "%H₂O = 126/278 × 100"
+      ],
+      "answer": "45.3%."
+    },
+    {
+      "id": "3",
+      "question": "A 2.0 g sample of an oxide of iron contains 1.4 g Fe. Find the % composition.",
+      "steps": [
+        "%Fe = 1.4/2.0 × 100 = 70",
+        "%O = 100 − 70 = 30"
+      ],
+      "answer": "Fe 70%, O 30%."
+    }
+  ],
+  "visualization": {
+    "type": "interactive",
+    "component": "MatterClassifier",
+    "desc": "Interactive matter classification tool"
+  },
+  "visualType": "percentage-composition",
+  "numericals": [
+    "Problem: Calculate the percentage of N in NH₃ and urea and compare."
+  ],
+  "importantConcepts": [
+    "Percentage composition = (mass of element in one formula unit / molar mass) × 100 — e.g. urea CO(NH₂)₂: N = 28/60 × 100 = 46.7%, the highest of any solid fertiliser.",
+    "Reverse direction: percentage data → empirical formula via mole ratios (assume 100 g, divide by atomic masses, normalise) — the forward and reverse uses make this the workhorse of formula analysis."
+  ],
+  "diagrams": [
+    {
+      "title": "Percentage Composition — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Percentage Composition  diagram",
+      "schematic": true,
+      "nodes": [
+        "Percentage Composition",
+        "Foundations of chemistry",
+        "Diagram: Percentage composition - figure 1",
+        "Diagram: Percentage composition - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Percentage Composition — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Percentage Composition labelled diagram",
+      "schematic": true,
+      "nodes": [],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "foundation-and-fundamentals",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (), \"Percentage Composition\" is a quantitative concept topic. It is an entry concept of this unit. It completes the unit's conceptual chain.",
+    "coreConcept": "Percentage composition = (mass of element in one formula unit / molar mass) × 100 — e.g. urea CO(NH₂)₂: N = 28/60 × 100 = 46.7%, the highest of any solid fertiliser.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: ."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Percentage composition = (mass of element in one formula unit / molar mass) × 100 — e.g. urea CO(NH₂)₂: N = 28/60 × 100 = 46.7%, the highest of any solid fertiliser."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Core point for 03 percentage composition. · Percentage composition = (mass of element in one formula unit / molar mass) × 100 — e.g. urea CO(NH₂)₂: N = 28/60 × 100 = 46.7%, the highest of any solid fertiliser. · Reverse direction: percentage data → empirical formula via mole ratios (assume 100 g, divide by atomic masses, normalise) — the forward and reverse uses make this the workhorse of formula analysis."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "$F = m \\cdot a$ (relevant formula for 03 percentage composition)"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Foundations of chemistry → Diagram: Percentage composition - figure 1 → Diagram: Percentage composition - figure 2 → Diagram: Percentage composition - figure 3"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Percentage composition worked: in H₂O, %H = (2×1)/18 × 100 = 11.1 %, %O = 88.9 % — every 18 g of water carries 2 g of hydrogen, the arithmetic fertiliser bags and ore grades are built on. · Air's composition is volume-percent, not mass: 78 % N₂ by volume but only ~75 % by mass — a reminder that gas percentages are counted in moles, not grams. · Practice distinguishing prokaryotic from eukaryotic cells."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Percentage questions are 'free marks' — write the formula (% = part/whole × 100) before substituting; the marker looks for it. · For hydrates, remember water of crystallisation counts in the molar mass (CuSO₄·5H₂O = 249.5, not 159.5). · Recall the formula for Percentage Composition."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite:",
+      "Read the core definition: Percentage composition = (mass of element in one formula unit / molar mass) × 100 — e.g. urea CO(NH₂)₂: N = 28/60 × 100 = 46.7%, the highest…",
+      "Study Foundations of chemistry",
+      "Study Diagram: Percentage composition - figure 1",
+      "Study Diagram: Percentage composition - figure 2",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "P…",
+        "Re…"
+      ],
+      "mechanism": [
+        "Foundations of chemistry",
+        "Diagram: Percentage composition - figure 1",
+        "Diagram: Percentage composition - figure 2",
+        "Diagram: Percentage composition - figure 3"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "A…",
+        "Pr…",
+        "Pra…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…",
+        "❌ M…"
+      ],
+      "workedPractice": [
+        "…",
+        "P…",
+        "Pr…",
+        "Pra…"
+      ],
+      "examFocus": [
+        "…",
+        "F…",
+        "Re…"
+      ]
+    },
+    "summary": "Composition calculations — classified by question type\n\n| Question | Route | Output |\n|---|---|---|\n| Percentage of element | mass of element / molar mass x 100 | % composition |\n| Empirical formula | Convert % to moles, simplest ratio | EF |\n| Molecular formula | EF x (molar mass / EF mass) | MF |\n| Water of crystalli…"
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "Compute % C in glucose (C₆H₁₂O₆).",
+      "Practice distinguishing prokaryotic from eukaryotic cells.",
+      "Practice drawing and labeling the fluid mosaic model of the cell membrane.",
+      "Practice explaining the steps of mitosis with diagrams.",
+      "Practice explaining the stages of meiosis and comparing with mitosis."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Percentage Composition\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Percentage Composition — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Percentage composition = (mass of element in one formula unit / molar mass) × 100 — e.g. urea CO(NH₂)₂: N = 28/60 × 100 = 46.7%, the highest of any solid fertiliser.",
+          "definition"
+        ],
+        [
+          "Core concept",
+          "Reverse direction: percentage data → empirical formula via mole ratios (assume 100 g, divide by atomic masses, normalise) — the forward and reverse uses make this the workhorse of formula analysis.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ All cells look the same under a microscope. ✅ Prokaryotic cells lack membrane-bound organelles; eukaryotic cells have them."
+        ],
+        [
+          "Common error",
+          "❌ DNA and RNA are identical in structure. ✅ DNA is double-stranded with deoxyribose and thymine; RNA is single-stranded with ribose and uracil."
+        ],
+        [
+          "Common error",
+          "❌ Mitosis produces genetically different cells. ✅ Mitosis produces genetically identical diploid daughter cells."
+        ],
+        [
+          "Common error",
+          "❌ Meiosis produces identical cells. ✅ Meiosis produces 4 genetically diverse haploid gametes."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "% of an element = (mass of element in formula / molar mass) ×",
+          "B",
+          "Standard formula."
+        ],
+        [
+          "Q2",
+          "The % of oxygen in H₂O is:",
+          "B",
+          "16/18."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Percentage Composition — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Percentage Composition  diagram",
+      "schematic": true,
+      "nodes": [
+        "Percentage Composition",
+        "Foundations of chemistry",
+        "Diagram: Percentage composition - figure 1",
+        "Diagram: Percentage composition - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Percentage Composition — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Percentage Composition labelled diagram",
+      "schematic": true,
+      "nodes": [],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Percentage Composition",
+    "classification": "Syllabus topic",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Composition calculations — classified by question type\n\n| Question | Route | Output |\n|---|---|---|\n| Percentage of element | mass of element / molar mass x 100 | % composition |\n| Empirical formula | Convert % to moles, simplest ratio | EF |\n| Molecular formula | EF x (molar mass / EF mass) | MF |\n| Water of crystalli…",
+          "Percentage composition = (mass of element in one formula unit / molar mass) × 100 — e.g. urea CO(NH₂)₂: N = 28/60 × 100 = 46.7%, the highest of any solid fertiliser.",
+          "Reverse direction: percentage data → empirical formula via mole ratios (assume 100 g, divide by atomic masses, normalise) — the forward and reverse uses make this the workhorse of formula analysis."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Foundations of chemistry",
+          "Diagram: Percentage composition - figure 1",
+          "Diagram: Percentage composition - figure 2",
+          "Diagram: Percentage composition - figure 3"
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": []
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Percentage composition worked: in H₂O, %H = (2×1)/18 × 100 = 11.1 %, %O = 88.9 % — every 18 g of water carries 2 g of hydrogen, the arithmetic fertiliser bags and ore grades are built on.",
+          "Air's composition is volume-percent, not mass: 78 % N₂ by volume but only ~75 % by mass — a reminder that gas percentages are counted in moles, not grams."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ All cells look the same under a microscope. ✅ Prokaryotic cells lack membrane-bound organelles; eukaryotic cells have them.",
+          "❌ DNA and RNA are identical in structure. ✅ DNA is double-stranded with deoxyribose and thymine; RNA is single-stranded with ribose and uracil.",
+          "❌ Mitosis produces genetically different cells. ✅ Mitosis produces genetically identical diploid daughter cells.",
+          "❌ Meiosis produces identical cells. ✅ Meiosis produces 4 genetically diverse haploid gametes."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Percentage questions are 'free marks' — write the formula (% = part/whole × 100) before substituting; the marker looks for it.",
+          "For hydrates, remember water of crystallisation counts in the molar mass (CuSO₄·5H₂O = 249.5, not 159.5)."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Compute % C in glucose (C₆H₁₂O₆).",
+          "Practice distinguishing prokaryotic from eukaryotic cells."
+        ]
+      }
+    ]
+  }
+}

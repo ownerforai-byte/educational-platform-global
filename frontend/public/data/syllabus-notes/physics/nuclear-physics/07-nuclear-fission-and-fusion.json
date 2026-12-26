@@ -1,0 +1,684 @@
+{
+  "title": "Nuclear Fission and Fusion",
+  "unitSlug": "nuclear-physics",
+  "topicSlug": "nuclear-fission-and-fusion",
+  "topicTitle": "Nuclear fission and fusion",
+  "relevance": 100,
+  "notes": [
+    "## 1. Topic Introduction — Splitting and Joining for Energy\n\nBoth routes to nuclear energy walk up the binding-energy curve toward iron: **fission** splits a heavy nucleus, **fusion** joins light ones. Each gram of fuel converts milligrams of mass into energy millions of times beyond any chemical reaction.",
+    "## 2. Fundamental Concepts (NEB 2022)\n\n### 2.1 Nuclear fission\n\nA heavy nucleus (A > 200) absorbs a neutron and splits into two medium nuclei plus neutrons and energy:\n$$^{235}_{92}U + n \\rightarrow ^{141}_{56}Ba + ^{92}_{36}Kr + 3n + \\text{energy}$$\n- The fragments have higher BE/A than uranium — the mass difference appears as ~200 MeV per fission.\n- Released neutrons can trigger further fissions: a **chain reaction** (controlled in reactors via moderators and control rods; uncontrolled in weapons).\n- Used in nuclear reactors.\n\n### 2.2 Nuclear fusion\n\nTwo light nuclei merge into a heavier one, releasing energy:\n$$^{2}_{1}H + ^{3}_{1}H \\rightarrow ^{4}_{2}He + n + 17.6 \\text{ MeV}$$\n- Requires enormous temperature (~10⁸ K) to overcome Coulomb repulsion — hence \"thermonuclear\".\n- Powers the Sun and stars; the goal of fusion reactors (plasma confinement). Per kilogram, fusion releases more energy than fission.\n\n### 2.3 Why both release energy (NEB 2022, 3m)\n\nThe BE/A curve peaks at iron-56. Heavy nuclei fission and light nuclei fuse — each move **toward the iron peak raises BE/A**, and the increase times the nucleon count is the energy released, supplied by the corresponding mass loss (Δm c²).\n\n### 2.4 Comparison (NEB 2022, 3m)\n\n| | Fission | Fusion |\n|---|---|---|\n| Process | Heavy nucleus splits | Light nuclei combine |\n| Example | ²³⁵U + n → ¹⁴¹Ba + ⁹²Kr + 3n | ²H + ³H → ⁴He + n |\n| Conditions | Neutron capture; possible at room T | ~10⁸ K (thermonuclear) |\n| Energy per event | ~200 MeV | 17.6 MeV (but higher per kg) |\n| By-products | Radioactive waste | Mostly harmless helium |\n| Application | Reactors | Stars; experimental reactors |",
+    "## 3. Conceptual Relationships\n\n- **To Topic 109:** the BE/A curve is the master explanation of both processes.\n- **To Topic 108:** the released energy equals the mass loss × c².\n- **To Topic 107:** fission fragments are radioactive isotopes with their own half-lives.",
+    "## 4. Exam Orientation and Previous Year Questions (NEB)\n\n### 4.1 Verified PYQs from the solved-paper bank\n\n| Year | Unit | Topic | Question | Marks | Type |\n|---|---|---|---|---|---|\n| 2078/2022 | Nuclear physics | Fission & fusion | Distinguish between nuclear fission and nuclear fusion with one example each. | 3 | Comparison |\n\n### 4.2 Likely additional forms (NEB-style)\n\n1. Explain the chain reaction and reactor control (3m).\n2. Mass-to-energy numerical for a fission event (3m).\n3. Why does the Sun need fusion, not fission? (2m)\n\n### 4.3 Common examination mistakes\n\n1. Forgetting the example equations — they carry marks in the 3m comparison.\n2. Saying fusion happens \"at room temperature\" — the Coulomb barrier demands ~10⁸ K.\n3. Claiming fission yields more energy *per kilogram* — fusion wins per kg, fission per event.",
+    "```svg Fission splits heavy; fusion joins light — both release energy\n<svg viewBox=\"0 0 640 240\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"240\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><circle cx=\"170\" cy=\"120\" r=\"34\" fill=\"#fecaca\" stroke=\"#991b1b\"/><text x=\"170\" y=\"125\" fill=\"#991b1b\">U</text><path d=\"M210 120 L 260 120\" stroke=\"#374151\" stroke-width=\"2\"/><path d=\"M260 120 L 245 113 L 245 127 Z\" fill=\"#374151\"/><circle cx=\"300\" cy=\"90\" r=\"22\" fill=\"#bfdbfe\" stroke=\"#1d4ed8\"/><circle cx=\"300\" cy=\"150\" r=\"22\" fill=\"#bfdbfe\" stroke=\"#1d4ed8\"/><text x=\"170\" y=\"190\" fill=\"#991b1b\">fission (&#8776;200 MeV)</text><circle cx=\"470\" cy=\"90\" r=\"16\" fill=\"#dcfce7\" stroke=\"#166534\"/><circle cx=\"470\" cy=\"150\" r=\"16\" fill=\"#dcfce7\" stroke=\"#166534\"/><path d=\"M470 106 L 470 134\" stroke=\"#374151\" stroke-width=\"2\"/><circle cx=\"470\" cy=\"120\" r=\"22\" fill=\"#fef08a\" stroke=\"#a16207\"/><text x=\"470\" y=\"190\" fill=\"#166534\">fusion (stars, H&#8594;He)</text></g></svg>\n```",
+    "## Nuclear physics",
+    "The nucleus holds protons and neutrons bound by the strong force; mass defect Δm = Zmp + Nmn − M converts to binding energy E = Δmc². Radioactivity: alpha (helium nucleus), beta (electron/positron), gamma (photon) decay with half-life T½ (N = N0(1/2)^(t/T½)). Fission splits heavy nuclei releasing energy (reactors); fusion joins light ones (stars, and the sun's proton-proton chain). Radiation harms cells, so shielding and distance are safeguards.",
+    "### Diagram: Nuclear fission and fusion - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Nuclear fission and fusion - figure 2 axes sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">independent quantity</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">dependent quantity</text>\n  <polyline points=\"80,220 180,190 280,120 380,90 460,60\" fill=\"none\" stroke=\"#2b6cb0\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">typical relation</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Nuclear fission and fusion - figure 2</text>\n</svg>\n```",
+    "### Diagram: Nuclear fission and fusion - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Nuclear fission and fusion - figure 3 cause and effect\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">law</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">equation</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">result</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Nuclear fission and fusion - figure 3</text>\n</svg>\n```",
+    "### Diagram: Nuclear fission and fusion - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Nuclear fission and fusion - figure 4 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">quantity</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">symbol</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">SI unit</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">force</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">F</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">newton</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">E</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">joule</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">power</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">P</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">watt</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Nuclear fission and fusion - figure 4</text>\n</svg>\n```",
+    "### Diagram: Nuclear fission and fusion - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Nuclear fission and fusion - figure 5 labelled sketch\">\n<ellipse cx=\"300\" cy=\"150\" rx=\"55\" ry=\"55\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"154\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">system</text>\n  <line x1=\"300.0\" y1=\"95.0\" x2=\"300.0\" y2=\"20.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"300.0\" cy=\"95.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"300.0\" y=\"24.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">direction</text>\n  <line x1=\"355.0\" y1=\"150.0\" x2=\"430.0\" y2=\"150.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"355.0\" cy=\"150.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"430.0\" y=\"154.0\" text-anchor=\"start\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">magnitude</text>\n  <line x1=\"300.0\" y1=\"205.0\" x2=\"300.0\" y2=\"280.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"300.0\" cy=\"205.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"300.0\" y=\"284.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">surface</text>\n  <line x1=\"245.0\" y1=\"150.0\" x2=\"170.0\" y2=\"150.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"245.0\" cy=\"150.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"170.0\" y=\"154.0\" text-anchor=\"end\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observer</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Nuclear fission and fusion - figure 5</text>\n</svg>\n```"
+  ],
+  "specificConditions": [
+    "Criticality: Chain reaction self-sustains when each fission causes exactly one more fission (k = 1). k < 1 subcritical, k > 1 supercritical.",
+    "Fusion Temperature: ~10⁸ K needed — much hotter than sun's core (~1.5×10⁷ K) because terrestrial fusion uses D-T (easier than p-p).",
+    "Fissile vs Fertile: ²³⁵U, ²³³U, ²³⁹Pu are fissile (fission with thermal neutrons). ²³⁸U, ²³²Th are fertile (convert to fissile via neutron capture)."
+  ],
+  "formulas": [
+    "- ²³⁵U + n → ¹⁴¹Ba + ⁹²Kr + 3n + ~200 MeV\n- ²H + ³H → ⁴He + n + 17.6 MeV\n- E = Δmc²"
+  ],
+  "keyPoints": [
+    "²³⁵U + n → ¹⁴¹Ba + ⁹²Kr + 3n + ~200 MeV; ²H + ³H → ⁴He + n + 17.6 MeV."
+  ],
+  "importantStatements": [
+    "\"Fission splits heavy nuclei; fusion combines light nuclei; both release energy because the binding energy per nucleon increases toward iron.\""
+  ],
+  "importantNotes": [
+    "Verified PYQ: fission vs fusion comparison (2022, 3m)."
+  ],
+  "examShortTricks": [
+    "\"FISSION = Fragments; FUSION = Unite.\""
+  ],
+  "examNotes": [
+    "Write both nuclear equations in the comparison answer."
+  ],
+  "examples": [
+    "***The Sun*** — hydrogen fusion at ~10⁸ K in the core; the energy of stars is thermonuclear."
+  ],
+  "practiceQuestions": [
+    "**NEB 2022 (3m): Distinguish fission and fusion with one example each.** — Fission: heavy nucleus splits after neutron capture, e.g. ²³⁵U + n → ¹⁴¹Ba + ⁹²Kr + 3n (~200 MeV). Fusion: light nuclei combine at ~10⁸ K, e.g. ²H + ³H → ⁴He + n + 17.6 MeV. Both release energy as BE/A rises toward iron."
+  ],
+  "practice": [
+    "Why does a fusion reactor need confinement while a fission reactor doesn't?"
+  ],
+  "universalFacts": [
+    "Fission leaves radioactive waste; fusion's main product is helium."
+  ],
+  "confusion": [
+    "**Fission = split (heavy), fusion = join (light)** — both climb toward the iron peak.",
+    "**Fusion beats fission per kilogram** — but needs ~10⁸ K, which is why reactors use fission."
+  ],
+  "mcs": [
+    {
+      "question": "Nuclear fission is:",
+      "options": [
+        "Joining light nuclei",
+        "Splitting heavy nucleus",
+        "Radioactive decay",
+        "Pair production"
+      ],
+      "answer": "B",
+      "explanation": "Fission = splitting of heavy nucleus into lighter fragments."
+    },
+    {
+      "question": "Energy released per ²³⁵U fission is approximately:",
+      "options": [
+        "17.6 MeV",
+        "200 MeV",
+        "26.7 MeV",
+        "931.5 MeV"
+      ],
+      "answer": "B",
+      "explanation": "Typical fission releases ~200 MeV per nucleus."
+    },
+    {
+      "question": "Nuclear fusion requires:",
+      "options": [
+        "Low temperature",
+        "High temperature and pressure",
+        "Only high pressure",
+        "Only low density"
+      ],
+      "answer": "B",
+      "explanation": "~10⁸ K to overcome Coulomb repulsion between nuclei."
+    },
+    {
+      "question": "Chain reaction is controlled in reactor by:",
+      "options": [
+        "Moderator only",
+        "Control rods only",
+        "Both moderator and control rods",
+        "Coolant only"
+      ],
+      "answer": "C",
+      "explanation": "Moderator slows neutrons; control rods absorb excess neutrons."
+    },
+    {
+      "question": "Which releases more energy per unit mass:",
+      "options": [
+        "Fission",
+        "Fusion",
+        "Same",
+        "Neither"
+      ],
+      "answer": "B",
+      "explanation": "Fusion converts ~0.4% mass vs fission ~0.1% — more energy per kg."
+    }
+  ],
+  "animation3D": "fission-fusion",
+  "motionGraphics": "nuclear-reactions",
+  "visualType": "fission-fusion",
+  "summary": "**Fission** splits a heavy nucleus: ²³⁵U + n → ¹⁴¹Ba + ⁹²Kr + 3n + ~200 MeV, with the freed neutrons sustaining a **chain reaction** (controlled in reactors by moderators and control rods). **Fusion** joins light nuclei: ²H + ³H → ⁴He + n + 17.6 MeV, but demands ~10⁸ K to overcome Coulomb repulsion — the engine of the Sun. Both release energy because the binding energy per nucleon rises toward iron-56 (NEB 2022, 3m); per kilogram fusion releases more energy and leaves only helium, while fission produces radioactive waste.",
+  "source": "skeleton-v2",
+  "enrichedContent": {
+    "notes": [
+      "## 1. Topic Introduction — Splitting and Joining for Energy\n\nBoth routes to nuclear energy walk up the binding-energy curve toward iron: **fission** splits a heavy nucleus, **fusion** joins light ones. Each gram of fuel converts milligrams of mass into energy millions of times beyond any chemical reaction.",
+      "## 2. Fundamental Concepts (NEB 2022)\n\n### 2.1 Nuclear fission\n\nA heavy nucleus (A > 200) absorbs a neutron and splits into two medium nuclei plus neutrons and energy:\n$$^{235}_{92}U + n \\rightarrow ^{141}_{56}Ba + ^{92}_{36}Kr + 3n + \\text{energy}$$\n- The fragments have higher BE/A than uranium — the mass difference appears as ~200 MeV per fission.\n- Released neutrons can trigger further fissions: a **chain reaction** (controlled in reactors via moderators and control rods; uncontrolled in weapons).\n- Used in nuclear reactors.\n\n### 2.2 Nuclear fusion\n\nTwo light nuclei merge into a heavier one, releasing energy:\n$$^{2}_{1}H + ^{3}_{1}H \\rightarrow ^{4}_{2}He + n + 17.6 \\text{ MeV}$$\n- Requires enormous temperature (~10⁸ K) to overcome Coulomb repulsion — hence \"thermonuclear\".\n- Powers the Sun and stars; the goal of fusion reactors (plasma confinement). Per kilogram, fusion releases more energy than fission.\n\n### 2.3 Why both release energy (NEB 2022, 3m)\n\nThe BE/A curve peaks at iron-56. Heavy nuclei fission and light nuclei fuse — each move **toward the iron peak raises BE/A**, and the increase times the nucleon count is the energy released, supplied by the corresponding mass loss (Δm c²).\n\n### 2.4 Comparison (NEB 2022, 3m)\n\n| | Fission | Fusion |\n|---|---|---|\n| Process | Heavy nucleus splits | Light nuclei combine |\n| Example | ²³⁵U + n → ¹⁴¹Ba + ⁹²Kr + 3n | ²H + ³H → ⁴He + n |\n| Conditions | Neutron capture; possible at room T | ~10⁸ K (thermonuclear) |\n| Energy per event | ~200 MeV | 17.6 MeV (but higher per kg) |\n| By-products | Radioactive waste | Mostly harmless helium |\n| Application | Reactors | Stars; experimental reactors |",
+      "## 3. Conceptual Relationships\n\n- **To Topic 109:** the BE/A curve is the master explanation of both processes.\n- **To Topic 108:** the released energy equals the mass loss × c².\n- **To Topic 107:** fission fragments are radioactive isotopes with their own half-lives.",
+      "## 4. Exam Orientation and Previous Year Questions (NEB)\n\n### 4.1 Verified PYQs from the solved-paper bank\n\n| Year | Unit | Topic | Question | Marks | Type |\n|---|---|---|---|---|---|\n| 2078/2022 | Nuclear physics | Fission & fusion | Distinguish between nuclear fission and nuclear fusion with one example each. | 3 | Comparison |\n\n### 4.2 Likely additional forms (NEB-style)\n\n1. Explain the chain reaction and reactor control (3m).\n2. Mass-to-energy numerical for a fission event (3m).\n3. Why does the Sun need fusion, not fission? (2m)\n\n### 4.3 Common examination mistakes\n\n1. Forgetting the example equations — they carry marks in the 3m comparison.\n2. Saying fusion happens \"at room temperature\" — the Coulomb barrier demands ~10⁸ K.\n3. Claiming fission yields more energy *per kilogram* — fusion wins per kg, fission per event.",
+      "```svg Fission splits heavy; fusion joins light — both release energy\n<svg viewBox=\"0 0 640 240\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"240\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><circle cx=\"170\" cy=\"120\" r=\"34\" fill=\"#fecaca\" stroke=\"#991b1b\"/><text x=\"170\" y=\"125\" fill=\"#991b1b\">U</text><path d=\"M210 120 L 260 120\" stroke=\"#374151\" stroke-width=\"2\"/><path d=\"M260 120 L 245 113 L 245 127 Z\" fill=\"#374151\"/><circle cx=\"300\" cy=\"90\" r=\"22\" fill=\"#bfdbfe\" stroke=\"#1d4ed8\"/><circle cx=\"300\" cy=\"150\" r=\"22\" fill=\"#bfdbfe\" stroke=\"#1d4ed8\"/><text x=\"170\" y=\"190\" fill=\"#991b1b\">fission (&#8776;200 MeV)</text><circle cx=\"470\" cy=\"90\" r=\"16\" fill=\"#dcfce7\" stroke=\"#166534\"/><circle cx=\"470\" cy=\"150\" r=\"16\" fill=\"#dcfce7\" stroke=\"#166534\"/><path d=\"M470 106 L 470 134\" stroke=\"#374151\" stroke-width=\"2\"/><circle cx=\"470\" cy=\"120\" r=\"22\" fill=\"#fef08a\" stroke=\"#a16207\"/><text x=\"470\" y=\"190\" fill=\"#166534\">fusion (stars, H&#8594;He)</text></g></svg>\n```"
+    ],
+    "confusion": [
+      "**Fission = split (heavy), fusion = join (light)** — both climb toward the iron peak.",
+      "**Fusion beats fission per kilogram** — but needs ~10⁸ K, which is why reactors use fission."
+    ],
+    "keyPoints": [
+      "²³⁵U + n → ¹⁴¹Ba + ⁹²Kr + 3n + ~200 MeV; ²H + ³H → ⁴He + n + 17.6 MeV."
+    ],
+    "importantConcepts": [
+      "**Chain reaction** — one fission's neutrons trigger more fissions; controlled by moderators and control rods."
+    ],
+    "examples": [
+      "***The Sun*** — hydrogen fusion at ~10⁸ K in the core; the energy of stars is thermonuclear."
+    ],
+    "universalFacts": [
+      "Fission leaves radioactive waste; fusion's main product is helium."
+    ],
+    "importantStatements": [
+      "\"Fission splits heavy nuclei; fusion combines light nuclei; both release energy because the binding energy per nucleon increases toward iron.\""
+    ],
+    "importantNotes": [
+      "Verified PYQ: fission vs fusion comparison (2022, 3m)."
+    ],
+    "examShortTricks": [
+      "\"FISSION = Fragments; FUSION = Unite.\""
+    ],
+    "examNotes": [
+      "Write both nuclear equations in the comparison answer."
+    ],
+    "formulas": [
+      "- ²³⁵U + n → ¹⁴¹Ba + ⁹²Kr + 3n + ~200 MeV\n- ²H + ³H → ⁴He + n + 17.6 MeV\n- E = Δmc²"
+    ],
+    "practice": [
+      "Why does a fusion reactor need confinement while a fission reactor doesn't?"
+    ],
+    "practiceQuestions": [
+      "**NEB 2022 (3m): Distinguish fission and fusion with one example each.** — Fission: heavy nucleus splits after neutron capture, e.g. ²³⁵U + n → ¹⁴¹Ba + ⁹²Kr + 3n (~200 MeV). Fusion: light nuclei combine at ~10⁸ K, e.g. ²H + ³H → ⁴He + n + 17.6 MeV. Both release energy as BE/A rises toward iron."
+    ]
+  },
+  "importantConcepts": [
+    "**Chain reaction** — one fission's neutrons trigger more fissions; controlled by moderators and control rods."
+  ],
+  "mcqs": [
+    {
+      "question": "NEB 2022: fission involves:",
+      "options": [
+        "Splitting heavy nuclei",
+        "Combining light nuclei",
+        "Electron emission",
+        "Photon absorption only"
+      ],
+      "answer": "A",
+      "explanation": "Fragments."
+    },
+    {
+      "question": "NEB 2022: fusion requires about:",
+      "options": [
+        "10⁸ K",
+        "300 K",
+        "10³ K",
+        "10⁵ K"
+      ],
+      "answer": "A",
+      "explanation": "Thermonuclear."
+    },
+    {
+      "question": "Energy per fission of ²³⁵U is about:",
+      "options": [
+        "200 MeV",
+        "17.6 MeV",
+        "2 MeV",
+        "2000 MeV"
+      ],
+      "answer": "A",
+      "explanation": "~200 MeV."
+    },
+    {
+      "question": "Chain reactions are controlled by:",
+      "options": [
+        "Moderators and control rods",
+        "Cooling only",
+        "Heavier fuel",
+        "More neutrons"
+      ],
+      "answer": "A",
+      "explanation": "Absorption."
+    },
+    {
+      "question": "The Sun's energy comes from:",
+      "options": [
+        "Fission",
+        "Fusion",
+        "Chemical burning",
+        "Gravitation"
+      ],
+      "answer": "B",
+      "explanation": "H → He."
+    },
+    {
+      "question": "Fusion releases more energy than fission:",
+      "options": [
+        "Per event",
+        "Per kilogram",
+        "Per neutron",
+        "Never"
+      ],
+      "answer": "B",
+      "explanation": "Per kg."
+    },
+    {
+      "question": "A D–T fusion reaction yields:",
+      "options": [
+        "17.6 MeV",
+        "200 MeV",
+        "1.02 MeV",
+        "0.51 MeV"
+      ],
+      "answer": "A",
+      "explanation": "17.6 MeV."
+    },
+    {
+      "question": "Main by-product of fusion:",
+      "options": [
+        "Radioactive waste",
+        "Helium",
+        "Neutrons only",
+        "Uranium"
+      ],
+      "answer": "B",
+      "explanation": "Clean."
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Nuclear fission and fusion",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "**Fission** splits a heavy nucleus: ²³⁵U + n → ¹⁴¹Ba + ⁹²Kr + 3n + ~200 MeV, with the freed neutrons sustaining a **chain reaction** (controlled in reactors by moderators and control rods). **Fusion** joins light nuclei: ²H + ³H → ⁴He + n + 17.6 MeV, but demands ~10⁸ K to overcome Coulomb repulsion — the engine of the Sun. Both release energy because the binding energy per nucleon rises toward iron-56 (NEB 2022, 3m); per kilogram fusion releases more energy and leaves only helium, while fission produces radioactive waste.",
+          "**Chain reaction** — one fission's neutrons trigger more fissions; controlled by moderators and control rods.",
+          "²³⁵U + n → ¹⁴¹Ba + ⁹²Kr + 3n + ~200 MeV; ²H + ³H → ⁴He + n + 17.6 MeV."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Splitting and Joining for Energy",
+          "2. Fundamental Concepts (NEB 2022)",
+          "3. Conceptual Relationships",
+          "4. Exam Orientation and Previous Year Questions (NEB)",
+          "\"Fission splits heavy nuclei; fusion combines light nuclei; both release energy because the binding energy per nucleon increases toward iron.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- ²³⁵U + n → ¹⁴¹Ba + ⁹²Kr + 3n + ~200 MeV\n- ²H + ³H → ⁴He + n + 17.6 MeV\n- E = Δmc²",
+          "Criticality: Chain reaction self-sustains when each fission causes exactly one more fission (k = 1). k < 1 subcritical, k > 1 supercritical.",
+          "Fusion Temperature: ~10⁸ K needed — much hotter than sun's core (~1.5×10⁷ K) because terrestrial fusion uses D-T (easier than p-p).",
+          "Fissile vs Fertile: ²³⁵U, ²³³U, ²³⁹Pu are fissile (fission with thermal neutrons). ²³⁸U, ²³²Th are fertile (convert to fissile via neutron capture)."
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***The Sun*** — hydrogen fusion at ~10⁸ K in the core; the energy of stars is thermonuclear."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**Fission = split (heavy), fusion = join (light)** — both climb toward the iron peak.",
+          "**Fusion beats fission per kilogram** — but needs ~10⁸ K, which is why reactors use fission."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"FISSION = Fragments; FUSION = Unite.\"",
+          "Write both nuclear equations in the comparison answer."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**NEB 2022 (3m): Distinguish fission and fusion with one example each.** — Fission: heavy nucleus splits after neutron capture, e.g. ²³⁵U + n → ¹⁴¹Ba + ⁹²Kr + 3n (~200 MeV). Fusion: light nuclei combine at ~10⁸ K, e.g. ²H + ³H → ⁴He + n + 17.6 MeV. Both release energy as BE/A rises toward iron."
+        ]
+      }
+    ]
+  },
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Compare nuclear fission and fusion.",
+      "steps": [
+        "Fission — heavy nucleus splits (U-235 + n → Ba, Kr + neutrons); chain reaction",
+        "Fusion — light nuclei merge (D + T → He + n); needs huge temperature",
+        "Energy per event — fission ~200 MeV; fusion releases more per nucleon",
+        "Applications — reactors vs stars/thermonuclear"
+      ],
+      "answer": "Fission splits heavy nuclei (reactors); fusion merges light nuclei (stars) — both climb the BE curve."
+    }
+  ],
+  "specialNotes": [
+    "Fusion needs extreme temperature to overcome Coulomb repulsion — explain the barrier."
+  ],
+  "numericals": [
+    "Problem: Explain why both fission and fusion release energy using the BE/nucleon curve.",
+    "Problem: Estimate the energy from 1 g of U-235 fissioning (~2.6×10¹⁰ J) — outline the calculation."
+  ],
+  "importantTasks": [
+    "Explain both processes via the BE curve with one example each."
+  ],
+  "diagrams": [
+    {
+      "title": "Nuclear fission and fusion — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Nuclear fission and fusion Nuclear Physics diagram",
+      "schematic": true,
+      "nodes": [
+        "Creation and annihilation",
+        "Nuclear fission and fusion",
+        "1. Topic Introduction — Splitting and Joining for Energy",
+        "2. Fundamental Concepts (NEB 2022)",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Nuclear fission and fusion — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Nuclear fission and fusion labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "²³⁵U + n → ¹⁴¹Ba + ⁹²Kr + 3n + ~200 MeV; ²H + ³H → ⁴He + n + 17.6 MeV.",
+        "- ²³⁵U + n → ¹⁴¹Ba + ⁹²Kr + 3n + ~200 MeV\n- ²H + ³H → ⁴He + n + 17.6 MeV\n- E = Δmc²"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "nuclear-physics",
+    "syllabusIndex": 75,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Einstein's mass-energy relation",
+      "Mass defect, packing fraction, binding energy per nucleon",
+      "Creation and annihilation"
+    ],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Nuclear Physics",
+    "nebPriorityScore": 58,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 75,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Nuclear Physics), \"Nuclear fission and fusion\" is a quantitative concept topic. It builds on: Mass defect, packing fraction, binding energy per nucleon; Creation and annihilation. It completes the unit's conceptual chain. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Chain reaction — one fission's neutrons trigger more fissions; controlled by moderators and control rods.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Mass defect, packing fraction, binding energy per nucleon and Creation and annihilation before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Chain reaction — one fission's neutrons trigger more fissions; controlled by moderators and control rods."
+      },
+      {
+        "stage": "Key principles",
+        "content": "²³⁵U + n → ¹⁴¹Ba + ⁹²Kr + 3n + ~200 MeV; ²H + ³H → ⁴He + n + 17.6 MeV. · Chain reaction — one fission's neutrons trigger more fissions; controlled by moderators and control rods."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- ²³⁵U + n → ¹⁴¹Ba + ⁹²Kr + 3n + ~200 MeV\n- ²H + ³H → ⁴He + n + 17.6 MeV\n- E = Δmc² · Criticality: Chain reaction self-sustains when each fission causes exactly one more fission (k = 1). k < 1 subcritical, k > 1 supercritical. · Fusion Temperature: ~10⁸ K needed — much hotter than sun's core (~1.5×10⁷ K) because terrestrial fusion uses D-T (easier than p-p). · Fissile vs Fertile: ²³⁵U, ²³³U, ²³⁹Pu are fissile (fission with thermal neutrons). ²³⁸U, ²³²Th are fertile (convert to fissile via neutron capture)."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Splitting and Joining for Energy → 2. Fundamental Concepts (NEB 2022) → 3. Conceptual Relationships → 4. Exam Orientation and Previous Year Questions (NEB)"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Criticality: Chain reaction self-sustains when each fission causes exactly one more fission (k = 1). k < 1 subcritical, k > 1 supercritical. · Fusion Temperature: ~10⁸ K needed — much hotter than sun's core (~1.5×10⁷ K) because terrestrial fusion uses D-T (easier than p-p). · Fissile vs Fertile: ²³⁵U, ²³³U, ²³⁹Pu are fissile (fission with thermal neutrons). ²³⁸U, ²³²Th are fertile (convert to fissile via neutron capture)."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "The Sun — hydrogen fusion at ~10⁸ K in the core; the energy of stars is thermonuclear. · Why does a fusion reactor need confinement while a fission reactor doesn't?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "Write both nuclear equations in the comparison answer. · \"FISSION = Fragments; FUSION = Unite.\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Creation and annihilation",
+      "Read the core definition: Chain reaction — one fission's neutrons trigger more fissions; controlled by moderators and control rods.",
+      "Study 1. Topic Introduction — Splitting and Joining for Energy",
+      "Study 2. Fundamental Concepts (NEB 2022)",
+      "Study 3. Conceptual Relationships",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Splitting and Joining for Energy",
+        "2. Fundamental Concepts (NEB 2022)",
+        "3. Conceptual Relationships",
+        "4. Exam Orientation and Previous Year Questions (NEB)"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "C…",
+        "Fu…",
+        "Fis…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "F…",
+        "Fi…"
+      ],
+      "applications": [
+        "…",
+        "W…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "C…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "**Fission** splits a heavy nucleus: ²³⁵U + n → ¹⁴¹Ba + ⁹²Kr + 3n + ~200 MeV, with the freed neutrons sustaining a **chain reaction** (controlled in reactors by moderators and control rods). **Fusion** joins light nuclei: ²H + ³H → ⁴He + n + 17.6 MeV, but demands ~10⁸ K to overcome Coulomb repulsion — the engine of the Sun. Both release energy because the binding energy per nucleon rises toward iron-56 (NEB 2022, 3m); per kilogram fusion releases more energy and leaves only helium, while fission produces radioactive waste."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB 2022 (3m): Distinguish fission and fusion with one example each.** — Fission: heavy nucleus splits after neutron capture, e.g. ²³⁵U + n → ¹⁴¹Ba + ⁹²Kr + 3n (~200 MeV). Fusion: light nuclei combine at ~10⁸ K, e.g. ²H + ³H → ⁴He + n + 17.6 MeV. Both release energy as BE/A rises toward iron.",
+      "***The Sun*** — hydrogen fusion at ~10⁸ K in the core; the energy of stars is thermonuclear.",
+      "Explain: ²³⁵U + n → ¹⁴¹Ba + ⁹²Kr + 3n + ~200 MeV; ²H + ³H → ⁴He + n + 17.6 MeV."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Nuclear fission and fusion\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Nuclear fission and fusion — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "²³⁵U + n → ¹⁴¹Ba + ⁹²Kr + 3n + ~200 MeV; ²H + ³H → ⁴He + n + 17.6 MeV.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- ²³⁵U + n → ¹⁴¹Ba + ⁹²Kr + 3n + ~200 MeV\n- ²H + ³H → ⁴He + n + 17.6 MeV\n- E = Δmc²",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Chain reaction — one fission's neutrons trigger more fissions; controlled by moderators and control rods.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Fission = split (heavy), fusion = join (light)",
+          "both climb toward the iron peak."
+        ],
+        [
+          "Fusion beats fission per kilogram",
+          "but needs ~10⁸ K, which is why reactors use fission."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- ²³⁵U + n → ¹⁴¹Ba + ⁹²Kr + 3n + ~200 MeV\n- ²H + ³H → ⁴He + n + 17.6 MeV\n- E = Δmc²",
+          "State symbols and conditions"
+        ],
+        [
+          "Condition / bound",
+          "Criticality: Chain reaction self-sustains when each fission causes exactly one more fission (k = 1). k < 1 subcritical, k > 1 supercritical.",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Fusion Temperature: ~10⁸ K needed — much hotter than sun's core (~1.5×10⁷ K) because terrestrial fusion uses D-T (easier than p-p).",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Fissile vs Fertile: ²³⁵U, ²³³U, ²³⁹Pu are fissile (fission with thermal neutrons). ²³⁸U, ²³²Th are fertile (convert to fissile via neutron capture).",
+          "Check before applying"
+        ],
+        [
+          "Exam shortcut",
+          "\"FISSION = Fragments; FUSION = Unite.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Nuclear fission is:",
+          "B",
+          "Fission = splitting of heavy nucleus into lighter fragments."
+        ],
+        [
+          "Q2",
+          "Energy released per ²³⁵U fission is approximately:",
+          "B",
+          "Typical fission releases ~200 MeV per nucleus."
+        ],
+        [
+          "Q3",
+          "Nuclear fusion requires:",
+          "B",
+          "~10⁸ K to overcome Coulomb repulsion between nuclei."
+        ],
+        [
+          "Q4",
+          "Chain reaction is controlled in reactor by:",
+          "C",
+          "Moderator slows neutrons; control rods absorb excess neutrons."
+        ],
+        [
+          "Q5",
+          "Which releases more energy per unit mass:",
+          "B",
+          "Fusion converts ~0.4% mass vs fission ~0.1% — more energy per kg."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Nuclear fission and fusion — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Nuclear fission and fusion Nuclear Physics diagram",
+      "schematic": true,
+      "nodes": [
+        "Creation and annihilation",
+        "Nuclear fission and fusion",
+        "1. Topic Introduction — Splitting and Joining for Energy",
+        "2. Fundamental Concepts (NEB 2022)",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Nuclear fission and fusion — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Nuclear fission and fusion labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "²³⁵U + n → ¹⁴¹Ba + ⁹²Kr + 3n + ~200 MeV; ²H + ³H → ⁴He + n + 17.6 MeV.",
+        "- ²³⁵U + n → ¹⁴¹Ba + ⁹²Kr + 3n + ~200 MeV\n- ²H + ³H → ⁴He + n + 17.6 MeV\n- E = Δmc²"
+      ],
+      "source": "hd-enrichment"
+    }
+  ]
+}

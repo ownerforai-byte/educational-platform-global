@@ -8,20 +8,21 @@
   "generatedAt": "2026-09-10T13:48:26.104Z",
   "notes": [
     "**Biomolecules** are the chemical substances — both organic and inorganic — that make up living organisms and carry out their life processes. Carbon is their central atom: it has a valency of four, forms stable covalent bonds, and can link with itself into long chains and rings (catenation), giving the enormous variety of organic molecules found in cells. Carbon also shows isomerism, which multiplies the number of possible biomolecules.",
-    "**Classification by size:** Micromolecules are small, simple, low-molecular-weight substances such as glucose, amino acids, fatty acids, nucleotides, water and mineral ions; they are found in the acid-soluble fraction of the cell. Macromolecules are large, complex, high-molecular-weight substances such as proteins, nucleic acids, polysaccharides and lipids; they are found in the acid-insoluble fraction. Micromolecules are further classified as **primary metabolites** (amino acids, sugars, nucleotides — needed for growth and reproduction) and **secondary metabolites** (alkaloids, terpenoids, flavonoids, rubber, essential oils — not directly needed for growth but important for defence and ecology).",
-    "**Carbohydrates** are polyhydroxy aldehydes or ketones, or compounds that yield them on hydrolysis, with the general formula (CH2O)n. They are classified as **monosaccharides** (single unit, e.g., glucose, fructose, ribose), **disaccharides** (two units joined by a glycosidic bond, e.g., sucrose = glucose + fructose, maltose = glucose + glucose, lactose = glucose + galactose) and **polysaccharides** (many units, e.g., starch, glycogen, cellulose, chitin). **Functions:** glucose is the chief respiratory fuel; glycogen and starch are storage forms in animals and plants; cellulose and chitin are structural components of cell walls and exoskeletons; ribose and deoxyribose form the sugar-phosphate backbone of RNA and DNA.",
-    "**Proteins** are polymers of 20 standard amino acids linked by **peptide bonds** (formed by condensation between the –COOH of one amino acid and the –NH2 of the next). Each amino acid has a central chiral carbon bearing an amino group, a carboxyl group, a hydrogen atom and a variable R group. Proteins have four levels of structure: **primary** (sequence of amino acids), **secondary** (α-helix and β-pleated sheet held by hydrogen bonds), **tertiary** (3-D folding of a single polypeptide) and **quaternary** (association of two or more polypeptides, e.g., haemoglobin). **Functions:** enzymes and hormones (insulin, growth hormone), transport (haemoglobin, membrane carriers), structural (collagen, keratin), defence (antibodies), contraction (actin, myosin) and buffering.",
-    "**Lipids** are esters of fatty acids with glycerol (or other alcohols) and are hydrophobic or amphipathic. They include **simple lipids** (fats, oils, waxes), **compound lipids** (phospholipids, glycolipids, lipoproteins) and **derived lipids** (steroids, terpenes, prostaglandins). Saturated fatty acids have no C=C double bonds and are solid at room temperature; unsaturated fatty acids have one or more double bonds and are liquid (oils). **Functions:** concentrated energy storage (about 9 kcal/g), insulation and thermoregulation, protection of organs, major component of cell membranes (phospholipid bilayer), absorption of fat-soluble vitamins (A, D, E, K), synthesis of steroid hormones and bile salts, and waterproofing by waxes.",
-    "**Nucleic acids** are polymers of nucleotides, each nucleotide consisting of a nitrogenous base, a pentose sugar and a phosphate group. **DNA** (deoxyribonucleic acid) has deoxyribose and the bases A, T, G, C; it is a double helix with complementary base pairing (A=T, G≡C) and stores hereditary information. **RNA** (ribonucleic acid) has ribose and uracil in place of thymine; it occurs as mRNA, tRNA and rRNA and carries out protein synthesis. Nucleotides also form energy carriers (ATP, GTP) and coenzymes (NAD+, FAD, NADP+).",
-    "**Minerals** are inorganic elements and ions required in small amounts. **Macroelements** (Ca, P, Mg, Na, K, Cl, S) are needed in relatively large quantities, while **microelements/trace elements** (Fe, Cu, Zn, Mn, I, F, Mo, Se) are needed in very small amounts. **Functions:** calcium and phosphorus in bones and teeth, iron in haemoglobin, iodine in thyroxine, sodium and potassium in nerve impulse conduction and osmotic balance, magnesium in chlorophyll, zinc in insulin and many enzymes, and chloride in the chloride shift and acid–base balance. Deficiency produces disorders such as anaemia (Fe), goitre (I), rickets (Ca/vitamin D) and chlorosis (Mg in plants).",
-    "**Enzymes** are biological catalysts, almost all of them globular proteins, that accelerate biochemical reactions by lowering the activation energy without being consumed. They are highly specific (lock-and-key and induced-fit models), efficient, and sensitive to temperature and pH; they have an active site where the substrate binds to form an enzyme–substrate complex (E + S ⇌ ES → E + P). Enzymes are classified into oxidoreductases, transferases, hydrolases, lyases, isomerases and ligases. Cofactors (metal ions), coenzymes (organic, often vitamin-derived, e.g., NAD+, FAD) and prosthetic groups assist catalysis. Competitive inhibitors bind the active site, while non-competitive inhibitors bind elsewhere and change enzyme shape.",
-    "**Water** is the most abundant compound in living cells (about 70–90% of protoplasm) and is essential for life. It is a polar molecule with hydrogen bonding, giving it a high specific heat capacity, high latent heat of vaporisation, high surface tension, and excellent solvent properties. **Functions:** it acts as a universal solvent and transport medium (blood plasma, phloem sap), as a reactant in hydrolysis and photosynthesis, as a medium for enzyme action, and as a temperature buffer; it also maintains turgor and cell shape, lubricates joints and provides a habitat for aquatic organisms."
+    "**Classification by size:** Micromolecules are small, low-molecular-weight compounds (water, minerals, monosaccharides, amino acids, fatty acids, nucleotides) with molecular weights below about 800–1000 Da; they are soluble and pass through cell membranes. Macromolecules (polysaccharides, proteins, nucleic acids) have molecular weights of 10,000 Da and above and are formed by polymerisation of micromolecular monomers. **By nature:** organic (carbohydrates, proteins, lipids, nucleic acids, enzymes, vitamins) and inorganic (water, mineral salts).",
+    "**Carbohydrates** are polyhydroxy aldehydes or ketones (general formula $C_n(H_2O)_m$, hence 'hydrates of carbon'). **Monosaccharides** (glucose, fructose, galactose, ribose, deoxyribose) are the simplest sugars and cannot be hydrolysed further. **Disaccharides** (sucrose = glucose + fructose, maltose = glucose + glucose, lactose = glucose + galactose) are formed by a **glycosidic bond** and release two monosaccharides on hydrolysis. **Polysaccharides** (starch, glycogen, cellulose, chitin) are long polymers of glucose. Functions: glucose is the chief respiratory fuel (about 4 kcal/g); glycogen is the storage form in liver and muscle; starch is the plant reserve; cellulose is the structural component of plant cell walls; ribose and deoxyribose form the backbone of RNA and DNA.",
+    "**Proteins** are polymers of **amino acids** joined by **peptide bonds**. Each amino acid has an amino group ($-NH_2$), a carboxyl group ($-COOH$), a hydrogen atom and a variable R group attached to the same α-carbon; the R group decides the character of the amino acid. The sequence of amino acids is the **primary structure**; the polypeptide chain coils into α-helix or β-pleated sheet (**secondary**); further folding gives the **tertiary** structure; association of two or more polypeptide chains gives the **quaternary** structure (e.g. haemoglobin). Functions: structural (collagen, keratin, elastin), enzymatic (all enzymes except ribozymes), transport (haemoglobin), hormonal (insulin, growth hormone), defence (immunoglobulins/antibodies), contractile (actin, myosin) and storage (casein, ovalbumin).",
+    "**Lipids** are hydrophobic or amphipathic organic compounds soluble in organic solvents such as ether, benzene and chloroform but insoluble in water. They are esters of fatty acids with glycerol (**triglycerides**), or contain phosphate (**phospholipids**), sterol rings (**steroids** such as cholesterol, testosterone, oestrogen, vitamin D) or long-chain alcohols and fatty acids (**waxes**). Saturated fatty acids have no double bonds and are solid at room temperature (animal fats); unsaturated fatty acids have one or more double bonds and are liquid oils (vegetable oils). Functions: concentrated energy store (about 9 kcal/g), insulation and shock absorption, structural basis of cell membranes (phospholipid bilayer), steroid hormones, fat-soluble vitamin absorption (A, D, E, K) and waterproofing of plant and animal surfaces.",
+    "**Nucleic acids** are polymers of **nucleotides**, each made of a pentose sugar, a nitrogenous base and a phosphate group. DNA (deoxyribonucleic acid) is a double helix of two antiparallel strands with deoxyribose, the bases adenine, guanine, cytosine and thymine, and hydrogen bonds between complementary pairs (A=T, G≡C). RNA (ribonucleic acid) is usually single-stranded, contains ribose and uracil in place of thymine, and occurs as mRNA, tRNA and rRNA. Functions: DNA stores and transmits hereditary information; RNA carries the genetic message (mRNA), transfers amino acids (tRNA) and forms ribosomes and ribozymes (rRNA). ATP, a nucleotide derivative, is the universal energy currency of the cell.",
+    "**Minerals** are inorganic elements and ions required in small amounts. **Macroelements** (Ca, P, K, Na, Cl, Mg, S) are needed in relatively large quantities, while **microelements/trace elements** (Fe, Zn, Cu, Mn, I, F, Se, Co) are required in minute amounts. They occur as ions in body fluids and as salts in bones and teeth. Functions: calcium and phosphorus in bone and teeth, iron in haemoglobin, iodine in thyroxine, sodium and potassium in nerve impulse conduction and osmotic balance, magnesium as a cofactor of many enzymes, chloride in maintaining acid–base balance and the chloride shift in blood. Deficiency produces characteristic disorders such as anaemia (Fe), goitre (I), rickets (Ca, vitamin D) and tetany (low Ca).",
+    "**Enzymes** are biological catalysts, almost all of them globular proteins (ribozymes are RNA enzymes). They lower the **activation energy** of a reaction, remain unchanged at the end of the reaction and are highly specific. Each enzyme has an **active site** complementary in shape to its substrate; binding forms an enzyme–substrate complex (lock-and-key and induced-fit models). Enzyme activity is influenced by temperature (optimum about 37 °C in humans; denatured above 45–50 °C), pH (each enzyme has an optimum, e.g. pepsin about 2, trypsin about 8), substrate concentration and inhibitors (competitive and non-competitive). Enzymes are classified as oxidoreductases, transferases, hydrolases, lyases, isomerases and ligases. Examples: amylase digests starch, pepsin digests protein, catalase breaks down hydrogen peroxide.",
+    "**Water** is the most abundant compound in living organisms (about 70–90 % of cell mass) and is called the 'universal solvent' and the 'medium of life'. It is a polar molecule with hydrogen bonding, giving it a high specific heat capacity, high latent heat of vaporisation, high surface tension, cohesion and adhesion, and universal solvent properties. Functions: medium for all biochemical reactions, transport of substances in blood and phloem, temperature regulation through sweating and transpiration, lubrication (synovial fluid, saliva), turgidity of cells and support in herbaceous plants, and hydrolysis of macromolecules. Water is the only substance that exists in all three states within the biosphere.",
+    "**Biochemical tests** help identify biomolecules: Benedict's/Fehling's test gives a brick-red precipitate with reducing sugars; iodine solution gives a blue-black colour with starch; Biuret test gives violet colour with proteins; Sudan III/IV stains lipids red-orange; and the xanthoproteic test gives yellow colour with aromatic amino acids. These tests are commonly asked in NEB practical and objective questions."
   ],
   "confusion": [
-    "**Confusion:** Lipids are macromolecules but are not true polymers. **Fix:** Lipids are large molecules formed from fatty acids and glycerol, but they are not made of repeating monomer units, so they are macromolecules without being polymers.",
-    "**Confusion:** All enzymes are proteins. **Fix:** Almost all enzymes are proteins, but a few catalytic RNA molecules (ribozymes) are nucleic acids; hence the statement 'all enzymes are proteins' is not strictly correct.",
-    "**Confusion:** Sucrose is a reducing sugar. **Fix:** Sucrose is non-reducing because both its anomeric carbons are involved in the glycosidic bond; maltose and lactose are reducing sugars.",
-    "**Confusion:** Micromolecules are always small and unimportant. **Fix:** Micromolecules such as amino acids, nucleotides and water are small but are the building blocks of macromolecules and are vital for life processes."
+    "**Confusing micromolecules with macromolecules:** Students often call glucose or amino acids macromolecules. Fix: micromolecules have molecular weight below about 800–1000 Da; only polymers such as starch, proteins and nucleic acids are macromolecules.",
+    "**Thinking all lipids are fats:** Fats are triglycerides, but lipids also include phospholipids, steroids, waxes and terpenes. Fix: remember lipids are defined by their solubility in organic solvents, not by a single structure.",
+    "**Believing all enzymes are proteins:** Almost all enzymes are proteins, but ribozymes are RNA molecules with catalytic activity. Fix: state 'except ribozymes' whenever you write that enzymes are proteins.",
+    "**Mixing up DNA and RNA bases:** DNA contains thymine and deoxyribose; RNA contains uracil and ribose. Fix: use the memory aid 'DNA — Thymine, Deoxyribose; RNA — Uracil, Ribose' and always apply A=T and G≡C only to double-stranded DNA."
   ],
   "bounds": [
     "Covers only: biomolecules, introduction, functions of carbohydrates, proteins (within Biomolecules and Cell Biology).",
@@ -46,10 +47,10 @@
     "Term \"enzyme\" coined by Kühne (1878); \"protein\" by Berzelius; nucleic acid \"nuclein\" discovered by Miescher (1868–69)."
   ],
   "examples": [
-    "**Example 1 (Disaccharide formation):** Glucose + Fructose → Sucrose + Water. This is a condensation (dehydration) reaction forming a glycosidic bond; the reverse reaction, hydrolysis, requires one molecule of water.",
-    "**Example 2 (Peptide bond):** Glycine (H2N–CH2–COOH) + Alanine (H2N–CH(CH3)–COOH) → Glycylalanine + H2O. The –COOH of glycine reacts with the –NH2 of alanine, releasing one water molecule per peptide bond.",
-    "**Example 3 (Energy comparison):** Complete oxidation of 1 g of carbohydrate releases about 4 kcal, of protein about 4 kcal, and of lipid about 9 kcal. This is why lipids are the most efficient long-term energy store in adipose tissue.",
-    "**Example 4 (Enzyme specificity):** Salivary amylase hydrolyses starch to maltose but does not act on proteins or lipids, because its active site is complementary in shape and charge only to the starch substrate (lock-and-key model)."
+    "**Example 1 (Carbohydrate identification):** A solution gives a brick-red precipitate with Benedict's reagent and a blue-black colour with iodine solution. Identify the biomolecules present. **Solution:** The brick-red precipitate with Benedict's reagent indicates the presence of a reducing sugar such as glucose or maltose; the blue-black colour with iodine indicates starch. Since starch itself is not a reducing sugar, the sample contains both starch and a reducing sugar (e.g. a partial hydrolysate of starch).",
+    "**Example 2 (Peptide bond counting):** A polypeptide is formed from 6 amino acids. How many peptide bonds and how many water molecules are released? **Solution:** Number of peptide bonds = $n - 1 = 6 - 1 = 5$; number of water molecules released = 5. The polypeptide is a pentapeptide-linked hexamer containing 5 peptide bonds.",
+    "**Example 3 (DNA base composition):** In a double-stranded DNA molecule, adenine is 30 % of the total bases. Calculate the percentage of each of the other bases. **Solution:** By complementary base pairing, A = T, so T = 30 %. A + T = 60 %, hence G + C = 100 % − 60 % = 40 %. Since G = C, each is 20 %. Thus A = 30 %, T = 30 %, G = 20 %, C = 20 %.",
+    "**Example 4 (Energy calculation):** A meal contains 50 g carbohydrate, 20 g protein and 10 g fat. Calculate the total energy released on complete oxidation. **Solution:** Carbohydrate: $50 \\times 4 = 200$ kcal; protein: $20 \\times 4 = 80$ kcal; fat: $10 \\times 9 = 90$ kcal. Total = $200 + 80 + 90 = 370$ kcal."
   ],
   "practiceQuestions": [
     "**Short answer (2m):** Define biomolecules. Give two examples.\n\n**Answer.** **Biomolecules** are the organic and inorganic compounds that constitute living cells and take part in every life process — built mainly from C, H, O, N, P and S.\n\n**Examples:** glucose (a carbohydrate — the universal fuel), haemoglobin (a conjugated protein — oxygen transport). Also: lipids, nucleic acids, enzymes, water and minerals.",
@@ -65,22 +66,24 @@
     "**Application (2m):** Why is sucrose, not glucose, the sugar transported in plant phloem?\n\n**Answer.** **Sucrose is a non-reducing, chemically inert sugar**: its glycosidic link ties up both reactive groups, so it **neither reacts with nor is metabolised by the cells it passes through** during its long journey from leaf to sink. Glucose, a reducing sugar, would be oxidised, consumed or converted en route by the transport tissues themselves — wasting the cargo. Sucrose is also highly soluble and moves easily in the sap; it is the parcel that survives the journey unopened."
   ],
   "formulas": [
-    "Carbohydrate general formula: $(CH_2O)_n$",
+    "General formula of carbohydrates: $C_n(H_2O)_m$",
     "Peptide bond formation: $H_2N\\text{-}CHR\\text{-}COOH + H_2N\\text{-}CHR'\\text{-}COOH \\rightarrow H_2N\\text{-}CHR\\text{-}CO\\text{-}NH\\text{-}CHR'\\text{-}COOH + H_2O$",
-    "Hydrolysis of a fat: $C_3H_5(OOCR)_3 + 3H_2O \\rightarrow C_3H_5(OH)_3 + 3RCOOH$",
-    "Enzyme kinetics: $E + S \\rightleftharpoons ES \\rightarrow E + P$",
-    "Nucleotide composition: $\\text{Nucleotide} = \\text{Nitrogenous base} + \\text{Pentose sugar} + \\text{Phosphate group}$"
+    "Disaccharide formation: $C_6H_{12}O_6 + C_6H_{12}O_6 \\rightarrow C_{12}H_{22}O_{11} + H_2O$",
+    "Hydrolysis of sucrose: $C_{12}H_{22}O_{11} + H_2O \\rightarrow C_6H_{12}O_6 + C_6H_{12}O_6$",
+    "Energy yield: carbohydrate $\\approx 4$ kcal/g, protein $\\approx 4$ kcal/g, fat $\\approx 9$ kcal/g",
+    "Enzyme action: $E + S \\rightleftharpoons ES \\rightarrow E + P$"
   ],
   "numericals": [
     "Test-tube drill: match five biochemical tests (Benedict, iodine, Biuret…) to the molecule they detect."
   ],
   "keyPoints": [
-    "Biomolecules are classified by size into micromolecules (glucose, amino acids, water, ions) and macromolecules (proteins, nucleic acids, polysaccharides).",
-    "Carbohydrates are polyhydroxy aldehydes/ketones with the general formula (CH2O)n; glucose is the chief cellular fuel and cellulose/glycogen are structural/storage polysaccharides.",
-    "Proteins are polymers of amino acids joined by peptide bonds and show primary, secondary, tertiary and quaternary structures.",
-    "Lipids are hydrophobic esters of fatty acids and glycerol; they store concentrated energy, form membranes and act as insulation and hormones.",
-    "Nucleic acids (DNA and RNA) are polymers of nucleotides that store and express genetic information; ATP is the universal energy currency.",
-    "Enzymes are protein biocatalysts that lower activation energy and are specific, reusable and sensitive to temperature and pH; water is the universal solvent and temperature buffer of cells."
+    "Carbon is the central atom of biomolecules because of its tetravalency, catenation and isomerism.",
+    "Micromolecules (MW < 800–1000 Da) are soluble and pass through membranes; macromolecules are polymers of micromolecules.",
+    "Carbohydrates are polyhydroxy aldehydes/ketones with the general formula $C_n(H_2O)_m$; glycosidic bonds join monosaccharides.",
+    "Proteins are polymers of amino acids linked by peptide bonds and have four levels of structure.",
+    "Lipids are water-insoluble esters of fatty acids and glycerol; they store about 9 kcal/g and form the phospholipid bilayer.",
+    "Nucleic acids are polymers of nucleotides; DNA is a double helix with A=T and G≡C pairing, while RNA is single-stranded and contains uracil.",
+    "Enzymes are protein biocatalysts that lower activation energy and are specific to their substrate; water is the universal solvent and medium of life."
   ],
   "summary": "Biomolecules — carbohydrates, proteins, lipids, nucleic acids, plus minerals, enzymes and water — are the chemical basis of life. Monomers join into polymers by condensation (water out) and are split by hydrolysis (water in). Carbohydrates (Cₓ(H₂O)ᵧ) supply quick energy and structure; proteins (amino acids + peptide bonds, four structural levels) do the cell's work; lipids (water-insoluble, 9 kcal/g) store concentrated energy and build the amphipathic phospholipid bilayer of all membranes; nucleic acids (nucleotides, A=T/G≡C pairing) store and express heredity. Minerals act as structural materials, cofactors and electrolytes, while water — polar, hydrogen-bonded, 70–90% of the cell — is the solvent, reactant and temperature buffer in which all life chemistry happens. Enzymes, protein catalysts that lower activation energy with high specificity, control the speed of every one of these reactions.",
   "mcqs": [
@@ -218,11 +221,11 @@
     "Enzyme classes 1–6: \"Oxidoreductase, Transferase, Hydrolase, Lyase, Isomerase, Ligase\" — **O T H L I L** (\"Only The Healthy Live In Luxury\")."
   ],
   "examNotes": [
-    "Practice drawing and labelling the general structure of an amino acid, a nucleotide and a phospholipid; these diagrams are frequently asked in NEB short-answer questions.",
-    "Learn the classification tables (carbohydrates, proteins, lipids, minerals) with one example each; board questions often ask 'classify with examples'.",
-    "For enzyme questions, always mention active site, enzyme–substrate complex, lowering of activation energy, specificity and effect of temperature/pH; include a labelled graph of enzyme activity versus temperature.",
-    "Distinguish clearly between DNA and RNA (sugar, bases, strands, function) and between saturated and unsaturated fatty acids; these are common 2-mark comparison questions.",
-    "List functions of water and minerals point-wise; remember deficiency diseases (anaemia–Fe, goitre–I, rickets–Ca, chlorosis–Mg) for objective questions."
+    "NEB board questions frequently ask for the classification of carbohydrates with examples and the functions of proteins — always write the classification in a tree/flow diagram and give at least two examples of each class.",
+    "For enzyme questions, mention the active site, enzyme–substrate complex, effect of temperature and pH, and the lock-and-key/induced-fit models; a labelled graph of enzyme activity versus temperature or pH earns full marks.",
+    "Distinguish clearly between DNA and RNA (sugar, bases, strands, location, function) and between saturated and unsaturated fatty acids; these are common 2-mark comparison questions.",
+    "Biological importance of water is a guaranteed short-answer question — list at least five points (solvent, transport, temperature regulation, turgidity, medium of reactions, hydrolysis).",
+    "In numerical questions on peptide bonds, glycosidic bonds and DNA base composition, show the formula and one line of calculation; do not write only the final answer."
   ],
   "importantConcepts": [
     "**Condensation/hydrolysis cycle** — the universal build-and-break chemistry of every biomolecule.",
@@ -239,59 +242,59 @@
   ],
   "mcs": [
     {
-      "question": "Which of the following is a non-reducing disaccharide?",
+      "question": "Which of the following is a disaccharide?",
       "options": [
-        "Maltose",
-        "Lactose",
+        "Glucose",
         "Sucrose",
-        "Cellobiose"
+        "Starch",
+        "Glycogen"
       ],
-      "answer": "C",
-      "explanation": "In sucrose, the glycosidic bond links the anomeric carbons of glucose and fructose, so no free aldehyde or ketone group is available for reduction."
+      "answer": "B",
+      "explanation": "Sucrose is formed from one glucose and one fructose unit joined by a glycosidic bond, so it is a disaccharide. Glucose is a monosaccharide, while starch and glycogen are polysaccharides."
     },
     {
       "question": "The bond formed between two amino acids during protein synthesis is called:",
       "options": [
         "Glycosidic bond",
+        "Phosphodiester bond",
         "Peptide bond",
-        "Ester bond",
-        "Phosphodiester bond"
+        "Ester bond"
       ],
-      "answer": "B",
-      "explanation": "A peptide bond (–CO–NH–) is formed by condensation between the carboxyl group of one amino acid and the amino group of the next, with the loss of a water molecule."
+      "answer": "C",
+      "explanation": "A peptide bond is formed between the carboxyl group of one amino acid and the amino group of the next, with the release of a water molecule. Glycosidic bonds occur in carbohydrates and phosphodiester bonds in nucleic acids."
     },
     {
-      "question": "Which element is present in haemoglobin but absent from chlorophyll?",
+      "question": "Which element is essential for the formation of haemoglobin?",
       "options": [
-        "Magnesium",
-        "Iron",
+        "Iodine",
         "Calcium",
-        "Sulphur"
+        "Iron",
+        "Magnesium"
       ],
-      "answer": "B",
-      "explanation": "Haemoglobin contains iron in its haem group, whereas chlorophyll contains magnesium at the centre of its porphyrin ring."
+      "answer": "C",
+      "explanation": "Iron is a constituent of the haem group of haemoglobin. Its deficiency causes anaemia. Iodine is needed for thyroxine, calcium for bones and magnesium as an enzyme cofactor."
     },
     {
-      "question": "Enzymes increase the rate of a reaction mainly by:",
+      "question": "Enzymes increase the rate of a biochemical reaction by:",
       "options": [
-        "Increasing the temperature of the reaction",
+        "Increasing the activation energy",
         "Lowering the activation energy",
-        "Increasing the concentration of substrates",
-        "Changing the equilibrium position of the reaction"
+        "Changing the equilibrium constant",
+        "Supplying energy to the reaction"
       ],
       "answer": "B",
-      "explanation": "Enzymes provide an alternative pathway with a lower activation energy, so more substrate molecules can react per unit time; they do not alter the equilibrium position."
+      "explanation": "Enzymes act as biological catalysts that lower the activation energy of the reaction, allowing it to proceed faster at body temperature. They do not supply energy or alter the equilibrium position."
     },
     {
-      "question": "The nitrogenous base present in RNA but not in DNA is:",
+      "question": "In a double-stranded DNA molecule, which base pairing is correct?",
       "options": [
-        "Adenine",
-        "Guanine",
-        "Thymine",
-        "Uracil"
+        "Adenine–Uracil",
+        "Guanine–Thymine",
+        "Adenine–Thymine",
+        "Cytosine–Thymine"
       ],
-      "answer": "D",
-      "explanation": "RNA contains uracil in place of the thymine found in DNA; adenine, guanine and cytosine occur in both nucleic acids."
+      "answer": "C",
+      "explanation": "In DNA, adenine pairs with thymine through two hydrogen bonds and guanine pairs with cytosine through three hydrogen bonds. Uracil is found in RNA, not in DNA."
     }
   ],
   "animation3D": "biology",

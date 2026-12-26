@@ -1,0 +1,686 @@
+{
+  "title": "Left Hand Limit",
+  "unitSlug": "calculus",
+  "topicSlug": "left-hand-limit",
+  "topicTitle": "Left Hand Limit",
+  "relevance": 100,
+  "simulation": "limits-and-continuity-lhl",
+  "notes": [
+    "## 1. Topic Introduction — Approaching From the Left\n\nThe mirror of the right-hand limit: **lim_{x→a⁻} f(x)** reads behaviour as x approaches a through values **less** than a. Together with a⁺ it completes the one-sided pair whose agreement (or disagreement) decides every two-sided question.",
+    "## 2. Fundamental Concepts\n\n### 2.1 Definition\n\n- **lim_{x→a⁻} f(x) = L** ⟺ f(x) → L as x runs through **a − δ < x < a** — from the left of a.\n- Graphically: trace the curve toward a moving **rightward** (from smaller x).\n\n### 2.2 Computation\n\n- Use the **branch governing the left neighbourhood** (piecewise); for blow-ups, the **sign of the denominator for x < a** decides ±∞.\n- Example: 1/(x−2) as x → 2⁻: denominator negative-small ⟹ **−∞**.\n\n### 2.3 The pair in action\n\n- **Existence theorem:** lim_{x→a} f(x) = L ⟺ LHL = RHL = L. Disagreement ⟹ DNE (jump or blow-up).\n- **Jump size:** RHL − LHL measures the step at a jump discontinuity.\n\n### 2.4 Left-side-only cases\n\n- Functions like √(−x) or log(x) at domain edges may have only a left-hand limit; the missing side is a domain fact, not a value disagreement.",
+    "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Example |\n|---|---|---|\n| **Left-hand limit** | Approach from x < a | lim_{x→2⁻} 1/(x−2) = −∞ |\n| **Jump size** | RHL − LHL at a jump | 4 − 3 = 1 |\n| **Existence test** | LHL = RHL required | fails at jumps |\n| **Domain edge (left)** | Only the left approach exists | log x at 0⁺... at 0 |",
+    "## 4. Detailed Explanation\n\n### 4.1 The left branch rule\n\n- Piecewise definitions assign each side its formula; the left-hand limit always consults the branch whose interval **ends at a from below**. Boundary ownership (≤ vs <) matters for f(a), not for the limit — limits ignore the point.\n\n### 4.2 Blow-up bookkeeping from the left\n\n- For x < a, x − a < 0: odd-power denominators give −∞, even powers +∞. The multiplicity of the zero (odd/even) is the whole sign story.\n\n### 4.3 Disagreement taxonomy\n\n- LHL ≠ RHL (both finite) ⟹ **jump**; one side infinite ⟹ **infinite discontinuity**; both infinite, opposite signs ⟹ the two-sided limit DNE with a \"split asymptote\".",
+    "## 5. Comparison Tables\n\n**The one-sided pair at work**\n\n| LHL | RHL | Verdict at a |\n|---|---|---|\n| 3 | 3 | continuous (if f(a) = 3) |\n| 3 | 4 | jump, DNE two-sided |\n| −∞ | +∞ | split asymptote, DNE |\n| 0 | — | domain edge (left only) |",
+    "## 6. Common Confusions\n\n**a⁻ means x < a:** the minus locates the approach side, not the limit's sign.",
+    "**Boundary ownership vs limits:** whether a belongs to the ≤ branch affects f(a), never the one-sided limits.",
+    "**Jump ≠ asymptote:** finite disagreement is a jump; infinite behaviour is an infinite discontinuity — classify before concluding.",
+    "## 7. Exam Application\n\n**NEB-style (2m): Evaluate lim_{x→2⁻} 1/(x − 2).** — For x slightly **less** than 2, x − 2 is **negative and small** ⟹ 1/(x−2) is large negative: **lim = −∞**. Paired with the right-hand +∞, the two-sided limit does not exist — a split asymptote at x = 2.",
+    "**NEB-style (2m): For f(x) = { x + 1 if x < 2; x² if x ≥ 2 }, evaluate lim_{x→2⁻} f(x).** — The left neighbourhood belongs to the **first branch**: lim_{x→2⁻} (x + 1) = **3**. Together with RHL = 4: jump discontinuity, size 1.",
+    "**NEB-style (3m): For f(x) = { x² if x < 1; 3 if x = 1; 2 − x if x > 1 }, evaluate both one-sided limits at 1 and discuss.** — **LHL:** first branch, x² → **1**. **RHL:** third branch, 2 − x → **1**. **Both sides agree at 1** ⟹ lim_{x→1} f(x) = 1 exists. **Value:** f(1) = 3 ≠ 1 ⟹ discontinuous, but **removable** — redefining f(1) = 1 repairs it. The one-sided pair did the diagnosis: agreement of sides, mismatch of value.",
+    "## 8. Deep Conceptual — The Left Side as the Sceptic's Probe\n\n- The LHL asks: \"if the function's *only* history were values below a, where would it be heading?\" It strips away the right side entirely — which is why it exposes step functions, piecewise joints, and one-sided definitions that a casual two-sided glance misses.\n- **Sign work on the left:** for c/(x − a) with c > 0, the LHL is **−∞** (denominator small negative) — the mirror image of the RHL's +∞. Every c/0 sign reading flips when you cross to the left side; the side determines the denominator's sign, and the denominator's sign decides the infinity.\n- **LHL in the wild:** prices step down at deadlines, tax brackets step at thresholds, floor(x) steps at integers — each is a function whose *left* approach tells the pre-step story. Reading the left side is reading \"just before the change.\"",
+    "## 9. Deep Conceptual — One-Sided Limits Compose With Everything\n\n- One-sided limits respect the algebraic properties: LHL of a sum is the sum of LHLs, of a product the product — because each side is just an ordinary limit on a restricted domain (a punctured interval from the left).\n- **Composition works too:** if LHL of g at a is M and f is continuous at M, then LHL of f(g(x)) at a is f(M). This licenses the substitution-within-a-side moves used in trig and log limit work.\n- **The hierarchy of verdicts:** LHL alone gives a one-sided answer; LHL + RHL agreeing gives the two-sided limit; LHL + RHL disagreeing gives a jump classification. Each additional piece of information upgrades the conclusion — which is why exam solutions compute both sides before naming any limit.",
+    "## 10. Deep Conceptual — Left Limits and the Definition of the Derivative's Mirror\n\n- The left-hand derivative f′₋(a) = lim_{h→0⁻} [f(a+h) − f(a)]/h is the LHL idea applied to slopes — and |x| at 0 (LHD −1, RHD +1) is the canonical case where the sides disagree.\n- **Left-continuity:** f is left-continuous at a iff f(a) = LHL. Closed intervals' left endpoints are tested with right-continuity and right endpoints with left-continuity — the side is determined by which side is *inside* the interval.\n- **Deep unity:** one-sidedness is not a special topic but a **lens** — every limit notion (value, continuity, slope) has a left and right version, and the two-sided concept is always their agreement. Master the lens once and it applies everywhere.",
+    "## Limits and continuity",
+    "lim(x→a) f(x) = L means f gets arbitrarily close to L as x approaches a, regardless of f(a). Limits evaluate by substitution, factoring, or standard forms like lim(sin x)/x = 1 and lim(1 + 1/n)ⁿ = e. A function is continuous at a when the limit equals f(a) - no jumps, holes or vertical asymptotes. L'Hôpital's rule resolves 0/0 and ∞/∞ indeterminate forms using derivatives.",
+    "### Diagram: Left hand limit - figure 1\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Left hand limit - figure 1 graph sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">x</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">f(x)</text>\n  <polyline points=\"80,220 160,160 240,90 320,70 400,110 480,200\" fill=\"none\" stroke=\"#6b46c1\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">function shape</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Left hand limit - figure 1</text>\n</svg>\n```",
+    "### Diagram: Left hand limit - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Left hand limit - figure 2 reasoning steps\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">formula</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">substitute</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">simplify</text>\n  <rect x=\"250\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">answer</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <polyline points=\"210,190 230,190 230,190 244,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,190 236,185 236,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Left hand limit - figure 2</text>\n</svg>\n```",
+    "### Diagram: Left hand limit - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Left hand limit - figure 3 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">idea</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">rule</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">example</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">definition</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state it</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">a² − b²</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">apply it</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">(a − b)(a + b)</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">check</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">substitute</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">x = 1</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Left hand limit - figure 3</text>\n</svg>\n```",
+    "### Diagram: Left hand limit - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Left hand limit - figure 4 parts sketch\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 190.0,240.0 Z\" fill=\"#6b46c1\" opacity=\"0.85\"/>\n  <text x=\"250.0\" y=\"150.0\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">50%</text>\n  <path d=\"M190,150 L190.0,240.0 A90,90 0 0 1 104.4,122.2 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"141.5\" y=\"185.3\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,122.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"154.7\" y=\"101.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#6b46c1\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 1</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 2</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 3</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Left hand limit - figure 4</text>\n</svg>\n```",
+    "### Diagram: Left hand limit - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Left hand limit - figure 5 method order\">\n<line x1=\"40\" y1=\"150\" x2=\"560\" y2=\"150\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"566,150 554,145 554,155\" fill=\"#4a5568\"/>\n  <circle cx=\"60\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"60\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">read</text>\n  <text x=\"60\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">question</text>\n  <circle cx=\"180\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"180\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">plan</text>\n  <text x=\"180\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">method</text>\n  <circle cx=\"300\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"300\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">solve</text>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">steps</text>\n  <circle cx=\"420\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"420\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">check</text>\n  <text x=\"420\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">verify</text>\n  <circle cx=\"540\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"540\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state</text>\n  <text x=\"540\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">answer</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Left hand limit - figure 5</text>\n</svg>\n```"
+  ],
+  "confusion": [
+    "❌ LHL uses x < a far away. ✅ It uses x arbitrarily close to a but smaller — the approach, not the region."
+  ],
+  "practice": [
+    "Evaluate lim_{x→2⁻} 1/(x − 2).",
+    "For the piecewise f above, evaluate lim_{x→2⁻} f(x).",
+    "Diagnose f(x) = {x², x<1; 3, x=1; 2−x, x>1} at x = 1 via one-sided limits."
+  ],
+  "universalFacts": [
+    "Tax brackets jump at thresholds: crossing an income line changes the rate discontinuously - LHL and RHL disagree by design."
+  ],
+  "animation3D": "limits-and-continuity-lhl",
+  "motionGraphics": "limits-and-continuity-lhl",
+  "examples": [
+    "***The multiplicity sign rule*** - near a, (x - a) with odd power flips sign across a, splitting the asymptote; even powers keep the sign, unifying the blow-up."
+  ],
+  "practiceQuestions": [
+    "**NEB-style (2m): Evaluate lim_{x→2⁻} 1/(x − 2).** — **Side selection:** x → 2⁻ means x runs through values slightly **less** than 2, so x − 2 is **negative and shrinking** toward 0. **Behaviour:** 1/(small negative) = large negative ⟹ **lim_{x→2⁻} 1/(x − 2) = −∞**. **Pairing:** the right-hand limit is +∞ (positive small denominator), so the two one-sided limits are infinite with **opposite signs** — the two-sided limit does not exist, and x = 2 is a vertical asymptote split by sign: the hyperbola dives on the left, climbs on the right.",
+    "**NEB-style (2m): For f(x) = x + 1 (x < 2) and f(x) = x² (x ≥ 2), evaluate lim_{x→2⁻} f(x) and the jump size at 2.** — **Left-hand limit:** the left neighbourhood x < 2 belongs to the first branch, so lim_{x→2⁻} f(x) = 2 + 1 = **3**. **Right-hand limit** (for the comparison): the second branch gives 2² = 4. **Jump size:** RHL − LHL = 4 − 3 = **1** — the graph steps up by exactly 1 unit at x = 2. **Verdict:** both one-sided limits exist but disagree ⟹ the two-sided limit does not exist and f has a **jump discontinuity** at x = 2. Note that f(2) = 4 (the ≥ branch owns the boundary) — but the *limits* ignore the point's value entirely.",
+    "**NEB-style (3m): Let f(x) = x² for x < 1, f(1) = 3, and f(x) = 2 − x for x > 1. Evaluate both one-sided limits at x = 1 and classify the discontinuity.** — **Left-hand limit:** the first branch is continuous: lim_{x→1⁻} x² = **1**. **Right-hand limit:** the third branch: lim_{x→1⁺} (2 − x) = 2 − 1 = **1**. **Agreement:** LHL = RHL = 1 ⟹ the two-sided limit **exists**: lim_{x→1} f(x) = 1. **Value check:** f(1) = 3 ≠ 1 ⟹ f is **discontinuous at x = 1**, but since the limit exists the discontinuity is **removable** — redefining f(1) = 1 would make f continuous there. **Diagnostic moral:** the one-sided pair decides existence (agreement ✓), and the value decides continuity (mismatch ✗) — the two checks are independent, exactly as the three-part continuity test demands.",
+    "**NEB-style (5m): For f(x) = 4 − x for x < 2, f(2) = 0: compute the LHL at 2, f(2), and determine whether f is left-continuous at 2.** — **LHL (x → 2⁻):** the condition x < 2 governs the left side ⟹ lim (4 − x) = 4 − 2 = **2** (polynomial ⟹ substitution licensed). **Value:** f(2) = **0** (the middle rule fires at exactly 2). **Left-continuity test:** f is left-continuous at 2 iff f(2) = LHL — here 0 ≠ 2 ⟹ **not left-continuous**. **Repair:** redefining f(2) = 2 would make f left-continuous (and, if the right side also agreed at 2, fully continuous). **Deep point:** left-continuity is the three-part test restricted to the left side — value exists, LHL exists, they match — and it is the *only* continuity notion that makes sense at a right endpoint of a domain, where the left side is the interior.",
+    "**NEB-style (5m): Evaluate lim_{x→3⁻} 5/(x − 3) and lim_{x→3⁺} 5/(x − 3), and conclude on lim_{x→3} 5/(x − 3).** — **LHL:** as x → 3⁻, x − 3 is a small **negative** number; 5 divided by a small negative is a large negative ⟹ lim_{x→3⁻} 5/(x−3) = **−∞**. **RHL:** as x → 3⁺, x − 3 is small **positive** ⟹ 5/(small positive) → **+∞**. **Conclusion:** the sides run to **opposite infinities** ⟹ **lim_{x→3} 5/(x−3) does not exist** — the wall *splits* (odd power of (x−3) in the denominator). **Deep point:** the side determines the denominator's sign, the numerator's sign fixes the direction of the blow-up; for an even power like 5/(x−3)² both sides give +∞ (a unified wall) — the parity of the denominator's zero is the whole classification.",
+    "**NEB-style (6m): For the piecewise function f(x) = x² for x ≤ 1, f(x) = 2x − 1 for x > 1: compute the LHL and RHL at 1, the limit if it exists, f(1), and the continuity verdict.** — **LHL (x → 1⁻, first piece — note ≤ includes 1):** lim x² = **1**. **RHL (x → 1⁺, second piece):** lim (2x − 1) = 2 − 1 = **1**. **Limit:** LHL = RHL = 1 ⟹ **lim_{x→1} f(x) = 1**. **Value:** f(1) = 1² = **1** (the ≤ condition puts 1 in the first piece). **Continuity:** value 1 = limit 1, both parts exist ⟹ **f is continuous at 1** — the joint is seamless. **Deep point:** which piece owns the boundary point is decided by the *condition column* (≤ vs <), and here the ownership mattered for f(1) but not for the limit, because the pieces' limits happened to agree — the seam is invisible exactly when the weld is good.",
+    "**NEB-style (5m): A student computes lim_{x→0⁻} sin(1/x) by substituting x = 0 and reports the limit is 0. Diagnose the error and give the correct analysis.** — **The error:** substitution at x = 0 is invalid twice over — sin(1/0) is undefined (1/0 is not a number), and more deeply, the function has **no limiting behaviour** to substitute into. **Correct analysis:** as x → 0⁻, 1/x → −∞, so sin(1/x) oscillates through every value in [−1, 1] infinitely often, faster and faster — values like sin(−100) and sin(−1000.5) land anywhere in the band with no settling trend. **Verdict:** **lim_{x→0⁻} sin(1/x) does not exist** (oscillatory failure — the sides never approach any single value). **Contrast:** multiplying by x fixes it — lim_{x→0} x·sin(1/x) = 0 by squeeze, because the amplitude x collapses even though the oscillation persists. **Deep point:** substitution is licensed only where the function is continuous (or the limit provably exists); oscillatory pathology is the third failure mode beyond 0/0 and c/0, and it defeats transformation too — only damping (amplitude collapse) or the squeeze theorem tames it."
+  ],
+  "formulas": [
+    "lim_{x→a⁻} f(x) = L ⟺ f(x) → L for a − δ < x < a",
+    "1/(x − a) as x → a⁻ ⟹ −∞; 1/(x − a)² ⟹ +∞ both sides",
+    "jump size = RHL − LHL"
+  ],
+  "keyPoints": [
+    "Left-hand limit lim_{x->a-} f(x) = L: f(x) -> L as x -> a through values less than a; trace the graph rightward toward a. Piecewise: the branch owning the left neighbourhood decides; boundary ownership affects f(a), not the limits. Blow-up sign from the left: x - a < 0, so odd-power denominators give -inf, even powers +inf. Existence theorem: two-sided limit iff LHL = RHL = L (finite). Jump size = RHL - LHL. Taxonomy: finite disagreement = jump; infinite side = infinite discontinuity; both sides infinite opposite = split asymptote."
+  ],
+  "summary": "The **left-hand limit** lim_{x→a⁻} f(x) tracks f as x approaches a **from below** — completing the one-sided pair. Its computation follows the branch owning the left neighbourhood (x + 1 gives 3 at the sample joint) and, at blow-ups, the denominator's sign for x < a: **odd-power zeros split the asymptote** (1/(x−2) → −∞ from the left vs +∞ from the right), even powers unify it. The pair's **agreement** is the existence theorem: LHL = RHL = L ⟺ the two-sided limit exists; finite disagreement sizes a **jump** (4 − 3 = 1), infinite disagreement a split asymptote, and matched sides with a mismatched value a **removable** break (x² vs 2−x both → 1 while f(1) = 3). Boundary ownership shapes f(a) but never the limits — limits ignore the point. Both sides, then the verdict: the one-sided pair is the diagnostic instrument of elementary calculus.",
+  "specialNotes": [
+    "Write x = a − h with h → 0⁺ to convert LHL problems into h-limits — the standard substitution.",
+    "At jump points LHL and RHL both exist but differ — the function is still discontinuous there."
+  ],
+  "importantStatements": [
+    "\"lim_{x->a} f(x) exists iff LHL = RHL = L; jump size = RHL - LHL.\""
+  ],
+  "importantNotes": [
+    "No verified PYQ on this row exists in the bank; all items here are NEB-style practice."
+  ],
+  "examShortTricks": [
+    "Left branch for a-. Odd denominator zero: -inf from the left. Classify: jump vs infinite vs removable after computing both sides."
+  ],
+  "examNotes": [
+    "Compute both one-sided limits even when only one is asked - the comparison is the diagnosis and often the next sub-question."
+  ],
+  "mcs": [
+    {
+      "question": "lim(x→a⁻) uses x values:",
+      "options": [
+        "> a",
+        "< a",
+        "= a",
+        "Any"
+      ],
+      "answer": "B",
+      "explanation": "Left neighbourhood."
+    },
+    {
+      "question": "lim(x→0⁻) 1/x is:",
+      "options": [
+        "+∞",
+        "−∞",
+        "0",
+        "1"
+      ],
+      "answer": "B",
+      "explanation": "Negative tiny denominator."
+    },
+    {
+      "question": "LHL of [x] at integer n is:",
+      "options": [
+        "n",
+        "n−1",
+        "n+1",
+        "∞"
+      ],
+      "answer": "B",
+      "explanation": "Just left of n the floor is n−1."
+    }
+  ],
+  "importantConcepts": [
+    "The one-sided pair is the diagnostic instrument: agreement means existence, finite disagreement means a jump, infinite disagreement means a split asymptote."
+  ],
+  "importantTasks": [
+    "Compute three left-hand limits and pair them with their right-hand partners.",
+    "Identify jump sizes for the floor function at two integers."
+  ],
+  "duplicateType": 1,
+  "enrichedContent": {
+    "notes": [
+      "## 1. Topic Introduction — Approaching From the Left\n\nThe mirror of the right-hand limit: **lim_{x→a⁻} f(x)** reads behaviour as x approaches a through values **less** than a. Together with a⁺ it completes the one-sided pair whose agreement (or disagreement) decides every two-sided question.",
+      "## 2. Fundamental Concepts\n\n### 2.1 Definition\n\n- **lim_{x→a⁻} f(x) = L** ⟺ f(x) → L as x runs through **a − δ < x < a** — from the left of a.\n- Graphically: trace the curve toward a moving **rightward** (from smaller x).\n\n### 2.2 Computation\n\n- Use the **branch governing the left neighbourhood** (piecewise); for blow-ups, the **sign of the denominator for x < a** decides ±∞.\n- Example: 1/(x−2) as x → 2⁻: denominator negative-small ⟹ **−∞**.\n\n### 2.3 The pair in action\n\n- **Existence theorem:** lim_{x→a} f(x) = L ⟺ LHL = RHL = L. Disagreement ⟹ DNE (jump or blow-up).\n- **Jump size:** RHL − LHL measures the step at a jump discontinuity.\n\n### 2.4 Left-side-only cases\n\n- Functions like √(−x) or log(x) at domain edges may have only a left-hand limit; the missing side is a domain fact, not a value disagreement.",
+      "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Example |\n|---|---|---|\n| **Left-hand limit** | Approach from x < a | lim_{x→2⁻} 1/(x−2) = −∞ |\n| **Jump size** | RHL − LHL at a jump | 4 − 3 = 1 |\n| **Existence test** | LHL = RHL required | fails at jumps |\n| **Domain edge (left)** | Only the left approach exists | log x at 0⁺... at 0 |",
+      "## 4. Detailed Explanation\n\n### 4.1 The left branch rule\n\n- Piecewise definitions assign each side its formula; the left-hand limit always consults the branch whose interval **ends at a from below**. Boundary ownership (≤ vs <) matters for f(a), not for the limit — limits ignore the point.\n\n### 4.2 Blow-up bookkeeping from the left\n\n- For x < a, x − a < 0: odd-power denominators give −∞, even powers +∞. The multiplicity of the zero (odd/even) is the whole sign story.\n\n### 4.3 Disagreement taxonomy\n\n- LHL ≠ RHL (both finite) ⟹ **jump**; one side infinite ⟹ **infinite discontinuity**; both infinite, opposite signs ⟹ the two-sided limit DNE with a \"split asymptote\".",
+      "## 5. Comparison Tables\n\n**The one-sided pair at work**\n\n| LHL | RHL | Verdict at a |\n|---|---|---|\n| 3 | 3 | continuous (if f(a) = 3) |\n| 3 | 4 | jump, DNE two-sided |\n| −∞ | +∞ | split asymptote, DNE |\n| 0 | — | domain edge (left only) |",
+      "## 6. Common Confusions\n\n**a⁻ means x < a:** the minus locates the approach side, not the limit's sign.",
+      "**Boundary ownership vs limits:** whether a belongs to the ≤ branch affects f(a), never the one-sided limits.",
+      "**Jump ≠ asymptote:** finite disagreement is a jump; infinite behaviour is an infinite discontinuity — classify before concluding.",
+      "## 7. Exam Application\n\n**NEB-style (2m): Evaluate lim_{x→2⁻} 1/(x − 2).** — For x slightly **less** than 2, x − 2 is **negative and small** ⟹ 1/(x−2) is large negative: **lim = −∞**. Paired with the right-hand +∞, the two-sided limit does not exist — a split asymptote at x = 2.",
+      "**NEB-style (2m): For f(x) = { x + 1 if x < 2; x² if x ≥ 2 }, evaluate lim_{x→2⁻} f(x).** — The left neighbourhood belongs to the **first branch**: lim_{x→2⁻} (x + 1) = **3**. Together with RHL = 4: jump discontinuity, size 1.",
+      "**NEB-style (3m): For f(x) = { x² if x < 1; 3 if x = 1; 2 − x if x > 1 }, evaluate both one-sided limits at 1 and discuss.** — **LHL:** first branch, x² → **1**. **RHL:** third branch, 2 − x → **1**. **Both sides agree at 1** ⟹ lim_{x→1} f(x) = 1 exists. **Value:** f(1) = 3 ≠ 1 ⟹ discontinuous, but **removable** — redefining f(1) = 1 repairs it. The one-sided pair did the diagnosis: agreement of sides, mismatch of value.",
+      "## 8. Deep Conceptual — The Left Side as the Sceptic's Probe\n\n- The LHL asks: \"if the function's *only* history were values below a, where would it be heading?\" It strips away the right side entirely — which is why it exposes step functions, piecewise joints, and one-sided definitions that a casual two-sided glance misses.\n- **Sign work on the left:** for c/(x − a) with c > 0, the LHL is **−∞** (denominator small negative) — the mirror image of the RHL's +∞. Every c/0 sign reading flips when you cross to the left side; the side determines the denominator's sign, and the denominator's sign decides the infinity.\n- **LHL in the wild:** prices step down at deadlines, tax brackets step at thresholds, floor(x) steps at integers — each is a function whose *left* approach tells the pre-step story. Reading the left side is reading \"just before the change.\"",
+      "## 9. Deep Conceptual — One-Sided Limits Compose With Everything\n\n- One-sided limits respect the algebraic properties: LHL of a sum is the sum of LHLs, of a product the product — because each side is just an ordinary limit on a restricted domain (a punctured interval from the left).\n- **Composition works too:** if LHL of g at a is M and f is continuous at M, then LHL of f(g(x)) at a is f(M). This licenses the substitution-within-a-side moves used in trig and log limit work.\n- **The hierarchy of verdicts:** LHL alone gives a one-sided answer; LHL + RHL agreeing gives the two-sided limit; LHL + RHL disagreeing gives a jump classification. Each additional piece of information upgrades the conclusion — which is why exam solutions compute both sides before naming any limit.",
+      "## 10. Deep Conceptual — Left Limits and the Definition of the Derivative's Mirror\n\n- The left-hand derivative f′₋(a) = lim_{h→0⁻} [f(a+h) − f(a)]/h is the LHL idea applied to slopes — and |x| at 0 (LHD −1, RHD +1) is the canonical case where the sides disagree.\n- **Left-continuity:** f is left-continuous at a iff f(a) = LHL. Closed intervals' left endpoints are tested with right-continuity and right endpoints with left-continuity — the side is determined by which side is *inside* the interval.\n- **Deep unity:** one-sidedness is not a special topic but a **lens** — every limit notion (value, continuity, slope) has a left and right version, and the two-sided concept is always their agreement. Master the lens once and it applies everywhere."
+    ],
+    "keyPoints": [
+      "Left-hand limit lim_{x->a-} f(x) = L: f(x) -> L as x -> a through values less than a; trace the graph rightward toward a. Piecewise: the branch owning the left neighbourhood decides; boundary ownership affects f(a), not the limits. Blow-up sign from the left: x - a < 0, so odd-power denominators give -inf, even powers +inf. Existence theorem: two-sided limit iff LHL = RHL = L (finite). Jump size = RHL - LHL. Taxonomy: finite disagreement = jump; infinite side = infinite discontinuity; both sides infinite opposite = split asymptote."
+    ],
+    "importantConcepts": [
+      "The one-sided pair is the diagnostic instrument: agreement means existence, finite disagreement means a jump, infinite disagreement means a split asymptote."
+    ],
+    "examples": [
+      "***The multiplicity sign rule*** - near a, (x - a) with odd power flips sign across a, splitting the asymptote; even powers keep the sign, unifying the blow-up."
+    ],
+    "universalFacts": [
+      "Tax brackets jump at thresholds: crossing an income line changes the rate discontinuously - LHL and RHL disagree by design."
+    ],
+    "importantStatements": [
+      "\"lim_{x->a} f(x) exists iff LHL = RHL = L; jump size = RHL - LHL.\""
+    ],
+    "importantNotes": [
+      "No verified PYQ on this row exists in the bank; all items here are NEB-style practice."
+    ],
+    "examShortTricks": [
+      "Left branch for a-. Odd denominator zero: -inf from the left. Classify: jump vs infinite vs removable after computing both sides."
+    ],
+    "examNotes": [
+      "Compute both one-sided limits even when only one is asked - the comparison is the diagnosis and often the next sub-question."
+    ],
+    "formulas": [
+      "- lim_{x→a⁻} f(x) = L ⟺ f(x) → L for a − δ < x < a\n- 1/(x − a) as x → a⁻ ⟹ −∞; 1/(x − a)² ⟹ +∞ both sides\n- jump size = RHL − LHL"
+    ],
+    "practice": [
+      "Evaluate lim_{x→2⁻} 1/(x − 2).",
+      "For the piecewise f above, evaluate lim_{x→2⁻} f(x).",
+      "Diagnose f(x) = {x², x<1; 3, x=1; 2−x, x>1} at x = 1 via one-sided limits."
+    ],
+    "practiceQuestions": [
+      "**NEB-style (2m): Evaluate lim_{x→2⁻} 1/(x − 2).** — **Side selection:** x → 2⁻ means x runs through values slightly **less** than 2, so x − 2 is **negative and shrinking** toward 0. **Behaviour:** 1/(small negative) = large negative ⟹ **lim_{x→2⁻} 1/(x − 2) = −∞**. **Pairing:** the right-hand limit is +∞ (positive small denominator), so the two one-sided limits are infinite with **opposite signs** — the two-sided limit does not exist, and x = 2 is a vertical asymptote split by sign: the hyperbola dives on the left, climbs on the right.",
+      "**NEB-style (2m): For f(x) = x + 1 (x < 2) and f(x) = x² (x ≥ 2), evaluate lim_{x→2⁻} f(x) and the jump size at 2.** — **Left-hand limit:** the left neighbourhood x < 2 belongs to the first branch, so lim_{x→2⁻} f(x) = 2 + 1 = **3**. **Right-hand limit** (for the comparison): the second branch gives 2² = 4. **Jump size:** RHL − LHL = 4 − 3 = **1** — the graph steps up by exactly 1 unit at x = 2. **Verdict:** both one-sided limits exist but disagree ⟹ the two-sided limit does not exist and f has a **jump discontinuity** at x = 2. Note that f(2) = 4 (the ≥ branch owns the boundary) — but the *limits* ignore the point's value entirely.",
+      "**NEB-style (3m): Let f(x) = x² for x < 1, f(1) = 3, and f(x) = 2 − x for x > 1. Evaluate both one-sided limits at x = 1 and classify the discontinuity.** — **Left-hand limit:** the first branch is continuous: lim_{x→1⁻} x² = **1**. **Right-hand limit:** the third branch: lim_{x→1⁺} (2 − x) = 2 − 1 = **1**. **Agreement:** LHL = RHL = 1 ⟹ the two-sided limit **exists**: lim_{x→1} f(x) = 1. **Value check:** f(1) = 3 ≠ 1 ⟹ f is **discontinuous at x = 1**, but since the limit exists the discontinuity is **removable** — redefining f(1) = 1 would make f continuous there. **Diagnostic moral:** the one-sided pair decides existence (agreement ✓), and the value decides continuity (mismatch ✗) — the two checks are independent, exactly as the three-part continuity test demands.",
+      "**NEB-style (5m): For f(x) = 4 − x for x < 2, f(2) = 0: compute the LHL at 2, f(2), and determine whether f is left-continuous at 2.** — **LHL (x → 2⁻):** the condition x < 2 governs the left side ⟹ lim (4 − x) = 4 − 2 = **2** (polynomial ⟹ substitution licensed). **Value:** f(2) = **0** (the middle rule fires at exactly 2). **Left-continuity test:** f is left-continuous at 2 iff f(2) = LHL — here 0 ≠ 2 ⟹ **not left-continuous**. **Repair:** redefining f(2) = 2 would make f left-continuous (and, if the right side also agreed at 2, fully continuous). **Deep point:** left-continuity is the three-part test restricted to the left side — value exists, LHL exists, they match — and it is the *only* continuity notion that makes sense at a right endpoint of a domain, where the left side is the interior.",
+      "**NEB-style (5m): Evaluate lim_{x→3⁻} 5/(x − 3) and lim_{x→3⁺} 5/(x − 3), and conclude on lim_{x→3} 5/(x − 3).** — **LHL:** as x → 3⁻, x − 3 is a small **negative** number; 5 divided by a small negative is a large negative ⟹ lim_{x→3⁻} 5/(x−3) = **−∞**. **RHL:** as x → 3⁺, x − 3 is small **positive** ⟹ 5/(small positive) → **+∞**. **Conclusion:** the sides run to **opposite infinities** ⟹ **lim_{x→3} 5/(x−3) does not exist** — the wall *splits* (odd power of (x−3) in the denominator). **Deep point:** the side determines the denominator's sign, the numerator's sign fixes the direction of the blow-up; for an even power like 5/(x−3)² both sides give +∞ (a unified wall) — the parity of the denominator's zero is the whole classification.",
+      "**NEB-style (6m): For the piecewise function f(x) = x² for x ≤ 1, f(x) = 2x − 1 for x > 1: compute the LHL and RHL at 1, the limit if it exists, f(1), and the continuity verdict.** — **LHL (x → 1⁻, first piece — note ≤ includes 1):** lim x² = **1**. **RHL (x → 1⁺, second piece):** lim (2x − 1) = 2 − 1 = **1**. **Limit:** LHL = RHL = 1 ⟹ **lim_{x→1} f(x) = 1**. **Value:** f(1) = 1² = **1** (the ≤ condition puts 1 in the first piece). **Continuity:** value 1 = limit 1, both parts exist ⟹ **f is continuous at 1** — the joint is seamless. **Deep point:** which piece owns the boundary point is decided by the *condition column* (≤ vs <), and here the ownership mattered for f(1) but not for the limit, because the pieces' limits happened to agree — the seam is invisible exactly when the weld is good.",
+      "**NEB-style (5m): A student computes lim_{x→0⁻} sin(1/x) by substituting x = 0 and reports the limit is 0. Diagnose the error and give the correct analysis.** — **The error:** substitution at x = 0 is invalid twice over — sin(1/0) is undefined (1/0 is not a number), and more deeply, the function has **no limiting behaviour** to substitute into. **Correct analysis:** as x → 0⁻, 1/x → −∞, so sin(1/x) oscillates through every value in [−1, 1] infinitely often, faster and faster — values like sin(−100) and sin(−1000.5) land anywhere in the band with no settling trend. **Verdict:** **lim_{x→0⁻} sin(1/x) does not exist** (oscillatory failure — the sides never approach any single value). **Contrast:** multiplying by x fixes it — lim_{x→0} x·sin(1/x) = 0 by squeeze, because the amplitude x collapses even though the oscillation persists. **Deep point:** substitution is licensed only where the function is continuous (or the limit provably exists); oscillatory pathology is the third failure mode beyond 0/0 and c/0, and it defeats transformation too — only damping (amplitude collapse) or the squeeze theorem tames it."
+    ]
+  },
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define the left-hand limit.",
+      "steps": [
+        "lim(x→a⁻) f(x)",
+        "x = a − h, h → 0⁺",
+        "Approach from below a"
+      ],
+      "answer": "lim(x→a⁻) f(x) using x < a."
+    },
+    {
+      "id": "2",
+      "question": "Find lim(x→0⁻) 1/x.",
+      "steps": [
+        "x negative tiny",
+        "1/x → −∞"
+      ],
+      "answer": "−∞."
+    },
+    {
+      "id": "3",
+      "question": "For the sign function sgn(x), find lim(x→0⁻) sgn(x).",
+      "steps": [
+        "Left of 0, sgn = −1",
+        "Constant → −1"
+      ],
+      "answer": "−1."
+    }
+  ],
+  "numericals": [
+    "lim(x→1⁻) (x²−1)/(x−1) = (x+1) → 2 (same as RHL — continuous there).",
+    "[x] at x = 2: LHL = 1, RHL = 2 → jump of size 1 at every integer."
+  ],
+  "mcqs": [
+    {
+      "question": "lim(x→a⁻) uses x values:",
+      "options": [
+        "> a",
+        "< a",
+        "= a",
+        "Any"
+      ],
+      "answer": "B",
+      "explanation": "Left neighbourhood."
+    },
+    {
+      "question": "lim(x→0⁻) 1/x is:",
+      "options": [
+        "+∞",
+        "−∞",
+        "0",
+        "1"
+      ],
+      "answer": "B",
+      "explanation": "Negative tiny denominator."
+    },
+    {
+      "question": "LHL of [x] at integer n is:",
+      "options": [
+        "n",
+        "n−1",
+        "n+1",
+        "∞"
+      ],
+      "answer": "B",
+      "explanation": "Just left of n the floor is n−1."
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "Limit approaching from left and right",
+      "imageUrl": null,
+      "searchQuery": "limit left right approach graph function continuity"
+    },
+    {
+      "caption": "Epsilon-delta definition of limit",
+      "imageUrl": null,
+      "searchQuery": "epsilon delta definition limit graph diagram"
+    },
+    {
+      "caption": "Discontinuity types (removable, jump, infinite)",
+      "imageUrl": null,
+      "searchQuery": "types discontinuity removable jump infinite graph"
+    },
+    {
+      "caption": "Continuity at a point graph",
+      "imageUrl": null,
+      "searchQuery": "continuous function graph point continuity diagram"
+    },
+    {
+      "caption": "Squeeze theorem illustration",
+      "imageUrl": null,
+      "searchQuery": "squeeze sandwich theorem limits graph"
+    },
+    {
+      "caption": "Trigonometric limit sin(x)/x",
+      "imageUrl": null,
+      "searchQuery": "sinx over x limit approaches 1 graph diagram"
+    },
+    {
+      "caption": "Infinite limits and asymptotes",
+      "imageUrl": null,
+      "searchQuery": "vertical horizontal asymptote limit infinity graph"
+    },
+    {
+      "caption": "Piecewise function graph",
+      "imageUrl": null,
+      "searchQuery": "piecewise function graph continuity discontinuity"
+    },
+    {
+      "caption": "One-sided limits graph",
+      "imageUrl": null,
+      "searchQuery": "one sided limit left right function graph diagram"
+    },
+    {
+      "caption": "L'Hôpital's rule application",
+      "imageUrl": null,
+      "searchQuery": "L Hopital rule 0/0 infinity form graph diagram"
+    },
+    {
+      "title": "Left Hand Limit — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Left Hand Limit  diagram",
+      "schematic": true,
+      "nodes": [
+        "Left Hand Limit",
+        "1. Topic Introduction — Approaching From the Left",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Left Hand Limit — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Left Hand Limit labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Left-hand limit lim_{x->a-} f(x) = L: f(x) -> L as x -> a through values less than a; trace the graph rightward toward a. Piecewise: the branch owning the left neighbourhood decides; boundary ownership affects f(a), not the limits. Blow-up sign from the left: x - a < 0, so odd-power denominators give -inf, even powers +inf. Existence theorem: two-sided limit iff LHL = RHL = L (finite). Jump size = RHL - LHL. Taxonomy: finite disagreement = jump; infinite side = infinite discontinuity; both sides infinite opposite = split asymptote.",
+        "lim_{x→a⁻} f(x) = L ⟺ f(x) → L for a − δ < x < a",
+        "1/(x − a) as x → a⁻ ⟹ −∞; 1/(x − a)² ⟹ +∞ both sides"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "mathematics",
+    "unitId": "calculus",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "mathematics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Mathematics (), \"Left Hand Limit\" is a quantitative concept topic. It is an entry concept of this unit. It completes the unit's conceptual chain.",
+    "coreConcept": "The one-sided pair is the diagnostic instrument: agreement means existence, finite disagreement means a jump, infinite disagreement means a split asymptote.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: ."
+      },
+      {
+        "stage": "Core concept",
+        "content": "The one-sided pair is the diagnostic instrument: agreement means existence, finite disagreement means a jump, infinite disagreement means a split asymptote."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Left-hand limit lim_{x->a-} f(x) = L: f(x) -> L as x -> a through values less than a; trace the graph rightward toward a. Piecewise: the branch owning the left neighbourhood decides; boundary ownership affects f(a), not the limits. Blow-up sign from the left: x - a < 0, so odd-power denominators give -inf, even powers +inf. Existence theorem: two-sided limit iff LHL = RHL = L (finite). Jump size = RHL - LHL. Taxonomy: finite disagreement = jump; infinite side = infinite discontinuity; both sides infinite opposite = split asymptote. · The one-sided pair is the diagnostic instrument: agreement means existence, finite disagreement means a jump, infinite disagreement means a split asymptote."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "lim_{x→a⁻} f(x) = L ⟺ f(x) → L for a − δ < x < a · 1/(x − a) as x → a⁻ ⟹ −∞; 1/(x − a)² ⟹ +∞ both sides · jump size = RHL − LHL"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Approaching From the Left → 2. Fundamental Concepts → 3. Scientific Definitions → 4. Detailed Explanation"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "The multiplicity sign rule - near a, (x - a) with odd power flips sign across a, splitting the asymptote; even powers keep the sign, unifying the blow-up. · Evaluate lim_{x→2⁻} 1/(x − 2). · For the piecewise f above, evaluate lim_{x→2⁻} f(x)."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Compute both one-sided limits even when only one is asked - the comparison is the diagnosis and often the next sub-question. · Left branch for a-. Odd denominator zero: -inf from the left. Classify: jump vs infinite vs removable after computing both sides."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite:",
+      "Read the core definition: The one-sided pair is the diagnostic instrument: agreement means existence, finite disagreement means a jump, infinite disagreement means a…",
+      "Study 1. Topic Introduction — Approaching From the Left",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Scientific Definitions",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "T…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Approaching From the Left",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "4. Detailed Explanation"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "1…",
+        "ju…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "E…",
+        "Fo…",
+        "Dia…"
+      ],
+      "commonErrors": [
+        "…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "**N…"
+      ],
+      "examFocus": [
+        "…",
+        "L…"
+      ]
+    },
+    "summary": "The **left-hand limit** lim_{x→a⁻} f(x) tracks f as x approaches a **from below** — completing the one-sided pair. Its computation follows the branch owning the left neighbourhood (x + 1 gives 3 at the sample joint) and, at blow-ups, the denominator's sign for x < a: **odd-power zeros split the asymptote** (1/(x−2) → −∞ from the left vs +∞ from the right), even powers unify it. The pair's **agreement** is the existence theorem: LHL = RHL = L ⟺ the two-sided limit exists; finite disagreement sizes a **jump** (4 − 3 = 1), infinite disagreement a split asymptote, and matched sides with a mismatched value a **removable** break (x² vs 2−x both → 1 while f(1) = 3). Boundary ownership shapes f(a) but never the limits — limits ignore the point. Both sides, then the verdict: the one-sided pair is the diagnostic instrument of elementary calculus."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB-style (2m): Evaluate lim_{x→2⁻} 1/(x − 2).** — **Side selection:** x → 2⁻ means x runs through values slightly **less** than 2, so x − 2 is **negative and shrinking** toward 0. **Behaviour:** 1/(small negative) = large negative ⟹ **lim_{x→2⁻} 1/(x − 2) = −∞**. **Pairing:** the right-hand limit is +∞ (positive small denominator), so the two one-sided limits are infinite with **opposite signs** — the two-sided limit does not exist, and x = 2 is a vertical asymptote split by sign: the hyperbola dives on the left, climbs on the right.",
+      "**NEB-style (2m): For f(x) = x + 1 (x < 2) and f(x) = x² (x ≥ 2), evaluate lim_{x→2⁻} f(x) and the jump size at 2.** — **Left-hand limit:** the left neighbourhood x < 2 belongs to the first branch, so lim_{x→2⁻} f(x) = 2 + 1 = **3**. **Right-hand limit** (for the comparison): the second branch gives 2² = 4. **Jump size:** RHL − LHL = 4 − 3 = **1** — the graph steps up by exactly 1 unit at x = 2. **Verdict:** both one-sided limits exist but disagree ⟹ the two-sided limit does not exist and f has a **jump discontinuity** at x = 2. Note that f(2) = 4 (the ≥ branch owns the boundary) — but the *limits* ignore the point's value entirely.",
+      "**NEB-style (3m): Let f(x) = x² for x < 1, f(1) = 3, and f(x) = 2 − x for x > 1. Evaluate both one-sided limits at x = 1 and classify the discontinuity.** — **Left-hand limit:** the first branch is continuous: lim_{x→1⁻} x² = **1**. **Right-hand limit:** the third branch: lim_{x→1⁺} (2 − x) = 2 − 1 = **1**. **Agreement:** LHL = RHL = 1 ⟹ the two-sided limit **exists**: lim_{x→1} f(x) = 1. **Value check:** f(1) = 3 ≠ 1 ⟹ f is **discontinuous at x = 1**, but since the limit exists the discontinuity is **removable** — redefining f(1) = 1 would make f continuous there. **Diagnostic moral:** the one-sided pair decides existence (agreement ✓), and the value decides continuity (mismatch ✗) — the two checks are independent, exactly as the three-part continuity test demands.",
+      "**NEB-style (5m): For f(x) = 4 − x for x < 2, f(2) = 0: compute the LHL at 2, f(2), and determine whether f is left-continuous at 2.** — **LHL (x → 2⁻):** the condition x < 2 governs the left side ⟹ lim (4 − x) = 4 − 2 = **2** (polynomial ⟹ substitution licensed). **Value:** f(2) = **0** (the middle rule fires at exactly 2). **Left-continuity test:** f is left-continuous at 2 iff f(2) = LHL — here 0 ≠ 2 ⟹ **not left-continuous**. **Repair:** redefining f(2) = 2 would make f left-continuous (and, if the right side also agreed at 2, fully continuous). **Deep point:** left-continuity is the three-part test restricted to the left side — value exists, LHL exists, they match — and it is the *only* continuity notion that makes sense at a right endpoint of a domain, where the left side is the interior.",
+      "**NEB-style (5m): Evaluate lim_{x→3⁻} 5/(x − 3) and lim_{x→3⁺} 5/(x − 3), and conclude on lim_{x→3} 5/(x − 3).** — **LHL:** as x → 3⁻, x − 3 is a small **negative** number; 5 divided by a small negative is a large negative ⟹ lim_{x→3⁻} 5/(x−3) = **−∞**. **RHL:** as x → 3⁺, x − 3 is small **positive** ⟹ 5/(small positive) → **+∞**. **Conclusion:** the sides run to **opposite infinities** ⟹ **lim_{x→3} 5/(x−3) does not exist** — the wall *splits* (odd power of (x−3) in the denominator). **Deep point:** the side determines the denominator's sign, the numerator's sign fixes the direction of the blow-up; for an even power like 5/(x−3)² both sides give +∞ (a unified wall) — the parity of the denominator's zero is the whole classification."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Left Hand Limit\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Left Hand Limit — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Left-hand limit lim_{x->a-} f(x) = L: f(x) -> L as x -> a through values less than a; trace the graph rightward toward a. Piecewise: the branch owning the left neighbourhood decides; boundary ownership affects f(a), not…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "lim_{x→a⁻} f(x) = L ⟺ f(x) → L for a − δ < x < a",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "1/(x − a) as x → a⁻ ⟹ −∞; 1/(x − a)² ⟹ +∞ both sides",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "jump size = RHL − LHL",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "The one-sided pair is the diagnostic instrument: agreement means existence, finite disagreement means a jump, infinite disagreement means a split asymptote.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "❌ LHL uses x < a far away. ✅ It uses x arbitrarily close to a but smaller",
+          "the approach, not the region."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "lim_{x→a⁻} f(x) = L ⟺ f(x) → L for a − δ < x < a",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "1/(x − a) as x → a⁻ ⟹ −∞; 1/(x − a)² ⟹ +∞ both sides",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "jump size = RHL − LHL",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Left branch for a-. Odd denominator zero: -inf from the left. Classify: jump vs infinite vs removable after computing both sides.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "lim(x→a⁻) uses x values:",
+          "B",
+          "Left neighbourhood."
+        ],
+        [
+          "Q2",
+          "lim(x→0⁻) 1/x is:",
+          "B",
+          "Negative tiny denominator."
+        ],
+        [
+          "Q3",
+          "LHL of [x] at integer n is:",
+          "B",
+          "Just left of n the floor is n−1."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Function and tangent slope",
+      "type": "line-graph",
+      "xAxis": "x",
+      "yAxis": "f(x) and f'(x)",
+      "relation": "Derivative at a point equals slope of tangent to f(x)",
+      "shapeDescription": "Tangent line touches curve at one point; slope changes with x",
+      "examUse": "Interpret max/min and monotonicity in 8-mark LAQ",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Left Hand Limit — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Left Hand Limit  diagram",
+      "schematic": true,
+      "nodes": [
+        "Left Hand Limit",
+        "1. Topic Introduction — Approaching From the Left",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Left Hand Limit — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Left Hand Limit labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Left-hand limit lim_{x->a-} f(x) = L: f(x) -> L as x -> a through values less than a; trace the graph rightward toward a. Piecewise: the branch owning the left neighbourhood decides; boundary ownership affects f(a), not the limits. Blow-up sign from the left: x - a < 0, so odd-power denominators give -inf, even powers +inf. Existence theorem: two-sided limit iff LHL = RHL = L (finite). Jump size = RHL - LHL. Taxonomy: finite disagreement = jump; infinite side = infinite discontinuity; both sides infinite opposite = split asymptote.",
+        "lim_{x→a⁻} f(x) = L ⟺ f(x) → L for a − δ < x < a",
+        "1/(x − a) as x → a⁻ ⟹ −∞; 1/(x − a)² ⟹ +∞ both sides"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Left Hand Limit",
+    "classification": "Syllabus topic",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "The **left-hand limit** lim_{x→a⁻} f(x) tracks f as x approaches a **from below** — completing the one-sided pair. Its computation follows the branch owning the left neighbourhood (x + 1 gives 3 at the sample joint) and, at blow-ups, the denominator's sign for x < a: **odd-power zeros split the asymptote** (1/(x−2) → −∞ from the left vs +∞ from the right), even powers unify it. The pair's **agreement** is the existence theorem: LHL = RHL = L ⟺ the two-sided limit exists; finite disagreement sizes a **jump** (4 − 3 = 1), infinite disagreement a split asymptote, and matched sides with a mismatched value a **removable** break (x² vs 2−x both → 1 while f(1) = 3). Boundary ownership shapes f(a) but never the limits — limits ignore the point. Both sides, then the verdict: the one-sided pair is the diagnostic instrument of elementary calculus.",
+          "The one-sided pair is the diagnostic instrument: agreement means existence, finite disagreement means a jump, infinite disagreement means a split asymptote.",
+          "Left-hand limit lim_{x->a-} f(x) = L: f(x) -> L as x -> a through values less than a; trace the graph rightward toward a. Piecewise: the branch owning the left neighbourhood decides; boundary ownership affects f(a), not the limits. Blow-up sign from the left: x - a < 0, so odd-power denominators give -inf, even powers +inf. Existence theorem: two-sided limit iff LHL = RHL = L (finite). Jump size = RHL - LHL. Taxonomy: finite disagreement = jump; infinite side = infinite discontinuity; both sides infinite opposite = split asymptote."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Approaching From the Left",
+          "2. Fundamental Concepts",
+          "3. Scientific Definitions",
+          "4. Detailed Explanation",
+          "\"lim_{x->a} f(x) exists iff LHL = RHL = L; jump size = RHL - LHL.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "lim_{x→a⁻} f(x) = L ⟺ f(x) → L for a − δ < x < a",
+          "1/(x − a) as x → a⁻ ⟹ −∞; 1/(x − a)² ⟹ +∞ both sides",
+          "jump size = RHL − LHL"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***The multiplicity sign rule*** - near a, (x - a) with odd power flips sign across a, splitting the asymptote; even powers keep the sign, unifying the blow-up."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ LHL uses x < a far away. ✅ It uses x arbitrarily close to a but smaller — the approach, not the region."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Left branch for a-. Odd denominator zero: -inf from the left. Classify: jump vs infinite vs removable after computing both sides.",
+          "Compute both one-sided limits even when only one is asked - the comparison is the diagnosis and often the next sub-question."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "**NEB-style (2m): Evaluate lim_{x→2⁻} 1/(x − 2).** — **Side selection:** x → 2⁻ means x runs through values slightly **less** than 2, so x − 2 is **negative and shrinking** toward 0. **Behaviour:** 1/(small negative) = large negative ⟹ **lim_{x→2⁻} 1/(x − 2) = −∞**. **Pairing:** the right-hand limit is +∞ (positive small denominator), so the two one-sided limits are infinite with **opposite signs** — the two-sided limit does not exist, and x = 2 is a vertical asymptote split by sign: the hyperbola dives on the left, climbs on the right.",
+          "**NEB-style (2m): For f(x) = x + 1 (x < 2) and f(x) = x² (x ≥ 2), evaluate lim_{x→2⁻} f(x) and the jump size at 2.** — **Left-hand limit:** the left neighbourhood x < 2 belongs to the first branch, so lim_{x→2⁻} f(x) = 2 + 1 = **3**. **Right-hand limit** (for the comparison): the second branch gives 2² = 4. **Jump size:** RHL − LHL = 4 − 3 = **1** — the graph steps up by exactly 1 unit at x = 2. **Verdict:** both one-sided limits exist but disagree ⟹ the two-sided limit does not exist and f has a **jump discontinuity** at x = 2. Note that f(2) = 4 (the ≥ branch owns the boundary) — but the *limits* ignore the point's value entirely."
+        ]
+      }
+    ]
+  }
+}

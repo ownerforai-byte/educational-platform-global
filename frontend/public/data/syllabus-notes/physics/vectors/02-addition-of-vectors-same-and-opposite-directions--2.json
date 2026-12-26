@@ -1,0 +1,623 @@
+{
+  "title": "Addition of Vectors — Same and Opposite Directions",
+  "notes": [
+    "Vectors are added by the head-to-tail rule. Place the tail of the second vector on the head of the first. The resultant runs from the tail of the first to the head of the second.",
+    "When two vectors point the same way along one line, the triangle collapses into a longer line. The magnitude of the resultant is R = P + Q, and the direction is that common direction.",
+    "When they point in opposite directions, the head-to-tail path folds back. The magnitude is R = |P − Q|, and the resultant points in the direction of the vector with the larger magnitude.",
+    "The general parallelogram result R = sqrt(P^2 + Q^2 + 2PQ cosθ) contains both cases. θ = 0° gives cosθ = 1 and R = P + Q. θ = 180° gives cosθ = −1 and R = |P − Q|.",
+    "A negative sign on a one-dimensional vector means the opposite direction. Subtracting is the same operation as adding the opposite vector.",
+    "The resultant of two equal opposite vectors is zero. The body they act on is then in translational equilibrium if no other force is present.",
+    "**Collinear vector addition (classified)**\n\n| Case | Resultant | Example |\n|---|---|---|\n| Same direction | A + B along same line | Two tugs pulling one barge |\n| Opposite direction | |A − B| along larger | Tug of war |\n| Equal opposite | Zero | Balanced forces |\n| Three collinear | Signed sum | Net force on a rope |",
+    "**Zero resultant meaning**\n\n| Situation | Interpretation | Exam note |\n|---|---|---|\n| Forces sum to zero | Equilibrium | Object may still move uniformly |\n| Velocities sum to zero | COM at rest | Explosion in mid-air |\n| Displacement closes polygon | Returns to start | Round trip |",
+    "```svg Equal opposites cancel; unequal leave a remainder\n<svg viewBox=\"0 0 640 180\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"180\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><path d=\"M160 70 L 320 70\" stroke=\"#1d4ed8\" stroke-width=\"3\"/><path d=\"M320 70 L 160 70\" stroke=\"#991b1b\" stroke-width=\"3\" stroke-dasharray=\"8 5\"/><text x=\"240\" y=\"50\" fill=\"#1d4ed8\" font-size=\"12\">A</text><text x=\"240\" y=\"100\" fill=\"#991b1b\" font-size=\"12\">−A: cancels</text><path d=\"M400 140 L 520 140\" stroke=\"#1d4ed8\" stroke-width=\"3\"/><path d=\"M520 140 L 460 140\" stroke=\"#991b1b\" stroke-width=\"3\"/><text x=\"540\" y=\"145\" fill=\"#166534\" font-size=\"12\">= A/2</text></g></svg>\n```",
+    "**Vector sums — special directions classified**\n\n| Case | Resultant | Formula |\n|---|---|---|\n| Same direction | Maximum | R = A + B |\n| Opposite | Minimum | R =  | A - B |  |\n| Perpendicular | Root sum | R = sqrt(A^2 + B^2) |",
+    "## Vectors",
+    "A vector has magnitude and direction (displacement, velocity, force); a scalar has magnitude only (mass, time). Vectors add by the triangle, parallelogram or polygon law. Any vector splits into perpendicular components (Ax = A cos θ, Ay = A sin θ) which is how projectile problems are solved. The scalar (dot) product gives work; the vector (cross) product gives torque and magnetic force.",
+    "## Diagrams",
+    "### Diagram: Vector addition (Wikimedia Commons)\n\n![Vector addition (Wikimedia Commons)](https://commons.wikimedia.org/wiki/Special:FilePath/Vector_addition.svg)",
+    "### Diagram: Addition of vectors same and opposite directions - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Addition of vectors same and opposite directions - figure 3 axes sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">independent quantity</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">dependent quantity</text>\n  <polyline points=\"80,220 180,190 280,120 380,90 460,60\" fill=\"none\" stroke=\"#2b6cb0\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">typical relation</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Addition of vectors same and opposite directions - figure 3</text>\n</svg>\n```",
+    "### Diagram: Addition of vectors same and opposite directions - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Addition of vectors same and opposite directions - figure 4 cause and effect\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">law</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">equation</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">result</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Addition of vectors same and opposite directions - figure 4</text>\n</svg>\n```",
+    "### Diagram: Addition of vectors same and opposite directions - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Addition of vectors same and opposite directions - figure 5 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">quantity</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">symbol</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">SI unit</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">force</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">F</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">newton</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">E</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">joule</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">power</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">P</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">watt</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Addition of vectors same and opposite directions - figure 5</text>\n</svg>\n```"
+  ],
+  "examples": [
+    "Vectors are added by the head-to-tail rule. Place the tail of the second vector on the head of the first. The resultant runs from the tail of the first to the head of the second.",
+    "When two vectors point the same way along one line, the triangle collapses into a longer line. The magnitude of the resultant is R = P + Q, and the direction is that common direction.",
+    "Forces of 12 N east and 5 N west act at a point. Find the resultant."
+  ],
+  "practiceQuestions": [
+    "What is R when θ = 0°?",
+    "What is R when θ = 180°?",
+    "Which way does |P − Q| point?"
+  ],
+  "formulas": [
+    "Same direction: R = P + Q (θ = 0°, cos θ = 1) — 5 N and 3 N east give 8 N east; the parallelogram formula degenerates to plain addition.",
+    "Opposite direction: R = |P − Q| (θ = 180°, cos θ = −1) — 5 N east and 3 N west give 2 N east; the resultant points with the larger vector."
+  ],
+  "keyPoints": [
+    "Vectors add head to tail: draw, chain, close — the resultant runs from the very first tail to the very last head.",
+    "Convert units before substituting: if one force is in kgf and the other in newtons, convert first (1 kgf ≈ 9.8 N) or the resultant is meaningless.",
+    "Quote the unit with the result: 'R = 5 N at 53° north of east' — magnitude, unit and direction; the direction is the part scalars never need and vectors always do."
+  ],
+  "summary": "Addition of Vectors — Same and Opposite Directions covers essential principles and applications.",
+  "specialNotes": [
+    "Draw the positive direction before attaching a sign.",
+    "The parallelogram law reduces to these two lines when the vectors are collinear."
+  ],
+  "importantStatements": [
+    "Vectors are added by the head-to-tail rule. Place the tail of the second vector on the head of the first. The resultant runs from the tail of the first to the head of the second.",
+    "When two vectors point the same way along one line, the triangle collapses into a longer line. The magnitude of the resultant is R = P + Q, and the direction is that common direction.",
+    "When they point in opposite directions, the head-to-tail path folds back. The magnitude is R = |P − Q|, and the resultant points in the direction of the vector with the larger magnitude."
+  ],
+  "importantNotes": [
+    "Quote both magnitude and direction.",
+    "Do not add opposite forces as if they were parallel and alike."
+  ],
+  "examShortTricks": [
+    "θ = 0°: add magnitudes. θ = 180°: subtract them. Everything between uses R = √(P² + Q² + 2PQ cos θ) — the two special angles bracket every possible resultant.",
+    "Equal and opposite: resultant zero."
+  ],
+  "examNotes": [
+    "Definition, then formula, then substitution.",
+    "A vector answer is incomplete without its direction."
+  ],
+  "mcs": [
+    {
+      "question": "Two forces of 6 N and 4 N in the same direction have resultant",
+      "options": [
+        "2 N",
+        "10 N",
+        "24 N",
+        "0 N"
+      ],
+      "answer": "B"
+    },
+    {
+      "question": "The same two forces in opposite directions have resultant",
+      "options": [
+        "10 N",
+        "2 N along the 6 N force",
+        "24 N",
+        "5 N"
+      ],
+      "answer": "B"
+    },
+    {
+      "question": "θ = 180° in the parallelogram law gives",
+      "options": [
+        "R = P + Q",
+        "R = |P − Q|",
+        "R = PQ",
+        "R = 0 always"
+      ],
+      "answer": "B"
+    },
+    {
+      "question": "Two equal opposite vectors have resultant",
+      "options": [
+        "2P",
+        "P",
+        "Zero",
+        "P/2"
+      ],
+      "answer": "C"
+    }
+  ],
+  "importantConcepts": [
+    "Head-to-tail addition — draw the first vector, start the second where the first ends; the closing side from start to finish is the resultant. Example: 3 N east then 4 N north closes with 5 N at 53° north of east — order of drawing is irrelevant.",
+    "Same-direction addition — parallel vectors add arithmetically: R = P + Q. Example: 5 N and 3 N both east give 8 N east; their magnitudes simply sum because cos 0° = 1.",
+    "Opposite-direction addition — anti-parallel vectors subtract: R = |P − Q|, pointing the way of the larger. Example: 5 N east and 3 N west give 2 N east; the smaller one partially cancels, never reverses, the larger.",
+    "Zero resultant — equal magnitudes at 180° cancel exactly: P = Q anti-parallel gives R = 0. Example: two 5 N forces pulling opposite ends of a rope in a tug-of-war leave the rope's centre motionless — equilibrium is a zero vector, not 'no forces'."
+  ],
+  "importantTasks": [
+    "Copy the worked example and hide the result until the last step.",
+    "Name the unit of every term in the formula."
+  ],
+  "confusion": [
+    "Opposite vectors do not give R = P + Q.",
+    "The direction after a subtraction belongs to the larger magnitude.",
+    "A zero resultant does not mean the vectors were never there.",
+    "Scalars add without a direction check. Vectors do not."
+  ],
+  "practice": [
+    "Write Same direction: R = P + Q and say what each symbol means.",
+    "Mark the known values, then substitute one step at a time.",
+    "Finish with the number, the unit, and the direction when the quantity has one."
+  ],
+  "universalFacts": [
+    "Same direction: R = P + Q is the maximum possible resultant — no arrangement of the two vectors can ever exceed this.",
+    "Opposite direction: R = |P − Q| is the minimum possible resultant — the bounds |P − Q| ≤ R ≤ P + Q hold for every angle between."
+  ],
+  "animation3D": "physics",
+  "motionGraphics": "physics",
+  "mcqs": [
+    {
+      "question": "Two forces of 6 N and 4 N in the same direction have resultant",
+      "options": [
+        "2 N",
+        "10 N",
+        "24 N",
+        "0 N"
+      ],
+      "answer": "B"
+    },
+    {
+      "question": "The same two forces in opposite directions have resultant",
+      "options": [
+        "10 N",
+        "2 N along the 6 N force",
+        "24 N",
+        "5 N"
+      ],
+      "answer": "B"
+    },
+    {
+      "question": "θ = 180° in the parallelogram law gives",
+      "options": [
+        "R = P + Q",
+        "R = |P − Q|",
+        "R = PQ",
+        "R = 0 always"
+      ],
+      "answer": "B"
+    },
+    {
+      "question": "Two equal opposite vectors have resultant",
+      "options": [
+        "2P",
+        "P",
+        "Zero",
+        "P/2"
+      ],
+      "answer": "C"
+    }
+  ],
+  "exercises": [
+    {
+      "question": "Forces of 12 N east and 5 N west act at a point. Find the resultant.",
+      "steps": [
+        "Take east as positive.",
+        "The vectors are opposite, so R = 12 − 5 = 7 N.",
+        "The larger force is eastward.",
+        "The resultant is therefore 7 N east.",
+        "Check: 12 + (−5) = +7, the same result."
+      ],
+      "answer": "7 N east."
+    }
+  ],
+  "relevance": 94,
+  "unitSlug": "vectors",
+  "topicSlug": "02-addition-of-vectors-same-and-opposite-directions",
+  "topicTitle": "Addition of Vectors — Same and Opposite Directions",
+  "numericals": [
+    "Problem: Two forces 3 N and 4 N act at 90°. Find the resultant magnitude and direction.",
+    "Problem: Find R for A = 5 N, B = 12 N at θ = 60°."
+  ],
+  "diagrams": [
+    {
+      "title": "Addition of Vectors — Same and Opposite Directions — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Addition of Vectors — Same and Opposite Directions Vectors diagram",
+      "schematic": true,
+      "nodes": [
+        "Triangle, parallelogram and polygon laws of vectors",
+        "Addition of Vectors — Same and Opposite Directions",
+        "Vectors",
+        "Diagrams",
+        "Diagram: Vector addition (Wikimedia Commons)",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Addition of Vectors — Same and Opposite Directions — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Addition of Vectors — Same and Opposite Directions labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Vectors add head to tail: draw, chain, close — the resultant runs from the very first tail to the very last head.",
+        "Convert units before substituting: if one force is in kgf and the other in newtons, convert first (1 kgf ≈ 9.8 N) or the resultant is meaningless.",
+        "Quote the unit with the result: 'R = 5 N at 53° north of east' — magnitude, unit and direction; the direction is the part scalars never need and vectors always do.",
+        "Same direction: R = P + Q (θ = 0°, cos θ = 1) — 5 N and 3 N east give 8 N east; the parallelogram formula degenerates to plain addition.",
+        "Opposite direction: R = |P − Q| (θ = 180°, cos θ = −1) — 5 N east and 3 N west give 2 N east; the resultant points with the larger vector."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "vectors",
+    "syllabusIndex": 63,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Triangle, parallelogram and polygon laws of vectors"
+    ],
+    "leadsTo": [
+      "Scalar and vector products"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Vectors",
+    "nebPriorityScore": 58,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 63,
+    "nebQuestionNumbers": "Group A MCQ (1 mark) · Group B SAQ (5 marks)",
+    "askingPattern": "Group A MCQ (1 mark) / Group B SAQ (5 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Vectors), \"Addition of Vectors — Same and Opposite Directions\" is a quantitative concept topic. It builds on: Triangle, parallelogram and polygon laws of vectors. It prepares the learner for: Scalar and vector products. NEB asks it through Group A MCQ (1 mark) · Group B SAQ (5 marks).",
+    "coreConcept": "Head-to-tail addition — draw the first vector, start the second where the first ends; the closing side from start to finish is the resultant. Example: 3 N east then 4 N north closes with 5 N at 53° north of east — order of drawing is irrelevant.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Triangle, parallelogram and polygon laws of vectors before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Head-to-tail addition — draw the first vector, start the second where the first ends; the closing side from start to finish is the resultant. Example: 3 N east then 4 N north closes with 5 N at 53° north of east — order of drawing is irrelevant."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Vectors add head to tail: draw, chain, close — the resultant runs from the very first tail to the very last head. · Convert units before substituting: if one force is in kgf and the other in newtons, convert first (1 kgf ≈ 9.8 N) or the resultant is meaningless. · Quote the unit with the result: 'R = 5 N at 53° north of east' — magnitude, unit and direction; the direction is the part scalars never need and vectors always do. · Head-to-tail addition — draw the first vector, start the second where the first ends; the closing side from start to finish is the resultant. Example: 3 N east then 4 N north closes with 5 N at 53° north of east — order of drawing is irrelevant."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Same direction: R = P + Q (θ = 0°, cos θ = 1) — 5 N and 3 N east give 8 N east; the parallelogram formula degenerates to plain addition. · Opposite direction: R = |P − Q| (θ = 180°, cos θ = −1) — 5 N east and 3 N west give 2 N east; the resultant points with the larger vector."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Vectors → Diagrams → Diagram: Vector addition (Wikimedia Commons) → Diagram: Addition of vectors same and opposite directions - figure 3"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Vectors are added by the head-to-tail rule. Place the tail of the second vector on the head of the first. The resultant runs from the tail of the first to the head of the second. · When two vectors point the same way along one line, the triangle collapses into a longer line. The magnitude of the resultant is R = P + Q, and the direction is that common direction. · Forces of 12 N east and 5 N west act at a point. Find the resultant."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Definition, then formula, then substitution. · A vector answer is incomplete without its direction. · Recall the formula for Addition of Vectors — Same and Opposite Directions."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Triangle, parallelogram and polygon laws of vectors",
+      "Read the core definition: Head-to-tail addition — draw the first vector, start the second where the first ends; the closing side from start to finish is the resultant…",
+      "Study Vectors",
+      "Study Diagrams",
+      "Study Diagram: Vector addition (Wikimedia Commons)",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group A MCQ (1 mark) · Group B SAQ (5 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "H…",
+        "Sa…"
+      ],
+      "mechanism": [
+        "Vectors",
+        "Diagrams",
+        "Diagram: Vector addition (Wikimedia Commons)",
+        "Diagram: Addition of vectors same and opposite directions - figure 3"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "O…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "W…",
+        "Fo…",
+        "Wri…"
+      ],
+      "commonErrors": [
+        "…",
+        "T…",
+        "A…",
+        "Sca…"
+      ],
+      "workedPractice": [
+        "…",
+        "Q…",
+        "Wh…",
+        "Wha…"
+      ],
+      "examFocus": [
+        "…",
+        "A…",
+        "Re…",
+        "θ =…"
+      ]
+    },
+    "summary": "Addition of Vectors — Same and Opposite Directions covers essential principles and applications."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "What is R when θ = 0°?",
+      "What is R when θ = 180°?",
+      "Which way does |P − Q| point?"
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Addition of Vectors — Same and Opposite Directions\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group A MCQ (1 mark) · Group B SAQ (5 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Addition of Vectors — Same and Opposite Directions — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Vectors add head to tail: draw, chain, close — the resultant runs from the very first tail to the very last head.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Convert units before substituting: if one force is in kgf and the other in newtons, convert first (1 kgf ≈ 9.8 N) or the resultant is meaningless.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "Quote the unit with the result: 'R = 5 N at 53° north of east' — magnitude, unit and direction; the direction is the part scalars never need and vectors always do.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Same direction: R = P + Q (θ = 0°, cos θ = 1) — 5 N and 3 N east give 8 N east; the parallelogram formula degenerates to plain addition.",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Opposite direction: R = |P − Q| (θ = 180°, cos θ = −1) — 5 N east and 3 N west give 2 N east; the resultant points with the larger vector.",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Head-to-tail addition — draw the first vector, start the second where the first ends; the closing side from start to finish is the resultant. Example: 3 N east then 4 N north closes with 5 N at 53° north of east — order…",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "Opposite vectors do not give R = P + Q."
+        ],
+        [
+          "Common error",
+          "The direction after a subtraction belongs to the larger magnitude."
+        ],
+        [
+          "Common error",
+          "A zero resultant does not mean the vectors were never there."
+        ],
+        [
+          "Common error",
+          "Scalars add without a direction check. Vectors do not."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Same direction: R = P + Q (θ = 0°, cos θ = 1) — 5 N and 3 N east give 8 N east; the parallelogram formula degenerates to plain addition.",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Opposite direction: R = |P − Q| (θ = 180°, cos θ = −1) — 5 N east and 3 N west give 2 N east; the resultant points with the larger vector.",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "θ = 0°: add magnitudes. θ = 180°: subtract them. Everything between uses R = √(P² + Q² + 2PQ cos θ) — the two special angles bracket every possible resultant.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Equal and opposite: resultant zero.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Two forces of 6 N and 4 N in the same direction have resultant",
+          "B"
+        ],
+        [
+          "Q2",
+          "The same two forces in opposite directions have resultant",
+          "B"
+        ],
+        [
+          "Q3",
+          "θ = 180° in the parallelogram law gives",
+          "B"
+        ],
+        [
+          "Q4",
+          "Two equal opposite vectors have resultant",
+          "C"
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Addition of Vectors — Same and Opposite Directions — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Addition of Vectors — Same and Opposite Directions Vectors diagram",
+      "schematic": true,
+      "nodes": [
+        "Triangle, parallelogram and polygon laws of vectors",
+        "Addition of Vectors — Same and Opposite Directions",
+        "Vectors",
+        "Diagrams",
+        "Diagram: Vector addition (Wikimedia Commons)",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Addition of Vectors — Same and Opposite Directions — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Addition of Vectors — Same and Opposite Directions labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Vectors add head to tail: draw, chain, close — the resultant runs from the very first tail to the very last head.",
+        "Convert units before substituting: if one force is in kgf and the other in newtons, convert first (1 kgf ≈ 9.8 N) or the resultant is meaningless.",
+        "Quote the unit with the result: 'R = 5 N at 53° north of east' — magnitude, unit and direction; the direction is the part scalars never need and vectors always do.",
+        "Same direction: R = P + Q (θ = 0°, cos θ = 1) — 5 N and 3 N east give 8 N east; the parallelogram formula degenerates to plain addition.",
+        "Opposite direction: R = |P − Q| (θ = 180°, cos θ = −1) — 5 N east and 3 N west give 2 N east; the resultant points with the larger vector."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Addition of Vectors — Same and Opposite Directions",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Head-to-tail addition — draw the first vector, start the second where the first ends; the closing side from start to finish is the resultant. Example: 3 N east then 4 N north closes with 5 N at 53° north of east — order of drawing is irrelevant.",
+          "Same-direction addition — parallel vectors add arithmetically: R = P + Q. Example: 5 N and 3 N both east give 8 N east; their magnitudes simply sum because cos 0° = 1.",
+          "Opposite-direction addition — anti-parallel vectors subtract: R = |P − Q|, pointing the way of the larger. Example: 5 N east and 3 N west give 2 N east; the smaller one partially cancels, never reverses, the larger.",
+          "Vectors add head to tail: draw, chain, close — the resultant runs from the very first tail to the very last head.",
+          "Convert units before substituting: if one force is in kgf and the other in newtons, convert first (1 kgf ≈ 9.8 N) or the resultant is meaningless."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Vectors",
+          "Diagrams",
+          "Diagram: Vector addition (Wikimedia Commons)",
+          "Diagram: Addition of vectors same and opposite directions - figure 3",
+          "Vectors are added by the head-to-tail rule. Place the tail of the second vector on the head of the first. The resultant runs from the tail of the first to the head of the second.",
+          "When two vectors point the same way along one line, the triangle collapses into a longer line. The magnitude of the resultant is R = P + Q, and the direction is that common direction."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Same direction: R = P + Q (θ = 0°, cos θ = 1) — 5 N and 3 N east give 8 N east; the parallelogram formula degenerates to plain addition.",
+          "Opposite direction: R = |P − Q| (θ = 180°, cos θ = −1) — 5 N east and 3 N west give 2 N east; the resultant points with the larger vector."
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Vectors are added by the head-to-tail rule. Place the tail of the second vector on the head of the first. The resultant runs from the tail of the first to the head of the second.",
+          "When two vectors point the same way along one line, the triangle collapses into a longer line. The magnitude of the resultant is R = P + Q, and the direction is that common direction.",
+          "Forces of 12 N east and 5 N west act at a point. Find the resultant."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "Opposite vectors do not give R = P + Q.",
+          "The direction after a subtraction belongs to the larger magnitude.",
+          "A zero resultant does not mean the vectors were never there.",
+          "Scalars add without a direction check. Vectors do not."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "θ = 0°: add magnitudes. θ = 180°: subtract them. Everything between uses R = √(P² + Q² + 2PQ cos θ) — the two special angles bracket every possible resultant.",
+          "Equal and opposite: resultant zero.",
+          "Definition, then formula, then substitution.",
+          "A vector answer is incomplete without its direction."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group A MCQ (1 mark) · Group B SAQ (5 marks)"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,624 @@
+{
+  "title": "Dimensions & Dimensional Formula",
+  "notes": [
+    "The dimension of a quantity records which base quantities it contains and to what power. In mechanics the symbols are M for mass, L for length and T for time. The dimensional formula of speed is [L T^-1].",
+    "Force is mass times acceleration, and acceleration is length over time squared, so [F] = [M L T^-2]. Work and energy are force times distance, so [W] = [M L^2 T^-2]. Power is energy over time, so [P] = [M L^2 T^-3].",
+    "An equation can be right only if every term has the same dimensions. This is a necessary check, not a proof that the equation is the correct physical law. A missing numerical factor such as 1/2 is invisible to dimensions.",
+    "Angles in radians, strains, and coefficients that are pure ratios have dimension 1. They may be arguments of a sine or an exponential. A dimensioned quantity may not sit alone inside a sine.",
+    "The dimensional formula is written in square brackets. [v] = [M^0 L T^-1] says mass does not appear. Leaving out a zero power is allowed when the quantity is absent.",
+    "Changing the unit, from metres to centimetres, does not change the dimension. Dimensions and units are related, but they are not the same statement.",
+    "**Dimensions — the classified core formulas**\n\n| Quantity | Dimensional formula | From |\n|---|---|---|\n| Force | MLT^-2 | F = ma |\n| Energy | ML^2T^-2 | Work = Fs |\n| Pressure | ML^-1T^-2 | P = F/A |\n| Power | ML^2T^-3 | P = W/t |",
+    "## Physical quantities and measurement",
+    "A physical quantity is anything measurable - length, mass, time, temperature. Fundamental quantities are independent base units (7 in SI: m, kg, s, A, K, mol, cd); derived quantities combine them (speed = m/s, force = kg·m/s²). Dimensional analysis checks equations and converts units, but cannot check dimensionless constants. Precision is repeatability; accuracy is closeness to the true value; significant figures communicate how far a measurement can be trusted, and errors are systematic or random.",
+    "### Diagram: Dimensions and dimensional formula - figure 1\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Dimensions and dimensional formula - figure 1 axes sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">independent quantity</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">dependent quantity</text>\n  <polyline points=\"80,220 180,190 280,120 380,90 460,60\" fill=\"none\" stroke=\"#2b6cb0\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">typical relation</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Dimensions and dimensional formula - figure 1</text>\n</svg>\n```",
+    "### Diagram: Dimensions and dimensional formula - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Dimensions and dimensional formula - figure 2 cause and effect\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">law</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">equation</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">result</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Dimensions and dimensional formula - figure 2</text>\n</svg>\n```",
+    "### Diagram: Dimensions and dimensional formula - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Dimensions and dimensional formula - figure 3 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">quantity</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">symbol</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">SI unit</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">force</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">F</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">newton</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">E</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">joule</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">power</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">P</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">watt</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Dimensions and dimensional formula - figure 3</text>\n</svg>\n```",
+    "### Diagram: Dimensions and dimensional formula - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Dimensions and dimensional formula - figure 4 labelled sketch\">\n<ellipse cx=\"300\" cy=\"150\" rx=\"55\" ry=\"55\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"154\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">system</text>\n  <line x1=\"300.0\" y1=\"95.0\" x2=\"300.0\" y2=\"20.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"300.0\" cy=\"95.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"300.0\" y=\"24.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">direction</text>\n  <line x1=\"355.0\" y1=\"150.0\" x2=\"430.0\" y2=\"150.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"355.0\" cy=\"150.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"430.0\" y=\"154.0\" text-anchor=\"start\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">magnitude</text>\n  <line x1=\"300.0\" y1=\"205.0\" x2=\"300.0\" y2=\"280.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"300.0\" cy=\"205.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"300.0\" y=\"284.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">surface</text>\n  <line x1=\"245.0\" y1=\"150.0\" x2=\"170.0\" y2=\"150.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"245.0\" cy=\"150.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"170.0\" y=\"154.0\" text-anchor=\"end\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observer</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Dimensions and dimensional formula - figure 4</text>\n</svg>\n```",
+    "### Diagram: Dimensions and dimensional formula - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Dimensions and dimensional formula - figure 5 process order\">\n<line x1=\"40\" y1=\"150\" x2=\"560\" y2=\"150\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"566,150 554,145 554,155\" fill=\"#4a5568\"/>\n  <circle cx=\"60\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"60\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">setup</text>\n  <text x=\"60\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">define</text>\n  <circle cx=\"180\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"180\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observe</text>\n  <text x=\"180\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">measure</text>\n  <circle cx=\"300\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"300\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">apply</text>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">formula</text>\n  <circle cx=\"420\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"420\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">check</text>\n  <text x=\"420\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">units</text>\n  <circle cx=\"540\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"540\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">conclude</text>\n  <text x=\"540\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">answer</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Dimensions and dimensional formula - figure 5</text>\n</svg>\n```"
+  ],
+  "examples": [
+    "The dimension of a quantity records which base quantities it contains and to what power. In mechanics the symbols are M for mass, L for length and T for time. The dimensional formula of speed is [L T^-1].",
+    "Force is mass times acceleration, and acceleration is length over time squared, so [F] = [M L T^-2]. Work and energy are force times distance, so [W] = [M L^2 T^-2]. Power is energy over time, so [P] = [M L^2 T^-3].",
+    "Show that the formula v^2 = u^2 + 2as is dimensionally homogeneous."
+  ],
+  "practiceQuestions": [
+    "Write the dimensions of force.",
+    "Why can dimensions miss a factor of 1/2?",
+    "What may be the argument of a trigonometric function?"
+  ],
+  "formulas": [
+    "[v] = LT⁻¹: v = d/t reads distance over time straight into dimensions; the same logic gives [a] = LT⁻² and [Force] = MLT⁻².",
+    "[F] = MLT⁻²: from F = ma, mass times acceleration — check it against the newton's base-unit breakdown (kg·m/s²) and they agree.",
+    "[Energy] = ML²T⁻²: from W = F·d, (MLT⁻²)(L) = ML²T⁻² — the same dimensions as ½mv² and mgh, which is why KE and PE add in one equation."
+  ],
+  "keyPoints": [
+    "Dimensional formulas in M, L, T: [v] = LT⁻¹, [F] = MLT⁻², [Energy] = ML²T⁻² — read them off the defining equation, e.g. W = Fd gives [W] = MLT⁻²·L = ML²T⁻².",
+    "Homogeneity: only quantities of like dimensions may be added or equated — x = vt + ½at² passes because both terms carry L; sin θ or e^x must have dimensionless arguments."
+  ],
+  "summary": "Dimensions & Dimensional Formula covers essential principles and applications.",
+  "specialNotes": [
+    "[g] = [L T^-2], the same as acceleration.",
+    "A spring constant k in F = kx has dimensions of force over length."
+  ],
+  "importantStatements": [
+    "The dimension of a quantity records which base quantities it contains and to what power. In mechanics the symbols are M for mass, L for length and T for time. The dimensional formula of speed is [L T^-1].",
+    "Force is mass times acceleration, and acceleration is length over time squared, so [F] = [M L T^-2]. Work and energy are force times distance, so [W] = [M L^2 T^-2]. Power is energy over time, so [P] = [M L^2 T^-3].",
+    "An equation can be right only if every term has the same dimensions. This is a necessary check, not a proof that the equation is the correct physical law. A missing numerical factor such as 1/2 is invisible to dimensions."
+  ],
+  "importantNotes": [
+    "Write brackets around the dimensional formula.",
+    "Do not put a unit symbol inside the brackets. Put M, L and T."
+  ],
+  "examShortTricks": [
+    "Check term by term, including the constant if it has units.",
+    "Energy and torque look the same in M, L, T."
+  ],
+  "examNotes": [
+    "Definition, then formula, then substitution.",
+    "A vector answer is incomplete without its direction."
+  ],
+  "mcs": [
+    {
+      "question": "The dimensions of force are",
+      "options": [
+        "[M L T^-1]",
+        "[M L T^-2]",
+        "[M L^2 T^-2]",
+        "[L T^-2]"
+      ],
+      "answer": "B"
+    },
+    {
+      "question": "Energy and torque",
+      "options": [
+        "Have different dimensions",
+        "Share [M L^2 T^-2]",
+        "Are both dimensionless",
+        "Have dimensions of speed"
+      ],
+      "answer": "B"
+    },
+    {
+      "question": "A dimensional check can miss",
+      "options": [
+        "A wrong power of length",
+        "A pure number such as 1/2",
+        "A missing mass",
+        "A time in the denominator"
+      ],
+      "answer": "B"
+    },
+    {
+      "question": "The argument of a sine must be",
+      "options": [
+        "A force",
+        "Dimensionless",
+        "A velocity",
+        "In metres"
+      ],
+      "answer": "B"
+    }
+  ],
+  "importantConcepts": [
+    "Dimensional formula — the quantity expressed in powers of base dimensions M, L, T (and A, K for electricity/heat): [v] = LT⁻¹, [F] = MLT⁻², [Energy] = ML²T⁻². Example: pressure P = F/A gives ML⁻¹T⁻² — the pascal's anatomy in three symbols.",
+    "Homogeneity — every term of a valid equation carries identical dimensions: only like can add or equate. Example: x = vt + ½at² passes (both terms L); v = u + at² fails instantly (L/T against L) — the check that kills wrong formulas in one line.",
+    "Dimensionless argument — trigonometric, exponential and logarithmic functions must take pure numbers: sin θ, e^x, ln t demand dimensionless inputs. Example: v = v₀e^(−t/RC) works because t/RC is dimensionless; v = v₀e^(−t) is dimensionally meaningless.",
+    "M, L, T conventions — mass, length and time are the mechanics trio: every mechanical quantity reduces to them. Example: [Power] = ML²T⁻³ (from W/t), [Pressure] = ML⁻¹T⁻² — two lines from the trio and the whole mechanics table follows."
+  ],
+  "importantTasks": [
+    "Copy the worked example and hide the result until the last step.",
+    "Name the unit of every term in the formula."
+  ],
+  "confusion": [
+    "Matching dimensions does not fix a factor of 2.",
+    "A degree Celsius interval is a temperature difference. A formula that needs kelvin must be given kelvin.",
+    "sin(x) is legal only when x is dimensionless.",
+    "Energy and torque share [M L^2 T^-2], so dimensions cannot tell them apart."
+  ],
+  "practice": [
+    "Write [v] = [L T^-1] and say what each symbol means.",
+    "Mark the known values, then substitute one step at a time.",
+    "Finish with the number, the unit, and the direction when the quantity has one."
+  ],
+  "universalFacts": [
+    "[v] = LT⁻¹ and [F] = MLT⁻²: two memorised formulas from which velocity, acceleration, force, energy and power all derive — the minimal memorisation set of dimensional analysis.",
+    "[F] = MLT⁻² unpacks to mass × acceleration: force is what pushes kg at m/s² — reading the defining equation aloud is the whole method of building any dimensional formula."
+  ],
+  "animation3D": "physics",
+  "motionGraphics": "physics",
+  "duplicateType": 1,
+  "mcqs": [
+    {
+      "question": "The dimensions of force are",
+      "options": [
+        "[M L T^-1]",
+        "[M L T^-2]",
+        "[M L^2 T^-2]",
+        "[L T^-2]"
+      ],
+      "answer": "B"
+    },
+    {
+      "question": "Energy and torque",
+      "options": [
+        "Have different dimensions",
+        "Share [M L^2 T^-2]",
+        "Are both dimensionless",
+        "Have dimensions of speed"
+      ],
+      "answer": "B"
+    },
+    {
+      "question": "A dimensional check can miss",
+      "options": [
+        "A wrong power of length",
+        "A pure number such as 1/2",
+        "A missing mass",
+        "A time in the denominator"
+      ],
+      "answer": "B"
+    },
+    {
+      "question": "The argument of a sine must be",
+      "options": [
+        "A force",
+        "Dimensionless",
+        "A velocity",
+        "In metres"
+      ],
+      "answer": "B"
+    }
+  ],
+  "exercises": [
+    {
+      "question": "Show that the formula v^2 = u^2 + 2as is dimensionally homogeneous.",
+      "steps": [
+        "[v^2] = [L T^-1]^2 = [L^2 T^-2].",
+        "[u^2] has the same dimensions.",
+        "[a] = [L T^-2] and [s] = [L], so [2as] = [L T^-2][L] = [L^2 T^-2].",
+        "The factor 2 is a pure number and adds no dimension.",
+        "Every term is [L^2 T^-2], so the equation is homogeneous."
+      ],
+      "answer": "Each term has dimensions [L^2 T^-2]."
+    }
+  ],
+  "relevance": 94,
+  "unitSlug": "physical-quantities",
+  "topicSlug": "02-dimensions-and-dimensional-formula",
+  "topicTitle": "Dimensions & Dimensional Formula",
+  "numericals": [
+    "Problem: Check whether the equation v = u + at is dimensionally homogeneous.",
+    "Problem: Convert 1 joule into ergs using dimensional analysis."
+  ],
+  "diagrams": [
+    {
+      "title": "Dimensions & Dimensional Formula — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Dimensions & Dimensional Formula Physical Quantities diagram",
+      "schematic": true,
+      "nodes": [
+        "Precision and significant figures",
+        "Dimensions & Dimensional Formula",
+        "Physical quantities and measurement",
+        "Diagram: Dimensions and dimensional formula - figure 1",
+        "Diagram: Dimensions and dimensional formula - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Dimensions & Dimensional Formula — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Dimensions & Dimensional Formula labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Dimensional formulas in M, L, T: [v] = LT⁻¹, [F] = MLT⁻², [Energy] = ML²T⁻² — read them off the defining equation, e.g. W = Fd gives [W] = MLT⁻²·L = ML²T⁻².",
+        "Homogeneity: only quantities of like dimensions may be added or equated — x = vt + ½at² passes because both terms carry L; sin θ or e^x must have dimensionless arguments.",
+        "[v] = LT⁻¹: v = d/t reads distance over time straight into dimensions; the same logic gives [a] = LT⁻² and [Force] = MLT⁻².",
+        "[F] = MLT⁻²: from F = ma, mass times acceleration — check it against the newton's base-unit breakdown (kg·m/s²) and they agree."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "physical-quantities",
+    "syllabusIndex": 77,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Precision and significant figures"
+    ],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Physical Quantities",
+    "nebPriorityScore": 54,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 77,
+    "nebQuestionNumbers": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group A MCQ (1 mark) / Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Physical Quantities), \"Dimensions & Dimensional Formula\" is a quantitative concept topic. It builds on: Precision and significant figures. It completes the unit's conceptual chain. NEB asks it through Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Dimensional formula — the quantity expressed in powers of base dimensions M, L, T (and A, K for electricity/heat): [v] = LT⁻¹, [F] = MLT⁻², [Energy] = ML²T⁻². Example: pressure P = F/A gives ML⁻¹T⁻² — the pascal's anatomy in three symbols.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Precision and significant figures before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Dimensional formula — the quantity expressed in powers of base dimensions M, L, T (and A, K for electricity/heat): [v] = LT⁻¹, [F] = MLT⁻², [Energy] = ML²T⁻². Example: pressure P = F/A gives ML⁻¹T⁻² — the pascal's anatomy in three symbols."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Dimensional formulas in M, L, T: [v] = LT⁻¹, [F] = MLT⁻², [Energy] = ML²T⁻² — read them off the defining equation, e.g. W = Fd gives [W] = MLT⁻²·L = ML²T⁻². · Homogeneity: only quantities of like dimensions may be added or equated — x = vt + ½at² passes because both terms carry L; sin θ or e^x must have dimensionless arguments. · Dimensional formula — the quantity expressed in powers of base dimensions M, L, T (and A, K for electricity/heat): [v] = LT⁻¹, [F] = MLT⁻², [Energy] = ML²T⁻². Example: pressure P = F/A gives ML⁻¹T⁻² — the pascal's anatomy in three symbols. · Homogeneity — every term of a valid equation carries identical dimensions: only like can add or equate. Example: x = vt + ½at² passes (both terms L); v = u + at² fails instantly (L/T against L) — the check that kills wrong formulas in one line."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "[v] = LT⁻¹: v = d/t reads distance over time straight into dimensions; the same logic gives [a] = LT⁻² and [Force] = MLT⁻². · [F] = MLT⁻²: from F = ma, mass times acceleration — check it against the newton's base-unit breakdown (kg·m/s²) and they agree. · [Energy] = ML²T⁻²: from W = F·d, (MLT⁻²)(L) = ML²T⁻² — the same dimensions as ½mv² and mgh, which is why KE and PE add in one equation."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Physical quantities and measurement → Diagram: Dimensions and dimensional formula - figure 1 → Diagram: Dimensions and dimensional formula - figure 2 → Diagram: Dimensions and dimensional formula - figure 3"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "The dimension of a quantity records which base quantities it contains and to what power. In mechanics the symbols are M for mass, L for length and T for time. The dimensional formula of speed is [L T^-1]. · Force is mass times acceleration, and acceleration is length over time squared, so [F] = [M L T^-2]. Work and energy are force times distance, so [W] = [M L^2 T^-2]. Power is energy over time, so [P] = [M L^2 T^-3]. · Show that the formula v^2 = u^2 + 2as is dimensionally homogeneous."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Definition, then formula, then substitution. · A vector answer is incomplete without its direction. · Recall the formula for Dimensions & Dimensional Formula."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Precision and significant figures",
+      "Read the core definition: Dimensional formula — the quantity expressed in powers of base dimensions M, L, T (and A, K for electricity/heat): [v] = LT⁻¹, [F] = MLT⁻²,…",
+      "Study Physical quantities and measurement",
+      "Study Diagram: Dimensions and dimensional formula - figure 1",
+      "Study Diagram: Dimensions and dimensional formula - figure 2",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "D…",
+        "Ho…"
+      ],
+      "mechanism": [
+        "Physical quantities and measurement",
+        "Diagram: Dimensions and dimensional formula - figure 1",
+        "Diagram: Dimensions and dimensional formula - figure 2",
+        "Diagram: Dimensions and dimensional formula - figure 3"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "[…",
+        "[E…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "F…",
+        "Sh…",
+        "Wri…"
+      ],
+      "commonErrors": [
+        "…",
+        "A…",
+        "si…",
+        "Ene…"
+      ],
+      "workedPractice": [
+        "…",
+        "Q…",
+        "Wr…",
+        "Why…"
+      ],
+      "examFocus": [
+        "…",
+        "A…",
+        "Re…",
+        "Che…"
+      ]
+    },
+    "summary": "Dimensions & Dimensional Formula covers essential principles and applications."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "Write the dimensions of force.",
+      "Why can dimensions miss a factor of 1/2?",
+      "What may be the argument of a trigonometric function?"
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Dimensions & Dimensional Formula\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Dimensions & Dimensional Formula — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Dimensional formulas in M, L, T: [v] = LT⁻¹, [F] = MLT⁻², [Energy] = ML²T⁻² — read them off the defining equation, e.g. W = Fd gives [W] = MLT⁻²·L = ML²T⁻².",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Homogeneity: only quantities of like dimensions may be added or equated — x = vt + ½at² passes because both terms carry L; sin θ or e^x must have dimensionless arguments.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "[v] = LT⁻¹: v = d/t reads distance over time straight into dimensions; the same logic gives [a] = LT⁻² and [Force] = MLT⁻².",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "[F] = MLT⁻²: from F = ma, mass times acceleration — check it against the newton's base-unit breakdown (kg·m/s²) and they agree.",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "[Energy] = ML²T⁻²: from W = F·d, (MLT⁻²)(L) = ML²T⁻² — the same dimensions as ½mv² and mgh, which is why KE and PE add in one equation.",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Dimensional formula — the quantity expressed in powers of base dimensions M, L, T (and A, K for electricity/heat): [v] = LT⁻¹, [F] = MLT⁻², [Energy] = ML²T⁻². Example: pressure P = F/A gives ML⁻¹T⁻² — the pascal's anatom…",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "Matching dimensions does not fix a factor of 2."
+        ],
+        [
+          "Common error",
+          "A degree Celsius interval is a temperature difference. A formula that needs kelvin must be given kelvin."
+        ],
+        [
+          "Common error",
+          "sin(x) is legal only when x is dimensionless."
+        ],
+        [
+          "Common error",
+          "Energy and torque share [M L^2 T^-2], so dimensions cannot tell them apart."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "[v] = LT⁻¹: v = d/t reads distance over time straight into dimensions; the same logic gives [a] = LT⁻² and [Force] = MLT⁻².",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "[F] = MLT⁻²: from F = ma, mass times acceleration — check it against the newton's base-unit breakdown (kg·m/s²) and they agree.",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "[Energy] = ML²T⁻²: from W = F·d, (MLT⁻²)(L) = ML²T⁻² — the same dimensions as ½mv² and mgh, which is why KE and PE add in one equation.",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Check term by term, including the constant if it has units.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Energy and torque look the same in M, L, T.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The dimensions of force are",
+          "B"
+        ],
+        [
+          "Q2",
+          "Energy and torque",
+          "B"
+        ],
+        [
+          "Q3",
+          "A dimensional check can miss",
+          "B"
+        ],
+        [
+          "Q4",
+          "The argument of a sine must be",
+          "B"
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Force–acceleration relation",
+      "type": "line-graph",
+      "xAxis": "Net force (N)",
+      "yAxis": "Acceleration (m/s²)",
+      "relation": "F = ma (linear through origin, slope = 1/m)",
+      "shapeDescription": "Straight line through origin; steeper for smaller mass",
+      "examUse": "Interpret slope and predict change when mass doubles",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Dimensions & Dimensional Formula — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Dimensions & Dimensional Formula Physical Quantities diagram",
+      "schematic": true,
+      "nodes": [
+        "Precision and significant figures",
+        "Dimensions & Dimensional Formula",
+        "Physical quantities and measurement",
+        "Diagram: Dimensions and dimensional formula - figure 1",
+        "Diagram: Dimensions and dimensional formula - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Dimensions & Dimensional Formula — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Dimensions & Dimensional Formula labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Dimensional formulas in M, L, T: [v] = LT⁻¹, [F] = MLT⁻², [Energy] = ML²T⁻² — read them off the defining equation, e.g. W = Fd gives [W] = MLT⁻²·L = ML²T⁻².",
+        "Homogeneity: only quantities of like dimensions may be added or equated — x = vt + ½at² passes because both terms carry L; sin θ or e^x must have dimensionless arguments.",
+        "[v] = LT⁻¹: v = d/t reads distance over time straight into dimensions; the same logic gives [a] = LT⁻² and [Force] = MLT⁻².",
+        "[F] = MLT⁻²: from F = ma, mass times acceleration — check it against the newton's base-unit breakdown (kg·m/s²) and they agree."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Dimensions & Dimensional Formula",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Dimensional formula — the quantity expressed in powers of base dimensions M, L, T (and A, K for electricity/heat): [v] = LT⁻¹, [F] = MLT⁻², [Energy] = ML²T⁻². Example: pressure P = F/A gives ML⁻¹T⁻² — the pascal's anatomy in three symbols.",
+          "Homogeneity — every term of a valid equation carries identical dimensions: only like can add or equate. Example: x = vt + ½at² passes (both terms L); v = u + at² fails instantly (L/T against L) — the check that kills wrong formulas in one line.",
+          "Dimensionless argument — trigonometric, exponential and logarithmic functions must take pure numbers: sin θ, e^x, ln t demand dimensionless inputs. Example: v = v₀e^(−t/RC) works because t/RC is dimensionless; v = v₀e^(−t) is dimensionally meaningless.",
+          "Dimensional formulas in M, L, T: [v] = LT⁻¹, [F] = MLT⁻², [Energy] = ML²T⁻² — read them off the defining equation, e.g. W = Fd gives [W] = MLT⁻²·L = ML²T⁻².",
+          "Homogeneity: only quantities of like dimensions may be added or equated — x = vt + ½at² passes because both terms carry L; sin θ or e^x must have dimensionless arguments."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Physical quantities and measurement",
+          "Diagram: Dimensions and dimensional formula - figure 1",
+          "Diagram: Dimensions and dimensional formula - figure 2",
+          "Diagram: Dimensions and dimensional formula - figure 3",
+          "The dimension of a quantity records which base quantities it contains and to what power. In mechanics the symbols are M for mass, L for length and T for time. The dimensional formula of speed is [L T^-1].",
+          "Force is mass times acceleration, and acceleration is length over time squared, so [F] = [M L T^-2]. Work and energy are force times distance, so [W] = [M L^2 T^-2]. Power is energy over time, so [P] = [M L^2 T^-3]."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "[v] = LT⁻¹: v = d/t reads distance over time straight into dimensions; the same logic gives [a] = LT⁻² and [Force] = MLT⁻².",
+          "[F] = MLT⁻²: from F = ma, mass times acceleration — check it against the newton's base-unit breakdown (kg·m/s²) and they agree.",
+          "[Energy] = ML²T⁻²: from W = F·d, (MLT⁻²)(L) = ML²T⁻² — the same dimensions as ½mv² and mgh, which is why KE and PE add in one equation."
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "The dimension of a quantity records which base quantities it contains and to what power. In mechanics the symbols are M for mass, L for length and T for time. The dimensional formula of speed is [L T^-1].",
+          "Force is mass times acceleration, and acceleration is length over time squared, so [F] = [M L T^-2]. Work and energy are force times distance, so [W] = [M L^2 T^-2]. Power is energy over time, so [P] = [M L^2 T^-3].",
+          "Show that the formula v^2 = u^2 + 2as is dimensionally homogeneous."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "Matching dimensions does not fix a factor of 2.",
+          "A degree Celsius interval is a temperature difference. A formula that needs kelvin must be given kelvin.",
+          "sin(x) is legal only when x is dimensionless.",
+          "Energy and torque share [M L^2 T^-2], so dimensions cannot tell them apart."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Check term by term, including the constant if it has units.",
+          "Energy and torque look the same in M, L, T.",
+          "Definition, then formula, then substitution.",
+          "A vector answer is incomplete without its direction."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+        ]
+      }
+    ]
+  }
+}

@@ -568,21 +568,19 @@
     }
   },
   "notes": [
-    "The **cell cycle** is the orderly sequence of events through which a cell grows, replicates its DNA and divides into two daughter cells. In a typical human somatic cell the cycle lasts about 24 hours, with **interphase** occupying roughly 23 hours and the **M phase** (mitosis plus cytokinesis) only about 1 hour. The cycle has two main divisions: interphase, consisting of G1, S and G2, and M phase, consisting of karyokinesis followed by cytokinesis.",
-    "**Interphase** is the metabolically most active period, although no visible chromosome condensation occurs. During **G1 (first gap)** the cell grows, synthesises proteins and RNA, and duplicates its organelles; during **S (synthesis) phase** DNA replication doubles the DNA content from 2C to 4C while the chromosome number stays 2n; during **G2 (second gap)** the cell checks replicated DNA, forms tubulin for the spindle and stores energy. Cells that do not divide further leave G1 and enter a quiescent **G0 phase**, as in mature neurons and muscle fibres.",
-    "The cell cycle is controlled by cyclins and cyclin-dependent kinases (CDKs), and checkpoints at G1/S, G2/M and the spindle-assembly checkpoint prevent entry into the next phase until the previous step is complete. Failure of these controls, for example loss of p53 function, leads to uncontrolled division and cancer.",
-    "**Cell division** is of three types: **amitosis** (direct division), **mitosis** (indirect division producing two genetically identical diploid cells) and **meiosis** (reduction division producing four haploid cells). Amitosis is the simplest and most primitive form: the nucleus constricts and divides directly into two without spindle formation or chromosome condensation, followed by cytoplasmic cleavage. It occurs in prokaryotes (binary fission), some protozoans such as *Amoeba* and *Paramecium*, yeast, and in mammalian cells such as the cells of the amniotic membrane and the surface of the liver.",
-    "**Mitosis** is an equational division in which one diploid parent cell produces two diploid daughter cells with the same chromosome number and genetic content. It is divided into four stages: **prophase**, **metaphase**, **anaphase** and **telophase**, followed by **cytokinesis**. Prophase involves chromatin condensation into chromosomes, disappearance of the nucleolus and nuclear envelope, and formation of the mitotic spindle from centrioles (in animal cells) or from the cytoplasm (in plant cells).",
-    "In **metaphase** chromosomes align at the equatorial plate with their centromeres attached to spindle fibres; this is the best stage for studying chromosome morphology and karyotyping. In **anaphase** the centromeres split and sister chromatids separate into daughter chromosomes that move to opposite poles, so the chromosome number temporarily doubles. In **telophase** chromosomes decondense, the nuclear envelope and nucleoli reappear and the spindle disappears. **Cytokinesis** occurs by a cleavage furrow in animal cells and by a cell plate in plant cells.",
-    "**Meiosis** is a reduction division occurring in germ cells in which one diploid cell undergoes two successive divisions, meiosis I and meiosis II, producing four haploid cells. **Meiosis I** is the reductional division: prophase I has five sub-stages, leptotene, zygotene, pachytene, diplotene and diakinesis, during which homologous chromosomes pair (synapsis) and exchange segments by **crossing over** at chiasmata. In anaphase I homologous chromosomes separate while sister chromatids remain attached. **Meiosis II** resembles mitosis but starts with haploid cells, and sister chromatids separate in anaphase II.",
-    "The **significance** of mitosis is that it maintains the chromosome number constant in somatic cells, produces genetically identical cells for growth and repair, and is the basis of vegetative reproduction in plants. The **significance** of meiosis is that it halves the chromosome number so that fertilisation restores the diploid condition, produces genetic variation through crossing over and independent assortment, and creates new gene combinations that drive evolution.",
-    "The **significance** of the cell cycle lies in coordinating growth with division so that DNA is duplicated exactly once before each division, ensuring genomic stability. Disturbance of the cycle leads to either cell death (apoptosis) or uncontrolled proliferation (cancer), which is why chemotherapeutic drugs target specific phases such as the S phase or the mitotic spindle."
+    "The cell cycle is an ordered series of events by which a cell grows, duplicates its DNA, and divides into two genetically identical daughter cells.",
+    "In a typical human somatic cell the entire cycle lasts ~24 hours, with interphase occupying ~23 hours and the M phase (karyokinesis + cytokinesis) lasting only ~1 hour.",
+    "Interphase is divided into three sub‑phases: G1 (gap 1) for cell growth and metabolic preparation, S (synthesis) for DNA replication, and G2 (gap 2) for further growth and verification of DNA integrity.",
+    "The M phase comprises karyokinesis (nuclear division) followed by cytokinesis (cytoplasmic division) and can be subdivided into prophase, metaphase, anaphase, telophase, and the final cleavage furrow formation.",
+    "Amitosis is a direct, spindle‑independent nuclear division that occurs in some prokaryotes and lower eukaryotes, characterized by simple elongation and constriction of the cell body.",
+    "Mitosis is a highly regulated, spindle‑mediated process that ensures precise segregation of duplicated chromosomes into two daughter nuclei, maintaining the diploid chromosome number.",
+    "Meiosis consists of two consecutive divisions (Meiosis I and Meiosis II) that reduce the chromosome number from diploid (2n) to haploid (n) and generate genetically distinct gametes, which is essential for sexual reproduction and genetic diversity."
   ],
   "confusion": [
-    "**Confusion:** Students say DNA and chromosome number both double in S phase. **Fix:** Only DNA content doubles (2C to 4C); chromosome number stays 2n because sister chromatids remain attached at the centromere.",
-    "**Confusion:** Meiosis is called a single division. **Fix:** Meiosis consists of two successive divisions, meiosis I (reductional) and meiosis II (equational), producing four haploid cells.",
-    "**Confusion:** Amitosis and binary fission are unrelated. **Fix:** Binary fission in prokaryotes is a form of amitosis, as the nucleus/DNA divides directly without a spindle.",
-    "**Confusion:** Crossing over occurs in metaphase I. **Fix:** Crossing over occurs during pachytene of prophase I, and chiasmata become visible at diplotene."
+    "Mistake: Assuming amitosis involves spindle formation; Fix: Amitosis proceeds without a spindle, using only cell‑wall or membrane constriction.",
+    "Mistake: Confusing the chromosome number after meiosis I (n) with that after meiosis II (n); Fix: After Meiosis I the chromosome number is halved but each chromosome still consists of two sister chromatids.",
+    "Mistake: Treating the M phase as a single event without recognizing sub‑phases; Fix: M phase includes prophase, metaphase, anaphase, telophase, and cytokinesis, each with distinct cytological events.",
+    "Mistake: Forgetting that cytokinesis divides the cytoplasm, not the nucleus; Fix: Karyokinesis (nuclear division) must precede cytokinesis to form two separate daughter cells."
   ],
   "practice": [
     "A cell has 2n = 8. How many chromosomes and chromatids does it have in G₂, and in each daughter cell after meiosis II?",
@@ -595,10 +593,9 @@
     "Crossing over occurs at pachytene; visible chiasmata from diplotene."
   ],
   "examples": [
-    "**Example 1 — DNA content during the cycle:** A diploid cell with 2n = 46 and 2C DNA enters S phase. After replication the DNA content becomes 4C but the chromosome number is still 46. After mitosis each daughter cell has 46 chromosomes and 2C DNA, showing that mitosis is equational.",
-    "**Example 2 — Cell number after mitosis:** If a root-tip cell divides by mitosis 5 times, the number of cells produced is 2^5 = 32. All 32 cells are genetically identical and diploid, which is why mitosis supports growth and repair.",
-    "**Example 3 — Chromosome number after meiosis:** A human primary spermatocyte (2n = 46) undergoes meiosis I and meiosis II to form four spermatids, each with n = 23 chromosomes. Fertilisation of an egg (n = 23) by a sperm (n = 23) restores 2n = 46 in the zygote, illustrating the significance of meiosis.",
-    "**Example 4 — Identifying the stage:** In a cell, homologous chromosomes are paired and chiasmata are visible; this is the diplotene stage of prophase I. If instead sister chromatids are being pulled apart to opposite poles, the cell is in anaphase of mitosis or anaphase II of meiosis."
+    "If a human cell has a 24‑hour cell cycle with G1 = 10 h, G2 = 4 h, and M = 1 h, calculate the duration of S phase. $t_{S}=24-(10+4+1)=9\\text{ h}$.",
+    "A diploid cell (2n = 46) undergoes mitosis. Determine the chromosome number in each daughter cell. Answer: each daughter cell receives 46 chromosomes (2n).",
+    "For a human cell (2n = 46) undergoing meiosis, state the chromosome number after Meiosis I and after Meiosis II. Answer: after Meiosis I = 23 chromosomes (each with two chromatids); after Meiosis II = 23 chromosomes (each with one chromatid)."
   ],
   "practiceQuestions": [
     "**Short answer (2m): Define cell cycle.** — The sequence of events by which a cell grows, replicates its DNA and divides into two daughter cells; it comprises interphase (G₁, S, G₂) and the M phase with cytokinesis.",
@@ -612,19 +609,18 @@
     "**Application (2m): Why do antibiotics/chemotherapy drugs that block spindle formation stop tumour growth?** — Drugs like colchicine and vinblastine prevent microtubule assembly, so the mitotic spindle cannot form; cells arrest in metaphase and cannot complete division. Rapidly dividing tumour cells are hit hardest."
   ],
   "formulas": [
-    "$\\text{Interphase} = G_1 + S + G_2$; $\\text{Cell cycle} = \\text{Interphase} + M\\text{ phase}$",
-    "$\\text{DNA content: } 2C \\xrightarrow{S\\text{ phase}} 4C \\xrightarrow{\\text{mitosis}} 2C$",
-    "$\\text{Mitosis: } 2n \\rightarrow 2n + 2n$; $\\text{Meiosis: } 2n \\rightarrow n + n + n + n$",
-    "$\\text{Number of cells after } n \\text{ mitotic divisions} = 2^{n}$",
-    "$\\text{Number of chiasmata per bivalent} \\geq 1$; number of chromatids in a bivalent = 4"
+    "$T_{\\text{total}} = t_{G1} + t_{S} + t_{G2} + t_{M}$",
+    "$M_{\\text{index}} = \\frac{t_{M}}{T_{\\text{total}}}\\times 100\\%",
+    "Chromosome number after mitosis: $2n \\rightarrow 2n$",
+    "Chromosome number after meiosis I: $2n \\rightarrow n$ (each chromosome still has two chromatids)",
+    "Chromosome number after meiosis II: $n \\rightarrow n$ (each chromosome now has a single chromatid)"
   ],
   "keyPoints": [
-    "Cell cycle = interphase (G1, S, G2) + M phase; interphase occupies about 95% of the cycle.",
-    "DNA doubles in S phase (2C to 4C) while chromosome number remains constant (2n).",
-    "Amitosis is direct division without spindle; mitosis is equational (2n to 2n); meiosis is reductional (2n to n).",
-    "Mitosis has four stages: prophase, metaphase, anaphase, telophase; meiosis has two divisions, meiosis I and meiosis II.",
-    "Crossing over occurs at the pachytene stage of prophase I and produces genetic variation.",
-    "Mitosis maintains chromosome number and repairs tissues; meiosis halves chromosome number and generates variation."
+    "Cell cycle proceeds through interphase (G1‑S‑G2) and M phase (karyokinesis + cytokinesis).",
+    "Interphase occupies the majority of the cycle and includes DNA synthesis (S) and cell growth (G1, G2).",
+    "Mitosis ensures equal distribution of chromosomes, while meiosis halves the chromosome number and creates genetic variation.",
+    "Amitosis is a simple, spindle‑free division found in certain prokaryotes and lower eukaryotes.",
+    "The mitotic index (M phase ÷ total cycle) quantifies the proportion of time spent in division."
   ],
   "summary": "The cell cycle runs through interphase — G₁ growth, S DNA replication, G₂ preparation — into the M phase. Amitosis is a rare, imprecise direct splitting. Mitosis (prophase → metaphase → anaphase → telophase, then cytokinesis by cell plate in plants or cleavage furrow in animals) produces two genetically identical diploid cells for growth, repair and asexual reproduction. Meiosis — one replication followed by two divisions — produces four genetically unique haploid cells: prophase I (leptotene, zygotene synapsis, pachytene crossing over, diplotene, diakinesis), metaphase I with bivalents in two rows, anaphase I separating whole homologs, then the equational meiosis II. Meiosis keeps chromosome numbers constant across generations and generates the variation on which evolution acts; its failure (nondisjunction) and mitosis's failure (checkpoint loss → cancer) show why precise division matters.",
   "specialNotes": [
@@ -643,67 +639,23 @@
     "\"Centromere splits in A-II, not A-I\" — the single most-dropped mark in meiosis answers."
   ],
   "examNotes": [
-    "Always state that interphase is the longest phase and that DNA replication occurs only in S phase.",
-    "Distinguish clearly between chromosome number (2n) and DNA content (2C/4C); many questions test this difference.",
-    "For meiosis, remember the five sub-stages of prophase I in order: leptotene, zygotene, pachytene, diplotene, diakinesis.",
-    "Mention that anaphase I separates homologous chromosomes while anaphase II separates sister chromatids.",
-    "Give at least three significances each of mitosis and meiosis, with one example (growth/repair vs gamete formation/variation)."
+    "Remember that interphase is metabolically active; it is not a resting period.",
+    "During anaphase of mitosis sister chromatids separate, whereas in anaphase I of meiosis homologous chromosomes separate.",
+    "Cytokinesis follows telophase in mitosis and occurs after telophase II in meiosis.",
+    "The mitotic index is a useful indicator of proliferative activity; a high index indicates rapid division.",
+    "In amitosis, nuclear envelope breakdown and spindle formation are absent, distinguishing it from mitosis."
   ],
   "mcs": [
     {
-      "question": "DNA replication in a eukaryotic cell occurs during which phase of the cell cycle?",
+      "question": "Which statement correctly describes amitosis?",
       "options": [
-        "G1 phase",
-        "S phase",
-        "G2 phase",
-        "M phase"
-      ],
-      "answer": "B",
-      "explanation": "DNA synthesis takes place only in the S (synthesis) phase of interphase, doubling the DNA content from 2C to 4C."
-    },
-    {
-      "question": "Which type of cell division produces four haploid daughter cells?",
-      "options": [
-        "Amitosis",
-        "Mitosis",
-        "Meiosis",
-        "Binary fission"
+        "It involves formation of a spindle apparatus and separation of sister chromatids.",
+        "It results in the formation of four haploid gametes.",
+        "It is a spindle‑independent nuclear division occurring in some prokaryotes and lower eukaryotes.",
+        "It is synonymous with binary fission in bacteria."
       ],
       "answer": "C",
-      "explanation": "Meiosis involves two successive divisions and reduces the chromosome number by half, producing four haploid cells."
-    },
-    {
-      "question": "Crossing over between homologous chromosomes occurs during which stage?",
-      "options": [
-        "Leptotene",
-        "Zygotene",
-        "Pachytene",
-        "Diakinesis"
-      ],
-      "answer": "C",
-      "explanation": "Crossing over occurs at the pachytene stage of prophase I, when non-sister chromatids of homologous chromosomes exchange segments."
-    },
-    {
-      "question": "In which stage of mitosis do sister chromatids separate and move to opposite poles?",
-      "options": [
-        "Prophase",
-        "Metaphase",
-        "Anaphase",
-        "Telophase"
-      ],
-      "answer": "C",
-      "explanation": "During anaphase the centromeres split and sister chromatids become daughter chromosomes that migrate to opposite poles."
-    },
-    {
-      "question": "Amitosis differs from mitosis mainly because in amitosis:",
-      "options": [
-        "Spindle fibres are formed",
-        "Chromosomes condense and align at the equator",
-        "The nucleus divides directly without spindle formation",
-        "Two successive divisions occur"
-      ],
-      "answer": "C",
-      "explanation": "Amitosis is direct division in which the nucleus constricts and divides without spindle formation or chromosome condensation."
+      "explanation": "Amitosis is a direct nuclear division that does not require a mitotic spindle, unlike mitosis, and is observed in certain prokaryotic and lower eukaryotic cells; the other options describe features of mitosis, meiosis, or bacterial binary fission."
     }
   ],
   "importantConcepts": [

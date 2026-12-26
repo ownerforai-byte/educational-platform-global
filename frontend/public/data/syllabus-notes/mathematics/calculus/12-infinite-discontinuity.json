@@ -1,0 +1,695 @@
+{
+  "title": "Types of Discontinuity: Infinite",
+  "unitSlug": "calculus",
+  "topicSlug": "infinite-discontinuity",
+  "topicTitle": "Infinite Discontinuity",
+  "relevance": 100,
+  "simulation": "limits-and-continuity-infinite",
+  "notes": [
+    "## 1. Topic Introduction — The Vertical Wall\n\nAn **infinite discontinuity** occurs when f blows up at a: at least one one-sided limit is ±∞. The graph sprouts a **vertical asymptote** x = a — the line the curve approaches but never touches.",
+    "## 2. Fundamental Concepts\n\n### 2.1 Definition and detection\n\n- **Infinite discontinuity at a** ⟺ lim_{x→a⁻} f(x) or lim_{x→a⁺} f(x) is **+∞ or −∞**.\n- **Detection:** c/0 forms (numerator → c ≠ 0, denominator → 0); also log x at 0⁺, and unbounded growth like e^{1/x} compositions.\n\n### 2.2 The two species of blow-up\n\n- **Split asymptote:** sides infinite with **opposite** signs — 1/x at 0 (−∞ left, +∞ right); caused by **odd-multiplicity** zeros of the denominator.\n- **Unified blow-up:** both sides the same infinity — 1/x² at 0 (+∞ both); **even multiplicity** zeros.\n- Either way the two-sided limit **does not exist** — infinity is not a value.\n\n### 2.3 The vertical asymptote\n\n- **x = a is a vertical asymptote** ⟺ |f(x)| → ∞ as x → a from at least one side. The curve hugs the line without meeting it (or crosses it far away — asymptotes describe local behaviour).\n- Denominator zeros of rational functions (after cancelling common factors) are the standard asymptote factories.\n\n### 2.4 Non-removability\n\n- No redefinition helps: the neighbourhood values are unbounded, so no finite f(a) reconciles them. Infinite discontinuities are **non-removable** by nature.",
+    "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Example |\n|---|---|---|\n| **Infinite discontinuity** | A one-sided limit is ±∞ | 1/x at 0 |\n| **Vertical asymptote** | \\|f\\| → ∞ at x = a | x = 0 for 1/x |\n| **Split vs unified** | Opposite vs same infinities | 1/x vs 1/x² |\n| **Multiplicity rule** | Odd zero splits, even unifies | (x−a)³ vs (x−a)² |",
+    "## 4. Detailed Explanation\n\n### 4.1 Multiplicity is the sign story\n\n- Near a, (x − a)ᵐ changes sign across a iff m is odd. Dividing c by it: odd m ⟹ the sides split (±∞); even m ⟹ they unify (+∞ after squaring). The multiplicity of the denominator zero is the entire classification.\n\n### 4.2 Cancel first, then triage\n\n- Cancel common factors (removable holes at those zeros), then the surviving denominator zeros give asymptotes. The (x+2)/(x²−4) pattern: hole at −2, wall at 2.\n\n### 4.3 Logs and composites\n\n- ln x → −∞ as x → 0⁺: a one-sided wall at the domain edge. Compositions inherit blow-ups: e^{1/x} → ∞ from the right, → 1·... → e^{−∞} = 0 from the left — walls can wear disguises.",
+    "## 5. Comparison Tables\n\n**Blow-up atlas**\n\n| Form | Left | Right | Asymptote |\n|---|---|---|---|\n| 1/(x−a) | −∞ | +∞ | split |\n| 1/(x−a)² | +∞ | +∞ | unified |\n| ln x (a=0) | — | −∞ | one-sided |\n| 1/sin x at 0 | +∞ | +∞... (csc near 0) | unified |",
+    "## 6. Common Confusions\n\n**∞ is not a limit value:** \"limit = ∞\" is shorthand for unbounded behaviour; the two-sided limit still DNE.",
+    "**Every denominator zero is an asymptote:** only after cancelling common factors — shared zeros are holes first.",
+    "**Asymptotes can be crossed:** the curve may cross x = a far from a; the asymptote constrains behaviour *near* a.",
+    "## 7. Exam Application\n\n**NEB-style (3m): Find the vertical asymptotes of f(x) = (x + 1)/(x² − 3x + 2) and classify each.** — Factor: x² − 3x + 2 = (x − 1)(x − 2); numerator −1 at both ⟹ no cancellation. **At x = 1:** denominator (x−1)(x−2) ≈ (small)(−1) — sign flips across 1 (odd multiplicity) ⟹ **split asymptote**: −∞/∞ sides. **At x = 2:** (x−2) odd power ⟹ **split asymptote**. Both are infinite discontinuities; f → ±∞ near each.",
+    "**NEB-style (2m): Show that lim_{x→0⁺} ln x = −∞ and interpret graphically.** — For x → 0⁺, ln x = −|ln x| → **−∞**: the log dives without bound at its domain's left edge. **Graph:** x = 0 (the y-axis) is a **one-sided vertical asymptote** — the curve hugs it downward; no left side exists (domain x > 0), so the wall is visible only from the right.",
+    "**NEB-style (2m): Discuss lim_{x→0} e^{1/x}.** — **Right side:** x → 0⁺ ⟹ 1/x → +∞ ⟹ e^{1/x} → **+∞**. **Left side:** 1/x → −∞ ⟹ e^{1/x} → **e^{−∞} = 0**. **Verdict:** RHL = +∞ (infinite), LHL = 0 — the right side blows up ⟹ **infinite discontinuity at 0** (non-removable), with a disguised wall: the exponential turns the split of 1/x into a one-sided blow-up against a finite left approach.",
+    "## 8. Deep Conceptual — Walls Are Real Features, Not Failures of Nerve\n\n- An infinite discontinuity encodes **unboundedness**, which is genuine mathematical information: near a wall the function takes arbitrarily large values. Writing \"the limit is ∞\" is a *description* of that behaviour; writing \"the limit does not exist\" is the *strict verdict* — ∞ is not a real number, so the limit still fails to exist. Both statements belong in a full answer.\n- **The two wall geometries:** an **odd-power** zero in the denominator (x − a)¹, (x − a)³ sends the sides to opposite infinities (splitting wall); an **even-power** zero (x − a)² sends both sides to the same infinity (unifying wall). The parity of the denominator's root is the entire classification, readable before any computation.\n- **Vertical asymptotes in context:** 1/x at 0, tan x at π/2 + kπ, ln x at 0⁺ — walls are where the model's quantity divides by something vanishing, and the side-by-side sign reading is the physicist's \"which way does it blow up?\"",
+    "## 9. Deep Conceptual — Infinite Limits Compose With the Algebra of Signs\n\n- The limit laws partially extend to infinities: ∞ + c = ∞, ∞·c > 0 = ∞, ∞/c = ∞ — but **∞ − ∞, 0·∞, ∞/∞ stay indeterminate**: two infinities can compete, and their race's outcome needs the rates, not the signs.\n- **Degree comparison is the race referee:** for rational functions at infinity, higher numerator degree wins (∞), higher denominator degree loses (0), ties resolve by leading coefficients. At a finite wall, the numerator's *nonzero* value at a against the denominator's zero decides the blow-up.\n- **Why c/0 is not ∞/∞:** c/0 has one contestant vanishing and one standing still — no race, just a verdict read sign-by-side. Confusing the two is what makes students try L'Hôpital on c/0, where it does not apply.",
+    "## 10. Deep Conceptual — Infinite Discontinuity vs Removable: The Value of the Numerator\n\n- At a denominator zero x = a, the numerator's behaviour decides everything: **numerator(a) ≠ 0 ⟹ wall (infinite, non-removable)**; **numerator(a) = 0 ⟹ 0/0, a shared root ⟹ removable after cancellation**. One evaluation of the numerator sorts the cases.\n- **This is why factoring is the master move:** full factorisation displays which roots cancel (removable holes) and which survive in the denominator (walls). The discontinuity classification and the limit computation are the same act of factoring read two ways.\n- **Walls and integration:** an infinite discontinuity inside an interval makes the ordinary definite integral undefined — the area reading needs improper-integral machinery. Walls are where even the definite integral's default licence expires.",
+    "## Limits and continuity",
+    "lim(x→a) f(x) = L means f gets arbitrarily close to L as x approaches a, regardless of f(a). Limits evaluate by substitution, factoring, or standard forms like lim(sin x)/x = 1 and lim(1 + 1/n)ⁿ = e. A function is continuous at a when the limit equals f(a) - no jumps, holes or vertical asymptotes. L'Hôpital's rule resolves 0/0 and ∞/∞ indeterminate forms using derivatives.",
+    "### Diagram: Infinite discontinuity - figure 1\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Infinite discontinuity - figure 1 graph sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">x</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">f(x)</text>\n  <polyline points=\"80,220 160,160 240,90 320,70 400,110 480,200\" fill=\"none\" stroke=\"#6b46c1\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">function shape</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Infinite discontinuity - figure 1</text>\n</svg>\n```",
+    "### Diagram: Infinite discontinuity - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Infinite discontinuity - figure 2 reasoning steps\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">formula</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">substitute</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">simplify</text>\n  <rect x=\"250\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">answer</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <polyline points=\"210,190 230,190 230,190 244,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,190 236,185 236,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Infinite discontinuity - figure 2</text>\n</svg>\n```",
+    "### Diagram: Infinite discontinuity - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Infinite discontinuity - figure 3 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">idea</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">rule</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">example</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">definition</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state it</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">a² − b²</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">apply it</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">(a − b)(a + b)</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">check</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">substitute</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">x = 1</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Infinite discontinuity - figure 3</text>\n</svg>\n```",
+    "### Diagram: Infinite discontinuity - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Infinite discontinuity - figure 4 parts sketch\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 190.0,240.0 Z\" fill=\"#6b46c1\" opacity=\"0.85\"/>\n  <text x=\"250.0\" y=\"150.0\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">50%</text>\n  <path d=\"M190,150 L190.0,240.0 A90,90 0 0 1 104.4,122.2 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"141.5\" y=\"185.3\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,122.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"154.7\" y=\"101.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#6b46c1\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 1</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 2</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 3</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Infinite discontinuity - figure 4</text>\n</svg>\n```",
+    "### Diagram: Infinite discontinuity - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Infinite discontinuity - figure 5 method order\">\n<line x1=\"40\" y1=\"150\" x2=\"560\" y2=\"150\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"566,150 554,145 554,155\" fill=\"#4a5568\"/>\n  <circle cx=\"60\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"60\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">read</text>\n  <text x=\"60\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">question</text>\n  <circle cx=\"180\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"180\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">plan</text>\n  <text x=\"180\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">method</text>\n  <circle cx=\"300\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"300\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">solve</text>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">steps</text>\n  <circle cx=\"420\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"420\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">check</text>\n  <text x=\"420\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">verify</text>\n  <circle cx=\"540\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"540\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state</text>\n  <text x=\"540\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">answer</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Infinite discontinuity - figure 5</text>\n</svg>\n```"
+  ],
+  "confusion": [
+    "❌ 1/x is discontinuous everywhere. ✅ It is continuous on ℝ − {0}; only x = 0 is an infinite discontinuity.",
+    "❌ A vertical asymptote means the limit exists. ✅ The one-sided limits diverge — no finite limit exists there."
+  ],
+  "practice": [
+    "Find and classify the vertical asymptotes of (x + 1)/(x² − 3x + 2).",
+    "Show lim_{x→0⁺} ln x = −∞ and interpret.",
+    "Discuss lim_{x→0} e^{1/x} from both sides."
+  ],
+  "universalFacts": [
+    "Resonance is an infinite discontinuity: driving frequency hitting a natural frequency sends amplitude to infinity - the wall is physical."
+  ],
+  "animation3D": "limits-and-continuity-infinite",
+  "motionGraphics": "limits-and-continuity-infinite",
+  "examples": [
+    "***The disguised wall*** - e^(1/x) inherits 1/x's split and converts it: +inf from the right, a quiet 0 from the left - blow-ups wear costumes."
+  ],
+  "practiceQuestions": [
+    "**NEB-style (3m): Find the vertical asymptotes of f(x) = (x + 1)/(x² − 3x + 2) and classify the behaviour at each.** — **Factor:** x² − 3x + 2 = (x − 1)(x − 2). **Cancellation check:** the numerator x + 1 vanishes at neither 1 nor 2 (x + 1 = 0 ⟹ x = −1, not a denominator zero) — no common factors, so both zeros survive as asymptote candidates. **At x = 1:** near 1, (x − 2) ≈ −1 (negative), so the denominator ≈ −(x − 1): an **odd power** of (x − 1) ⟹ the sign flips across 1 ⟹ **split asymptote**: lim_{x→1⁻} f = +∞ (small negative denominator over +2 numerator... numerator ≈ 2 > 0, denominator → 0⁻ ⟹ −∞; from the right +∞) — the sides are −∞ and +∞. **At x = 2:** numerator ≈ 3 > 0, denominator ≈ 3(x − 2) — again odd ⟹ **split asymptote** (−∞ left, +∞ right). **Verdict:** vertical asymptotes **x = 1 and x = 2**, both with split (odd-multiplicity) behaviour; both discontinuities infinite and non-removable.",
+    "**NEB-style (2m): Show that lim_{x→0⁺} ln x = −∞ and interpret the graph.** — **Computation:** for 0 < x < 1, ln x is negative, and as x shrinks, |ln x| grows without bound (e.g. ln 0.001 ≈ −6.9, ln 10⁻⁶ ≈ −13.8): hence **lim_{x→0⁺} ln x = −∞**. **Graphical interpretation:** the **y-axis (x = 0) is a one-sided vertical asymptote** — the curve plunges downward hugging the axis, never touching it. **Why one-sided:** ln x is defined only for x > 0; the left approach does not exist (a domain absence, not a disagreement), so the wall is visible only from the right — the log's wall stands at the edge of its world.",
+    "**NEB-style (2m): Discuss lim_{x→0} e^{1/x} using one-sided analysis.** — **Right side:** x → 0⁺ ⟹ 1/x → **+∞** ⟹ e^{1/x} → e^{+∞} = **+∞** — unbounded growth. **Left side:** x → 0⁻ ⟹ 1/x → **−∞** ⟹ e^{1/x} → **e^{−∞} = 0** — a quiet, finite approach. **Verdict:** the right-hand limit is infinite ⟹ f has an **infinite discontinuity at x = 0** (non-removable), and the two-sided limit does not exist — but note the disguise: 1/x alone splits into −∞/+∞, while its exponential **converts** the left side's −∞ into the finite 0 (e^{−∞} = 0) and amplifies the right side's +∞. The wall survives on one side only — composition can transmute but not always erase a blow-up.",
+    "**NEB-style (6m): For f(x) = (x + 1)/(x² − 3x + 2), find all vertical asymptotes and describe the one-sided behaviour at each.** — **Factor the denominator:** x² − 3x + 2 = (x − 1)(x − 2) ⟹ walls at x = 1 and x = 2 (check the numerator there: 1 + 1 = 2 ≠ 0 and 2 + 1 = 3 ≠ 0 ⟹ no cancellation, both walls are genuine/infinite). **At x = 1:** denominator ≈ (x−1)(1−2) = −(x−1); numerator → 2. For x → 1⁺: (x−1) > 0 small ⟹ denominator small negative ⟹ quotient → **−∞**; for x → 1⁻: denominator small positive ⟹ → **+∞**. Splitting wall (odd power). **At x = 2:** denominator ≈ (x−2)(2−1) = (x−2); numerator → 3. For x → 2⁺: small positive denominator ⟹ → **+∞**; for x → 2⁻: small negative ⟹ → **−∞**. Splitting wall. **Deep point:** the sign chart near each wall needs only three ingredients — the numerator's nonzero sign, the denominator's factored form, and the side — and the odd/even parity of each root's power predicts splitting vs unifying before any values are computed.",
+    "**NEB-style (5m): For f(x) = (x² − 4)/(x² − 4x + 4), classify the discontinuity at x = 2 completely.** — **Factor:** numerator (x−2)(x+2); denominator (x−2)² ⟹ f(x) = (x+2)/(x−2) for x ≠ 2. **One factor cancelled, one survived:** the cancelled (x−2) would have been removable, but the surviving (x−2) in the denominator dominates. **Behaviour at 2:** numerator → 4 ≠ 0; denominator → 0⁺ from both sides (a square) ⟹ f → **+∞ from both sides** — a **unifying wall** (even power), lim = +∞ (description), limit does not exist (verdict). **Classification: infinite (non-removable) discontinuity** at x = 2. **Deep point:** when a root appears in both numerator and denominator, compare powers: numerator's power 1 vs denominator's power 2 ⟹ one power cancels, one remains ⟹ the break is infinite, not removable — removability requires the denominator's root to be *fully* cancelled.",
+    "**NEB-style (6m): Evaluate the one-sided limits of f(x) = 1/(x − 2)² + 3 at x = 2 and sketch-reason the graph's behaviour there.** — **Both sides:** (x − 2)² > 0 for every x ≠ 2, regardless of side ⟹ 1/(x−2)² → **+∞** from both the left and the right. **Shift:** adding 3 does not change the blow-up — f → **+∞ from both sides**; the limit does not exist (no finite value), but the wall is **unifying** (even power) rather than splitting. **Graph reading:** both branches of the curve rise along the vertical line x = 2, hugging it upward; the +3 lifts the branches' tails so the curve tends to the horizontal level y = 3 far from the wall. **Deep point:** the even power makes the two sides *agree* at infinity — a rare case where the existence theorem's agreement condition is satisfied at an infinite level; convention records this as lim = +∞ while the strict finite-limit verdict remains \"does not exist.\"",
+    "**NEB-style (5m): A student applies L'Hôpital's rule to lim_{x→0⁺} 1/x and obtains lim (0)/(−1/x²) = 0. Diagnose the error completely.** — **The form check fails:** at x → 0⁺, the numerator 1 is a **nonzero constant**, the denominator x → 0 — the form is **c/0⁺ → +∞**, not 0/0 and not ∞/∞. **L'Hôpital's hypotheses:** the rule applies only to 0/0 or ∞/∞; applying it to c/0 is outside its licence, so the \"answer\" 0 is meaningless. **Correct evaluation:** numerator positive constant, denominator small positive ⟹ quotient large positive ⟹ **lim_{x→0⁺} 1/x = +∞** (blow-up; the limit does not exist as a finite value). **Deep point:** the form check is not paperwork — it is the *hypothesis test* that gates the rule; every L'Hôpital solution must open by naming the indeterminate form, and c/0 is precisely the common case where a student's shortcut manufactures a wrong finite answer from a genuine wall."
+  ],
+  "formulas": [
+    "infinite at a ⟺ lim_{x→a⁻} or lim_{x→a⁺} = ±∞",
+    "1/(x−a)ᵐ: m odd ⟹ split; m even ⟹ unified +∞",
+    "ln x → −∞ as x → 0⁺; e^{1/x}: +∞ right, 0 left"
+  ],
+  "keyPoints": [
+    "Infinite discontinuity at a: at least one one-sided limit is +inf or -inf; two-sided limit DNE; non-removable. Vertical asymptote x = a: |f| -> inf near a from at least one side. Multiplicity rule: odd-power denominator zeros split the sides (+inf/-inf, like 1/x); even-power zeros unify (both +inf, like 1/x^2). Cancel common factors first - shared zeros are holes, survivors are walls. One-sided walls: ln x -> -inf as x -> 0+. Disguised walls: e^(1/x) -> +inf right, -> 0 left. Rational asymptote factories: surviving denominator zeros."
+  ],
+  "summary": "An **infinite discontinuity** is the wall: at least one one-sided limit is **±∞**, the two-sided limit does not exist, and no redefinition can help — the neighbourhood itself is unbounded. The visible signature is the **vertical asymptote** x = a, and the **multiplicity rule** tells the two species apart: **odd-power** denominator zeros **split** the sides (1/x: −∞ left, +∞ right), **even-power** zeros **unify** them (1/x²: +∞ both). Protocol: factor, **cancel common factors first** (shared zeros are removable holes), then triage the survivors — (x+1)/(x²−3x+2) has split walls at x = 1 and x = 2. Walls also appear at **domain edges** (ln x → −∞ at 0⁺, one-sided) and in **disguise** (e^{1/x}: +∞ right, 0 left — composition transmutes the split). Infinity is behaviour, not a value; the wall is approached, never touched.",
+  "specialNotes": [
+    "Factor the denominator to find ALL poles before classifying — cancelled factors become removable holes instead.",
+    "Vertical asymptote ≠ hole: asymptote = no finite limit; hole = finite limit missing a value."
+  ],
+  "importantStatements": [
+    "\"An infinite discontinuity has a one-sided limit of +-inf; x = a is a vertical asymptote; odd multiplicity splits, even unifies.\""
+  ],
+  "importantNotes": [
+    "No verified PYQ on this row exists in the bank; all items here are NEB-style practice."
+  ],
+  "examShortTricks": [
+    "Factor, cancel, then triage survivors. Odd zero: split; even zero: unified. Check one-sided signs before writing the asymptote's story."
+  ],
+  "examNotes": [
+    "For asymptote questions, show the factorisation and the cancellation step - the triage logic (hole vs wall) is the analysis being tested."
+  ],
+  "mcs": [
+    {
+      "question": "An infinite discontinuity shows:",
+      "options": [
+        "A hole",
+        "A step",
+        "A vertical asymptote",
+        "A corner"
+      ],
+      "answer": "C",
+      "explanation": "Unbounded approach."
+    },
+    {
+      "question": "1/(x−a)² near a:",
+      "options": [
+        "LHL −∞, RHL +∞",
+        "Both +∞",
+        "Both −∞",
+        "Finite"
+      ],
+      "answer": "B",
+      "explanation": "Squared denominator stays positive."
+    },
+    {
+      "question": "Rational functions are discontinuous exactly at:",
+      "options": [
+        "All integers",
+        "Zeros of the denominator",
+        "Zeros of the numerator",
+        "Nowhere"
+      ],
+      "answer": "B",
+      "explanation": "Poles where Q(x) = 0."
+    }
+  ],
+  "importantConcepts": [
+    "The multiplicity of a denominator zero is the whole sign story: odd splits the wall, even unifies it - and cancellation routes shared zeros to holes first."
+  ],
+  "importantTasks": [
+    "Find and classify the discontinuities of two rational functions.",
+    "Sketch one odd and one even pole side by side."
+  ],
+  "duplicateType": 1,
+  "enrichedContent": {
+    "notes": [
+      "## 1. Topic Introduction — The Vertical Wall\n\nAn **infinite discontinuity** occurs when f blows up at a: at least one one-sided limit is ±∞. The graph sprouts a **vertical asymptote** x = a — the line the curve approaches but never touches.",
+      "## 2. Fundamental Concepts\n\n### 2.1 Definition and detection\n\n- **Infinite discontinuity at a** ⟺ lim_{x→a⁻} f(x) or lim_{x→a⁺} f(x) is **+∞ or −∞**.\n- **Detection:** c/0 forms (numerator → c ≠ 0, denominator → 0); also log x at 0⁺, and unbounded growth like e^{1/x} compositions.\n\n### 2.2 The two species of blow-up\n\n- **Split asymptote:** sides infinite with **opposite** signs — 1/x at 0 (−∞ left, +∞ right); caused by **odd-multiplicity** zeros of the denominator.\n- **Unified blow-up:** both sides the same infinity — 1/x² at 0 (+∞ both); **even multiplicity** zeros.\n- Either way the two-sided limit **does not exist** — infinity is not a value.\n\n### 2.3 The vertical asymptote\n\n- **x = a is a vertical asymptote** ⟺ |f(x)| → ∞ as x → a from at least one side. The curve hugs the line without meeting it (or crosses it far away — asymptotes describe local behaviour).\n- Denominator zeros of rational functions (after cancelling common factors) are the standard asymptote factories.\n\n### 2.4 Non-removability\n\n- No redefinition helps: the neighbourhood values are unbounded, so no finite f(a) reconciles them. Infinite discontinuities are **non-removable** by nature.",
+      "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Example |\n|---|---|---|\n| **Infinite discontinuity** | A one-sided limit is ±∞ | 1/x at 0 |\n| **Vertical asymptote** | \\|f\\| → ∞ at x = a | x = 0 for 1/x |\n| **Split vs unified** | Opposite vs same infinities | 1/x vs 1/x² |\n| **Multiplicity rule** | Odd zero splits, even unifies | (x−a)³ vs (x−a)² |",
+      "## 4. Detailed Explanation\n\n### 4.1 Multiplicity is the sign story\n\n- Near a, (x − a)ᵐ changes sign across a iff m is odd. Dividing c by it: odd m ⟹ the sides split (±∞); even m ⟹ they unify (+∞ after squaring). The multiplicity of the denominator zero is the entire classification.\n\n### 4.2 Cancel first, then triage\n\n- Cancel common factors (removable holes at those zeros), then the surviving denominator zeros give asymptotes. The (x+2)/(x²−4) pattern: hole at −2, wall at 2.\n\n### 4.3 Logs and composites\n\n- ln x → −∞ as x → 0⁺: a one-sided wall at the domain edge. Compositions inherit blow-ups: e^{1/x} → ∞ from the right, → 1·... → e^{−∞} = 0 from the left — walls can wear disguises.",
+      "## 5. Comparison Tables\n\n**Blow-up atlas**\n\n| Form | Left | Right | Asymptote |\n|---|---|---|---|\n| 1/(x−a) | −∞ | +∞ | split |\n| 1/(x−a)² | +∞ | +∞ | unified |\n| ln x (a=0) | — | −∞ | one-sided |\n| 1/sin x at 0 | +∞ | +∞... (csc near 0) | unified |",
+      "## 6. Common Confusions\n\n**∞ is not a limit value:** \"limit = ∞\" is shorthand for unbounded behaviour; the two-sided limit still DNE.",
+      "**Every denominator zero is an asymptote:** only after cancelling common factors — shared zeros are holes first.",
+      "**Asymptotes can be crossed:** the curve may cross x = a far from a; the asymptote constrains behaviour *near* a.",
+      "## 7. Exam Application\n\n**NEB-style (3m): Find the vertical asymptotes of f(x) = (x + 1)/(x² − 3x + 2) and classify each.** — Factor: x² − 3x + 2 = (x − 1)(x − 2); numerator −1 at both ⟹ no cancellation. **At x = 1:** denominator (x−1)(x−2) ≈ (small)(−1) — sign flips across 1 (odd multiplicity) ⟹ **split asymptote**: −∞/∞ sides. **At x = 2:** (x−2) odd power ⟹ **split asymptote**. Both are infinite discontinuities; f → ±∞ near each.",
+      "**NEB-style (2m): Show that lim_{x→0⁺} ln x = −∞ and interpret graphically.** — For x → 0⁺, ln x = −|ln x| → **−∞**: the log dives without bound at its domain's left edge. **Graph:** x = 0 (the y-axis) is a **one-sided vertical asymptote** — the curve hugs it downward; no left side exists (domain x > 0), so the wall is visible only from the right.",
+      "**NEB-style (2m): Discuss lim_{x→0} e^{1/x}.** — **Right side:** x → 0⁺ ⟹ 1/x → +∞ ⟹ e^{1/x} → **+∞**. **Left side:** 1/x → −∞ ⟹ e^{1/x} → **e^{−∞} = 0**. **Verdict:** RHL = +∞ (infinite), LHL = 0 — the right side blows up ⟹ **infinite discontinuity at 0** (non-removable), with a disguised wall: the exponential turns the split of 1/x into a one-sided blow-up against a finite left approach.",
+      "## 8. Deep Conceptual — Walls Are Real Features, Not Failures of Nerve\n\n- An infinite discontinuity encodes **unboundedness**, which is genuine mathematical information: near a wall the function takes arbitrarily large values. Writing \"the limit is ∞\" is a *description* of that behaviour; writing \"the limit does not exist\" is the *strict verdict* — ∞ is not a real number, so the limit still fails to exist. Both statements belong in a full answer.\n- **The two wall geometries:** an **odd-power** zero in the denominator (x − a)¹, (x − a)³ sends the sides to opposite infinities (splitting wall); an **even-power** zero (x − a)² sends both sides to the same infinity (unifying wall). The parity of the denominator's root is the entire classification, readable before any computation.\n- **Vertical asymptotes in context:** 1/x at 0, tan x at π/2 + kπ, ln x at 0⁺ — walls are where the model's quantity divides by something vanishing, and the side-by-side sign reading is the physicist's \"which way does it blow up?\"",
+      "## 9. Deep Conceptual — Infinite Limits Compose With the Algebra of Signs\n\n- The limit laws partially extend to infinities: ∞ + c = ∞, ∞·c > 0 = ∞, ∞/c = ∞ — but **∞ − ∞, 0·∞, ∞/∞ stay indeterminate**: two infinities can compete, and their race's outcome needs the rates, not the signs.\n- **Degree comparison is the race referee:** for rational functions at infinity, higher numerator degree wins (∞), higher denominator degree loses (0), ties resolve by leading coefficients. At a finite wall, the numerator's *nonzero* value at a against the denominator's zero decides the blow-up.\n- **Why c/0 is not ∞/∞:** c/0 has one contestant vanishing and one standing still — no race, just a verdict read sign-by-side. Confusing the two is what makes students try L'Hôpital on c/0, where it does not apply.",
+      "## 10. Deep Conceptual — Infinite Discontinuity vs Removable: The Value of the Numerator\n\n- At a denominator zero x = a, the numerator's behaviour decides everything: **numerator(a) ≠ 0 ⟹ wall (infinite, non-removable)**; **numerator(a) = 0 ⟹ 0/0, a shared root ⟹ removable after cancellation**. One evaluation of the numerator sorts the cases.\n- **This is why factoring is the master move:** full factorisation displays which roots cancel (removable holes) and which survive in the denominator (walls). The discontinuity classification and the limit computation are the same act of factoring read two ways.\n- **Walls and integration:** an infinite discontinuity inside an interval makes the ordinary definite integral undefined — the area reading needs improper-integral machinery. Walls are where even the definite integral's default licence expires."
+    ],
+    "keyPoints": [
+      "Infinite discontinuity at a: at least one one-sided limit is +inf or -inf; two-sided limit DNE; non-removable. Vertical asymptote x = a: |f| -> inf near a from at least one side. Multiplicity rule: odd-power denominator zeros split the sides (+inf/-inf, like 1/x); even-power zeros unify (both +inf, like 1/x^2). Cancel common factors first - shared zeros are holes, survivors are walls. One-sided walls: ln x -> -inf as x -> 0+. Disguised walls: e^(1/x) -> +inf right, -> 0 left. Rational asymptote factories: surviving denominator zeros."
+    ],
+    "importantConcepts": [
+      "The multiplicity of a denominator zero is the whole sign story: odd splits the wall, even unifies it - and cancellation routes shared zeros to holes first."
+    ],
+    "examples": [
+      "***The disguised wall*** - e^(1/x) inherits 1/x's split and converts it: +inf from the right, a quiet 0 from the left - blow-ups wear costumes."
+    ],
+    "universalFacts": [
+      "Resonance is an infinite discontinuity: driving frequency hitting a natural frequency sends amplitude to infinity - the wall is physical."
+    ],
+    "importantStatements": [
+      "\"An infinite discontinuity has a one-sided limit of +-inf; x = a is a vertical asymptote; odd multiplicity splits, even unifies.\""
+    ],
+    "importantNotes": [
+      "No verified PYQ on this row exists in the bank; all items here are NEB-style practice."
+    ],
+    "examShortTricks": [
+      "Factor, cancel, then triage survivors. Odd zero: split; even zero: unified. Check one-sided signs before writing the asymptote's story."
+    ],
+    "examNotes": [
+      "For asymptote questions, show the factorisation and the cancellation step - the triage logic (hole vs wall) is the analysis being tested."
+    ],
+    "formulas": [
+      "- infinite at a ⟺ lim_{x→a⁻} or lim_{x→a⁺} = ±∞\n- 1/(x−a)ᵐ: m odd ⟹ split; m even ⟹ unified +∞\n- ln x → −∞ as x → 0⁺; e^{1/x}: +∞ right, 0 left"
+    ],
+    "practice": [
+      "Find and classify the vertical asymptotes of (x + 1)/(x² − 3x + 2).",
+      "Show lim_{x→0⁺} ln x = −∞ and interpret.",
+      "Discuss lim_{x→0} e^{1/x} from both sides."
+    ],
+    "practiceQuestions": [
+      "**NEB-style (3m): Find the vertical asymptotes of f(x) = (x + 1)/(x² − 3x + 2) and classify the behaviour at each.** — **Factor:** x² − 3x + 2 = (x − 1)(x − 2). **Cancellation check:** the numerator x + 1 vanishes at neither 1 nor 2 (x + 1 = 0 ⟹ x = −1, not a denominator zero) — no common factors, so both zeros survive as asymptote candidates. **At x = 1:** near 1, (x − 2) ≈ −1 (negative), so the denominator ≈ −(x − 1): an **odd power** of (x − 1) ⟹ the sign flips across 1 ⟹ **split asymptote**: lim_{x→1⁻} f = +∞ (small negative denominator over +2 numerator... numerator ≈ 2 > 0, denominator → 0⁻ ⟹ −∞; from the right +∞) — the sides are −∞ and +∞. **At x = 2:** numerator ≈ 3 > 0, denominator ≈ 3(x − 2) — again odd ⟹ **split asymptote** (−∞ left, +∞ right). **Verdict:** vertical asymptotes **x = 1 and x = 2**, both with split (odd-multiplicity) behaviour; both discontinuities infinite and non-removable.",
+      "**NEB-style (2m): Show that lim_{x→0⁺} ln x = −∞ and interpret the graph.** — **Computation:** for 0 < x < 1, ln x is negative, and as x shrinks, |ln x| grows without bound (e.g. ln 0.001 ≈ −6.9, ln 10⁻⁶ ≈ −13.8): hence **lim_{x→0⁺} ln x = −∞**. **Graphical interpretation:** the **y-axis (x = 0) is a one-sided vertical asymptote** — the curve plunges downward hugging the axis, never touching it. **Why one-sided:** ln x is defined only for x > 0; the left approach does not exist (a domain absence, not a disagreement), so the wall is visible only from the right — the log's wall stands at the edge of its world.",
+      "**NEB-style (2m): Discuss lim_{x→0} e^{1/x} using one-sided analysis.** — **Right side:** x → 0⁺ ⟹ 1/x → **+∞** ⟹ e^{1/x} → e^{+∞} = **+∞** — unbounded growth. **Left side:** x → 0⁻ ⟹ 1/x → **−∞** ⟹ e^{1/x} → **e^{−∞} = 0** — a quiet, finite approach. **Verdict:** the right-hand limit is infinite ⟹ f has an **infinite discontinuity at x = 0** (non-removable), and the two-sided limit does not exist — but note the disguise: 1/x alone splits into −∞/+∞, while its exponential **converts** the left side's −∞ into the finite 0 (e^{−∞} = 0) and amplifies the right side's +∞. The wall survives on one side only — composition can transmute but not always erase a blow-up.",
+      "**NEB-style (6m): For f(x) = (x + 1)/(x² − 3x + 2), find all vertical asymptotes and describe the one-sided behaviour at each.** — **Factor the denominator:** x² − 3x + 2 = (x − 1)(x − 2) ⟹ walls at x = 1 and x = 2 (check the numerator there: 1 + 1 = 2 ≠ 0 and 2 + 1 = 3 ≠ 0 ⟹ no cancellation, both walls are genuine/infinite). **At x = 1:** denominator ≈ (x−1)(1−2) = −(x−1); numerator → 2. For x → 1⁺: (x−1) > 0 small ⟹ denominator small negative ⟹ quotient → **−∞**; for x → 1⁻: denominator small positive ⟹ → **+∞**. Splitting wall (odd power). **At x = 2:** denominator ≈ (x−2)(2−1) = (x−2); numerator → 3. For x → 2⁺: small positive denominator ⟹ → **+∞**; for x → 2⁻: small negative ⟹ → **−∞**. Splitting wall. **Deep point:** the sign chart near each wall needs only three ingredients — the numerator's nonzero sign, the denominator's factored form, and the side — and the odd/even parity of each root's power predicts splitting vs unifying before any values are computed.",
+      "**NEB-style (5m): For f(x) = (x² − 4)/(x² − 4x + 4), classify the discontinuity at x = 2 completely.** — **Factor:** numerator (x−2)(x+2); denominator (x−2)² ⟹ f(x) = (x+2)/(x−2) for x ≠ 2. **One factor cancelled, one survived:** the cancelled (x−2) would have been removable, but the surviving (x−2) in the denominator dominates. **Behaviour at 2:** numerator → 4 ≠ 0; denominator → 0⁺ from both sides (a square) ⟹ f → **+∞ from both sides** — a **unifying wall** (even power), lim = +∞ (description), limit does not exist (verdict). **Classification: infinite (non-removable) discontinuity** at x = 2. **Deep point:** when a root appears in both numerator and denominator, compare powers: numerator's power 1 vs denominator's power 2 ⟹ one power cancels, one remains ⟹ the break is infinite, not removable — removability requires the denominator's root to be *fully* cancelled.",
+      "**NEB-style (6m): Evaluate the one-sided limits of f(x) = 1/(x − 2)² + 3 at x = 2 and sketch-reason the graph's behaviour there.** — **Both sides:** (x − 2)² > 0 for every x ≠ 2, regardless of side ⟹ 1/(x−2)² → **+∞** from both the left and the right. **Shift:** adding 3 does not change the blow-up — f → **+∞ from both sides**; the limit does not exist (no finite value), but the wall is **unifying** (even power) rather than splitting. **Graph reading:** both branches of the curve rise along the vertical line x = 2, hugging it upward; the +3 lifts the branches' tails so the curve tends to the horizontal level y = 3 far from the wall. **Deep point:** the even power makes the two sides *agree* at infinity — a rare case where the existence theorem's agreement condition is satisfied at an infinite level; convention records this as lim = +∞ while the strict finite-limit verdict remains \"does not exist.\"",
+      "**NEB-style (5m): A student applies L'Hôpital's rule to lim_{x→0⁺} 1/x and obtains lim (0)/(−1/x²) = 0. Diagnose the error completely.** — **The form check fails:** at x → 0⁺, the numerator 1 is a **nonzero constant**, the denominator x → 0 — the form is **c/0⁺ → +∞**, not 0/0 and not ∞/∞. **L'Hôpital's hypotheses:** the rule applies only to 0/0 or ∞/∞; applying it to c/0 is outside its licence, so the \"answer\" 0 is meaningless. **Correct evaluation:** numerator positive constant, denominator small positive ⟹ quotient large positive ⟹ **lim_{x→0⁺} 1/x = +∞** (blow-up; the limit does not exist as a finite value). **Deep point:** the form check is not paperwork — it is the *hypothesis test* that gates the rule; every L'Hôpital solution must open by naming the indeterminate form, and c/0 is precisely the common case where a student's shortcut manufactures a wrong finite answer from a genuine wall."
+    ]
+  },
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define infinite discontinuity.",
+      "steps": [
+        "Function blows up near a",
+        "One or both one-sided limits infinite",
+        "Vertical asymptote at x = a"
+      ],
+      "answer": "Unbounded behaviour at a point."
+    },
+    {
+      "id": "2",
+      "question": "Analyse f(x) = 1/(x−2)² at x = 2.",
+      "steps": [
+        "Denominator ≥ 0, zero at 2",
+        "Both sides → +∞",
+        "Same-sign infinite discontinuity"
+      ],
+      "answer": "Both sides +∞ (even pole)."
+    },
+    {
+      "id": "3",
+      "question": "Contrast the pole of 1/x and 1/x².",
+      "steps": [
+        "1/x: LHL −∞, RHL +∞ (odd pole)",
+        "1/x²: both +∞ (even pole)",
+        "Parity decides the side behaviour"
+      ],
+      "answer": "Odd pole flips sign; even pole does not."
+    }
+  ],
+  "numericals": [
+    "Locate the poles of (x+1)/(x²−3x+2): factor (x−1)(x+2) → poles at 1 and −2.",
+    "tan x has infinite discontinuities at π/2 + nπ — the periodic pole family."
+  ],
+  "mcqs": [
+    {
+      "question": "An infinite discontinuity shows:",
+      "options": [
+        "A hole",
+        "A step",
+        "A vertical asymptote",
+        "A corner"
+      ],
+      "answer": "C",
+      "explanation": "Unbounded approach."
+    },
+    {
+      "question": "1/(x−a)² near a:",
+      "options": [
+        "LHL −∞, RHL +∞",
+        "Both +∞",
+        "Both −∞",
+        "Finite"
+      ],
+      "answer": "B",
+      "explanation": "Squared denominator stays positive."
+    },
+    {
+      "question": "Rational functions are discontinuous exactly at:",
+      "options": [
+        "All integers",
+        "Zeros of the denominator",
+        "Zeros of the numerator",
+        "Nowhere"
+      ],
+      "answer": "B",
+      "explanation": "Poles where Q(x) = 0."
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "Limit approaching from left and right",
+      "imageUrl": null,
+      "searchQuery": "limit left right approach graph function continuity"
+    },
+    {
+      "caption": "Epsilon-delta definition of limit",
+      "imageUrl": null,
+      "searchQuery": "epsilon delta definition limit graph diagram"
+    },
+    {
+      "caption": "Discontinuity types (removable, jump, infinite)",
+      "imageUrl": null,
+      "searchQuery": "types discontinuity removable jump infinite graph"
+    },
+    {
+      "caption": "Continuity at a point graph",
+      "imageUrl": null,
+      "searchQuery": "continuous function graph point continuity diagram"
+    },
+    {
+      "caption": "Squeeze theorem illustration",
+      "imageUrl": null,
+      "searchQuery": "squeeze sandwich theorem limits graph"
+    },
+    {
+      "caption": "Trigonometric limit sin(x)/x",
+      "imageUrl": null,
+      "searchQuery": "sinx over x limit approaches 1 graph diagram"
+    },
+    {
+      "caption": "Infinite limits and asymptotes",
+      "imageUrl": null,
+      "searchQuery": "vertical horizontal asymptote limit infinity graph"
+    },
+    {
+      "caption": "Piecewise function graph",
+      "imageUrl": null,
+      "searchQuery": "piecewise function graph continuity discontinuity"
+    },
+    {
+      "caption": "One-sided limits graph",
+      "imageUrl": null,
+      "searchQuery": "one sided limit left right function graph diagram"
+    },
+    {
+      "caption": "L'Hôpital's rule application",
+      "imageUrl": null,
+      "searchQuery": "L Hopital rule 0/0 infinity form graph diagram"
+    },
+    {
+      "title": "Infinite Discontinuity — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Infinite Discontinuity  diagram",
+      "schematic": true,
+      "nodes": [
+        "Infinite Discontinuity",
+        "1. Topic Introduction — The Vertical Wall",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Infinite Discontinuity — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Infinite Discontinuity labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Infinite discontinuity at a: at least one one-sided limit is +inf or -inf; two-sided limit DNE; non-removable. Vertical asymptote x = a: |f| -> inf near a from at least one side. Multiplicity rule: odd-power denominator zeros split the sides (+inf/-inf, like 1/x); even-power zeros unify (both +inf, like 1/x^2). Cancel common factors first - shared zeros are holes, survivors are walls. One-sided walls: ln x -> -inf as x -> 0+. Disguised walls: e^(1/x) -> +inf right, -> 0 left. Rational asymptote factories: surviving denominator zeros.",
+        "infinite at a ⟺ lim_{x→a⁻} or lim_{x→a⁺} = ±∞",
+        "1/(x−a)ᵐ: m odd ⟹ split; m even ⟹ unified +∞"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "mathematics",
+    "unitId": "calculus",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "mathematics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Mathematics (), \"Infinite Discontinuity\" is a quantitative concept topic. It is an entry concept of this unit. It completes the unit's conceptual chain.",
+    "coreConcept": "The multiplicity of a denominator zero is the whole sign story: odd splits the wall, even unifies it - and cancellation routes shared zeros to holes first.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: ."
+      },
+      {
+        "stage": "Core concept",
+        "content": "The multiplicity of a denominator zero is the whole sign story: odd splits the wall, even unifies it - and cancellation routes shared zeros to holes first."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Infinite discontinuity at a: at least one one-sided limit is +inf or -inf; two-sided limit DNE; non-removable. Vertical asymptote x = a: |f| -> inf near a from at least one side. Multiplicity rule: odd-power denominator zeros split the sides (+inf/-inf, like 1/x); even-power zeros unify (both +inf, like 1/x^2). Cancel common factors first - shared zeros are holes, survivors are walls. One-sided walls: ln x -> -inf as x -> 0+. Disguised walls: e^(1/x) -> +inf right, -> 0 left. Rational asymptote factories: surviving denominator zeros. · The multiplicity of a denominator zero is the whole sign story: odd splits the wall, even unifies it - and cancellation routes shared zeros to holes first."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "infinite at a ⟺ lim_{x→a⁻} or lim_{x→a⁺} = ±∞ · 1/(x−a)ᵐ: m odd ⟹ split; m even ⟹ unified +∞ · ln x → −∞ as x → 0⁺; e^{1/x}: +∞ right, 0 left"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — The Vertical Wall → 2. Fundamental Concepts → 3. Scientific Definitions → 4. Detailed Explanation"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "The disguised wall - e^(1/x) inherits 1/x's split and converts it: +inf from the right, a quiet 0 from the left - blow-ups wear costumes. · Find and classify the vertical asymptotes of (x + 1)/(x² − 3x + 2). · Show lim_{x→0⁺} ln x = −∞ and interpret."
+      },
+      {
+        "stage": "Exam link",
+        "content": "For asymptote questions, show the factorisation and the cancellation step - the triage logic (hole vs wall) is the analysis being tested. · Factor, cancel, then triage survivors. Odd zero: split; even zero: unified. Check one-sided signs before writing the asymptote's story."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite:",
+      "Read the core definition: The multiplicity of a denominator zero is the whole sign story: odd splits the wall, even unifies it - and cancellation routes shared zeros…",
+      "Study 1. Topic Introduction — The Vertical Wall",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Scientific Definitions",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "T…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — The Vertical Wall",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "4. Detailed Explanation"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "1…",
+        "ln…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "F…",
+        "Sh…",
+        "Dis…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "**N…"
+      ],
+      "examFocus": [
+        "…",
+        "F…"
+      ]
+    },
+    "summary": "An **infinite discontinuity** is the wall: at least one one-sided limit is **±∞**, the two-sided limit does not exist, and no redefinition can help — the neighbourhood itself is unbounded. The visible signature is the **vertical asymptote** x = a, and the **multiplicity rule** tells the two species apart: **odd-power** denominator zeros **split** the sides (1/x: −∞ left, +∞ right), **even-power** zeros **unify** them (1/x²: +∞ both). Protocol: factor, **cancel common factors first** (shared zeros are removable holes), then triage the survivors — (x+1)/(x²−3x+2) has split walls at x = 1 and x = 2. Walls also appear at **domain edges** (ln x → −∞ at 0⁺, one-sided) and in **disguise** (e^{1/x}: +∞ right, 0 left — composition transmutes the split). Infinity is behaviour, not a value; the wall is approached, never touched."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB-style (3m): Find the vertical asymptotes of f(x) = (x + 1)/(x² − 3x + 2) and classify the behaviour at each.** — **Factor:** x² − 3x + 2 = (x − 1)(x − 2). **Cancellation check:** the numerator x + 1 vanishes at neither 1 nor 2 (x + 1 = 0 ⟹ x = −1, not a denominator zero) — no common factors, so both zeros survive as asymptote candidates. **At x = 1:** near 1, (x − 2) ≈ −1 (negative), so the denominator ≈ −(x − 1): an **odd power** of (x − 1) ⟹ the sign flips across 1 ⟹ **split asymptote**: lim_{x→1⁻} f = +∞ (small negative denominator over +2 numerator... numerator ≈ 2 > 0, denominator → 0⁻ ⟹ −∞; from the right +∞) — the sides are −∞ and +∞. **At x = 2:** numerator ≈ 3 > 0, denominator ≈ 3(x − 2) — again odd ⟹ **split asymptote** (−∞ left, +∞ right). **Verdict:** vertical asymptotes **x = 1 and x = 2**, both with split (odd-multiplicity) behaviour; both discontinuities infinite and non-removable.",
+      "**NEB-style (2m): Show that lim_{x→0⁺} ln x = −∞ and interpret the graph.** — **Computation:** for 0 < x < 1, ln x is negative, and as x shrinks, |ln x| grows without bound (e.g. ln 0.001 ≈ −6.9, ln 10⁻⁶ ≈ −13.8): hence **lim_{x→0⁺} ln x = −∞**. **Graphical interpretation:** the **y-axis (x = 0) is a one-sided vertical asymptote** — the curve plunges downward hugging the axis, never touching it. **Why one-sided:** ln x is defined only for x > 0; the left approach does not exist (a domain absence, not a disagreement), so the wall is visible only from the right — the log's wall stands at the edge of its world.",
+      "**NEB-style (2m): Discuss lim_{x→0} e^{1/x} using one-sided analysis.** — **Right side:** x → 0⁺ ⟹ 1/x → **+∞** ⟹ e^{1/x} → e^{+∞} = **+∞** — unbounded growth. **Left side:** x → 0⁻ ⟹ 1/x → **−∞** ⟹ e^{1/x} → **e^{−∞} = 0** — a quiet, finite approach. **Verdict:** the right-hand limit is infinite ⟹ f has an **infinite discontinuity at x = 0** (non-removable), and the two-sided limit does not exist — but note the disguise: 1/x alone splits into −∞/+∞, while its exponential **converts** the left side's −∞ into the finite 0 (e^{−∞} = 0) and amplifies the right side's +∞. The wall survives on one side only — composition can transmute but not always erase a blow-up.",
+      "**NEB-style (6m): For f(x) = (x + 1)/(x² − 3x + 2), find all vertical asymptotes and describe the one-sided behaviour at each.** — **Factor the denominator:** x² − 3x + 2 = (x − 1)(x − 2) ⟹ walls at x = 1 and x = 2 (check the numerator there: 1 + 1 = 2 ≠ 0 and 2 + 1 = 3 ≠ 0 ⟹ no cancellation, both walls are genuine/infinite). **At x = 1:** denominator ≈ (x−1)(1−2) = −(x−1); numerator → 2. For x → 1⁺: (x−1) > 0 small ⟹ denominator small negative ⟹ quotient → **−∞**; for x → 1⁻: denominator small positive ⟹ → **+∞**. Splitting wall (odd power). **At x = 2:** denominator ≈ (x−2)(2−1) = (x−2); numerator → 3. For x → 2⁺: small positive denominator ⟹ → **+∞**; for x → 2⁻: small negative ⟹ → **−∞**. Splitting wall. **Deep point:** the sign chart near each wall needs only three ingredients — the numerator's nonzero sign, the denominator's factored form, and the side — and the odd/even parity of each root's power predicts splitting vs unifying before any values are computed.",
+      "**NEB-style (5m): For f(x) = (x² − 4)/(x² − 4x + 4), classify the discontinuity at x = 2 completely.** — **Factor:** numerator (x−2)(x+2); denominator (x−2)² ⟹ f(x) = (x+2)/(x−2) for x ≠ 2. **One factor cancelled, one survived:** the cancelled (x−2) would have been removable, but the surviving (x−2) in the denominator dominates. **Behaviour at 2:** numerator → 4 ≠ 0; denominator → 0⁺ from both sides (a square) ⟹ f → **+∞ from both sides** — a **unifying wall** (even power), lim = +∞ (description), limit does not exist (verdict). **Classification: infinite (non-removable) discontinuity** at x = 2. **Deep point:** when a root appears in both numerator and denominator, compare powers: numerator's power 1 vs denominator's power 2 ⟹ one power cancels, one remains ⟹ the break is infinite, not removable — removability requires the denominator's root to be *fully* cancelled."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Infinite Discontinuity\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Infinite Discontinuity — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Infinite discontinuity at a: at least one one-sided limit is +inf or -inf; two-sided limit DNE; non-removable. Vertical asymptote x = a: |f| -> inf near a from at least one side. Multiplicity rule: odd-power denominator…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "infinite at a ⟺ lim_{x→a⁻} or lim_{x→a⁺} = ±∞",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "1/(x−a)ᵐ: m odd ⟹ split; m even ⟹ unified +∞",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "ln x → −∞ as x → 0⁺; e^{1/x}: +∞ right, 0 left",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "The multiplicity of a denominator zero is the whole sign story: odd splits the wall, even unifies it - and cancellation routes shared zeros to holes first.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ 1/x is discontinuous everywhere. ✅ It is continuous on ℝ − {0}; only x = 0 is an infinite discontinuity."
+        ],
+        [
+          "❌ A vertical asymptote means the limit exists. ✅ The one-sided limits diverge",
+          "no finite limit exists there."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "infinite at a ⟺ lim_{x→a⁻} or lim_{x→a⁺} = ±∞",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "1/(x−a)ᵐ: m odd ⟹ split; m even ⟹ unified +∞",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "ln x → −∞ as x → 0⁺; e^{1/x}: +∞ right, 0 left",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Factor, cancel, then triage survivors. Odd zero: split; even zero: unified. Check one-sided signs before writing the asymptote's story.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "An infinite discontinuity shows:",
+          "C",
+          "Unbounded approach."
+        ],
+        [
+          "Q2",
+          "1/(x−a)² near a:",
+          "B",
+          "Squared denominator stays positive."
+        ],
+        [
+          "Q3",
+          "Rational functions are discontinuous exactly at:",
+          "B",
+          "Poles where Q(x) = 0."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Function and tangent slope",
+      "type": "line-graph",
+      "xAxis": "x",
+      "yAxis": "f(x) and f'(x)",
+      "relation": "Derivative at a point equals slope of tangent to f(x)",
+      "shapeDescription": "Tangent line touches curve at one point; slope changes with x",
+      "examUse": "Interpret max/min and monotonicity in 8-mark LAQ",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Infinite Discontinuity — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Infinite Discontinuity  diagram",
+      "schematic": true,
+      "nodes": [
+        "Infinite Discontinuity",
+        "1. Topic Introduction — The Vertical Wall",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Infinite Discontinuity — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Infinite Discontinuity labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Infinite discontinuity at a: at least one one-sided limit is +inf or -inf; two-sided limit DNE; non-removable. Vertical asymptote x = a: |f| -> inf near a from at least one side. Multiplicity rule: odd-power denominator zeros split the sides (+inf/-inf, like 1/x); even-power zeros unify (both +inf, like 1/x^2). Cancel common factors first - shared zeros are holes, survivors are walls. One-sided walls: ln x -> -inf as x -> 0+. Disguised walls: e^(1/x) -> +inf right, -> 0 left. Rational asymptote factories: surviving denominator zeros.",
+        "infinite at a ⟺ lim_{x→a⁻} or lim_{x→a⁺} = ±∞",
+        "1/(x−a)ᵐ: m odd ⟹ split; m even ⟹ unified +∞"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Infinite Discontinuity",
+    "classification": "Syllabus topic",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "An **infinite discontinuity** is the wall: at least one one-sided limit is **±∞**, the two-sided limit does not exist, and no redefinition can help — the neighbourhood itself is unbounded. The visible signature is the **vertical asymptote** x = a, and the **multiplicity rule** tells the two species apart: **odd-power** denominator zeros **split** the sides (1/x: −∞ left, +∞ right), **even-power** zeros **unify** them (1/x²: +∞ both). Protocol: factor, **cancel common factors first** (shared zeros are removable holes), then triage the survivors — (x+1)/(x²−3x+2) has split walls at x = 1 and x = 2. Walls also appear at **domain edges** (ln x → −∞ at 0⁺, one-sided) and in **disguise** (e^{1/x}: +∞ right, 0 left — composition transmutes the split). Infinity is behaviour, not a value; the wall is approached, never touched.",
+          "The multiplicity of a denominator zero is the whole sign story: odd splits the wall, even unifies it - and cancellation routes shared zeros to holes first.",
+          "Infinite discontinuity at a: at least one one-sided limit is +inf or -inf; two-sided limit DNE; non-removable. Vertical asymptote x = a: |f| -> inf near a from at least one side. Multiplicity rule: odd-power denominator zeros split the sides (+inf/-inf, like 1/x); even-power zeros unify (both +inf, like 1/x^2). Cancel common factors first - shared zeros are holes, survivors are walls. One-sided walls: ln x -> -inf as x -> 0+. Disguised walls: e^(1/x) -> +inf right, -> 0 left. Rational asymptote factories: surviving denominator zeros."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — The Vertical Wall",
+          "2. Fundamental Concepts",
+          "3. Scientific Definitions",
+          "4. Detailed Explanation",
+          "\"An infinite discontinuity has a one-sided limit of +-inf; x = a is a vertical asymptote; odd multiplicity splits, even unifies.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "infinite at a ⟺ lim_{x→a⁻} or lim_{x→a⁺} = ±∞",
+          "1/(x−a)ᵐ: m odd ⟹ split; m even ⟹ unified +∞",
+          "ln x → −∞ as x → 0⁺; e^{1/x}: +∞ right, 0 left"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***The disguised wall*** - e^(1/x) inherits 1/x's split and converts it: +inf from the right, a quiet 0 from the left - blow-ups wear costumes."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ 1/x is discontinuous everywhere. ✅ It is continuous on ℝ − {0}; only x = 0 is an infinite discontinuity.",
+          "❌ A vertical asymptote means the limit exists. ✅ The one-sided limits diverge — no finite limit exists there."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Factor, cancel, then triage survivors. Odd zero: split; even zero: unified. Check one-sided signs before writing the asymptote's story.",
+          "For asymptote questions, show the factorisation and the cancellation step - the triage logic (hole vs wall) is the analysis being tested."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "**NEB-style (3m): Find the vertical asymptotes of f(x) = (x + 1)/(x² − 3x + 2) and classify the behaviour at each.** — **Factor:** x² − 3x + 2 = (x − 1)(x − 2). **Cancellation check:** the numerator x + 1 vanishes at neither 1 nor 2 (x + 1 = 0 ⟹ x = −1, not a denominator zero) — no common factors, so both zeros survive as asymptote candidates. **At x = 1:** near 1, (x − 2) ≈ −1 (negative), so the denominator ≈ −(x − 1): an **odd power** of (x − 1) ⟹ the sign flips across 1 ⟹ **split asymptote**: lim_{x→1⁻} f = +∞ (small negative denominator over +2 numerator... numerator ≈ 2 > 0, denominator → 0⁻ ⟹ −∞; from the right +∞) — the sides are −∞ and +∞. **At x = 2:** numerator ≈ 3 > 0, denominator ≈ 3(x − 2) — again odd ⟹ **split asymptote** (−∞ left, +∞ right). **Verdict:** vertical asymptotes **x = 1 and x = 2**, both with split (odd-multiplicity) behaviour; both discontinuities infinite and non-removable.",
+          "**NEB-style (2m): Show that lim_{x→0⁺} ln x = −∞ and interpret the graph.** — **Computation:** for 0 < x < 1, ln x is negative, and as x shrinks, |ln x| grows without bound (e.g. ln 0.001 ≈ −6.9, ln 10⁻⁶ ≈ −13.8): hence **lim_{x→0⁺} ln x = −∞**. **Graphical interpretation:** the **y-axis (x = 0) is a one-sided vertical asymptote** — the curve plunges downward hugging the axis, never touching it. **Why one-sided:** ln x is defined only for x > 0; the left approach does not exist (a domain absence, not a disagreement), so the wall is visible only from the right — the log's wall stands at the edge of its world."
+        ]
+      }
+    ]
+  }
+}

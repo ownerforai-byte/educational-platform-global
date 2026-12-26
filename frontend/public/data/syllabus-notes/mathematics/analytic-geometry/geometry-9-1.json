@@ -1,0 +1,611 @@
+{
+  "title": "Geometry 9-1",
+  "unitSlug": "analytic-geometry",
+  "topicSlug": "geometry-9-1",
+  "topicTitle": "Geometry 9-1",
+  "relevance": 30,
+  "notes": [
+    "<h2>Question 5 (a)</h2>",
+    "<p><b>Problem:</b> Find the equations of the bisectors of the angles between the lines containing the origin in each of the following cases:<br>i) $4x - 3y + 1 = 0$ and $12x - 5y + 7 = 0$<br>ii) $7x - y + 11 = 0$ and $x + y - 15 = 0$<br>Prove that the bisectors of the angles are at right angles to each other.</p>",
+    "<p><b>Formula:</b> The equations of the bisectors of the angles between two lines $a_1x+b_1y+c_1=0$ and $a_2x+b_2y+c_2=0$ are given by:</p>",
+    "$$\\frac{a_1x+b_1y+c_1}{\\sqrt{a_1^2+b_1^2}} = \\pm \\frac{a_2x+b_2y+c_2}{\\sqrt{a_2^2+b_2^2}}$$",
+    "<p>To find the bisector containing the origin, first make the constant terms $c_1$ and $c_2$ positive. The bisector containing the origin takes the positive (+) sign.</p>",
+    "<h3>Solution for i):</h3>",
+    "<p>Both constant terms ($+1$ and $+7$) are already positive.</p>",
+    "$$\\frac{4x-3y+1}{\\sqrt{4^2+(-3)^2}} = \\pm \\frac{12x-5y+7}{\\sqrt{12^2+(-5)^2}}$$",
+    "$$\\frac{4x-3y+1}{5} = \\pm \\frac{12x-5y+7}{13}$$",
+    "$$13(4x-3y+1) = \\pm 5(12x-5y+7)$$",
+    "<p>Taking the positive sign (bisector containing the origin):</p>",
+    "$$13(4x-3y+1) = 5(12x-5y+7)$$",
+    "$$52x-39y+13 = 60x-25y+35$$",
+    "$$8x + 14y + 22 = 0 \\implies 4x + 7y + 11 = 0$$",
+    "<p>The other bisector (not containing the origin) uses the negative sign:</p>",
+    "$$13(4x-3y+1) = -5(12x-5y+7)$$",
+    "$$52x-39y+13 = -60x+25y-35$$",
+    "$$112x - 64y + 48 = 0 \\implies 7x - 4y + 3 = 0$$",
+    "<p><b>Perpendicularity Proof:</b></p>",
+    "<p>Slope of first bisector $(m_1) = -\\frac{4}{7}$</p>",
+    "<p>Slope of second bisector $(m_2) = -\\frac{7}{-4} = \\frac{7}{4}$</p>",
+    "$$m_1 \\times m_2 = \\left(-\\frac{4}{7}\\right) \\times \\left(\\frac{7}{4}\\right) = -1 \\text{ (Hence, they are at right angles).}$$",
+    "<h3>Solution for ii):</h3>",
+    "<p>First, rewrite the second equation to make the constant positive: $-x - y + 15 = 0$.</p>",
+    "$$\\frac{7x-y+11}{\\sqrt{7^2+(-1)^2}} = \\frac{-x-y+15}{\\sqrt{(-1)^2+(-1)^2}}$$",
+    "$$\\frac{7x-y+11}{\\sqrt{50}} = \\frac{-x-y+15}{\\sqrt{2}}$$",
+    "<p>Since $\\sqrt{50}=5\\sqrt{2}$:</p>",
+    "$$\\frac{7x-y+11}{5\\sqrt{2}} = \\frac{-x-y+15}{\\sqrt{2}}$$",
+    "$$7x-y+11 = 5(-x-y+15)$$",
+    "$$7x-y+11 = -5x-5y+75$$",
+    "$$12x + 4y - 64 = 0 \\implies 3x + y - 16 = 0$$",
+    "<p>The other bisector (using the negative sign):</p>",
+    "$$7x-y+11 = -5(-x-y+15) \\implies 7x-y+11 = 5x+5y-75$$",
+    "$$2x - 6y + 86 = 0 \\implies x - 3y + 43 = 0$$",
+    "<p><b>Perpendicularity Proof:</b> Slope of $3x+y-16=0$ is $-3$. Slope of $x-3y+43=0$ is $\\frac{1}{3}$.</p>",
+    "$$(-3) \\times \\frac{1}{3} = -1 \\text{ (Hence, they are at right angles).}$$",
+    "<h2>Question 5 (b)</h2>",
+    "<p><b>Problem:</b> Find the equations of the bisectors of the acute angle between each of the following pairs of lines:<br>i) $y = x$ and $y = 7x + 4$<br>ii) $x + 2y - 5 = 0$ and $4x + 2y + 9 = 0$</p>",
+    "<h3>Solution for i):</h3>",
+    "<p>Rearrange equations to $x - y = 0$ and $7x - y + 4 = 0$. Make constants positive (already positive or zero).</p>",
+    "**Bisectors of a pair of lines — the complete checklist, classified**\n\n| Object | Equation form | Reading |\n|---|---|---|\n| Bisector pair | (a1x+b1y+c1)/N1 = +-(a2x+b2y+c2)/N2 | Two perpendicular lines through the intersection point |\n| Acute-angle bisector | The branch whose sign matches a1a2 + b1b2 after c's are positive | Closer to the sharper gap between the lines |\n| Obtuse-angle bisector | The opposite-sign branch | Perpendicular partner of the acute one |\n| Degenerate case | a1a2 + b1b2 = 0 | Lines are perpendicular; every 'bisector' test degenerates |",
+    "## Analytic geometry",
+    "Coordinates turn shapes into equations. Distance = √((x₂−x₁)² + (y₂−y₁)²); midpoint averages coordinates; slope m = (y₂−y₁)/(x₂−x₁) with parallel lines equal and perpendicular lines m₁m₂ = −1. A line is y = mx + c or ax + by + c = 0; a circle is (x−h)² + (y−k)² = r². Conic sections (parabola, ellipse, hyperbola) are quadratics in two variables.",
+    "### Diagram: Geometry 9 1 - figure 1\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Geometry 9 1 - figure 1 graph sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">x</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">f(x)</text>\n  <polyline points=\"80,220 160,160 240,90 320,70 400,110 480,200\" fill=\"none\" stroke=\"#6b46c1\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">function shape</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Geometry 9 1 - figure 1</text>\n</svg>\n```",
+    "### Diagram: Geometry 9 1 - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Geometry 9 1 - figure 2 reasoning steps\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">formula</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">substitute</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">simplify</text>\n  <rect x=\"250\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">answer</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <polyline points=\"210,190 230,190 230,190 244,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,190 236,185 236,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Geometry 9 1 - figure 2</text>\n</svg>\n```",
+    "### Diagram: Geometry 9 1 - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Geometry 9 1 - figure 3 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">idea</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">rule</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">example</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">definition</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state it</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">a² − b²</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">apply it</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">(a − b)(a + b)</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">check</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">substitute</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">x = 1</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Geometry 9 1 - figure 3</text>\n</svg>\n```",
+    "### Diagram: Geometry 9 1 - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Geometry 9 1 - figure 4 parts sketch\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 190.0,240.0 Z\" fill=\"#6b46c1\" opacity=\"0.85\"/>\n  <text x=\"250.0\" y=\"150.0\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">50%</text>\n  <path d=\"M190,150 L190.0,240.0 A90,90 0 0 1 104.4,122.2 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"141.5\" y=\"185.3\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,122.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"154.7\" y=\"101.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#6b46c1\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 1</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 2</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 3</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Geometry 9 1 - figure 4</text>\n</svg>\n```",
+    "### Diagram: Geometry 9 1 - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Geometry 9 1 - figure 5 method order\">\n<line x1=\"40\" y1=\"150\" x2=\"560\" y2=\"150\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"566,150 554,145 554,155\" fill=\"#4a5568\"/>\n  <circle cx=\"60\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"60\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">read</text>\n  <text x=\"60\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">question</text>\n  <circle cx=\"180\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"180\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">plan</text>\n  <text x=\"180\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">method</text>\n  <circle cx=\"300\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"300\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">solve</text>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">steps</text>\n  <circle cx=\"420\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"420\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">check</text>\n  <text x=\"420\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">verify</text>\n  <circle cx=\"540\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"540\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state</text>\n  <text x=\"540\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">answer</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Geometry 9 1 - figure 5</text>\n</svg>\n```"
+  ],
+  "confusion": [
+    "❌ The distance formula works without the absolute value. ✅ Distance is non-negative — the absolute value guards the sign of ax₁+by₁+c.",
+    "❌ The two angle bisectors are the same line written twice. ✅ The ± in the formula gives two distinct, mutually perpendicular lines — internal and external bisectors."
+  ],
+  "practice": [
+    "Compute perpendicular distances from three points to one line and interpret the signs.",
+    "Find both bisectors of a line pair and verify one by equidistance."
+  ],
+  "animation3D": "analytic-geometry",
+  "motionGraphics": "analytic-geometry",
+  "examples": [],
+  "practiceQuestions": [
+    "Q1. **NEB-style (5m):** Find the equations of the bisectors of the angles between the coordinate axes x = 0 and y = 0. **Solution.** Standardised forms: $x=0$ (i.e. $1\\cdot x+0\\cdot y+0=0$) and $y=0$; normalisers both 1. Bisectors: $x=\\pm y$ ⟹ $y=x$ and $y=-x$ - the two 45-degree lines through the origin, perpendicular as required. Deep point: the coordinate axes are the bisector machinery's simplest input - equal normalisers, zero constants, and the answer's symmetry is visible before any algebra.",
+    "Q2. **NEB-style (6m):** Find the bisector of the angle between 4x + 3y - 12 = 0 and 3x + 4y - 6 = 0 that contains the origin. **Solution.** Standardise: L$_1$ as $-4x-3y+12=0$, L$_2$ as $-3x-4y+6=0$ (both constants positive). Normalisers both 5. (+) bisector: $-4x-3y+12=-3x-4y+6$ ⟹ $-x+y+6=0$, i.e. $y=x-6$. Origin's wedge: (0,0) gives $+\\frac{12}5$ and $+\\frac65$ - both positive, the same-signed region ⟹ the (+) bisector $y=x-6$ bisects the origin's angle. Deep point: with constants positive the origin is automatically on the (+) side of both lines - the selection is the convention's corollary, not a new computation.",
+    "Q3. **NEB-style (6m):** Verify that the point (3, -3) on the bisector y = -x is equidistant from the axes x = 0 and y = 0. **Solution.** Distance to x = 0 (the y-axis): $|3|=3$. Distance to y = 0 (the x-axis): $|-3|=3$ ✓ equal. The point lies on $y=-x$: $-3=-3$ ✓. Deep point: equidistance from the axes is exactly $|x|=|y|$ - the bisector equations $y=\\pm x$ are that condition written as lines; the definition and the equations are the same statement.",
+    "Q4. **NEB-style (5m):** Show that the bisectors y = x and y = -x of the coordinate axes are perpendicular. **Solution.** Slopes 1 and $-1$ ⟹ product $-1$ ⟹ perpendicular ✓. In general: the two bisectors of any pair of intersecting lines are perpendicular - algebraically the normalised coefficients' cross terms cancel in the dot product; geometrically the two half-angles (acute and obtuse sides) are complementary. Deep point: the perpendicularity is the bisector system's invariant - it holds for every pair, which is what makes it a falsification test for computed bisectors.",
+    "Q5. **NEB-style (6m):** For the lines x + 2y - 5 = 0 and 4x + 2y + 9 = 0, determine which bisector is acute without computing the bisectors, then verify with the tangent test on 6x + 6y - 1 = 0. **Solution.** Standardise L$_1$ as $-x-2y+5=0$; rule: $a_1a_2+b_1b_2=(-1)(4)+(-2)(2)=-8<0$ ⟹ the (+) bisector is acute. Compute (+): $\\frac{-x-2y+5}{\\sqrt5}=\\frac{4x+2y+9}{2\\sqrt5}$ ⟹ $2(-x-2y+5)=4x+2y+9$ ⟹ $6x+6y-1=0$. Tangent test: bisector slope $-1$, L$_1$ slope $-\\frac12$: $\\tan\\theta=\\frac{|-1+\\frac12|}{1+\\frac12}=\\frac13<1$ ⟹ acute ✓ - algebra and geometry agree. Deep point: the rule classifies cheaply, the tangent test certifies independently - dual-channel agreement is the standard of proof.",
+    "Q6. **NEB-style (6m):** Find the bisectors of the lines 3x + y = 7 and x - 3y = 1, and explain the shape of the answer. **Solution.** Standardise: L$_1$: $-3x-y+7=0$; L$_2$: $-x+3y-1=0$ has $c=-1<0$ ⟹ rewrite $x-3y+1=0$. Normalisers $\\sqrt{10}$ and $\\sqrt{10}$ - equal. Skeleton: $-3x-y+7=\\pm(x-3y+1)$. (+): $-3x-y+7=x-3y+1$ ⟹ $-4x+2y+6=0$ ⟹ $2x-y-3=0$. (-): $-3x-y+7=-x+3y-1$ ⟹ $-2x-4y+8=0$ ⟹ $x+2y-4=0$. Shape: slopes 2 and $-\\frac12$ ⟹ product $-1$ ✓ perpendicular; the lines' slopes $-3$ and $\\frac13$ are negative reciprocals - the original pair is perpendicular, so its bisectors sit at 45 degrees to each line. Deep point: when the original lines are perpendicular ($a_1a_2+b_1b_2=0$), the acute/obtuse distinction dissolves and both bisectors bisect right angles - the classification step retires.",
+    "Q7. **NEB-style (6m):** A circle is inscribed in the angle formed by 3x + 4y - 5 = 0 and 4x - 3y + 10 = 0 with centre on the internal bisector through the origin's side. Find the bisector line the centre lies on. **Solution.** Standardise: L$_1$: $-3x-4y+5=0$; L$_2$: $4x-3y+10=0$ ($c=10>0$). Normalisers 5 and 5. (+) bisector: $-3x-4y+5=4x-3y+10$ ⟹ $-7x-y+5=0$ ⟹ $7x+y-5=0$. Origin check: (0,0) gives $+\\frac55$ and $+\\frac{10}5$ - both positive ⟹ the (+) bisector $7x+y-5=0$ is the origin-side (internal, for this wedge) bisector; an inscribed circle's centre lies on it. Deep point: the in-centre application is the bisector's purpose - equal distances to both arms is exactly the circle's tangency condition, which is why bisector loci and incircles are the same geometry."
+  ],
+  "keyPoints": [],
+  "summary": "Angle bisectors of pairs of straight lines: the equal-distance locus made algebraic. Normalise each line into a signed distance, equate up to plus/minus, and the two perpendicular bisector equations fall out. The constants-positive convention plus the a1a2 + b1b2 dot-product rule classify acute versus obtuse and select the origin's wedge; the tangent test (compare with 1) certifies the label geometrically. Perpendicularity of the bisector pair is an identity - the built-in falsification test for every computation.",
+  "specialNotes": [
+    "Choose the ± sign of the bisector pair by testing a point to label internal vs external.",
+    "Normal form needs the constant term positive after normalising — flip all signs first if needed."
+  ],
+  "importantStatements": [
+    "Two lines are perpendicular exactly when the product of their slopes is −1, provided neither is vertical.",
+    "The section formula divides a segment internally in a given ratio, and the centroid of a triangle is its special case with ratio 2:1 from each vertex to the opposite side's midpoint.",
+    "The area of a triangle with coordinates (x₁,y₁), (x₂,y₂), (x₃,y₃) is half the absolute value of x₁(y₂−y₃) + x₂(y₃−y₁) + x₃(y₁−y₂), and three points are collinear exactly when this vanishes."
+  ],
+  "importantNotes": [],
+  "examShortTricks": [],
+  "examNotes": [
+    "Distance-from-point-to-line: write the formula with absolute value and the √(a²+b²) denominator — both parts carry marks.",
+    "Bisector selection: flip signs so c₁c₂ > 0, then + gives the origin-side bisector — show the sign work."
+  ],
+  "mcs": [
+    {
+      "question": "Distance of (x₁,y₁) from ax+by+c=0 is:",
+      "options": [
+        "(ax₁+by₁+c)/√(a²+b²)",
+        "|ax₁+by₁+c|/√(a²+b²)",
+        "ax₁+by₁+c",
+        "√(a²+b²)"
+      ],
+      "answer": "B",
+      "explanation": "Absolute value makes the distance non-negative."
+    },
+    {
+      "question": "The two angle bisectors are:",
+      "options": [
+        "Parallel",
+        "Perpendicular to each other",
+        "Identical",
+        "Skew"
+      ],
+      "answer": "B",
+      "explanation": "Internal and external bisectors meet at 90°."
+    },
+    {
+      "question": "Lines a₁x+b₁y+c₁=0 and a₂x+b₂y+c₂=0 are perpendicular when:",
+      "options": [
+        "a₁a₂ + b₁b₂ = 0",
+        "a₁/a₂ = b₁/b₂",
+        "m₁ = m₂",
+        "c₁ = c₂"
+      ],
+      "answer": "A",
+      "explanation": "m₁m₂ = −1 translates to a₁a₂ + b₁b₂ = 0."
+    }
+  ],
+  "importantConcepts": [],
+  "importantTasks": [
+    "Derive the perpendicular-distance formula via projection or triangle area.",
+    "Solve one triangle problem: find the bisector, verify it is equidistant from both lines."
+  ],
+  "duplicateType": 1,
+  "visualType": "vsepr-theory",
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Find the length of the perpendicular from (2, 3) to the line 3x + 4y − 5 = 0.",
+      "steps": [
+        "d = |ax₁ + by₁ + c|/√(a²+b²)",
+        "= |6 + 12 − 5|/5 = 13/5"
+      ],
+      "answer": "13/5 = 2.6 units."
+    },
+    {
+      "id": "2",
+      "question": "Find the equations of the bisectors of the angles between x + 2y − 3 = 0 and 2x + y − 3 = 0.",
+      "steps": [
+        "Bisectors: (a₁x+b₁y+c₁)/√(a₁²+b₁²) = ±(a₂x+b₂y+c₂)/√(a₂²+b₂²)",
+        "(x+2y−3)/√5 = ±(2x+y−3)/√5"
+      ],
+      "answer": "x + 2y − 3 = ±(2x + y − 3)."
+    },
+    {
+      "id": "3",
+      "question": "Find the foot of the perpendicular from (1, 2) to the line x + y = 4.",
+      "steps": [
+        "Perpendicular through (1,2): slope 1 → y − 2 = x − 1",
+        "Intersect with x + y = 4: x = 1.5, y = 2.5"
+      ],
+      "answer": "(3/2, 5/2)."
+    },
+    {
+      "id": "4",
+      "question": "Convert 3x − 4y + 12 = 0 to normal form and find p.",
+      "steps": [
+        "Normalize: divide by √(9+16) = 5",
+        "x·(3/5) − y·(4/5) + 12/5 = 0 → rearrange sign"
+      ],
+      "answer": "p = 12/5 ≈ 2.4 (perpendicular distance from origin)."
+    }
+  ],
+  "numericals": [
+    "Distance between parallel lines 3x+4y+5=0 and 3x+4y−10=0: |c₂−c₁|/√(a²+b²) = 15/5 = 3.",
+    "Image of (2,1) in the line x = 3: mirror across a vertical line → (4, 1)."
+  ],
+  "mcqs": [
+    {
+      "question": "Distance of (x₁,y₁) from ax+by+c=0 is:",
+      "options": [
+        "(ax₁+by₁+c)/√(a²+b²)",
+        "|ax₁+by₁+c|/√(a²+b²)",
+        "ax₁+by₁+c",
+        "√(a²+b²)"
+      ],
+      "answer": "B",
+      "explanation": "Absolute value makes the distance non-negative."
+    },
+    {
+      "question": "The two angle bisectors are:",
+      "options": [
+        "Parallel",
+        "Perpendicular to each other",
+        "Identical",
+        "Skew"
+      ],
+      "answer": "B",
+      "explanation": "Internal and external bisectors meet at 90°."
+    },
+    {
+      "question": "Lines a₁x+b₁y+c₁=0 and a₂x+b₂y+c₂=0 are perpendicular when:",
+      "options": [
+        "a₁a₂ + b₁b₂ = 0",
+        "a₁/a₂ = b₁/b₂",
+        "m₁ = m₂",
+        "c₁ = c₂"
+      ],
+      "answer": "A",
+      "explanation": "m₁m₂ = −1 translates to a₁a₂ + b₁b₂ = 0."
+    }
+  ],
+  "formulas": [
+    "Distance: d = √((x₂−x₁)² + (y₂−y₁)²); midpoint M = ((x₁+x₂)/2, (y₁+y₂)/2)",
+    "Slope: m = (y₂−y₁)/(x₂−x₁); parallel m₁ = m₂; perpendicular m₁·m₂ = −1",
+    "Section formula (m:n internal): ((mx₂+nx₁)/(m+n), (my₂+ny₁)/(m+n)); centroid = mean of vertices",
+    "Line forms: y − y₁ = m(x − x₁); ax + by + c = 0; distance from point = |ax₁+by₁+c|/√(a²+b²)"
+  ],
+  "universalFacts": [
+    "The shortest distance from a point to a line is along the perpendicular — the formula's modulus and normalisation encode this.",
+    "Three points are collinear exactly when the area of the triangle they form is zero: ½|x₁(y₂−y₃) + x₂(y₃−y₁) + x₃(y₁−y₂)| = 0."
+  ],
+  "diagrams": [
+    {
+      "title": "Geometry 9-1 — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Geometry 9-1  diagram",
+      "schematic": true,
+      "nodes": [
+        "Geometry 9-1",
+        "Analytic geometry",
+        "Diagram: Geometry 9 1 - figure 1",
+        "Diagram: Geometry 9 1 - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Geometry 9-1 — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Geometry 9-1 labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Distance: d = √((x₂−x₁)² + (y₂−y₁)²); midpoint M = ((x₁+x₂)/2, (y₁+y₂)/2)",
+        "Slope: m = (y₂−y₁)/(x₂−x₁); parallel m₁ = m₂; perpendicular m₁·m₂ = −1"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "mathematics",
+    "unitId": "analytic-geometry",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "mathematics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Mathematics (), \"Geometry 9-1\" is a quantitative concept topic. It is an entry concept of this unit. It completes the unit's conceptual chain.",
+    "coreConcept": "Definition and significance of Geometry 9-1.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: ."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Definition and significance of Geometry 9-1."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Application of Geometry 9-1 · Connection of Geometry 9-1 to other topics · Definition and significance of Geometry 9-1."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Distance: d = √((x₂−x₁)² + (y₂−y₁)²); midpoint M = ((x₁+x₂)/2, (y₁+y₂)/2) · Slope: m = (y₂−y₁)/(x₂−x₁); parallel m₁ = m₂; perpendicular m₁·m₂ = −1 · Section formula (m:n internal): ((mx₂+nx₁)/(m+n), (my₂+ny₁)/(m+n)); centroid = mean of vertices · Line forms: y − y₁ = m(x − x₁); ax + by + c = 0; distance from point = |ax₁+by₁+c|/√(a²+b²)"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Analytic geometry → Diagram: Geometry 9 1 - figure 1 → Diagram: Geometry 9 1 - figure 2 → Diagram: Geometry 9 1 - figure 3"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Application of Geometry 9-1 · Compute perpendicular distances from three points to one line and interpret the signs. · Find both bisectors of a line pair and verify one by equidistance."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Distance-from-point-to-line: write the formula with absolute value and the √(a²+b²) denominator — both parts carry marks. · Bisector selection: flip signs so c₁c₂ > 0, then + gives the origin-side bisector — show the sign work. · Recall the formula for Geometry 9-1."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite:",
+      "Read the core definition: Definition and significance of Geometry 9-1.",
+      "Study Analytic geometry",
+      "Study Diagram: Geometry 9 1 - figure 1",
+      "Study Diagram: Geometry 9 1 - figure 2",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "D…"
+      ],
+      "mechanism": [
+        "Analytic geometry",
+        "Diagram: Geometry 9 1 - figure 1",
+        "Diagram: Geometry 9 1 - figure 2",
+        "Diagram: Geometry 9 1 - figure 3"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "S…",
+        "Se…",
+        "Lin…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "C…",
+        "Fi…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…"
+      ],
+      "workedPractice": [
+        "…",
+        "Q…",
+        "Q3…",
+        "Q4.…"
+      ],
+      "examFocus": [
+        "…",
+        "B…",
+        "Re…"
+      ]
+    },
+    "summary": "Angle bisectors of pairs of straight lines: the equal-distance locus made algebraic. Normalise each line into a signed distance, equate up to plus/minus, and the two perpendicular bisector equations fall out. The constants-positive convention plus the a1a2 + b1b2 dot-product rule classify acute versus obtuse and select the origin's wedge; the tangent test (compare with 1) certifies the label geometrically. Perpendicularity of the bisector pair is an identity - the built-in falsification test for every computation."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "Q1. **NEB-style (5m):** Find the equations of the bisectors of the angles between the coordinate axes x = 0 and y = 0. **Solution.** Standardised forms: $x=0$ (i.e. $1\\cdot x+0\\cdot y+0=0$) and $y=0$; normalisers both 1. Bisectors: $x=\\pm y$ ⟹ $y=x$ and $y=-x$ - the two 45-degree lines through the origin, perpendicular as required. Deep point: the coordinate axes are the bisector machinery's simplest input - equal normalisers, zero constants, and the answer's symmetry is visible before any algebra.",
+      "Q2. **NEB-style (6m):** Find the bisector of the angle between 4x + 3y - 12 = 0 and 3x + 4y - 6 = 0 that contains the origin. **Solution.** Standardise: L$_1$ as $-4x-3y+12=0$, L$_2$ as $-3x-4y+6=0$ (both constants positive). Normalisers both 5. (+) bisector: $-4x-3y+12=-3x-4y+6$ ⟹ $-x+y+6=0$, i.e. $y=x-6$. Origin's wedge: (0,0) gives $+\\frac{12}5$ and $+\\frac65$ - both positive, the same-signed region ⟹ the (+) bisector $y=x-6$ bisects the origin's angle. Deep point: with constants positive the origin is automatically on the (+) side of both lines - the selection is the convention's corollary, not a new computation.",
+      "Q3. **NEB-style (6m):** Verify that the point (3, -3) on the bisector y = -x is equidistant from the axes x = 0 and y = 0. **Solution.** Distance to x = 0 (the y-axis): $|3|=3$. Distance to y = 0 (the x-axis): $|-3|=3$ ✓ equal. The point lies on $y=-x$: $-3=-3$ ✓. Deep point: equidistance from the axes is exactly $|x|=|y|$ - the bisector equations $y=\\pm x$ are that condition written as lines; the definition and the equations are the same statement.",
+      "Q4. **NEB-style (5m):** Show that the bisectors y = x and y = -x of the coordinate axes are perpendicular. **Solution.** Slopes 1 and $-1$ ⟹ product $-1$ ⟹ perpendicular ✓. In general: the two bisectors of any pair of intersecting lines are perpendicular - algebraically the normalised coefficients' cross terms cancel in the dot product; geometrically the two half-angles (acute and obtuse sides) are complementary. Deep point: the perpendicularity is the bisector system's invariant - it holds for every pair, which is what makes it a falsification test for computed bisectors.",
+      "Q5. **NEB-style (6m):** For the lines x + 2y - 5 = 0 and 4x + 2y + 9 = 0, determine which bisector is acute without computing the bisectors, then verify with the tangent test on 6x + 6y - 1 = 0. **Solution.** Standardise L$_1$ as $-x-2y+5=0$; rule: $a_1a_2+b_1b_2=(-1)(4)+(-2)(2)=-8<0$ ⟹ the (+) bisector is acute. Compute (+): $\\frac{-x-2y+5}{\\sqrt5}=\\frac{4x+2y+9}{2\\sqrt5}$ ⟹ $2(-x-2y+5)=4x+2y+9$ ⟹ $6x+6y-1=0$. Tangent test: bisector slope $-1$, L$_1$ slope $-\\frac12$: $\\tan\\theta=\\frac{|-1+\\frac12|}{1+\\frac12}=\\frac13<1$ ⟹ acute ✓ - algebra and geometry agree. Deep point: the rule classifies cheaply, the tangent test certifies independently - dual-channel agreement is the standard of proof."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Geometry 9-1\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Geometry 9-1 — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Distance: d = √((x₂−x₁)² + (y₂−y₁)²); midpoint M = ((x₁+x₂)/2, (y₁+y₂)/2)",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Slope: m = (y₂−y₁)/(x₂−x₁); parallel m₁ = m₂; perpendicular m₁·m₂ = −1",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Section formula (m:n internal): ((mx₂+nx₁)/(m+n), (my₂+ny₁)/(m+n)); centroid = mean of vertices",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "❌ The distance formula works without the absolute value. ✅ Distance is non-negative",
+          "the absolute value guards the sign of ax₁+by₁+c."
+        ],
+        [
+          "❌ The two angle bisectors are the same line written twice. ✅ The ± in the formula gives two distinct, mutually perpendicular lines",
+          "internal and external bisectors."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Distance: d = √((x₂−x₁)² + (y₂−y₁)²); midpoint M = ((x₁+x₂)/2, (y₁+y₂)/2)",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Slope: m = (y₂−y₁)/(x₂−x₁); parallel m₁ = m₂; perpendicular m₁·m₂ = −1",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Section formula (m:n internal): ((mx₂+nx₁)/(m+n), (my₂+ny₁)/(m+n)); centroid = mean of vertices",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Distance of (x₁,y₁) from ax+by+c=0 is:",
+          "B",
+          "Absolute value makes the distance non-negative."
+        ],
+        [
+          "Q2",
+          "The two angle bisectors are:",
+          "B",
+          "Internal and external bisectors meet at 90°."
+        ],
+        [
+          "Q3",
+          "Lines a₁x+b₁y+c₁=0 and a₂x+b₂y+c₂=0 are perpendicular when:",
+          "A",
+          "m₁m₂ = −1 translates to a₁a₂ + b₁b₂ = 0."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Function and tangent slope",
+      "type": "line-graph",
+      "xAxis": "x",
+      "yAxis": "f(x) and f'(x)",
+      "relation": "Derivative at a point equals slope of tangent to f(x)",
+      "shapeDescription": "Tangent line touches curve at one point; slope changes with x",
+      "examUse": "Interpret max/min and monotonicity in 8-mark LAQ",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Geometry 9-1 — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Geometry 9-1  diagram",
+      "schematic": true,
+      "nodes": [
+        "Geometry 9-1",
+        "Analytic geometry",
+        "Diagram: Geometry 9 1 - figure 1",
+        "Diagram: Geometry 9 1 - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Geometry 9-1 — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Geometry 9-1 labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Distance: d = √((x₂−x₁)² + (y₂−y₁)²); midpoint M = ((x₁+x₂)/2, (y₁+y₂)/2)",
+        "Slope: m = (y₂−y₁)/(x₂−x₁); parallel m₁ = m₂; perpendicular m₁·m₂ = −1"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Geometry 9-1",
+    "classification": "Syllabus topic",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Angle bisectors of pairs of straight lines: the equal-distance locus made algebraic. Normalise each line into a signed distance, equate up to plus/minus, and the two perpendicular bisector equations fall out. The constants-positive convention plus the a1a2 + b1b2 dot-product rule classify acute versus obtuse and select the origin's wedge; the tangent test (compare with 1) certifies the label geometrically. Perpendicularity of the bisector pair is an identity - the built-in falsification test for every computation."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Analytic geometry",
+          "Diagram: Geometry 9 1 - figure 1",
+          "Diagram: Geometry 9 1 - figure 2",
+          "Diagram: Geometry 9 1 - figure 3",
+          "Two lines are perpendicular exactly when the product of their slopes is −1, provided neither is vertical.",
+          "The section formula divides a segment internally in a given ratio, and the centroid of a triangle is its special case with ratio 2:1 from each vertex to the opposite side's midpoint."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Distance: d = √((x₂−x₁)² + (y₂−y₁)²); midpoint M = ((x₁+x₂)/2, (y₁+y₂)/2)",
+          "Slope: m = (y₂−y₁)/(x₂−x₁); parallel m₁ = m₂; perpendicular m₁·m₂ = −1",
+          "Section formula (m:n internal): ((mx₂+nx₁)/(m+n), (my₂+ny₁)/(m+n)); centroid = mean of vertices",
+          "Line forms: y − y₁ = m(x − x₁); ax + by + c = 0; distance from point = |ax₁+by₁+c|/√(a²+b²)"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": []
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ The distance formula works without the absolute value. ✅ Distance is non-negative — the absolute value guards the sign of ax₁+by₁+c.",
+          "❌ The two angle bisectors are the same line written twice. ✅ The ± in the formula gives two distinct, mutually perpendicular lines — internal and external bisectors."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Distance-from-point-to-line: write the formula with absolute value and the √(a²+b²) denominator — both parts carry marks.",
+          "Bisector selection: flip signs so c₁c₂ > 0, then + gives the origin-side bisector — show the sign work."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Q1. **NEB-style (5m):** Find the equations of the bisectors of the angles between the coordinate axes x = 0 and y = 0. **Solution.** Standardised forms: $x=0$ (i.e. $1\\cdot x+0\\cdot y+0=0$) and $y=0$; normalisers both 1. Bisectors: $x=\\pm y$ ⟹ $y=x$ and $y=-x$ - the two 45-degree lines through the origin, perpendicular as required. Deep point: the coordinate axes are the bisector machinery's simplest input - equal normalisers, zero constants, and the answer's symmetry is visible before any algebra.",
+          "Q2. **NEB-style (6m):** Find the bisector of the angle between 4x + 3y - 12 = 0 and 3x + 4y - 6 = 0 that contains the origin. **Solution.** Standardise: L$_1$ as $-4x-3y+12=0$, L$_2$ as $-3x-4y+6=0$ (both constants positive). Normalisers both 5. (+) bisector: $-4x-3y+12=-3x-4y+6$ ⟹ $-x+y+6=0$, i.e. $y=x-6$. Origin's wedge: (0,0) gives $+\\frac{12}5$ and $+\\frac65$ - both positive, the same-signed region ⟹ the (+) bisector $y=x-6$ bisects the origin's angle. Deep point: with constants positive the origin is automatically on the (+) side of both lines - the selection is the convention's corollary, not a new computation."
+        ]
+      }
+    ]
+  }
+}

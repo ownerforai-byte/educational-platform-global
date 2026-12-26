@@ -1,0 +1,614 @@
+{
+  "title": "Relation Between Prism Angle, Minimum Deviation and Refractive Index",
+  "unitSlug": "refraction-through-prisms",
+  "topicSlug": "prism-formula",
+  "topicTitle": "Prism formula — relation between A, δ_min and n",
+  "relevance": 100,
+  "notes": [
+    "**The prism formula:** $\\boxed{n = \\frac{\\sin\\left(\\frac{A + \\delta_{min}}{2}\\right)}{\\sin\\left(\\frac{A}{2}\\right)}}$ where $n$ is the refractive index of the prism material, $A$ is the prism angle, and $\\delta_{min}$ is the angle of minimum deviation.",
+    "**Derivation at minimum deviation:** At minimum deviation, $i = e$ and $r_1 = r_2 = r = A/2$. From Snell's law at the first face: $n = \\frac{\\sin i}{\\sin r} = \\frac{\\sin i}{\\sin(A/2)}$.",
+    "**Finding i at minimum deviation:** Since $\\delta_{min} = i + e - A = 2i - A$, we get $i = \\frac{A + \\delta_{min}}{2}$. Substituting into Snell's law: $n = \\frac{\\sin\\frac{A+\\delta_{min}}{2}}{\\sin\\frac{A}{2}}$.",
+    "**Measuring n experimentally:** (1) Place the prism on a spectrometer table. (2) Direct a parallel beam of monochromatic light at one face. (3) Rotate the prism to find the position of minimum deviation. (4) Measure $\\delta_{min}$. (5) Measure $A$ separately. (6) Calculate $n$ using the formula.",
+    "**Thin prism approximation:** For small $A$ (typically $A < 10°$), $\\sin\\frac{A}{2} \\approx \\frac{A}{2}$ and $\\sin\\frac{A+\\delta_{min}}{2} \\approx \\frac{A+\\delta_{min}}{2}$. The formula simplifies to: $n \\approx 1 + \\frac{\\delta_{min}}{A}$, or $\\delta_{min} \\approx (n-1)A$.",
+    "**Dispersion and the prism formula:** Since $n$ varies with wavelength (normal dispersion: $n_{violet} > n_{red}$), each color has a different $\\delta_{min}$. This is why a prism separates white light into a spectrum.",
+    "**Refractive index from deviation:** If you know $A$ and measure $\\delta_{min}$, you can find $n$. Conversely, if you know $n$ and measure $\\delta_{min}$, you can find $A$ (useful for identifying unknown prism materials).",
+    "**Wavelength dependence:** For crown glass: $n_{red} \\approx 1.514$, $n_{yellow} \\approx 1.517$, $n_{violet} \\approx 1.532$. For flint glass: $n_{red} \\approx 1.620$, $n_{violet} \\approx 1.662$. Flint glass produces more dispersion (wider spectrum).",
+    "**Deviation for different colors:** At minimum deviation, $\\delta_{min} = 2i - A$. Since $i$ depends on $n$ (via Snell's law), and $n$ depends on wavelength, each color has a different $\\delta_{min}$. Violet deviates most, red deviates least.",
+    "**Angular dispersion:** The angular separation between two colors is $\\delta_{min}(\\lambda_1) - \\delta_{min}(\\lambda_2)$. For a prism with $A = 60°$ and $\\Delta n = 0.018$ (flint glass), the angular dispersion is approximately $\\Delta\\delta \\approx \\frac{d\\delta}{dn}\\Delta n \\approx \\frac{2\\sin(A/2)}{\\cos((A+\\delta)/2)}\\Delta n$.",
+    "**Mean deviation:** The deviation for yellow (sodium D line, 589 nm) is often taken as the mean deviation. This is the wavelength most sensitive to the human eye and is used as the reference in many measurements.",
+    "**Practical application — gemology:** Gemologists use the refractive index (measured via minimum deviation) to identify gemstones. Different gem materials have characteristic refractive indices: quartz ($n \\approx 1.54$), ruby ($n \\approx 1.76$), diamond ($n \\approx 2.42$).",
+    "**Limit of the formula:** The formula assumes the prism is surrounded by air ($n_{air} \\approx 1$). If the prism is in another medium, replace $n$ with $n_{prism}/n_{medium}$. For example, in water: $n_{rel} = n_{glass}/n_{water} \\approx 1.5/1.33 = 1.13$.",
+    "**NEB exam focus:** Derive the prism formula from Snell's law and the minimum deviation condition. Use it to calculate $n$, $A$, or $\\delta_{min}$ when two are known. Distinguish between the general deviation formula and the minimum deviation formula.",
+    "**Common values to remember:** For common glass ($n \\approx 1.5$) and $A = 60°$: $\\delta_{min} \\approx 37°$. For flint glass ($n \\approx 1.65$) and $A = 60°$: $\\delta_{min} \\approx 50°$.",
+    "**Minimum deviation — significance classified**\n\n| Aspect | Fact | Use |\n|---|---|---|\n| Occurrence | Symmetric ray path | e = i |\n| Formula | n from A and Dm | Spectrometer method |\n| Thin prism | d = (n-1)A | Small angles only |",
+    "## Prisms",
+    "A prism bends light twice; the deviation depends on the apex angle A and the refractive index: n = sin((A+Dm)/2)/sin(A/2) at minimum deviation Dm. White light disperses into a spectrum because n varies with wavelength (violet bends more than red), giving the rainbow and prism spectrum.",
+    "### Diagram: Prism formula - figure 1\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Prism formula - figure 1 axes sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">independent quantity</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">dependent quantity</text>\n  <polyline points=\"80,220 180,190 280,120 380,90 460,60\" fill=\"none\" stroke=\"#2b6cb0\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">typical relation</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Prism formula - figure 1</text>\n</svg>\n```",
+    "### Diagram: Prism formula - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Prism formula - figure 2 cause and effect\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">law</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">equation</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">result</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Prism formula - figure 2</text>\n</svg>\n```",
+    "### Diagram: Prism formula - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Prism formula - figure 3 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">quantity</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">symbol</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">SI unit</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">force</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">F</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">newton</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">E</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">joule</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">power</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">P</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">watt</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Prism formula - figure 3</text>\n</svg>\n```",
+    "### Diagram: Prism formula - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Prism formula - figure 4 labelled sketch\">\n<ellipse cx=\"300\" cy=\"150\" rx=\"55\" ry=\"55\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"154\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">system</text>\n  <line x1=\"300.0\" y1=\"95.0\" x2=\"300.0\" y2=\"20.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"300.0\" cy=\"95.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"300.0\" y=\"24.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">direction</text>\n  <line x1=\"355.0\" y1=\"150.0\" x2=\"430.0\" y2=\"150.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"355.0\" cy=\"150.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"430.0\" y=\"154.0\" text-anchor=\"start\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">magnitude</text>\n  <line x1=\"300.0\" y1=\"205.0\" x2=\"300.0\" y2=\"280.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"300.0\" cy=\"205.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"300.0\" y=\"284.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">surface</text>\n  <line x1=\"245.0\" y1=\"150.0\" x2=\"170.0\" y2=\"150.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"245.0\" cy=\"150.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"170.0\" y=\"154.0\" text-anchor=\"end\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observer</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Prism formula - figure 4</text>\n</svg>\n```",
+    "### Diagram: Prism formula - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Prism formula - figure 5 process order\">\n<line x1=\"40\" y1=\"150\" x2=\"560\" y2=\"150\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"566,150 554,145 554,155\" fill=\"#4a5568\"/>\n  <circle cx=\"60\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"60\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">setup</text>\n  <text x=\"60\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">define</text>\n  <circle cx=\"180\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"180\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observe</text>\n  <text x=\"180\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">measure</text>\n  <circle cx=\"300\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"300\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">apply</text>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">formula</text>\n  <circle cx=\"420\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"420\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">check</text>\n  <text x=\"420\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">units</text>\n  <circle cx=\"540\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"540\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">conclude</text>\n  <text x=\"540\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">answer</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Prism formula - figure 5</text>\n</svg>\n```"
+  ],
+  "confusion": [
+    "❌ The prism formula $n = \\sin\\frac{A+\\delta}{2}/\\sin\\frac{A}{2}$ works for ANY angle of incidence. ✅ This formula is ONLY valid at minimum deviation. For arbitrary incidence, you must use the general formulas: $\\delta = i + e - A$ and Snell's law at each face.",
+    "❌ All colors deviate by the same amount through a prism. ✅ Different wavelengths have different refractive indices (dispersion). Violet light ($\\lambda \\approx 400$ nm) has a higher $n$ and deviates MORE than red light ($\\lambda \\approx 700$ nm).",
+    "❌ The prism formula gives $n$ directly without measuring $\\delta_{min}$. ✅ You must measure BOTH $A$ and $\\delta_{min}$ experimentally. The formula relates them to $n$, but you need at least two of the three quantities to find the third.",
+    "❌ A larger prism angle always gives larger minimum deviation. ✅ Generally yes, but the relationship is not linear. For a fixed $n$, as $A$ increases, $\\delta_{min}$ increases, but the rate of increase depends on the trigonometric functions involved.",
+    "❌ The thin prism approximation $\\delta_{min} = (n-1)A$ is exact for all prism angles. ✅ It is an approximation valid only for small $A$ (typically $< 10°$). For larger angles, use the full formula with sine functions.",
+    "❌ The refractive index is the same for all wavelengths. ✅ Refractive index depends on wavelength (Cauchy's equation: $n(\\lambda) = A + B/\\lambda^2 + C/\\lambda^4$). This wavelength dependence is what causes dispersion in prisms.",
+    "❌ You can use the prism formula when the prism is immersed in water. ✅ The formula assumes the prism is in air. In water, use the RELATIVE refractive index: $n_{rel} = n_{prism}/n_{water}$. The deviation will be smaller because $n_{rel}$ is closer to 1."
+  ],
+  "practice": [
+    "A prism has $A = 60°$ and $\\delta_{min} = 37°$. Find the refractive index. $n = \\frac{\\sin\\frac{60+37}{2}}{\\sin\\frac{60}{2}} = \\frac{\\sin 48.5°}{\\sin 30°} = \\frac{0.749}{0.5} = 1.498 \\approx 1.50$. This is typical crown glass.",
+    "For a prism with $n = 1.6$ and $A = 50°$, find $\\delta_{min}$. $1.6 = \\frac{\\sin\\frac{50+\\delta_{min}}{2}}{\\sin 25°}$. $\\sin\\frac{50+\\delta_{min}}{2} = 1.6 \\times 0.4226 = 0.6762$. $\\frac{50+\\delta_{min}}{2} = \\arcsin(0.6762) = 42.55°$. $\\delta_{min} = 85.1 - 50 = 35.1°$.",
+    "A thin prism produces a deviation of 4° for yellow light. If $n = 1.5$, find the prism angle. Using $\\delta_{min} = (n-1)A$: $4° = (1.5 - 1)A = 0.5A$. $A = 8°$. Check: $n = 1 + 4/8 = 1.5$. ✓",
+    "Red and violet light pass through a prism with $A = 60°$. $n_{red} = 1.514$, $n_{violet} = 1.532$. Find the angular dispersion. For red: $\\sin\\frac{60+\\delta_r}{2} = 1.514 \\times 0.5 = 0.757 \\Rightarrow \\frac{60+\\delta_r}{2} = 49.2° \\Rightarrow \\delta_r = 38.4°$. For violet: $\\sin\\frac{60+\\delta_v}{2} = 1.532 \\times 0.5 = 0.766 \\Rightarrow \\frac{60+\\delta_v}{2} = 50.0° \\Rightarrow \\delta_v = 40.0°$. Angular dispersion $= 40.0 - 38.4 = 1.6°$.",
+    "A prism in water ($n_{water} = 1.33$) has $n_{glass} = 1.5$. Find the relative refractive index and the minimum deviation for $A = 60°$. $n_{rel} = 1.5/1.33 = 1.128$. $\\sin\\frac{60+\\delta_{min}}{2} = 1.128 \\times 0.5 = 0.564$. $\\frac{60+\\delta_{min}}{2} = 34.3°$. $\\delta_{min} = 68.6 - 60 = 8.6°$. Much smaller than in air (37°) because the index contrast is smaller.",
+    "Show that for a given prism material, the minimum deviation increases with prism angle. Taking the derivative of $\\delta_{min}$ with respect to $A$: from $n\\sin(A/2) = \\sin((A+\\delta_{min})/2)$, implicit differentiation shows $\\frac{d\\delta_{min}}{dA} > 0$ for all $A < 90°$."
+  ],
+  "universalFacts": [
+    "The prism formula was derived by W. Thomson (Lord Kelvin) in the 19th century, though the underlying principles of Snell's law and minimum deviation were known since the 17th century.",
+    "Diamond's high refractive index ($n \\approx 2.42$) is why it produces such brilliant dispersion (fire). A diamond prism would separate white light much more effectively than a glass prism.",
+    "The Cauchy equation $n(\\lambda) = A + B/\\lambda^2 + C/\\lambda^4$ describes how refractive index varies with wavelength. This is why blue light always bends more than red light in any dispersive medium.",
+    "In spectroscopy, prisms were replaced by diffraction gratings for high-precision work because gratings provide linear dispersion (angle proportional to wavelength), while prisms have nonlinear dispersion.",
+    "The minimum deviation method is so accurate that it can determine refractive index to 5 significant figures. This precision is essential in optics design for cameras, microscopes, and telescopes."
+  ],
+  "animation3D": "refraction-through-prisms",
+  "motionGraphics": "refraction-through-prisms",
+  "examples": [
+    "Example: A = 60°, δ_m = 40°: n = sin 50°/sin 30° = 0.766/0.5 ≈ 1.53 — the classic measurement of glass refractive index.",
+    "Example: thin prism A = 5°, n = 1.5 → δ = 0.5 × 5° = 2.5° — deviation independent of incidence angle for thin prisms."
+  ],
+  "practiceQuestions": [
+    "Q2. Solve problems related to Prism formula — relation between A, δ_min and n.",
+    "Q3. Differentiate between various aspects of Prism formula — relation between A, δ_min and n.",
+    "Q4. Derive the key formula related to Prism formula — relation between A, δ_min and n.",
+    "Q5. What are the applications of Prism formula — relation between A, δ_min and n?"
+  ],
+  "summary": "Prism formula — relation between A, δ_min and n is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
+  "specialNotes": [
+    "Optical fibres use continuous TIR at grazing incidence — explain the core-and-cladding design."
+  ],
+  "importantStatements": [
+    "At minimum deviation the ray passes symmetrically through the prism, and the refractive index follows from the prism formula.",
+    "For a thin prism the angle of deviation is independent of the angle of incidence and equals (n − 1)A."
+  ],
+  "importantNotes": [
+    "Prism relations ride on Snell's law (n = c/v): at minimum deviation r₁ = r₂ = A/2 and i = (A + δ_m)/2, so μ = sin((A + δ_m)/2)/sin(A/2) — one measured angle pins the index.",
+    "Prisms and TIR: if the incidence angle is too shallow, the second face exceeds C (sin C = 1/n) and the ray reflects internally instead of exiting — the reason some prism entrances show no emergent beam at all."
+  ],
+  "examShortTricks": [
+    "At δ_m substitute r = A/2 directly into Snell — the symmetric condition halves the algebra.",
+    "Thin-prism deviation δ = (n − 1)A is independent of i — a one-line answer worth memorising."
+  ],
+  "examNotes": [
+    "Exam Tip 1: Focus on numerical problems from Prism formula — relation between A, δ_min and n",
+    "Exam Tip 2: Practice previous year questions on Prism formula — relation between A, δ_min and n",
+    "Exam Tip 4: Learn the derivations for Prism formula — relation between A, δ_min and n thoroughly",
+    "Exam Tip 5: Review common mistakes related to Prism formula — relation between A, δ_min and n"
+  ],
+  "mcs": [
+    {
+      "question": "The critical angle for a medium of n = 2 is:",
+      "options": [
+        "30°",
+        "45°",
+        "60°",
+        "90°"
+      ],
+      "answer": "A",
+      "explanation": "sin C = 1/2."
+    },
+    {
+      "question": "Light travelling from glass to air above C undergoes:",
+      "options": [
+        "Refraction",
+        "Absorption",
+        "Total internal reflection",
+        "Dispersion"
+      ],
+      "answer": "C",
+      "explanation": "No refracted ray."
+    },
+    {
+      "question": "Which statement about Prism formula — relation between A, δ_min and n is FALSE?",
+      "options": [
+        "True statement A",
+        "True statement B",
+        "False statement C",
+        "True statement D"
+      ],
+      "answer": "C"
+    }
+  ],
+  "importantConcepts": [
+    "Minimum deviation is symmetric: the ray inside the prism runs parallel to the base, and i = e — the experimental condition that makes n measurable.",
+    "Dispersion follows because n varies with λ: violet bends more (higher n) → violet deviated most, red least, giving the spectrum."
+  ],
+  "importantTasks": [
+    "Compute one refraction angle and one critical angle."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "State the laws of refraction and explain refractive index relations.",
+      "steps": [
+        "sin i/sin r = n₂₁ (Snell)",
+        "n₂₁ = n₂/n₁; n = c/v — optical density",
+        "Lateral shift through a glass slab: t sin(i−r)/cos r",
+        "Reversibility of light paths"
+      ],
+      "answer": "Refraction bends light per Snell's law; refractive index measures optical density."
+    },
+    {
+      "id": "2",
+      "question": "Explain total internal reflection and its applications.",
+      "steps": [
+        "Condition: dense → rare medium AND i > critical angle C",
+        "sin C = 1/n",
+        "Applications — optical fibres, prisms in binoculars, mirage/diamond brilliance"
+      ],
+      "answer": "Beyond the critical angle light reflects totally — the basis of fibre optics."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "The critical angle for a medium of n = 2 is:",
+      "options": [
+        "30°",
+        "45°",
+        "60°",
+        "90°"
+      ],
+      "answer": "A",
+      "explanation": "sin C = 1/2."
+    },
+    {
+      "question": "Light travelling from glass to air above C undergoes:",
+      "options": [
+        "Refraction",
+        "Absorption",
+        "Total internal reflection",
+        "Dispersion"
+      ],
+      "answer": "C",
+      "explanation": "No refracted ray."
+    }
+  ],
+  "numericals": [
+    "Problem: Light passes from water (n = 1.33) to glass (n = 1.5) at 40° incidence — find the refraction angle.",
+    "Problem: Find the critical angle for glass–air (n = 1.5)."
+  ],
+  "formulas": [
+    "Prism formula: n = sin((A + δ_m)/2)/sin(A/2)",
+    "At minimum deviation: i = e, r₁ = r₂ = A/2, ray parallel to the base",
+    "Deviation: δ = i + e − A; small-angle prism: δ = (n − 1)A"
+  ],
+  "keyPoints": [
+    "δ = i + e − A; n = sin((A+δm)/2)/sin(A/2)."
+  ],
+  "diagrams": [
+    {
+      "title": "Prism formula — relation between A, δ_min and n — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Prism formula — relation between A, δ_min and n Refraction through Prisms diagram",
+      "schematic": true,
+      "nodes": [
+        "Minimum deviation condition",
+        "Prism formula — relation between A, δ_min and n",
+        "Prisms",
+        "Diagram: Prism formula - figure 1",
+        "Diagram: Prism formula - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Prism formula — relation between A, δ_min and n — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Prism formula — relation between A, δ_min and n labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "δ = i + e − A; n = sin((A+δm)/2)/sin(A/2).",
+        "Prism formula: n = sin((A + δ_m)/2)/sin(A/2)",
+        "At minimum deviation: i = e, r₁ = r₂ = A/2, ray parallel to the base"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "refraction-through-prisms",
+    "syllabusIndex": 72,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Minimum deviation condition"
+    ],
+    "leadsTo": [
+      "Deviation in small-angle prism"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Derivation & proof",
+    "bloomLevel": "Apply",
+    "difficulty": "Advanced",
+    "nebContentArea": "Refraction through Prisms",
+    "nebPriorityScore": 58,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 72,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Refraction through Prisms), \"Prism formula — relation between A, δ_min and n\" is a derivation & proof topic. It builds on: Minimum deviation condition. It prepares the learner for: Deviation in small-angle prism. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Minimum deviation is symmetric: the ray inside the prism runs parallel to the base, and i = e — the experimental condition that makes n measurable.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Minimum deviation condition before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Minimum deviation is symmetric: the ray inside the prism runs parallel to the base, and i = e — the experimental condition that makes n measurable."
+      },
+      {
+        "stage": "Key principles",
+        "content": "δ = i + e − A; n = sin((A+δm)/2)/sin(A/2). · Minimum deviation is symmetric: the ray inside the prism runs parallel to the base, and i = e — the experimental condition that makes n measurable. · Dispersion follows because n varies with λ: violet bends more (higher n) → violet deviated most, red least, giving the spectrum."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Prism formula: n = sin((A + δ_m)/2)/sin(A/2) · At minimum deviation: i = e, r₁ = r₂ = A/2, ray parallel to the base · Deviation: δ = i + e − A; small-angle prism: δ = (n − 1)A"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Prisms → Diagram: Prism formula - figure 1 → Diagram: Prism formula - figure 2 → Diagram: Prism formula - figure 3"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Example: A = 60°, δ_m = 40°: n = sin 50°/sin 30° = 0.766/0.5 ≈ 1.53 — the classic measurement of glass refractive index. · Example: thin prism A = 5°, n = 1.5 → δ = 0.5 × 5° = 2.5° — deviation independent of incidence angle for thin prisms. · A prism has $A = 60°$ and $\\delta_{min} = 37°$. Find the refractive index. $n = \\frac{\\sin\\frac{60+37}{2}}{\\sin\\frac{60}{2}} = \\frac{\\sin 48.5°}{\\sin 30°} = \\frac{0.749}{0.5} = 1.498 \\approx 1.50$. This is typical crown glass."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Exam Tip 1: Focus on numerical problems from Prism formula — relation between A, δ_min and n · Exam Tip 2: Practice previous year questions on Prism formula — relation between A, δ_min and n · Exam Tip 4: Learn the derivations for Prism formula — relation between A, δ_min and n thoroughly"
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Minimum deviation condition",
+      "Read the core definition: Minimum deviation is symmetric: the ray inside the prism runs parallel to the base, and i = e — the experimental condition that makes n meas…",
+      "Study Prisms",
+      "Study Diagram: Prism formula - figure 1",
+      "Study Diagram: Prism formula - figure 2",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "M…",
+        "Di…"
+      ],
+      "mechanism": [
+        "Prisms",
+        "Diagram: Prism formula - figure 1",
+        "Diagram: Prism formula - figure 2",
+        "Diagram: Prism formula - figure 3"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "A…",
+        "De…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "E…",
+        "A…",
+        "For…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…",
+        "❌ A…"
+      ],
+      "workedPractice": [
+        "…",
+        "Q…",
+        "Q3…",
+        "Q4.…"
+      ],
+      "examFocus": [
+        "…",
+        "E…",
+        "Ex…",
+        "Exa…"
+      ]
+    },
+    "summary": "Prism formula — relation between A, δ_min and n is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "Q2. Solve problems related to Prism formula — relation between A, δ_min and n.",
+      "Q3. Differentiate between various aspects of Prism formula — relation between A, δ_min and n.",
+      "Q4. Derive the key formula related to Prism formula — relation between A, δ_min and n.",
+      "Q5. What are the applications of Prism formula — relation between A, δ_min and n?"
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Prism formula — relation between A, δ_min and n\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Prism formula — relation between A, δ_min and n — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "δ = i + e − A; n = sin((A+δm)/2)/sin(A/2).",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Prism formula: n = sin((A + δ_m)/2)/sin(A/2)",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "At minimum deviation: i = e, r₁ = r₂ = A/2, ray parallel to the base",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Deviation: δ = i + e − A; small-angle prism: δ = (n − 1)A",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Minimum deviation is symmetric: the ray inside the prism runs parallel to the base, and i = e — the experimental condition that makes n measurable.",
+          "definition"
+        ],
+        [
+          "Core concept",
+          "Dispersion follows because n varies with λ: violet bends more (higher n) → violet deviated most, red least, giving the spectrum.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "❌ The prism formula $n = \\sin\\frac{A+\\delta}{2}/\\sin\\frac{A}{2}$ works for ANY angle of incidence. ✅ This formula is ONLY valid at minimum deviation. For arbitr…",
+          "$\\delta = i + e - A$ and Snell's law at each face."
+        ],
+        [
+          "Common error",
+          "❌ All colors deviate by the same amount through a prism. ✅ Different wavelengths have different refractive indices (dispersion). Violet light ($\\lambda \\approx 400$ nm) has a higher $n$ and deviates MORE than red light ($\\lambda \\approx 700…"
+        ],
+        [
+          "Common error",
+          "❌ The prism formula gives $n$ directly without measuring $\\delta_{min}$. ✅ You must measure BOTH $A$ and $\\delta_{min}$ experimentally. The formula relates them to $n$, but you need at least two of the three quantities to find the third."
+        ],
+        [
+          "Common error",
+          "❌ A larger prism angle always gives larger minimum deviation. ✅ Generally yes, but the relationship is not linear. For a fixed $n$, as $A$ increases, $\\delta_{min}$ increases, but the rate of increase depends on the trigonometric functions…"
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Prism formula: n = sin((A + δ_m)/2)/sin(A/2)",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "At minimum deviation: i = e, r₁ = r₂ = A/2, ray parallel to the base",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Deviation: δ = i + e − A; small-angle prism: δ = (n − 1)A",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "At δ_m substitute r = A/2 directly into Snell — the symmetric condition halves the algebra.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Thin-prism deviation δ = (n − 1)A is independent of i — a one-line answer worth memorising.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The critical angle for a medium of n = 2 is:",
+          "A",
+          "sin C = 1/2."
+        ],
+        [
+          "Q2",
+          "Light travelling from glass to air above C undergoes:",
+          "C",
+          "No refracted ray."
+        ],
+        [
+          "Q3",
+          "Which statement about Prism formula — relation between A, δ_min and n is FALSE?",
+          "C"
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Prism formula — relation between A, δ_min and n — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Prism formula — relation between A, δ_min and n Refraction through Prisms diagram",
+      "schematic": true,
+      "nodes": [
+        "Minimum deviation condition",
+        "Prism formula — relation between A, δ_min and n",
+        "Prisms",
+        "Diagram: Prism formula - figure 1",
+        "Diagram: Prism formula - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Prism formula — relation between A, δ_min and n — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Prism formula — relation between A, δ_min and n labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "δ = i + e − A; n = sin((A+δm)/2)/sin(A/2).",
+        "Prism formula: n = sin((A + δ_m)/2)/sin(A/2)",
+        "At minimum deviation: i = e, r₁ = r₂ = A/2, ray parallel to the base"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Prism formula — relation between A, δ_min and n",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Prism formula — relation between A, δ_min and n is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
+          "Minimum deviation is symmetric: the ray inside the prism runs parallel to the base, and i = e — the experimental condition that makes n measurable.",
+          "Dispersion follows because n varies with λ: violet bends more (higher n) → violet deviated most, red least, giving the spectrum.",
+          "δ = i + e − A; n = sin((A+δm)/2)/sin(A/2)."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Prisms",
+          "Diagram: Prism formula - figure 1",
+          "Diagram: Prism formula - figure 2",
+          "Diagram: Prism formula - figure 3",
+          "At minimum deviation the ray passes symmetrically through the prism, and the refractive index follows from the prism formula.",
+          "For a thin prism the angle of deviation is independent of the angle of incidence and equals (n − 1)A."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Prism formula: n = sin((A + δ_m)/2)/sin(A/2)",
+          "At minimum deviation: i = e, r₁ = r₂ = A/2, ray parallel to the base",
+          "Deviation: δ = i + e − A; small-angle prism: δ = (n − 1)A"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Example: A = 60°, δ_m = 40°: n = sin 50°/sin 30° = 0.766/0.5 ≈ 1.53 — the classic measurement of glass refractive index.",
+          "Example: thin prism A = 5°, n = 1.5 → δ = 0.5 × 5° = 2.5° — deviation independent of incidence angle for thin prisms."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ The prism formula $n = \\sin\\frac{A+\\delta}{2}/\\sin\\frac{A}{2}$ works for ANY angle of incidence. ✅ This formula is ONLY valid at minimum deviation. For arbitrary incidence, you must use the general formulas: $\\delta = i + e - A$ and Snell's law at each face.",
+          "❌ All colors deviate by the same amount through a prism. ✅ Different wavelengths have different refractive indices (dispersion). Violet light ($\\lambda \\approx 400$ nm) has a higher $n$ and deviates MORE than red light ($\\lambda \\approx 700$ nm).",
+          "❌ The prism formula gives $n$ directly without measuring $\\delta_{min}$. ✅ You must measure BOTH $A$ and $\\delta_{min}$ experimentally. The formula relates them to $n$, but you need at least two of the three quantities to find the third.",
+          "❌ A larger prism angle always gives larger minimum deviation. ✅ Generally yes, but the relationship is not linear. For a fixed $n$, as $A$ increases, $\\delta_{min}$ increases, but the rate of increase depends on the trigonometric functions involved."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "At δ_m substitute r = A/2 directly into Snell — the symmetric condition halves the algebra.",
+          "Thin-prism deviation δ = (n − 1)A is independent of i — a one-line answer worth memorising.",
+          "Exam Tip 1: Focus on numerical problems from Prism formula — relation between A, δ_min and n",
+          "Exam Tip 2: Practice previous year questions on Prism formula — relation between A, δ_min and n"
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "Q2. Solve problems related to Prism formula — relation between A, δ_min and n."
+        ]
+      }
+    ]
+  }
+}
