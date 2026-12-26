@@ -516,5 +516,413 @@
   "source": "skeleton-v2",
   "numericals": [
     "Evidence-matching drill: assign ten evidences to their categories."
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Evidences of evolution: morphological, anatomical, paleontological, embryological and biochemical — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Evidences of evolution: morphological, anatomical, paleontological, embryological and biochemical Evolutionary Biology diagram",
+      "schematic": true,
+      "nodes": [
+        "Life and its origin: Oparin-Haldane theory, Miller and Urey's experiment",
+        "Evidences of evolution: morphological, anatomical, paleontological, embryological and biochemical",
+        "1. Topic Introduction — The Case for Evolution",
+        "2. The Five Lines of Evidence",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Evidences of evolution: morphological, anatomical, paleontological, embryological and biochemical — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Evidences of evolution: morphological, anatomical, paleontological, embryological and biochemical labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Morphological: homologous (forelimb of human/whale/bat/horse — divergent, common ancestry), analogous (butterfly vs bird wing — convergent), vestigial (appendix, coccyx), connecting links (Archaeopteryx, Peripatus).",
+        "Paleontological: fossils dated by stratigraphy and radioisotopes; sequence simple→complex; transitional fossils (Archaeopteryx, Tiktaalik).",
+        "Embryological: shared early embryos (gill pouches, tail). Biochemical: same genetic code; cytochrome c similarity tracks relatedness. Biogeographical: marsupials of Australia, Galápagos finches.",
+        "Homologous: same structure, different function, common origin (divergent evolution)",
+        "Analogous: different structure, same function, different origin (convergent evolution)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "biology",
+    "unitId": "evolutionary-biology",
+    "syllabusIndex": 25,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Life and its origin: Oparin-Haldane theory, Miller and Urey's experiment"
+    ],
+    "leadsTo": [
+      "Theories of evolution: Lamarckism, Darwinism and concept of Neo-Darwinism",
+      "Human evolution: Position of man in animal kingdom",
+      "Differences between new world monkeys and old-world monkeys, apes and man"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "biology",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Evolutionary Biology",
+    "nebPriorityScore": 71,
+    "nebPriorityTier": "high",
+    "nebPriorityRank": 25,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Biology (Evolutionary Biology), \"Evidences of evolution: morphological, anatomical, paleontological, embryological and biochemical\" is a quantitative concept topic. It builds on: Life and its origin: Oparin-Haldane theory, Miller and Urey's experiment. It prepares the learner for: Theories of evolution: Lamarckism, Darwinism and concept of Neo-Darwinism; Human evolution: Position of man in animal kingdom. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Convergent vs divergent evolution: homologous structures diverge from one ancestor; analogous structures converge from different ancestors — the same two words explain both sides of the comparison question.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Life and its origin: Oparin-Haldane theory, Miller and Urey's experiment before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Convergent vs divergent evolution: homologous structures diverge from one ancestor; analogous structures converge from different ancestors — the same two words explain both sides of the comparison question."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Morphological: homologous (forelimb of human/whale/bat/horse — divergent, common ancestry), analogous (butterfly vs bird wing — convergent), vestigial (appendix, coccyx), connecting links (Archaeopteryx, Peripatus). · Paleontological: fossils dated by stratigraphy and radioisotopes; sequence simple→complex; transitional fossils (Archaeopteryx, Tiktaalik). · Embryological: shared early embryos (gill pouches, tail). Biochemical: same genetic code; cytochrome c similarity tracks relatedness. Biogeographical: marsupials of Australia, Galápagos finches. · Convergent vs divergent evolution: homologous structures diverge from one ancestor; analogous structures converge from different ancestors — the same two words explain both sides of the comparison question."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Homologous: same structure, different function, common origin (divergent evolution) · Analogous: different structure, same function, different origin (convergent evolution) · Vestigial: reduced remnant of an ancestral organ · Molecular: DNA/protein similarity inversely related to evolutionary distance"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — The Case for Evolution → 2. The Five Lines of Evidence → 3. Conceptual Relationships → 4. Exam Orientation and Previous Year Questions (NEB)"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Archaeopteryx — Jurassic fossil with feathers AND teeth, clawed wings, bony tail: the reptile–bird link. · Why does the universal genetic code argue for a single origin of life?\n\nAnswer. All life — bacteria, archaea, plants, animals — uses the same DNA code, the same 20 amino acids, ATP as the energy currency and the same central dogma. If life had originated independently several times, each lineage would be expected to use a different code; the chance of every origin adopting one identical code is astronomically small. The shared code is therefore a homology — an inheritance from one common ancestor (LUCA) — biochemical evidence that all life descends from a single origin."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Most-tested: homologous vs analogous (2021, 2024), evidences with morphological + paleontological examples (2022, 2024). · \"Same bones, new jobs = homologous; new bones, same job = analogous.\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Life and its origin: Oparin-Haldane theory, Miller and Urey's experiment",
+      "Read the core definition: Convergent vs divergent evolution: homologous structures diverge from one ancestor; analogous structures converge from different ancestors —…",
+      "Study 1. Topic Introduction — The Case for Evolution",
+      "Study 2. The Five Lines of Evidence",
+      "Study 3. Conceptual Relationships",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — The Case for Evolution",
+        "2. The Five Lines of Evidence",
+        "3. Conceptual Relationships",
+        "4. Exam Orientation and Previous Year Questions (NEB)"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "A…",
+        "Ve…",
+        "Mol…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "W…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "T…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "Evolution is inferred, not assumed. Morphology shows homologous organs — the same bones serving different lives in human, whale, bat and horse — proving divergent evolution from common ancestry; analogous wings of butterfly and bird show convergence instead; vestigial appendix and coccyx are inherited footnotes; *Archaeopteryx* bridges reptile and bird. Paleontology supplies the direct record: fossils dated by strata and radioisotopes appear in exactly the order evolution predicts, from stromatolites to *Tiktaalik*. Embryology shows fish, chick and human sharing gill pouches and tails; biochemistry finds the same genetic code everywhere, with cytochrome c diverging exactly as relatedness requires; biogeography scatters marsupials and finches along ancestral lines. Five witnesses, one verdict: descent with modification."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**Q.** What are vestigial organs?\n\n**Answer.** Reduced, functionless remnants of organs that were **useful in ancestors** — e.g. the human appendix, coccyx, wisdom teeth and nictitating membrane, and the whale's pelvic bones. They are historical evidence of descent with modification: the structure persists in reduced form because its function was lost.",
+      "***Archaeopteryx*** — Jurassic fossil with feathers AND teeth, clawed wings, bony tail: the reptile–bird link.",
+      "Explain: Morphological: homologous (forelimb of human/whale/bat/horse — divergent, common ancestry), analogous (butterfly vs bird wing — convergent), vestigial (appendix, coccyx), connecting links (Archaeopteryx, Peripatus).",
+      "Explain: Paleontological: fossils dated by stratigraphy and radioisotopes; sequence simple→complex; transitional fossils (Archaeopteryx, Tiktaalik).",
+      "Explain: Embryological: shared early embryos (gill pouches, tail). Biochemical: same genetic code; cytochrome c similarity tracks relatedness. Biogeographical: marsupials of Australia, Galápagos finches."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Evidences of evolution: morphological, anatomical, paleontological, embryological and biochemical\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Evidences of evolution: morphological, anatomical, paleontological, embryological and biochemical — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Morphological: homologous (forelimb of human/whale/bat/horse — divergent, common ancestry), analogous (butterfly vs bird wing — convergent), vestigial (appendix, coccyx), connecting links (Archaeopteryx, Peripatus).",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Paleontological: fossils dated by stratigraphy and radioisotopes; sequence simple→complex; transitional fossils (Archaeopteryx, Tiktaalik).",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "Embryological: shared early embryos (gill pouches, tail). Biochemical: same genetic code; cytochrome c similarity tracks relatedness. Biogeographical: marsupials of Australia, Galápagos finches.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Homologous: same structure, different function, common origin (divergent evolution)",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Analogous: different structure, same function, different origin (convergent evolution)",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Vestigial: reduced remnant of an ancestral organ",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Homologous vs analogous",
+          "homologous = same bones, different jobs (divergence); analogous = different parts, same job (convergence). Memory — \"Homo = same anatomy; Analog = same action.\""
+        ],
+        [
+          "Vestigial vs atavistic",
+          "vestigial = permanently reduced remnant (appendix); atavistic = rare reappearance of an ancestral trait (human tail)."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Homologous: same structure, different function, common origin (divergent evolution)",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Analogous: different structure, same function, different origin (convergent evolution)",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Vestigial: reduced remnant of an ancestral organ",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "\"Same bones, new jobs = homologous; new bones, same job = analogous.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The wings of a bat and the wings of a bird are:",
+          "B"
+        ],
+        [
+          "Q2",
+          "Archaeopteryx is significant because it:",
+          "B"
+        ],
+        [
+          "Q3",
+          "The appendix in humans is an example of a:",
+          "C"
+        ],
+        [
+          "Q4",
+          "The similarity of cytochrome c across species is:",
+          "B"
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Population growth curve",
+      "type": "curve-graph",
+      "xAxis": "Time",
+      "yAxis": "Population size (N)",
+      "relation": "Exponential (J-shaped) vs logistic (S-shaped) growth",
+      "shapeDescription": "J-curve under unlimited resources; S-curve approaching carrying capacity K",
+      "examUse": "Compare exponential and logistic growth in Biology LAQ",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Evidences of evolution: morphological, anatomical, paleontological, embryological and biochemical — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Evidences of evolution: morphological, anatomical, paleontological, embryological and biochemical Evolutionary Biology diagram",
+      "schematic": true,
+      "nodes": [
+        "Life and its origin: Oparin-Haldane theory, Miller and Urey's experiment",
+        "Evidences of evolution: morphological, anatomical, paleontological, embryological and biochemical",
+        "1. Topic Introduction — The Case for Evolution",
+        "2. The Five Lines of Evidence",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Evidences of evolution: morphological, anatomical, paleontological, embryological and biochemical — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Evidences of evolution: morphological, anatomical, paleontological, embryological and biochemical labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Morphological: homologous (forelimb of human/whale/bat/horse — divergent, common ancestry), analogous (butterfly vs bird wing — convergent), vestigial (appendix, coccyx), connecting links (Archaeopteryx, Peripatus).",
+        "Paleontological: fossils dated by stratigraphy and radioisotopes; sequence simple→complex; transitional fossils (Archaeopteryx, Tiktaalik).",
+        "Embryological: shared early embryos (gill pouches, tail). Biochemical: same genetic code; cytochrome c similarity tracks relatedness. Biogeographical: marsupials of Australia, Galápagos finches.",
+        "Homologous: same structure, different function, common origin (divergent evolution)",
+        "Analogous: different structure, same function, different origin (convergent evolution)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Evidences of evolution: morphological, anatomical, paleontological, embryological and biochemical",
+    "classification": "NEB high priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Evolution is inferred, not assumed. Morphology shows homologous organs — the same bones serving different lives in human, whale, bat and horse — proving divergent evolution from common ancestry; analogous wings of butterfly and bird show convergence instead; vestigial appendix and coccyx are inherited footnotes; *Archaeopteryx* bridges reptile and bird. Paleontology supplies the direct record: fossils dated by strata and radioisotopes appear in exactly the order evolution predicts, from stromatolites to *Tiktaalik*. Embryology shows fish, chick and human sharing gill pouches and tails; biochemistry finds the same genetic code everywhere, with cytochrome c diverging exactly as relatedness requires; biogeography scatters marsupials and finches along ancestral lines. Five witnesses, one verdict: descent with modification.",
+          "**Convergent vs divergent evolution:** homologous structures diverge from one ancestor; analogous structures converge from different ancestors — the same two words explain both sides of the comparison question.",
+          "Morphological: homologous (forelimb of human/whale/bat/horse — divergent, common ancestry), analogous (butterfly vs bird wing — convergent), vestigial (appendix, coccyx), connecting links (Archaeopteryx, Peripatus).",
+          "Paleontological: fossils dated by stratigraphy and radioisotopes; sequence simple→complex; transitional fossils (Archaeopteryx, Tiktaalik)."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — The Case for Evolution",
+          "2. The Five Lines of Evidence",
+          "3. Conceptual Relationships",
+          "4. Exam Orientation and Previous Year Questions (NEB)",
+          "\"Evolution is confirmed by every independent line of evidence that has ever been examined.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Homologous: same structure, different function, common origin (divergent evolution)",
+          "Analogous: different structure, same function, different origin (convergent evolution)",
+          "Vestigial: reduced remnant of an ancestral organ",
+          "Molecular: DNA/protein similarity inversely related to evolutionary distance"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***Archaeopteryx*** — Jurassic fossil with feathers AND teeth, clawed wings, bony tail: the reptile–bird link."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**Homologous vs analogous:** homologous = same bones, different jobs (divergence); analogous = different parts, same job (convergence). Memory: \"Homo = same anatomy; Analog = same action.\"",
+          "**Vestigial vs atavistic:** vestigial = permanently reduced remnant (appendix); atavistic = rare reappearance of an ancestral trait (human tail)."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"Same bones, new jobs = homologous; new bones, same job = analogous.\"",
+          "Most-tested: homologous vs analogous (2021, 2024), evidences with morphological + paleontological examples (2022, 2024)."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**Q.** What are vestigial organs?\n\n**Answer.** Reduced, functionless remnants of organs that were **useful in ancestors** — e.g. the human appendix, coccyx, wisdom teeth and nictitating membrane, and the whale's pelvic bones. They are historical evidence of descent with modification: the structure persists in reduced form because its function was lost."
+        ]
+      }
+    ]
+  }
 }

@@ -473,6 +473,455 @@
       "caption": "Atwood machine (pulley system)",
       "imageUrl": null,
       "searchQuery": "Atwood machine pulley two masses diagram"
+    },
+    {
+      "title": "Conservation of Linear Momentum — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Conservation of Linear Momentum Dynamics diagram",
+      "schematic": true,
+      "nodes": [
+        "Linear momentum, impulse",
+        "Conservation of Linear Momentum",
+        "Newton's laws and momentum",
+        "Diagrams",
+        "Diagram: Free-body diagram (Wikimedia Commons)",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Conservation of Linear Momentum — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Conservation of Linear Momentum labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Isolated system = no external force.",
+        "Momentum is always conserved in collisions.",
+        "Kinetic energy is conserved ONLY in elastic collisions.",
+        "Conservation: $\\sum \\vec{p}_i = \\sum \\vec{p}_f$",
+        "1D Collision: $m_1 u_1 + m_2 u_2 = m_1 v_1 + m_2 v_2$"
+      ],
+      "source": "hd-enrichment"
     }
-  ]
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "dynamics",
+    "syllabusIndex": 24,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Linear momentum, impulse"
+    ],
+    "leadsTo": [
+      "Moment, torque and equilibrium",
+      "Solid friction: laws of solid friction and their verifications"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Dynamics",
+    "nebPriorityScore": 75,
+    "nebPriorityTier": "high",
+    "nebPriorityRank": 24,
+    "nebQuestionNumbers": "Group B SAQ (5 marks)",
+    "askingPattern": "Group B SAQ (5 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Dynamics), \"Conservation of Linear Momentum\" is a quantitative concept topic. It builds on: Linear momentum, impulse. It prepares the learner for: Application of Newton's laws; Moment, torque and equilibrium. NEB asks it through Group B SAQ (5 marks).",
+    "coreConcept": "Added new rich content for important Concepts.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Linear momentum, impulse before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Added new rich content for important Concepts."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Isolated system = no external force. · Momentum is always conserved in collisions. · Kinetic energy is conserved ONLY in elastic collisions. · Recoil and explosions are momentum conservation problems."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Conservation: $\\sum \\vec{p}_i = \\sum \\vec{p}_f$ · 1D Collision: $m_1 u_1 + m_2 u_2 = m_1 v_1 + m_2 v_2$ · Perfectly Inelastic: $m_1 u_1 + m_2 u_2 = (m_1 + m_2) v$ · Application formula for Conservation of Linear Momentum"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Newton's laws and momentum → Diagrams → Diagram: Free-body diagram (Wikimedia Commons) → Diagram: Conservation linear momentum - figure 3"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Example 1 (1D collision): $m_1 u_1 + m_2 u_2 = (m_1 + m_2) v$ for perfectly inelastic. · Example 2 (Explosion): A shell at rest breaks into two pieces $m_1, m_2$ with velocities $v_1, v_2$ such that $m_1 v_1 + m_2 v_2 = 0$. · Real-world application of Conservation of Linear Momentum"
+      },
+      {
+        "stage": "Exam link",
+        "content": "Exam Tip 1: Always state 'Assuming an isolated system' in theory answers. · Exam Tip 2: Check if the collision is elastic or inelastic before assuming KE conservation. · State the law precisely: 'If the net external force on a system is zero, its total linear momentum remains constant.'"
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Linear momentum, impulse",
+      "Read the core definition: Added new rich content for important Concepts.",
+      "Study Newton's laws and momentum",
+      "Study Diagrams",
+      "Study Diagram: Free-body diagram (Wikimedia Commons)",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "A…",
+        "Th…"
+      ],
+      "mechanism": [
+        "Newton's laws and momentum",
+        "Diagrams",
+        "Diagram: Free-body diagram (Wikimedia Commons)",
+        "Diagram: Conservation linear momentum - figure 3"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "1…",
+        "Pe…",
+        "App…",
+        "Deri…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "E…",
+        "Re…",
+        "Pra…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…",
+        "❌ '…"
+      ],
+      "workedPractice": [
+        "…",
+        "Q…",
+        "Q3…",
+        "Q4.…"
+      ],
+      "examFocus": [
+        "…",
+        "E…",
+        "St…",
+        "The…"
+      ]
+    },
+    "summary": "The law of conservation of linear momentum states that the total momentum of an isolated system remains constant. It is a powerful tool for solving collision, explosion, and recoil problems. While momentum is conserved in all collisions, kinetic energy is only conserved in perfectly elastic ones. Conservation of Linear Momentum is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "Q1. State the law of conservation of linear momentum.",
+      "Q2. Distinguish between elastic and inelastic collisions.",
+      "Q3. A 1 kg object moving at 10 m/s hits a 1 kg object at rest. If they stick, find the final velocity.",
+      "Q4. Explain why a rocket can accelerate in space.",
+      "Q2. Solve problems related to Conservation of Linear Momentum."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Conservation of Linear Momentum\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Conservation of Linear Momentum — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Isolated system = no external force.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Momentum is always conserved in collisions.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "Kinetic energy is conserved ONLY in elastic collisions.",
+          "concept"
+        ],
+        [
+          "Key point 4",
+          "Recoil and explosions are momentum conservation problems.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Conservation: $\\sum \\vec{p}_i = \\sum \\vec{p}_f$",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "1D Collision: $m_1 u_1 + m_2 u_2 = m_1 v_1 + m_2 v_2$",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ 'Momentum is conserved only in elastic collisions.' ✅ Momentum is conserved in ALL collisions (elastic or inelastic) as long as the system is isolated."
+        ],
+        [
+          "Common error",
+          "❌ 'Kinetic energy is always conserved in collisions.' ✅ Only in perfectly elastic collisions. In inelastic collisions, KE is lost."
+        ],
+        [
+          "Common error",
+          "❌ 'Internal forces change the total momentum.' ✅ Internal forces (like collision forces) cancel out in pairs (Newton's 3rd law) and do not change the total momentum of the system."
+        ],
+        [
+          "Common error",
+          "❌ 'Conservation of momentum applies to individual objects.' ✅ It applies to the SYSTEM of objects."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Conservation: $\\sum \\vec{p}_i = \\sum \\vec{p}_f$",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "1D Collision: $m_1 u_1 + m_2 u_2 = m_1 v_1 + m_2 v_2$",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Perfectly Inelastic: $m_1 u_1 + m_2 u_2 = (m_1 + m_2) v$",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Trick 1: If objects stick, use $m_1 u_1 + m_2 u_2 = (m_1 + m_2) v$.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Recoil: V = −mv/M — a 5 kg rifle firing a 0.02 kg bullet at 300 m/s kicks back at −1.2 m/s; the minus sign is the physics (opposite direction), not a typo.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Trick 3: Explosion: $m_1 v_1 = -m_2 v_2$.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "A 50 kg boy standing on a 100 kg boat at rest throws a 5 kg bag horizontally at 10 m/s. What is the boat's speed immediately after?",
+          "A"
+        ],
+        [
+          "Q2",
+          "In a perfectly inelastic collision between two bodies, which quantity is conserved?",
+          "C"
+        ],
+        [
+          "Q3",
+          "A gun of mass 5 kg fires a bullet of mass 20 g with a speed of 400 m/s. The recoil velocity of the gun is:",
+          "A"
+        ],
+        [
+          "Q4",
+          "Two bodies of masses m and 2m have equal kinetic energies. The ratio of their momenta (p₁/p₂) is:",
+          "A"
+        ],
+        [
+          "Q5",
+          "Which of the following is NOT an example of conservation of linear momentum?",
+          "B"
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Stress–strain curve",
+      "type": "curve-graph",
+      "xAxis": "Strain",
+      "yAxis": "Stress",
+      "relation": "Linear elastic region → yield point → plastic region → fracture",
+      "shapeDescription": "Initial straight line (Hooke's law), then yield plateau and necking",
+      "examUse": "Identify proportional limit, yield point and ultimate tensile strength",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Conservation of Linear Momentum — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Conservation of Linear Momentum Dynamics diagram",
+      "schematic": true,
+      "nodes": [
+        "Linear momentum, impulse",
+        "Conservation of Linear Momentum",
+        "Newton's laws and momentum",
+        "Diagrams",
+        "Diagram: Free-body diagram (Wikimedia Commons)",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Conservation of Linear Momentum — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Conservation of Linear Momentum labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Isolated system = no external force.",
+        "Momentum is always conserved in collisions.",
+        "Kinetic energy is conserved ONLY in elastic collisions.",
+        "Conservation: $\\sum \\vec{p}_i = \\sum \\vec{p}_f$",
+        "1D Collision: $m_1 u_1 + m_2 u_2 = m_1 v_1 + m_2 v_2$"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Conservation of Linear Momentum",
+    "classification": "NEB high priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "The law of conservation of linear momentum states that the total momentum of an isolated system remains constant. It is a powerful tool for solving collision, explosion, and recoil problems. While momentum is conserved in all collisions, kinetic energy is only conserved in perfectly elastic ones. Conservation of Linear Momentum is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
+          "Added new rich content for important Concepts.",
+          "The law of conservation of linear momentum: Σp = constant when ΣF_ext = 0 — one of the most fundamental laws in physics.",
+          "Newton's third law implies momentum conservation: action-reaction pairs produce equal and opposite momentum changes.",
+          "Isolated system = no external force.",
+          "Momentum is always conserved in collisions."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Newton's laws and momentum",
+          "Diagrams",
+          "Diagram: Free-body diagram (Wikimedia Commons)",
+          "Diagram: Conservation linear momentum - figure 3",
+          "The total linear momentum of an isolated system (zero net external force) remains constant in both magnitude and direction.",
+          "Newton's third law implies conservation of momentum: every action produces an equal and opposite reaction, so internal forces cannot change total momentum."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Conservation: $\\sum \\vec{p}_i = \\sum \\vec{p}_f$",
+          "1D Collision: $m_1 u_1 + m_2 u_2 = m_1 v_1 + m_2 v_2$",
+          "Perfectly Inelastic: $m_1 u_1 + m_2 u_2 = (m_1 + m_2) v$"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Example 1 (1D collision): $m_1 u_1 + m_2 u_2 = (m_1 + m_2) v$ for perfectly inelastic.",
+          "Example 2 (Explosion): A shell at rest breaks into two pieces $m_1, m_2$ with velocities $v_1, v_2$ such that $m_1 v_1 + m_2 v_2 = 0$.",
+          "Real-world application of Conservation of Linear Momentum",
+          "Practical demonstration of Conservation of Linear Momentum concepts"
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ 'Momentum is conserved only in elastic collisions.' ✅ Momentum is conserved in ALL collisions (elastic or inelastic) as long as the system is isolated.",
+          "❌ 'Kinetic energy is always conserved in collisions.' ✅ Only in perfectly elastic collisions. In inelastic collisions, KE is lost.",
+          "❌ 'Internal forces change the total momentum.' ✅ Internal forces (like collision forces) cancel out in pairs (Newton's 3rd law) and do not change the total momentum of the system.",
+          "❌ 'Conservation of momentum applies to individual objects.' ✅ It applies to the SYSTEM of objects."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Trick 1: If objects stick, use $m_1 u_1 + m_2 u_2 = (m_1 + m_2) v$.",
+          "Recoil: V = −mv/M — a 5 kg rifle firing a 0.02 kg bullet at 300 m/s kicks back at −1.2 m/s; the minus sign is the physics (opposite direction), not a typo.",
+          "Trick 3: Explosion: $m_1 v_1 = -m_2 v_2$.",
+          "Exam Tip 1: Always state 'Assuming an isolated system' in theory answers.",
+          "Exam Tip 2: Check if the collision is elastic or inelastic before assuming KE conservation."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks)",
+          "Q1. State the law of conservation of linear momentum.",
+          "Q2. Distinguish between elastic and inelastic collisions."
+        ]
+      }
+    ]
+  }
 }

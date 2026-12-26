@@ -299,6 +299,388 @@
       "caption": "L'Hôpital's rule application",
       "imageUrl": null,
       "searchQuery": "L Hopital rule 0/0 infinity form graph diagram"
+    },
+    {
+      "title": "Value of the Function — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Value of the Function  diagram",
+      "schematic": true,
+      "nodes": [
+        "Value of the Function",
+        "1. Topic Introduction — Substitution and Its Failure Modes",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Value of the Function — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Value of the Function labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Substitute first. Three outcomes: (1) a number - f continuous at a, lim = f(a), done; (2) 0/0 - indeterminate, transform by factoring, rationalising or standard limits; (3) c/0 with c != 0 - blow-up: |f| -> inf, and the two-sided limit DNE if the sides' signs disagree (1/x at 0: +inf right, -inf left). Polynomials, |x|, sin, cos, e^x continuous everywhere - substitution always licensed. Rationalising trick: multiply by the conjugate to expose the common factor. 0/0 richness: the rates of vanishing decide, the doorway to derivatives.",
+        "continuous f: lim_{x→a} f(x) = f(a)",
+        "(√x − √a)/(x − a) = 1/(√x + √a) (x ≠ a)"
+      ],
+      "source": "hd-enrichment"
     }
-  ]
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "mathematics",
+    "unitId": "calculus",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "mathematics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Mathematics (), \"Value of the Function\" is a quantitative concept topic. It is an entry concept of this unit. It completes the unit's conceptual chain.",
+    "coreConcept": "Substitution is the diagnosis: its outcome routes the problem to done, transform, or side-analysis - never skip the first substitution.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: ."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Substitution is the diagnosis: its outcome routes the problem to done, transform, or side-analysis - never skip the first substitution."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Substitute first. Three outcomes: (1) a number - f continuous at a, lim = f(a), done; (2) 0/0 - indeterminate, transform by factoring, rationalising or standard limits; (3) c/0 with c != 0 - blow-up: |f| -> inf, and the two-sided limit DNE if the sides' signs disagree (1/x at 0: +inf right, -inf left). Polynomials, |x|, sin, cos, e^x continuous everywhere - substitution always licensed. Rationalising trick: multiply by the conjugate to expose the common factor. 0/0 richness: the rates of vanishing decide, the doorway to derivatives. · Substitution is the diagnosis: its outcome routes the problem to done, transform, or side-analysis - never skip the first substitution."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "continuous f: lim_{x→a} f(x) = f(a) · (√x − √a)/(x − a) = 1/(√x + √a) (x ≠ a) · c/0 (c ≠ 0): |f| → ∞; two-sided limit DNE if sides differ in sign"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Substitution and Its Failure Modes → 2. Fundamental Concepts → 3. Scientific Definitions → 4. Detailed Explanation"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "The conjugate opener - (sqrt x - 2)/(x - 4) hides (x - 4) = (sqrt x - 2)(sqrt x + 2); multiplying by the conjugate reveals it and the limit falls to 1/4. · Evaluate lim_{x→1} (3x² + 2x − 4). · Evaluate lim_{x→0} (1/x) with side analysis."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Name the outcome (\"0/0, indeterminate\" or \"blow-up, sides disagree\") in words - classification is a mark. · Substitute, classify, act. Rationalise root-differences. c/0: check each side's sign before writing DNE. 0/0: factor or conjugate."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite:",
+      "Read the core definition: Substitution is the diagnosis: its outcome routes the problem to done, transform, or side-analysis - never skip the first substitution.",
+      "Study 1. Topic Introduction — Substitution and Its Failure Modes",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Scientific Definitions",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "S…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Substitution and Its Failure Modes",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "4. Detailed Explanation"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "(…",
+        "c/…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "E…",
+        "Ev…",
+        "Eva…"
+      ],
+      "commonErrors": [
+        "…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "**N…"
+      ],
+      "examFocus": [
+        "…",
+        "S…"
+      ]
+    },
+    "summary": "Evaluating f at a point is the first move of every limit question, and its outcome routes the rest. **Clean number** ⟹ f is continuous there and lim f(x) = f(a) — a theorem, valid for all polynomials, |x|, sin, cos, eˣ (3x² + 2x − 4 at 1 gives 1). **0/0** ⟹ indeterminate, demanding transformation: factor, or rationalise root-differences via the conjugate — (√x − 2)/(x − 4) becomes 1/(√x + 2), limiting to **1/4** (the derivative of √x in disguise). **c/0 with c ≠ 0** ⟹ blow-up: |f| → ∞, and the two-sided limit **does not exist** when the sides' signs disagree (1/x: +∞ right, −∞ left; 1/x² would agree). Substitution is the diagnosis — done, transform, or side-analysis — and naming the outcome is part of the answer."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB-style (2m): Evaluate lim_{x→1} (3x² + 2x − 4).** — **Substitution:** 3(1)² + 2(1) − 4 = 3 + 2 − 4 = **1**. **Justification:** the function is a polynomial, continuous at every real point, so the limit theorem lim_{x→a} f(x) = f(a) applies — substitution is a licensed method, not a guess. No transformation needed; the first substitution already landed on a number, closing the question.",
+      "**NEB-style (2m): Evaluate lim_{x→0} (1/x).** — **Substitution:** 1/0 with numerator 1 ≠ 0 ⟹ the **blow-up door** — not indeterminate. **Side analysis:** as x → 0⁺, 1/x is large positive ⟹ **+∞**; as x → 0⁻, 1/x is large negative ⟹ **−∞**. **Verdict:** the one-sided limits are both infinite but disagree in sign, so the **two-sided limit does not exist**. (Contrast 1/x², whose sides agree at +∞ — even multiplicity in the denominator unifies the blow-up; odd behaviour like 1/x splits it.)",
+      "**NEB-style (2m): Evaluate lim_{x→4} (√x − 2)/(x − 4).** — **Substitution:** (2 − 2)/(4 − 4) = **0/0** — indeterminate ⟹ transform. **Rationalise:** multiply by the conjugate (√x + 2)/(√x + 2): numerator (√x − 2)(√x + 2) = x − 4, which **cancels** the denominator (licensed since x ≠ 4): the expression becomes 1/(√x + 2) for x ≠ 4. **Substitute:** 1/(2 + 2) = **1/4**. (Recognition: this limit is exactly the derivative of √x at x = 4 — the difference quotient in root form; the conjugate trick is the standard key for every √-difference over a linear denominator.)",
+      "**NEB-style (6m): For the piecewise function f(x) = 3x − 1 for x < 2, f(2) = 4, f(x) = x² + 1 for x > 2: evaluate f(2), LHL and RHL at 2, and determine lim_{x→2} f(x) if it exists.** — **Value:** f(2) = **4** — the middle rule fires exactly at x = 2; the strict inequalities in the other pieces exclude it. **LHL (x → 2⁻, first piece):** lim (3x − 1) = 3(2) − 1 = **5**. **RHL (x → 2⁺, third piece):** lim (x² + 1) = 4 + 1 = **5**. **Existence:** LHL = RHL = 5 ⟹ **lim_{x→2} f(x) = 5** — the limit exists even though f(2) = 4. **Continuity verdict:** limit 5 ≠ value 4 ⟹ discontinuous at 2, and since the limit exists the break is **removable** — redefining f(2) = 5 would repair it. **Deep point:** all three quantities are independent: the value came from the middle rule, the limit from the agreement of the side pieces, and the mismatch between them is exactly the three-part test failing at step three.",
+      "**NEB-style (5m): Evaluate lim_{x→5} (√(x) − √5)/(x − 5) by first diagnosing the substitution result, then transforming.** — **Diagnose:** substitute x = 5: (0 − 0)/0 = **0/0** — indeterminate, so transformation is required. **Transform (conjugate / difference of roots):** √x − √5 = (x − 5)/(√x + √5) — multiply top and bottom by the conjugate √x + √5. **Substitute the identity:** the expression becomes [(x − 5)/(√x + √5)]/(x − 5) = **1/(√x + √5)** for x ≠ 5. **Finish:** substitute again — 1/(√5 + √5) = **1/(2√5)**. **Cross-check:** the star (xⁿ − aⁿ)/(x − a) → naⁿ⁻¹ at n = ½ gives (1/2)·5^{−1/2} = 1/(2√5) ✓. **Deep point:** the 0/0 diagnosis predicted a shared root (x = 5 kills both √x − √5 and x − 5), and the conjugate was the tool that exposed it — diagnose with substitution, cure with the identity that matches the form."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Value of the Function\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Value of the Function — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Substitute first. Three outcomes: (1) a number - f continuous at a, lim = f(a), done; (2) 0/0 - indeterminate, transform by factoring, rationalising or standard limits; (3) c/0 with c != 0 - blow-up: |f| -> inf, and the…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "continuous f: lim_{x→a} f(x) = f(a)",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "(√x − √a)/(x − a) = 1/(√x + √a) (x ≠ a)",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "c/0 (c ≠ 0): |f| → ∞; two-sided limit DNE if sides differ in sign",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Substitution is the diagnosis: its outcome routes the problem to done, transform, or side-analysis - never skip the first substitution.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ Substituting always gives the limit. ✅ Substitution works only for continuous pieces; 0/0 demands factoring or standard limits."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "continuous f: lim_{x→a} f(x) = f(a)",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "(√x − √a)/(x − a) = 1/(√x + √a) (x ≠ a)",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "c/0 (c ≠ 0): |f| → ∞; two-sided limit DNE if sides differ in sign",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Substitute, classify, act. Rationalise root-differences. c/0: check each side's sign before writing DNE. 0/0: factor or conjugate.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Direct substitution fails when it gives:",
+          "B",
+          "Indeterminate forms need algebra first."
+        ],
+        [
+          "Q2",
+          "lim(x→a) [f(x) ± g(x)] =",
+          "B",
+          "Limit laws distribute over addition."
+        ],
+        [
+          "Q3",
+          "lim(x→a) f(x)g(x) =",
+          "B",
+          "Product law of limits."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Function and tangent slope",
+      "type": "line-graph",
+      "xAxis": "x",
+      "yAxis": "f(x) and f'(x)",
+      "relation": "Derivative at a point equals slope of tangent to f(x)",
+      "shapeDescription": "Tangent line touches curve at one point; slope changes with x",
+      "examUse": "Interpret max/min and monotonicity in 8-mark LAQ",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Value of the Function — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Value of the Function  diagram",
+      "schematic": true,
+      "nodes": [
+        "Value of the Function",
+        "1. Topic Introduction — Substitution and Its Failure Modes",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Value of the Function — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Value of the Function labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Substitute first. Three outcomes: (1) a number - f continuous at a, lim = f(a), done; (2) 0/0 - indeterminate, transform by factoring, rationalising or standard limits; (3) c/0 with c != 0 - blow-up: |f| -> inf, and the two-sided limit DNE if the sides' signs disagree (1/x at 0: +inf right, -inf left). Polynomials, |x|, sin, cos, e^x continuous everywhere - substitution always licensed. Rationalising trick: multiply by the conjugate to expose the common factor. 0/0 richness: the rates of vanishing decide, the doorway to derivatives.",
+        "continuous f: lim_{x→a} f(x) = f(a)",
+        "(√x − √a)/(x − a) = 1/(√x + √a) (x ≠ a)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Value of the Function",
+    "classification": "Syllabus topic",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Evaluating f at a point is the first move of every limit question, and its outcome routes the rest. **Clean number** ⟹ f is continuous there and lim f(x) = f(a) — a theorem, valid for all polynomials, |x|, sin, cos, eˣ (3x² + 2x − 4 at 1 gives 1). **0/0** ⟹ indeterminate, demanding transformation: factor, or rationalise root-differences via the conjugate — (√x − 2)/(x − 4) becomes 1/(√x + 2), limiting to **1/4** (the derivative of √x in disguise). **c/0 with c ≠ 0** ⟹ blow-up: |f| → ∞, and the two-sided limit **does not exist** when the sides' signs disagree (1/x: +∞ right, −∞ left; 1/x² would agree). Substitution is the diagnosis — done, transform, or side-analysis — and naming the outcome is part of the answer.",
+          "Substitution is the diagnosis: its outcome routes the problem to done, transform, or side-analysis - never skip the first substitution.",
+          "Substitute first. Three outcomes: (1) a number - f continuous at a, lim = f(a), done; (2) 0/0 - indeterminate, transform by factoring, rationalising or standard limits; (3) c/0 with c != 0 - blow-up: |f| -> inf, and the two-sided limit DNE if the sides' signs disagree (1/x at 0: +inf right, -inf left). Polynomials, |x|, sin, cos, e^x continuous everywhere - substitution always licensed. Rationalising trick: multiply by the conjugate to expose the common factor. 0/0 richness: the rates of vanishing decide, the doorway to derivatives."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Substitution and Its Failure Modes",
+          "2. Fundamental Concepts",
+          "3. Scientific Definitions",
+          "4. Detailed Explanation",
+          "\"If f is continuous at a then lim_{x->a} f(x) = f(a); 0/0 is indeterminate and demands transformation.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "continuous f: lim_{x→a} f(x) = f(a)",
+          "(√x − √a)/(x − a) = 1/(√x + √a) (x ≠ a)",
+          "c/0 (c ≠ 0): |f| → ∞; two-sided limit DNE if sides differ in sign"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***The conjugate opener*** - (sqrt x - 2)/(x - 4) hides (x - 4) = (sqrt x - 2)(sqrt x + 2); multiplying by the conjugate reveals it and the limit falls to 1/4."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ Substituting always gives the limit. ✅ Substitution works only for continuous pieces; 0/0 demands factoring or standard limits."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Substitute, classify, act. Rationalise root-differences. c/0: check each side's sign before writing DNE. 0/0: factor or conjugate.",
+          "Name the outcome (\"0/0, indeterminate\" or \"blow-up, sides disagree\") in words - classification is a mark."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "**NEB-style (2m): Evaluate lim_{x→1} (3x² + 2x − 4).** — **Substitution:** 3(1)² + 2(1) − 4 = 3 + 2 − 4 = **1**. **Justification:** the function is a polynomial, continuous at every real point, so the limit theorem lim_{x→a} f(x) = f(a) applies — substitution is a licensed method, not a guess. No transformation needed; the first substitution already landed on a number, closing the question.",
+          "**NEB-style (2m): Evaluate lim_{x→0} (1/x).** — **Substitution:** 1/0 with numerator 1 ≠ 0 ⟹ the **blow-up door** — not indeterminate. **Side analysis:** as x → 0⁺, 1/x is large positive ⟹ **+∞**; as x → 0⁻, 1/x is large negative ⟹ **−∞**. **Verdict:** the one-sided limits are both infinite but disagree in sign, so the **two-sided limit does not exist**. (Contrast 1/x², whose sides agree at +∞ — even multiplicity in the denominator unifies the blow-up; odd behaviour like 1/x splits it.)"
+        ]
+      }
+    ]
+  }
 }

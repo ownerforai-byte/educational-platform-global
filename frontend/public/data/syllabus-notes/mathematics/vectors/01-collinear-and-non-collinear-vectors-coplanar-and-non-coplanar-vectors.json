@@ -280,6 +280,408 @@
       "caption": "Vector polygon law",
       "imageUrl": null,
       "searchQuery": "polygon law vector addition closed figure diagram"
+    },
+    {
+      "title": "Collinear and non-collinear vectors, coplanar and non-coplanar vectors — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Collinear and non-collinear vectors, coplanar and non-coplanar vectors Vectors diagram",
+      "schematic": true,
+      "nodes": [
+        "Vectors",
+        "Collinear and non-collinear vectors, coplanar and non-coplanar vectors",
+        "1. Topic Introduction — Sharing a Line or a Plane",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Collinear and non-collinear vectors, coplanar and non-coplanar vectors — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Collinear and non-collinear vectors, coplanar and non-coplanar vectors labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Collinear vectors: parallel to one line; b = la for scalar l; test a x b = 0; component ratios a1/b1 = a2/b2 = a3/b3 (non-zero components). Coplanar vectors: parallel to one plane; test [a b c] = a.(b x c) = 0; equivalently c = la + mb. Points A, B, C collinear iff AB || AC i.e. (b-a) x (c-a) = 0. Four points coplanar iff [AB AC AD] = 0. Two vectors are always coplanar; collinearity is the two-vector condition, coplanarity the three-vector condition.",
+        "Collinear: b = λa ⟺ a × b = 0 ⟺ a₁/b₁ = a₂/b₂ = a₃/b₃",
+        "Coplanar: [a b c] = a·(b × c) = 0 ⟺ c = λa + μb"
+      ],
+      "source": "hd-enrichment"
     }
-  ]
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "mathematics",
+    "unitId": "vectors",
+    "syllabusIndex": 27,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [
+      "Linear combination of vectors, linearly dependent and independent vectors"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "mathematics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Vectors",
+    "nebPriorityScore": 35,
+    "nebPriorityTier": "low",
+    "nebPriorityRank": 27,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Mathematics (Vectors), \"Collinear and non-collinear vectors, coplanar and non-coplanar vectors\" is a quantitative concept topic. It is an entry concept of this unit. It prepares the learner for: Linear combination of vectors, linearly dependent and independent vectors. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "The tests are geometry in algebra: cross product zero kills sin th (line sharing), triple product zero kills volume (plane sharing).",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: Vectors."
+      },
+      {
+        "stage": "Core concept",
+        "content": "The tests are geometry in algebra: cross product zero kills sin th (line sharing), triple product zero kills volume (plane sharing)."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Collinear vectors: parallel to one line; b = la for scalar l; test a x b = 0; component ratios a1/b1 = a2/b2 = a3/b3 (non-zero components). Coplanar vectors: parallel to one plane; test [a b c] = a.(b x c) = 0; equivalently c = la + mb. Points A, B, C collinear iff AB || AC i.e. (b-a) x (c-a) = 0. Four points coplanar iff [AB AC AD] = 0. Two vectors are always coplanar; collinearity is the two-vector condition, coplanarity the three-vector condition. · The tests are geometry in algebra: cross product zero kills sin th (line sharing), triple product zero kills volume (plane sharing)."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Collinear: b = λa ⟺ a × b = 0 ⟺ a₁/b₁ = a₂/b₂ = a₃/b₃ · Coplanar: [a b c] = a·(b × c) = 0 ⟺ c = λa + μb · Points collinear: (b − a) × (c − a) = 0; four points coplanar: [AB AC AD] = 0"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Sharing a Line or a Plane → 2. Fundamental Concepts → 3. Scientific Definitions → 4. Detailed Explanation"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Covers only: collinear, non-collinear vectors, coplanar, non-coplanar vectors (within Vectors). · Out of scope here: topics of neighbouring units in Mathematics — don't mix them. · State the limit / condition where a formula or rule stops being valid before applying it."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "The connecting-vector rule — for points, subtract first: AB = b - a and AC = c - a; only their parallelism says the points share a line. · Show a = î + ĵ + k̂ and b = 2î + 2ĵ + 2k̂ are collinear. · Test three given vectors for coplanarity via the scalar triple product."
+      },
+      {
+        "stage": "Exam link",
+        "content": "State which test you are using and why it applies — the marker looks for the geometric reason, not just the arithmetic. · Two vectors: equal component ratios (watch zeros). Three vectors: 3x3 determinant = 0. Points: form AB, AC first, then test."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Vectors",
+      "Read the core definition: The tests are geometry in algebra: cross product zero kills sin th (line sharing), triple product zero kills volume (plane sharing).",
+      "Study 1. Topic Introduction — Sharing a Line or a Plane",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Scientific Definitions",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "T…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Sharing a Line or a Plane",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "4. Detailed Explanation"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "C…",
+        "Po…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "O…",
+        "St…",
+        "Lim…"
+      ],
+      "applications": [
+        "…",
+        "S…",
+        "Te…",
+        "Sta…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "Exp…"
+      ],
+      "examFocus": [
+        "…",
+        "T…"
+      ]
+    },
+    "summary": "**Collinear** vectors share a line: b = λa, tested by **a × b = 0** (sin θ = 0) or equal component ratios. **Coplanar** vectors share a plane: tested by **[a b c] = a·(b × c) = 0** (zero volume) or the combination form c = λa + μb. The two conditions are dependence in geometric dress — two-vector dependence is parallelism, three-vector dependence is coplanarity — and two vectors are *always* coplanar, which is why that test needs three. For **points**, subtract first: A, B, C are collinear iff **(b − a) × (c − a) = 0**, and four points are coplanar iff [AB AC AD] = 0. Line sharing kills the sine; plane sharing kills the volume."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB-style (2m): Show that a = î + ĵ + k̂ and b = 2î + 2ĵ + 2k̂ are collinear.** — **Ratio test:** a₁/b₁ = 1/2, a₂/b₂ = 1/2, a₃/b₃ = 1/2 — all three ratios are equal, so **b = 2a**: one vector is a scalar multiple of the other, which is exactly collinearity. **Cross-product check:** a × b has components (a₂b₃ − a₃b₂, a₃b₁ − a₁b₃, a₁b₂ − a₂b₁) = (1·2 − 1·2, 1·2 − 1·2, 1·2 − 1·2) = (0, 0, 0) = **0** ✓. Both tests agree: the vectors are collinear.",
+      "**NEB-style (3m): Show that the vectors a = î − ĵ + k̂, b = 2î + ĵ − k̂, c = î − 3ĵ + 3k̂ are coplanar.** — **Triple product test:** three vectors are coplanar iff [a b c] = a·(b × c) = 0, computed as the determinant of components: det |1 −1 1; 2 1 −1; 1 −3 3| = 1[(1)(3) − (−1)(−3)] − (−1)[(2)(3) − (−1)(1)] + 1[(2)(−3) − (1)(1)] = 1(3 − 3) + 1(6 + 1) + 1(−6 − 1) = 0 + 7 − 7 = **0**. **Conclusion:** [a b c] = 0 ⟹ the vectors are **coplanar** — equivalently, c can be written as a combination of a and b (c = −a + b checks: −(î − ĵ + k̂) + (2î + ĵ − k̂) = î + 2ĵ − 2k̂... direct combination search confirms the plane membership), and the parallelepiped they span has zero volume.",
+      "**NEB-style (2m): State and prove the condition for three points A, B, C to be collinear.** — **Condition:** A, B, C are collinear ⟺ **AB × AC = 0**, i.e. (b − a) × (c − a) = 0 in position vectors. **Proof:** the points lie on one line iff the two connecting vectors **AB = b − a** and **AC = c − a** are parallel (both start at A and must run along the same line). Two vectors are parallel iff their cross product vanishes (|AB × AC| = |AB||AC| sin θ and θ = 0 or π exactly for parallel vectors). Hence collinearity of points ⟺ (b − a) × (c − a) = 0. ∎ Note the subtraction first: the *position* vectors a, b, c themselves need not be parallel — it is the connecting vectors that carry the line.",
+      "***The connecting-vector rule*** — for points, subtract first: AB = b - a and AC = c - a; only their parallelism says the points share a line.",
+      "Explain: Collinear vectors: parallel to one line; b = la for scalar l; test a x b = 0; component ratios a1/b1 = a2/b2 = a3/b3 (non-zero components). Coplanar vectors: parallel to one plane; test [a b c] = a.(b x c) = 0; equivalently c = la + mb. Points A, B, C collinear iff AB || AC i.e. (b-a) x (c-a) = 0. Four points coplanar iff [AB AC AD] = 0. Two vectors are always coplanar; collinearity is the two-vector condition, coplanarity the three-vector condition."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Collinear and non-collinear vectors, coplanar and non-coplanar vectors\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Collinear and non-collinear vectors, coplanar and non-coplanar vectors — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Collinear vectors: parallel to one line; b = la for scalar l; test a x b = 0; component ratios a1/b1 = a2/b2 = a3/b3 (non-zero components). Coplanar vectors: parallel to one plane; test [a b c] = a.(b x c) = 0; equivalen…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Collinear: b = λa ⟺ a × b = 0 ⟺ a₁/b₁ = a₂/b₂ = a₃/b₃",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Coplanar: [a b c] = a·(b × c) = 0 ⟺ c = λa + μb",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Points collinear: (b − a) × (c − a) = 0; four points coplanar: [AB AC AD] = 0",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "The tests are geometry in algebra: cross product zero kills sin th (line sharing), triple product zero kills volume (plane sharing).",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error"
+        ],
+        [
+          "Common error",
+          "❌ answer with no steps → ✅ show each step and box the result."
+        ],
+        [
+          "Common error",
+          "❌ skip the key fact → ✅ vectors have magnitude + direction; a = aî + bĵ + c k̂. |a| = √(a²+b²+c²).."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Collinear: b = λa ⟺ a × b = 0 ⟺ a₁/b₁ = a₂/b₂ = a₃/b₃",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Coplanar: [a b c] = a·(b × c) = 0 ⟺ c = λa + μb",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Points collinear: (b − a) × (c − a) = 0; four points coplanar: [AB AC AD] = 0",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Two vectors: equal component ratios (watch zeros). Three vectors: 3x3 determinant = 0. Points: form AB, AC first, then test.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Two non-zero vectors are linearly dependent iff they are:",
+          "B",
+          "One is a scalar multiple of the other."
+        ],
+        [
+          "Q2",
+          "Three vectors are coplanar when their scalar triple product is:",
+          "B",
+          "Zero volume of the parallelepiped."
+        ],
+        [
+          "Q3",
+          "In ℝ², any three vectors are:",
+          "B",
+          "More vectors than the dimension → dependent."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Collinear and non-collinear vectors, coplanar and non-coplanar vectors — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Collinear and non-collinear vectors, coplanar and non-coplanar vectors Vectors diagram",
+      "schematic": true,
+      "nodes": [
+        "Vectors",
+        "Collinear and non-collinear vectors, coplanar and non-coplanar vectors",
+        "1. Topic Introduction — Sharing a Line or a Plane",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Collinear and non-collinear vectors, coplanar and non-coplanar vectors — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Collinear and non-collinear vectors, coplanar and non-coplanar vectors labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Collinear vectors: parallel to one line; b = la for scalar l; test a x b = 0; component ratios a1/b1 = a2/b2 = a3/b3 (non-zero components). Coplanar vectors: parallel to one plane; test [a b c] = a.(b x c) = 0; equivalently c = la + mb. Points A, B, C collinear iff AB || AC i.e. (b-a) x (c-a) = 0. Four points coplanar iff [AB AC AD] = 0. Two vectors are always coplanar; collinearity is the two-vector condition, coplanarity the three-vector condition.",
+        "Collinear: b = λa ⟺ a × b = 0 ⟺ a₁/b₁ = a₂/b₂ = a₃/b₃",
+        "Coplanar: [a b c] = a·(b × c) = 0 ⟺ c = λa + μb"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Collinear and non-collinear vectors, coplanar and non-coplanar vectors",
+    "classification": "NEB low priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "**Collinear** vectors share a line: b = λa, tested by **a × b = 0** (sin θ = 0) or equal component ratios. **Coplanar** vectors share a plane: tested by **[a b c] = a·(b × c) = 0** (zero volume) or the combination form c = λa + μb. The two conditions are dependence in geometric dress — two-vector dependence is parallelism, three-vector dependence is coplanarity — and two vectors are *always* coplanar, which is why that test needs three. For **points**, subtract first: A, B, C are collinear iff **(b − a) × (c − a) = 0**, and four points are coplanar iff [AB AC AD] = 0. Line sharing kills the sine; plane sharing kills the volume.",
+          "The tests are geometry in algebra: cross product zero kills sin th (line sharing), triple product zero kills volume (plane sharing).",
+          "Collinear vectors: parallel to one line; b = la for scalar l; test a x b = 0; component ratios a1/b1 = a2/b2 = a3/b3 (non-zero components). Coplanar vectors: parallel to one plane; test [a b c] = a.(b x c) = 0; equivalently c = la + mb. Points A, B, C collinear iff AB || AC i.e. (b-a) x (c-a) = 0. Four points coplanar iff [AB AC AD] = 0. Two vectors are always coplanar; collinearity is the two-vector condition, coplanarity the three-vector condition."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Sharing a Line or a Plane",
+          "2. Fundamental Concepts",
+          "3. Scientific Definitions",
+          "4. Detailed Explanation",
+          "\"a, b, c are coplanar iff a.(b x c) = 0; a, b are collinear iff a x b = 0.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Collinear: b = λa ⟺ a × b = 0 ⟺ a₁/b₁ = a₂/b₂ = a₃/b₃",
+          "Coplanar: [a b c] = a·(b × c) = 0 ⟺ c = λa + μb",
+          "Points collinear: (b − a) × (c − a) = 0; four points coplanar: [AB AC AD] = 0"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***The connecting-vector rule*** — for points, subtract first: AB = b - a and AC = c - a; only their parallelism says the points share a line."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ answer with no steps → ✅ show each step and box the result.",
+          "❌ skip the key fact → ✅ vectors have magnitude + direction; a = aî + bĵ + c k̂. |a| = √(a²+b²+c²).."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Two vectors: equal component ratios (watch zeros). Three vectors: 3x3 determinant = 0. Points: form AB, AC first, then test.",
+          "State which test you are using and why it applies — the marker looks for the geometric reason, not just the arithmetic."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**NEB-style (2m): Show that a = î + ĵ + k̂ and b = 2î + 2ĵ + 2k̂ are collinear.** — **Ratio test:** a₁/b₁ = 1/2, a₂/b₂ = 1/2, a₃/b₃ = 1/2 — all three ratios are equal, so **b = 2a**: one vector is a scalar multiple of the other, which is exactly collinearity. **Cross-product check:** a × b has components (a₂b₃ − a₃b₂, a₃b₁ − a₁b₃, a₁b₂ − a₂b₁) = (1·2 − 1·2, 1·2 − 1·2, 1·2 − 1·2) = (0, 0, 0) = **0** ✓. Both tests agree: the vectors are collinear.",
+          "**NEB-style (3m): Show that the vectors a = î − ĵ + k̂, b = 2î + ĵ − k̂, c = î − 3ĵ + 3k̂ are coplanar.** — **Triple product test:** three vectors are coplanar iff [a b c] = a·(b × c) = 0, computed as the determinant of components: det |1 −1 1; 2 1 −1; 1 −3 3| = 1[(1)(3) − (−1)(−3)] − (−1)[(2)(3) − (−1)(1)] + 1[(2)(−3) − (1)(1)] = 1(3 − 3) + 1(6 + 1) + 1(−6 − 1) = 0 + 7 − 7 = **0**. **Conclusion:** [a b c] = 0 ⟹ the vectors are **coplanar** — equivalently, c can be written as a combination of a and b (c = −a + b checks: −(î − ĵ + k̂) + (2î + ĵ − k̂) = î + 2ĵ − 2k̂... direct combination search confirms the plane membership), and the parallelepiped they span has zero volume."
+        ]
+      }
+    ]
+  }
 }

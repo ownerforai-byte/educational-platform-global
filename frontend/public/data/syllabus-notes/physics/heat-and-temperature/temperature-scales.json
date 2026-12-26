@@ -308,6 +308,442 @@
       "caption": "Heat engine efficiency Carnot cycle",
       "imageUrl": null,
       "searchQuery": "Carnot cycle heat engine efficiency PV diagram"
+    },
+    {
+      "title": "Temperature Scales — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Temperature Scales  diagram",
+      "schematic": true,
+      "nodes": [
+        "Temperature Scales",
+        "Heat and temperature",
+        "Diagrams",
+        "Diagram: Temperature scales - figure 1",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Temperature Scales — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Temperature Scales labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Temperature scales provide a system for measuring temperature based on fixed reference points and equal divisions.",
+        "The Celsius scale has freezing point at 0°C and boiling point at 100°C at standard atmospheric pressure.",
+        "The Fahrenheit scale has freezing point at 32°F and boiling point at 212°F at standard atmospheric pressure.",
+        "Conversion formulas — K = °C + 273.15, °F = (9/5)°C + 32, °C = (°F − 32) × 5/9: a 37 °C body is 310.15 K and 98.6 °F; gas-law and radiation problems accept kelvin only.",
+        "Kelvin conversion: K = °C + 273.15 — 25 °C is 298.15 K; gas-law problems that use °C directly fail because the scale's zero is wrong, not the arithmetic."
+      ],
+      "source": "hd-enrichment"
     }
-  ]
+  ],
+  "summary": "A temperature scale is a system for measuring temperature based on fixed reference points and equal divisions between them.",
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "heat-and-temperature",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (), \"Temperature Scales\" is a quantitative concept topic. It is an entry concept of this unit. It completes the unit's conceptual chain.",
+    "coreConcept": "Temperature vs heat distinction — temperature measures average molecular KE (intensive); heat is total energy transferred (extensive). Example: a spark at 2,000 °C and a radiator at 60 °C — the spark would not warm a room; temperature is not amount.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: ."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Temperature vs heat distinction — temperature measures average molecular KE (intensive); heat is total energy transferred (extensive). Example: a spark at 2,000 °C and a radiator at 60 °C — the spark would not warm a room; temperature is not amount."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Temperature scales provide a system for measuring temperature based on fixed reference points and equal divisions. · The Celsius scale has freezing point at 0°C and boiling point at 100°C at standard atmospheric pressure. · The Fahrenheit scale has freezing point at 32°F and boiling point at 212°F at standard atmospheric pressure. · The Kelvin scale is an absolute scale with zero at absolute zero (0 K = -273.15°C)."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Conversion formulas — K = °C + 273.15, °F = (9/5)°C + 32, °C = (°F − 32) × 5/9: a 37 °C body is 310.15 K and 98.6 °F; gas-law and radiation problems accept kelvin only. · Kelvin conversion: K = °C + 273.15 — 25 °C is 298.15 K; gas-law problems that use °C directly fail because the scale's zero is wrong, not the arithmetic. · Fahrenheit conversion: °F = (9/5)°C + 32 — a 37 °C body temperature is 98.6 °F; the 9/5 slope says a Fahrenheit degree is 5/9 the size of a Celsius degree. · Reverse conversion: °C = (°F − 32) × 5/9 — 68 °F is 20 °C, the room-temperature anchor both scales share; forgetting the −32 shifts every answer by 18 °C."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Heat and temperature → Diagrams → Diagram: Temperature scales - figure 1 → Diagram: Temperature scales - figure 2"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Temperature vs Heat Distinction: Temperature is an intensive property (average kinetic energy per particle, measured in K). Heat is extensive energy transferred due to temperature difference (measured in J). · Absolute Temperature Requirement: In kinetic theory and gas laws (PV = nRT, <KE> = (3/2)kT), temperature must be in Kelvin (absolute scale). · Triple Point Defines Kelvin: Since 2019, the Kelvin is defined by fixing Boltzmann's constant k = 1.380649 × 10⁻²³ J/K exactly. The triple point of water (273.16 K) is a reproducible reference."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Convert 300 K to Celsius and Fahrenheit: T(°C) = 300 - 273.15 = 26.85°C, T(°F) = (9/5)(26.85) + 32 = 80.33°F. · Determine the temperature at which Celsius and Fahrenheit scales read the same: Set C = F in the conversion formula, solving for C = -40. · A faulty thermometer reads the freezing point of water as 5° and the boiling point as 95°. Convert a reading of 59° to the true Celsius temperature: Each faulty degree = 100/90 = 1.111°C. Offset from freezing = 54 faulty degrees. True temperature = 54 × (100/90) + 0 = 60°C."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Focus on understanding the characteristics and conversion formulas for different temperature scales. · Practice problems involving temperature scale conversions. · Understand the significance of absolute zero and the triple point of water in defining temperature scales."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite:",
+      "Read the core definition: Temperature vs heat distinction — temperature measures average molecular KE (intensive); heat is total energy transferred (extensive). Examp…",
+      "Study Heat and temperature",
+      "Study Diagrams",
+      "Study Diagram: Temperature scales - figure 1",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "T…",
+        "Ce…"
+      ],
+      "mechanism": [
+        "Heat and temperature",
+        "Diagrams",
+        "Diagram: Temperature scales - figure 1",
+        "Diagram: Temperature scales - figure 2"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "K…",
+        "Fa…",
+        "Rev…",
+        "Fahr…",
+        "Tempe…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "*…",
+        "**…",
+        "**C…"
+      ],
+      "applications": [
+        "…",
+        "D…",
+        "A…",
+        "An…"
+      ],
+      "commonErrors": [
+        "…",
+        "U…",
+        "Re…",
+        "Und…"
+      ],
+      "workedPractice": [
+        "…",
+        "C…",
+        "Ex…"
+      ],
+      "examFocus": [
+        "…",
+        "P…",
+        "Un…",
+        "App…"
+      ]
+    },
+    "summary": "A temperature scale is a system for measuring temperature based on fixed reference points and equal divisions between them."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "Question bank: conversions + fixed points.",
+      "Convert 300 K to Celsius and Fahrenheit: T(°C) = 300 - 273.15 = 26.85°C, T(°F) = (9/5)(26.85) + 32 = 80.33°F.",
+      "Determine the temperature at which Celsius and Fahrenheit scales read the same: Set C = F in the conversion formula, solving for C = -40.",
+      "A faulty thermometer reads the freezing point of water as 5° and the boiling point as 95°. Convert a reading of 59° to the true Celsius temperature: Each faulty degree = 100/90 = 1.111°C. Offset from freezing = 54 faulty degrees. True temperature = 54 × (100/90) + 0 = 60°C.",
+      "An ideal gas at 0°C is heated at constant pressure until its volume doubles. Find the new temperature in °C and K: T₂ = 2T₁ = 546.3 K, which is 273.15°C."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Temperature Scales\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Temperature Scales — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Temperature scales provide a system for measuring temperature based on fixed reference points and equal divisions.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "The Celsius scale has freezing point at 0°C and boiling point at 100°C at standard atmospheric pressure.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "The Fahrenheit scale has freezing point at 32°F and boiling point at 212°F at standard atmospheric pressure.",
+          "concept"
+        ],
+        [
+          "Key point 4",
+          "The Kelvin scale is an absolute scale with zero at absolute zero (0 K = -273.15°C).",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Conversion formulas — K = °C + 273.15, °F = (9/5)°C + 32, °C = (°F − 32) × 5/9: a 37 °C body is 310.15 K and 98.6 °F; gas-law and radiation problems accept kelvin only.",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Kelvin conversion: K = °C + 273.15 — 25 °C is 298.15 K; gas-law problems that use °C directly fail because the scale's zero is wrong, not the arithmetic.",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "Distinguish between temperature and heat. Temperature is an intensive property, while heat is energy transferred due to a temperature difference."
+        ],
+        [
+          "Common error",
+          "Understand that a temperature difference of 1°C is not the same as 1°F. ΔT(°C) = (5/9)ΔT(°F)."
+        ],
+        [
+          "Common error",
+          "Remember that Kelvin is not written with a degree symbol (°K)."
+        ],
+        [
+          "Common error",
+          "Understand that absolute zero is not just 'really cold' but the state where classical thermal motion ceases entirely."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Conversion formulas — K = °C + 273.15, °F = (9/5)°C + 32, °C = (°F − 32) × 5/9: a 37 °C body is 310.15 K and 98.6 °F; gas-law and radiation problems accept kelvin only.",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Kelvin conversion: K = °C + 273.15 — 25 °C is 298.15 K; gas-law problems that use °C directly fail because the scale's zero is wrong, not the arithmetic.",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Fahrenheit conversion: °F = (9/5)°C + 32 — a 37 °C body temperature is 98.6 °F; the 9/5 slope says a Fahrenheit degree is 5/9 the size of a Celsius degree.",
+          "State symbols and conditions"
+        ],
+        [
+          "Condition / bound",
+          "Temperature vs Heat Distinction: Temperature is an intensive property (average kinetic energy per particle, measured in K). Heat is extensive energy transferred due to temperature difference (measured in J).",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Absolute Temperature Requirement: In kinetic theory and gas laws (PV = nRT, <KE> = (3/2)kT), temperature must be in Kelvin (absolute scale).",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Triple Point Defines Kelvin: Since 2019, the Kelvin is defined by fixing Boltzmann's constant k = 1.380649 × 10⁻²³ J/K exactly. The triple point of water (273.16 K) is a reproducible reference.",
+          "Check before applying"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Absolute zero in Celsius is:",
+          "B",
+          "0 K reference."
+        ],
+        [
+          "Q2",
+          "The triple point of water is:",
+          "B",
+          "Fixed-point definition."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Pressure–volume relation",
+      "type": "curve-graph",
+      "xAxis": "Volume (V)",
+      "yAxis": "Pressure (P)",
+      "relation": "PV = constant at fixed temperature (Boyle's law)",
+      "shapeDescription": "Rectangular hyperbola; shifts outward at higher temperature",
+      "examUse": "Explain gas-law numericals and graph-based MCQs",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Temperature Scales — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Temperature Scales  diagram",
+      "schematic": true,
+      "nodes": [
+        "Temperature Scales",
+        "Heat and temperature",
+        "Diagrams",
+        "Diagram: Temperature scales - figure 1",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Temperature Scales — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Temperature Scales labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Temperature scales provide a system for measuring temperature based on fixed reference points and equal divisions.",
+        "The Celsius scale has freezing point at 0°C and boiling point at 100°C at standard atmospheric pressure.",
+        "The Fahrenheit scale has freezing point at 32°F and boiling point at 212°F at standard atmospheric pressure.",
+        "Conversion formulas — K = °C + 273.15, °F = (9/5)°C + 32, °C = (°F − 32) × 5/9: a 37 °C body is 310.15 K and 98.6 °F; gas-law and radiation problems accept kelvin only.",
+        "Kelvin conversion: K = °C + 273.15 — 25 °C is 298.15 K; gas-law problems that use °C directly fail because the scale's zero is wrong, not the arithmetic."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Temperature Scales",
+    "classification": "Syllabus topic",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "A temperature scale is a system for measuring temperature based on fixed reference points and equal divisions between them.",
+          "Temperature vs heat distinction — temperature measures average molecular KE (intensive); heat is total energy transferred (extensive). Example: a spark at 2,000 °C and a radiator at 60 °C — the spark would not warm a room; temperature is not amount.",
+          "Celsius, Fahrenheit and Kelvin characteristics — Celsius anchors at water's freezing/boiling (0/100), Fahrenheit at 32/212, Kelvin at absolute zero with the same degree size as Celsius. Example: −40° is the crossover point where °C and °F read equal — the only temperature both scales agree on by construction.",
+          "Absolute zero and its significance — 0 K = −273.15 °C is where molecular motion reaches its quantum minimum; unattainable (third law) but approachable (10⁻⁹ K labs). Example: at 0 K an ideal gas would occupy zero volume — extrapolating Charles' law to V = 0 is how Kelvin's scale was originally defined.",
+          "Temperature scales provide a system for measuring temperature based on fixed reference points and equal divisions.",
+          "The Celsius scale has freezing point at 0°C and boiling point at 100°C at standard atmospheric pressure."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Heat and temperature",
+          "Diagrams",
+          "Diagram: Temperature scales - figure 1",
+          "Diagram: Temperature scales - figure 2",
+          "Temperature is a measure of the average kinetic energy of particles: <KE> = (3/2)kT, where k is Boltzmann's constant.",
+          "The Kelvin scale is the SI base unit of thermodynamic temperature and is an absolute scale."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Conversion formulas — K = °C + 273.15, °F = (9/5)°C + 32, °C = (°F − 32) × 5/9: a 37 °C body is 310.15 K and 98.6 °F; gas-law and radiation problems accept kelvin only.",
+          "Kelvin conversion: K = °C + 273.15 — 25 °C is 298.15 K; gas-law problems that use °C directly fail because the scale's zero is wrong, not the arithmetic.",
+          "Fahrenheit conversion: °F = (9/5)°C + 32 — a 37 °C body temperature is 98.6 °F; the 9/5 slope says a Fahrenheit degree is 5/9 the size of a Celsius degree.",
+          "Reverse conversion: °C = (°F − 32) × 5/9 — 68 °F is 20 °C, the room-temperature anchor both scales share; forgetting the −32 shifts every answer by 18 °C.",
+          "Fahrenheit to kelvin directly: K = (°F + 459.67) × 5/9 — 32 °F (water freezing) gives 273.15 K; the 459.67 is absolute zero expressed in Fahrenheit degrees.",
+          "**Temperature vs Heat Distinction:** Temperature is an intensive property (average kinetic energy per particle, measured in K). Heat is extensive energy transferred due to temperature difference (measured in J)."
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Convert 300 K to Celsius and Fahrenheit: T(°C) = 300 - 273.15 = 26.85°C, T(°F) = (9/5)(26.85) + 32 = 80.33°F.",
+          "Determine the temperature at which Celsius and Fahrenheit scales read the same: Set C = F in the conversion formula, solving for C = -40.",
+          "A faulty thermometer reads the freezing point of water as 5° and the boiling point as 95°. Convert a reading of 59° to the true Celsius temperature: Each faulty degree = 100/90 = 1.111°C. Offset from freezing = 54 faulty degrees. True temperature = 54 × (100/90) + 0 = 60°C.",
+          "An ideal gas at 0°C is heated at constant pressure until its volume doubles. Find the new temperature in °C and K: T₂ = 2T₁ = 546.3 K, which is 273.15°C."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "Distinguish between temperature and heat. Temperature is an intensive property, while heat is energy transferred due to a temperature difference.",
+          "Understand that a temperature difference of 1°C is not the same as 1°F. ΔT(°C) = (5/9)ΔT(°F).",
+          "Remember that Kelvin is not written with a degree symbol (°K).",
+          "Understand that absolute zero is not just 'really cold' but the state where classical thermal motion ceases entirely."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Use K = °C + 273.15 to convert between Celsius and Kelvin scales.",
+          "Use °F = (9/5)°C + 32 to convert between Celsius and Fahrenheit scales.",
+          "Use °C = (°F - 32) × 5/9 to convert between Fahrenheit and Celsius scales.",
+          "Focus on understanding the characteristics and conversion formulas for different temperature scales.",
+          "Practice problems involving temperature scale conversions."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Question bank: conversions + fixed points."
+        ]
+      }
+    ]
+  }
 }

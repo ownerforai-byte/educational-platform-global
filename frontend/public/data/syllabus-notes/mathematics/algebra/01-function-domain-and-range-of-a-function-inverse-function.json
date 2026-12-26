@@ -294,5 +294,423 @@
       "answer": "A",
       "explanation": "Only a bijective function, meaning one-to-one and onto, has an inverse. Continuity and differentiability are unrelated, and being linear only makes a function invertible, it is not the condition."
     }
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Function: domain and range of a function, inverse function — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Function: domain and range of a function, inverse function Algebra diagram",
+      "schematic": true,
+      "nodes": [
+        "Real numbers: geometric representation of real numbers, interval, absolute value",
+        "Function: domain and range of a function, inverse function",
+        "1. Topic Introduction — Machines With Rules",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Function: domain and range of a function, inverse function — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Function: domain and range of a function, inverse function labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Function: exactly one output per input (vertical-line test). Domain rules: polynomials all R; rational denominator != 0; even roots radicand >= 0; log argument > 0; combinations intersect the conditions. Range = set of outputs; fastest route: solve y = f(x) for x and keep feasible y. Composite (f o g)(x) = f(g(x)): g first; domain = {x in D_g : g(x) in D_f}; associative but not commutative. Inverse theorem: f invertible iff one-to-one (horizontal-line test); construction: y = f(x), solve for x, swap; f^-1(f(x)) = x. Graph of f^-1 is reflection of f in y = x; domain and range swap. Monotone functions are one-to-one.",
+        "(f∘g)(x) = f(g(x)); D_{f∘g} = {x : x ∈ D_g, g(x) ∈ D_f}",
+        "f invertible ⟺ one-to-one; f⁻¹(f(x)) = x, f(f⁻¹(y)) = y"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "mathematics",
+    "unitId": "algebra",
+    "syllabusIndex": 9,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Logic and set: statements, logical connectives, truth tables, theorems based on set operations",
+      "Real numbers: geometric representation of real numbers, interval, absolute value"
+    ],
+    "leadsTo": [
+      "Curve sketching: odd and even functions, periodicity, symmetry (about origin, X- and Y-axis), monotonicity; graphs of quadratic, cubic and rational functions, trigonometric (asinbx and acosbx), exponential (e^x), logarithmic (lnx)",
+      "Sequence and series: arithmetic, geometric, harmonic sequences and series and their properties; A.M, G.M, H.M and their relations; sum of infinite geometric series",
+      "Matrices and determinants: transpose of a matrix and its properties; minors and cofactors, adjoint, inverse matrix, determinant, properties of determinants (without proof)"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "mathematics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Algebra",
+    "nebPriorityScore": 93,
+    "nebPriorityTier": "high",
+    "nebPriorityRank": 9,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Mathematics (Algebra), \"Function: domain and range of a function, inverse function\" is a quantitative concept topic. It builds on: Logic and set: statements, logical connectives, truth tables, theorems based on set operations; Real numbers: geometric representation of real numbers, interval, absolute value. It prepares the learner for: Curve sketching: odd and even functions, periodicity, symmetry (about origin, X- and Y-axis), monotonicity; graphs of quadratic, cubic and rational functions, trigonometric (asinbx and acosbx), exponential (e^x), logarithmic (lnx); Sequence and series: arithmetic, geometric, harmonic sequences and series and their properties; A.M, G.M, H.M and their relations; sum of infinite geometric series. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Inverses need uniqueness backwards: one-to-one is the exact condition that lets every output be traced back to a single input.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Logic and set: statements, logical connectives, truth tables, theorems based on set operations and Real numbers: geometric representation of real numbers, interval, absolute value before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Inverses need uniqueness backwards: one-to-one is the exact condition that lets every output be traced back to a single input."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Function: exactly one output per input (vertical-line test). Domain rules: polynomials all R; rational denominator != 0; even roots radicand >= 0; log argument > 0; combinations intersect the conditions. Range = set of outputs; fastest route: solve y = f(x) for x and keep feasible y. Composite (f o g)(x) = f(g(x)): g first; domain = {x in D_g : g(x) in D_f}; associative but not commutative. Inverse theorem: f invertible iff one-to-one (horizontal-line test); construction: y = f(x), solve for x, swap; f^-1(f(x)) = x. Graph of f^-1 is reflection of f in y = x; domain and range swap. Monotone functions are one-to-one. · Inverses need uniqueness backwards: one-to-one is the exact condition that lets every output be traced back to a single input."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "(f∘g)(x) = f(g(x)); D_{f∘g} = {x : x ∈ D_g, g(x) ∈ D_f} · f invertible ⟺ one-to-one; f⁻¹(f(x)) = x, f(f⁻¹(y)) = y · graph of f⁻¹ = reflection of f in y = x; domain/range swap"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Machines With Rules → 2. Fundamental Concepts → 3. Scientific Definitions → 4. Detailed Explanation"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "The mirror line — swapping x and y in the solved equation reflects the graph across y = x: inputs and outputs trade places. · Find the inverse of f(x) = (2x + 3)/(x − 1) and its domain. · Compute f∘g and g∘f for f(x) = 2x + 1, g(x) = x²."
+      },
+      {
+        "stage": "Exam link",
+        "content": "For inverse questions, verify by composing: f(f^-1(x)) = x - one line, full marks for confirmation. · Domain: list the bans (denominator, radicand, log) and intersect. Inverse: y = f(x), solve, swap. Range via inversion. f o g: inner function first."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Real numbers: geometric representation of real numbers, interval, absolute value",
+      "Read the core definition: Inverses need uniqueness backwards: one-to-one is the exact condition that lets every output be traced back to a single input.",
+      "Study 1. Topic Introduction — Machines With Rules",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Scientific Definitions",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "I…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Machines With Rules",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "4. Detailed Explanation"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "f…",
+        "gr…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "F…",
+        "Co…",
+        "Fin…"
+      ],
+      "commonErrors": [
+        "…",
+        "x…",
+        "x…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "Fin…"
+      ],
+      "examFocus": [
+        "…",
+        "D…"
+      ]
+    },
+    "summary": "A **function** assigns exactly one output to each input — the vertical-line test — with a **domain** fixed by the bans: denominator ≠ 0, even-root radicand ≥ 0, log argument > 0, combined by intersection (√(x−2)/(x²−9) lives on [2, 3) ∪ (3, ∞)). The **range** is fastest found by inversion: solve y = f(x) for x and keep feasible y. **Composition** (f∘g)(x) = f(g(x)) runs the inner machine first, with domain {x ∈ D_g : g(x) ∈ D_f}; it is associative but never commutative (2x² + 1 vs 4x² + 4x + 1). The **inverse theorem**: f⁻¹ exists ⟺ f is one-to-one (horizontal-line test; monotone ⟹ injective); construct by y = f(x) → solve → swap, verify f⁻¹(f(x)) = x, and read the graph as a **reflection in y = x** with domain and range exchanged — f(x) = (2x+3)/(x−1) inverts to (x+3)/(x−2) whose domain x ≠ 2 is f's asymptote-range. One-to-one is uniqueness backwards; everything else is bookkeeping."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB-style (3m): Find the inverse of f(x) = (2x + 3)/(x − 1), x ≠ 1, and state the domain of f⁻¹.** — **Construction:** write y = (2x + 3)/(x − 1) and solve for x: y(x − 1) = 2x + 3 ⟹ yx − y = 2x + 3 ⟹ yx − 2x = y + 3 ⟹ x(y − 2) = y + 3 ⟹ **x = (y + 3)/(y − 2)**. Swapping names: **f⁻¹(x) = (x + 3)/(x − 2)**, defined for x ≠ 2. **Verification:** f(f⁻¹(x)) = [2(x+3)/(x−2) + 3] / [(x+3)/(x−2) − 1] = [(2x + 6 + 3x − 6)/(x−2)] / [(x + 3 − x + 2)/(x−2)] = (5x)/(5) = x ✓. **Domain of f⁻¹ = (−∞, 2) ∪ (2, ∞)** — exactly the **range** of f, since y = 2 is the horizontal asymptote f never reaches: the domain–range swap theorem made visible.",
+      "**NEB-style (2m): If f(x) = 2x + 1 and g(x) = x², find (f∘g)(x) and (g∘f)(x) and deduce that composition is not commutative.** — **(f∘g)(x) = f(g(x))** — apply g first: f(x²) = 2x² + 1. **(g∘f)(x) = g(f(x))** — apply f first: g(2x + 1) = (2x + 1)² = 4x² + 4x + 1. **Comparison:** 2x² + 1 ≠ 4x² + 4x + 1 (at x = 1: 3 vs 9), so **f∘g ≠ g∘f** — composition is associative, (f∘g)∘h = f∘(g∘h), but the order of machines matters and commutativity fails in general.",
+      "**NEB-style (2m): Find the domain of f(x) = √(x − 2)/(x² − 9).** — **Condition 1 (even root):** x − 2 ≥ 0 ⟹ x ≥ 2. **Condition 2 (denominator):** x² − 9 ≠ 0 ⟹ x ≠ 3 and x ≠ −3. **Intersection of the conditions:** x ≥ 2 excludes −3 already, so only x ≠ 3 further restricts: **domain = [2, 3) ∪ (3, ∞)**. Note the method: the domain of a combination is the **intersection** of each piece's legality — both bans must be honoured simultaneously, and conditions that are vacuous (−3) drop out automatically.",
+      "***The mirror line*** — swapping x and y in the solved equation reflects the graph across y = x: inputs and outputs trade places.",
+      "Explain: Function: exactly one output per input (vertical-line test). Domain rules: polynomials all R; rational denominator != 0; even roots radicand >= 0; log argument > 0; combinations intersect the conditions. Range = set of outputs; fastest route: solve y = f(x) for x and keep feasible y. Composite (f o g)(x) = f(g(x)): g first; domain = {x in D_g : g(x) in D_f}; associative but not commutative. Inverse theorem: f invertible iff one-to-one (horizontal-line test); construction: y = f(x), solve for x, swap; f^-1(f(x)) = x. Graph of f^-1 is reflection of f in y = x; domain and range swap. Monotone functions are one-to-one."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Function: domain and range of a function, inverse function\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Function: domain and range of a function, inverse function — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Function: exactly one output per input (vertical-line test). Domain rules: polynomials all R; rational denominator != 0; even roots radicand >= 0; log argument > 0; combinations intersect the conditions. Range = set of o…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "(f∘g)(x) = f(g(x)); D_{f∘g} = {x : x ∈ D_g, g(x) ∈ D_f}",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "f invertible ⟺ one-to-one; f⁻¹(f(x)) = x, f(f⁻¹(y)) = y",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "graph of f⁻¹ = reflection of f in y = x; domain/range swap",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Inverses need uniqueness backwards: one-to-one is the exact condition that lets every output be traced back to a single input.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "x Every function has an inverse. x Only bijective functions have inverses."
+        ],
+        [
+          "Common error",
+          "x f^-1(x) = 1/f(x). x f^-1 is the inverse function, not reciprocal."
+        ],
+        [
+          "Common error",
+          "x Domain = Range always. x They can be different sets."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "(f∘g)(x) = f(g(x)); D_{f∘g} = {x : x ∈ D_g, g(x) ∈ D_f}",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "f invertible ⟺ one-to-one; f⁻¹(f(x)) = x, f(f⁻¹(y)) = y",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "graph of f⁻¹ = reflection of f in y = x; domain/range swap",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Domain: list the bans (denominator, radicand, log) and intersect. Inverse: y = f(x), solve, swap. Range via inversion. f o g: inner function first.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "What is the domain of f(x) = sqrt(x - 2)?",
+          "B",
+          "A real square root requires x - 2 >= 0, so x >= 2. The endpoint x = 2 gives sqrt(0) = 0, which is defined, so the strict inequality in the first option is wrong…"
+        ],
+        [
+          "Q2",
+          "If f(x) = 2x + 5, then f^-1(x) is",
+          "B",
+          "Write y = 2x + 5, so x = (y - 5)/2, then interchange x and y to get f^-1(x) = (x - 5)/2. This matches the rule f^-1(x) = (x - b)/a."
+        ],
+        [
+          "Q3",
+          "If f(x) = (x + 1)/(x - 1), then f o f equals",
+          "A",
+          "f(f(x)) = [(x+1)/(x-1) + 1] / [(x+1)/(x-1) - 1] = [2x/(x-1)] / [2/(x-1)] = x. So the function is its own inverse."
+        ],
+        [
+          "Q4",
+          "The graph of f^-1 is obtained from the graph of f by",
+          "C",
+          "The inverse interchanges inputs and outputs, so the point (a, b) of f becomes (b, a) of f^-1, which is exactly reflection in the line y = x."
+        ],
+        [
+          "Q5",
+          "An inverse function f^-1 exists only when f is",
+          "A",
+          "Only a bijective function, meaning one-to-one and onto, has an inverse. Continuity and differentiability are unrelated, and being linear only makes a function i…"
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Function: domain and range of a function, inverse function — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Function: domain and range of a function, inverse function Algebra diagram",
+      "schematic": true,
+      "nodes": [
+        "Real numbers: geometric representation of real numbers, interval, absolute value",
+        "Function: domain and range of a function, inverse function",
+        "1. Topic Introduction — Machines With Rules",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Function: domain and range of a function, inverse function — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Function: domain and range of a function, inverse function labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Function: exactly one output per input (vertical-line test). Domain rules: polynomials all R; rational denominator != 0; even roots radicand >= 0; log argument > 0; combinations intersect the conditions. Range = set of outputs; fastest route: solve y = f(x) for x and keep feasible y. Composite (f o g)(x) = f(g(x)): g first; domain = {x in D_g : g(x) in D_f}; associative but not commutative. Inverse theorem: f invertible iff one-to-one (horizontal-line test); construction: y = f(x), solve for x, swap; f^-1(f(x)) = x. Graph of f^-1 is reflection of f in y = x; domain and range swap. Monotone functions are one-to-one.",
+        "(f∘g)(x) = f(g(x)); D_{f∘g} = {x : x ∈ D_g, g(x) ∈ D_f}",
+        "f invertible ⟺ one-to-one; f⁻¹(f(x)) = x, f(f⁻¹(y)) = y"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Function: domain and range of a function, inverse function",
+    "classification": "NEB high priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "A **function** assigns exactly one output to each input — the vertical-line test — with a **domain** fixed by the bans: denominator ≠ 0, even-root radicand ≥ 0, log argument > 0, combined by intersection (√(x−2)/(x²−9) lives on [2, 3) ∪ (3, ∞)). The **range** is fastest found by inversion: solve y = f(x) for x and keep feasible y. **Composition** (f∘g)(x) = f(g(x)) runs the inner machine first, with domain {x ∈ D_g : g(x) ∈ D_f}; it is associative but never commutative (2x² + 1 vs 4x² + 4x + 1). The **inverse theorem**: f⁻¹ exists ⟺ f is one-to-one (horizontal-line test; monotone ⟹ injective); construct by y = f(x) → solve → swap, verify f⁻¹(f(x)) = x, and read the graph as a **reflection in y = x** with domain and range exchanged — f(x) = (2x+3)/(x−1) inverts to (x+3)/(x−2) whose domain x ≠ 2 is f's asymptote-range. One-to-one is uniqueness backwards; everything else is bookkeeping.",
+          "Inverses need uniqueness backwards: one-to-one is the exact condition that lets every output be traced back to a single input.",
+          "Function: exactly one output per input (vertical-line test). Domain rules: polynomials all R; rational denominator != 0; even roots radicand >= 0; log argument > 0; combinations intersect the conditions. Range = set of outputs; fastest route: solve y = f(x) for x and keep feasible y. Composite (f o g)(x) = f(g(x)): g first; domain = {x in D_g : g(x) in D_f}; associative but not commutative. Inverse theorem: f invertible iff one-to-one (horizontal-line test); construction: y = f(x), solve for x, swap; f^-1(f(x)) = x. Graph of f^-1 is reflection of f in y = x; domain and range swap. Monotone functions are one-to-one."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Machines With Rules",
+          "2. Fundamental Concepts",
+          "3. Scientific Definitions",
+          "4. Detailed Explanation",
+          "\"f has an inverse iff f is one-to-one; (f o g)(x) = f(g(x)); the graph of f^-1 is f's graph reflected in y = x.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "(f∘g)(x) = f(g(x)); D_{f∘g} = {x : x ∈ D_g, g(x) ∈ D_f}",
+          "f invertible ⟺ one-to-one; f⁻¹(f(x)) = x, f(f⁻¹(y)) = y",
+          "graph of f⁻¹ = reflection of f in y = x; domain/range swap"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***The mirror line*** — swapping x and y in the solved equation reflects the graph across y = x: inputs and outputs trade places."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "x Every function has an inverse. x Only bijective functions have inverses.",
+          "x f^-1(x) = 1/f(x). x f^-1 is the inverse function, not reciprocal.",
+          "x Domain = Range always. x They can be different sets."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Domain: list the bans (denominator, radicand, log) and intersect. Inverse: y = f(x), solve, swap. Range via inversion. f o g: inner function first.",
+          "For inverse questions, verify by composing: f(f^-1(x)) = x - one line, full marks for confirmation."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**NEB-style (3m): Find the inverse of f(x) = (2x + 3)/(x − 1), x ≠ 1, and state the domain of f⁻¹.** — **Construction:** write y = (2x + 3)/(x − 1) and solve for x: y(x − 1) = 2x + 3 ⟹ yx − y = 2x + 3 ⟹ yx − 2x = y + 3 ⟹ x(y − 2) = y + 3 ⟹ **x = (y + 3)/(y − 2)**. Swapping names: **f⁻¹(x) = (x + 3)/(x − 2)**, defined for x ≠ 2. **Verification:** f(f⁻¹(x)) = [2(x+3)/(x−2) + 3] / [(x+3)/(x−2) − 1] = [(2x + 6 + 3x − 6)/(x−2)] / [(x + 3 − x + 2)/(x−2)] = (5x)/(5) = x ✓. **Domain of f⁻¹ = (−∞, 2) ∪ (2, ∞)** — exactly the **range** of f, since y = 2 is the horizontal asymptote f never reaches: the domain–range swap theorem made visible.",
+          "**NEB-style (2m): If f(x) = 2x + 1 and g(x) = x², find (f∘g)(x) and (g∘f)(x) and deduce that composition is not commutative.** — **(f∘g)(x) = f(g(x))** — apply g first: f(x²) = 2x² + 1. **(g∘f)(x) = g(f(x))** — apply f first: g(2x + 1) = (2x + 1)² = 4x² + 4x + 1. **Comparison:** 2x² + 1 ≠ 4x² + 4x + 1 (at x = 1: 3 vs 9), so **f∘g ≠ g∘f** — composition is associative, (f∘g)∘h = f∘(g∘h), but the order of machines matters and commutativity fails in general."
+        ]
+      }
+    ]
+  }
 }

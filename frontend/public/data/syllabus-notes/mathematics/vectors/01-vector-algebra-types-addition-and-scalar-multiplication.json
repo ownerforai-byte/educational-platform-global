@@ -268,6 +268,390 @@
       "caption": "Vector polygon law",
       "imageUrl": null,
       "searchQuery": "polygon law vector addition closed figure diagram"
+    },
+    {
+      "title": "Scalar and vector quantities, types of vectors; addition, subtraction and scalar multiplication of vectors — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Scalar and vector quantities, types of vectors; addition, subtraction and scalar multiplication of vectors  diagram",
+      "schematic": true,
+      "nodes": [
+        "Scalar and vector quantities, types of vectors; addition, subtraction and scalar multiplication of vectors",
+        "1. Topic Introduction — Quantities With Direction",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Scalar and vector quantities, types of vectors; addition, subtraction and scalar multiplication of vectors — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Scalar and vector quantities, types of vectors; addition, subtraction and scalar multiplication of vectors labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Vector: magnitude + direction; |a| = sqrt(a1^2+a2^2+a3^2); unit vector a-hat = a/|a|; zero vector has no direction. Triangle law: a + b runs from a's tail to b's head; parallelogram law: diagonal from common tail. Addition is commutative and associative; a + (-a) = 0. Scalar multiplication: |la| = |l||a|, reverses direction for negative l; distributive over vector and scalar sums. AB = b - a (head minus tail). Section formula: internal m:n => (n a + m b)/(m+n); external => (m b - n a)/(m-n); midpoint = (a+b)/2. Direction cosines l,m,n satisfy l^2 + m^2 + n^2 = 1.",
+        "|a| = √(a₁² + a₂² + a₃²); â = a/|a|; |λa| = |λ||a|",
+        "a + b: triangle law (head-to-tail); parallelogram diagonal from common tail"
+      ],
+      "source": "hd-enrichment"
     }
-  ]
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "mathematics",
+    "unitId": "vectors",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "mathematics",
+    "category": "Classification & comparison",
+    "bloomLevel": "Analyze",
+    "difficulty": "Foundation",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Mathematics (), \"Scalar and vector quantities, types of vectors; addition, subtraction and scalar multiplication of vectors\" is a classification & comparison topic. It is an entry concept of this unit. It completes the unit's conceptual chain.",
+    "coreConcept": "Vectors add like displacements: head-to-tail bookkeeping is the triangle law, and every algebraic property of addition is a consequence of it.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: ."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Vectors add like displacements: head-to-tail bookkeeping is the triangle law, and every algebraic property of addition is a consequence of it."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Vector: magnitude + direction; |a| = sqrt(a1^2+a2^2+a3^2); unit vector a-hat = a/|a|; zero vector has no direction. Triangle law: a + b runs from a's tail to b's head; parallelogram law: diagonal from common tail. Addition is commutative and associative; a + (-a) = 0. Scalar multiplication: |la| = |l||a|, reverses direction for negative l; distributive over vector and scalar sums. AB = b - a (head minus tail). Section formula: internal m:n => (n a + m b)/(m+n); external => (m b - n a)/(m-n); midpoint = (a+b)/2. Direction cosines l,m,n satisfy l^2 + m^2 + n^2 = 1. · Vectors add like displacements: head-to-tail bookkeeping is the triangle law, and every algebraic property of addition is a consequence of it."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "|a| = √(a₁² + a₂² + a₃²); â = a/|a|; |λa| = |λ||a| · a + b: triangle law (head-to-tail); parallelogram diagonal from common tail · AB = b − a; internal division m:n: (n a + m b)/(m+n); external: (m b − n a)/(m−n); midpoint (a+b)/2 · l² + m² + n² = 1 for direction cosines"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Quantities With Direction → 2. Fundamental Concepts → 3. Scientific Definitions → 4. Detailed Explanation"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "The crossed weights — internal division 2:3 gives (3a + 2b)/5: the ratio member multiplies the opposite endpoint, and the midpoint case m = n collapses the formula to (a+b)/2. · Find the unit vector in the direction of a = 2î − 3ĵ + 6k̂. · Find the position vector of the point dividing AB in ratio 2:3 internally, with a = 2î + ĵ − k̂, b = î − 3ĵ + 2k̂."
+      },
+      {
+        "stage": "Exam link",
+        "content": "For section-formula answers, state the formula before substituting — the crossed-weights step carries the method mark. · |a| from Pythagoras in 3D; divide by it for the unit vector. AB = b - a. Internal m:n: cross the weights. External division: same crossing with a minus."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite:",
+      "Read the core definition: Vectors add like displacements: head-to-tail bookkeeping is the triangle law, and every algebraic property of addition is a consequence of i…",
+      "Study 1. Topic Introduction — Quantities With Direction",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Scientific Definitions",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "V…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Quantities With Direction",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "4. Detailed Explanation"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "a…",
+        "AB…",
+        "l²…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "F…",
+        "Fi…",
+        "Sta…"
+      ],
+      "commonErrors": [
+        "…",
+        "T…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "Cla…"
+      ],
+      "examFocus": [
+        "…",
+        "|…"
+      ]
+    },
+    "summary": "A vector is magnitude **with** direction; its length is √(a₁² + a₂² + a₃²) and its direction is captured by the unit vector **â = a/|a|** (NEB 2024: (2î − 3ĵ + 6k̂)/7). **Addition** obeys the triangle law — head-to-tail — equivalently the parallelogram diagonal, and inherits commutativity, associativity, and inverses from it. **Scalar multiplication** scales by |λ| and reverses for negative λ. With position vectors, **AB = b − a** and the **section formula** locates dividing points: internal m:n gives **(n a + m b)/(m+n)** (weights crossed — NEB 2022's 2:3 division yields (8î − 3ĵ + k̂)/5), external division flips to (m b − n a)/(m−n), and the midpoint is the m = n collapse (a + b)/2. Direction cosines l, m, n satisfy l² + m² + n² = 1 — the vector grammar on which every later vector theorem stands."
+  },
+  "comprehension": {
+    "bloomLevel": "Analyze",
+    "conceptualQuestions": [
+      "**NEB 2024 (verified PYQ): Find the unit vector in the direction of a = 2î − 3ĵ + 6k̂. (3m)** — **Step 1 — magnitude:** |a| = √(2² + (−3)² + 6²) = √(4 + 9 + 36) = **√49 = 7**. **Step 2 — unit vector:** â = a/|a| = **(2î − 3ĵ + 6k̂)/7**, i.e. (2/7)î − (3/7)ĵ + (6/7)k̂. **Check:** |â| = √((2/7)² + (3/7)² + (6/7)²) = √49/7 = 1 ✓ — the components (2/7, −3/7, 6/7) are also the direction cosines of a, and they satisfy l² + m² + n² = 1.",
+      "**NEB 2022 (verified PYQ): The position vectors of A and B are a = 2î + ĵ − k̂ and b = î − 3ĵ + 2k̂. Find the position vector of the point which divides AB internally in the ratio 2:3. (3m)** — **Section formula (internal, m:n = 2:3):** p = **(n a + m b)/(m + n)** = (3a + 2b)/5 — note the crossed weights. **Substitute:** 3a = 6î + 3ĵ − 3k̂; 2b = 2î − 6ĵ + 4k̂; sum = 8î − 3ĵ + k̂. **Result: p = (8/5)î − (3/5)ĵ + (1/5)k̂.** Sanity check: the point must lie between A and B; indeed p = a + (2/5)(b − a), matching the ratio 2:3 measured from A.",
+      "**NEB-style (2m): Show that vector addition is commutative using the parallelogram law.** — Draw vectors **a** and **b** from a common tail O. The **parallelogram law** says a + b is the diagonal from O of the parallelogram with sides a and b. The same parallelogram, read with b as the first side, has the **same diagonal** from O: b + a. One diagonal, two readings — hence **a + b = b + a**. (Equivalently, walking a-then-b or b-then-a along the triangle's two paths lands at the same third vertex.)",
+      "***The crossed weights*** — internal division 2:3 gives (3a + 2b)/5: the ratio member multiplies the opposite endpoint, and the midpoint case m = n collapses the formula to (a+b)/2.",
+      "Explain: Vector: magnitude + direction; |a| = sqrt(a1^2+a2^2+a3^2); unit vector a-hat = a/|a|; zero vector has no direction. Triangle law: a + b runs from a's tail to b's head; parallelogram law: diagonal from common tail. Addition is commutative and associative; a + (-a) = 0. Scalar multiplication: |la| = |l||a|, reverses direction for negative l; distributive over vector and scalar sums. AB = b - a (head minus tail). Section formula: internal m:n => (n a + m b)/(m+n); external => (m b - n a)/(m-n); midpoint = (a+b)/2. Direction cosines l,m,n satisfy l^2 + m^2 + n^2 = 1."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Scalar and vector quantities, types of vectors; addition, subtraction and scalar multiplication of vectors\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Scalar and vector quantities, types of vectors; addition, subtraction and scalar multiplication of vectors — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Vector: magnitude + direction; |a| = sqrt(a1^2+a2^2+a3^2); unit vector a-hat = a/|a|; zero vector has no direction. Triangle law: a + b runs from a's tail to b's head; parallelogram law: diagonal from common tail. Additi…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "|a| = √(a₁² + a₂² + a₃²); â = a/|a|; |λa| = |λ||a|",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "a + b: triangle law (head-to-tail); parallelogram diagonal from common tail",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "AB = b − a; internal division m:n: (n a + m b)/(m+n); external: (m b − n a)/(m−n); midpoint (a+b)/2",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Vectors add like displacements: head-to-tail bookkeeping is the triangle law, and every algebraic property of addition is a consequence of it.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "Writing |a + b| = |a| + |b|; this holds only when a and b are parallel and point the same way."
+        ],
+        [
+          "Common error",
+          "Treating a zero component as an undefined direction ratio; it simply means the direction cosine in that axis is zero."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "|a| = √(a₁² + a₂² + a₃²); â = a/|a|; |λa| = |λ||a|",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "a + b: triangle law (head-to-tail); parallelogram diagonal from common tail",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "AB = b − a; internal division m:n: (n a + m b)/(m+n); external: (m b − n a)/(m−n); midpoint (a+b)/2",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "|a| from Pythagoras in 3D; divide by it for the unit vector. AB = b - a. Internal m:n: cross the weights. External division: same crossing with a minus.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "If a = (1, 2, −2), then |a| is",
+          "B",
+          "√(1 + 4 + 4) = √9 = 3."
+        ],
+        [
+          "Q2",
+          "For any vectors a and b, |a + b| is always",
+          "B",
+          "This is the triangle inequality; equality holds only for parallel vectors in the same direction."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Scalar and vector quantities, types of vectors; addition, subtraction and scalar multiplication of vectors — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Scalar and vector quantities, types of vectors; addition, subtraction and scalar multiplication of vectors  diagram",
+      "schematic": true,
+      "nodes": [
+        "Scalar and vector quantities, types of vectors; addition, subtraction and scalar multiplication of vectors",
+        "1. Topic Introduction — Quantities With Direction",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Scalar and vector quantities, types of vectors; addition, subtraction and scalar multiplication of vectors — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Scalar and vector quantities, types of vectors; addition, subtraction and scalar multiplication of vectors labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Vector: magnitude + direction; |a| = sqrt(a1^2+a2^2+a3^2); unit vector a-hat = a/|a|; zero vector has no direction. Triangle law: a + b runs from a's tail to b's head; parallelogram law: diagonal from common tail. Addition is commutative and associative; a + (-a) = 0. Scalar multiplication: |la| = |l||a|, reverses direction for negative l; distributive over vector and scalar sums. AB = b - a (head minus tail). Section formula: internal m:n => (n a + m b)/(m+n); external => (m b - n a)/(m-n); midpoint = (a+b)/2. Direction cosines l,m,n satisfy l^2 + m^2 + n^2 = 1.",
+        "|a| = √(a₁² + a₂² + a₃²); â = a/|a|; |λa| = |λ||a|",
+        "a + b: triangle law (head-to-tail); parallelogram diagonal from common tail"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Scalar and vector quantities, types of vectors; addition, subtraction and scalar multiplication of vectors",
+    "classification": "Syllabus topic",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "A vector is magnitude **with** direction; its length is √(a₁² + a₂² + a₃²) and its direction is captured by the unit vector **â = a/|a|** (NEB 2024: (2î − 3ĵ + 6k̂)/7). **Addition** obeys the triangle law — head-to-tail — equivalently the parallelogram diagonal, and inherits commutativity, associativity, and inverses from it. **Scalar multiplication** scales by |λ| and reverses for negative λ. With position vectors, **AB = b − a** and the **section formula** locates dividing points: internal m:n gives **(n a + m b)/(m+n)** (weights crossed — NEB 2022's 2:3 division yields (8î − 3ĵ + k̂)/5), external division flips to (m b − n a)/(m−n), and the midpoint is the m = n collapse (a + b)/2. Direction cosines l, m, n satisfy l² + m² + n² = 1 — the vector grammar on which every later vector theorem stands.",
+          "Vectors add like displacements: head-to-tail bookkeeping is the triangle law, and every algebraic property of addition is a consequence of it.",
+          "Vector: magnitude + direction; |a| = sqrt(a1^2+a2^2+a3^2); unit vector a-hat = a/|a|; zero vector has no direction. Triangle law: a + b runs from a's tail to b's head; parallelogram law: diagonal from common tail. Addition is commutative and associative; a + (-a) = 0. Scalar multiplication: |la| = |l||a|, reverses direction for negative l; distributive over vector and scalar sums. AB = b - a (head minus tail). Section formula: internal m:n => (n a + m b)/(m+n); external => (m b - n a)/(m-n); midpoint = (a+b)/2. Direction cosines l,m,n satisfy l^2 + m^2 + n^2 = 1."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Quantities With Direction",
+          "2. Fundamental Concepts",
+          "3. Scientific Definitions",
+          "4. Detailed Explanation",
+          "\"The point dividing AB internally in ratio m:n has position vector (n a + m b)/(m+n); externally (m b - n a)/(m-n).\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "|a| = √(a₁² + a₂² + a₃²); â = a/|a|; |λa| = |λ||a|",
+          "a + b: triangle law (head-to-tail); parallelogram diagonal from common tail",
+          "AB = b − a; internal division m:n: (n a + m b)/(m+n); external: (m b − n a)/(m−n); midpoint (a+b)/2",
+          "l² + m² + n² = 1 for direction cosines"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***The crossed weights*** — internal division 2:3 gives (3a + 2b)/5: the ratio member multiplies the opposite endpoint, and the midpoint case m = n collapses the formula to (a+b)/2."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "Writing |a + b| = |a| + |b|; this holds only when a and b are parallel and point the same way.",
+          "Treating a zero component as an undefined direction ratio; it simply means the direction cosine in that axis is zero."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "|a| from Pythagoras in 3D; divide by it for the unit vector. AB = b - a. Internal m:n: cross the weights. External division: same crossing with a minus.",
+          "For section-formula answers, state the formula before substituting — the crossed-weights step carries the method mark."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "**NEB 2024 (verified PYQ): Find the unit vector in the direction of a = 2î − 3ĵ + 6k̂. (3m)** — **Step 1 — magnitude:** |a| = √(2² + (−3)² + 6²) = √(4 + 9 + 36) = **√49 = 7**. **Step 2 — unit vector:** â = a/|a| = **(2î − 3ĵ + 6k̂)/7**, i.e. (2/7)î − (3/7)ĵ + (6/7)k̂. **Check:** |â| = √((2/7)² + (3/7)² + (6/7)²) = √49/7 = 1 ✓ — the components (2/7, −3/7, 6/7) are also the direction cosines of a, and they satisfy l² + m² + n² = 1.",
+          "**NEB 2022 (verified PYQ): The position vectors of A and B are a = 2î + ĵ − k̂ and b = î − 3ĵ + 2k̂. Find the position vector of the point which divides AB internally in the ratio 2:3. (3m)** — **Section formula (internal, m:n = 2:3):** p = **(n a + m b)/(m + n)** = (3a + 2b)/5 — note the crossed weights. **Substitute:** 3a = 6î + 3ĵ − 3k̂; 2b = 2î − 6ĵ + 4k̂; sum = 8î − 3ĵ + k̂. **Result: p = (8/5)î − (3/5)ĵ + (1/5)k̂.** Sanity check: the point must lie between A and B; indeed p = a + (2/5)(b − a), matching the ratio 2:3 measured from A."
+        ]
+      }
+    ]
+  }
 }

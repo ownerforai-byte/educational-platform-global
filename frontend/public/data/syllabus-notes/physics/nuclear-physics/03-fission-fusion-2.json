@@ -173,5 +173,432 @@
   "keyPoints": [
     "Fission splits heavy nuclei (U-235 + n → Ba-141 + Kr-92 + 3n + ~200 MeV); fusion merges light ones (D + T → He-4 + n + 17.6 MeV) — both climb toward iron's binding-energy peak.",
     "Per nucleon, fusion wins: ~3.5 MeV versus fission's ~0.9 — the Sun's engine outperforms reactors by fourfold per unit mass."
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Nuclear Fission and Fusion — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Nuclear Fission and Fusion Nuclear Physics diagram",
+      "schematic": true,
+      "nodes": [
+        "Creation and annihilation",
+        "Nuclear Fission and Fusion",
+        "Nuclear physics",
+        "Diagram: Fission fusion - figure 1",
+        "Diagram: Fission fusion - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Nuclear Fission and Fusion — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Nuclear Fission and Fusion labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Fission splits heavy nuclei (U-235 + n → Ba-141 + Kr-92 + 3n + ~200 MeV); fusion merges light ones (D + T → He-4 + n + 17.6 MeV) — both climb toward iron's binding-energy peak.",
+        "Per nucleon, fusion wins: ~3.5 MeV versus fission's ~0.9 — the Sun's engine outperforms reactors by fourfold per unit mass.",
+        "Fission: ²³⁵U + n → ¹⁴¹Ba + ⁹²Kr + 3n + ~200 MeV; chain reaction needs k = 1 (critical)",
+        "Fusion (p-p cycle): 4¹H → ⁴He + 2e⁺ + 2ν + ~26.7 MeV; D–T: ²H + ³H → ⁴He + n + 17.6 MeV"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "nuclear-physics",
+    "syllabusIndex": 75,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Einstein's mass-energy relation",
+      "Mass defect, packing fraction, binding energy per nucleon",
+      "Creation and annihilation"
+    ],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Nuclear Physics",
+    "nebPriorityScore": 58,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 75,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Nuclear Physics), \"Nuclear Fission and Fusion\" is a quantitative concept topic. It builds on: Mass defect, packing fraction, binding energy per nucleon; Creation and annihilation. It completes the unit's conceptual chain. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Both processes climb the binding-energy curve toward iron-56 — fusion merges light nuclei upward, fission splits heavy nuclei downward; direction of BE increase = energy release.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Mass defect, packing fraction, binding energy per nucleon and Creation and annihilation before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Both processes climb the binding-energy curve toward iron-56 — fusion merges light nuclei upward, fission splits heavy nuclei downward; direction of BE increase = energy release."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Fission splits heavy nuclei (U-235 + n → Ba-141 + Kr-92 + 3n + ~200 MeV); fusion merges light ones (D + T → He-4 + n + 17.6 MeV) — both climb toward iron's binding-energy peak. · Per nucleon, fusion wins: ~3.5 MeV versus fission's ~0.9 — the Sun's engine outperforms reactors by fourfold per unit mass. · Both processes climb the binding-energy curve toward iron-56 — fusion merges light nuclei upward, fission splits heavy nuclei downward; direction of BE increase = energy release. · Fission needs a neutron to start and releases more neutrons (chain); fusion needs enormous temperature (~10⁷ K) to overcome Coulomb repulsion — the two activation problems differ completely."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Fission: ²³⁵U + n → ¹⁴¹Ba + ⁹²Kr + 3n + ~200 MeV; chain reaction needs k = 1 (critical) · Fusion (p-p cycle): 4¹H → ⁴He + 2e⁺ + 2ν + ~26.7 MeV; D–T: ²H + ³H → ⁴He + n + 17.6 MeV · Energy comparison: fusion per nucleon ~3.5 MeV vs fission ~1 MeV; 1 kg D–T ≈ 4× fission energy"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Nuclear physics → Diagram: Fission fusion - figure 1 → Diagram: Fission fusion - figure 2 → Diagram: Fission fusion - figure 3"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Example: 1 g of U-235 fully fissioned releases ~8×10¹⁰ J ≈ 2.5×10⁴ kWh — a day's electricity for hundreds of homes from a gram. · Example: the Sun converts 4 million tonnes of mass to energy every second via the p-p fusion chain. · A 1 kg block of uranium contains ³²³²U (natural uranium). How much energy is released if 0.1% of it undergoes fission, with each fission releasing 200 MeV? Solution: Number of U atoms = (1000 g/mol)/(238 g/mol) × 6.02×10²³ = 2.53×10²¹ atoms. 0.1% undergoing fission = 2.53×10¹⁸ atoms. Total energy = 2.53×10¹⁸ × 200 × 1.602×10⁻¹³ = 8.11×10⁷ J ≈ 81 MJ (enough to power a 100 W bulb for 2.3 years)."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Exam Tip 1: Focus on numerical problems from Creation and annihilation; nuclear fission and fusion · Exam Tip 2: Practice previous year questions on Creation and annihilation; nuclear fission and fusion · Exam Tip 4: Learn the derivations for Creation and annihilation; nuclear fission and fusion thoroughly"
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Creation and annihilation",
+      "Read the core definition: Both processes climb the binding-energy curve toward iron-56 — fusion merges light nuclei upward, fission splits heavy nuclei downward; dire…",
+      "Study Nuclear physics",
+      "Study Diagram: Fission fusion - figure 1",
+      "Study Diagram: Fission fusion - figure 2",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "B…",
+        "Fi…"
+      ],
+      "mechanism": [
+        "Nuclear physics",
+        "Diagram: Fission fusion - figure 1",
+        "Diagram: Fission fusion - figure 2",
+        "Diagram: Fission fusion - figure 3"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "F…",
+        "En…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "E…",
+        "A…",
+        "A p…"
+      ],
+      "commonErrors": [
+        "…",
+        "F…",
+        "Nu…",
+        "The…"
+      ],
+      "workedPractice": [
+        "…",
+        "Q…",
+        "Q3…",
+        "Q4.…"
+      ],
+      "examFocus": [
+        "…",
+        "E…",
+        "Ex…",
+        "Exa…"
+      ]
+    },
+    "summary": "Creation and annihilation; nuclear fission and fusion is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "Q2. Solve problems related to Creation and annihilation; nuclear fission and fusion.",
+      "Q3. Differentiate between various aspects of Creation and annihilation; nuclear fission and fusion.",
+      "Q4. Derive the key formula related to Creation and annihilation; nuclear fission and fusion.",
+      "Q5. What are the applications of Creation and annihilation; nuclear fission and fusion?"
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Nuclear Fission and Fusion\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Nuclear Fission and Fusion — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Fission splits heavy nuclei (U-235 + n → Ba-141 + Kr-92 + 3n + ~200 MeV); fusion merges light ones (D + T → He-4 + n + 17.6 MeV) — both climb toward iron's binding-energy peak.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Per nucleon, fusion wins: ~3.5 MeV versus fission's ~0.9 — the Sun's engine outperforms reactors by fourfold per unit mass.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Fission: ²³⁵U + n → ¹⁴¹Ba + ⁹²Kr + 3n + ~200 MeV; chain reaction needs k = 1 (critical)",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Fusion (p-p cycle): 4¹H → ⁴He + 2e⁺ + 2ν + ~26.7 MeV; D–T: ²H + ³H → ⁴He + n + 17.6 MeV",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Energy comparison: fusion per nucleon ~3.5 MeV vs fission ~1 MeV; 1 kg D–T ≈ 4× fission energy",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Both processes climb the binding-energy curve toward iron-56 — fusion merges light nuclei upward, fission splits heavy nuclei downward; direction of BE increase = energy release.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Pair production requires a nucleus to conserve momentum",
+          "a photon alone cannot produce a particle-antiparticle pair even if it has enough energy, because momentum conservation would be violated if the particles are at rest."
+        ],
+        [
+          "Common error",
+          "Fusion does NOT occur in ordinary stars like the Sun because the 'fusion' of everyday materials involves atomic (electron) interactions, not nuclear. Fusion requires overcoming the Coulomb barrier at 10⁷-10⁸ K, far hotter than any chemical…"
+        ],
+        [
+          "Common error",
+          "Nuclear fission is NOT the same as radioactive decay. Fission requires a neutron to trigger the split; decay is spontaneous. Fission releases ∼200 MeV; decay releases typically 1-5 MeV."
+        ],
+        [
+          "Common error",
+          "The energy in nuclear reactions comes from the binding energy difference (mass defect), NOT from the rest mass of the fuel itself being 'converted.' Only Δm (the mass difference between reactants and products) converts, not the entire fuel…"
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Fission: ²³⁵U + n → ¹⁴¹Ba + ⁹²Kr + 3n + ~200 MeV; chain reaction needs k = 1 (critical)",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Fusion (p-p cycle): 4¹H → ⁴He + 2e⁺ + 2ν + ~26.7 MeV; D–T: ²H + ³H → ⁴He + n + 17.6 MeV",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Energy comparison: fusion per nucleon ~3.5 MeV vs fission ~1 MeV; 1 kg D–T ≈ 4× fission energy",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Balance fission equations by A and Z: the sum of mass numbers and atomic numbers must match on both sides — the missing fragment follows from arithmetic.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "'Why fusion needs heat': Coulomb barrier between positive nuclei — quote ~10⁷ K and tunnelling for the complete answer.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Chain reactions occur in:",
+          "B",
+          "Neutrons trigger further fissions."
+        ],
+        [
+          "Q2",
+          "The Sun's energy comes from:",
+          "B",
+          "H → He fusion."
+        ],
+        [
+          "Q3",
+          "Which statement about Creation and annihilation; nuclear fission and fusion is FALSE?",
+          "C"
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Nuclear Fission and Fusion — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Nuclear Fission and Fusion Nuclear Physics diagram",
+      "schematic": true,
+      "nodes": [
+        "Creation and annihilation",
+        "Nuclear Fission and Fusion",
+        "Nuclear physics",
+        "Diagram: Fission fusion - figure 1",
+        "Diagram: Fission fusion - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Nuclear Fission and Fusion — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Nuclear Fission and Fusion labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Fission splits heavy nuclei (U-235 + n → Ba-141 + Kr-92 + 3n + ~200 MeV); fusion merges light ones (D + T → He-4 + n + 17.6 MeV) — both climb toward iron's binding-energy peak.",
+        "Per nucleon, fusion wins: ~3.5 MeV versus fission's ~0.9 — the Sun's engine outperforms reactors by fourfold per unit mass.",
+        "Fission: ²³⁵U + n → ¹⁴¹Ba + ⁹²Kr + 3n + ~200 MeV; chain reaction needs k = 1 (critical)",
+        "Fusion (p-p cycle): 4¹H → ⁴He + 2e⁺ + 2ν + ~26.7 MeV; D–T: ²H + ³H → ⁴He + n + 17.6 MeV"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Nuclear Fission and Fusion",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Creation and annihilation; nuclear fission and fusion is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
+          "Both processes climb the binding-energy curve toward iron-56 — fusion merges light nuclei upward, fission splits heavy nuclei downward; direction of BE increase = energy release.",
+          "Fission needs a neutron to start and releases more neutrons (chain); fusion needs enormous temperature (~10⁷ K) to overcome Coulomb repulsion — the two activation problems differ completely.",
+          "Fission splits heavy nuclei (U-235 + n → Ba-141 + Kr-92 + 3n + ~200 MeV); fusion merges light ones (D + T → He-4 + n + 17.6 MeV) — both climb toward iron's binding-energy peak.",
+          "Per nucleon, fusion wins: ~3.5 MeV versus fission's ~0.9 — the Sun's engine outperforms reactors by fourfold per unit mass."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Nuclear physics",
+          "Diagram: Fission fusion - figure 1",
+          "Diagram: Fission fusion - figure 2",
+          "Diagram: Fission fusion - figure 3",
+          "Nuclear fission is the splitting of a heavy nucleus into two comparable fragments with release of energy and neutrons.",
+          "Nuclear fusion combines light nuclei into heavier ones, releasing more energy per nucleon than fission but requiring extreme temperatures."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Fission: ²³⁵U + n → ¹⁴¹Ba + ⁹²Kr + 3n + ~200 MeV; chain reaction needs k = 1 (critical)",
+          "Fusion (p-p cycle): 4¹H → ⁴He + 2e⁺ + 2ν + ~26.7 MeV; D–T: ²H + ³H → ⁴He + n + 17.6 MeV",
+          "Energy comparison: fusion per nucleon ~3.5 MeV vs fission ~1 MeV; 1 kg D–T ≈ 4× fission energy"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Example: 1 g of U-235 fully fissioned releases ~8×10¹⁰ J ≈ 2.5×10⁴ kWh — a day's electricity for hundreds of homes from a gram.",
+          "Example: the Sun converts 4 million tonnes of mass to energy every second via the p-p fusion chain."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "Pair production requires a nucleus to conserve momentum — a photon alone cannot produce a particle-antiparticle pair even if it has enough energy, because momentum conservation would be violated if the particles are at rest.",
+          "Fusion does NOT occur in ordinary stars like the Sun because the 'fusion' of everyday materials involves atomic (electron) interactions, not nuclear. Fusion requires overcoming the Coulomb barrier at 10⁷-10⁸ K, far hotter than any chemical reaction.",
+          "Nuclear fission is NOT the same as radioactive decay. Fission requires a neutron to trigger the split; decay is spontaneous. Fission releases ∼200 MeV; decay releases typically 1-5 MeV.",
+          "The energy in nuclear reactions comes from the binding energy difference (mass defect), NOT from the rest mass of the fuel itself being 'converted.' Only Δm (the mass difference between reactants and products) converts, not the entire fuel mass."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Balance fission equations by A and Z: the sum of mass numbers and atomic numbers must match on both sides — the missing fragment follows from arithmetic.",
+          "'Why fusion needs heat': Coulomb barrier between positive nuclei — quote ~10⁷ K and tunnelling for the complete answer.",
+          "Exam Tip 1: Focus on numerical problems from Creation and annihilation; nuclear fission and fusion",
+          "Exam Tip 2: Practice previous year questions on Creation and annihilation; nuclear fission and fusion"
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "Q2. Solve problems related to Creation and annihilation; nuclear fission and fusion."
+        ]
+      }
+    ]
+  }
 }

@@ -516,61 +516,59 @@
     ]
   },
   "mindmap": {
-    "centralConcept": "Satellite motion — orbital velocity and period",
+    "centralConcept": "Motion of a satellite: orbital velocity and time period of the satellite",
+    "classification": "NEB high priority",
     "branches": [
       {
-        "topic": "Level 1 — Foundation",
-        "subtopics": [
-          {
-            "name": "Why a satellite stays up",
-            "points": [
-              "Gravity provides exactly the centripetal force needed for circular motion",
-              "A satellite is in continuous free fall, but its tangential speed keeps it missing the Earth",
-              "No propulsion is needed once in a stable orbit"
-            ]
-          }
+        "topic": "Core definition",
+        "details": [
+          "A satellite orbits because gravity supplies exactly the centripetal force: $mv_o^2/r = GMm/r^2$, giving the orbital velocity $v_o = \\sqrt{GM/r}$ — independent of the satellite's own mass. The period $T = 2\\pi\\sqrt{r^3/GM}$ obeys Kepler's third law $T^2 \\propto r^3$: nearer orbits are faster. At Earth's surface the orbital speed is $\\sqrt{gR} \\approx 7.9$ km/s; escape speed is $\\sqrt{2}$ times larger. For NEB 2022's 600 km orbit, $r = 7.0 \\times 10^6$ m gives $v_o = 7.56$ km/s and a 96-minute period. A 24-hour period demands r ≈ 42 300 km — the geostationary orbit.",
+          "**Gravity is the centripetal force:** $mv_o^2/r = GMm/r^2$ — one line that generates all orbital results.",
+          "$v_o = \\sqrt{GM/r}$ (mass-independent); $T = 2\\pi\\sqrt{r^3/GM}$; $T^2 \\propto r^3$.",
+          "$v_o$ at surface orbit ≈ 7.9 km/s; $v_e = \\sqrt{2}v_o$."
         ]
       },
       {
-        "topic": "Level 2 — Core: the two key formulas",
-        "subtopics": [
-          {
-            "name": "Orbital velocity",
-            "points": [
-              "GMm/r^2 = mv^2/r gives v = sqrt(GM/r)",
-              "v decreases as orbital radius increases",
-              "For a low Earth orbit v is about 7.9 km/s"
-            ]
-          },
-          {
-            "name": "Time period",
-            "points": [
-              "T = 2 pi r / v = 2 pi sqrt(r^3/GM)",
-              "T^2 proportional to r^3 — this is Kepler's third law",
-              "Higher orbits are slower and take longer"
-            ]
-          }
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Falling Around the World",
+          "2. Fundamental Concepts",
+          "3. Conceptual Relationships",
+          "4. Exam Orientation and Previous Year Questions (NEB)",
+          "\"A satellite is a body continuously falling freely towards the Earth while moving tangentially.\""
         ]
       },
       {
-        "topic": "Level 3 — Upgraded: energy and special orbits",
-        "subtopics": [
-          {
-            "name": "Energy of a satellite",
-            "points": [
-              "KE = GMm/2r, PE = -GMm/r, total E = -GMm/2r",
-              "Total energy is negative for a bound orbit",
-              "Total energy equals half the potential energy — a standard exam result"
-            ]
-          },
-          {
-            "name": "Geostationary orbit",
-            "points": [
-              "Period exactly 24 hours, equatorial, prograde, giving a fixed point above the ground",
-              "Radius about 42,000 km from the Earth's centre, altitude about 36,000 km",
-              "Used for communication and weather satellites"
-            ]
-          }
+        "topic": "Formulas & rules",
+        "details": [
+          "- mv_o²/r = GMm/r² → v_o = √(GM/r)\n- v_o = R√(g/(R+h))\n- T = 2π√(r³/GM); T² ∝ r³\n- v_e = √2 · v_o"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***NEB 2022*** — 600 km orbit: r = 7×10⁶ m → v_o = 7.56 km/s, T ≈ 96 min."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**Satellites DO fall** — continuously; their sideways speed makes the fall miss the ground. That is orbiting.",
+          "**r means distance from the centre** (R + h), never the altitude alone."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"r = R + h; v_o = √(GM/r); T = 2πr/v_o.\"",
+          "The 2022 numerical is the template: add the altitude, one square root, done."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**Numerical (4m): Find the orbital radius for a satellite with period 24 h (M = 6×10²⁴ kg, G = 6.67×10⁻¹¹).** — r³ = GMT²/4π² = 6.67×10⁻¹¹×6×10²⁴×(86400)²/39.48 = 7.54×10²² m³ → r = 4.23×10⁷ m ≈ 42 300 km (the geostationary radius)."
         ]
       }
     ]
@@ -643,6 +641,335 @@
       "caption": "Tidal forces — Earth and Moon",
       "imageUrl": null,
       "searchQuery": "tidal forces moon earth bulge diagram"
+    },
+    {
+      "title": "Motion of a satellite: orbital velocity and time period of the satellite — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Motion of a satellite: orbital velocity and time period of the satellite Gravitation diagram",
+      "schematic": true,
+      "nodes": [
+        "Centre of mass and centre of gravity",
+        "Motion of a satellite: orbital velocity and time period of the satellite",
+        "1. Topic Introduction — Falling Around the World",
+        "2. Fundamental Concepts",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Motion of a satellite: orbital velocity and time period of the satellite — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Motion of a satellite: orbital velocity and time period of the satellite labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "$v_o = \\sqrt{GM/r}$ (mass-independent); $T = 2\\pi\\sqrt{r^3/GM}$; $T^2 \\propto r^3$.",
+        "$v_o$ at surface orbit ≈ 7.9 km/s; $v_e = \\sqrt{2}v_o$.",
+        "- mv_o²/r = GMm/r² → v_o = √(GM/r)\n- v_o = R√(g/(R+h))\n- T = 2π√(r³/GM); T² ∝ r³\n- v_e = √2 · v_o"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "gravitation",
+    "syllabusIndex": 4,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Gravitational potential; gravitational potential energy",
+      "Variation in value of 'g' due to altitude and depth",
+      "Centre of mass and centre of gravity"
+    ],
+    "leadsTo": [
+      "Escape velocity",
+      "Potential and kinetic energy of the satellite",
+      "Geostationary satellite"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Gravitation",
+    "nebPriorityScore": 98,
+    "nebPriorityTier": "high",
+    "nebPriorityRank": 4,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Gravitation), \"Motion of a satellite: orbital velocity and time period of the satellite\" is a quantitative concept topic. It builds on: Variation in value of 'g' due to altitude and depth; Centre of mass and centre of gravity. It prepares the learner for: Escape velocity; Potential and kinetic energy of the satellite. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Gravity is the centripetal force: $mv_o^2/r = GMm/r^2$ — one line that generates all orbital results.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Variation in value of 'g' due to altitude and depth and Centre of mass and centre of gravity before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Gravity is the centripetal force: $mv_o^2/r = GMm/r^2$ — one line that generates all orbital results."
+      },
+      {
+        "stage": "Key principles",
+        "content": "$v_o = \\sqrt{GM/r}$ (mass-independent); $T = 2\\pi\\sqrt{r^3/GM}$; $T^2 \\propto r^3$. · $v_o$ at surface orbit ≈ 7.9 km/s; $v_e = \\sqrt{2}v_o$. · Gravity is the centripetal force: $mv_o^2/r = GMm/r^2$ — one line that generates all orbital results."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- mv_o²/r = GMm/r² → v_o = √(GM/r)\n- v_o = R√(g/(R+h))\n- T = 2π√(r³/GM); T² ∝ r³\n- v_e = √2 · v_o"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Falling Around the World → 2. Fundamental Concepts → 3. Conceptual Relationships → 4. Exam Orientation and Previous Year Questions (NEB)"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Covers only: motion of a satellite: orbital velocity, time period of the satellite (within Gravitation). · Out of scope here: topics of neighbouring units in Physics — don't mix them. · State the limit / condition where a formula or rule stops being valid before applying it."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "NEB 2022 — 600 km orbit: r = 7×10⁶ m → v_o = 7.56 km/s, T ≈ 96 min. · Why does a heavier satellite need the same orbital speed?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "The 2022 numerical is the template: add the altitude, one square root, done. · \"r = R + h; v_o = √(GM/r); T = 2πr/v_o.\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Centre of mass and centre of gravity",
+      "Read the core definition: Gravity is the centripetal force: $mv_o^2/r = GMm/r^2$ — one line that generates all orbital results.",
+      "Study 1. Topic Introduction — Falling Around the World",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Conceptual Relationships",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Falling Around the World",
+        "2. Fundamental Concepts",
+        "3. Conceptual Relationships",
+        "4. Exam Orientation and Previous Year Questions (NEB)"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "O…",
+        "St…",
+        "Lim…"
+      ],
+      "applications": [
+        "…",
+        "W…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "D…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "A satellite orbits because gravity supplies exactly the centripetal force: $mv_o^2/r = GMm/r^2$, giving the orbital velocity $v_o = \\sqrt{GM/r}$ — independent of the satellite's own mass. The period $T = 2\\pi\\sqrt{r^3/GM}$ obeys Kepler's third law $T^2 \\propto r^3$: nearer orbits are faster. At Earth's surface the orbital speed is $\\sqrt{gR} \\approx 7.9$ km/s; escape speed is $\\sqrt{2}$ times larger. For NEB 2022's 600 km orbit, $r = 7.0 \\times 10^6$ m gives $v_o = 7.56$ km/s and a 96-minute period. A 24-hour period demands r ≈ 42 300 km — the geostationary orbit."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**Numerical (4m): Find the orbital radius for a satellite with period 24 h (M = 6×10²⁴ kg, G = 6.67×10⁻¹¹).** — r³ = GMT²/4π² = 6.67×10⁻¹¹×6×10²⁴×(86400)²/39.48 = 7.54×10²² m³ → r = 4.23×10⁷ m ≈ 42 300 km (the geostationary radius).",
+      "***NEB 2022*** — 600 km orbit: r = 7×10⁶ m → v_o = 7.56 km/s, T ≈ 96 min.",
+      "Explain: $v_o = \\sqrt{GM/r}$ (mass-independent); $T = 2\\pi\\sqrt{r^3/GM}$; $T^2 \\propto r^3$.",
+      "Explain: $v_o$ at surface orbit ≈ 7.9 km/s; $v_e = \\sqrt{2}v_o$."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Motion of a satellite: orbital velocity and time period of the satellite\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Motion of a satellite: orbital velocity and time period of the satellite — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "$v_o = \\sqrt{GM/r}$ (mass-independent); $T = 2\\pi\\sqrt{r^3/GM}$; $T^2 \\propto r^3$.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "$v_o$ at surface orbit ≈ 7.9 km/s; $v_e = \\sqrt{2}v_o$.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- mv_o²/r = GMm/r² → v_o = √(GM/r)\n- v_o = R√(g/(R+h))\n- T = 2π√(r³/GM); T² ∝ r³\n- v_e = √2 · v_o",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Gravity is the centripetal force: $mv_o^2/r = GMm/r^2$ — one line that generates all orbital results.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Satellites DO fall",
+          "continuously; their sideways speed makes the fall miss the ground. That is orbiting."
+        ],
+        [
+          "Common error",
+          "r means distance from the centre (R + h), never the altitude alone."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- mv_o²/r = GMm/r² → v_o = √(GM/r)\n- v_o = R√(g/(R+h))\n- T = 2π√(r³/GM); T² ∝ r³\n- v_e = √2 · v_o",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "\"r = R + h; v_o = √(GM/r); T = 2πr/v_o.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The orbital velocity of a satellite is given by:",
+          "B"
+        ],
+        [
+          "Q2",
+          "The period of a satellite in orbit is:",
+          "B"
+        ],
+        [
+          "Q3",
+          "As the orbital radius increases, the orbital speed:",
+          "B"
+        ],
+        [
+          "Q4",
+          "The total energy of a satellite in circular orbit is:",
+          "B"
+        ],
+        [
+          "Q5",
+          "Astronauts float in the ISS because:",
+          "B"
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Velocity–time relation",
+      "type": "line-graph",
+      "xAxis": "Time (s)",
+      "yAxis": "Velocity (m/s)",
+      "relation": "Slope gives acceleration; area under curve gives displacement",
+      "shapeDescription": "Straight line for uniform acceleration; curved for non-uniform acceleration",
+      "examUse": "Read slope and area in 5-mark SAQ / 8-mark LAQ",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Motion of a satellite: orbital velocity and time period of the satellite — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Motion of a satellite: orbital velocity and time period of the satellite Gravitation diagram",
+      "schematic": true,
+      "nodes": [
+        "Centre of mass and centre of gravity",
+        "Motion of a satellite: orbital velocity and time period of the satellite",
+        "1. Topic Introduction — Falling Around the World",
+        "2. Fundamental Concepts",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Motion of a satellite: orbital velocity and time period of the satellite — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Motion of a satellite: orbital velocity and time period of the satellite labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "$v_o = \\sqrt{GM/r}$ (mass-independent); $T = 2\\pi\\sqrt{r^3/GM}$; $T^2 \\propto r^3$.",
+        "$v_o$ at surface orbit ≈ 7.9 km/s; $v_e = \\sqrt{2}v_o$.",
+        "- mv_o²/r = GMm/r² → v_o = √(GM/r)\n- v_o = R√(g/(R+h))\n- T = 2π√(r³/GM); T² ∝ r³\n- v_e = √2 · v_o"
+      ],
+      "source": "hd-enrichment"
     }
   ]
 }

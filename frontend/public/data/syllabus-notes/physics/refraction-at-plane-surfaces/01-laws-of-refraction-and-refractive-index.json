@@ -192,5 +192,432 @@
   "keyPoints": [
     "Two laws of refraction: (1) the incident ray, refracted ray and normal lie in one plane; (2) n₁ sin i = n₂ sin r — angles measured from the normal.",
     "Refractive index is the speed ratio: n = c/v — glass n = 1.5 means light slows to 2 × 10⁸ m/s and the wavelength shrinks to λ₀/n while frequency never changes."
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Laws of refraction: refractive index — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Laws of refraction: refractive index Refraction at Plane Surfaces diagram",
+      "schematic": true,
+      "nodes": [
+        "Refraction at Plane Surfaces",
+        "Laws of refraction: refractive index",
+        "Deep dive: why light bends — speed change at the boundary",
+        "Refraction at plane surfaces",
+        "Diagram: Laws of refraction and refractive index - figure 3",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Laws of refraction: refractive index — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Laws of refraction: refractive index labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Two laws of refraction: (1) the incident ray, refracted ray and normal lie in one plane; (2) n₁ sin i = n₂ sin r — angles measured from the normal.",
+        "Refractive index is the speed ratio: n = c/v — glass n = 1.5 means light slows to 2 × 10⁸ m/s and the wavelength shrinks to λ₀/n while frequency never changes.",
+        "Snell's law: n₁ sin i = n₂ sin r; n = c/v = real depth/apparent depth",
+        "Lateral shift (glass slab): d = t sin(i − r)/cos r"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "refraction-at-plane-surfaces",
+    "syllabusIndex": 68,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [
+      "Relation between refractive indices",
+      "Lateral shift",
+      "Total internal reflection"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Law & principle",
+    "bloomLevel": "Understand",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Refraction at Plane Surfaces",
+    "nebPriorityScore": 58,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 68,
+    "nebQuestionNumbers": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group A MCQ (1 mark) / Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Refraction at Plane Surfaces), \"Laws of refraction: refractive index\" is a law & principle topic. It is an entry concept of this unit. It prepares the learner for: Relation between refractive indices; Lateral shift. NEB asks it through Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Refraction happens because light CHANGES SPEED at the interface — frequency stays constant, wavelength changes (λ_medium = λ/n).",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: Refraction at Plane Surfaces."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Refraction happens because light CHANGES SPEED at the interface — frequency stays constant, wavelength changes (λ_medium = λ/n)."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Two laws of refraction: (1) the incident ray, refracted ray and normal lie in one plane; (2) n₁ sin i = n₂ sin r — angles measured from the normal. · Refractive index is the speed ratio: n = c/v — glass n = 1.5 means light slows to 2 × 10⁸ m/s and the wavelength shrinks to λ₀/n while frequency never changes. · Refraction happens because light CHANGES SPEED at the interface — frequency stays constant, wavelength changes (λ_medium = λ/n). · Bending toward the normal means entering a denser (slower) medium; Snell's law quantifies what Huygens' construction explains."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Snell's law: n₁ sin i = n₂ sin r; n = c/v = real depth/apparent depth · Lateral shift (glass slab): d = t sin(i − r)/cos r · Critical angle: sin C = 1/n (denser-to-rarer)"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Deep dive: why light bends — speed change at the boundary → Refraction at plane surfaces → Diagram: Laws of refraction and refractive index - figure 3 → Diagram: Laws of refraction and refractive index - figure 4"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Example: pool appears 2 m deep actually 2/1.33 ≈ 1.5 m — apparent depth = real/n; the 'shallow pool' illusion quantified. · Example: glass n = 1.5 → C = sin⁻¹(1/1.5) ≈ 42° — angles beyond this undergo total internal reflection. · A ray of light in water ($n = 1.33$) is incident on a water-to-air interface at 35°. Find the angle of refraction. Since light is going from water to air (denser to rarer), $n_1 = 1.33$, $n_2 = 1$, $i = 35°$. $\\sin r = n_1\\sin i / n_2 = 1.33 \\times \\sin 35° / 1 = 1.33 \\times 0.574 = 0.763$. $r = \\arcsin(0.763) = 49.7°$. The ray bends away from the normal (49.7° > 35°)."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Exam Tip 1: Focus on numerical problems from Laws of refraction: refractive index · Exam Tip 2: Practice previous year questions on Laws of refraction: refractive index · Exam Tip 4: Learn the derivations for Laws of refraction: refractive index thoroughly"
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Refraction at Plane Surfaces",
+      "Read the core definition: Refraction happens because light CHANGES SPEED at the interface — frequency stays constant, wavelength changes (λ_medium = λ/n).",
+      "Study Deep dive: why light bends — speed change at the boundary",
+      "Study Refraction at plane surfaces",
+      "Study Diagram: Laws of refraction and refractive index - figure 3",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "R…",
+        "Be…"
+      ],
+      "mechanism": [
+        "Deep dive: why light bends — speed change at the boundary",
+        "Refraction at plane surfaces",
+        "Diagram: Laws of refraction and refractive index - figure 3",
+        "Diagram: Laws of refraction and refractive index - figure 4"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "L…",
+        "Cr…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "E…",
+        "A…",
+        "Fin…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…",
+        "❌ T…"
+      ],
+      "workedPractice": [
+        "…",
+        "Q…",
+        "Q3…",
+        "Q4.…"
+      ],
+      "examFocus": [
+        "…",
+        "E…",
+        "Ex…",
+        "Exa…"
+      ]
+    },
+    "summary": "Laws of refraction: refractive index is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics."
+  },
+  "comprehension": {
+    "bloomLevel": "Understand",
+    "conceptualQuestions": [
+      "Q2. Solve problems related to Laws of refraction: refractive index.",
+      "Q3. Differentiate between various aspects of Laws of refraction: refractive index.",
+      "Q4. Derive the key formula related to Laws of refraction: refractive index.",
+      "Q5. What are the applications of Laws of refraction: refractive index?"
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Laws of refraction: refractive index\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Laws of refraction: refractive index — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Two laws of refraction: (1) the incident ray, refracted ray and normal lie in one plane; (2) n₁ sin i = n₂ sin r — angles measured from the normal.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Refractive index is the speed ratio: n = c/v — glass n = 1.5 means light slows to 2 × 10⁸ m/s and the wavelength shrinks to λ₀/n while frequency never changes.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Snell's law: n₁ sin i = n₂ sin r; n = c/v = real depth/apparent depth",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Lateral shift (glass slab): d = t sin(i − r)/cos r",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Critical angle: sin C = 1/n (denser-to-rarer)",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Refraction happens because light CHANGES SPEED at the interface — frequency stays constant, wavelength changes (λ_medium = λ/n).",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "❌ Snell's law is $n_1\\sin\\theta_1 = n_2\\sin\\theta_2$ with no mention of which is larger. ✅ Snell's law shows that when $n_2 > n_1$",
+          "$\\sin\\theta_2 < \\sin\\theta_1$, so $r < i$ (ray bends toward normal). When $n_2 < n_1$ — $r > i$ (ray bends away from normal). The direction of bending is determined by the relative densities."
+        ],
+        [
+          "Common error",
+          "❌ The refractive index $n$ can be less than 1. ✅ For real materials at optical frequencies, $n > 1$ because $v < c$. In some special cases (metamaterials at microwave frequencies), engineered materials can have $n < 1$, but this doesn't app…"
+        ],
+        [
+          "❌ A larger refractive index means faster light in that medium. ✅ LARGER refractive index means SLOWER light. The relationship is $n = c/v$",
+          "larger $n$ means smaller $v$. Diamond ($n \\approx 2.4$) is optically the fastest glass."
+        ],
+        [
+          "Common error",
+          "❌ The critical angle formula is $\\sin\\theta_c = \\frac{n_1}{n_2}$. ✅ The correct formula is $\\sin\\theta_c = \\frac{n_2}{n_1}$ where $n_1 > n_2$ (denser to rarer). Using $\\frac{n_1}{n_2} \\approx \\frac{1.52}{1} = 1.52 > 1$ would give $\\sin\\thet…"
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Snell's law: n₁ sin i = n₂ sin r; n = c/v = real depth/apparent depth",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Lateral shift (glass slab): d = t sin(i − r)/cos r",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Critical angle: sin C = 1/n (denser-to-rarer)",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Apparent-depth problems: n = real/apparent — one ratio solves pool, coin-in-water and slab questions.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Critical angle: only for dense-to-rare transitions; quote sin C = 1/n and compute in one step.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The critical angle for a medium of n = 2 is:",
+          "A",
+          "sin C = 1/2."
+        ],
+        [
+          "Q2",
+          "Light travelling from glass to air above C undergoes:",
+          "C",
+          "No refracted ray."
+        ],
+        [
+          "Q3",
+          "Which statement about Laws of refraction: refractive index is FALSE?",
+          "C"
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Laws of refraction: refractive index — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Laws of refraction: refractive index Refraction at Plane Surfaces diagram",
+      "schematic": true,
+      "nodes": [
+        "Refraction at Plane Surfaces",
+        "Laws of refraction: refractive index",
+        "Deep dive: why light bends — speed change at the boundary",
+        "Refraction at plane surfaces",
+        "Diagram: Laws of refraction and refractive index - figure 3",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Laws of refraction: refractive index — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Laws of refraction: refractive index labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Two laws of refraction: (1) the incident ray, refracted ray and normal lie in one plane; (2) n₁ sin i = n₂ sin r — angles measured from the normal.",
+        "Refractive index is the speed ratio: n = c/v — glass n = 1.5 means light slows to 2 × 10⁸ m/s and the wavelength shrinks to λ₀/n while frequency never changes.",
+        "Snell's law: n₁ sin i = n₂ sin r; n = c/v = real depth/apparent depth",
+        "Lateral shift (glass slab): d = t sin(i − r)/cos r"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Laws of refraction: refractive index",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Laws of refraction: refractive index is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
+          "Refraction happens because light CHANGES SPEED at the interface — frequency stays constant, wavelength changes (λ_medium = λ/n).",
+          "Bending toward the normal means entering a denser (slower) medium; Snell's law quantifies what Huygens' construction explains.",
+          "Two laws of refraction: (1) the incident ray, refracted ray and normal lie in one plane; (2) n₁ sin i = n₂ sin r — angles measured from the normal.",
+          "Refractive index is the speed ratio: n = c/v — glass n = 1.5 means light slows to 2 × 10⁸ m/s and the wavelength shrinks to λ₀/n while frequency never changes."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Deep dive: why light bends — speed change at the boundary",
+          "Refraction at plane surfaces",
+          "Diagram: Laws of refraction and refractive index - figure 3",
+          "Diagram: Laws of refraction and refractive index - figure 4",
+          "Snell's law states that the ratio of the sines of the angles of incidence and refraction equals the ratio of wave speeds, i.e. the relative refractive index.",
+          "Light travelling from a denser to a rarer medium undergoes total internal reflection when the angle of incidence exceeds the critical angle."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Snell's law: n₁ sin i = n₂ sin r; n = c/v = real depth/apparent depth",
+          "Lateral shift (glass slab): d = t sin(i − r)/cos r",
+          "Critical angle: sin C = 1/n (denser-to-rarer)"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Example: pool appears 2 m deep actually 2/1.33 ≈ 1.5 m — apparent depth = real/n; the 'shallow pool' illusion quantified.",
+          "Example: glass n = 1.5 → C = sin⁻¹(1/1.5) ≈ 42° — angles beyond this undergo total internal reflection."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ Snell's law is $n_1\\sin\\theta_1 = n_2\\sin\\theta_2$ with no mention of which is larger. ✅ Snell's law shows that when $n_2 > n_1$: $\\sin\\theta_2 < \\sin\\theta_1$, so $r < i$ (ray bends toward normal). When $n_2 < n_1$: $r > i$ (ray bends away from normal). The direction of bending is determined by the relative densities.",
+          "❌ The refractive index $n$ can be less than 1. ✅ For real materials at optical frequencies, $n > 1$ because $v < c$. In some special cases (metamaterials at microwave frequencies), engineered materials can have $n < 1$, but this doesn't apply to standard optical media.",
+          "❌ A larger refractive index means faster light in that medium. ✅ LARGER refractive index means SLOWER light. The relationship is $n = c/v$: larger $n$ means smaller $v$. Diamond ($n \\approx 2.4$) is optically the fastest glass.",
+          "❌ The critical angle formula is $\\sin\\theta_c = \\frac{n_1}{n_2}$. ✅ The correct formula is $\\sin\\theta_c = \\frac{n_2}{n_1}$ where $n_1 > n_2$ (denser to rarer). Using $\\frac{n_1}{n_2} \\approx \\frac{1.52}{1} = 1.52 > 1$ would give $\\sin\\theta_c > 1$, which is impossible for real angles."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Apparent-depth problems: n = real/apparent — one ratio solves pool, coin-in-water and slab questions.",
+          "Critical angle: only for dense-to-rare transitions; quote sin C = 1/n and compute in one step.",
+          "Exam Tip 1: Focus on numerical problems from Laws of refraction: refractive index",
+          "Exam Tip 2: Practice previous year questions on Laws of refraction: refractive index"
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "Q2. Solve problems related to Laws of refraction: refractive index."
+        ]
+      }
+    ]
+  }
 }

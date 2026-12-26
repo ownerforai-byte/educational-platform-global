@@ -393,23 +393,22 @@
     }
   },
   "notes": [
-    "Cell cycle: interphase (G1 growth, S DNA replication, G2 preparation) + M phase (mitosis).",
-    "Amitosis (direct division): simple splitting of the nucleus; rare, described in some protozoans and fungi.",
-    "Mitosis: one division producing two genetically identical diploid (2n) daughter cells; phases — prophase, metaphase, anaphase, telophase (PMAT).",
-    "Meiosis: two successive divisions producing four genetically diverse haploid (n) gametes; involves crossing over (Prophase I) and independent assortment.",
-    "Chromosome: chromatin condensed; the centromere joins sister chromatids.",
-    "Significance of mitosis: growth, asexual reproduction, tissue repair.",
-    "Significance of meiosis: gamete formation, reduction of chromosome number, genetic variation (crossing over, independent assortment).",
-    "Errors in mitosis → uncontrolled division = cancer; errors in meiosis → non-disjunction (e.g. Down syndrome, trisomy 21).",
-    "**Cell cycle phases — classified**\n\n| Phase | Event | Checkpoint role |\n|---|---|---|\n| G1 | Growth, organelle build | Size and damage check |\n| S | DNA replication | Fidelity check |\n| G2 | Preparation for division | Repair completes |\n| M | Mitosis and cytokinesis | Spindle attachment check |"
+    "Cell division is the process by which a parent cell gives rise to two or more daughter cells. It is essential for growth, repair and replacement of worn-out cells, asexual reproduction in many organisms, and gamete formation in sexually reproducing organisms. In Nepal's Class 11 Biology curriculum, cell division is studied under the unit Biomolecules and Cell Biology, with emphasis on the cell cycle, mitosis, meiosis and their significance.",
+    "The cell cycle consists of interphase and M phase. Interphase occupies about 90–95% of the cycle and has three stages: G1 (growth, synthesis of RNA and proteins, organelle duplication), S (DNA replication and histone synthesis; each chromosome now has two sister chromatids) and G2 (further growth, synthesis of spindle proteins, checking of DNA for errors). M phase includes karyokinesis (nuclear division) and cytokinesis (cytoplasmic division).",
+    "Amitosis or direct division is a simple method in which the nucleus elongates and constricts into two without spindle formation or chromosome condensation. It is rare and has been reported in some protozoans (e.g., Amoeba in certain conditions), bacteria and some fungi. Since it lacks the precise segregation of chromosomes, it is not the usual mode of division in higher organisms.",
+    "Mitosis is an equational division in which one diploid (2n) parent cell produces two genetically identical diploid daughter cells. It occurs in somatic cells and is responsible for growth, tissue repair and asexual reproduction. The four phases are remembered as PMAT: prophase, metaphase, anaphase and telophase, followed by cytokinesis.",
+    "Prophase: chromosomes condense and become visible, each with two sister chromatids joined at the centromere; the nucleolus disappears, the nuclear envelope breaks down, and the spindle fibres begin to form from the centrosomes (in animal cells) or from the poles (in plant cells). In late prophase (prometaphase), spindle fibres attach to the kinetochores of chromosomes.",
+    "Metaphase: chromosomes align along the equatorial plane (metaphase plate) of the cell, with spindle fibres attached to the centromere/kinetochore. This is the best stage for studying chromosome morphology and number because chromosomes are most condensed. Anaphase: centromeres split and sister chromatids separate into daughter chromosomes, which move toward opposite poles due to shortening of spindle fibres; this is the shortest phase.",
+    "Telophase: daughter chromosomes reach the poles and decondense into chromatin; the nuclear envelope reforms around each set, nucleoli reappear, and the spindle disappears. Cytokinesis then divides the cytoplasm: in animal cells by a cleavage furrow (constriction of the cell membrane), and in plant cells by a cell plate formed from the Golgi apparatus, which develops into the middle lamella and new cell wall.",
+    "Meiosis is a reductional division occurring in germ cells (reproductive tissue) in which two successive divisions (Meiosis I and Meiosis II) produce four haploid (n) daughter cells from one diploid (2n) parent cell. Meiosis I is reductional (homologous chromosomes separate) and Meiosis II is equational (sister chromatids separate). It introduces genetic variation through crossing over and independent assortment, and maintains the chromosome number constant across generations after fertilisation.",
+    "Meiosis I includes prophase I (with five sub-stages: leptotene, zygotene, pachytene, diplotene and diakinesis), metaphase I (bivalents align at the equator), anaphase I (homologous chromosomes separate) and telophase I (two haploid cells formed). Crossing over occurs at the pachytene stage between non-sister chromatids of homologous chromosomes at the chiasma, producing recombinant chromatids. Meiosis II resembles mitosis but starts with haploid cells: prophase II, metaphase II, anaphase II (sister chromatids separate) and telophase II, resulting in four haploid cells.",
+    "Significance of cell division: mitosis maintains chromosome number and produces genetically identical cells for growth and repair; meiosis produces gametes, reduces chromosome number by half, and generates genetic diversity through crossing over and independent assortment. Errors in cell division can lead to conditions such as cancer (uncontrolled mitosis) and chromosomal abnormalities (non-disjunction during meiosis)."
   ],
   "confusion": [
-    "Mitosis maintains the chromosome number (2n → 2n); meiosis halves it (2n → n).",
-    "Crossing over and independent assortment occur in MEIOSIS only, not mitosis.",
-    "Sister chromatids separate in Anaphase of mitosis and in Anaphase II of meiosis; homologous chromosomes separate in Anaphase I.",
-    "Meiosis produces 4 haploid cells; mitosis produces 2 diploid cells.",
-    "G2 is not a resting phase; DNA has already doubled in S, cells grow in G1.",
-    "Non-disjunction means a pair fails to separate; it can happen in meiosis I or II."
+    "Confusing mitosis with meiosis: Mitosis produces two identical diploid cells; meiosis produces four genetically diverse haploid cells.",
+    "Thinking DNA replication occurs in M phase: DNA replication occurs in the S phase of interphase, not during mitosis.",
+    "Believing crossing over occurs in metaphase I: Crossing over occurs at the pachytene stage of prophase I.",
+    "Assuming cytokinesis is the same in plants and animals: Animal cells use a cleavage furrow; plant cells form a cell plate due to the rigid cell wall."
   ],
   "practice": [
     "Draw the four phases of mitosis with labelled chromosomes.",
@@ -423,11 +422,7 @@
     "Cancer is essentially uncontrolled mitosis due to failed checkpoints.",
     "Crossing over shuffles alleles between non-sister chromatids of homologous chromosomes."
   ],
-  "examples": [
-    "Onion root-tip cells show classic mitotic figures.",
-    "Human spermatogenesis (1 primary → 4 sperm) and oogenesis (1 primary → 1 functional ovum + usually 2–3 polar bodies).",
-    "Down syndrome usually results from trisomy-21 non-disjunction (translocation and mosaic forms also occur)."
-  ],
+  "examples": [],
   "practiceQuestions": [
     "How is the anaphase of meiosis I different from that of mitosis?",
     "Explain why meiosis produces genetic variation.",
@@ -435,17 +430,19 @@
     "Differentiate amitosis, mitosis and meiosis (3 points each)."
   ],
   "formulas": [
-    "Mitosis: 2n parent → 2 daughter cells of 2n",
-    "Meiosis: 2n parent → 4 gametes of n",
-    "Crossing over adds to independent assortment → variation"
+    "$\\text{Cell cycle duration} = G_1 + S + G_2 + M$",
+    "$\\text{Number of daughter cells in mitosis} = 2 \\text{ (diploid, } 2n\\text{)}$",
+    "$\\text{Number of daughter cells in meiosis} = 4 \\text{ (haploid, } n\\text{)}$",
+    "$\\text{Chromosome number after meiosis} = \\frac{2n}{2} = n$",
+    "$\\text{Number of cells after } k \\text{ mitotic divisions} = 2^k$"
   ],
   "keyPoints": [
-    "Mitosis = growth, repair, asexual reproduction; meiosis = gametes + variation.",
-    "PMAT is the mnemonic for mitotic phases.",
-    "Crossing over (Prophase I) and independent assortment create variation.",
-    "S phase doubles DNA; G2 prepares; checkpoints control entry to M.",
-    "Meiosis has two divisions (I & II); mitosis one.",
-    "Mitotic errors → cancer; meiotic errors → aneuploidy (trisomy)."
+    "Cell cycle = interphase (G1, S, G2) + M phase; interphase occupies about 90–95% of the cycle.",
+    "Mitosis produces two genetically identical diploid (2n) daughter cells and is equational division.",
+    "Meiosis involves two successive divisions producing four haploid (n) daughter cells and is reductional.",
+    "Crossing over occurs at pachytene of prophase I between non-sister chromatids of homologous chromosomes.",
+    "Cytokinesis in animal cells occurs by cleavage furrow; in plant cells by cell plate formation.",
+    "Mitosis is for growth, repair and asexual reproduction; meiosis is for gamete formation and genetic variation."
   ],
   "summary": "Cells divide by amitosis, mitosis or meiosis. The cell cycle (G1, S, G2, M) is regulated by checkpoints. Mitosis produces two genetically identical diploid cells for growth, repair and asexual reproduction. Meiosis halves the chromosome number and, through crossing over and independent assortment, generates the genetic diversity needed for sexual reproduction. Errors lead to cancer (mitosis) or aneuploidies such as Down syndrome (meiosis).",
   "specialNotes": [
@@ -471,51 +468,67 @@
     "No S phase → no DNA duplication → division fails."
   ],
   "examNotes": [
-    "Draw and label all four mitotic phases.",
-    "Tabulate mitosis vs meiosis (6 points).",
-    "Explain how meiosis creates variation (two mechanisms).",
-    "Describe cell-cycle checkpoints and the cause of cancer."
+    "Remember the sequence PMAT (Prophase, Metaphase, Anaphase, Telophase) for mitosis and the sub-stages of prophase I: Leptotene, Zygotene, Pachytene, Diplotene, Diakinesis.",
+    "Clearly distinguish mitosis (equational, 2n → 2n, two cells) from meiosis (reductional, 2n → n, four cells) in comparative questions.",
+    "State the significance of crossing over and independent assortment in generating genetic variation during meiosis.",
+    "Describe cytokinesis differences between plant and animal cells with labelled diagrams for full marks.",
+    "Mention that metaphase is the best stage for chromosome study because chromosomes are most condensed and clearly visible."
   ],
   "mcs": [
     {
-      "question": "The number of daughter cells produced by meiosis is:",
+      "question": "In which phase of the cell cycle does DNA replication occur?",
       "options": [
-        "2",
-        "4",
-        "8",
-        "1"
+        "G1 phase",
+        "S phase",
+        "G2 phase",
+        "M phase"
       ],
-      "answer": "B"
+      "answer": "B",
+      "explanation": "DNA replication takes place during the S (synthesis) phase of interphase, producing two sister chromatids per chromosome."
     },
     {
-      "question": "Crossing over occurs during:",
+      "question": "Crossing over between non-sister chromatids of homologous chromosomes occurs during which stage?",
       "options": [
-        "Prophase of mitosis",
-        "Prophase I of meiosis",
-        "Metaphase II of meiosis",
-        "Telophase of mitosis"
+        "Leptotene",
+        "Zygotene",
+        "Pachytene",
+        "Diplotene"
       ],
-      "answer": "B"
+      "answer": "C",
+      "explanation": "Crossing over occurs at the pachytene stage of prophase I of meiosis, producing recombinant chromatids."
     },
     {
-      "question": "If a species has 2n = 46, a sperm cell contains:",
+      "question": "Which of the following is the best stage for studying chromosome morphology and number?",
       "options": [
-        "46",
-        "23",
-        "92",
-        "48"
+        "Prophase",
+        "Metaphase",
+        "Anaphase",
+        "Telophase"
       ],
-      "answer": "B"
+      "answer": "B",
+      "explanation": "During metaphase, chromosomes are most condensed and aligned at the equatorial plate, making them easiest to observe and count."
     },
     {
-      "question": "The \"direct division\" or amitosis is best observed in:",
+      "question": "Cytokinesis in plant cells occurs by:",
       "options": [
-        "Onion root tip",
-        "Human oocyte",
-        "Liver cells of some animals",
-        "Human sperm"
+        "Cleavage furrow formation",
+        "Cell plate formation",
+        "Spindle fibre contraction",
+        "Nuclear envelope breakdown"
       ],
-      "answer": "C"
+      "answer": "B",
+      "explanation": "In plant cells, cytokinesis occurs by formation of a cell plate from the Golgi apparatus, which develops into the middle lamella and new cell wall."
+    },
+    {
+      "question": "The number of daughter cells produced after meiosis from one diploid parent cell is:",
+      "options": [
+        "Two diploid cells",
+        "Two haploid cells",
+        "Four diploid cells",
+        "Four haploid cells"
+      ],
+      "answer": "D",
+      "explanation": "Meiosis involves two successive divisions producing four haploid (n) daughter cells from one diploid (2n) parent cell."
     }
   ],
   "importantConcepts": [
@@ -561,69 +574,67 @@
     }
   ],
   "mindmap": {
-    "centralConcept": "Cell division — continuity of life",
+    "centralConcept": "Cell Division",
+    "classification": "Syllabus topic",
     "branches": [
       {
-        "topic": "Level 1 — Foundation: cell cycle",
-        "subtopics": [
-          {
-            "name": "Phases",
-            "points": [
-              "Interphase (G1, S, G2) occupies most of the cycle; M phase is short",
-              "S phase is where DNA replicates",
-              "G0 is a non-dividing resting state some cells enter permanently"
-            ]
-          },
-          {
-            "name": "Types of division",
-            "points": [
-              "Amitosis: direct division without spindle, seen in prokaryotes and some lower eukaryotes",
-              "Mitosis: equational division producing two genetically identical diploid cells",
-              "Meiosis: reductional division producing four haploid gametes"
-            ]
-          }
+        "topic": "Core definition",
+        "details": [
+          "Cells divide by amitosis, mitosis or meiosis. The cell cycle (G1, S, G2, M) is regulated by checkpoints. Mitosis produces two genetically identical diploid cells for growth, repair and asexual reproduction. Meiosis halves the chromosome number and, through crossing over and independent assortment, generates the genetic diversity needed for sexual reproduction. Errors lead to cancer (mitosis) or aneuploidies such as Down syndrome (meiosis).",
+          "Cell cycle (G1, S, G2, M) — interphase occupies ~90% of the cycle: G1 grows and makes proteins, S replicates DNA exactly once, G2 prepares machinery, and M (mitosis) divides; G0 is a resting state some cells (neurons) never leave. Example: intestinal lining cells complete a full cycle in ~12 hours while neurons stay permanently in G0 — same cycle, different exit decisions.",
+          "Checkpoints — G1/S checks DNA damage and size, G2/M verifies complete replication, and the spindle checkpoint verifies chromosome attachment before anaphase; p53 halts the cycle at G1/S when DNA is damaged. Example: cervical cancer begins when HPV disables p53, removing the G1 checkpoint — the cell divides with broken DNA.",
+          "PMAT phases — Prophase (chromosomes condense, spindle forms, nuclear envelope breaks), Metaphase (chromosomes align on the equator), Anaphase (sister chromatids separate to poles), Telophase (two nuclei reform) followed by cytokinesis. Example: colchicine arrests cells at metaphase by preventing spindle microtubule assembly — the standard trick for harvesting metaphase chromosomes in karyotyping.",
+          "Mitosis = growth, repair, asexual reproduction; meiosis = gametes + variation.",
+          "PMAT is the mnemonic for mitotic phases."
         ]
       },
       {
-        "topic": "Level 2 — Core: mitosis stages",
-        "subtopics": [
-          {
-            "name": "Prophase to telophase",
-            "points": [
-              "Prophase: chromosomes condense, spindle forms, nuclear envelope breaks down",
-              "Metaphase: chromosomes align at the equator; anaphase: sister chromatids separate to poles",
-              "Telophase: nuclear envelopes reform; cytokinesis divides the cytoplasm"
-            ]
-          },
-          {
-            "name": "Significance",
-            "points": [
-              "Maintains chromosome number across generations of somatic cells",
-              "Underlies growth, repair and asexual reproduction",
-              "Genetic constancy is preserved because DNA is replicated before division"
-            ]
-          }
+        "topic": "Principles & structure",
+        "details": [
+          "Mitosis maintains a species' diploid chromosome number.",
+          "Meiosis is essential for sexual reproduction because it halves the genome."
         ]
       },
       {
-        "topic": "Level 3 — Upgraded: control and failure",
-        "subtopics": [
-          {
-            "name": "Regulation",
-            "points": [
-              "Cyclins and cyclin-dependent kinases drive cell cycle progression",
-              "Checkpoints at G1/S, G2/M and metaphase verify DNA integrity and spindle attachment",
-              "Loss of checkpoint control leads to uncontrolled proliferation"
-            ]
-          },
-          {
-            "name": "Consequences of error",
-            "points": [
-              "Non-disjunction produces aneuploid gametes (e.g. trisomy 21)",
-              "Uncontrolled mitosis is the cellular basis of cancer",
-              "Apoptosis is programmed death that removes damaged cells"
-            ]
-          }
+        "topic": "Formulas & rules",
+        "details": [
+          "Mitosis: 2n parent → 2 daughter cells of 2n",
+          "Meiosis: 2n parent → 4 gametes of n",
+          "Crossing over adds to independent assortment → variation"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Onion root-tip cells show classic mitotic figures.",
+          "Human spermatogenesis (1 primary → 4 sperm) and oogenesis (1 primary → 1 functional ovum + usually 2–3 polar bodies).",
+          "Down syndrome usually results from trisomy-21 non-disjunction (translocation and mosaic forms also occur)."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "Mitosis maintains the chromosome number (2n → 2n); meiosis halves it (2n → n).",
+          "Crossing over and independent assortment occur in MEIOSIS only, not mitosis.",
+          "Sister chromatids separate in Anaphase of mitosis and in Anaphase II of meiosis; homologous chromosomes separate in Anaphase I.",
+          "Meiosis produces 4 haploid cells; mitosis produces 2 diploid cells."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "PMAT = Prophase, Metaphase, Anaphase, Telophase.",
+          "MITO = two identical cells (2n); MEI = 4 different gametes (n).",
+          "Crossing over happens only in Prophase I (pachytene, between non-sister chromatids of homologous chromosomes) — Prophase II has no pairing, so no crossing over; confusing the two prophases is the standard exam trap.",
+          "Draw and label all four mitotic phases.",
+          "Tabulate mitosis vs meiosis (6 points)."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "How is the anaphase of meiosis I different from that of mitosis?",
+          "Explain why meiosis produces genetic variation."
         ]
       }
     ]
@@ -686,6 +697,354 @@
       "caption": "Endoplasmic reticulum structure",
       "imageUrl": null,
       "searchQuery": "endoplasmic reticulum rough smooth structure diagram"
+    },
+    {
+      "title": "Cell Division — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Cell Division  diagram",
+      "schematic": true,
+      "nodes": [
+        "Cell Division",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Cell Division — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Cell Division labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Mitosis = growth, repair, asexual reproduction; meiosis = gametes + variation.",
+        "PMAT is the mnemonic for mitotic phases.",
+        "Crossing over (Prophase I) and independent assortment create variation.",
+        "Mitosis: 2n parent → 2 daughter cells of 2n",
+        "Meiosis: 2n parent → 4 gametes of n"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "biology",
+    "unitId": "biomolecules-and-cell-biology",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "biology",
+    "category": "Structure & morphology",
+    "bloomLevel": "Understand",
+    "difficulty": "Intermediate",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Biology (), \"Cell Division\" is a structure & morphology topic. It is an entry concept of this unit. It completes the unit's conceptual chain.",
+    "coreConcept": "Cell cycle (G1, S, G2, M) — interphase occupies ~90% of the cycle: G1 grows and makes proteins, S replicates DNA exactly once, G2 prepares machinery, and M (mitosis) divides; G0 is a resting state some cells (neurons) never leave. Example: intestinal lining cells complete a full cycle in ~12 hours while neurons stay permanently in G0 — same cycle, different exit decisions.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: ."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Cell cycle (G1, S, G2, M) — interphase occupies ~90% of the cycle: G1 grows and makes proteins, S replicates DNA exactly once, G2 prepares machinery, and M (mitosis) divides; G0 is a resting state some cells (neurons) never leave. Example: intestinal lining cells complete a full cycle in ~12 hours while neurons stay permanently in G0 — same cycle, different exit decisions."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Mitosis = growth, repair, asexual reproduction; meiosis = gametes + variation. · PMAT is the mnemonic for mitotic phases. · Crossing over (Prophase I) and independent assortment create variation. · S phase doubles DNA; G2 prepares; checkpoints control entry to M."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Mitosis: 2n parent → 2 daughter cells of 2n · Meiosis: 2n parent → 4 gametes of n · Crossing over adds to independent assortment → variation"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Cell cycle: interphase (G1 growth, S DNA replication, G2 preparation) + M phase (mitosis)."
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Onion root-tip cells show classic mitotic figures. · Human spermatogenesis (1 primary → 4 sperm) and oogenesis (1 primary → 1 functional ovum + usually 2–3 polar bodies). · Down syndrome usually results from trisomy-21 non-disjunction (translocation and mosaic forms also occur)."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Draw and label all four mitotic phases. · Tabulate mitosis vs meiosis (6 points). · Explain how meiosis creates variation (two mechanisms)."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite:",
+      "Read the core definition: Cell cycle (G1, S, G2, M) — interphase occupies ~90% of the cycle: G1 grows and makes proteins, S replicates DNA exactly once, G2 prepares m…",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "C…",
+        "Ch…"
+      ],
+      "mechanism": [],
+      "formulasOrStructure": [
+        "…",
+        "M…",
+        "Cr…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "H…",
+        "Do…",
+        "Dra…"
+      ],
+      "commonErrors": [
+        "…",
+        "C…",
+        "Si…",
+        "Mei…"
+      ],
+      "workedPractice": [
+        "…",
+        "E…",
+        "Wh…",
+        "Dif…"
+      ],
+      "examFocus": [
+        "…",
+        "T…",
+        "Ex…",
+        "Des…"
+      ]
+    },
+    "summary": "Cells divide by amitosis, mitosis or meiosis. The cell cycle (G1, S, G2, M) is regulated by checkpoints. Mitosis produces two genetically identical diploid cells for growth, repair and asexual reproduction. Meiosis halves the chromosome number and, through crossing over and independent assortment, generates the genetic diversity needed for sexual reproduction. Errors lead to cancer (mitosis) or aneuploidies such as Down syndrome (meiosis)."
+  },
+  "comprehension": {
+    "bloomLevel": "Understand",
+    "conceptualQuestions": [
+      "How is the anaphase of meiosis I different from that of mitosis?",
+      "Explain why meiosis produces genetic variation.",
+      "What would happen if the S phase did not occur?",
+      "Differentiate amitosis, mitosis and meiosis (3 points each)."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Cell Division\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Cell Division — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Mitosis = growth, repair, asexual reproduction; meiosis = gametes + variation.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "PMAT is the mnemonic for mitotic phases.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "Crossing over (Prophase I) and independent assortment create variation.",
+          "concept"
+        ],
+        [
+          "Key point 4",
+          "S phase doubles DNA; G2 prepares; checkpoints control entry to M.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Mitosis: 2n parent → 2 daughter cells of 2n",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Meiosis: 2n parent → 4 gametes of n",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "Mitosis maintains the chromosome number (2n → 2n); meiosis halves it (2n → n)."
+        ],
+        [
+          "Common error",
+          "Crossing over and independent assortment occur in MEIOSIS only, not mitosis."
+        ],
+        [
+          "Common error",
+          "Sister chromatids separate in Anaphase of mitosis and in Anaphase II of meiosis; homologous chromosomes separate in Anaphase I."
+        ],
+        [
+          "Common error",
+          "Meiosis produces 4 haploid cells; mitosis produces 2 diploid cells."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Mitosis: 2n parent → 2 daughter cells of 2n",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Meiosis: 2n parent → 4 gametes of n",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Crossing over adds to independent assortment → variation",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "PMAT = Prophase, Metaphase, Anaphase, Telophase.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "MITO = two identical cells (2n); MEI = 4 different gametes (n).",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Crossing over happens only in Prophase I (pachytene, between non-sister chromatids of homologous chromosomes) — Prophase II has no pairing, so no crossing over; confusing the two prophases is the standard exam trap.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The number of daughter cells produced by meiosis is:",
+          "B"
+        ],
+        [
+          "Q2",
+          "Crossing over occurs during:",
+          "B"
+        ],
+        [
+          "Q3",
+          "If a species has 2n = 46, a sperm cell contains:",
+          "B"
+        ],
+        [
+          "Q4",
+          "The \"direct division\" or amitosis is best observed in:",
+          "C"
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Cell Division — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Cell Division  diagram",
+      "schematic": true,
+      "nodes": [
+        "Cell Division",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Cell Division — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Cell Division labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Mitosis = growth, repair, asexual reproduction; meiosis = gametes + variation.",
+        "PMAT is the mnemonic for mitotic phases.",
+        "Crossing over (Prophase I) and independent assortment create variation.",
+        "Mitosis: 2n parent → 2 daughter cells of 2n",
+        "Meiosis: 2n parent → 4 gametes of n"
+      ],
+      "source": "hd-enrichment"
     }
   ]
 }

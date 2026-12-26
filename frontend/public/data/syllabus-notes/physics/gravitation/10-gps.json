@@ -323,6 +323,384 @@
       "caption": "Tidal forces — Earth and Moon",
       "imageUrl": null,
       "searchQuery": "tidal forces moon earth bulge diagram"
+    },
+    {
+      "title": "GPS — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "GPS Gravitation diagram",
+      "schematic": true,
+      "nodes": [
+        "Geostationary satellite",
+        "GPS",
+        "1. Topic Introduction — Gravity as Navigation",
+        "2. Fundamental Concepts",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "GPS — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "GPS labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Distance = c × time-of-flight; four satellites → latitude, longitude, altitude, clock error.",
+        "Relativistic correction ≈ 38 μs/day; without it positions drift ~10 km/day.",
+        "- Distance = c × Δt\n- Orbit: v = √(GM/r); T = 2π√(r³/GM) ≈ 12 h at 20 200 km\n- Clock correction ≈ +38 μs/day"
+      ],
+      "source": "hd-enrichment"
     }
-  ]
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "gravitation",
+    "syllabusIndex": 19,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Escape velocity",
+      "Potential and kinetic energy of the satellite",
+      "Geostationary satellite"
+    ],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Gravitation",
+    "nebPriorityScore": 82,
+    "nebPriorityTier": "high",
+    "nebPriorityRank": 19,
+    "nebQuestionNumbers": "Group B SAQ (5 marks)",
+    "askingPattern": "Group B SAQ (5 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Gravitation), \"GPS\" is a quantitative concept topic. It builds on: Potential and kinetic energy of the satellite; Geostationary satellite. It completes the unit's conceptual chain. NEB asks it through Group B SAQ (5 marks).",
+    "coreConcept": "Time becomes distance: because c is known, measuring time-of-flight measures position — the clock correction is gravitational physics.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Potential and kinetic energy of the satellite and Geostationary satellite before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Time becomes distance: because c is known, measuring time-of-flight measures position — the clock correction is gravitational physics."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Distance = c × time-of-flight; four satellites → latitude, longitude, altitude, clock error. · Relativistic correction ≈ 38 μs/day; without it positions drift ~10 km/day. · Time becomes distance: because c is known, measuring time-of-flight measures position — the clock correction is gravitational physics."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- Distance = c × Δt\n- Orbit: v = √(GM/r); T = 2π√(r³/GM) ≈ 12 h at 20 200 km\n- Clock correction ≈ +38 μs/day"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Gravity as Navigation → 2. Fundamental Concepts → 3. Conceptual Relationships → 4. Exam Orientation and Previous Year Questions (NEB)"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Constellation — 24+ satellites, 20 200 km, T ≈ 12 h: any point on Earth always sees 4+. · Why would GPS fail without general relativity?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "Describe the four steps: broadcast, time-of-flight, pseudorange, trilateration — then the corrections. · \"3 satellites = position; 4th = clock correction.\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Geostationary satellite",
+      "Read the core definition: Time becomes distance: because c is known, measuring time-of-flight measures position — the clock correction is gravitational physics.",
+      "Study 1. Topic Introduction — Gravity as Navigation",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Conceptual Relationships",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Gravity as Navigation",
+        "2. Fundamental Concepts",
+        "3. Conceptual Relationships",
+        "4. Exam Orientation and Previous Year Questions (NEB)"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "W…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "D…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "GPS places 24+ satellites in six orbital planes at ~20 200 km with 12-hour periods — orbits computed from the same gravitation as any satellite: $v = \\sqrt{GM/r}$, $T^2 \\propto r^3$. Each satellite broadcasts an atomic-clock timestamp; the receiver multiplies travel time by $c$ to get pseudoranges and **trilaterates**: three satellites fix a position, the fourth solves the receiver's clock error. Gravity enters twice — fixing the orbits and demanding a +38 μs/day relativistic clock correction (without it, errors grow ~10 km/day). Applications span navigation, surveying, geodesy, and the time synchronization underpinning networks and power grids."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**Short (2m): Why does GPS need four satellites, not three?** — Three spheres intersect in two points and leave the receiver clock error uncorrected; the fourth measurement solves for the clock offset along with the three coordinates.",
+      "***Constellation*** — 24+ satellites, 20 200 km, T ≈ 12 h: any point on Earth always sees 4+.",
+      "Explain: Distance = c × time-of-flight; four satellites → latitude, longitude, altitude, clock error.",
+      "Explain: Relativistic correction ≈ 38 μs/day; without it positions drift ~10 km/day."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"GPS\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "GPS — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Distance = c × time-of-flight; four satellites → latitude, longitude, altitude, clock error.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Relativistic correction ≈ 38 μs/day; without it positions drift ~10 km/day.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- Distance = c × Δt\n- Orbit: v = √(GM/r); T = 2π√(r³/GM) ≈ 12 h at 20 200 km\n- Clock correction ≈ +38 μs/day",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Time becomes distance: because c is known, measuring time-of-flight measures position — the clock correction is gravitational physics.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "GPS ≠ geostationary",
+          "24+ satellites at 20 200 km, 12-hour periods, six planes — designed for whole-Earth coverage."
+        ],
+        [
+          "Common error",
+          "The fourth satellite fixes your clock, not just your position."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- Distance = c × Δt\n- Orbit: v = √(GM/r); T = 2π√(r³/GM) ≈ 12 h at 20 200 km\n- Clock correction ≈ +38 μs/day",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "\"3 satellites = position; 4th = clock correction.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "GPS determines a receiver's position by measuring:",
+          "B"
+        ],
+        [
+          "Q2",
+          "A GPS receiver needs at least how many satellites for a full fix?",
+          "C"
+        ],
+        [
+          "Q3",
+          "The altitude of GPS satellites is approximately:",
+          "B"
+        ],
+        [
+          "Q4",
+          "The relativistic clock shift for GPS satellites is about:",
+          "A"
+        ],
+        [
+          "Q5",
+          "GPS satellites are in:",
+          "B"
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "GPS — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "GPS Gravitation diagram",
+      "schematic": true,
+      "nodes": [
+        "Geostationary satellite",
+        "GPS",
+        "1. Topic Introduction — Gravity as Navigation",
+        "2. Fundamental Concepts",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "GPS — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "GPS labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Distance = c × time-of-flight; four satellites → latitude, longitude, altitude, clock error.",
+        "Relativistic correction ≈ 38 μs/day; without it positions drift ~10 km/day.",
+        "- Distance = c × Δt\n- Orbit: v = √(GM/r); T = 2π√(r³/GM) ≈ 12 h at 20 200 km\n- Clock correction ≈ +38 μs/day"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "GPS",
+    "classification": "NEB high priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "GPS places 24+ satellites in six orbital planes at ~20 200 km with 12-hour periods — orbits computed from the same gravitation as any satellite: $v = \\sqrt{GM/r}$, $T^2 \\propto r^3$. Each satellite broadcasts an atomic-clock timestamp; the receiver multiplies travel time by $c$ to get pseudoranges and **trilaterates**: three satellites fix a position, the fourth solves the receiver's clock error. Gravity enters twice — fixing the orbits and demanding a +38 μs/day relativistic clock correction (without it, errors grow ~10 km/day). Applications span navigation, surveying, geodesy, and the time synchronization underpinning networks and power grids.",
+          "**Time becomes distance:** because c is known, measuring time-of-flight measures position — the clock correction is gravitational physics.",
+          "Distance = c × time-of-flight; four satellites → latitude, longitude, altitude, clock error.",
+          "Relativistic correction ≈ 38 μs/day; without it positions drift ~10 km/day."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Gravity as Navigation",
+          "2. Fundamental Concepts",
+          "3. Conceptual Relationships",
+          "4. Exam Orientation and Previous Year Questions (NEB)",
+          "\"A GPS receiver computes its position by measuring the travel time of signals from at least four satellites.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- Distance = c × Δt\n- Orbit: v = √(GM/r); T = 2π√(r³/GM) ≈ 12 h at 20 200 km\n- Clock correction ≈ +38 μs/day"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***Constellation*** — 24+ satellites, 20 200 km, T ≈ 12 h: any point on Earth always sees 4+."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**GPS ≠ geostationary:** 24+ satellites at 20 200 km, 12-hour periods, six planes — designed for whole-Earth coverage.",
+          "**The fourth satellite fixes your clock,** not just your position."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"3 satellites = position; 4th = clock correction.\"",
+          "Describe the four steps: broadcast, time-of-flight, pseudorange, trilateration — then the corrections."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks)",
+          "**Short (2m): Why does GPS need four satellites, not three?** — Three spheres intersect in two points and leave the receiver clock error uncorrected; the fourth measurement solves for the clock offset along with the three coordinates."
+        ]
+      }
+    ]
+  }
 }

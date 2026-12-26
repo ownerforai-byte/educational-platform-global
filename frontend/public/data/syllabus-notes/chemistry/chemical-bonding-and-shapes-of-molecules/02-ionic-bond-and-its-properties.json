@@ -301,69 +301,59 @@
     ]
   },
   "mindmap": {
-    "centralConcept": "Ionic bonding — electrostatic attraction after electron transfer",
+    "centralConcept": "Ionic bond and its properties",
+    "classification": "NEB medium priority",
     "branches": [
       {
-        "topic": "Level 1 — Foundation: formation",
-        "subtopics": [
-          {
-            "name": "Electron transfer",
-            "points": [
-              "A metal with low ionisation energy loses electrons to form a cation",
-              "A non-metal with high electron affinity gains them to form an anion",
-              "The ions are held by electrostatic attraction in a giant lattice"
-            ]
-          },
-          {
-            "name": "Energetics",
-            "points": [
-              "Lattice enthalpy is the energy released when gaseous ions form the solid",
-              "Born-Haber cycle accounts for the full energy balance",
-              "High lattice enthalpy means a high melting point"
-            ]
-          }
+        "topic": "Core definition",
+        "details": [
+          "When a low-ionisation-energy metal meets a high-electron-affinity non-metal, electrons transfer completely: Na gives its 3s electron to Cl, and the Na⁺/Cl⁻ pair assembles into a **three-dimensional lattice** whose electrostatic attraction is the ionic bond. That geometry explains everything: hardness yet brittleness (layer slip brings like charges together), high melting points (NaCl 801 °C, MgO 2852 °C — charge and size set the lattice energy), conduction only when molten or dissolved (mobile ions needed), and solubility in polar solvents (ion–dipole prize ions out). Fajan's rules then admit reality: small, highly charged cations distort anion clouds — **LiCl is measurably more covalent than NaCl** (smaller Li⁺, organic-solvent solubility). No bond is perfectly ionic; the ionic–covalent contrast is a continuum, and the exam's favourite probes are the NEB 2024 pair — the distinction table and Fajan's LiCl comparison.",
+          "Every ionic bond has some covalent character (Fajan's polarisation); every covalent bond has some ionic character (polarity). The 100% pure bond is a limiting idealisation — the ionic–covalent picture is a continuum.",
+          "Ionic bond = electrostatic attraction between ions formed by electron transfer (metal low IE + non-metal high EA + high lattice energy). Properties: hard brittle crystals, high mp/bp, conduct only when molten/aqueous, soluble in polar solvents, fast ionic reactions. Fajan's rules: covalent character ↑ with small cation, large anion, high charges, 18-e⁻ cation — LiCl more covalent than NaCl."
         ]
       },
       {
-        "topic": "Level 2 — Core: properties explained",
-        "subtopics": [
-          {
-            "name": "Physical properties",
-            "points": [
-              "High melting and boiling points — strong electrostatic forces must be broken",
-              "Hard and brittle — a shift brings like charges together and the crystal cleaves",
-              "Usually soluble in polar solvents such as water, insoluble in non-polar solvents"
-            ]
-          },
-          {
-            "name": "Electrical behaviour",
-            "points": [
-              "Solid does not conduct — ions are locked in the lattice",
-              "Molten or aqueous state conducts — ions become mobile",
-              "This is the classic test distinguishing ionic from covalent compounds"
-            ]
-          }
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — The Bond of Full Transfer",
+          "2. Fundamental Concepts",
+          "3. Scientific Definitions",
+          "4. Detailed Explanation",
+          "\"An ionic bond is the electrostatic force of attraction between oppositely charged ions produced by the complete transfer of one or more electrons.\""
         ]
       },
       {
-        "topic": "Level 3 — Upgraded: polarisation and character",
-        "subtopics": [
-          {
-            "name": "Fajans' rules",
-            "points": [
-              "Small, highly charged cations polarise anions strongly, adding covalent character",
-              "LiCl and BeCl2 are more covalent than NaCl and MgCl2 for this reason",
-              "No bond is purely ionic — all have some covalent character"
-            ]
-          },
-          {
-            "name": "Real examples",
-            "points": [
-              "NaCl: melting point 801 degrees Celsius, conducts when molten",
-              "MgO: very high lattice enthalpy, melting point ~2852 degrees Celsius",
-              "Ionic liquids are salts molten near room temperature — a modern exception"
-            ]
-          }
+        "topic": "Formulas & rules",
+        "details": [
+          "- Polarising power ∝ charge² / radius (ionic potential φ = z/r)\n- Coulomb energy ∝ |q₁q₂| / r (lattice attraction basis)\n- Li⁺ 76 pm < Na⁺ 102 pm < K⁺ 138 pm (polarising ladder)"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***LiCl dissolves in ethanol and acetone where NaCl barely does*** — the observable fingerprint of Li⁺'s stronger polarisation of Cl⁻."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**Formula unit ≠ molecule:** NaCl is a formula unit of an infinite lattice, not a discrete molecule — \"molecule of NaCl\" is a mark-losing phrase.",
+          "**Polarisation direction:** the cation polarises (distorts) the anion — small/high-charge cation pulls, large anion is pulled."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Fajan: \"small cation, big anion, big charges, 18-e⁻ cation → covalent.\" Conductivity: \"solid no, molten yes.\" Lattice ladder: MgO > CaO > NaCl > KCl in mp.",
+          "For Fajan's rules, always attach the observable consequence (organic-solvent solubility, depressed melting point) — rules alone score half."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**NEB 2024 (2m): Distinguish between ionic and covalent bonds with one example of each.** — **Ionic bond:** formed by complete transfer of electrons from a metal to a non-metal; the resulting oppositely charged ions attract electrostatically in all directions, building a crystal lattice — example NaCl (Na gives its 3s¹ electron to Cl). **Covalent bond:** formed by mutual sharing of electron pairs between atoms — example H₂O (one shared pair per O–H bond). Ionic compounds: high mp, conduct when molten/aqueous, polar-soluble. Covalent compounds: low mp, non-conducting, often non-polar-soluble.",
+          "**NEB 2024 (3m): State Fajan's rules and use them to compare the covalent character of LiCl and NaCl.** — **Rules:** (i) smaller cation → more polarising; (ii) larger anion → more easily polarised; (iii) higher charges on either ion → more polarisation; (iv) cations with 18-electron (pseudo-noble-gas) configurations polarise more than 8-electron ones of equal size. **Application:** Li⁺ (76 pm) vs Na⁺ (102 pm) — the smaller Li⁺ has higher charge density and distorts the Cl⁻ electron cloud more strongly, so **LiCl has greater covalent character** than NaCl. Evidence: LiCl dissolves in organic solvents (ethanol, acetone) and melts about 200 °C below NaCl."
         ]
       }
     ]
@@ -426,6 +416,313 @@
       "caption": "Resonance structures (benzene)",
       "imageUrl": null,
       "searchQuery": "benzene resonance structures delocalized electrons diagram"
+    },
+    {
+      "title": "Ionic bond and its properties — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Ionic bond and its properties Chemical Bonding and Shapes of Molecules diagram",
+      "schematic": true,
+      "nodes": [
+        "Valence shell, valence electron and octet theory",
+        "Ionic bond and its properties",
+        "1. Topic Introduction — The Bond of Full Transfer",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Ionic bond and its properties — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Ionic bond and its properties labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Ionic bond = electrostatic attraction between ions formed by electron transfer (metal low IE + non-metal high EA + high lattice energy). Properties: hard brittle crystals, high mp/bp, conduct only when molten/aqueous, soluble in polar solvents, fast ionic reactions. Fajan's rules: covalent character ↑ with small cation, large anion, high charges, 18-e⁻ cation — LiCl more covalent than NaCl.",
+        "- Polarising power ∝ charge² / radius (ionic potential φ = z/r)\n- Coulomb energy ∝ |q₁q₂| / r (lattice attraction basis)\n- Li⁺ 76 pm < Na⁺ 102 pm < K⁺ 138 pm (polarising ladder)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "chemical-bonding-and-shapes-of-molecules",
+    "syllabusIndex": 41,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Valence shell, valence electron and octet theory"
+    ],
+    "leadsTo": [
+      "Covalent bond and coordinate covalent bond; properties of covalent compounds",
+      "Lewis dot structure of some common compounds of s and p block elements",
+      "Resonance"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Chemical Bonding and Shapes of Molecules",
+    "nebPriorityScore": 67,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 41,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (Chemical Bonding and Shapes of Molecules), \"Ionic bond and its properties\" is a quantitative concept topic. It builds on: Valence shell, valence electron and octet theory. It prepares the learner for: Covalent bond and coordinate covalent bond; properties of covalent compounds; Lewis dot structure of some common compounds of s and p block elements. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Every ionic bond has some covalent character (Fajan's polarisation); every covalent bond has some ionic character (polarity). The 100% pure bond is a limiting idealisation — the ionic–covalent picture is a continuum.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Valence shell, valence electron and octet theory before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Every ionic bond has some covalent character (Fajan's polarisation); every covalent bond has some ionic character (polarity). The 100% pure bond is a limiting idealisation — the ionic–covalent picture is a continuum."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Ionic bond = electrostatic attraction between ions formed by electron transfer (metal low IE + non-metal high EA + high lattice energy). Properties: hard brittle crystals, high mp/bp, conduct only when molten/aqueous, soluble in polar solvents, fast ionic reactions. Fajan's rules: covalent character ↑ with small cation, large anion, high charges, 18-e⁻ cation — LiCl more covalent than NaCl. · Every ionic bond has some covalent character (Fajan's polarisation); every covalent bond has some ionic character (polarity). The 100% pure bond is a limiting idealisation — the ionic–covalent picture is a continuum."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- Polarising power ∝ charge² / radius (ionic potential φ = z/r)\n- Coulomb energy ∝ |q₁q₂| / r (lattice attraction basis)\n- Li⁺ 76 pm < Na⁺ 102 pm < K⁺ 138 pm (polarising ladder)"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — The Bond of Full Transfer → 2. Fundamental Concepts → 3. Scientific Definitions → 4. Detailed Explanation"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "LiCl dissolves in ethanol and acetone where NaCl barely does — the observable fingerprint of Li⁺'s stronger polarisation of Cl⁻. · Why does molten NaCl conduct electricity but solid NaCl does not? · Arrange NaCl, MgCl₂, AlCl₃ in increasing covalent character and justify via Fajan's rules."
+      },
+      {
+        "stage": "Exam link",
+        "content": "For Fajan's rules, always attach the observable consequence (organic-solvent solubility, depressed melting point) — rules alone score half. · Fajan: \"small cation, big anion, big charges, 18-e⁻ cation → covalent.\" Conductivity: \"solid no, molten yes.\" Lattice ladder: MgO > CaO > NaCl > KCl in mp."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Valence shell, valence electron and octet theory",
+      "Read the core definition: Every ionic bond has some covalent character (Fajan's polarisation); every covalent bond has some ionic character (polarity). The 100% pure…",
+      "Study 1. Topic Introduction — The Bond of Full Transfer",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Scientific Definitions",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "E…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — The Bond of Full Transfer",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "4. Detailed Explanation"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "W…",
+        "Ar…",
+        "Why…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "Sho…"
+      ],
+      "examFocus": [
+        "…",
+        "F…"
+      ]
+    },
+    "summary": "When a low-ionisation-energy metal meets a high-electron-affinity non-metal, electrons transfer completely: Na gives its 3s electron to Cl, and the Na⁺/Cl⁻ pair assembles into a **three-dimensional lattice** whose electrostatic attraction is the ionic bond. That geometry explains everything: hardness yet brittleness (layer slip brings like charges together), high melting points (NaCl 801 °C, MgO 2852 °C — charge and size set the lattice energy), conduction only when molten or dissolved (mobile ions needed), and solubility in polar solvents (ion–dipole prize ions out). Fajan's rules then admit reality: small, highly charged cations distort anion clouds — **LiCl is measurably more covalent than NaCl** (smaller Li⁺, organic-solvent solubility). No bond is perfectly ionic; the ionic–covalent contrast is a continuum, and the exam's favourite probes are the NEB 2024 pair — the distinction table and Fajan's LiCl comparison."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB 2024 (2m): Distinguish between ionic and covalent bonds with one example of each.** — **Ionic bond:** formed by complete transfer of electrons from a metal to a non-metal; the resulting oppositely charged ions attract electrostatically in all directions, building a crystal lattice — example NaCl (Na gives its 3s¹ electron to Cl). **Covalent bond:** formed by mutual sharing of electron pairs between atoms — example H₂O (one shared pair per O–H bond). Ionic compounds: high mp, conduct when molten/aqueous, polar-soluble. Covalent compounds: low mp, non-conducting, often non-polar-soluble.",
+      "**NEB 2024 (3m): State Fajan's rules and use them to compare the covalent character of LiCl and NaCl.** — **Rules:** (i) smaller cation → more polarising; (ii) larger anion → more easily polarised; (iii) higher charges on either ion → more polarisation; (iv) cations with 18-electron (pseudo-noble-gas) configurations polarise more than 8-electron ones of equal size. **Application:** Li⁺ (76 pm) vs Na⁺ (102 pm) — the smaller Li⁺ has higher charge density and distorts the Cl⁻ electron cloud more strongly, so **LiCl has greater covalent character** than NaCl. Evidence: LiCl dissolves in organic solvents (ethanol, acetone) and melts about 200 °C below NaCl.",
+      "**NEB-style (3m): Explain the following properties of NaCl on the basis of its bonding: (a) high melting point, (b) conduction in molten state only, (c) brittleness.** — **(a)** Strong, non-directional electrostatic attraction runs throughout the 3D lattice; melting requires disrupting the entire array (801 °C). **(b)** In the solid, ions are fixed at lattice points — no mobile carriers. Molten NaCl has free Na⁺ and Cl⁻ that migrate under a field, carrying current. **(c)** Sliding one lattice layer displaces like charges into contact; the sudden repulsion cleaves the crystal along a plane.",
+      "***LiCl dissolves in ethanol and acetone where NaCl barely does*** — the observable fingerprint of Li⁺'s stronger polarisation of Cl⁻.",
+      "Explain: Ionic bond = electrostatic attraction between ions formed by electron transfer (metal low IE + non-metal high EA + high lattice energy). Properties: hard brittle crystals, high mp/bp, conduct only when molten/aqueous, soluble in polar solvents, fast ionic reactions. Fajan's rules: covalent character ↑ with small cation, large anion, high charges, 18-e⁻ cation — LiCl more covalent than NaCl."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Ionic bond and its properties\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Ionic bond and its properties — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Ionic bond = electrostatic attraction between ions formed by electron transfer (metal low IE + non-metal high EA + high lattice energy). Properties: hard brittle crystals, high mp/bp, conduct only when molten/aqueous, so…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- Polarising power ∝ charge² / radius (ionic potential φ = z/r)\n- Coulomb energy ∝ |q₁q₂| / r (lattice attraction basis)\n- Li⁺ 76 pm < Na⁺ 102 pm < K⁺ 138 pm (polarising ladder)",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Every ionic bond has some covalent character (Fajan's polarisation); every covalent bond has some ionic character (polarity). The 100% pure bond is a limiting idealisation — the ionic–covalent picture is a continuum.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Formula unit ≠ molecule",
+          "NaCl is a formula unit of an infinite lattice, not a discrete molecule — \"molecule of NaCl\" is a mark-losing phrase."
+        ],
+        [
+          "Polarisation direction",
+          "the cation polarises (distorts) the anion — small/high-charge cation pulls, large anion is pulled."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- Polarising power ∝ charge² / radius (ionic potential φ = z/r)\n- Coulomb energy ∝ |q₁q₂| / r (lattice attraction basis)\n- Li⁺ 76 pm < Na⁺ 102 pm < K⁺ 138 pm (polarising ladder)",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Fajan: \"small cation, big anion, big charges, 18-e⁻ cation → covalent.\" Conductivity: \"solid no, molten yes.\" Lattice ladder: MgO > CaO > NaCl > KCl in mp.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Ionic bonds form between:",
+          "B",
+          "Low IE + high EA."
+        ],
+        [
+          "Q2",
+          "Ionic compounds conduct electricity when:",
+          "B",
+          "Mobile ions needed."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Ionic bond and its properties — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Ionic bond and its properties Chemical Bonding and Shapes of Molecules diagram",
+      "schematic": true,
+      "nodes": [
+        "Valence shell, valence electron and octet theory",
+        "Ionic bond and its properties",
+        "1. Topic Introduction — The Bond of Full Transfer",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Ionic bond and its properties — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Ionic bond and its properties labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Ionic bond = electrostatic attraction between ions formed by electron transfer (metal low IE + non-metal high EA + high lattice energy). Properties: hard brittle crystals, high mp/bp, conduct only when molten/aqueous, soluble in polar solvents, fast ionic reactions. Fajan's rules: covalent character ↑ with small cation, large anion, high charges, 18-e⁻ cation — LiCl more covalent than NaCl.",
+        "- Polarising power ∝ charge² / radius (ionic potential φ = z/r)\n- Coulomb energy ∝ |q₁q₂| / r (lattice attraction basis)\n- Li⁺ 76 pm < Na⁺ 102 pm < K⁺ 138 pm (polarising ladder)"
+      ],
+      "source": "hd-enrichment"
     }
   ]
 }

@@ -248,6 +248,420 @@
       "caption": "Range and maximum height of projectile",
       "imageUrl": null,
       "searchQuery": "projectile range maximum height angle 45 diagram"
+    },
+    {
+      "title": "Motion, Frames of Reference & Branches of Mechanics — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Motion, Frames of Reference & Branches of Mechanics  diagram",
+      "schematic": true,
+      "nodes": [
+        "Motion, Frames of Reference & Branches of Mechanics",
+        "Motion",
+        "Diagrams",
+        "Diagram: Projectile motion (Wikimedia Commons)",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Motion, Frames of Reference & Branches of Mechanics — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Motion, Frames of Reference & Branches of Mechanics labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "A frame is the place from which motion is measured.",
+        "Kinematics describes motion. Dynamics explains it with forces.",
+        "Relative velocity: v_AB = v_A − v_B, subtracted component-wise — two cars at 20 and 15 m/s in the same lane: 5 m/s closing; head-on: 35 m/s.",
+        "A frame fixed to the ground is treated as inertial in this course."
+      ],
+      "source": "hd-enrichment"
     }
-  ]
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "kinematics",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (), \"Motion, Frames of Reference & Branches of Mechanics\" is a quantitative concept topic. It is an entry concept of this unit. It completes the unit's conceptual chain.",
+    "coreConcept": "Frame of reference — the observer's coordinate system against which motion is measured; motion is meaningless without naming one. Example: a passenger sitting still relative to the train is moving at 20 m/s relative to the platform — both statements are correct once the frame is named.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: ."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Frame of reference — the observer's coordinate system against which motion is measured; motion is meaningless without naming one. Example: a passenger sitting still relative to the train is moving at 20 m/s relative to the platform — both statements are correct once the frame is named."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Connection of Motion, Frames of Reference & Branches of Mechanics to other topics · A frame is the place from which motion is measured. · Kinematics describes motion. Dynamics explains it with forces. · Statics is the case of equilibrium."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Relative velocity: v_AB = v_A − v_B, subtracted component-wise — two cars at 20 and 15 m/s in the same lane: 5 m/s closing; head-on: 35 m/s. · A frame fixed to the ground is treated as inertial in this course."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Motion → Diagrams → Diagram: Projectile motion (Wikimedia Commons) → Diagram: Motion frame of reference and branches of - figure 3"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "A frame of reference is the body, or the set of axes, from which positions and times are measured. The same motion can look different in two frames. A passenger at rest in a train is moving in the platform frame. · An inertial frame is one in which Newton's first law holds. A frame fixed to the Earth is close enough for the problems in this course. A frame that accelerates, such as a braking bus, is non-inertial, and a pseudo-force is then added if you still want to use F = ma inside it. · Car A moves east at 20 m/s and car B moves east at 12 m/s. Find the velocity of A relative to B."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Definition, then formula, then substitution. · A vector answer is incomplete without its direction. · Recall the formula for Motion, Frames of Reference & Branches of Mechanics."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite:",
+      "Read the core definition: Frame of reference — the observer's coordinate system against which motion is measured; motion is meaningless without naming one. Example: a…",
+      "Study Motion",
+      "Study Diagrams",
+      "Study Diagram: Projectile motion (Wikimedia Commons)",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "F…",
+        "In…"
+      ],
+      "mechanism": [
+        "Motion",
+        "Diagrams",
+        "Diagram: Projectile motion (Wikimedia Commons)",
+        "Diagram: Motion frame of reference and branches of - figure 3"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "A…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "A…",
+        "Ca…",
+        "Wri…"
+      ],
+      "commonErrors": [
+        "…",
+        "S…",
+        "St…",
+        "Sub…"
+      ],
+      "workedPractice": [
+        "…",
+        "Q…",
+        "Wh…",
+        "How…"
+      ],
+      "examFocus": [
+        "…",
+        "A…",
+        "Re…",
+        "Nam…"
+      ]
+    },
+    "summary": "Motion, Frames of Reference & Branches of Mechanics covers essential principles and applications."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "What is an inertial frame?",
+      "How do kinematics and dynamics differ?",
+      "How is relative velocity formed?"
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Motion, Frames of Reference & Branches of Mechanics\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Motion, Frames of Reference & Branches of Mechanics — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "A frame is the place from which motion is measured.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "Kinematics describes motion. Dynamics explains it with forces.",
+          "concept"
+        ],
+        [
+          "Key point 4",
+          "Statics is the case of equilibrium.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Relative velocity: v_AB = v_A − v_B, subtracted component-wise — two cars at 20 and 15 m/s in the same lane: 5 m/s closing; head-on: 35 m/s.",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "A frame fixed to the ground is treated as inertial in this course.",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "Rest and motion are not properties of a body alone. They depend on the frame."
+        ],
+        [
+          "Common error",
+          "Speed and velocity are not interchangeable when the path bends or reverses."
+        ],
+        [
+          "Common error",
+          "Statics is not a different kind of force. It is the zero-acceleration case."
+        ],
+        [
+          "Common error",
+          "Subtracting speeds that point in different directions as if they were scalars gives the wrong relative velocity."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Relative velocity: v_AB = v_A − v_B, subtracted component-wise — two cars at 20 and 15 m/s in the same lane: 5 m/s closing; head-on: 35 m/s.",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "A frame fixed to the ground is treated as inertial in this course.",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Name the frame in the first line — 'the ball is moving' is incomplete until you say relative to WHAT; half the marks in relative-motion questions sit in that one sentence.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Relative velocity is a vector difference.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Kinematics deals with",
+          "A"
+        ],
+        [
+          "Q2",
+          "v of A relative to B is",
+          "B"
+        ],
+        [
+          "Q3",
+          "A frame fixed to a braking bus is",
+          "B"
+        ],
+        [
+          "Q4",
+          "Distance differs from displacement because distance",
+          "B"
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Velocity–time relation",
+      "type": "line-graph",
+      "xAxis": "Time (s)",
+      "yAxis": "Velocity (m/s)",
+      "relation": "Slope gives acceleration; area under curve gives displacement",
+      "shapeDescription": "Straight line for uniform acceleration; curved for non-uniform acceleration",
+      "examUse": "Read slope and area in 5-mark SAQ / 8-mark LAQ",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Motion, Frames of Reference & Branches of Mechanics — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Motion, Frames of Reference & Branches of Mechanics  diagram",
+      "schematic": true,
+      "nodes": [
+        "Motion, Frames of Reference & Branches of Mechanics",
+        "Motion",
+        "Diagrams",
+        "Diagram: Projectile motion (Wikimedia Commons)",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Motion, Frames of Reference & Branches of Mechanics — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Motion, Frames of Reference & Branches of Mechanics labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "A frame is the place from which motion is measured.",
+        "Kinematics describes motion. Dynamics explains it with forces.",
+        "Relative velocity: v_AB = v_A − v_B, subtracted component-wise — two cars at 20 and 15 m/s in the same lane: 5 m/s closing; head-on: 35 m/s.",
+        "A frame fixed to the ground is treated as inertial in this course."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Motion, Frames of Reference & Branches of Mechanics",
+    "classification": "Syllabus topic",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Frame of reference — the observer's coordinate system against which motion is measured; motion is meaningless without naming one. Example: a passenger sitting still relative to the train is moving at 20 m/s relative to the platform — both statements are correct once the frame is named.",
+          "Inertial frame — one in which Newton's first law holds (no acceleration); the train moving at constant velocity is inertial, the braking train is not. Example: in a braking bus, loose objects 'lurch forward' with no force acting — non-inertial frames invent pseudo-forces.",
+          "Branches of mechanics — kinematics (description: displacement, velocity, acceleration), dynamics (causes: force, mass), statics (equilibrium). Example: 'the ball reached 20 m/s' is kinematics; 'the kick supplied the 20 m/s' is dynamics.",
+          "A frame is the place from which motion is measured."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Motion",
+          "Diagrams",
+          "Diagram: Projectile motion (Wikimedia Commons)",
+          "Diagram: Motion frame of reference and branches of - figure 3",
+          "A frame of reference is the body, or the set of axes, from which positions and times are measured. The same motion can look different in two frames. A passenger at rest in a train is moving in the platform frame.",
+          "An inertial frame is one in which Newton's first law holds. A frame fixed to the Earth is close enough for the problems in this course. A frame that accelerates, such as a braking bus, is non-inertial, and a pseudo-force is then added if you still want to use F = ma inside it."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Relative velocity: v_AB = v_A − v_B, subtracted component-wise — two cars at 20 and 15 m/s in the same lane: 5 m/s closing; head-on: 35 m/s.",
+          "A frame fixed to the ground is treated as inertial in this course."
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "A frame of reference is the body, or the set of axes, from which positions and times are measured. The same motion can look different in two frames. A passenger at rest in a train is moving in the platform frame.",
+          "An inertial frame is one in which Newton's first law holds. A frame fixed to the Earth is close enough for the problems in this course. A frame that accelerates, such as a braking bus, is non-inertial, and a pseudo-force is then added if you still want to use F = ma inside it.",
+          "Car A moves east at 20 m/s and car B moves east at 12 m/s. Find the velocity of A relative to B."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "Rest and motion are not properties of a body alone. They depend on the frame.",
+          "Speed and velocity are not interchangeable when the path bends or reverses.",
+          "Statics is not a different kind of force. It is the zero-acceleration case.",
+          "Subtracting speeds that point in different directions as if they were scalars gives the wrong relative velocity."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Name the frame in the first line — 'the ball is moving' is incomplete until you say relative to WHAT; half the marks in relative-motion questions sit in that one sentence.",
+          "Relative velocity is a vector difference.",
+          "Definition, then formula, then substitution.",
+          "A vector answer is incomplete without its direction."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": []
+      }
+    ]
+  }
 }

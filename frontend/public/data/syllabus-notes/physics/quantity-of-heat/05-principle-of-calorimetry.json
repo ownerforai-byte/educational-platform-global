@@ -156,5 +156,376 @@
   "formulas": [
     "Principle: heat lost = heat gained (isolated system); m₁c₁(T₁ − T) = m₂c₂(T − T₂) + W·(T − T₂)",
     "Including state changes: latent heat terms mL added where phase changes occur"
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Principle of calorimetry - method of mixtures — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Principle of calorimetry - method of mixtures  diagram",
+      "schematic": true,
+      "nodes": [
+        "Principle of calorimetry - method of mixtures",
+        "Quantity of heat",
+        "Diagram: Principle of calorimetry - figure 1",
+        "Diagram: Principle of calorimetry - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Principle of calorimetry - method of mixtures — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Principle of calorimetry - method of mixtures labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Principle: heat lost = heat gained (isolated system); m₁c₁(T₁ − T) = m₂c₂(T − T₂) + W·(T − T₂)",
+        "Including state changes: latent heat terms mL added where phase changes occur"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "quantity-of-heat",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Law & principle",
+    "bloomLevel": "Understand",
+    "difficulty": "Intermediate",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (), \"Principle of calorimetry - method of mixtures\" is a law & principle topic. It is an entry concept of this unit. It completes the unit's conceptual chain.",
+    "coreConcept": "Definition and significance of Principle of Calorimetry (Method of Mixtures).",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: ."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Definition and significance of Principle of Calorimetry (Method of Mixtures)."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Connection of Principle of Calorimetry (Method of Mixtures) to other topics · Definition and significance of Principle of Calorimetry (Method of Mixtures)."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Principle: heat lost = heat gained (isolated system); m₁c₁(T₁ − T) = m₂c₂(T − T₂) + W·(T − T₂) · Including state changes: latent heat terms mL added where phase changes occur"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Quantity of heat → Diagram: Principle of calorimetry - figure 1 → Diagram: Principle of calorimetry - figure 2 → Diagram: Principle of calorimetry - figure 3"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Method of mixtures: hot metal into cool water — heat lost = heat gained: m₁c₁(T₁ − T) = m₂c₂(T − T₂) + calorimeter term; a 0.2 kg iron block at 100 °C into 0.3 kg water at 20 °C settles at ~23.5 °C, and the equation solves for any one unknown. · A 0.2 kg copper calorimeter ($c = 390$) contains 0.15 kg of water at 15°C. A 0.08 kg metal at 90°C is dropped in. Final temperature is 20°C. Find the metal's specific heat. Heat lost by metal: $0.08 \\times c_m \\times 70 = 5.6c_m$. Heat gained: $(0.15 \\times 4200 + 0.2 \\times 390) \\times 5 = (630 + 78) \\times 5 = 3540$. $c_m = 3540/5.6 = 632\\text{ J/kg·K}$ (close to iron). · Find the equilibrium temperature when 0.5 kg of aluminum ($c=900$) at 100°C is mixed with 0.3 kg of water ($c=4200$) at 20°C, ignoring the calorimeter. $\\theta_{eq} = \\frac{0.5 \\times 900 \\times 100 + 0.3 \\times 4200 \\times 20}{0.5 \\times 900 + 0.3 \\times 4200} = \\frac{45000 + 25200}{450 + 1260} = \\frac{70200}{1710} = 41.05°\\text{C}$."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Check whether ice fully melts before assuming a single final phase — the classic trap. · Recall the formula for Principle of Calorimetry (Method of Mixtures)."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite:",
+      "Read the core definition: Definition and significance of Principle of Calorimetry (Method of Mixtures).",
+      "Study Quantity of heat",
+      "Study Diagram: Principle of calorimetry - figure 1",
+      "Study Diagram: Principle of calorimetry - figure 2",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "D…"
+      ],
+      "mechanism": [
+        "Quantity of heat",
+        "Diagram: Principle of calorimetry - figure 1",
+        "Diagram: Principle of calorimetry - figure 2",
+        "Diagram: Principle of calorimetry - figure 3"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "I…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "A…",
+        "Fi…",
+        "A 0…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…",
+        "❌ H…"
+      ],
+      "workedPractice": [
+        "…",
+        "Q…",
+        "Ex…",
+        "Sta…"
+      ],
+      "examFocus": [
+        "…",
+        "R…"
+      ]
+    },
+    "summary": "Principle of Calorimetry (Method of Mixtures) covers essential principles and applications."
+  },
+  "comprehension": {
+    "bloomLevel": "Understand",
+    "conceptualQuestions": [
+      "Method of mixtures: hot metal into cool water — heat lost = heat gained: m₁c₁(T₁ − T) = m₂c₂(T − T₂) + calorimeter term; a 0.2 kg iron block at 100 °C into 0.3 kg water at 20 °C settles at ~23.5 °C, and the equation solves for any one unknown.",
+      "Explain: Connection of Principle of Calorimetry (Method of Mixtures) to other topics"
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Principle of calorimetry - method of mixtures\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Principle of calorimetry - method of mixtures — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Principle: heat lost = heat gained (isolated system); m₁c₁(T₁ − T) = m₂c₂(T − T₂) + W·(T − T₂)",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Including state changes: latent heat terms mL added where phase changes occur",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "❌ Heat lost + heat gained = 0, so $m_1c_1\\Delta\\theta_1 + m_2c_2\\Delta\\theta_2 = 0$ means both Δθ are positive. ✅ Use signed convention",
+          "$\\Delta\\theta_1 = \\theta_{eq} - \\theta_h < 0$ (negative, heat lost) and $\\Delta\\theta_2 = \\theta_{eq} - \\theta_c > 0$ (positive, heat gained). The sum is zero."
+        ],
+        [
+          "Common error",
+          "❌ You can ignore the calorimeter's heat capacity. ✅ The calorimeter is in thermal contact with both substances and reaches the same $\\theta_{eq}$. Its heat capacity $C'_{cal}$ can be significant - especially for thick or non-copper calorime…"
+        ],
+        [
+          "❌ The equilibrium temperature is the arithmetic mean of the two initial temperatures. ✅ Only true if $m_1c_1 = m_2c_2$ (equal heat capacities). Generally",
+          "$\\theta_{eq} = \\frac{m_1c_1\\theta_1 + m_2c_2\\theta_2}{m_1c_1 + m_2c_2}$ - a WEIGHTED average."
+        ],
+        [
+          "Common error",
+          "❌ Heat lost by hot body equals heat gained by cold body even if heat escapes to surroundings. ✅ This equality holds ONLY for an isolated (adiabatic) system. In practice, some heat is always lost, making the equation an approximation."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Principle: heat lost = heat gained (isolated system); m₁c₁(T₁ − T) = m₂c₂(T − T₂) + W·(T − T₂)",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Including state changes: latent heat terms mL added where phase changes occur",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "During melting at 0 °C, water's temperature:",
+          "B",
+          "Latent heat absorbed."
+        ],
+        [
+          "Q2",
+          "Calorimetry assumes:",
+          "B",
+          "Isolated system."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Temperature–time heating curve",
+      "type": "line-graph",
+      "xAxis": "Time (with constant heat input)",
+      "yAxis": "Temperature (°C)",
+      "relation": "Flat plateaus occur during phase change (latent heat)",
+      "shapeDescription": "Rising line, horizontal plateau, rising line again",
+      "examUse": "Distinguish specific heat from latent heat",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Principle of calorimetry - method of mixtures — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Principle of calorimetry - method of mixtures  diagram",
+      "schematic": true,
+      "nodes": [
+        "Principle of calorimetry - method of mixtures",
+        "Quantity of heat",
+        "Diagram: Principle of calorimetry - figure 1",
+        "Diagram: Principle of calorimetry - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Principle of calorimetry - method of mixtures — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Principle of calorimetry - method of mixtures labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Principle: heat lost = heat gained (isolated system); m₁c₁(T₁ − T) = m₂c₂(T − T₂) + W·(T − T₂)",
+        "Including state changes: latent heat terms mL added where phase changes occur"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Principle of calorimetry - method of mixtures",
+    "classification": "Syllabus topic",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Principle of Calorimetry (Method of Mixtures) covers essential principles and applications."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Quantity of heat",
+          "Diagram: Principle of calorimetry - figure 1",
+          "Diagram: Principle of calorimetry - figure 2",
+          "Diagram: Principle of calorimetry - figure 3",
+          "The principle of calorimetry states that in an isolated system the total heat lost by hot bodies equals the total heat gained by cold ones.",
+          "Latent heat must be included in heat balances whenever a change of state occurs during the mixing."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Principle: heat lost = heat gained (isolated system); m₁c₁(T₁ − T) = m₂c₂(T − T₂) + W·(T − T₂)",
+          "Including state changes: latent heat terms mL added where phase changes occur"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Method of mixtures: hot metal into cool water — heat lost = heat gained: m₁c₁(T₁ − T) = m₂c₂(T − T₂) + calorimeter term; a 0.2 kg iron block at 100 °C into 0.3 kg water at 20 °C settles at ~23.5 °C, and the equation solves for any one unknown."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ Heat lost + heat gained = 0, so $m_1c_1\\Delta\\theta_1 + m_2c_2\\Delta\\theta_2 = 0$ means both Δθ are positive. ✅ Use signed convention: $\\Delta\\theta_1 = \\theta_{eq} - \\theta_h < 0$ (negative, heat lost) and $\\Delta\\theta_2 = \\theta_{eq} - \\theta_c > 0$ (positive, heat gained). The sum is zero.",
+          "❌ You can ignore the calorimeter's heat capacity. ✅ The calorimeter is in thermal contact with both substances and reaches the same $\\theta_{eq}$. Its heat capacity $C'_{cal}$ can be significant - especially for thick or non-copper calorimeters.",
+          "❌ The equilibrium temperature is the arithmetic mean of the two initial temperatures. ✅ Only true if $m_1c_1 = m_2c_2$ (equal heat capacities). Generally: $\\theta_{eq} = \\frac{m_1c_1\\theta_1 + m_2c_2\\theta_2}{m_1c_1 + m_2c_2}$ - a WEIGHTED average.",
+          "❌ Heat lost by hot body equals heat gained by cold body even if heat escapes to surroundings. ✅ This equality holds ONLY for an isolated (adiabatic) system. In practice, some heat is always lost, making the equation an approximation."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Check whether ice fully melts before assuming a single final phase — the classic trap."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": []
+      }
+    ]
+  }
 }

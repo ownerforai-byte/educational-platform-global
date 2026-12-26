@@ -288,6 +288,420 @@
     {
       "caption": "Fundamental theorem of calculus area",
       "searchQuery": "fundamental theorem calculus area under curve integral"
+    },
+    {
+      "title": "Continuity of a function, types of discontinuity, graphs of discontinuous function — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Continuity of a function, types of discontinuity, graphs of discontinuous function Calculus diagram",
+      "schematic": true,
+      "nodes": [
+        "Limits and continuity: limits of a function, indeterminate forms, algebraic properties of limits (without proof), basic theorems on limits of algebraic, trigonometric, exponential and logarithmic functions",
+        "Continuity of a function, types of discontinuity, graphs of discontinuous function",
+        "1. Topic Introduction — Continuity and Its Graphs",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Continuity of a function, types of discontinuity, graphs of discontinuous function — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Continuity of a function, types of discontinuity, graphs of discontinuous function labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Three-part test: f(a) exists, limit exists, equality; intervals add one-sided endpoints. Closure families certify whole intervals. Discontinuity taxonomy: removable (limit exists, value missing/wrong - open or detached dot, repair f(a) = L), jump (finite unequal sides - vertical gap, non-removable), infinite (side blow-up - vertical asymptote, odd multiplicity splits, even unifies), oscillatory (no side limit - sin(1/x) infinite folding). Graphs: hole = open dot; mismatch = detached dot; jump = gap with dots by f(a); wall = hugging line with arrows. Workflow: domain, closure, triage, full report (continuity set + types + repairs). Discontinuity sets can be infinite (floor at integers) or total (Dirichlet function).",
+        "continuity: f(a) = lim_{x→a} f(x), both existing",
+        "species: removable / jump / infinite / oscillatory"
+      ],
+      "source": "hd-enrichment"
     }
-  ]
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "mathematics",
+    "unitId": "calculus",
+    "syllabusIndex": 2,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Limits and continuity: limits of a function, indeterminate forms, algebraic properties of limits (without proof), basic theorems on limits of algebraic, trigonometric, exponential and logarithmic functions"
+    ],
+    "leadsTo": [
+      "Derivatives: derivative of a function, derivatives of algebraic, trigonometric, inverse trigonometric, exponential and logarithmic functions by definition (simple forms)",
+      "Rules of differentiation; derivatives of parametric and implicit functions; higher order derivatives",
+      "Geometric interpretation of derivative; monotonicity of a function, interval of monotonicity, extreme values of a function, concavity, points of inflection"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "mathematics",
+    "category": "Classification & comparison",
+    "bloomLevel": "Analyze",
+    "difficulty": "Foundation",
+    "nebContentArea": "Calculus",
+    "nebPriorityScore": 98,
+    "nebPriorityTier": "high",
+    "nebPriorityRank": 2,
+    "nebQuestionNumbers": "Group B SAQ (5 marks)",
+    "askingPattern": "Group B SAQ (5 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Mathematics (Calculus), \"Continuity of a function, types of discontinuity, graphs of discontinuous function\" is a classification & comparison topic. It builds on: Limits and continuity: limits of a function, indeterminate forms, algebraic properties of limits (without proof), basic theorems on limits of algebraic, trigonometric, exponential and logarithmic functions. It prepares the learner for: Derivatives: derivative of a function, derivatives of algebraic, trigonometric, inverse trigonometric, exponential and logarithmic functions by definition (simple forms); Rules of differentiation; derivatives of parametric and implicit functions; higher order derivatives. NEB asks it through Group B SAQ (5 marks).",
+    "coreConcept": "The three-part test has three failure modes, but the limit-failure splits graphically into jump, wall and oscillator - four species, one test.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Limits and continuity: limits of a function, indeterminate forms, algebraic properties of limits (without proof), basic theorems on limits of algebraic, trigonometric, exponential and logarithmic functions before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "The three-part test has three failure modes, but the limit-failure splits graphically into jump, wall and oscillator - four species, one test."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Three-part test: f(a) exists, limit exists, equality; intervals add one-sided endpoints. Closure families certify whole intervals. Discontinuity taxonomy: removable (limit exists, value missing/wrong - open or detached dot, repair f(a) = L), jump (finite unequal sides - vertical gap, non-removable), infinite (side blow-up - vertical asymptote, odd multiplicity splits, even unifies), oscillatory (no side limit - sin(1/x) infinite folding). Graphs: hole = open dot; mismatch = detached dot; jump = gap with dots by f(a); wall = hugging line with arrows. Workflow: domain, closure, triage, full report (continuity set + types + repairs). Discontinuity sets can be infinite (floor at integers) or total (Dirichlet function). · The three-part test has three failure modes, but the limit-failure splits graphically into jump, wall and oscillator - four species, one test."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "continuity: f(a) = lim_{x→a} f(x), both existing · species: removable / jump / infinite / oscillatory · rational triage: shared zeros → holes; survivors → walls"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Continuity and Its Graphs → 2. Fundamental Concepts → 3. Scientific Definitions → 4. Detailed Explanation"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Covers only: continuity of a function, types of discontinuity, graphs of discontinuous function (within Calculus). · Out of scope here: topics of neighbouring units in Mathematics — don't mix them. · State the limit / condition where a formula or rule stops being valid before applying it."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "The folding graph - sin(1/x) near 0 crosses zero infinitely often between any point and the origin: no side limit, no repair, a genuinely wild species. · Define continuity at x = a and check x² at x = 1. · Classify the breaks of (x + 1)/(x² − 1) with graph features."
+      },
+      {
+        "stage": "Exam link",
+        "content": "When sketching, place the dots deliberately - open at holes, closed at the side owning f(a) - dot placement is graded. · Domain, closure, triage, report. Graph features map to test parts: open dot = hole, gap = jump, asymptote = wall, folding = oscillator."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Limits and continuity: limits of a function, indeterminate forms, algebraic properties of limits (without proof), basic theorems on limits of algebraic, trigonometric, exponential and logarithmic functions",
+      "Read the core definition: The three-part test has three failure modes, but the limit-failure splits graphically into jump, wall and oscillator - four species, one tes…",
+      "Study 1. Topic Introduction — Continuity and Its Graphs",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Scientific Definitions",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "T…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Continuity and Its Graphs",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "4. Detailed Explanation"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "s…",
+        "ra…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "O…",
+        "St…",
+        "Lim…"
+      ],
+      "applications": [
+        "…",
+        "D…",
+        "Cl…",
+        "Cla…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "A…",
+        "The…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "**N…"
+      ],
+      "examFocus": [
+        "…",
+        "D…"
+      ]
+    },
+    "summary": "Continuity in the calculus unit is the **three-part test plus the full species atlas**. The test — value, limit, agreement — has three failure modes, but the \"limit does not exist\" branch splits graphically: **removable** (open or detached dot; repair f(a) = L), **jump** (finite unequal sides; vertical gap), **infinite** (±∞ side; vertical asymptote, odd multiplicity splitting, even unifying), and the fourth species **oscillatory** (sin(1/x)'s infinite folding — no side limit at all). **Graphs are diagnostic**: open dots ask for limits, gaps measure jump sizes, walls demand side-signs, folding forbids repair. The **workflow** — domain, closure certification, suspect triage, full report (continuity set, types, repairs) — turns every function into a classified map, from one hole in a rational to the floor function's infinite staircase to the Dirichlet function's total discontinuity. NEB 2024's definition-plus-check question is the topic in its purest exam form."
+  },
+  "comprehension": {
+    "bloomLevel": "Analyze",
+    "conceptualQuestions": [
+      "**NEB 2024 (verified PYQ): What does it mean for a function to be continuous at x = a? Check whether f(x) = x² is continuous at x = 1. (3m)** — **Definition (three-part test):** f is continuous at x = a iff **(1)** f(a) is defined, **(2)** lim_{x→a} f(x) exists, and **(3)** the two are **equal**: f(a) = lim_{x→a} f(x) — the function's value must agree with the neighbourhood's consensus. **Check for f(x) = x² at a = 1:** (1) f(1) = 1² = **1**, exists ✓. (2) lim_{x→1} x² = **1** — polynomials are continuous on ℝ (closure theorem), so direct substitution is licensed ✓. (3) f(1) = 1 = limit ✓. **Verdict: f is continuous at x = 1** — all three parts hold. (Stronger: x² is continuous on all of ℝ by the closure theorem; the point check is the definition made concrete.)",
+      "**NEB-style (3m): Find and classify the discontinuities of f(x) = (x + 1)/(x² − 1), describing the graph at each.** — **Factor:** denominator (x − 1)(x + 1); numerator x + 1 shares the zero at −1. **Cancel:** f(x) = 1/(x − 1) for x ≠ ±1. **At x = −1 (shared zero):** lim_{x→−1} f(x) = 1/(−2) = **−1/2**, finite, but f(−1) undefined ⟹ **removable discontinuity** — the graph shows an **open dot** at (−1, −1/2); repair f(−1) = −1/2. **At x = 1 (surviving zero):** numerator 2 ≠ 0, denominator → 0 ⟹ **infinite discontinuity** — a **vertical asymptote x = 1**; the odd power of (x − 1) splits the sides: −∞ from the left, +∞ from the right; non-removable. **Continuity set: ℝ \\ {−1, 1}** — one hole, one wall, both visible in the graph of 1/(x−1) with the dot at −1.",
+      "**NEB-style (2m): Sketch and classify g(x) = sin(1/x) for x ≠ 0 with g(0) = 0.** — **Behaviour near 0:** as x → 0⁺ (or 0⁻), 1/x → +∞ (or −∞), and sin(1/x) sweeps the full range [−1, 1] infinitely many times — between any two points near 0 the function crosses 0, 1 and −1 repeatedly. **Consequence:** neither lim_{x→0⁻} nor lim_{x→0⁺} exists ⟹ the two-sided limit does not exist, and this is **not** a jump (the sides are not finite numbers) nor infinite (no blow-up) — it is the fourth species: an **oscillatory discontinuity** at x = 0, non-removable. **Graph:** the curve folds infinitely often as it approaches the origin, where the single point (0, 0) sits — the classic \"infinite folding\" picture. **Away from 0:** g is a composition of continuous functions ⟹ continuous on ℝ \\ {0}.",
+      "**NEB-style (6m): Find the constants a and b so that f is continuous on ℝ, where f(x) = ax + b for x ≤ 1, f(x) = x² + 1 for 1 < x < 3, and f(x) = 3x − a − b for x ≥ 3.** — **Seam 1 (x = 1):** LHL = a(1) + b = a + b; RHL = 1² + 1 = 2; f(1) = a + b. Continuity ⟹ **a + b = 2**. **Seam 2 (x = 3):** LHL = 3² + 1 = 10; RHL = 3(3) − a − b = 9 − a − b; f(3) = 9 − a − b. Continuity ⟹ 9 − a − b = 10 ⟹ **a + b = −1**. **Contradiction:** a + b cannot be both 2 and −1 ⟹ **no constants work** — f cannot be made continuous on ℝ. **Deep conceptual point:** each seam contributes one linear equation; two seams give two equations in two unknowns, and here the system is *inconsistent* — the middle branch's heights (2 at x = 1, 10 at x = 3) fix the required side-values, and the outer branches cannot meet both demands. Continuity conditions are equations, and equations can have no solution — the honest answer is \"impossible\", with the inconsistency exhibited.",
+      "**NEB-style (5m): Show that the equation x³ + x − 1 = 0 has exactly one real root, located in (0, 1).** — **Existence (IVT):** f(x) = x³ + x − 1 is a polynomial ⟹ continuous on [0, 1]; f(0) = −1 < 0 and f(1) = 1 > 0 ⟹ by the Intermediate Value Theorem a root exists in (0, 1). **Uniqueness (monotonicity):** f′(x) = 3x² + 1 ≥ 1 > 0 for all x ⟹ f is **strictly increasing on ℝ**; a strictly increasing function takes each value at most once, so two distinct roots are impossible. **Conclusion:** exactly one real root, and it lies in (0, 1) ∎. **Deep conceptual pairing:** the IVT is *non-constructive* — it certifies existence without locating the root; strict monotonicity certifies uniqueness without finding it. Together they produce a complete existence-and-uniqueness theorem from two sign arguments — the standard template for \"show the equation has exactly one solution\"."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Continuity of a function, types of discontinuity, graphs of discontinuous function\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Continuity of a function, types of discontinuity, graphs of discontinuous function — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Three-part test: f(a) exists, limit exists, equality; intervals add one-sided endpoints. Closure families certify whole intervals. Discontinuity taxonomy: removable (limit exists, value missing/wrong - open or detached d…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "continuity: f(a) = lim_{x→a} f(x), both existing",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "species: removable / jump / infinite / oscillatory",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "rational triage: shared zeros → holes; survivors → walls",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "The three-part test has three failure modes, but the limit-failure splits graphically into jump, wall and oscillator - four species, one test.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ answer with no steps → ✅ show each step and box the result."
+        ],
+        [
+          "❌ skip the key fact → ✅ indeterminate forms 0/0, ∞/∞, 0·∞ → l'hôpital",
+          "lim f/g = lim f'/g' (when applicable).."
+        ],
+        [
+          "Common error",
+          "A removable discontinuity can be \"fixed\" by redefining the function at one point. Jump and infinite discontinuities cannot be removed this way."
+        ],
+        [
+          "The function $f(x) = \\sin(1/x)$ for $x \\neq 0$ and $f(0) = 0$ has an essential discontinuity at $x = 0$",
+          "no matter how you define $f(0)$, the limit does not exist."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "continuity: f(a) = lim_{x→a} f(x), both existing",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "species: removable / jump / infinite / oscillatory",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "rational triage: shared zeros → holes; survivors → walls",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Domain, closure, triage, report. Graph features map to test parts: open dot = hole, gap = jump, asymptote = wall, folding = oscillator.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Continuity at a point requires:",
+          "D",
+          "Three-part definition."
+        ],
+        [
+          "Q2",
+          "A jump discontinuity has:",
+          "B",
+          "The one-sided limits disagree."
+        ],
+        [
+          "Q3",
+          "Every polynomial is:",
+          "B",
+          "Polynomials are continuous on all of ℝ."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Function and tangent slope",
+      "type": "line-graph",
+      "xAxis": "x",
+      "yAxis": "f(x) and f'(x)",
+      "relation": "Derivative at a point equals slope of tangent to f(x)",
+      "shapeDescription": "Tangent line touches curve at one point; slope changes with x",
+      "examUse": "Interpret max/min and monotonicity in 8-mark LAQ",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Continuity of a function, types of discontinuity, graphs of discontinuous function — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Continuity of a function, types of discontinuity, graphs of discontinuous function Calculus diagram",
+      "schematic": true,
+      "nodes": [
+        "Limits and continuity: limits of a function, indeterminate forms, algebraic properties of limits (without proof), basic theorems on limits of algebraic, trigonometric, exponential and logarithmic functions",
+        "Continuity of a function, types of discontinuity, graphs of discontinuous function",
+        "1. Topic Introduction — Continuity and Its Graphs",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Continuity of a function, types of discontinuity, graphs of discontinuous function — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Continuity of a function, types of discontinuity, graphs of discontinuous function labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Three-part test: f(a) exists, limit exists, equality; intervals add one-sided endpoints. Closure families certify whole intervals. Discontinuity taxonomy: removable (limit exists, value missing/wrong - open or detached dot, repair f(a) = L), jump (finite unequal sides - vertical gap, non-removable), infinite (side blow-up - vertical asymptote, odd multiplicity splits, even unifies), oscillatory (no side limit - sin(1/x) infinite folding). Graphs: hole = open dot; mismatch = detached dot; jump = gap with dots by f(a); wall = hugging line with arrows. Workflow: domain, closure, triage, full report (continuity set + types + repairs). Discontinuity sets can be infinite (floor at integers) or total (Dirichlet function).",
+        "continuity: f(a) = lim_{x→a} f(x), both existing",
+        "species: removable / jump / infinite / oscillatory"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Continuity of a function, types of discontinuity, graphs of discontinuous function",
+    "classification": "NEB high priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Continuity in the calculus unit is the **three-part test plus the full species atlas**. The test — value, limit, agreement — has three failure modes, but the \"limit does not exist\" branch splits graphically: **removable** (open or detached dot; repair f(a) = L), **jump** (finite unequal sides; vertical gap), **infinite** (±∞ side; vertical asymptote, odd multiplicity splitting, even unifying), and the fourth species **oscillatory** (sin(1/x)'s infinite folding — no side limit at all). **Graphs are diagnostic**: open dots ask for limits, gaps measure jump sizes, walls demand side-signs, folding forbids repair. The **workflow** — domain, closure certification, suspect triage, full report (continuity set, types, repairs) — turns every function into a classified map, from one hole in a rational to the floor function's infinite staircase to the Dirichlet function's total discontinuity. NEB 2024's definition-plus-check question is the topic in its purest exam form.",
+          "The three-part test has three failure modes, but the limit-failure splits graphically into jump, wall and oscillator - four species, one test.",
+          "Three-part test: f(a) exists, limit exists, equality; intervals add one-sided endpoints. Closure families certify whole intervals. Discontinuity taxonomy: removable (limit exists, value missing/wrong - open or detached dot, repair f(a) = L), jump (finite unequal sides - vertical gap, non-removable), infinite (side blow-up - vertical asymptote, odd multiplicity splits, even unifies), oscillatory (no side limit - sin(1/x) infinite folding). Graphs: hole = open dot; mismatch = detached dot; jump = gap with dots by f(a); wall = hugging line with arrows. Workflow: domain, closure, triage, full report (continuity set + types + repairs). Discontinuity sets can be infinite (floor at integers) or total (Dirichlet function)."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Continuity and Its Graphs",
+          "2. Fundamental Concepts",
+          "3. Scientific Definitions",
+          "4. Detailed Explanation",
+          "\"Continuous at a iff f(a) = lim_{x->a} f(x) with both existing; the species are removable, jump, infinite, oscillatory.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "continuity: f(a) = lim_{x→a} f(x), both existing",
+          "species: removable / jump / infinite / oscillatory",
+          "rational triage: shared zeros → holes; survivors → walls"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***The folding graph*** - sin(1/x) near 0 crosses zero infinitely often between any point and the origin: no side limit, no repair, a genuinely wild species."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ answer with no steps → ✅ show each step and box the result.",
+          "❌ skip the key fact → ✅ indeterminate forms 0/0, ∞/∞, 0·∞ → l'hôpital: lim f/g = lim f'/g' (when applicable)..",
+          "A removable discontinuity can be \"fixed\" by redefining the function at one point. Jump and infinite discontinuities cannot be removed this way.",
+          "The function $f(x) = \\sin(1/x)$ for $x \\neq 0$ and $f(0) = 0$ has an essential discontinuity at $x = 0$ — no matter how you define $f(0)$, the limit does not exist."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Domain, closure, triage, report. Graph features map to test parts: open dot = hole, gap = jump, asymptote = wall, folding = oscillator.",
+          "When sketching, place the dots deliberately - open at holes, closed at the side owning f(a) - dot placement is graded."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks)",
+          "**NEB 2024 (verified PYQ): What does it mean for a function to be continuous at x = a? Check whether f(x) = x² is continuous at x = 1. (3m)** — **Definition (three-part test):** f is continuous at x = a iff **(1)** f(a) is defined, **(2)** lim_{x→a} f(x) exists, and **(3)** the two are **equal**: f(a) = lim_{x→a} f(x) — the function's value must agree with the neighbourhood's consensus. **Check for f(x) = x² at a = 1:** (1) f(1) = 1² = **1**, exists ✓. (2) lim_{x→1} x² = **1** — polynomials are continuous on ℝ (closure theorem), so direct substitution is licensed ✓. (3) f(1) = 1 = limit ✓. **Verdict: f is continuous at x = 1** — all three parts hold. (Stronger: x² is continuous on all of ℝ by the closure theorem; the point check is the definition made concrete.)",
+          "**NEB-style (3m): Find and classify the discontinuities of f(x) = (x + 1)/(x² − 1), describing the graph at each.** — **Factor:** denominator (x − 1)(x + 1); numerator x + 1 shares the zero at −1. **Cancel:** f(x) = 1/(x − 1) for x ≠ ±1. **At x = −1 (shared zero):** lim_{x→−1} f(x) = 1/(−2) = **−1/2**, finite, but f(−1) undefined ⟹ **removable discontinuity** — the graph shows an **open dot** at (−1, −1/2); repair f(−1) = −1/2. **At x = 1 (surviving zero):** numerator 2 ≠ 0, denominator → 0 ⟹ **infinite discontinuity** — a **vertical asymptote x = 1**; the odd power of (x − 1) splits the sides: −∞ from the left, +∞ from the right; non-removable. **Continuity set: ℝ \\ {−1, 1}** — one hole, one wall, both visible in the graph of 1/(x−1) with the dot at −1."
+        ]
+      }
+    ]
+  }
 }

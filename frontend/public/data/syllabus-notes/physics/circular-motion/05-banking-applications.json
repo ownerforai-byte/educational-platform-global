@@ -244,147 +244,76 @@
     ]
   },
   "mindmap": {
-    "centralConcept": "Banking of Roads",
+    "centralConcept": "Applications of Banking",
+    "classification": "NEB high priority",
     "branches": [
       {
-        "topic": "Why Banking?",
-        "subtopics": [
-          {
-            "name": "Problem on Flat Road",
-            "points": [
-              "All centripetal force from friction",
-              "F_c = μmg limits max speed",
-              "High friction → tire wear",
-              "Risk of skidding on wet roads"
-            ]
-          },
-          {
-            "name": "Solution — Banking",
-            "points": [
-              "Tilt road at angle θ",
-              "Normal force has horizontal component",
-              "Reduces friction dependence",
-              "Increases safe speed limit"
-            ]
-          }
+        "topic": "Core definition",
+        "details": [
+          "Banking of roads tilts the road surface so the normal force provides part or all of the centripetal force. The ideal angle (no friction needed) is tan θ = v²/(rg), independent of mass. With friction, the maximum speed is v_max = √[rg(tan θ + μ)/(1 − μ tan θ)]. Railway tracks use superelevation h = w tan θ. Banking prevents skidding and reduces tire wear.",
+          "Ideal banking angle tan θ = v²/(rg) — derived from N sin θ = mv²/r and N cos θ = mg.",
+          "At design speed, friction is zero — the normal force alone provides centripetal force.",
+          "Maximum speed with friction: v_max = √[rg(tan θ + μ)/(1 − μ tan θ)].",
+          "The ideal banking angle tan θ = v²/(rg) is independent of vehicle mass.",
+          "At design speed, no friction is needed — the horizontal component of normal force provides all centripetal force."
         ]
       },
       {
-        "topic": "Ideal Banking (No Friction)",
-        "subtopics": [
-          {
-            "name": "Force Resolution",
-            "points": [
-              "N cos θ = mg (vertical balance)",
-              "N sin θ = mv²/r (centripetal)",
-              "Divide: tan θ = v²/(rg)"
-            ]
-          },
-          {
-            "name": "Design Speed",
-            "points": [
-              "v = √(rg tan θ)",
-              "Independent of vehicle mass",
-              "Only depends on r and θ",
-              "The 'sweet spot' speed"
-            ]
-          },
-          {
-            "name": "Key Insight",
-            "points": [
-              "At design speed: f = 0",
-              "Normal force alone provides F_c",
-              "No tire wear from lateral friction",
-              "Most efficient turning"
-            ]
-          }
+        "topic": "Principles & structure",
+        "details": [
+          "Circular motion",
+          "Diagrams",
+          "Diagram: Circular motion (Wikimedia Commons)",
+          "Diagram: Banking applications - figure 3",
+          "The ideal banking angle is given by tan θ = v²/(rg), independent of the vehicle's mass.",
+          "On a banked road with friction, the maximum safe speed is v_max = √[rg(tan θ + μ)/(1 − μ tan θ)]."
         ]
       },
       {
-        "topic": "With Friction",
-        "subtopics": [
-          {
-            "name": "Going Too Fast (v > v_design)",
-            "points": [
-              "Friction acts DOWN the slope",
-              "Prevents outward skidding",
-              "v_max = √[rg(tan θ + μ)/(1 − μ tan θ)]",
-              "Denominator: 1 − μ tan θ must be > 0"
-            ]
-          },
-          {
-            "name": "Going Too Slow (v < v_design)",
-            "points": [
-              "Friction acts UP the slope",
-              "Prevents inward sliding",
-              "v_min = √[rg(tan θ − μ)/(1 + μ tan θ)]",
-              "Only matters if tan θ > μ"
-            ]
-          },
-          {
-            "name": "General Formulae",
-            "points": [
-              "N sin θ + f cos θ = mv²/r",
-              "N cos θ − f sin θ = mg",
-              "f ≤ μN",
-              "Combine to get v_max and v_min"
-            ]
-          }
+        "topic": "Formulas & rules",
+        "details": [
+          "Ideal banking angle (no friction): tan θ = v²/(rg)",
+          "Maximum speed with friction: v_max = √[rg(tan θ + μ)/(1 − μ tan θ)]",
+          "Minimum speed with friction: v_min = √[rg(tan θ − μ)/(1 + μ tan θ)]",
+          "Railway superelevation: h = w tan θ, where w = track gauge",
+          "Normal force on banked road: N = mg/cos θ",
+          "**Ideal Banking (No Friction):** At the design speed $v_0 = \\sqrt{gR \\tan\\theta}$, the normal reaction alone provides the centripetal force. No friction is required, so the car can negotiate the curve even on a perfectly frictionless surface."
         ]
       },
       {
-        "topic": "Railway Banking",
-        "subtopics": [
-          {
-            "name": "Superelevation",
-            "points": [
-              "h = w tan θ",
-              "w = track gauge (1.5 m standard)",
-              "h = height difference between rails",
-              "Prevents rail wear and derailment"
-            ]
-          },
-          {
-            "name": "Design",
-            "points": [
-              "Outer rail raised above inner rail",
-              "Same physics as road banking",
-              "Calculations identical",
-              "Critical for high-speed trains"
-            ]
-          }
+        "topic": "Worked examples",
+        "details": [
+          "Design speed: A curve of radius 200 m is to be banked for a design speed of 72 km/h (20 m/s). Required angle: tan θ = 400/(200 × 9.8) = 0.204 → θ = 11.5°.",
+          "With friction: A 50 m radius curve is banked at 20°. With μ = 0.4, max speed: v_max = √[50 × 9.8 × (0.364 + 0.4)/(1 − 0.4 × 0.364)] = √[490 × 0.764 / 0.854] = √438 = 20.9 m/s.",
+          "Railway: Track gauge w = 1.5 m, banking angle θ = 3°. Superelevation h = w tan θ = 1.5 × 0.0524 = 0.0786 m ≈ 7.9 cm.",
+          "Flat vs banked: A car rounds a 50 m radius curve at 15 m/s. Flat road needs μ ≥ v²/(rg) = 225/490 = 0.46. Banked at 20° needs μ ≥ (v²/(rg) − tan 20°)/(1 + v²/(rg)tan 20°) = (0.46 − 0.364)/1.046 = 0.092 — much less friction needed."
         ]
       },
       {
-        "topic": "NEB Exam Focus",
-        "subtopics": [
-          {
-            "name": "Derivations",
-            "points": [
-              "Derive tan θ = v²/(rg) from force resolution",
-              "Derive v_max with friction formula",
-              "Show mass independence",
-              "Derive superelevation h = w tan θ"
-            ]
-          },
-          {
-            "name": "Numerical Problems",
-            "points": [
-              "Find θ for given v and r",
-              "Find v_max with friction",
-              "Find h for railway curves",
-              "Compare flat vs. banked road"
-            ]
-          },
-          {
-            "name": "Conceptual Questions",
-            "points": [
-              "Why bank roads?",
-              "Why is banking independent of mass?",
-              "What happens if v ≠ design speed?",
-              "Advantages of banking over flat roads"
-            ]
-          }
+        "topic": "Common confusions",
+        "details": [
+          "❌ 'Banking eliminates friction entirely.' ✅ Banking REDUCES friction requirement. At the design speed (tan θ = v²/(rg)), friction is zero. At other speeds, friction is still needed.",
+          "❌ 'A steeper bank angle is always better.' ✅ Too steep a bank angle causes problems at low speeds — the vehicle may slide inward. The ideal angle depends on the design speed.",
+          "❌ 'The normal force equals mg on a banked road.' ✅ The normal force is N = mg/cos θ, which is GREATER than mg because the road is tilted.",
+          "❌ 'Banking angle depends on the mass of the vehicle.' ✅ The ideal banking angle tan θ = v²/(rg) is independent of mass — it depends only on speed and radius."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Design speed shortcut: v = √(rg tan θ) — square root of rg times tangent of angle.",
+          "Friction-free shortcut: if the problem says 'no friction needed', use tan θ = v²/(rg).",
+          "Railway shortcut: h = w tan θ — multiply gauge by tangent of banking angle.",
+          "Deriving tan θ = v²/(rg) is the most common NEB question — know the force resolution steps.",
+          "Maximum speed with friction problems are standard numerical questions."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "A curved road of radius 100 m is banked at 15°. Find the design speed (speed at which no friction is needed).",
+          "A road of radius 80 m is banked at 20°. If the coefficient of friction is 0.3, find the maximum safe speed."
         ]
       }
     ]
@@ -435,5 +364,388 @@
   "numericals": [
     "Problem: A bucket of water is whirled in a vertical circle of radius 1 m. Find the minimum speed at the top to keep water in (g = 10).",
     "Problem: A road bends at 20° for 20 m/s. Find the banking angle's requirement or verify (g = 10)."
+  ],
+  "diagrams": [
+    {
+      "title": "Applications of Banking — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Applications of Banking Circular Motion diagram",
+      "schematic": true,
+      "nodes": [
+        "Motion in a vertical circle",
+        "Applications of Banking",
+        "Circular motion",
+        "Diagrams",
+        "Diagram: Circular motion (Wikimedia Commons)",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Applications of Banking — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Applications of Banking labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "The ideal banking angle tan θ = v²/(rg) is independent of vehicle mass.",
+        "At design speed, no friction is needed — the horizontal component of normal force provides all centripetal force.",
+        "Banking with friction increases the maximum safe speed beyond the design speed.",
+        "Ideal banking angle (no friction): tan θ = v²/(rg)",
+        "Maximum speed with friction: v_max = √[rg(tan θ + μ)/(1 − μ tan θ)]"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "circular-motion",
+    "syllabusIndex": 37,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Centripetal acceleration and centripetal force",
+      "Conical pendulum",
+      "Motion in a vertical circle"
+    ],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Application & impact",
+    "bloomLevel": "Evaluate",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Circular Motion",
+    "nebPriorityScore": 75,
+    "nebPriorityTier": "high",
+    "nebPriorityRank": 37,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Circular Motion), \"Applications of Banking\" is a application & impact topic. It builds on: Conical pendulum; Motion in a vertical circle. It completes the unit's conceptual chain. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Ideal banking angle tan θ = v²/(rg) — derived from N sin θ = mv²/r and N cos θ = mg.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Conical pendulum and Motion in a vertical circle before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Ideal banking angle tan θ = v²/(rg) — derived from N sin θ = mv²/r and N cos θ = mg."
+      },
+      {
+        "stage": "Key principles",
+        "content": "The ideal banking angle tan θ = v²/(rg) is independent of vehicle mass. · At design speed, no friction is needed — the horizontal component of normal force provides all centripetal force. · Banking with friction increases the maximum safe speed beyond the design speed. · Railway superelevation h = w tan θ applies the same physics to train tracks."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Ideal banking angle (no friction): tan θ = v²/(rg) · Maximum speed with friction: v_max = √[rg(tan θ + μ)/(1 − μ tan θ)] · Minimum speed with friction: v_min = √[rg(tan θ − μ)/(1 + μ tan θ)] · Railway superelevation: h = w tan θ, where w = track gauge"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Circular motion → Diagrams → Diagram: Circular motion (Wikimedia Commons) → Diagram: Banking applications - figure 3"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Ideal Banking (No Friction): At the design speed $v_0 = \\sqrt{gR \\tan\\theta}$, the normal reaction alone provides the centripetal force. No friction is required, so the car can negotiate the curve even on a perfectly frictionless surface. · Friction Range (Real Roads): For speeds $v \neq v_0$, static friction acts up or down the incline to prevent sliding. The safe speed range without skidding is bounded by $v_{max} = \\sqrt{gR \\frac{\\tan\\theta + \\mu_s}{1 - \\mu_s \\tan\\theta}}$ and $v_{min} = \\sqrt{gR \\frac{\\tan\\theta - \\mu_s}{1 + \\mu_s \\tan\\theta}}$ (valid only if denominator > 0). · No-Friction Limit Check: If $\\mu_s = 0$, the formulas reduce exactly to $v = \\sqrt{gR \\tan\\theta}$. If $\\tan\\theta > 1/\\mu_s$, the denominator for $v_{max}$ becomes negative, implying no upper speed limit (the car cannot slide up regardless of speed)."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Design speed: A curve of radius 200 m is to be banked for a design speed of 72 km/h (20 m/s). Required angle: tan θ = 400/(200 × 9.8) = 0.204 → θ = 11.5°. · With friction: A 50 m radius curve is banked at 20°. With μ = 0.4, max speed: v_max = √[50 × 9.8 × (0.364 + 0.4)/(1 − 0.4 × 0.364)] = √[490 × 0.764 / 0.854] = √438 = 20.9 m/s. · Railway: Track gauge w = 1.5 m, banking angle θ = 3°. Superelevation h = w tan θ = 1.5 × 0.0524 = 0.0786 m ≈ 7.9 cm."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Deriving tan θ = v²/(rg) is the most common NEB question — know the force resolution steps. · Maximum speed with friction problems are standard numerical questions. · Railway superelevation: know h = w tan θ and that w ≈ 1.5 m for standard gauge."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Motion in a vertical circle",
+      "Read the core definition: Ideal banking angle tan θ = v²/(rg) — derived from N sin θ = mv²/r and N cos θ = mg.",
+      "Study Circular motion",
+      "Study Diagrams",
+      "Study Diagram: Circular motion (Wikimedia Commons)",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "I…",
+        "At…"
+      ],
+      "mechanism": [
+        "Circular motion",
+        "Diagrams",
+        "Diagram: Circular motion (Wikimedia Commons)",
+        "Diagram: Banking applications - figure 3"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "M…",
+        "Mi…",
+        "Rai…",
+        "Norm…",
+        "**Ide…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "*…",
+        "**…"
+      ],
+      "applications": [
+        "…",
+        "W…",
+        "Ra…",
+        "Fla…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…",
+        "❌ '…"
+      ],
+      "workedPractice": [
+        "…",
+        "A…",
+        "A…",
+        "A c…"
+      ],
+      "examFocus": [
+        "…",
+        "M…",
+        "Ra…",
+        "Con…"
+      ]
+    },
+    "summary": "Banking of roads tilts the road surface so the normal force provides part or all of the centripetal force. The ideal angle (no friction needed) is tan θ = v²/(rg), independent of mass. With friction, the maximum speed is v_max = √[rg(tan θ + μ)/(1 − μ tan θ)]. Railway tracks use superelevation h = w tan θ. Banking prevents skidding and reduces tire wear."
+  },
+  "comprehension": {
+    "bloomLevel": "Evaluate",
+    "conceptualQuestions": [
+      "A curved road of radius 100 m is banked at 15°. Find the design speed (speed at which no friction is needed).",
+      "A road of radius 80 m is banked at 20°. If the coefficient of friction is 0.3, find the maximum safe speed.",
+      "A railway track of gauge 1.5 m is to be banked for a train moving at 54 km/h on a curve of radius 500 m. Find the superelevation (height difference between outer and inner rails).",
+      "A car of mass 1000 kg rounds a banked curve of radius 50 m at 20 m/s. If the banking angle is 25°, find the friction force acting on the car.",
+      "Show that the ideal banking angle is independent of the mass of the vehicle."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Applications of Banking\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Applications of Banking — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "The ideal banking angle tan θ = v²/(rg) is independent of vehicle mass.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "At design speed, no friction is needed — the horizontal component of normal force provides all centripetal force.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "Banking with friction increases the maximum safe speed beyond the design speed.",
+          "concept"
+        ],
+        [
+          "Key point 4",
+          "Railway superelevation h = w tan θ applies the same physics to train tracks.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Ideal banking angle (no friction): tan θ = v²/(rg)",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Maximum speed with friction: v_max = √[rg(tan θ + μ)/(1 − μ tan θ)]",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ 'Banking eliminates friction entirely.' ✅ Banking REDUCES friction requirement. At the design speed (tan θ = v²/(rg)), friction is zero. At other speeds, friction is still needed."
+        ],
+        [
+          "❌ 'A steeper bank angle is always better.' ✅ Too steep a bank angle causes problems at low speeds",
+          "the vehicle may slide inward. The ideal angle depends on the design speed."
+        ],
+        [
+          "Common error",
+          "❌ 'The normal force equals mg on a banked road.' ✅ The normal force is N = mg/cos θ, which is GREATER than mg because the road is tilted."
+        ],
+        [
+          "❌ 'Banking angle depends on the mass of the vehicle.' ✅ The ideal banking angle tan θ = v²/(rg) is independent of mass",
+          "it depends only on speed and radius."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Ideal banking angle (no friction): tan θ = v²/(rg)",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Maximum speed with friction: v_max = √[rg(tan θ + μ)/(1 − μ tan θ)]",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Minimum speed with friction: v_min = √[rg(tan θ − μ)/(1 + μ tan θ)]",
+          "State symbols and conditions"
+        ],
+        [
+          "Condition / bound",
+          "Ideal Banking (No Friction): At the design speed $v_0 = \\sqrt{gR \\tan\\theta}$, the normal reaction alone provides the centripetal force. No friction is required, so the car can negotiate the curve even on a perfectly fri…",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Friction Range (Real Roads): For speeds $v \neq v_0$, static friction acts up or down the incline to prevent sliding. The safe speed range without skidding is bounded by $v_{max} = \\sqrt{gR \\frac{\\tan\\theta + \\mu_s}{1 - \\…",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "No-Friction Limit Check: If $\\mu_s = 0$, the formulas reduce exactly to $v = \\sqrt{gR \\tan\\theta}$. If $\\tan\\theta > 1/\\mu_s$, the denominator for $v_{max}$ becomes negative, implying no upper speed limit (the car cannot…",
+          "Check before applying"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The ideal banking angle for a curve of radius r at speed v is given by:",
+          "B"
+        ],
+        [
+          "Q2",
+          "On a banked road at the design speed, the friction required is:",
+          "B"
+        ],
+        [
+          "Q3",
+          "A road is banked at 30° for a curve of radius 100 m. The design speed is approximately: (g = 10 m/s²)",
+          "B"
+        ],
+        [
+          "Q4",
+          "The railway superelevation h is related to gauge w and banking angle θ by:",
+          "C"
+        ],
+        [
+          "Q5",
+          "If a car travels faster than the design speed on a banked road, friction acts:",
+          "B"
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Force–acceleration relation",
+      "type": "line-graph",
+      "xAxis": "Net force (N)",
+      "yAxis": "Acceleration (m/s²)",
+      "relation": "F = ma (linear through origin, slope = 1/m)",
+      "shapeDescription": "Straight line through origin; steeper for smaller mass",
+      "examUse": "Interpret slope and predict change when mass doubles",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Applications of Banking — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Applications of Banking Circular Motion diagram",
+      "schematic": true,
+      "nodes": [
+        "Motion in a vertical circle",
+        "Applications of Banking",
+        "Circular motion",
+        "Diagrams",
+        "Diagram: Circular motion (Wikimedia Commons)",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Applications of Banking — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Applications of Banking labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "The ideal banking angle tan θ = v²/(rg) is independent of vehicle mass.",
+        "At design speed, no friction is needed — the horizontal component of normal force provides all centripetal force.",
+        "Banking with friction increases the maximum safe speed beyond the design speed.",
+        "Ideal banking angle (no friction): tan θ = v²/(rg)",
+        "Maximum speed with friction: v_max = √[rg(tan θ + μ)/(1 − μ tan θ)]"
+      ],
+      "source": "hd-enrichment"
+    }
   ]
 }

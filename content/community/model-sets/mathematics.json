@@ -214,5 +214,49 @@
     "provider": "sybil",
     "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
     "createdAt": "2026-12-26T05:46:01Z"
+  },
+  {
+    "question": "A bag contains 5 white and 4 black balls. Two balls are drawn one after another without replacement. (a) Find the probability that both balls are white. (b) Find the probability that the second ball is white given that the first ball is black. (c) Find the probability that the balls are of different colours.",
+    "answer": "(a) Total balls = 9. P(both white) = (5/9)×(4/8) = 20/72 = 5/18.\n(b) After a black ball is drawn, 5 white and 3 black remain, total 8. P(second white | first black) = 5/8.\n(c) P(different colours) = P(W then B) + P(B then W) = (5/9)(4/8) + (4/9)(5/8) = 20/72 + 20/72 = 40/72 = 5/9.",
+    "explanation": "First, count the total number of balls: 5 + 4 = 9. For (a), drawing without replacement means the second draw has 8 balls left; multiply 5/9 by 4/8 to get 5/18. Second, for (b), condition on the first ball being black: remove one black ball, leaving 5 white and 3 black, so the conditional probability is 5/8. Third, for (c), the two mutually exclusive orders (white then black, black then white) each have probability 20/72, and adding them gives 40/72 = 5/9.",
+    "kind": "neb",
+    "subject": "mathematics",
+    "classLevel": "class-12",
+    "provider": "sybil",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "createdAt": "2026-12-26T08:30:56Z"
+  },
+  {
+    "question": "(6 marks) Using definite integration, find the area of the region bounded by the parabola y = x² and the straight line y = x + 2. Draw a rough sketch of the region and shade the required area.",
+    "answer": "Step 1 – Points of intersection:\nSet x² = x + 2 ⇒ x² − x − 2 = 0 ⇒ (x − 2)(x + 1) = 0 ⇒ x = −1 and x = 2.\nThe curves intersect at A(−1, 1) and B(2, 4).\n\nStep 2 – Sketch:\nThe line y = x + 2 passes through (−2, 0) and (0, 2); the parabola y = x² has its vertex at the origin. Between x = −1 and x = 2 the line lies above the parabola (check at x = 0: line gives 2, parabola gives 0). The required region is bounded above by y = x + 2, below by y = x², from x = −1 to x = 2.\n\nStep 3 – Set up and evaluate the integral:\nArea A = ∫₋₁² [(x + 2) − x²] dx\n= [x²/2 + 2x − x³/3]₋₁²\n= (2²/2 + 2(2) − 2³/3) − ((−1)²/2 + 2(−1) − (−1)³/3)\n= (2 + 4 − 8/3) − (1/2 − 2 + 1/3)\n= 10/3 − (−7/6)\n= 10/3 + 7/6 = 20/6 + 7/6 = 27/6.\n\n∴ A = 9/2 = 4.5 square units.\n\nFinal result: The area of the region bounded by y = x² and y = x + 2 is 9/2 square units (4.5 sq. units).",
+    "explanation": "First, the limits of integration must come from the points where the two curves meet, so we solve x² = x + 2; factorising gives (x − 2)(x + 1) = 0, hence x = −1 and x = 2, with intersection points (−1, 1) and (2, 4). Second, the sketch shows that on −1 ≤ x ≤ 2 the line y = x + 2 is the upper curve and the parabola y = x² is the lower curve (verified by testing x = 0, where the line gives 2 and the parabola gives 0), so the height of a vertical strip is (x + 2) − x², which stays positive on the whole interval — this guarantees the integral measures area and not signed area. Third, integrating term by term, ∫[(x + 2) − x²] dx = x²/2 + 2x − x³/3; substituting the upper and lower limits gives 10/3 − (−7/6) = 27/6 = 9/2 square units, a sensible answer since the shaded region lies inside a rectangle of roughly 3 by 4 (area 12).",
+    "kind": "neb",
+    "subject": "mathematics",
+    "classLevel": "class-12",
+    "provider": "sybil",
+    "model": "zai-org/GLM-5.3-Flash",
+    "createdAt": "2026-12-26T08:33:29Z"
+  },
+  {
+    "question": "Find the shortest distance between the two skew lines given by L₁: (x-1)/2 = (y+2)/3 = (z-3)/1 and L₂: (x+1)/-1 = (y-1)/2 = (z+4)/4.",
+    "answer": "Direction vectors: d₁ = (2,3,1), d₂ = (-1,2,4). Points on the lines: P₁(1,-2,3) on L₁ and P₂(-1,1,-4) on L₂. Vector joining the points: a = P₂ - P₁ = (-2, 3, -7). Cross product d₁ × d₂ = (10, -9, 7). Its magnitude |d₁ × d₂| = √(10² + (-9)² + 7²) = √230. Scalar triple product a·(d₁ × d₂) = (-2)(10) + 3(-9) + (-7)(7) = -20 -27 -49 = -96, so |a·(d₁ × d₂)| = 96. Shortest distance = |a·(d₁ × d₂)| / |d₁ × d₂| = 96/√230 = (48√230)/115 ≈ 6.33 (units of length).",
+    "explanation": "First, we identified the direction vectors of L₁ and L₂ from their symmetric equations. Second, we selected any point on each line and formed the vector a connecting them. Third, we computed the cross product of the direction vectors to get a vector perpendicular to both lines, then used the scalar triple product a·(d₁ × d₂) to find the volume of the parallelepiped, and finally divided its absolute value by the magnitude of the cross product to obtain the perpendicular distance.",
+    "kind": "neb",
+    "subject": "mathematics",
+    "classLevel": "class-12",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T08:35:43Z"
+  },
+  {
+    "question": "Solve the homogeneous differential equation \\((x^2+y^2)\\frac{dy}{dx}=2xy\\), given that \\(y=1\\) when \\(x=2\\). (6 marks)",
+    "answer": "Put \\(y=vx\\), so \\(\\frac{dy}{dx}=v+x\\frac{dv}{dx}\\). Substituting in \\((x^2+y^2)\\frac{dy}{dx}=2xy\\) gives \\(v+x\\frac{dv}{dx}=\\frac{2v}{1+v^2}\\). Hence \\(x\\frac{dv}{dx}=\\frac{v(1-v^2)}{1+v^2}\\). Separating variables, \\(\\frac{1+v^2}{v(1-v^2)}\\,dv=\\frac{dx}{x}\\). By partial fractions, \\(\\frac{1+v^2}{v(1-v^2)}=\\frac{1}{v}+\\frac{1}{1-v}-\\frac{1}{1+v}\\). Integrating, \\(\\ln|v|-\\ln|1-v|-\\ln|1+v|=\\ln|x|+\\ln C\\), so \\(\\frac{v}{1-v^2}=Cx\\). Since \\(v=\\frac{y}{x}\\), \\(\\frac{xy}{x^2-y^2}=Cx\\), hence \\(\\frac{y}{x^2-y^2}=C\\), i.e. \\(y=C(x^2-y^2)\\). Using \\(y=1\\) when \\(x=2\\): \\(1=C(4-1)=3C\\), so \\(C=\\frac13\\). Therefore \\(y=\\frac13(x^2-y^2)\\), i.e. \\(3y=x^2-y^2\\), or \\(x^2=y^2+3y\\). Final answer: \\(x^2=y^2+3y\\) (equivalently \\(3y=x^2-y^2\\)).",
+    "explanation": "First, the differential equation is homogeneous because both numerator and denominator are of degree 2; the substitution \\(y=vx\\) converts it into a separable equation. Second, after simplifying, the variables separate as \\(\\frac{1+v^2}{v(1-v^2)}\\,dv=\\frac{dx}{x}\\), and partial fractions give \\(\\frac1v+\\frac1{1-v}-\\frac1{1+v}\\). Third, integrating yields \\(\\ln\\left|\\frac{v}{1-v^2}\\right|=\\ln|x|+\\ln C\\), so \\(\\frac{v}{1-v^2}=Cx\\); replacing \\(v=y/x\\) gives \\(y=C(x^2-y^2)\\). Finally, the condition \\(y=1\\) at \\(x=2\\) gives \\(C=1/3\\), so the required particular solution is \\(3y=x^2-y^2\\), which satisfies both the differential equation and the given initial condition.",
+    "kind": "neb",
+    "subject": "mathematics",
+    "classLevel": "class-12",
+    "provider": "sybil",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "createdAt": "2026-12-26T08:38:51Z"
   }
 ]

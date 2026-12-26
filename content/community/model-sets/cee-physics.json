@@ -277,5 +277,60 @@
     "provider": "sybil",
     "model": "zai-org/GLM-5.3-Flash",
     "createdAt": "2026-12-26T05:53:43Z"
+  },
+  {
+    "question": "The acceleration due to gravity at the surface of the Earth is g = 9.8 m/s² and the radius of the Earth is R = 6.4 × 10⁶ m. Neglecting air resistance, the minimum speed with which a body must be projected vertically upward from the Earth's surface so that it just escapes the Earth's gravitational field (the escape velocity) is approximately:\n\nA) 7.9 km/s\nB) 11.2 km/s\nC) 15.6 km/s\nD) 22.4 km/s",
+    "answer": "B) 11.2 km/s",
+    "explanation": "First, apply conservation of energy: for the body to just escape, its initial kinetic energy must equal the work required to move it from the surface to infinity, so ½mv² = GMm/R, where M is the mass of the Earth. Second, eliminate M using the surface gravity relation g = GM/R², which gives GM/R = gR; hence v = √(2GM/R) = √(2gR), the standard escape-velocity expression. Third, substitute the values: v = √(2 × 9.8 × 6.4 × 10⁶) = √(1.2544 × 10⁸) ≈ 1.12 × 10⁴ m/s ≈ 11.2 km/s, which matches option B. The distractors are instructive: 7.9 km/s is the speed of a low circular orbit (√(gR)), and 22.4 km/s is exactly twice the escape velocity, not the minimum speed required.",
+    "kind": "cee",
+    "subject": "physics",
+    "classLevel": "class-11",
+    "provider": "sybil",
+    "model": "zai-org/GLM-5.3-Flash",
+    "createdAt": "2026-12-26T08:40:31Z"
+  },
+  {
+    "question": "The magnetic field at the centre of a circular coil of radius R carrying a current I and having N turns is:",
+    "answer": "B) μ0 N I / (2R)",
+    "explanation": "first, recall that for a single circular loop the magnetic field at its centre is B = μ0 I / (2R). second, a coil with N turns produces a field N times larger, so B = N * (μ0 I / (2R)) = μ0 N I / (2R). third, comparing this result with the given choices shows that option B exactly matches the derived expression, making it the correct answer.",
+    "kind": "cee",
+    "subject": "physics",
+    "classLevel": "class-12",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T08:41:21Z"
+  },
+  {
+    "question": "An ambulance siren emits a sound of frequency 400 Hz and moves directly towards a stationary listener with a speed of 30 m/s. If the speed of sound in air is 330 m/s, the apparent frequency heard by the listener is:\nA) 366.7 Hz\nB) 400 Hz\nC) 440 Hz\nD) 370 Hz",
+    "answer": "C) 440 Hz",
+    "explanation": "First, identify the case: the source of sound moves towards a stationary observer, so the Doppler effect formula for apparent frequency is f' = f·v/(v − vs), where f = 400 Hz, v = 330 m/s (speed of sound) and vs = 30 m/s (source speed). Second, substitute the values: f' = 400 × 330/(330 − 30) = 400 × 330/300. Third, calculate: 330/300 = 1.1, so f' = 400 × 1.1 = 440 Hz. The frequency increases because the approaching source compresses the wavefronts, ruling out options A and D (which arise from wrongly treating the source as receding or inverting the formula) and confirming option C.",
+    "kind": "cee",
+    "subject": "physics",
+    "classLevel": "class-11",
+    "provider": "sybil",
+    "model": "zai-org/GLM-5.3-Flash",
+    "createdAt": "2026-12-26T08:42:14Z"
+  },
+  {
+    "question": "A long straight conductor carrying a steady current I produces a magnetic field at a perpendicular distance r from the conductor. Which expression correctly gives the magnitude of this magnetic field?",
+    "answer": "A) μ₀ I / (2π r)",
+    "explanation": "first, the magnetic field around a long straight wire is obtained using Ampere’s circuital law; second, for a circular Amperian loop of radius r the line integral ∮B·dl equals B(2πr) and must equal μ₀ I_enc; third, solving for B gives B = μ₀ I / (2π r), which matches option A, while the other options present incorrect dependences on r or constants.",
+    "kind": "cee",
+    "subject": "physics",
+    "classLevel": "class-12",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T08:43:30Z"
+  },
+  {
+    "question": "An ideal gas contained in a cylinder absorbs 500 J of heat from its surroundings. During the expansion, the gas does 200 J of work on the piston. What is the change in the internal energy of the gas?\nA) 700 J\nB) 300 J\nC) −300 J\nD) 200 J",
+    "answer": "B) 300 J",
+    "explanation": "First, apply the first law of thermodynamics, ΔU = Q − W, where Q is the heat absorbed by the system and W is the work done by the gas on its surroundings. Second, substitute the values with correct signs: Q = +500 J (heat absorbed) and W = +200 J (work done by the expanding gas), giving ΔU = 500 − 200 = 300 J. Third, interpret physically: of the 500 J of heat supplied, 200 J leaves the gas as work on the piston, so the remaining 300 J is stored as internal energy, corresponding to a rise in the gas's temperature. Option A (700 J) wrongly adds both quantities, option C uses a sign error, and option D ignores the heat absorbed.",
+    "kind": "cee",
+    "subject": "physics",
+    "classLevel": "class-11",
+    "provider": "sybil",
+    "model": "zai-org/GLM-5.3-Flash",
+    "createdAt": "2026-12-26T08:44:19Z"
   }
 ]

@@ -622,6 +622,449 @@
       "caption": "Collisions in 2D (conservation)",
       "imageUrl": null,
       "searchQuery": "2D collision conservation momentum vector diagram"
+    },
+    {
+      "title": "Elastic and Inelastic Collisions — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Elastic and Inelastic Collisions  diagram",
+      "schematic": true,
+      "nodes": [
+        "Elastic and Inelastic Collisions",
+        "Work, energy and power",
+        "Diagram: Collisions - figure 2",
+        "Diagram: Collisions - figure 3",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Elastic and Inelastic Collisions — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Elastic and Inelastic Collisions labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Work is a scalar — the dot product of force and displacement (W = Fd cos θ).",
+        "Work is positive when the force helps motion, negative when it opposes motion, zero when perpendicular.",
+        "The work-energy theorem (W_net = ΔK) connects forces to motion — one of the most powerful results in mechanics.",
+        "Work by constant force: W = Fd cos θ (positive when θ < 90°, negative when θ > 90°, zero when θ = 90°)",
+        "Work by variable force: W = ∫ F(x) dx (area under F-x graph)"
+      ],
+      "source": "hd-enrichment"
     }
-  ]
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "work-energy-power",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (), \"Elastic and Inelastic Collisions\" is a quantitative concept topic. It is an entry concept of this unit. It completes the unit's conceptual chain.",
+    "coreConcept": "Work is the dot product of force and displacement: W = Fd cos θ — a scalar quantity measured in joules.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: ."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Work is the dot product of force and displacement: W = Fd cos θ — a scalar quantity measured in joules."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Work is a scalar — the dot product of force and displacement (W = Fd cos θ). · Work is positive when the force helps motion, negative when it opposes motion, zero when perpendicular. · The work-energy theorem (W_net = ΔK) connects forces to motion — one of the most powerful results in mechanics. · Gravity is conservative — work depends only on vertical displacement, not on the path."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Work by constant force: W = Fd cos θ (positive when θ < 90°, negative when θ > 90°, zero when θ = 90°) · Work by variable force: W = ∫ F(x) dx (area under F-x graph) · Work-energy theorem: W_net = ΔK = ½mv² − ½mu² · Work by gravity: W_g = mgΔh = mg(h_i − h_f) (path-independent)"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Work, energy and power → Diagram: Collisions - figure 2 → Diagram: Collisions - figure 3 → Diagram: Collisions - figure 4"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Constant force: A 20 N force pushes a block 5 m at 30° to the horizontal. W = 20 × 5 × cos 30° = 86.6 J. · Variable force (spring): A spring (k = 100 N/m) is stretched from 0 to 0.2 m. W = ½ × 100 × 0.2² = 2 J. · Work-energy theorem: A 2 kg block accelerates from 3 m/s to 7 m/s. W_net = ½ × 2 × (49 − 9) = 40 J."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Constant-force work (W = Fd cos θ) is the most common problem type. · Work-energy theorem problems: find the net work and equate to ΔK. · Spring work problems: W = ½kx² — know the formula and when to use it."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite:",
+      "Read the core definition: Work is the dot product of force and displacement: W = Fd cos θ — a scalar quantity measured in joules.",
+      "Study Work, energy and power",
+      "Study Diagram: Collisions - figure 2",
+      "Study Diagram: Collisions - figure 3",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "W…",
+        "Th…"
+      ],
+      "mechanism": [
+        "Work, energy and power",
+        "Diagram: Collisions - figure 2",
+        "Diagram: Collisions - figure 3",
+        "Diagram: Collisions - figure 4"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "W…",
+        "Wo…",
+        "Wor…",
+        "Work…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "V…",
+        "Wo…",
+        "Gra…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…",
+        "❌ '…"
+      ],
+      "workedPractice": [
+        "…",
+        "A…",
+        "A…",
+        "A 3…"
+      ],
+      "examFocus": [
+        "…",
+        "W…",
+        "Sp…",
+        "Zer…"
+      ]
+    },
+    "summary": "Work (W = Fd cos θ for constant force, W = ∫F dx for variable force) is the transfer of energy by a force. The work-energy theorem (W_net = ΔK) connects forces to motion. Gravity (conservative) and friction (non-conservative) are the two most important forces in work problems. Spring work (W = ½kx²) is a standard NEB topic."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "A 30 N force pushes a block 10 m at 60° to the horizontal. Find the work done.",
+      "A spring (k = 200 N/m) is compressed from 0.1 m to 0.3 m. Find the work done by the spring.",
+      "A 5 kg block accelerates from 2 m/s to 8 m/s. Find the net work done.",
+      "A 3 kg object is lifted 15 m vertically. Find the work done by gravity.",
+      "A body moves in a vertical circle of radius 2 m at constant speed 4 m/s. Find the work done by the centripetal force in one complete revolution."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Elastic and Inelastic Collisions\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Elastic and Inelastic Collisions — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Work is a scalar — the dot product of force and displacement (W = Fd cos θ).",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Work is positive when the force helps motion, negative when it opposes motion, zero when perpendicular.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "The work-energy theorem (W_net = ΔK) connects forces to motion — one of the most powerful results in mechanics.",
+          "concept"
+        ],
+        [
+          "Key point 4",
+          "Gravity is conservative — work depends only on vertical displacement, not on the path.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Work by constant force: W = Fd cos θ (positive when θ < 90°, negative when θ > 90°, zero when θ = 90°)",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Work by variable force: W = ∫ F(x) dx (area under F-x graph)",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ 'Work and energy are different concepts.' ✅ Work is a TRANSFER of energy. When you do work on a body, you transfer energy to it. The work-energy theorem (W_net = ΔK) makes this precise."
+        ],
+        [
+          "❌ 'Work is a vector because force and displacement are vectors.' ✅ Work is a SCALAR",
+          "it is the dot product of force and displacement (W = F·d·cos θ). It has magnitude but no direction."
+        ],
+        [
+          "Common error",
+          "❌ 'If a body moves, work must be done.' ✅ Work is done only if the force has a component along the displacement. Centripetal force does zero work in circular motion (always perpendicular to velocity)."
+        ],
+        [
+          "❌ 'Work done by gravity depends on the path.' ✅ Gravity is a conservative force",
+          "work depends only on the vertical displacement (mgΔh), not on the path taken."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Work by constant force: W = Fd cos θ (positive when θ < 90°, negative when θ > 90°, zero when θ = 90°)",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Work by variable force: W = ∫ F(x) dx (area under F-x graph)",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Work-energy theorem: W_net = ΔK = ½mv² − ½mu²",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Perpendicular shortcut: if force ⊥ displacement, W = 0 — no calculation needed.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Gravity shortcut: W_g = mgΔh — only the vertical displacement matters, not the path.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Spring shortcut: W = ½k(x_i² − x_f²) — just plug in initial and final extensions.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "A 50 N force pushes a block 8 m at 60° to the horizontal. The work done is:",
+          "B"
+        ],
+        [
+          "Q2",
+          "A spring (k = 300 N/m) is stretched from 0.1 m to 0.2 m. The work done by the spring is:",
+          "C"
+        ],
+        [
+          "Q3",
+          "A 4 kg block accelerates from 5 m/s to 10 m/s. The net work done is:",
+          "A"
+        ],
+        [
+          "Q4",
+          "Which statement about work is correct?",
+          "C"
+        ],
+        [
+          "Q5",
+          "A body moves in a circle at constant speed. The work done by the centripetal force in one revolution is:",
+          "C"
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Force–acceleration relation",
+      "type": "line-graph",
+      "xAxis": "Net force (N)",
+      "yAxis": "Acceleration (m/s²)",
+      "relation": "F = ma (linear through origin, slope = 1/m)",
+      "shapeDescription": "Straight line through origin; steeper for smaller mass",
+      "examUse": "Interpret slope and predict change when mass doubles",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Elastic and Inelastic Collisions — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Elastic and Inelastic Collisions  diagram",
+      "schematic": true,
+      "nodes": [
+        "Elastic and Inelastic Collisions",
+        "Work, energy and power",
+        "Diagram: Collisions - figure 2",
+        "Diagram: Collisions - figure 3",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Elastic and Inelastic Collisions — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Elastic and Inelastic Collisions labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Work is a scalar — the dot product of force and displacement (W = Fd cos θ).",
+        "Work is positive when the force helps motion, negative when it opposes motion, zero when perpendicular.",
+        "The work-energy theorem (W_net = ΔK) connects forces to motion — one of the most powerful results in mechanics.",
+        "Work by constant force: W = Fd cos θ (positive when θ < 90°, negative when θ > 90°, zero when θ = 90°)",
+        "Work by variable force: W = ∫ F(x) dx (area under F-x graph)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Elastic and Inelastic Collisions",
+    "classification": "Syllabus topic",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Work (W = Fd cos θ for constant force, W = ∫F dx for variable force) is the transfer of energy by a force. The work-energy theorem (W_net = ΔK) connects forces to motion. Gravity (conservative) and friction (non-conservative) are the two most important forces in work problems. Spring work (W = ½kx²) is a standard NEB topic.",
+          "Work is the dot product of force and displacement: W = Fd cos θ — a scalar quantity measured in joules.",
+          "The work-energy theorem: W_net = ΔK = ½mv² − ½mu² — connects forces to motion.",
+          "Gravity is a conservative force — work depends only on vertical displacement (mgΔh).",
+          "Work is a scalar — the dot product of force and displacement (W = Fd cos θ).",
+          "Work is positive when the force helps motion, negative when it opposes motion, zero when perpendicular."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Work, energy and power",
+          "Diagram: Collisions - figure 2",
+          "Diagram: Collisions - figure 3",
+          "Diagram: Collisions - figure 4",
+          "Work is the dot product of force and displacement: W = F·d·cos θ — a scalar quantity measured in joules.",
+          "The work-energy theorem: the net work done on a body equals the change in its kinetic energy (W_net = ΔK)."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Work by constant force: W = Fd cos θ (positive when θ < 90°, negative when θ > 90°, zero when θ = 90°)",
+          "Work by variable force: W = ∫ F(x) dx (area under F-x graph)",
+          "Work-energy theorem: W_net = ΔK = ½mv² − ½mu²",
+          "Work by gravity: W_g = mgΔh = mg(h_i − h_f) (path-independent)",
+          "Work by spring: W = ½k(x_i² − x_f²) (spring force F = −kx)"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Constant force: A 20 N force pushes a block 5 m at 30° to the horizontal. W = 20 × 5 × cos 30° = 86.6 J.",
+          "Variable force (spring): A spring (k = 100 N/m) is stretched from 0 to 0.2 m. W = ½ × 100 × 0.2² = 2 J.",
+          "Work-energy theorem: A 2 kg block accelerates from 3 m/s to 7 m/s. W_net = ½ × 2 × (49 − 9) = 40 J.",
+          "Gravity: A 5 kg object falls 10 m. W_g = 5 × 9.8 × 10 = 490 J (positive, body speeds up)."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ 'Work and energy are different concepts.' ✅ Work is a TRANSFER of energy. When you do work on a body, you transfer energy to it. The work-energy theorem (W_net = ΔK) makes this precise.",
+          "❌ 'Work is a vector because force and displacement are vectors.' ✅ Work is a SCALAR — it is the dot product of force and displacement (W = F·d·cos θ). It has magnitude but no direction.",
+          "❌ 'If a body moves, work must be done.' ✅ Work is done only if the force has a component along the displacement. Centripetal force does zero work in circular motion (always perpendicular to velocity).",
+          "❌ 'Work done by gravity depends on the path.' ✅ Gravity is a conservative force — work depends only on the vertical displacement (mgΔh), not on the path taken."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Perpendicular shortcut: if force ⊥ displacement, W = 0 — no calculation needed.",
+          "Gravity shortcut: W_g = mgΔh — only the vertical displacement matters, not the path.",
+          "Spring shortcut: W = ½k(x_i² − x_f²) — just plug in initial and final extensions.",
+          "Constant-force work (W = Fd cos θ) is the most common problem type.",
+          "Work-energy theorem problems: find the net work and equate to ΔK."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "A 30 N force pushes a block 10 m at 60° to the horizontal. Find the work done.",
+          "A spring (k = 200 N/m) is compressed from 0.1 m to 0.3 m. Find the work done by the spring."
+        ]
+      }
+    ]
+  }
 }

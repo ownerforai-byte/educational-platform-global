@@ -308,6 +308,399 @@
     {
       "caption": "Fundamental theorem of calculus area",
       "searchQuery": "fundamental theorem calculus area under curve integral"
+    },
+    {
+      "title": "Limits: definition, standard limits, evaluation of limits — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Limits: definition, standard limits, evaluation of limits  diagram",
+      "schematic": true,
+      "nodes": [
+        "Limits: definition, standard limits, evaluation of limits",
+        "1. Topic Introduction — L'Hôpital's Rule",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Limits: definition, standard limits, evaluation of limits — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Limits: definition, standard limits, evaluation of limits labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "L'Hopital's rule: for 0/0 or inf/inf with the derived limit existing, lim f/g = lim f'/g' (ratio of separate derivatives, NOT the quotient rule). Hypotheses: genuine form, differentiability near a, g' != 0, derived limit exists; re-check the form after every pass. Proof engine: Cauchy's MVT - f/g = f'(c)/g'(c) for c between a and x. Extended forms: 0inf => f/(1/g); inf - inf => common denominator; 1^inf, 0^0, inf^0 => e^(lim g ln f). E-ladder re-derived: x/e^x -> 0, ln x/x -> 0, x ln x -> 0. Rule is sufficient not necessary: (x + sin x)/x -> 1 but 1 + cos x has no limit.",
+        "lim_{x→a} f/g = lim_{x→a} f′/g′ (0/0 or ∞/∞, derived limit existing)",
+        "x/eˣ → 0; ln x/x → 0; x·ln x → 0 (x → 0⁺)"
+      ],
+      "source": "hd-enrichment"
     }
-  ]
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "mathematics",
+    "unitId": "calculus",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "mathematics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Mathematics (), \"Limits: definition, standard limits, evaluation of limits\" is a quantitative concept topic. It is an entry concept of this unit. It completes the unit's conceptual chain.",
+    "coreConcept": "L'Hopital mechanises rate-comparison: when two quantities race to zero or infinity, their ratio's fate is decided by the ratio of their instantaneous rates.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: ."
+      },
+      {
+        "stage": "Core concept",
+        "content": "L'Hopital mechanises rate-comparison: when two quantities race to zero or infinity, their ratio's fate is decided by the ratio of their instantaneous rates."
+      },
+      {
+        "stage": "Key principles",
+        "content": "L'Hopital's rule: for 0/0 or inf/inf with the derived limit existing, lim f/g = lim f'/g' (ratio of separate derivatives, NOT the quotient rule). Hypotheses: genuine form, differentiability near a, g' != 0, derived limit exists; re-check the form after every pass. Proof engine: Cauchy's MVT - f/g = f'(c)/g'(c) for c between a and x. Extended forms: 0inf => f/(1/g); inf - inf => common denominator; 1^inf, 0^0, inf^0 => e^(lim g ln f). E-ladder re-derived: x/e^x -> 0, ln x/x -> 0, x ln x -> 0. Rule is sufficient not necessary: (x + sin x)/x -> 1 but 1 + cos x has no limit. · L'Hopital mechanises rate-comparison: when two quantities race to zero or infinity, their ratio's fate is decided by the ratio of their instantaneous rates."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "lim_{x→a} f/g = lim_{x→a} f′/g′ (0/0 or ∞/∞, derived limit existing) · x/eˣ → 0; ln x/x → 0; x·ln x → 0 (x → 0⁺) · lim f^g = e^{lim g·ln f}"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — L'Hôpital's Rule → 2. Fundamental Concepts → 3. Scientific Definitions → 4. Detailed Explanation"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "The failing case - (x + sin x)/x converges to 1 while its derivative ratio 1 + cos x oscillates: L'Hopital is a one-way licence, not an equivalence. · Evaluate (e^{2x} − 1)/sin 3x by L'Hôpital. · Evaluate lim_{x→∞} (ln x)/x."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Write the form check (0/0) before each differentiation - unannotated differentiation passes lose the hypothesis marks. · Check the form, differentiate separately, repeat. 0inf: flip one factor. inf - inf: common denominator. Powers: log bridge. Fallback: stars and squeeze."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite:",
+      "Read the core definition: L'Hopital mechanises rate-comparison: when two quantities race to zero or infinity, their ratio's fate is decided by the ratio of their inst…",
+      "Study 1. Topic Introduction — L'Hôpital's Rule",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Scientific Definitions",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "L…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — L'Hôpital's Rule",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "4. Detailed Explanation"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "x…",
+        "li…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "E…",
+        "Ev…",
+        "Eva…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "**N…"
+      ],
+      "examFocus": [
+        "…",
+        "C…"
+      ]
+    },
+    "summary": "**L'Hôpital's rule** mechanises the rate race: for a genuine **0/0 or ∞/∞**, lim f/g = **lim f′/g′** — the ratio of the *separate* derivatives (never the quotient rule), justified by **Cauchy's MVT** (f/g = f′(c)/g′(c) for an intermediate c). Discipline is everything: check the form before **every** pass, differentiate separately, stop when the form resolves ((e^{2x}−1)/sin 3x → 2e^{2x}/3cos 3x → 2/3). The **extended forms** convert first: 0·∞ flips a factor (x ln x → ln x/(1/x) → −x → 0), ∞ − ∞ combines fractions, and the power forms 1^∞, 0⁰, ∞⁰ go through the log bridge e^{lim g ln f}. The rule re-derives the **growth ladder** on demand (ln x/x → 0, x/eˣ → 0) — but it is **sufficient, not necessary**: (x + sin x)/x → 1 while 1 + cos x has no limit, so algebra, stars and squeeze remain in the toolkit. Form, differentiate, repeat — with the hypotheses held visibly."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB-style (3m): Evaluate lim_{x→0} (e^{2x} − 1)/sin 3x using L'Hôpital's rule.** — **Form check:** substitution gives (1 − 1)/0 = **0/0** — the rule's hypothesis holds. **Differentiate separately** (the ratio of derivatives, not the quotient rule): numerator d/dx(e^{2x} − 1) = **2e^{2x}** (chain rule); denominator d/dx(sin 3x) = **3cos 3x**. **New ratio:** 2e^{2x}/(3cos 3x) — substituting x = 0: 2·1/(3·1) = **2/3** (no second pass needed — the form resolved). **Cross-check by standard limits:** (e^{2x} − 1)/x → 2 and sin 3x/x → 3 ⟹ the quotient → 2/3 ✓. Two independent routes agreeing — L'Hôpital mechanises what the stars did by steering.",
+      "**NEB-style (3m): Evaluate lim_{x→∞} (ln x)/x.** — **Form check:** ∞/∞ ✓. **Differentiate separately:** numerator d/dx(ln x) = 1/x; denominator d/dx(x) = 1. **New ratio:** (1/x)/1 = 1/x → **0** as x → ∞. **Conclusion:** logarithms grow strictly slower than any positive power — here the first power suffices. **Iteration:** applying the rule n more times to ln x/xᵃ (still ∞/∞) gives a/(a·xᵃ) → 0 — the **growth ladder** re-derived mechanically: ln x ≪ xᵃ for every a > 0. L'Hôpital turns the ladder from a quoted theorem into a repeatable computation.",
+      "**NEB-style (3m): Evaluate lim_{x→0⁺} x·ln x.** — **Form check:** 0·(−∞) — the **0·∞ species**, not directly covered ⟹ **convert**. Flip one factor: x·ln x = ln x/(1/x) — now **∞/∞** (ln x → ∞, 1/x → ∞ as x → 0⁺) ✓. **Differentiate separately:** numerator 1/x; denominator d/dx(1/x) = −1/x². **New ratio:** (1/x)/(−1/x²) = **−x** → **0**. **Conclusion:** lim_{x→0⁺} x ln x = **0** (approached from below — ln x < 0). **Reading:** near 0 the logarithm's dive is *slower* than x's collapse, so their product vanishes — the standard fact underpinning x^x → 1 via the log bridge.",
+      "**NEB-style (6m): Evaluate lim_{x→0} (x − sin x)/x³ using L'Hôpital's rule, applying it repeatedly until the form resolves.** — **Pass 0 (form check):** (0 − 0)/0 = **0/0** ✓. **Pass 1:** differentiate separately: numerator 1 − cos x; denominator 3x². New ratio (1 − cos x)/(3x²) — form check: (1 − 1)/0 = **0/0** again ✓. **Pass 2:** numerator sin x; denominator 6x — form: **0/0** ✓. **Pass 3:** numerator cos x; denominator 6 — substitution gives cos 0/6 = **1/6** — the form has resolved (no longer indeterminate). **Answer: 1/6.** **Cross-check:** the cubic refinement x − sin x ~ x³/6 gives the same 1/6 ✓. **Deep points:** (1) each pass requires a **fresh form check** — the rule's hypotheses must hold at every stage, and writing the 0/0 verdicts is the graded discipline; (2) three passes correspond exactly to the three orders of vanishing (x − sin x is order 3): the rule climbs the Taylor hierarchy one derivative at a time until the contestants' leading terms separate; (3) the alternative single-pass route — recognizing 1 − cos x ~ x²/2 — shows L'Hôpital and the stars are two views of one theory.",
+      "**NEB-style (6m): Using L'Hôpital's rule and the exponential bridge, show that lim_{x→0⁺} xˣ = 1.** — **Form check:** xˣ has base → 0⁺ and exponent → 0 ⟹ the **0⁰ indeterminate form** — not 1, not 0. **Log bridge:** xˣ = e^{x ln x} identically, so the limit is **e^L** with L = lim_{x→0⁺} x·ln x — a **0·∞ form** ⟹ convert. **Flip one factor:** x ln x = ln x/(1/x) — now **∞/∞** ✓. **L'Hôpital:** differentiate separately — numerator 1/x, denominator −1/x² ⟹ ratio = (1/x)/(−1/x²) = **−x** → 0. **So L = 0** and the limit is **e⁰ = 1**. **Interpretation:** xˣ approaches 1 from below as x → 0⁺ (since x ln x < 0), the function dipping slightly under 1 before climbing back — the log's dive loses the race against x's collapse. **Deep point:** the entire power-form technology is one identity (f^g = e^{g ln f}) plus one flip (0·∞ → ∞/∞) plus one differentiation — three standard moves chained, each with its hypothesis visible."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Limits: definition, standard limits, evaluation of limits\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Limits: definition, standard limits, evaluation of limits — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "L'Hopital's rule: for 0/0 or inf/inf with the derived limit existing, lim f/g = lim f'/g' (ratio of separate derivatives, NOT the quotient rule). Hypotheses: genuine form, differentiability near a, g' != 0, derived limit…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "lim_{x→a} f/g = lim_{x→a} f′/g′ (0/0 or ∞/∞, derived limit existing)",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "x/eˣ → 0; ln x/x → 0; x·ln x → 0 (x → 0⁺)",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "lim f^g = e^{lim g·ln f}",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "L'Hopital mechanises rate-comparison: when two quantities race to zero or infinity, their ratio's fate is decided by the ratio of their instantaneous rates.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "❌ If direct substitution gives a number, that number is the limit",
+          "always. ✅ True only at continuity points; at 0/0 or ∞/∞ the form must be resolved first."
+        ],
+        [
+          "❌ Factoring is the only way to handle 0/0. ✅ Conjugate multiplication (roots), standard limits (trig/exp) and L'Hôpital are parallel tools",
+          "choose by the expression's shape."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "lim_{x→a} f/g = lim_{x→a} f′/g′ (0/0 or ∞/∞, derived limit existing)",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "x/eˣ → 0; ln x/x → 0; x·ln x → 0 (x → 0⁺)",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "lim f^g = e^{lim g·ln f}",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Check the form, differentiate separately, repeat. 0inf: flip one factor. inf - inf: common denominator. Powers: log bridge. Fallback: stars and squeeze.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "lim(x→0) sin x / x equals:",
+          "B",
+          "The foundational standard limit (x in radians)."
+        ],
+        [
+          "Q2",
+          "A 0/0 form means:",
+          "B",
+          "Indeterminate — factor/cancel or use standard limits."
+        ],
+        [
+          "Q3",
+          "Left and right limits must ______ for the limit to exist.",
+          "B",
+          "LHL = RHL is the existence condition."
+        ],
+        [
+          "Q4",
+          "Which statement about Limits: definition, standard limits, evaluation of limits is FALSE?",
+          "C"
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Function and tangent slope",
+      "type": "line-graph",
+      "xAxis": "x",
+      "yAxis": "f(x) and f'(x)",
+      "relation": "Derivative at a point equals slope of tangent to f(x)",
+      "shapeDescription": "Tangent line touches curve at one point; slope changes with x",
+      "examUse": "Interpret max/min and monotonicity in 8-mark LAQ",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Limits: definition, standard limits, evaluation of limits — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Limits: definition, standard limits, evaluation of limits  diagram",
+      "schematic": true,
+      "nodes": [
+        "Limits: definition, standard limits, evaluation of limits",
+        "1. Topic Introduction — L'Hôpital's Rule",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Limits: definition, standard limits, evaluation of limits — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Limits: definition, standard limits, evaluation of limits labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "L'Hopital's rule: for 0/0 or inf/inf with the derived limit existing, lim f/g = lim f'/g' (ratio of separate derivatives, NOT the quotient rule). Hypotheses: genuine form, differentiability near a, g' != 0, derived limit exists; re-check the form after every pass. Proof engine: Cauchy's MVT - f/g = f'(c)/g'(c) for c between a and x. Extended forms: 0inf => f/(1/g); inf - inf => common denominator; 1^inf, 0^0, inf^0 => e^(lim g ln f). E-ladder re-derived: x/e^x -> 0, ln x/x -> 0, x ln x -> 0. Rule is sufficient not necessary: (x + sin x)/x -> 1 but 1 + cos x has no limit.",
+        "lim_{x→a} f/g = lim_{x→a} f′/g′ (0/0 or ∞/∞, derived limit existing)",
+        "x/eˣ → 0; ln x/x → 0; x·ln x → 0 (x → 0⁺)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Limits: definition, standard limits, evaluation of limits",
+    "classification": "Syllabus topic",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "**L'Hôpital's rule** mechanises the rate race: for a genuine **0/0 or ∞/∞**, lim f/g = **lim f′/g′** — the ratio of the *separate* derivatives (never the quotient rule), justified by **Cauchy's MVT** (f/g = f′(c)/g′(c) for an intermediate c). Discipline is everything: check the form before **every** pass, differentiate separately, stop when the form resolves ((e^{2x}−1)/sin 3x → 2e^{2x}/3cos 3x → 2/3). The **extended forms** convert first: 0·∞ flips a factor (x ln x → ln x/(1/x) → −x → 0), ∞ − ∞ combines fractions, and the power forms 1^∞, 0⁰, ∞⁰ go through the log bridge e^{lim g ln f}. The rule re-derives the **growth ladder** on demand (ln x/x → 0, x/eˣ → 0) — but it is **sufficient, not necessary**: (x + sin x)/x → 1 while 1 + cos x has no limit, so algebra, stars and squeeze remain in the toolkit. Form, differentiate, repeat — with the hypotheses held visibly.",
+          "L'Hopital mechanises rate-comparison: when two quantities race to zero or infinity, their ratio's fate is decided by the ratio of their instantaneous rates.",
+          "L'Hopital's rule: for 0/0 or inf/inf with the derived limit existing, lim f/g = lim f'/g' (ratio of separate derivatives, NOT the quotient rule). Hypotheses: genuine form, differentiability near a, g' != 0, derived limit exists; re-check the form after every pass. Proof engine: Cauchy's MVT - f/g = f'(c)/g'(c) for c between a and x. Extended forms: 0*inf => f/(1/g); inf - inf => common denominator; 1^inf, 0^0, inf^0 => e^(lim g ln f). E-ladder re-derived: x/e^x -> 0, ln x/x -> 0, x ln x -> 0. Rule is sufficient not necessary: (x + sin x)/x -> 1 but 1 + cos x has no limit."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — L'Hôpital's Rule",
+          "2. Fundamental Concepts",
+          "3. Scientific Definitions",
+          "4. Detailed Explanation",
+          "\"If f/g is 0/0 or inf/inf and lim f'/g' exists, then lim f/g = lim f'/g'; convert 0*inf and inf-inf to quotient forms first.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "lim_{x→a} f/g = lim_{x→a} f′/g′ (0/0 or ∞/∞, derived limit existing)",
+          "x/eˣ → 0; ln x/x → 0; x·ln x → 0 (x → 0⁺)",
+          "lim f^g = e^{lim g·ln f}"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***The failing case*** - (x + sin x)/x converges to 1 while its derivative ratio 1 + cos x oscillates: L'Hopital is a one-way licence, not an equivalence."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ If direct substitution gives a number, that number is the limit — always. ✅ True only at continuity points; at 0/0 or ∞/∞ the form must be resolved first.",
+          "❌ Factoring is the only way to handle 0/0. ✅ Conjugate multiplication (roots), standard limits (trig/exp) and L'Hôpital are parallel tools — choose by the expression's shape."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Check the form, differentiate separately, repeat. 0*inf: flip one factor. inf - inf: common denominator. Powers: log bridge. Fallback: stars and squeeze.",
+          "Write the form check (0/0) before each differentiation - unannotated differentiation passes lose the hypothesis marks."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "**NEB-style (3m): Evaluate lim_{x→0} (e^{2x} − 1)/sin 3x using L'Hôpital's rule.** — **Form check:** substitution gives (1 − 1)/0 = **0/0** — the rule's hypothesis holds. **Differentiate separately** (the ratio of derivatives, not the quotient rule): numerator d/dx(e^{2x} − 1) = **2e^{2x}** (chain rule); denominator d/dx(sin 3x) = **3cos 3x**. **New ratio:** 2e^{2x}/(3cos 3x) — substituting x = 0: 2·1/(3·1) = **2/3** (no second pass needed — the form resolved). **Cross-check by standard limits:** (e^{2x} − 1)/x → 2 and sin 3x/x → 3 ⟹ the quotient → 2/3 ✓. Two independent routes agreeing — L'Hôpital mechanises what the stars did by steering.",
+          "**NEB-style (3m): Evaluate lim_{x→∞} (ln x)/x.** — **Form check:** ∞/∞ ✓. **Differentiate separately:** numerator d/dx(ln x) = 1/x; denominator d/dx(x) = 1. **New ratio:** (1/x)/1 = 1/x → **0** as x → ∞. **Conclusion:** logarithms grow strictly slower than any positive power — here the first power suffices. **Iteration:** applying the rule n more times to ln x/xᵃ (still ∞/∞) gives a/(a·xᵃ) → 0 — the **growth ladder** re-derived mechanically: ln x ≪ xᵃ for every a > 0. L'Hôpital turns the ladder from a quoted theorem into a repeatable computation."
+        ]
+      }
+    ]
+  }
 }

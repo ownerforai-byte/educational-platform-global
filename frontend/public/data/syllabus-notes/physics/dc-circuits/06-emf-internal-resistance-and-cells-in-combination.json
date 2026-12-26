@@ -157,5 +157,422 @@
   ],
   "importantStatements": [
     "\"Kirchhoff's voltage law: the algebraic sum of the emfs in a closed loop equals the algebraic sum of the potential drops.\""
-  ]
+  ],
+  "summary": "EMF ($\\mathcal{E}$): the open-circuit voltage of a source. It is the work done per unit charge in moving charge around the complete circuit.",
+  "diagrams": [
+    {
+      "title": "Electromotive force of a source, internal resistance — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Electromotive force of a source, internal resistance  diagram",
+      "schematic": true,
+      "nodes": [
+        "Potential divider",
+        "Electromotive force of a source, internal resistance",
+        "Deep dive: the terminal voltage is what the circuit actually gets",
+        "DC circuits",
+        "Diagram: Emf internal resistance and cells in combination - figure 3",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Electromotive force of a source, internal resistance — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Electromotive force of a source, internal resistance labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "V = E − Ir; I = E/(R + r); KCL junctions, KVL loops."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "dc-circuits",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Current-voltage relations; ohmic and non-ohmic resistance",
+      "Resistances in series and parallel",
+      "Potential divider"
+    ],
+    "leadsTo": [
+      "Work and power in electrical circuits"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (), \"Electromotive force of a source, internal resistance\" is a quantitative concept topic. It builds on: Resistances in series and parallel; Potential divider. It prepares the learner for: Work and power in electrical circuits.",
+    "coreConcept": "EMF ε is the open-circuit terminal voltage (work per coulomb by the cell); terminal voltage V = ε − Ir drops when current flows — the difference IS the internal drop.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Resistances in series and parallel and Potential divider before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "EMF ε is the open-circuit terminal voltage (work per coulomb by the cell); terminal voltage V = ε − Ir drops when current flows — the difference IS the internal drop."
+      },
+      {
+        "stage": "Key principles",
+        "content": "V = E − Ir; I = E/(R + r); KCL junctions, KVL loops. · EMF ε is the open-circuit terminal voltage (work per coulomb by the cell); terminal voltage V = ε − Ir drops when current flows — the difference IS the internal drop. · Maximum power transfer: load R = r delivers P_max = ε²/4r — efficiency then only 50%, explaining why real systems run above matched resistance."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Application formula for EMF and Internal Resistance · Derivation result for EMF and Internal Resistance · EMF vs Terminal Voltage: EMF ($\\mathcal{E}$) is the open-circuit voltage (no current). Terminal voltage $V = \\mathcal{E} - Ir$ under discharge; $V = \\mathcal{E} + Ir$ during charging. The sign of the $Ir$ term depends on current direction. · Series/Parallel Cell Rules: In series: $\\mathcal{E}_{total} = \\sum \\mathcal{E}_i$, $r_{total} = \\sum r_i$. In parallel (identical cells): $\\mathcal{E}_{total} = \\mathcal{E}$, $r_{total} = r/n$. These assume no circulating currents between mismatched cells."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Deep dive: the terminal voltage is what the circuit actually gets → DC circuits → Diagram: Emf internal resistance and cells in combination - figure 3 → Diagram: Emf internal resistance and cells in combination - figure 4"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "EMF vs Terminal Voltage: EMF ($\\mathcal{E}$) is the open-circuit voltage (no current). Terminal voltage $V = \\mathcal{E} - Ir$ under discharge; $V = \\mathcal{E} + Ir$ during charging. The sign of the $Ir$ term depends on current direction. · Series/Parallel Cell Rules: In series: $\\mathcal{E}_{total} = \\sum \\mathcal{E}_i$, $r_{total} = \\sum r_i$. In parallel (identical cells): $\\mathcal{E}_{total} = \\mathcal{E}$, $r_{total} = r/n$. These assume no circulating currents between mismatched cells. · Maximum Power Transfer Theorem: Maximum power to load $R$ occurs at $R = r$, giving $P_{max} = \\mathcal{E}^2/(4r)$. At this point, efficiency is 50%. For efficiency $>50\\%$, need $R > r$; for $>90\\%$, need $R > 9r$."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Real-world application of EMF and Internal Resistance · Practical demonstration of EMF and Internal Resistance concepts · Diagram-based question on EMF and Internal Resistance"
+      },
+      {
+        "stage": "Exam link",
+        "content": "V = ε − Ir only while current flows — quote the open-circuit case too. · Find r from two readings: r = (ε − V)/I — one voltmeter reading under load plus the EMF gives r directly. · Charging vs discharging: while charging, V = ε + Ir (terminal voltage EXCEEDS EMF) — the sign flip is the favourite trick question."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Potential divider",
+      "Read the core definition: EMF ε is the open-circuit terminal voltage (work per coulomb by the cell); terminal voltage V = ε − Ir drops when current flows — the differ…",
+      "Study Deep dive: the terminal voltage is what the circuit actually gets",
+      "Study DC circuits",
+      "Study Diagram: Emf internal resistance and cells in combination - figure 3",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "E…",
+        "Ma…"
+      ],
+      "mechanism": [
+        "Deep dive: the terminal voltage is what the circuit actually gets",
+        "DC circuits",
+        "Diagram: Emf internal resistance and cells in combination - figure 3",
+        "Diagram: Emf internal resistance and cells in combination - figure 4"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "D…",
+        "**…",
+        "**S…",
+        "**Ma…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "*…",
+        "**…"
+      ],
+      "applications": [
+        "…",
+        "P…",
+        "Di…",
+        "App…"
+      ],
+      "commonErrors": [
+        "…",
+        "T…",
+        "In…",
+        "Max…"
+      ],
+      "workedPractice": [
+        "…",
+        "D…"
+      ],
+      "examFocus": [
+        "…",
+        "F…",
+        "Ch…"
+      ]
+    },
+    "summary": "EMF ($\\mathcal{E}$): the open-circuit voltage of a source. It is the work done per unit charge in moving charge around the complete circuit."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "Question bank: EMF + combinations.",
+      "Real-world application of EMF and Internal Resistance",
+      "Practical demonstration of EMF and Internal Resistance concepts",
+      "Diagram-based question on EMF and Internal Resistance",
+      "Application in daily life involving EMF and Internal Resistance"
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Electromotive force of a source, internal resistance\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Electromotive force of a source, internal resistance — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "V = E − Ir; I = E/(R + r); KCL junctions, KVL loops.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "EMF ε is the open-circuit terminal voltage (work per coulomb by the cell); terminal voltage V = ε − Ir drops when current flows — the difference IS the internal drop.",
+          "definition"
+        ],
+        [
+          "Core concept",
+          "Maximum power transfer: load R = r delivers P_max = ε²/4r — efficiency then only 50%, explaining why real systems run above matched resistance.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "EMF is not a force - it is a voltage (energy per unit charge). The name is historical. EMF is measured in volts, not newtons."
+        ],
+        [
+          "Common error",
+          "Terminal voltage $V = \\\\\\\\mathcal{E} - Ir$ is less than EMF when current flows out of the cell. But when charging the cell, current flows into the positive terminal, so $V = \\\\\\\\mathcal{E} + Ir$ - the terminal voltage is greater than EMF."
+        ],
+        [
+          "Common error",
+          "In series, both EMF and internal resistance add. In parallel, the equivalent EMF is the same as one cell, but the equivalent internal resistance is reduced, allowing more current."
+        ],
+        [
+          "Common error",
+          "Maximum power transfer ($R = r$) occurs at 50% efficiency. For efficient power delivery, you want $R \\\\\\\\gg r$ (high efficiency, low power). For maximum power, you sacrifice efficiency."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "State symbols and conditions"
+        ],
+        [
+          "Condition / bound",
+          "EMF vs Terminal Voltage: EMF ($\\mathcal{E}$) is the open-circuit voltage (no current). Terminal voltage $V = \\mathcal{E} - Ir$ under discharge; $V = \\mathcal{E} + Ir$ during charging. The sign of the $Ir$ term depends on…",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Series/Parallel Cell Rules: In series: $\\mathcal{E}_{total} = \\sum \\mathcal{E}_i$, $r_{total} = \\sum r_i$. In parallel (identical cells): $\\mathcal{E}_{total} = \\mathcal{E}$, $r_{total} = r/n$. These assume no circulatin…",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Maximum Power Transfer Theorem: Maximum power to load $R$ occurs at $R = r$, giving $P_{max} = \\mathcal{E}^2/(4r)$. At this point, efficiency is 50%. For efficiency $>50\\%$, need $R > r$; for $>90\\%$, need $R > 9r$.",
+          "Check before applying"
+        ],
+        [
+          "Exam shortcut",
+          "Find r from two readings: r = (ε − V)/I — one voltmeter reading under load plus the EMF gives r directly.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Terminal voltage equals EMF when:",
+          "B",
+          "No internal drop."
+        ],
+        [
+          "Q2",
+          "Identical cells in parallel give:",
+          "B",
+          "Same EMF, shared current."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Force–acceleration relation",
+      "type": "line-graph",
+      "xAxis": "Net force (N)",
+      "yAxis": "Acceleration (m/s²)",
+      "relation": "F = ma (linear through origin, slope = 1/m)",
+      "shapeDescription": "Straight line through origin; steeper for smaller mass",
+      "examUse": "Interpret slope and predict change when mass doubles",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Electromotive force of a source, internal resistance — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Electromotive force of a source, internal resistance  diagram",
+      "schematic": true,
+      "nodes": [
+        "Potential divider",
+        "Electromotive force of a source, internal resistance",
+        "Deep dive: the terminal voltage is what the circuit actually gets",
+        "DC circuits",
+        "Diagram: Emf internal resistance and cells in combination - figure 3",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Electromotive force of a source, internal resistance — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Electromotive force of a source, internal resistance labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "V = E − Ir; I = E/(R + r); KCL junctions, KVL loops."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Electromotive force of a source, internal resistance",
+    "classification": "Syllabus topic",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "EMF ($\\mathcal{E}$): the open-circuit voltage of a source. It is the work done per unit charge in moving charge around the complete circuit.",
+          "EMF ε is the open-circuit terminal voltage (work per coulomb by the cell); terminal voltage V = ε − Ir drops when current flows — the difference IS the internal drop.",
+          "Maximum power transfer: load R = r delivers P_max = ε²/4r — efficiency then only 50%, explaining why real systems run above matched resistance.",
+          "V = E − Ir; I = E/(R + r); KCL junctions, KVL loops."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Deep dive: the terminal voltage is what the circuit actually gets",
+          "DC circuits",
+          "Diagram: Emf internal resistance and cells in combination - figure 3",
+          "Diagram: Emf internal resistance and cells in combination - figure 4",
+          "\"Kirchhoff's voltage law: the algebraic sum of the emfs in a closed loop equals the algebraic sum of the potential drops.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "**EMF vs Terminal Voltage:** EMF ($\\mathcal{E}$) is the open-circuit voltage (no current). Terminal voltage $V = \\mathcal{E} - Ir$ under discharge; $V = \\mathcal{E} + Ir$ during charging. The sign of the $Ir$ term depends on current direction.",
+          "**Series/Parallel Cell Rules:** In series: $\\mathcal{E}_{total} = \\sum \\mathcal{E}_i$, $r_{total} = \\sum r_i$. In parallel (identical cells): $\\mathcal{E}_{total} = \\mathcal{E}$, $r_{total} = r/n$. These assume no circulating currents between mismatched cells.",
+          "**Maximum Power Transfer Theorem:** Maximum power to load $R$ occurs at $R = r$, giving $P_{max} = \\mathcal{E}^2/(4r)$. At this point, efficiency is 50%. For efficiency $>50\\%$, need $R > r$; for $>90\\%$, need $R > 9r$."
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Real-world application of EMF and Internal Resistance",
+          "Practical demonstration of EMF and Internal Resistance concepts",
+          "Diagram-based question on EMF and Internal Resistance",
+          "Application in daily life involving EMF and Internal Resistance"
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "EMF is not a force - it is a voltage (energy per unit charge). The name is historical. EMF is measured in volts, not newtons.",
+          "Terminal voltage $V = \\\\\\\\mathcal{E} - Ir$ is less than EMF when current flows out of the cell. But when charging the cell, current flows into the positive terminal, so $V = \\\\\\\\mathcal{E} + Ir$ - the terminal voltage is greater than EMF.",
+          "In series, both EMF and internal resistance add. In parallel, the equivalent EMF is the same as one cell, but the equivalent internal resistance is reduced, allowing more current.",
+          "Maximum power transfer ($R = r$) occurs at 50% efficiency. For efficient power delivery, you want $R \\\\\\\\gg r$ (high efficiency, low power). For maximum power, you sacrifice efficiency."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Find r from two readings: r = (ε − V)/I — one voltmeter reading under load plus the EMF gives r directly.",
+          "Charging vs discharging: while charging, V = ε + Ir (terminal voltage EXCEEDS EMF) — the sign flip is the favourite trick question.",
+          "V = ε − Ir only while current flows — quote the open-circuit case too."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Question bank: EMF + combinations."
+        ]
+      }
+    ]
+  }
 }

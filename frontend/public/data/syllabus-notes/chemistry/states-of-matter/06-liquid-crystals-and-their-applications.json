@@ -374,6 +374,383 @@
       "caption": "Ionic crystal lattice structure (NaCl)",
       "imageUrl": null,
       "searchQuery": "sodium chloride ionic crystal lattice structure diagram"
+    },
+    {
+      "title": "Liquid crystals and their applications — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Liquid crystals and their applications States of Matter diagram",
+      "schematic": true,
+      "nodes": [
+        "Liquid state: physical properties of liquids — evaporation and condensation, vapour pressure and boiling point, surface tension and viscosity (qualitative idea only)",
+        "Liquid crystals and their applications",
+        "1. Topic Introduction — Matter Between Order and Melt",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Liquid crystals and their applications — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Liquid crystals and their applications labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Mesophase: orientational order kept, positional freedom gained; rod-like molecules. Thermotropic (T-driven: cholesteryl benzoate 145.5–178.5 °C, PAA) vs lyotropic (concentration: soaps). Nematic (alignment only, LCDs), smectic (layers), cholesteric (helix, thermometry). Anisotropic optics; voltage reorients molecules — LCD principle. Applications: displays, thermography (fever strips, hot-spot maps), smart windows.",
+        "- Cholesteryl benzoate transitions: crystal 145.5 °C → mesophase → 178.5 °C clear liquid\n- LCD: voltage reorients nematic molecules between crossed polarisers\n- Cholesteric: reflected colour set by helix pitch, pitch f(T)"
+      ],
+      "source": "hd-enrichment"
     }
-  ]
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "states-of-matter",
+    "syllabusIndex": 95,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Ideal gas and ideal gas equation; universal gas constant and its significance",
+      "Deviation of real gas from ideality (solving related numerical problems based on gas laws)",
+      "Liquid state: physical properties of liquids — evaporation and condensation, vapour pressure and boiling point, surface tension and viscosity (qualitative idea only)"
+    ],
+    "leadsTo": [
+      "Solid state: types of solids, amorphous and crystalline solids",
+      "Efflorescent, deliquescent and hygroscopic solids; crystallization and crystal growth; water of crystallization",
+      "Introduction to unit crystal lattice and unit cell"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Application & impact",
+    "bloomLevel": "Evaluate",
+    "difficulty": "Intermediate",
+    "nebContentArea": "States of Matter",
+    "nebPriorityScore": 57,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 95,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (States of Matter), \"Liquid crystals and their applications\" is a application & impact topic. It builds on: Deviation of real gas from ideality (solving related numerical problems based on gas laws); Liquid state: physical properties of liquids — evaporation and condensation, vapour pressure and boiling point, surface tension and viscosity (qualitative idea only). It prepares the learner for: Solid state: types of solids, amorphous and crystalline solids; Efflorescent, deliquescent and hygroscopic solids; crystallization and crystal growth; water of crystallization. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "The order ladder — crystal → smectic → nematic → liquid — is entropy's staircase: each step trades a little order for a little mobility, and applications pick the step they need.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Deviation of real gas from ideality (solving related numerical problems based on gas laws) and Liquid state: physical properties of liquids — evaporation and condensation, vapour pressure and boiling point, surface tension and viscosity (qualitative idea only) before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "The order ladder — crystal → smectic → nematic → liquid — is entropy's staircase: each step trades a little order for a little mobility, and applications pick the step they need."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Mesophase: orientational order kept, positional freedom gained; rod-like molecules. Thermotropic (T-driven: cholesteryl benzoate 145.5–178.5 °C, PAA) vs lyotropic (concentration: soaps). Nematic (alignment only, LCDs), smectic (layers), cholesteric (helix, thermometry). Anisotropic optics; voltage reorients molecules — LCD principle. Applications: displays, thermography (fever strips, hot-spot maps), smart windows. · The order ladder — crystal → smectic → nematic → liquid — is entropy's staircase: each step trades a little order for a little mobility, and applications pick the step they need."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- Cholesteryl benzoate transitions: crystal 145.5 °C → mesophase → 178.5 °C clear liquid\n- LCD: voltage reorients nematic molecules between crossed polarisers\n- Cholesteric: reflected colour set by helix pitch, pitch f(T)"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Matter Between Order and Melt → 2. Fundamental Concepts → 3. Scientific Definitions → 4. Detailed Explanation"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "The fever strip — a cholesteric film on a child's forehead reads 37 vs 39 °C as a colour shift: helix pitch responds to 0.1 °C changes. · Distinguish nematic, smectic and cholesteric mesophases by their molecular order. · Explain how an LCD pixel switches between bright and dark."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Name all three mesophases with one-line descriptions and give two applications with their working principle — the principle (voltage reorientation; helix pitch vs T) is what separates a 3-mark answer from a list. · Order ladder: \"smectic layers, nematic lines, cholesteric spiral\". Thermotropic = temperature; lyotropic = soap. LCD = nematic + voltage; thermometry = cholesteric."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Liquid state: physical properties of liquids — evaporation and condensation, vapour pressure and boiling point, surface tension and viscosity (qualitative idea only)",
+      "Read the core definition: The order ladder — crystal → smectic → nematic → liquid — is entropy's staircase: each step trades a little order for a little mobility, and…",
+      "Study 1. Topic Introduction — Matter Between Order and Melt",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Scientific Definitions",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "T…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Matter Between Order and Melt",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "4. Detailed Explanation"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "D…",
+        "Ex…",
+        "Why…"
+      ],
+      "commonErrors": [
+        "…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "Ex…"
+      ],
+      "examFocus": [
+        "…",
+        "O…"
+      ]
+    },
+    "summary": "Liquid crystals are matter's compromise: **flow like a liquid, order like a crystal**. Long rod-like molecules keep their parallel alignment while surrendering their lattice positions — a mesophase reachable by heat (**thermotropic**: cholesteryl benzoate milky between 145.5 and 178.5 °C) or by solvent concentration (**lyotropic**: soaps). The order ladder runs **smectic** (aligned layers) → **nematic** (alignment alone — the LCD workhorse) → **cholesteric** (alignment with a helical twist — the colour-shifting thermometer), each step trading order for mobility. Their anisotropic optics make them light-benders, and their polar rods answer voltage: an electric field reorients the molecules between crossed polarisers, flipping pixels in every watch, phone and television. Cholesteric helix pitch answers temperature instead, reflecting colours fine enough to read fevers and find hot solder joints. From Reinitzer's cloudy benzoate to the screen this text may be read on, the mesophase turned order into an on/off switch."
+  },
+  "comprehension": {
+    "bloomLevel": "Evaluate",
+    "conceptualQuestions": [
+      "**NEB-style (3m): What are liquid crystals? Name the types of mesophases with one characteristic of each, and state two applications.** — **Liquid crystals** are substances that flow like liquids but retain some of the molecular order of crystals — a mesophase between solid and liquid, usually built from long, rigid, rod-like molecules that keep their long axes roughly parallel while their centres move freely. They may be **thermotropic** (mesophase driven by temperature, e.g. cholesteryl benzoate, PAA) or **lyotropic** (driven by concentration in a solvent, e.g. soap in water). **Mesophase types:** **nematic** — molecules aligned parallel but positions random (\"thread-like\"); the least ordered and the most fluid, used in LCDs. **Smectic** — molecules aligned and arranged in layers that can slide over one another (\"soap-like\"); more ordered. **Cholesteric** — nematic layers whose alignment direction rotates in a helix from layer to layer; reflects selective colours. **Applications:** (1) **LCD displays** — an applied voltage reorients the nematic molecules, changing how they rotate polarised light between crossed polarisers, switching watch, phone and TV pixels; (2) **thermography** — cholesteric films reflect a colour determined by helix pitch, which shifts with temperature, giving liquid-crystal thermometers, fever strips and circuit hot-spot detectors.",
+      "**NEB-style (2m): Why is cholesteryl benzoate called a thermotropic liquid crystal?** — Because its mesophase is produced purely by **temperature**: on heating, solid cholesteryl benzoate melts at 145.5 °C into a turbid, fluid mesophase (smectic then nematic) and clears into an isotropic liquid at 178.5 °C. The ordered-flowing state exists only within that temperature interval — no solvent concentration is involved — hence \"thermotropic\". This contrasts with lyotropic systems like soap in water, where the mesophase depends on solvent concentration.",
+      "***The fever strip*** — a cholesteric film on a child's forehead reads 37 vs 39 °C as a colour shift: helix pitch responds to 0.1 °C changes.",
+      "Explain: Mesophase: orientational order kept, positional freedom gained; rod-like molecules. Thermotropic (T-driven: cholesteryl benzoate 145.5–178.5 °C, PAA) vs lyotropic (concentration: soaps). Nematic (alignment only, LCDs), smectic (layers), cholesteric (helix, thermometry). Anisotropic optics; voltage reorients molecules — LCD principle. Applications: displays, thermography (fever strips, hot-spot maps), smart windows."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Liquid crystals and their applications\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Liquid crystals and their applications — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Mesophase: orientational order kept, positional freedom gained; rod-like molecules. Thermotropic (T-driven: cholesteryl benzoate 145.5–178.5 °C, PAA) vs lyotropic (concentration: soaps). Nematic (alignment only, LCDs), s…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- Cholesteryl benzoate transitions: crystal 145.5 °C → mesophase → 178.5 °C clear liquid\n- LCD: voltage reorients nematic molecules between crossed polarisers\n- Cholesteric: reflected colour set by helix pitch, pitch f(T…",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "The order ladder — crystal → smectic → nematic → liquid — is entropy's staircase: each step trades a little order for a little mobility, and applications pick the step they need.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ Liquid crystals are just thick liquids. ✅ They are mesophases with long-range orientational order between solid and liquid."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- Cholesteryl benzoate transitions: crystal 145.5 °C → mesophase → 178.5 °C clear liquid\n- LCD: voltage reorients nematic molecules between crossed polarisers\n- Cholesteric: reflected colour set by helix pitch, pitch f(T…",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Order ladder: \"smectic layers, nematic lines, cholesteric spiral\". Thermotropic = temperature; lyotropic = soap. LCD = nematic + voltage; thermometry = cholesteric.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "A liquid crystal is a state that:",
+          "B",
+          "The mesophase - orientational order plus mobility."
+        ],
+        [
+          "Q2",
+          "Thermotropic liquid crystals are driven by:",
+          "B",
+          "Lyotropic ones are concentration-driven."
+        ],
+        [
+          "Q3",
+          "The mesophase used in LCDs is:",
+          "B",
+          "Aligned, mobile, voltage-responsive."
+        ],
+        [
+          "Q4",
+          "Cholesteric mesophases show temperature-dependent:",
+          "B",
+          "Helix pitch shifts the reflected wavelength."
+        ],
+        [
+          "Q5",
+          "In a nematic phase, molecules:",
+          "B",
+          "Orientation without positional order."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Liquid crystals and their applications — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Liquid crystals and their applications States of Matter diagram",
+      "schematic": true,
+      "nodes": [
+        "Liquid state: physical properties of liquids — evaporation and condensation, vapour pressure and boiling point, surface tension and viscosity (qualitative idea only)",
+        "Liquid crystals and their applications",
+        "1. Topic Introduction — Matter Between Order and Melt",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Liquid crystals and their applications — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Liquid crystals and their applications labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Mesophase: orientational order kept, positional freedom gained; rod-like molecules. Thermotropic (T-driven: cholesteryl benzoate 145.5–178.5 °C, PAA) vs lyotropic (concentration: soaps). Nematic (alignment only, LCDs), smectic (layers), cholesteric (helix, thermometry). Anisotropic optics; voltage reorients molecules — LCD principle. Applications: displays, thermography (fever strips, hot-spot maps), smart windows.",
+        "- Cholesteryl benzoate transitions: crystal 145.5 °C → mesophase → 178.5 °C clear liquid\n- LCD: voltage reorients nematic molecules between crossed polarisers\n- Cholesteric: reflected colour set by helix pitch, pitch f(T)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Liquid crystals and their applications",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Liquid crystals are matter's compromise: **flow like a liquid, order like a crystal**. Long rod-like molecules keep their parallel alignment while surrendering their lattice positions — a mesophase reachable by heat (**thermotropic**: cholesteryl benzoate milky between 145.5 and 178.5 °C) or by solvent concentration (**lyotropic**: soaps). The order ladder runs **smectic** (aligned layers) → **nematic** (alignment alone — the LCD workhorse) → **cholesteric** (alignment with a helical twist — the colour-shifting thermometer), each step trading order for mobility. Their anisotropic optics make them light-benders, and their polar rods answer voltage: an electric field reorients the molecules between crossed polarisers, flipping pixels in every watch, phone and television. Cholesteric helix pitch answers temperature instead, reflecting colours fine enough to read fevers and find hot solder joints. From Reinitzer's cloudy benzoate to the screen this text may be read on, the mesophase turned order into an on/off switch.",
+          "The order ladder — crystal → smectic → nematic → liquid — is entropy's staircase: each step trades a little order for a little mobility, and applications pick the step they need.",
+          "Mesophase: orientational order kept, positional freedom gained; rod-like molecules. Thermotropic (T-driven: cholesteryl benzoate 145.5–178.5 °C, PAA) vs lyotropic (concentration: soaps). Nematic (alignment only, LCDs), smectic (layers), cholesteric (helix, thermometry). Anisotropic optics; voltage reorients molecules — LCD principle. Applications: displays, thermography (fever strips, hot-spot maps), smart windows."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Matter Between Order and Melt",
+          "2. Fundamental Concepts",
+          "3. Scientific Definitions",
+          "4. Detailed Explanation",
+          "\"Liquid crystals possess some of the order of a crystal and some of the mobility of a liquid — a state intermediate between the two.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- Cholesteryl benzoate transitions: crystal 145.5 °C → mesophase → 178.5 °C clear liquid\n- LCD: voltage reorients nematic molecules between crossed polarisers\n- Cholesteric: reflected colour set by helix pitch, pitch f(T)"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***The fever strip*** — a cholesteric film on a child's forehead reads 37 vs 39 °C as a colour shift: helix pitch responds to 0.1 °C changes."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ Liquid crystals are just thick liquids. ✅ They are mesophases with long-range orientational order between solid and liquid."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Order ladder: \"smectic layers, nematic lines, cholesteric spiral\". Thermotropic = temperature; lyotropic = soap. LCD = nematic + voltage; thermometry = cholesteric.",
+          "Name all three mesophases with one-line descriptions and give two applications with their working principle — the principle (voltage reorientation; helix pitch vs T) is what separates a 3-mark answer from a list."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**NEB-style (3m): What are liquid crystals? Name the types of mesophases with one characteristic of each, and state two applications.** — **Liquid crystals** are substances that flow like liquids but retain some of the molecular order of crystals — a mesophase between solid and liquid, usually built from long, rigid, rod-like molecules that keep their long axes roughly parallel while their centres move freely. They may be **thermotropic** (mesophase driven by temperature, e.g. cholesteryl benzoate, PAA) or **lyotropic** (driven by concentration in a solvent, e.g. soap in water). **Mesophase types:** **nematic** — molecules aligned parallel but positions random (\"thread-like\"); the least ordered and the most fluid, used in LCDs. **Smectic** — molecules aligned and arranged in layers that can slide over one another (\"soap-like\"); more ordered. **Cholesteric** — nematic layers whose alignment direction rotates in a helix from layer to layer; reflects selective colours. **Applications:** (1) **LCD displays** — an applied voltage reorients the nematic molecules, changing how they rotate polarised light between crossed polarisers, switching watch, phone and TV pixels; (2) **thermography** — cholesteric films reflect a colour determined by helix pitch, which shifts with temperature, giving liquid-crystal thermometers, fever strips and circuit hot-spot detectors.",
+          "**NEB-style (2m): Why is cholesteryl benzoate called a thermotropic liquid crystal?** — Because its mesophase is produced purely by **temperature**: on heating, solid cholesteryl benzoate melts at 145.5 °C into a turbid, fluid mesophase (smectic then nematic) and clears into an isotropic liquid at 178.5 °C. The ordered-flowing state exists only within that temperature interval — no solvent concentration is involved — hence \"thermotropic\". This contrasts with lyotropic systems like soap in water, where the mesophase depends on solvent concentration."
+        ]
+      }
+    ]
+  }
 }

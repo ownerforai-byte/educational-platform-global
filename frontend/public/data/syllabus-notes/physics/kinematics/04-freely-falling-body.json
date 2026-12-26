@@ -279,6 +279,466 @@
       "caption": "Range and maximum height of projectile",
       "imageUrl": null,
       "searchQuery": "projectile range maximum height angle 45 diagram"
+    },
+    {
+      "title": "Motion of a Freely Falling Body — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Motion of a Freely Falling Body Kinematics diagram",
+      "schematic": true,
+      "nodes": [
+        "Equation of motion (graphical treatment)",
+        "Motion of a Freely Falling Body",
+        "Motion",
+        "Diagrams",
+        "Diagram: Projectile motion (Wikimedia Commons)",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Motion of a Freely Falling Body — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Motion of a Freely Falling Body labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Free fall acceleration $g$ is independent of mass, size and material.",
+        "At every instant of the flight, $a = g$ downward — including the top ($v = 0$, $a \\ne 0$).",
+        "Up–down symmetry: equal speeds at equal heights, equal times up and down.",
+        "Dropped from rest: $v = gt$, $h = \\tfrac{1}{2}gt^2$, $v = \\sqrt{2gh}$",
+        "Thrown up (up positive): $v = u - gt$, $h = ut - \\tfrac{1}{2}gt^2$, $v^2 = u^2 - 2gh$"
+      ],
+      "source": "hd-enrichment"
     }
-  ]
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "kinematics",
+    "syllabusIndex": 47,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Instantaneous velocity and acceleration",
+      "Relative velocity",
+      "Equation of motion (graphical treatment)"
+    ],
+    "leadsTo": [
+      "Projectile motion and its applications"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Kinematics",
+    "nebPriorityScore": 67,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 47,
+    "nebQuestionNumbers": "Group B SAQ (5 marks)",
+    "askingPattern": "Group B SAQ (5 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Kinematics), \"Motion of a Freely Falling Body\" is a quantitative concept topic. It builds on: Relative velocity; Equation of motion (graphical treatment). It prepares the learner for: Projectile motion and its applications. NEB asks it through Group B SAQ (5 marks).",
+    "coreConcept": "Concept 1: Universality of free fall — $g$ is the same for all masses (Galileo).",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Relative velocity and Equation of motion (graphical treatment) before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Concept 1: Universality of free fall — $g$ is the same for all masses (Galileo)."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Free fall acceleration $g$ is independent of mass, size and material. · At every instant of the flight, $a = g$ downward — including the top ($v = 0$, $a \\ne 0$). · Up–down symmetry: equal speeds at equal heights, equal times up and down. · Use ONE sign convention throughout a problem; put $g$'s sign in consistently."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Dropped from rest: $v = gt$, $h = \\tfrac{1}{2}gt^2$, $v = \\sqrt{2gh}$ · Thrown up (up positive): $v = u - gt$, $h = ut - \\tfrac{1}{2}gt^2$, $v^2 = u^2 - 2gh$ · Maximum height: $h_{max} = \\dfrac{u^2}{2g}$ (at $v = 0$) · Times: $t_{up} = t_{down} = \\dfrac{u}{g}$, total flight $T = \\dfrac{2u}{g}$"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Motion → Diagrams → Diagram: Projectile motion (Wikimedia Commons) → Diagram: Freely falling body - figure 3"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Universality of Free Fall: All bodies fall with the same acceleration $g \\approx 9.8 \\text{ m/s}^2$ in vacuum (no air resistance). This is a consequence of the equivalence principle — inertial mass equals gravitational mass. The Apollo 15 hammer-feather drop on the Moon confirmed this. · Sign Convention Discipline: Choose one positive direction (e.g., up = +) and use it consistently. For up-positive: $a = -g$, $v = u - gt$, $h = ut - \\frac{1}{2}gt^2$. The sign of $g$ goes into the equation ONCE — never mix conventions. · Up-Down Symmetry (No Air Resistance): Time up = time down = $u/g$. Velocity at equal heights going up and down are equal in magnitude, opposite in direction. At the top, $v=0$ but $a=g$ downward — zero velocity does NOT mean zero acceleration."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Example 1 (dropped): a mango falls from a 20 m tree — $t = \\sqrt{2h/g} = \\sqrt{4} = 2$ s; strikes at $v = \\sqrt{2(10)(20)} = 20$ m/s. · Example 2 (thrown up): a ball goes up at 15 m/s — top after 1.5 s, $h_{max} = 11.25$ m, back in hand after 3 s at 15 m/s (symmetry). · Example 3 (through a window): a ball dropped past a 2 m window takes 0.1 s — speed at window top $\\approx \\frac{2}{0.1} - \\tfrac{1}{2}(10)(0.1) \\approx 19.5$ m/s, hence fall height $\\approx 19$ m."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Exam Tip 1: NEB loves the ascent = descent proof — quote $v = u - gt$ at top and bottom points and use symmetry. · Exam Tip 2: In 'velocity on reaching ground' questions, prefer $v^2 = u^2 + 2gh$; finding $t$ first wastes a step and invites rounding error. · Exam Tip 3: Always sketch the motion (up, top, down) and mark $v = 0$ at the top — diagrams earn marks and prevent sign slips."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Equation of motion (graphical treatment)",
+      "Read the core definition: Concept 1: Universality of free fall — $g$ is the same for all masses (Galileo).",
+      "Study Motion",
+      "Study Diagrams",
+      "Study Diagram: Projectile motion (Wikimedia Commons)",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "C…",
+        "Co…"
+      ],
+      "mechanism": [
+        "Motion",
+        "Diagrams",
+        "Diagram: Projectile motion (Wikimedia Commons)",
+        "Diagram: Freely falling body - figure 3"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "T…",
+        "Ma…",
+        "Tim…",
+        "$n$-…",
+        "**Uni…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "*…",
+        "**…"
+      ],
+      "applications": [
+        "…",
+        "E…",
+        "Ex…",
+        "Exa…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…",
+        "❌ '…"
+      ],
+      "workedPractice": [
+        "…",
+        "Q…",
+        "Q3…",
+        "Q4.…"
+      ],
+      "examFocus": [
+        "…",
+        "E…",
+        "Ex…",
+        "Exa…"
+      ]
+    },
+    "summary": "Free fall is uniform acceleration $g$ with no air resistance: all bodies fall alike. With one consistent sign convention, the three equations of motion give every free-fall result — dropped bodies ($h = \\tfrac{1}{2}gt^2$, $v = \\sqrt{2gh}$), bodies thrown up ($h_{max} = u^2/2g$, $T = 2u/g$), and mixed cases. The up–down symmetry (equal times and speeds) is the key structural insight, and $v = 0$ with $a = g$ at the top is the classic conceptual test point. Motion of a Freely Falling Body covers essential principles and applications."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "Q1. Prove that the time of ascent equals the time of descent for a body projected vertically upward (neglect air resistance).",
+      "Q2. A stone dropped from a bridge strikes the water in 3 s. Find the bridge height and the striking velocity ($g = 10$).",
+      "Q3. A ball is thrown upward and rises 45 m. Find its initial speed and total time of flight.",
+      "Q4. Show that a body thrown up returns to the starting point with the same speed, using $v^2 = u^2 - 2gh$.",
+      "Q5. A coin is dropped from a lift moving up at constant velocity 6 m/s. Find its acceleration relative to (a) the lift, (b) the ground."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Motion of a Freely Falling Body\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Motion of a Freely Falling Body — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Free fall acceleration $g$ is independent of mass, size and material.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "At every instant of the flight, $a = g$ downward — including the top ($v = 0$, $a \\ne 0$).",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "Up–down symmetry: equal speeds at equal heights, equal times up and down.",
+          "concept"
+        ],
+        [
+          "Key point 4",
+          "Use ONE sign convention throughout a problem; put $g$'s sign in consistently.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Dropped from rest: $v = gt$, $h = \\tfrac{1}{2}gt^2$, $v = \\sqrt{2gh}$",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Thrown up (up positive): $v = u - gt$, $h = ut - \\tfrac{1}{2}gt^2$, $v^2 = u^2 - 2gh$",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "❌ 'Heavier bodies fall faster.' ✅ In free fall ALL bodies have the same acceleration $g$; observed differences come from air resistance",
+          "demonstrated by the Apollo 15 hammer–feather drop on the Moon."
+        ],
+        [
+          "Common error",
+          "❌ 'At the top of the flight, acceleration is zero because the body stops.' ✅ $v = 0$ but $a = g$ downward at ALL points of the flight. If $a$ were zero at the top, the body would stay there!"
+        ],
+        [
+          "❌ Using $g = -10$ m/s² AND taking $h$ positive upward in $h = \\tfrac{1}{2}gt^2$. ✅ Put the sign in ONCE",
+          "either $g$ negative with up positive, or down positive with $g$ positive — never both conventions mixed."
+        ],
+        [
+          "Common error",
+          "❌ 'A body thrown up takes longer to rise than to fall.' ✅ Without air resistance the times are EXACTLY equal ($u/g$ each way); with air resistance the fall takes LONGER, not the rise."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Dropped from rest: $v = gt$, $h = \\tfrac{1}{2}gt^2$, $v = \\sqrt{2gh}$",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Thrown up (up positive): $v = u - gt$, $h = ut - \\tfrac{1}{2}gt^2$, $v^2 = u^2 - 2gh$",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Maximum height: $h_{max} = \\dfrac{u^2}{2g}$ (at $v = 0$)",
+          "State symbols and conditions"
+        ],
+        [
+          "Condition / bound",
+          "Universality of Free Fall: All bodies fall with the same acceleration $g \\approx 9.8 \\text{ m/s}^2$ in vacuum (no air resistance). This is a consequence of the equivalence principle — inertial mass equals gravitational m…",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Sign Convention Discipline: Choose one positive direction (e.g., up = +) and use it consistently. For up-positive: $a = -g$, $v = u - gt$, $h = ut - \\frac{1}{2}gt^2$. The sign of $g$ goes into the equation ONCE — never m…",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Up-Down Symmetry (No Air Resistance): Time up = time down = $u/g$. Velocity at equal heights going up and down are equal in magnitude, opposite in direction. At the top, $v=0$ but $a=g$ downward — zero velocity does NOT…",
+          "Check before applying"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "At the top of its flight, a ball thrown upward has:",
+          "B"
+        ],
+        [
+          "Q2",
+          "A body dropped from rest falls h in 2 s. In 4 s it falls:",
+          "C",
+          "h ∝ t²"
+        ],
+        [
+          "Q3",
+          "A ball thrown up at 20 m/s (g = 10) returns to the thrower after:",
+          "B",
+          "T = 2u/g"
+        ],
+        [
+          "Q4",
+          "Two stones of masses 1 kg and 5 kg are dropped together from a cliff. They land:",
+          "C"
+        ],
+        [
+          "Q5",
+          "A body thrown up returns with a speed that is (neglecting air resistance):",
+          "B"
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Velocity–time relation",
+      "type": "line-graph",
+      "xAxis": "Time (s)",
+      "yAxis": "Velocity (m/s)",
+      "relation": "Slope gives acceleration; area under curve gives displacement",
+      "shapeDescription": "Straight line for uniform acceleration; curved for non-uniform acceleration",
+      "examUse": "Read slope and area in 5-mark SAQ / 8-mark LAQ",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Motion of a Freely Falling Body — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Motion of a Freely Falling Body Kinematics diagram",
+      "schematic": true,
+      "nodes": [
+        "Equation of motion (graphical treatment)",
+        "Motion of a Freely Falling Body",
+        "Motion",
+        "Diagrams",
+        "Diagram: Projectile motion (Wikimedia Commons)",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Motion of a Freely Falling Body — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Motion of a Freely Falling Body labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Free fall acceleration $g$ is independent of mass, size and material.",
+        "At every instant of the flight, $a = g$ downward — including the top ($v = 0$, $a \\ne 0$).",
+        "Up–down symmetry: equal speeds at equal heights, equal times up and down.",
+        "Dropped from rest: $v = gt$, $h = \\tfrac{1}{2}gt^2$, $v = \\sqrt{2gh}$",
+        "Thrown up (up positive): $v = u - gt$, $h = ut - \\tfrac{1}{2}gt^2$, $v^2 = u^2 - 2gh$"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Motion of a Freely Falling Body",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Free fall is uniform acceleration $g$ with no air resistance: all bodies fall alike. With one consistent sign convention, the three equations of motion give every free-fall result — dropped bodies ($h = \\tfrac{1}{2}gt^2$, $v = \\sqrt{2gh}$), bodies thrown up ($h_{max} = u^2/2g$, $T = 2u/g$), and mixed cases. The up–down symmetry (equal times and speeds) is the key structural insight, and $v = 0$ with $a = g$ at the top is the classic conceptual test point. Motion of a Freely Falling Body covers essential principles and applications.",
+          "Concept 1: Universality of free fall — $g$ is the same for all masses (Galileo).",
+          "Concept 2: Sign-convention discipline — one axis, one consistent $g$ sign per problem.",
+          "Concept 3: Top-of-flight state — $v = 0$, $a = g$: zero velocity is not zero acceleration.",
+          "Free fall acceleration $g$ is independent of mass, size and material.",
+          "At every instant of the flight, $a = g$ downward — including the top ($v = 0$, $a \\ne 0$)."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Motion",
+          "Diagrams",
+          "Diagram: Projectile motion (Wikimedia Commons)",
+          "Diagram: Freely falling body - figure 3",
+          "A freely falling body accelerates uniformly at g ≈ 9.8 m/s² near the Earth's surface, independent of its mass.",
+          "Equations of motion with u = 0 reduce to v = gt, h = ½gt², v² = 2gh — the distance fallen in successive seconds follows the odd-number ratio 1:3:5."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Dropped from rest: $v = gt$, $h = \\tfrac{1}{2}gt^2$, $v = \\sqrt{2gh}$",
+          "Thrown up (up positive): $v = u - gt$, $h = ut - \\tfrac{1}{2}gt^2$, $v^2 = u^2 - 2gh$",
+          "Maximum height: $h_{max} = \\dfrac{u^2}{2g}$ (at $v = 0$)",
+          "Times: $t_{up} = t_{down} = \\dfrac{u}{g}$, total flight $T = \\dfrac{2u}{g}$",
+          "$n$-th second fall distance: $s_n = \\tfrac{g}{2}(2n - 1)$ — ratio $1:3:5:7\\ldots$",
+          "**Universality of Free Fall:** All bodies fall with the same acceleration $g \\approx 9.8 \\text{ m/s}^2$ in vacuum (no air resistance). This is a consequence of the equivalence principle — inertial mass equals gravitational mass. The Apollo 15 hammer-feather drop on the Moon confirmed this."
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Example 1 (dropped): a mango falls from a 20 m tree — $t = \\sqrt{2h/g} = \\sqrt{4} = 2$ s; strikes at $v = \\sqrt{2(10)(20)} = 20$ m/s.",
+          "Example 2 (thrown up): a ball goes up at 15 m/s — top after 1.5 s, $h_{max} = 11.25$ m, back in hand after 3 s at 15 m/s (symmetry).",
+          "Example 3 (through a window): a ball dropped past a 2 m window takes 0.1 s — speed at window top $\\approx \\frac{2}{0.1} - \\tfrac{1}{2}(10)(0.1) \\approx 19.5$ m/s, hence fall height $\\approx 19$ m.",
+          "Example 4 (two balls): one dropped and one thrown down at 10 m/s from the same tower stay $10t$ apart — both gain speed at $g$; the throw only adds a constant offset."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ 'Heavier bodies fall faster.' ✅ In free fall ALL bodies have the same acceleration $g$; observed differences come from air resistance — demonstrated by the Apollo 15 hammer–feather drop on the Moon.",
+          "❌ 'At the top of the flight, acceleration is zero because the body stops.' ✅ $v = 0$ but $a = g$ downward at ALL points of the flight. If $a$ were zero at the top, the body would stay there!",
+          "❌ Using $g = -10$ m/s² AND taking $h$ positive upward in $h = \\tfrac{1}{2}gt^2$. ✅ Put the sign in ONCE: either $g$ negative with up positive, or down positive with $g$ positive — never both conventions mixed.",
+          "❌ 'A body thrown up takes longer to rise than to fall.' ✅ Without air resistance the times are EXACTLY equal ($u/g$ each way); with air resistance the fall takes LONGER, not the rise."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Trick 1: 'Maximum height' ⇒ remember $u^2/2g$; 'time to top' ⇒ $u/g$; both come from $v = 0$ in the first and third equations.",
+          "Trick 2: Total flight time of a return throw: $T = 2u/g$ — read the word 'returns' and write it instantly.",
+          "Trick 3: For drops, ratio the times: heights fallen in $t$, $2t$, $3t$ are in ratio $1:4:9$; per-second distances $1:3:5$.",
+          "Exam Tip 1: NEB loves the ascent = descent proof — quote $v = u - gt$ at top and bottom points and use symmetry.",
+          "Exam Tip 2: In 'velocity on reaching ground' questions, prefer $v^2 = u^2 + 2gh$; finding $t$ first wastes a step and invites rounding error."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks)",
+          "Q1. Prove that the time of ascent equals the time of descent for a body projected vertically upward (neglect air resistance).",
+          "Q2. A stone dropped from a bridge strikes the water in 3 s. Find the bridge height and the striking velocity ($g = 10$)."
+        ]
+      }
+    ]
+  }
 }

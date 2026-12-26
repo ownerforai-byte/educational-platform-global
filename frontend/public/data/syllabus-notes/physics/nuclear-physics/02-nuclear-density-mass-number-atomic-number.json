@@ -297,5 +297,409 @@
   ],
   "importantTasks": [
     "Compute one nuclear radius and one binding energy."
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Nuclear density; mass number; atomic number — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Nuclear density; mass number; atomic number Nuclear Physics diagram",
+      "schematic": true,
+      "nodes": [
+        "Nucleus: discovery of nucleus",
+        "Nuclear density; mass number; atomic number",
+        "1. Topic Introduction — The Atom's ID Card",
+        "2. Fundamental Concepts",
+        "Deep dive: Z, A and the density that never changes",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Nuclear density; mass number; atomic number — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Nuclear density; mass number; atomic number labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "A = Z + N; R = 1.2A^(1/3) fm; ρ ≈ 2×10¹⁷ kg/m³ for all nuclei.",
+        "- A = Z + N\n- R = 1.2×10⁻¹⁵ A^(1/3) m\n- ρ = 3m_n/(4πR₀³) ≈ 2×10¹⁷ kg/m³"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "nuclear-physics",
+    "syllabusIndex": 109,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Nucleus: discovery of nucleus"
+    ],
+    "leadsTo": [
+      "Atomic mass; isotopes",
+      "Einstein's mass-energy relation",
+      "Mass defect, packing fraction, binding energy per nucleon"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Nuclear Physics",
+    "nebPriorityScore": 42,
+    "nebPriorityTier": "low",
+    "nebPriorityRank": 109,
+    "nebQuestionNumbers": "Group B SAQ (5 marks)",
+    "askingPattern": "Group B SAQ (5 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Nuclear Physics), \"Nuclear density; mass number; atomic number\" is a quantitative concept topic. It builds on: Nucleus: discovery of nucleus. It prepares the learner for: Atomic mass; isotopes; Einstein's mass-energy relation. NEB asks it through Group B SAQ (5 marks).",
+    "coreConcept": "Nuclear matter is incompressible — mass ∝ volume at fixed density.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Nucleus: discovery of nucleus before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Nuclear matter is incompressible — mass ∝ volume at fixed density."
+      },
+      {
+        "stage": "Key principles",
+        "content": "A = Z + N; R = 1.2A^(1/3) fm; ρ ≈ 2×10¹⁷ kg/m³ for all nuclei. · Nuclear matter is incompressible — mass ∝ volume at fixed density."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- A = Z + N\n- R = 1.2×10⁻¹⁵ A^(1/3) m\n- ρ = 3m_n/(4πR₀³) ≈ 2×10¹⁷ kg/m³ · Constant Nuclear Density: The result ρ ≈ constant applies to all nuclei (light and heavy) — strong evidence that nuclear force saturates and nucleons are tightly packed. · Approximate Radius Formula: R = R₀A^(1/3) is empirical, valid for A > ~10. Very light nuclei show deviations. · Atomic Mass Unit: 1 u = 1.6605 × 10⁻²⁷ kg = 931.5 MeV/c². Carbon-12 defined as exactly 12 u."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — The Atom's ID Card → 2. Fundamental Concepts → Deep dive: Z, A and the density that never changes → 3. Conceptual Relationships"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Constant Nuclear Density: The result ρ ≈ constant applies to all nuclei (light and heavy) — strong evidence that nuclear force saturates and nucleons are tightly packed. · Approximate Radius Formula: R = R₀A^(1/3) is empirical, valid for A > ~10. Very light nuclei show deviations. · Atomic Mass Unit: 1 u = 1.6605 × 10⁻²⁷ kg = 931.5 MeV/c². Carbon-12 defined as exactly 12 u."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Uranium-238 — Z = 92, N = 146, R ≈ 7.4 fm. · Why don't nuclei collapse further?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "Show the density derivation in two lines: mass ∝ A, volume ∝ A. · \"R/R₀ = A^(1/3) — cube-root the mass number.\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Nucleus: discovery of nucleus",
+      "Read the core definition: Nuclear matter is incompressible — mass ∝ volume at fixed density.",
+      "Study 1. Topic Introduction — The Atom's ID Card",
+      "Study 2. Fundamental Concepts",
+      "Study Deep dive: Z, A and the density that never changes",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — The Atom's ID Card",
+        "2. Fundamental Concepts",
+        "Deep dive: Z, A and the density that never changes",
+        "3. Conceptual Relationships"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "C…",
+        "Ap…",
+        "Ato…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "A…",
+        "At…"
+      ],
+      "applications": [
+        "…",
+        "W…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "D…",
+        "Ex…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "Every nucleus is labelled by **atomic number Z** (protons — fixes the element and chemistry) and **mass number A** (protons + neutrons; A = Z + N), written $_{Z}^{A}X$ (uranium-238: Z = 92, N = 146). Scattering data show the radius grows as $R = 1.2A^{1/3}$ fm, so volume ∝ A while mass ∝ A — hence **nuclear density ≈ 2×10¹⁷ kg/m³ is the same for every nucleus**: nuclear matter is effectively incompressible. A uranium nucleus (R ≈ 7.4 fm) and a carbon nucleus (R ≈ 2.7 fm) differ in size, not in density."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**Numerical (2m): Find the radius of $_{6}^{12}C$.** — R = 1.2 × 12^(1/3) = 1.2 × 2.29 ≈ 2.7 fm.",
+      "***Uranium-238*** — Z = 92, N = 146, R ≈ 7.4 fm.",
+      "Explain: A = Z + N; R = 1.2A^(1/3) fm; ρ ≈ 2×10¹⁷ kg/m³ for all nuclei."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Nuclear density; mass number; atomic number\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Nuclear density; mass number; atomic number — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "A = Z + N; R = 1.2A^(1/3) fm; ρ ≈ 2×10¹⁷ kg/m³ for all nuclei.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- A = Z + N\n- R = 1.2×10⁻¹⁵ A^(1/3) m\n- ρ = 3m_n/(4πR₀³) ≈ 2×10¹⁷ kg/m³",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Nuclear matter is incompressible — mass ∝ volume at fixed density.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Z defines the element; A defines the isotope",
+          "chemistry follows Z, nuclear behaviour follows A."
+        ],
+        [
+          "Radius grows as A^(1/3), not A",
+          "that cube root is why density stays constant."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- A = Z + N\n- R = 1.2×10⁻¹⁵ A^(1/3) m\n- ρ = 3m_n/(4πR₀³) ≈ 2×10¹⁷ kg/m³",
+          "State symbols and conditions"
+        ],
+        [
+          "Condition / bound",
+          "Constant Nuclear Density: The result ρ ≈ constant applies to all nuclei (light and heavy) — strong evidence that nuclear force saturates and nucleons are tightly packed.",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Approximate Radius Formula: R = R₀A^(1/3) is empirical, valid for A > ~10. Very light nuclei show deviations.",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Atomic Mass Unit: 1 u = 1.6605 × 10⁻²⁷ kg = 931.5 MeV/c². Carbon-12 defined as exactly 12 u.",
+          "Check before applying"
+        ],
+        [
+          "Exam shortcut",
+          "\"R/R₀ = A^(1/3) — cube-root the mass number.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Nuclear density is approximately:",
+          "B",
+          "ρ ≈ 2.3 × 10¹⁷ kg/m³ — same for all nuclei."
+        ],
+        [
+          "Q2",
+          "Nuclear density depends on mass number A as:",
+          "C",
+          "ρ = 3m_p/(4πR₀³) — independent of A."
+        ],
+        [
+          "Q3",
+          "Isotopes have same:",
+          "B",
+          "Isotopes have same atomic number Z but different A."
+        ],
+        [
+          "Q4",
+          "1 atomic mass unit equals:",
+          "D",
+          "1 u = 1.6605 × 10⁻²⁷ kg = 931.5 MeV/c²."
+        ],
+        [
+          "Q5",
+          "Nuclear radius R = R₀A^(1/3) means volume is proportional to:",
+          "A",
+          "V = (4/3)πR₀³A — volume directly proportional to mass number."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Nuclear density; mass number; atomic number — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Nuclear density; mass number; atomic number Nuclear Physics diagram",
+      "schematic": true,
+      "nodes": [
+        "Nucleus: discovery of nucleus",
+        "Nuclear density; mass number; atomic number",
+        "1. Topic Introduction — The Atom's ID Card",
+        "2. Fundamental Concepts",
+        "Deep dive: Z, A and the density that never changes",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Nuclear density; mass number; atomic number — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Nuclear density; mass number; atomic number labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "A = Z + N; R = 1.2A^(1/3) fm; ρ ≈ 2×10¹⁷ kg/m³ for all nuclei.",
+        "- A = Z + N\n- R = 1.2×10⁻¹⁵ A^(1/3) m\n- ρ = 3m_n/(4πR₀³) ≈ 2×10¹⁷ kg/m³"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Nuclear density; mass number; atomic number",
+    "classification": "NEB low priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Every nucleus is labelled by **atomic number Z** (protons — fixes the element and chemistry) and **mass number A** (protons + neutrons; A = Z + N), written $_{Z}^{A}X$ (uranium-238: Z = 92, N = 146). Scattering data show the radius grows as $R = 1.2A^{1/3}$ fm, so volume ∝ A while mass ∝ A — hence **nuclear density ≈ 2×10¹⁷ kg/m³ is the same for every nucleus**: nuclear matter is effectively incompressible. A uranium nucleus (R ≈ 7.4 fm) and a carbon nucleus (R ≈ 2.7 fm) differ in size, not in density.",
+          "**Nuclear matter is incompressible** — mass ∝ volume at fixed density.",
+          "A = Z + N; R = 1.2A^(1/3) fm; ρ ≈ 2×10¹⁷ kg/m³ for all nuclei."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — The Atom's ID Card",
+          "2. Fundamental Concepts",
+          "Deep dive: Z, A and the density that never changes",
+          "3. Conceptual Relationships",
+          "\"The mass number A equals the number of protons plus neutrons; the atomic number Z equals the number of protons.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- A = Z + N\n- R = 1.2×10⁻¹⁵ A^(1/3) m\n- ρ = 3m_n/(4πR₀³) ≈ 2×10¹⁷ kg/m³",
+          "Constant Nuclear Density: The result ρ ≈ constant applies to all nuclei (light and heavy) — strong evidence that nuclear force saturates and nucleons are tightly packed.",
+          "Approximate Radius Formula: R = R₀A^(1/3) is empirical, valid for A > ~10. Very light nuclei show deviations.",
+          "Atomic Mass Unit: 1 u = 1.6605 × 10⁻²⁷ kg = 931.5 MeV/c². Carbon-12 defined as exactly 12 u."
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***Uranium-238*** — Z = 92, N = 146, R ≈ 7.4 fm."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**Z defines the element; A defines the isotope** — chemistry follows Z, nuclear behaviour follows A.",
+          "**Radius grows as A^(1/3), not A** — that cube root is why density stays constant."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"R/R₀ = A^(1/3) — cube-root the mass number.\"",
+          "Show the density derivation in two lines: mass ∝ A, volume ∝ A."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks)",
+          "**Numerical (2m): Find the radius of $_{6}^{12}C$.** — R = 1.2 × 12^(1/3) = 1.2 × 2.29 ≈ 2.7 fm."
+        ]
+      }
+    ]
+  }
 }

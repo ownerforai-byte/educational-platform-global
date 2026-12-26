@@ -623,6 +623,460 @@
       "caption": "Tidal forces — Earth and Moon",
       "imageUrl": null,
       "searchQuery": "tidal forces moon earth bulge diagram"
+    },
+    {
+      "title": "Motion of a satellite: orbital velocity and time period of the satellite — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Motion of a satellite: orbital velocity and time period of the satellite Gravitation diagram",
+      "schematic": true,
+      "nodes": [
+        "Centre of mass and centre of gravity",
+        "Motion of a satellite: orbital velocity and time period of the satellite",
+        "Deep dive: gravity supplies exactly the centripetal force",
+        "Gravitation",
+        "Diagrams",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Motion of a satellite: orbital velocity and time period of the satellite — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Motion of a satellite: orbital velocity and time period of the satellite labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "v₀ = √(GM/r) — orbital speed depends only on radius, not satellite mass.",
+        "T = 2π√(r³/GM) — Kepler's third law: T² ∝ r³.",
+        "Higher orbit → slower speed, longer period.",
+        "Orbital velocity: v₀ = √(GM/r) — set gravity equal to the required centripetal force (GMm/r² = mv²/r) and v falls out; 7.9 km/s for a grazing Earth orbit.",
+        "Near-surface orbital speed: v₀ = √(gR)"
+      ],
+      "source": "hd-enrichment"
     }
-  ]
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "gravitation",
+    "syllabusIndex": 4,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Gravitational potential; gravitational potential energy",
+      "Variation in value of 'g' due to altitude and depth",
+      "Centre of mass and centre of gravity"
+    ],
+    "leadsTo": [
+      "Escape velocity",
+      "Potential and kinetic energy of the satellite",
+      "Geostationary satellite"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Gravitation",
+    "nebPriorityScore": 98,
+    "nebPriorityTier": "high",
+    "nebPriorityRank": 4,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Gravitation), \"Motion of a satellite: orbital velocity and time period of the satellite\" is a quantitative concept topic. It builds on: Variation in value of 'g' due to altitude and depth; Centre of mass and centre of gravity. It prepares the learner for: Escape velocity; Potential and kinetic energy of the satellite. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Weightlessness = free fall — an orbiting satellite accelerates toward Earth at exactly g', so everything inside falls together and presses on nothing; there is no gravity-free zone up there. Example: the ISS at 400 km feels g' ≈ 8.7 m/s² — astronauts float because they AND the station fall at the same rate, not because g is zero.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Variation in value of 'g' due to altitude and depth and Centre of mass and centre of gravity before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Weightlessness = free fall — an orbiting satellite accelerates toward Earth at exactly g', so everything inside falls together and presses on nothing; there is no gravity-free zone up there. Example: the ISS at 400 km feels g' ≈ 8.7 m/s² — astronauts float because they AND the station fall at the same rate, not because g is zero."
+      },
+      {
+        "stage": "Key principles",
+        "content": "v₀ = √(GM/r) — orbital speed depends only on radius, not satellite mass. · T = 2π√(r³/GM) — Kepler's third law: T² ∝ r³. · Higher orbit → slower speed, longer period. · E_total = −GMm/2r: bound orbit, with K = −U/2."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Orbital velocity: v₀ = √(GM/r) — set gravity equal to the required centripetal force (GMm/r² = mv²/r) and v falls out; 7.9 km/s for a grazing Earth orbit. · Near-surface orbital speed: v₀ = √(gR) · Time period: T = 2πr/v₀ = 2π√(r³/GM) · Orbital kinetic energy: K = GMm/2r — half the magnitude of the potential energy; total E = K + U = −GMm/2r, negative for any bound orbit."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Deep dive: gravity supplies exactly the centripetal force → Gravitation → Diagrams → Diagram: Motion of a satellite orbital velocity and - figure 3"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "LEO speed: v = √(gR) = √(9.8×6.4×10⁶) ≈ 7.9 km/s. · ISS period ≈ 93 minutes at r = 6.8×10⁶ m. · Geostationary altitude ≈ 35,800 km; v ≈ 3.08 km/s."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Deriving v₀ and T from equating gravity to centripetal force is a year-on-year question. · Finding the altitude for a given period (e.g., 2 h, 24 h) is a standard numerical. · Energy numericals (K, U, E) for a given orbit are frequently asked."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Centre of mass and centre of gravity",
+      "Read the core definition: Weightlessness = free fall — an orbiting satellite accelerates toward Earth at exactly g', so everything inside falls together and presses o…",
+      "Study Deep dive: gravity supplies exactly the centripetal force",
+      "Study Gravitation",
+      "Study Diagrams",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "W…",
+        "Or…"
+      ],
+      "mechanism": [
+        "Deep dive: gravity supplies exactly the centripetal force",
+        "Gravitation",
+        "Diagrams",
+        "Diagram: Motion of a satellite orbital velocity and - figure 3"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "N…",
+        "Ti…",
+        "Orb…",
+        "Tota…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "I…",
+        "Ge…",
+        "Moo…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…",
+        "❌ '…"
+      ],
+      "workedPractice": [
+        "…",
+        "F…",
+        "A…",
+        "Why…"
+      ],
+      "examFocus": [
+        "…",
+        "F…",
+        "En…",
+        "Con…"
+      ]
+    },
+    "summary": "A satellite orbits when gravity supplies the centripetal force: v₀ = √(GM/r) and T = 2π√(r³/GM). Energy is K = GMm/2r, U = −GMm/r, E = −GMm/2r. Orbital speed is mass-independent; higher orbits are slower but longer-period. Weightlessness arises from continuous free fall."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "A satellite orbits at 200 km above Earth. Find its orbital speed and period.",
+      "Find the height at which a satellite has an orbital period of 2 hours.",
+      "A satellite of mass 1000 kg orbits at r = 7×10⁶ m. Compute K, U and E.",
+      "Why is a satellite's orbital speed independent of its mass?",
+      "Show that T² ∝ r³ (Kepler's third law) from the orbit equations."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Motion of a satellite: orbital velocity and time period of the satellite\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Motion of a satellite: orbital velocity and time period of the satellite — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "v₀ = √(GM/r) — orbital speed depends only on radius, not satellite mass.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "T = 2π√(r³/GM) — Kepler's third law: T² ∝ r³.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "Higher orbit → slower speed, longer period.",
+          "concept"
+        ],
+        [
+          "Key point 4",
+          "E_total = −GMm/2r: bound orbit, with K = −U/2.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Orbital velocity: v₀ = √(GM/r) — set gravity equal to the required centripetal force (GMm/r² = mv²/r) and v falls out; 7.9 km/s for a grazing Earth orbit.",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Near-surface orbital speed: v₀ = √(gR)",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "❌ 'A satellite must be above the atmosphere to feel no gravity.' ✅ A satellite feels gravity at every altitude",
+          "it is in continuous free fall. It never falls to Earth because its forward speed curves its fall into an orbit."
+        ],
+        [
+          "Common error",
+          "❌ 'Weightlessness means g = 0 on the ISS.' ✅ g at 400 km is ≈ 8.7 m/s² (89% of surface). Astronauts float because both they and the station accelerate toward Earth together (free fall)."
+        ],
+        [
+          "❌ 'Heavier satellites orbit slower.' ✅ Orbital speed is independent of the satellite's mass",
+          "v₀ = √(GM/r)."
+        ],
+        [
+          "Common error",
+          "❌ 'Higher orbit → faster speed.' ✅ Higher orbit means SLOWER speed (v₀ = √(GM/r)) but a LONGER period. To reach a higher orbit you must speed up at launch; once there, the circular speed is lower."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Orbital velocity: v₀ = √(GM/r) — set gravity equal to the required centripetal force (GMm/r² = mv²/r) and v falls out; 7.9 km/s for a grazing Earth orbit.",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Near-surface orbital speed: v₀ = √(gR)",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Time period: T = 2πr/v₀ = 2π√(r³/GM)",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Near surface: v₀ = √(gR) ≈ 7.9 km/s — remember this anchor value.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "T applet: for the ISS (≈ 90 min) confirm with T = 2π√(r³/GM).",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "To find height for a given T: first find r = (GMT²/4π²)^(1/3), then subtract R.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The orbital velocity of a satellite is given by:",
+          "B"
+        ],
+        [
+          "Q2",
+          "The period of a satellite in orbit is:",
+          "B"
+        ],
+        [
+          "Q3",
+          "As the orbital radius increases, the orbital speed:",
+          "B"
+        ],
+        [
+          "Q4",
+          "The total energy of a satellite in circular orbit is:",
+          "B"
+        ],
+        [
+          "Q5",
+          "Astronauts float in the ISS because:",
+          "B"
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Velocity–time relation",
+      "type": "line-graph",
+      "xAxis": "Time (s)",
+      "yAxis": "Velocity (m/s)",
+      "relation": "Slope gives acceleration; area under curve gives displacement",
+      "shapeDescription": "Straight line for uniform acceleration; curved for non-uniform acceleration",
+      "examUse": "Read slope and area in 5-mark SAQ / 8-mark LAQ",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Motion of a satellite: orbital velocity and time period of the satellite — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Motion of a satellite: orbital velocity and time period of the satellite Gravitation diagram",
+      "schematic": true,
+      "nodes": [
+        "Centre of mass and centre of gravity",
+        "Motion of a satellite: orbital velocity and time period of the satellite",
+        "Deep dive: gravity supplies exactly the centripetal force",
+        "Gravitation",
+        "Diagrams",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Motion of a satellite: orbital velocity and time period of the satellite — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Motion of a satellite: orbital velocity and time period of the satellite labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "v₀ = √(GM/r) — orbital speed depends only on radius, not satellite mass.",
+        "T = 2π√(r³/GM) — Kepler's third law: T² ∝ r³.",
+        "Higher orbit → slower speed, longer period.",
+        "Orbital velocity: v₀ = √(GM/r) — set gravity equal to the required centripetal force (GMm/r² = mv²/r) and v falls out; 7.9 km/s for a grazing Earth orbit.",
+        "Near-surface orbital speed: v₀ = √(gR)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Motion of a satellite: orbital velocity and time period of the satellite",
+    "classification": "NEB high priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "A satellite orbits when gravity supplies the centripetal force: v₀ = √(GM/r) and T = 2π√(r³/GM). Energy is K = GMm/2r, U = −GMm/r, E = −GMm/2r. Orbital speed is mass-independent; higher orbits are slower but longer-period. Weightlessness arises from continuous free fall.",
+          "Weightlessness = free fall — an orbiting satellite accelerates toward Earth at exactly g', so everything inside falls together and presses on nothing; there is no gravity-free zone up there. Example: the ISS at 400 km feels g' ≈ 8.7 m/s² — astronauts float because they AND the station fall at the same rate, not because g is zero.",
+          "Orbital velocity — v₀ = √(GM/r): the speed at which gravity exactly supplies the centripetal force. Example: at r = R (grazing orbit), v₀ = √(gR) ≈ 7.9 km/s; launching slower means falling back, faster means an elliptical or escape path.",
+          "Kinetic and total energy — K = GMm/2r and E = −GMm/2r (half the potential): the negative total energy is the 'binding' that keeps the satellite owned by the planet. Example: doubling r halves the kinetic energy and makes the total energy less negative — larger orbits are slower and less tightly bound.",
+          "v₀ = √(GM/r) — orbital speed depends only on radius, not satellite mass.",
+          "T = 2π√(r³/GM) — Kepler's third law: T² ∝ r³."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Deep dive: gravity supplies exactly the centripetal force",
+          "Gravitation",
+          "Diagrams",
+          "Diagram: Motion of a satellite orbital velocity and - figure 3",
+          "The orbital velocity of a satellite is v₀ = √(GM/r).",
+          "The period of revolution is T = 2π√(r³/GM)."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Orbital velocity: v₀ = √(GM/r) — set gravity equal to the required centripetal force (GMm/r² = mv²/r) and v falls out; 7.9 km/s for a grazing Earth orbit.",
+          "Near-surface orbital speed: v₀ = √(gR)",
+          "Time period: T = 2πr/v₀ = 2π√(r³/GM)",
+          "Orbital kinetic energy: K = GMm/2r — half the magnitude of the potential energy; total E = K + U = −GMm/2r, negative for any bound orbit.",
+          "Total energy: E = −GMm/2r (E = U/2, K = −U/2)"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "LEO speed: v = √(gR) = √(9.8×6.4×10⁶) ≈ 7.9 km/s.",
+          "ISS period ≈ 93 minutes at r = 6.8×10⁶ m.",
+          "Geostationary altitude ≈ 35,800 km; v ≈ 3.08 km/s.",
+          "Moon period ≈ 27.3 days from T = 2π√(r³/GM)."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ 'A satellite must be above the atmosphere to feel no gravity.' ✅ A satellite feels gravity at every altitude — it is in continuous free fall. It never falls to Earth because its forward speed curves its fall into an orbit.",
+          "❌ 'Weightlessness means g = 0 on the ISS.' ✅ g at 400 km is ≈ 8.7 m/s² (89% of surface). Astronauts float because both they and the station accelerate toward Earth together (free fall).",
+          "❌ 'Heavier satellites orbit slower.' ✅ Orbital speed is independent of the satellite's mass: v₀ = √(GM/r).",
+          "❌ 'Higher orbit → faster speed.' ✅ Higher orbit means SLOWER speed (v₀ = √(GM/r)) but a LONGER period. To reach a higher orbit you must speed up at launch; once there, the circular speed is lower."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Near surface: v₀ = √(gR) ≈ 7.9 km/s — remember this anchor value.",
+          "T applet: for the ISS (≈ 90 min) confirm with T = 2π√(r³/GM).",
+          "To find height for a given T: first find r = (GMT²/4π²)^(1/3), then subtract R.",
+          "Deriving v₀ and T from equating gravity to centripetal force is a year-on-year question.",
+          "Finding the altitude for a given period (e.g., 2 h, 24 h) is a standard numerical."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "A satellite orbits at 200 km above Earth. Find its orbital speed and period.",
+          "Find the height at which a satellite has an orbital period of 2 hours."
+        ]
+      }
+    ]
+  }
 }

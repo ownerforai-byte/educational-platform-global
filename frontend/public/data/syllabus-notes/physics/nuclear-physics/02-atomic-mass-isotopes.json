@@ -296,61 +296,60 @@
     }
   ],
   "mindmap": {
-    "centralConcept": "Atomic mass, isotopes and nuclear notation",
+    "centralConcept": "Atomic mass; isotopes",
+    "classification": "NEB medium priority",
     "branches": [
       {
-        "topic": "Level 1 — Foundation",
-        "subtopics": [
-          {
-            "name": "Atomic mass unit",
-            "points": [
-              "1 u is one twelfth the mass of a carbon-12 atom",
-              "1 u = 1.66 x 10^-27 kg = 931.5 MeV/c^2",
-              "Atomic masses are measured relative to carbon-12 by definition"
-            ]
-          },
-          {
-            "name": "Isotopes",
-            "points": [
-              "Same number of protons, different number of neutrons",
-              "Chemically almost identical, physically different in mass and stability",
-              "Example: U-235 and U-238"
-            ]
-          }
+        "topic": "Core definition",
+        "details": [
+          "The **atomic mass unit** is 1/12 of carbon-12: 1 u = 1.66×10⁻²⁷ kg. **Isotopes** share Z but differ in A (¹H, ²H, ³H; ³⁵Cl/³⁷Cl), **isobars** share A (⁴⁰Ar/⁴⁰Ca), **isotones** share N; chlorine's 35.5 u is the weighted average (75% × 35 + 25% × 37). Radioactive isotopes decay with **decay constant** λ — the per-second decay probability (NEB 2024, 2m): N = N₀e^(−λt), half-life T₁/₂ = 0.693/λ, mean life τ = 1/λ. After n half-lives the surviving fraction is (1/2)ⁿ (NEB 2020, 1m); NEB 2023's 8-day sample after 24 days keeps 1/8 of its atoms and 1/8 of its 800 Bq activity — 100 Bq.",
+          "**Activity decays by the same factor as the atom count** — both ∝ N.",
+          "1 u = 1.66×10⁻²⁷ kg; T₁/₂ = 0.693/λ; fraction left after n half-lives = (1/2)ⁿ."
         ]
       },
       {
-        "topic": "Level 2 — Core",
-        "subtopics": [
-          {
-            "name": "Average atomic mass",
-            "points": [
-              "Weighted average over natural isotopic abundances",
-              "Chlorine's 35.5 arises from 75% Cl-35 and 25% Cl-37",
-              "Not an integer because it is an abundance-weighted mean"
-            ]
-          },
-          {
-            "name": "Isobars and isotones",
-            "points": [
-              "Isobars: same mass number A, different Z",
-              "Isotones: same number of neutrons N",
-              "Isomers: same nucleus in different energy states"
-            ]
-          }
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Same Element, Different Weight",
+          "2. Fundamental Concepts (NEB 2023, 2024, 2020)",
+          "3. Conceptual Relationships",
+          "4. Exam Orientation and Previous Year Questions (NEB)",
+          "\"The decay constant is the probability per unit time that a nucleus will decay.\""
         ]
       },
       {
-        "topic": "Level 3 — Upgraded",
-        "subtopics": [
-          {
-            "name": "Why isotopes matter",
-            "points": [
-              "U-235 is fissile while U-238 is not — enrichment separates them",
-              "Carbon-14 dating relies on the fixed ratio of C-14 to C-12 in living things",
-              "Medical isotopes such as Tc-99m are chosen for half-life and decay mode"
-            ]
-          }
+        "topic": "Formulas & rules",
+        "details": [
+          "- N = N₀e^(−λt)\n- T₁/₂ = 0.693/λ; τ = 1/λ\n- Fraction after n half-lives: (1/2)ⁿ\n- 1 u = 1.66×10⁻²⁷ kg",
+          "**Mass Defect Definition:** $\\Delta m = Z m_p + N m_n - M_{\\text{nucleus}}$ where $m_p \\approx 1.007276$ u, $m_n \\approx 1.008665$ u. The defect is always positive — the bound nucleus is lighter than its free constituents.",
+          "**Binding Energy Conversion:** $BE = \\Delta m \\cdot c^2 = \\Delta m \\times 931.494$ MeV. The binding energy is the energy needed to separate the nucleus into free nucleons. It is positive for bound nuclei.",
+          "**Isotope Chemistry vs Nuclear Properties:** Isotopes (same Z, different A) have identical chemical properties (electron configuration) but different nuclear masses, stabilities, and half-lives. Chemical separation is impossible; nuclear methods (centrifugation, diffusion, laser) are required."
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***NEB 2023*** — 8-day half-life: after 24 days, 1/8 remains; 800 Bq → 100 Bq."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**Isotopes: same Z. Isobars: same A. Isotones: same N** — three families, three different fixed numbers.",
+          "**T₁/₂ = 0.693/λ, not 1/λ** — the ln 2 matters."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"n = t/T₁/₂; fraction = (1/2)ⁿ; multiply the initial activity by the same fraction.\""
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks)",
+          "**Numerical (2m): A sample of half-life 10 days decays for 30 days. What fraction remains?** — n = 3 → (1/2)³ = 1/8."
         ]
       }
     ]
@@ -384,5 +383,351 @@
   ],
   "importantTasks": [
     "Compute one nuclear radius and one binding energy."
+  ],
+  "diagrams": [
+    {
+      "title": "Atomic mass; isotopes — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Atomic mass; isotopes Nuclear Physics diagram",
+      "schematic": true,
+      "nodes": [
+        "Nuclear density; mass number; atomic number",
+        "Atomic mass; isotopes",
+        "1. Topic Introduction — Same Element, Different Weight",
+        "2. Fundamental Concepts (NEB 2023, 2024, 2020)",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Atomic mass; isotopes — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Atomic mass; isotopes labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "1 u = 1.66×10⁻²⁷ kg; T₁/₂ = 0.693/λ; fraction left after n half-lives = (1/2)ⁿ.",
+        "- N = N₀e^(−λt)\n- T₁/₂ = 0.693/λ; τ = 1/λ\n- Fraction after n half-lives: (1/2)ⁿ\n- 1 u = 1.66×10⁻²⁷ kg"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "nuclear-physics",
+    "syllabusIndex": 74,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Nucleus: discovery of nucleus",
+      "Nuclear density; mass number; atomic number"
+    ],
+    "leadsTo": [
+      "Einstein's mass-energy relation",
+      "Mass defect, packing fraction, binding energy per nucleon",
+      "Creation and annihilation"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Nuclear Physics",
+    "nebPriorityScore": 58,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 74,
+    "nebQuestionNumbers": "Group B SAQ (5 marks)",
+    "askingPattern": "Group B SAQ (5 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Nuclear Physics), \"Atomic mass; isotopes\" is a quantitative concept topic. It builds on: Nucleus: discovery of nucleus; Nuclear density; mass number; atomic number. It prepares the learner for: Einstein's mass-energy relation; Mass defect, packing fraction, binding energy per nucleon. NEB asks it through Group B SAQ (5 marks).",
+    "coreConcept": "Activity decays by the same factor as the atom count — both ∝ N.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Nucleus: discovery of nucleus and Nuclear density; mass number; atomic number before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Activity decays by the same factor as the atom count — both ∝ N."
+      },
+      {
+        "stage": "Key principles",
+        "content": "1 u = 1.66×10⁻²⁷ kg; T₁/₂ = 0.693/λ; fraction left after n half-lives = (1/2)ⁿ. · Activity decays by the same factor as the atom count — both ∝ N."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- N = N₀e^(−λt)\n- T₁/₂ = 0.693/λ; τ = 1/λ\n- Fraction after n half-lives: (1/2)ⁿ\n- 1 u = 1.66×10⁻²⁷ kg · Mass Defect Definition: $\\Delta m = Z m_p + N m_n - M_{\\text{nucleus}}$ where $m_p \\approx 1.007276$ u, $m_n \\approx 1.008665$ u. The defect is always positive — the bound nucleus is lighter than its free constituents. · Binding Energy Conversion: $BE = \\Delta m \\cdot c^2 = \\Delta m \\times 931.494$ MeV. The binding energy is the energy needed to separate the nucleus into free nucleons. It is positive for bound nuclei. · Isotope Chemistry vs Nuclear Properties: Isotopes (same Z, different A) have identical chemical properties (electron configuration) but different nuclear masses, stabilities, and half-lives. Chemical separation is impossible; nuclear methods (centrifugation, diffusion, laser) are required."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Same Element, Different Weight → 2. Fundamental Concepts (NEB 2023, 2024, 2020) → 3. Conceptual Relationships → 4. Exam Orientation and Previous Year Questions (NEB)"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Mass Defect Definition: $\\Delta m = Z m_p + N m_n - M_{\\text{nucleus}}$ where $m_p \\approx 1.007276$ u, $m_n \\approx 1.008665$ u. The defect is always positive — the bound nucleus is lighter than its free constituents. · Binding Energy Conversion: $BE = \\Delta m \\cdot c^2 = \\Delta m \\times 931.494$ MeV. The binding energy is the energy needed to separate the nucleus into free nucleons. It is positive for bound nuclei. · Isotope Chemistry vs Nuclear Properties: Isotopes (same Z, different A) have identical chemical properties (electron configuration) but different nuclear masses, stabilities, and half-lives. Chemical separation is impossible; nuclear methods (centrifugation, diffusion, laser) are required."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "NEB 2023 — 8-day half-life: after 24 days, 1/8 remains; 800 Bq → 100 Bq. · Why is chlorine's atomic mass not a whole number?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "Define λ, quote T₁/₂ = ln2/λ and τ = 1/λ — three relations in one line. · \"n = t/T₁/₂; fraction = (1/2)ⁿ; multiply the initial activity by the same fraction.\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Nuclear density; mass number; atomic number",
+      "Read the core definition: Activity decays by the same factor as the atom count — both ∝ N.",
+      "Study 1. Topic Introduction — Same Element, Different Weight",
+      "Study 2. Fundamental Concepts (NEB 2023, 2024, 2020)",
+      "Study 3. Conceptual Relationships",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Same Element, Different Weight",
+        "2. Fundamental Concepts (NEB 2023, 2024, 2020)",
+        "3. Conceptual Relationships",
+        "4. Exam Orientation and Previous Year Questions (NEB)"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "*…",
+        "**…",
+        "**I…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "*…",
+        "**…",
+        "Cov…"
+      ],
+      "applications": [
+        "…",
+        "W…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "D…",
+        "Ex…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "The **atomic mass unit** is 1/12 of carbon-12: 1 u = 1.66×10⁻²⁷ kg. **Isotopes** share Z but differ in A (¹H, ²H, ³H; ³⁵Cl/³⁷Cl), **isobars** share A (⁴⁰Ar/⁴⁰Ca), **isotones** share N; chlorine's 35.5 u is the weighted average (75% × 35 + 25% × 37). Radioactive isotopes decay with **decay constant** λ — the per-second decay probability (NEB 2024, 2m): N = N₀e^(−λt), half-life T₁/₂ = 0.693/λ, mean life τ = 1/λ. After n half-lives the surviving fraction is (1/2)ⁿ (NEB 2020, 1m); NEB 2023's 8-day sample after 24 days keeps 1/8 of its atoms and 1/8 of its 800 Bq activity — 100 Bq."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**Numerical (2m): A sample of half-life 10 days decays for 30 days. What fraction remains?** — n = 3 → (1/2)³ = 1/8.",
+      "***NEB 2023*** — 8-day half-life: after 24 days, 1/8 remains; 800 Bq → 100 Bq.",
+      "Explain: 1 u = 1.66×10⁻²⁷ kg; T₁/₂ = 0.693/λ; fraction left after n half-lives = (1/2)ⁿ."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Atomic mass; isotopes\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Atomic mass; isotopes — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "1 u = 1.66×10⁻²⁷ kg; T₁/₂ = 0.693/λ; fraction left after n half-lives = (1/2)ⁿ.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- N = N₀e^(−λt)\n- T₁/₂ = 0.693/λ; τ = 1/λ\n- Fraction after n half-lives: (1/2)ⁿ\n- 1 u = 1.66×10⁻²⁷ kg",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Activity decays by the same factor as the atom count — both ∝ N.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Isotopes",
+          "same Z. Isobars — same A. Isotones — same N — three families, three different fixed numbers."
+        ],
+        [
+          "T₁/₂ = 0.693/λ, not 1/λ",
+          "the ln 2 matters."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- N = N₀e^(−λt)\n- T₁/₂ = 0.693/λ; τ = 1/λ\n- Fraction after n half-lives: (1/2)ⁿ\n- 1 u = 1.66×10⁻²⁷ kg",
+          "State symbols and conditions"
+        ],
+        [
+          "Condition / bound",
+          "Mass Defect Definition: $\\Delta m = Z m_p + N m_n - M_{\\text{nucleus}}$ where $m_p \\approx 1.007276$ u, $m_n \\approx 1.008665$ u. The defect is always positive — the bound nucleus is lighter than its free constituents.",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Binding Energy Conversion: $BE = \\Delta m \\cdot c^2 = \\Delta m \\times 931.494$ MeV. The binding energy is the energy needed to separate the nucleus into free nucleons. It is positive for bound nuclei.",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Isotope Chemistry vs Nuclear Properties: Isotopes (same Z, different A) have identical chemical properties (electron configuration) but different nuclear masses, stabilities, and half-lives. Chemical separation is imposs…",
+          "Check before applying"
+        ],
+        [
+          "Exam shortcut",
+          "\"n = t/T₁/₂; fraction = (1/2)ⁿ; multiply the initial activity by the same fraction.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "1 u equals:",
+          "A",
+          "1/12 of carbon-12."
+        ],
+        [
+          "Q2",
+          "NEB 2024: T₁/₂ =",
+          "B",
+          "ln 2 / λ."
+        ],
+        [
+          "Q3",
+          "NEB 2023: after 24 days (T₁/₂ = 8 d) the fraction left is:",
+          "C",
+          "3 half-lives."
+        ],
+        [
+          "Q4",
+          "NEB 2023: activity after 24 days from 800 Bq =",
+          "C",
+          "800/8."
+        ],
+        [
+          "Q5",
+          "NEB 2020: after n half-lives the fraction is:",
+          "A",
+          "Geometric halving."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Atomic mass; isotopes — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Atomic mass; isotopes Nuclear Physics diagram",
+      "schematic": true,
+      "nodes": [
+        "Nuclear density; mass number; atomic number",
+        "Atomic mass; isotopes",
+        "1. Topic Introduction — Same Element, Different Weight",
+        "2. Fundamental Concepts (NEB 2023, 2024, 2020)",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Atomic mass; isotopes — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Atomic mass; isotopes labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "1 u = 1.66×10⁻²⁷ kg; T₁/₂ = 0.693/λ; fraction left after n half-lives = (1/2)ⁿ.",
+        "- N = N₀e^(−λt)\n- T₁/₂ = 0.693/λ; τ = 1/λ\n- Fraction after n half-lives: (1/2)ⁿ\n- 1 u = 1.66×10⁻²⁷ kg"
+      ],
+      "source": "hd-enrichment"
+    }
   ]
 }

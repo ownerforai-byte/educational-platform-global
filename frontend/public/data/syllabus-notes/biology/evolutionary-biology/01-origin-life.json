@@ -545,5 +545,422 @@
   ],
   "numericals": [
     "Sequence drill: order the five stages from chemical evolution to first cells."
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Origin of Life — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Origin of Life  diagram",
+      "schematic": true,
+      "nodes": [
+        "Origin of Life",
+        "Origin of life",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Origin of Life — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Origin of Life labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Oparin-Haldane: reducing early atmosphere allowed chemical evolution.",
+        "Stages: simple organics → polymers → coacervates → self-replicating systems.",
+        "Miller-Urey (1953): produced amino acids from inorganic precursors.",
+        "Chemical evolution: Inorganic (CH4, NH3, H2O, H2) → Simple organics (amino acids, sugars, bases) → Polymers → Proto-cells → Life",
+        "Miller-Urey: electric sparks (lightning) + reducing atmosphere → amino acids"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "biology",
+    "unitId": "evolutionary-biology",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "biology",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Biology (), \"Origin of Life\" is a quantitative concept topic. It is an entry concept of this unit. It completes the unit's conceptual chain.",
+    "coreConcept": "Chemical evolution — life arose from non-living chemicals over ~1 billion years: simple gases → simple organics → polymers → protocells; no enzymes or genes were needed for the first steps, only energy and chemistry. Example: this is the only scientifically testable origin scenario — every step has laboratory support.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: ."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Chemical evolution — life arose from non-living chemicals over ~1 billion years: simple gases → simple organics → polymers → protocells; no enzymes or genes were needed for the first steps, only energy and chemistry. Example: this is the only scientifically testable origin scenario — every step has laboratory support."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Oparin-Haldane: reducing early atmosphere allowed chemical evolution. · Stages: simple organics → polymers → coacervates → self-replicating systems. · Miller-Urey (1953): produced amino acids from inorganic precursors. · RNA world: self-replicating, catalytic RNA may predate DNA/protein life."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Chemical evolution: Inorganic (CH4, NH3, H2O, H2) → Simple organics (amino acids, sugars, bases) → Polymers → Proto-cells → Life · Miller-Urey: electric sparks (lightning) + reducing atmosphere → amino acids"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Origin of life"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Miller-Urey (1953): electric discharge in CH4/NH3/H2O/H2 → glycine, alanine, aspartic acid. · Oparin's coacervates: protein solutions form droplets that can take up substances from the environment. · RNA ribozymes (e.g., self-splicing introns) demonstrate RNA can catalyse its own replication."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Explain the Oparin-Haldane theory with 4 stages. · Describe the Miller-Urey experiment (setup, conditions, results). · The RNA world hypothesis: early life used RNA as both genetic material and catalyst (ribozymes), with DNA and proteins taking over later — RNA's dual role explains how information storage and chemistry could begin in one molecule."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite:",
+      "Read the core definition: Chemical evolution — life arose from non-living chemicals over ~1 billion years: simple gases → simple organics → polymers → protocells; no…",
+      "Study Origin of life",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "C…",
+        "Op…"
+      ],
+      "mechanism": [
+        "Origin of life"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "M…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "O…",
+        "RN…",
+        "Hyd…"
+      ],
+      "commonErrors": [
+        "…",
+        "M…",
+        "Th…",
+        "Opa…"
+      ],
+      "workedPractice": [
+        "…",
+        "D…",
+        "Wh…",
+        "Dif…"
+      ],
+      "examFocus": [
+        "…",
+        "D…",
+        "Th…",
+        "Dif…"
+      ]
+    },
+    "summary": "The origin of life is explained by chemical evolution (abiogenesis). The Oparin-Haldane theory proposed that a reducing early atmosphere allowed inorganic molecules to form simple organics, then polymers, then proto-cells, then self-replicating life. The Miller-Urey experiment (1953) demonstrated that amino acids can form from inorganic precursors under early-Earth conditions. The RNA world hypothesis suggests self-replicating RNA preceded the DNA-protein world. Evidence from meteorites and hydrothermal vents supports chemical evolution."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "Explain the Oparin-Haldane theory of the origin of life.",
+      "Describe the Miller-Urey experiment and its significance.",
+      "What is the RNA world hypothesis?",
+      "Differentiate abiogenesis from spontaneous generation.",
+      "List three lines of evidence supporting chemical evolution."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Origin of Life\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Origin of Life — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Oparin-Haldane: reducing early atmosphere allowed chemical evolution.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Stages: simple organics → polymers → coacervates → self-replicating systems.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "Miller-Urey (1953): produced amino acids from inorganic precursors.",
+          "concept"
+        ],
+        [
+          "Key point 4",
+          "RNA world: self-replicating, catalytic RNA may predate DNA/protein life.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Chemical evolution: Inorganic (CH4, NH3, H2O, H2) → Simple organics (amino acids, sugars, bases) → Polymers → Proto-cells → Life",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Miller-Urey: electric sparks (lightning) + reducing atmosphere → amino acids",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "Abiogenesis ≠ spontaneous generation (spontaneous generation is the disproved idea that life arises from life daily; abiogenesis is the origin of life from non-life in primitive conditions)."
+        ],
+        [
+          "Common error",
+          "Miller-Urey proved organics CAN form from inorganics under early-Earth-like conditions; it did NOT prove life formed."
+        ],
+        [
+          "Common error",
+          "The early atmosphere was reducing (no free O2); free oxygen came later from photosynthetic cyanobacteria."
+        ],
+        [
+          "Common error",
+          "Oparin (Russia) and Haldane (UK) independently proposed similar chemical-evolution theories."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Chemical evolution: Inorganic (CH4, NH3, H2O, H2) → Simple organics (amino acids, sugars, bases) → Polymers → Proto-cells → Life",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Miller-Urey: electric sparks (lightning) + reducing atmosphere → amino acids",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Oparin-Haldane = O-H (Organics from Heat).",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Miller-Urey = M-U (Made Urea... no — Made amino acids from Urey's setup).",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Reducing atmosphere = no O2 = CH4, NH3, H2, H2O.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The Miller-Urey experiment produced:",
+          "B"
+        ],
+        [
+          "Q2",
+          "The Oparin-Haldane theory proposed that the early atmosphere was:",
+          "B"
+        ],
+        [
+          "Q3",
+          "The \"RNA world\" hypothesis suggests that:",
+          "B"
+        ],
+        [
+          "Q4",
+          "Abiogenesis refers to:",
+          "B"
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Titration pH curve",
+      "type": "sigmoid-curve",
+      "xAxis": "Volume of titrant added",
+      "yAxis": "pH",
+      "relation": "Sharp pH jump near the equivalence point",
+      "shapeDescription": "Flat buffer region followed by steep inflection at endpoint",
+      "examUse": "Select indicator and identify equivalence point",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Origin of Life — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Origin of Life  diagram",
+      "schematic": true,
+      "nodes": [
+        "Origin of Life",
+        "Origin of life",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Origin of Life — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Origin of Life labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Oparin-Haldane: reducing early atmosphere allowed chemical evolution.",
+        "Stages: simple organics → polymers → coacervates → self-replicating systems.",
+        "Miller-Urey (1953): produced amino acids from inorganic precursors.",
+        "Chemical evolution: Inorganic (CH4, NH3, H2O, H2) → Simple organics (amino acids, sugars, bases) → Polymers → Proto-cells → Life",
+        "Miller-Urey: electric sparks (lightning) + reducing atmosphere → amino acids"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Origin of Life",
+    "classification": "Syllabus topic",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "The origin of life is explained by chemical evolution (abiogenesis). The Oparin-Haldane theory proposed that a reducing early atmosphere allowed inorganic molecules to form simple organics, then polymers, then proto-cells, then self-replicating life. The Miller-Urey experiment (1953) demonstrated that amino acids can form from inorganic precursors under early-Earth conditions. The RNA world hypothesis suggests self-replicating RNA preceded the DNA-protein world. Evidence from meteorites and hydrothermal vents supports chemical evolution.",
+          "Chemical evolution — life arose from non-living chemicals over ~1 billion years: simple gases → simple organics → polymers → protocells; no enzymes or genes were needed for the first steps, only energy and chemistry. Example: this is the only scientifically testable origin scenario — every step has laboratory support.",
+          "Oparin–Haldane theory — independently proposed (Oparin 1924, Haldane 1929) that the primitive reducing atmosphere (CH₄, NH₃, H₂, H₂O vapour — no O₂) plus UV lightning and volcanic energy drove organic synthesis in a warm 'primordial soup' sea. Example: no free O₂ was essential — oxygen would have oxidised the fragile organics before they could accumulate.",
+          "Miller–Urey experiment — 1953: a sealed apparatus circulated CH₄, NH₃, H₂ and water past electric sparks for a week; the condensate yielded amino acids (glycine, alanine), hydroxy acids and later experiments added nucleotide bases. Example: ~15% of the carbon input became organic compounds — proof that the Oparin–Haldane chemistry is real chemistry, not speculation.",
+          "Oparin-Haldane: reducing early atmosphere allowed chemical evolution.",
+          "Stages: simple organics → polymers → coacervates → self-replicating systems."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Origin of life",
+          "Life arose from non-living matter through gradual chemical evolution.",
+          "The Miller-Urey experiment provided experimental support for chemical evolution."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Chemical evolution: Inorganic (CH4, NH3, H2O, H2) → Simple organics (amino acids, sugars, bases) → Polymers → Proto-cells → Life",
+          "Miller-Urey: electric sparks (lightning) + reducing atmosphere → amino acids"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Miller-Urey (1953): electric discharge in CH4/NH3/H2O/H2 → glycine, alanine, aspartic acid.",
+          "Oparin's coacervates: protein solutions form droplets that can take up substances from the environment.",
+          "RNA ribozymes (e.g., self-splicing introns) demonstrate RNA can catalyse its own replication.",
+          "Hydrothermal vent microbes (chemoautotrophs) suggest life's earliest energy source may have been chemical, not solar."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "Abiogenesis ≠ spontaneous generation (spontaneous generation is the disproved idea that life arises from life daily; abiogenesis is the origin of life from non-life in primitive conditions).",
+          "Miller-Urey proved organics CAN form from inorganics under early-Earth-like conditions; it did NOT prove life formed.",
+          "The early atmosphere was reducing (no free O2); free oxygen came later from photosynthetic cyanobacteria.",
+          "Oparin (Russia) and Haldane (UK) independently proposed similar chemical-evolution theories."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Oparin-Haldane = O-H (Organics from Heat).",
+          "Miller-Urey = M-U (Made Urea... no — Made amino acids from Urey's setup).",
+          "Reducing atmosphere = no O2 = CH4, NH3, H2, H2O.",
+          "Explain the Oparin-Haldane theory with 4 stages.",
+          "Describe the Miller-Urey experiment (setup, conditions, results)."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Explain the Oparin-Haldane theory of the origin of life.",
+          "Describe the Miller-Urey experiment and its significance."
+        ]
+      }
+    ]
+  }
 }

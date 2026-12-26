@@ -341,6 +341,437 @@
       "caption": "Thomson plum pudding model vs Rutherford",
       "imageUrl": null,
       "searchQuery": "Thomson plum pudding Rutherford model comparison"
+    },
+    {
+      "title": "Orbitals and shape of s and p orbitals only — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Orbitals and shape of s and p orbitals only Atomic Structure diagram",
+      "schematic": true,
+      "nodes": [
+        "Quantum numbers",
+        "Orbitals and shape of s and p orbitals only",
+        "Orbitals and shape of s and p orbitals only",
+        "2. Fundamental Conceptual Understanding",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Orbitals and shape of s and p orbitals only — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Orbitals and shape of s and p orbitals only labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "s: spherical, 1 per shell, 2 e⁻, radial nodes n-1, non-directional, high penetration.",
+        "p: dumbbell, 3 per shell (px, py, pz), 6 e⁻, 1 nodal plane each.",
+        "Nodes: radial = n-l-1, angular = l, total = n-1.",
+        "Radial (spherical) nodes = n − l − 1: a 3p orbital (n=3, l=1) has one radial node — a spherical surface where the probability density falls to zero.",
+        "Angular (planar/conical) nodes = l: a p orbital's one angular node is the nodal plane through the nucleus where |ψ|² = 0."
+      ],
+      "source": "hd-enrichment"
     }
-  ]
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "atomic-structure",
+    "syllabusIndex": 131,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Elementary idea of quantum mechanical model: de Broglie's wave equation",
+      "Heisenberg's Uncertainty Principle and concept of probability",
+      "Quantum numbers"
+    ],
+    "leadsTo": [
+      "Aufbau principle, Pauli's exclusion principle, Hund's rule and electronic configurations of atoms and ions (up to atomic no. 30)"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Structure & morphology",
+    "bloomLevel": "Understand",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Atomic Structure",
+    "nebPriorityScore": 47,
+    "nebPriorityTier": "low",
+    "nebPriorityRank": 131,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (Atomic Structure), \"Orbitals and shape of s and p orbitals only\" is a structure & morphology topic. It builds on: Heisenberg's Uncertainty Principle and concept of probability; Quantum numbers. It prepares the learner for: Aufbau principle, Pauli's exclusion principle, Hund's rule and electronic configurations of atoms and ions (up to atomic no. 30). NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Hybridisation and VSEPR agree by construction: the domain count from VSEPR equals the hybrid count from VBT — use VSEPR for shape, hybridisation for the orbital explanation behind it.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Heisenberg's Uncertainty Principle and concept of probability and Quantum numbers before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Hybridisation and VSEPR agree by construction: the domain count from VSEPR equals the hybrid count from VBT — use VSEPR for shape, hybridisation for the orbital explanation behind it."
+      },
+      {
+        "stage": "Key principles",
+        "content": "s: spherical, 1 per shell, 2 e⁻, radial nodes n-1, non-directional, high penetration. · p: dumbbell, 3 per shell (px, py, pz), 6 e⁻, 1 nodal plane each. · Nodes: radial = n-l-1, angular = l, total = n-1. · Penetration s > p > d > f → energy s < p < d < f (same n)."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Radial (spherical) nodes = n − l − 1: a 3p orbital (n=3, l=1) has one radial node — a spherical surface where the probability density falls to zero. · Angular (planar/conical) nodes = l: a p orbital's one angular node is the nodal plane through the nucleus where |ψ|² = 0. · Total nodes = radial + angular = (n − l − 1) + l = n − 1: a 3s orbital (n=3) carries two radial nodes even though it is spherical. · P(r) = 4πr²|R(r)|² dr (radial probability)"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Orbitals and shape of s and p orbitals only → 2. Fundamental Conceptual Understanding → 3. Scientific Definitions → 4. Detailed Explanation"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Covers only: s and p orbital shapes, nodes, penetration, radial probability, box diagrams (within Atomic Structure). · Out of scope: d/f orbital shapes, detailed hybridization, MO theory — later units. · State the limit/condition where a rule stops being valid before applying it."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "3p: 1 radial node, 1 angular node (nodal plane), total 2 nodes. · 4s: 3 radial nodes, 0 angular nodes, total 3 nodes. · N (Z=7): 2p³ → ↑ ↑ ↑ (3 unpaired, paramagnetic)."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Name the axes for the three p orbitals and state the nodal plane — two diagram marks. · Count domains → hybrid: 2 sp, 3 sp², 4 sp³, 5 sp³d, 6 sp³d², 7 sp³d³. s-character: \"sp 50, sp² 33, sp³ 25 — more s, stronger, shorter, wider angle.\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Quantum numbers",
+      "Read the core definition: Hybridisation and VSEPR agree by construction: the domain count from VSEPR equals the hybrid count from VBT — use VSEPR for shape, hybridisa…",
+      "Study Orbitals and shape of s and p orbitals only",
+      "Study 2. Fundamental Conceptual Understanding",
+      "Study 3. Scientific Definitions",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "H…"
+      ],
+      "mechanism": [
+        "Orbitals and shape of s and p orbitals only",
+        "2. Fundamental Conceptual Understanding",
+        "3. Scientific Definitions",
+        "4. Detailed Explanation"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "A…",
+        "To…",
+        "P(r…",
+        "r_mp…",
+        "Penet…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "O…",
+        "St…"
+      ],
+      "applications": [
+        "…",
+        "4…",
+        "N…",
+        "O (…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…",
+        "❌ p…"
+      ],
+      "workedPractice": [
+        "…",
+        "S…",
+        "SH…",
+        "SHO…"
+      ],
+      "examFocus": [
+        "…",
+        "C…"
+      ]
+    },
+    "summary": "s orbitals: spherical, 1 per shell, 2 e⁻, radial nodes = n-1, non-directional, high penetration. p orbitals: dumbbell, 3 per shell (px, py, pz), 6 e⁻, 1 angular node (nodal plane: px→yz, py→xz, pz→xy), directional, forms π bonds. Nodes: radial = n-l-1, angular = l, total = n-1. Penetration: s > p > d > f → energy s < p < d < f (same n). Radial probability P(r) = 4πr²|R|²; peak at r_mp = n²a₀/Z. Box diagrams: n+l rule (Aufbau), Hund's (singly first, parallel), Pauli (max 2 opposite). Paramagnetic = unpaired e⁻; Diamagnetic = all paired. Figures: s/p shapes, radial probability curves, nodal surfaces, box diagrams for C/N/O/F/Ne."
+  },
+  "comprehension": {
+    "bloomLevel": "Understand",
+    "conceptualQuestions": [
+      "SHORT (2 marks): Define orbital and distinguish it from Bohr's orbit.",
+      "SHORT (3 marks): Describe the shapes of s and p orbitals with their nodal planes.",
+      "SHORT (2 marks): How many radial and angular nodes in a 3p orbital?",
+      "SHORT (2 marks): What is the radial probability distribution? Give the formula.",
+      "SHORT (3 marks): Explain penetration and why s orbitals have lower energy than p in the same shell."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Orbitals and shape of s and p orbitals only\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Orbitals and shape of s and p orbitals only — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "s: spherical, 1 per shell, 2 e⁻, radial nodes n-1, non-directional, high penetration.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "p: dumbbell, 3 per shell (px, py, pz), 6 e⁻, 1 nodal plane each.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "Nodes: radial = n-l-1, angular = l, total = n-1.",
+          "concept"
+        ],
+        [
+          "Key point 4",
+          "Penetration s > p > d > f → energy s < p < d < f (same n).",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Radial (spherical) nodes = n − l − 1: a 3p orbital (n=3, l=1) has one radial node — a spherical surface where the probability density falls to zero.",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Angular (planar/conical) nodes = l: a p orbital's one angular node is the nodal plane through the nucleus where |ψ|² = 0.",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "❌ s orbital has no radial nodes. ✅ 1s",
+          "0; 2s — 1; 3s — 2; radial nodes = n-1."
+        ],
+        [
+          "❌ p orbital has no radial nodes. ✅ 2p",
+          "0; 3p — 1; 4p — 2; radial nodes = n-2."
+        ],
+        [
+          "❌ |ψ|² maximum = radial probability peak. ✅ 1s",
+          "|ψ|² max at nucleus; P(r) peak at a₀."
+        ],
+        [
+          "Common error",
+          "❌ p orbitals have no radial nodes. ✅ Only 2p has 0; 3p, 4p have radial nodes."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Radial (spherical) nodes = n − l − 1: a 3p orbital (n=3, l=1) has one radial node — a spherical surface where the probability density falls to zero.",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Angular (planar/conical) nodes = l: a p orbital's one angular node is the nodal plane through the nucleus where |ψ|² = 0.",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Total nodes = radial + angular = (n − l − 1) + l = n − 1: a 3s orbital (n=3) carries two radial nodes even though it is spherical.",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Count domains → hybrid: 2 sp, 3 sp², 4 sp³, 5 sp³d, 6 sp³d², 7 sp³d³. s-character: \"sp 50, sp² 33, sp³ 25 — more s, stronger, shorter, wider angle.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The shape of a p orbital is:",
+          "B",
+          "p orbitals are dumbbell-shaped along one axis with a nodal plane."
+        ],
+        [
+          "Q2",
+          "The number of p orbitals in a shell (n ≥ 2) is:",
+          "B",
+          "m = −1, 0, +1 for l = 1 → three orientations."
+        ],
+        [
+          "Q3",
+          "An s orbital is:",
+          "B",
+          "s orbitals have l = 0 and spherical symmetry."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Frequency distribution",
+      "type": "bar-or-histogram",
+      "xAxis": "Class interval or outcome",
+      "yAxis": "Frequency or probability",
+      "relation": "Area under probability distribution sums to 1",
+      "shapeDescription": "Bars or bell-shaped density depending on discrete/continuous data",
+      "examUse": "Read mean, median, mode and spread",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Orbitals and shape of s and p orbitals only — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Orbitals and shape of s and p orbitals only Atomic Structure diagram",
+      "schematic": true,
+      "nodes": [
+        "Quantum numbers",
+        "Orbitals and shape of s and p orbitals only",
+        "Orbitals and shape of s and p orbitals only",
+        "2. Fundamental Conceptual Understanding",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Orbitals and shape of s and p orbitals only — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Orbitals and shape of s and p orbitals only labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "s: spherical, 1 per shell, 2 e⁻, radial nodes n-1, non-directional, high penetration.",
+        "p: dumbbell, 3 per shell (px, py, pz), 6 e⁻, 1 nodal plane each.",
+        "Nodes: radial = n-l-1, angular = l, total = n-1.",
+        "Radial (spherical) nodes = n − l − 1: a 3p orbital (n=3, l=1) has one radial node — a spherical surface where the probability density falls to zero.",
+        "Angular (planar/conical) nodes = l: a p orbital's one angular node is the nodal plane through the nucleus where |ψ|² = 0."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Orbitals and shape of s and p orbitals only",
+    "classification": "NEB low priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "s orbitals: spherical, 1 per shell, 2 e⁻, radial nodes = n-1, non-directional, high penetration. p orbitals: dumbbell, 3 per shell (px, py, pz), 6 e⁻, 1 angular node (nodal plane: px→yz, py→xz, pz→xy), directional, forms π bonds. Nodes: radial = n-l-1, angular = l, total = n-1. Penetration: s > p > d > f → energy s < p < d < f (same n). Radial probability P(r) = 4πr²|R|²; peak at r_mp = n²a₀/Z. Box diagrams: n+l rule (Aufbau), Hund's (singly first, parallel), Pauli (max 2 opposite). Paramagnetic = unpaired e⁻; Diamagnetic = all paired. Figures: s/p shapes, radial probability curves, nodal surfaces, box diagrams for C/N/O/F/Ne.",
+          "Hybridisation and VSEPR agree by construction: the domain count from VSEPR equals the hybrid count from VBT — use VSEPR for shape, hybridisation for the orbital explanation behind it.",
+          "s: spherical, 1 per shell, 2 e⁻, radial nodes n-1, non-directional, high penetration.",
+          "p: dumbbell, 3 per shell (px, py, pz), 6 e⁻, 1 nodal plane each."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Orbitals and shape of s and p orbitals only",
+          "2. Fundamental Conceptual Understanding",
+          "3. Scientific Definitions",
+          "4. Detailed Explanation",
+          "\"Hybridisation is the process of intermixing of orbitals of slightly different energies so as to redistribute their energies, resulting in the formation of new set of orbitals of equivalent energies and shape.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Radial (spherical) nodes = n − l − 1: a 3p orbital (n=3, l=1) has one radial node — a spherical surface where the probability density falls to zero.",
+          "Angular (planar/conical) nodes = l: a p orbital's one angular node is the nodal plane through the nucleus where |ψ|² = 0.",
+          "Total nodes = radial + angular = (n − l − 1) + l = n − 1: a 3s orbital (n=3) carries two radial nodes even though it is spherical.",
+          "P(r) = 4πr²|R(r)|² dr (radial probability)",
+          "r_mp = n²a₀/Z (most probable radius for hydrogen-like)"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "3p: 1 radial node, 1 angular node (nodal plane), total 2 nodes.",
+          "4s: 3 radial nodes, 0 angular nodes, total 3 nodes.",
+          "N (Z=7): 2p³ → ↑ ↑ ↑ (3 unpaired, paramagnetic).",
+          "O (Z=8): 2p⁴ → ↑↓ ↑ ↑ (2 unpaired, paramagnetic)."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ s orbital has no radial nodes. ✅ 1s: 0; 2s: 1; 3s: 2; radial nodes = n-1.",
+          "❌ p orbital has no radial nodes. ✅ 2p: 0; 3p: 1; 4p: 2; radial nodes = n-2.",
+          "❌ |ψ|² maximum = radial probability peak. ✅ 1s: |ψ|² max at nucleus; P(r) peak at a₀.",
+          "❌ p orbitals have no radial nodes. ✅ Only 2p has 0; 3p, 4p have radial nodes."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Count domains → hybrid: 2 sp, 3 sp², 4 sp³, 5 sp³d, 6 sp³d², 7 sp³d³. s-character: \"sp 50, sp² 33, sp³ 25 — more s, stronger, shorter, wider angle.\"",
+          "Name the axes for the three p orbitals and state the nodal plane — two diagram marks."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "SHORT (2 marks): Define orbital and distinguish it from Bohr's orbit.",
+          "SHORT (3 marks): Describe the shapes of s and p orbitals with their nodal planes."
+        ]
+      }
+    ]
+  }
 }

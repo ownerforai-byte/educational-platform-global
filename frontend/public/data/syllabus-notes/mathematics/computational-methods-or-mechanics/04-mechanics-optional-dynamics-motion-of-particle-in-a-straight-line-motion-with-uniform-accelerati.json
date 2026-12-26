@@ -190,5 +190,440 @@
   "importantStatements": [
     "For motion with uniform acceleration, the velocity changes linearly with time and the displacement changes quadratically.",
     "The area under a velocity–time graph represents the displacement of the particle."
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Mechanics (optional): Dynamics — motion of particle in a straight line, motion with uniform acceleration, motion under gravity, motion down a smooth inclined plane — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Mechanics (optional): Dynamics — motion of particle in a straight line, motion with uniform acceleration, motion under gravity, motion down a smooth inclined plane Computational Methods or Mechanics diagram",
+      "schematic": true,
+      "nodes": [
+        "Mechanics (optional): Statics — forces and resultant forces, parallelogram law of forces, composition and resolution of forces, resultant of coplanar forces acting on a point",
+        "Mechanics (optional): Dynamics — motion of particle in a straight line, motion with uniform acceleration, motion under gravity, motion down a smooth inclined plane",
+        "Mechanics (optional): Dynamics — motion of particle in a straight line, motion with uniform acceleration, motion under gravity, motion down a smooth inclined plane",
+        "3. Formula sheet",
+        "4. Methods and standard forms",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Mechanics (optional): Dynamics — motion of particle in a straight line, motion with uniform acceleration, motion under gravity, motion down a smooth inclined plane — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Mechanics (optional): Dynamics — motion of particle in a straight line, motion with uniform acceleration, motion under gravity, motion down a smooth inclined plane labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "• Mechanics",
+        "• Optional",
+        "• : Dynamics — motion of particle in a straight line",
+        "F = ma",
+        "J = F·Δt = m·Δv"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "mathematics",
+    "unitId": "computational-methods-or-mechanics",
+    "syllabusIndex": 26,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Numerical computation: roots of algebraic and transcendental equations (bisection and Newton-Raphson method)",
+      "Numerical integration: Trapezoidal rule and Simpson's rule",
+      "Mechanics (optional): Statics — forces and resultant forces, parallelogram law of forces, composition and resolution of forces, resultant of coplanar forces acting on a point"
+    ],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "mathematics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Computational Methods or Mechanics",
+    "nebPriorityScore": 42,
+    "nebPriorityTier": "low",
+    "nebPriorityRank": 26,
+    "nebQuestionNumbers": "Group B SAQ (5 marks)",
+    "askingPattern": "Group B SAQ (5 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Mathematics (Computational Methods or Mechanics), \"Mechanics (optional): Dynamics — motion of particle in a straight line, motion with uniform acceleration, motion under gravity, motion down a smooth inclined plane\" is a quantitative concept topic. It builds on: Numerical integration: Trapezoidal rule and Simpson's rule; Mechanics (optional): Statics — forces and resultant forces, parallelogram law of forces, composition and resolution of forces, resultant of coplanar forces acting on a point. It completes the unit's conceptual chain. NEB asks it through Group B SAQ (5 marks).",
+    "coreConcept": "The four equations of uniform acceleration: v = u + at, s = ut + ½at², v² = u² + 2as, s = (u+v)t/2 — pick the one omitting the quantity you neither know nor need. Example: braking from 20 m/s over 50 m: v² = u² + 2as gives a = −4 m/s².",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Numerical integration: Trapezoidal rule and Simpson's rule and Mechanics (optional): Statics — forces and resultant forces, parallelogram law of forces, composition and resolution of forces, resultant of coplanar forces acting on a point before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "The four equations of uniform acceleration: v = u + at, s = ut + ½at², v² = u² + 2as, s = (u+v)t/2 — pick the one omitting the quantity you neither know nor need. Example: braking from 20 m/s over 50 m: v² = u² + 2as gives a = −4 m/s²."
+      },
+      {
+        "stage": "Key principles",
+        "content": "• Mechanics · • Optional · • : Dynamics — motion of particle in a straight line · • Motion with uniform acceleration"
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "F = ma · J = F·Δt = m·Δv · p = mv"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Mechanics (optional): Dynamics — motion of particle in a straight line, motion with uniform acceleration, motion under gravity, motion down a smooth inclined plane → 3. Formula sheet → 4. Methods and standard forms → 5. Figures and graphs"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Covers only: mechanics, optional, : dynamics — motion of particle in a straight line, motion with uniform acceleration (within Computational Methods or Mechanics). · Out of scope here: topics of neighbouring units in Mathematics — don't mix them. · State the limit / condition where a formula or rule stops being valid before applying it."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Worked: identify given → pick sub-concept → apply standard form → check units / edges. · define + example each sub-idea: mechanics, optional, : dynamics — motion of particle in a straight line, motion with uniform acceleration. · one worked example for \"Mechanics (optional): Dynamics — motion of particle in a …\" — check units / edge cases."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Choose the equation of motion by the unknown: v = u+at (no s), s = ut+½at² (no v), v² = u²+2as (no t). · Sign convention first: pick a positive direction; g acts opposite to upward motion. · Trick 1: The SUVAT set: v = u + at, s = ut + ½at², v² = u² + 2as — pick by what is ABSENT (no v → second; no s → first; no t → third)."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Mechanics (optional): Statics — forces and resultant forces, parallelogram law of forces, composition and resolution of forces, resultant of coplanar forces acting on a point",
+      "Read the core definition: The four equations of uniform acceleration: v = u + at, s = ut + ½at², v² = u² + 2as, s = (u+v)t/2 — pick the one omitting the quantity you…",
+      "Study Mechanics (optional): Dynamics — motion of particle in a straight line, motion with uniform acceleration, motion under gravity, motion down a smooth inclined plane",
+      "Study 3. Formula sheet",
+      "Study 4. Methods and standard forms",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "T…",
+        "Di…"
+      ],
+      "mechanism": [
+        "Mechanics (optional): Dynamics — motion of particle in a straight line, motion with uniform acceleration, motion under gravity, motion down a smooth inclined plane",
+        "3. Formula sheet",
+        "4. Methods and standard forms",
+        "5. Figures and graphs"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "J…",
+        "p…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "O…",
+        "St…",
+        "Lim…"
+      ],
+      "applications": [
+        "…",
+        "d…",
+        "on…",
+        "rec…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…"
+      ],
+      "workedPractice": [
+        "…",
+        "Q…",
+        "Q3…",
+        "Q4.…"
+      ],
+      "examFocus": [
+        "…",
+        "S…",
+        "Tr…",
+        "Tri…"
+      ]
+    },
+    "summary": "Mechanics (optional): Dynamics — motion of particle in a … (Computational Methods or Mechanics, Mathematics, class-11-notes) covers Mechanics, optional, : Dynamics — motion of particle in a straight line. Master the standard form, the sub-ideas and one worked example; most exam questions on this topic are built from exactly these."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "Q1. **NEB-style (5m):** A body starts from rest with uniform acceleration 4 m/s$^2$. Find its velocity and displacement after 3 s. **Solution.** u = 0, a = 4, t = 3. **v** = u + at = 12 **m/s**. **s** = ut + ½at$^2$ = 0 + ½·4·9 = **18 m**. **Deep point:** two equations, each omitting one unneeded quantity (s-equation omits v, v-equation omits s) - the data list against (u, v, a, t, s) picks the tools before any algebra.",
+      "Q2. **NEB-style (6m):** A car travelling at 20 m/s brakes with uniform deceleration 5 m/s$^2$. Find the stopping time and stopping distance. **Solution.** Take the direction of motion positive: u = 20, a = -5, v = 0. **Time:** v = u + at ⟹ 0 = 20 - 5t ⟹ **t = 4 s**. **Distance (omitting t):** v$^2$ = u$^2$ + 2as ⟹ 0 = 400 - 10s ⟹ **s = 40 m**. **Deep point:** declaring the positive direction first makes the deceleration enter as a = -5 without sign agonising; the stopping distance is the v$^2$ equation's home turf - no time is asked, so no time is computed.",
+      "Q3. **NEB-style (6m):** A particle with u = 10 m/s and a = 2 m/s$^2$ moves for 5 s. Find v and s, and verify with the third equation. **Solution.** **v** = 10 + 2·5 = **20 m/s**. **s** = 10·5 + ½·2·25 = 50 + 25 = **75 m**. **Verification:** v$^2$ = u$^2$ + 2as ⟹ 400 ?= 100 + 2·2·75 = 100 + 300 = 400 ✓. **Deep point:** the three kinematic equations are not independent - any two fix the motion, and the third becomes a built-in checker; using the spare equation is the cheapest mark-saving habit in mechanics.",
+      "Q4. **NEB-style (6m):** A stone is dropped from 80 m (g = 10 m/s$^2$). Find the fall time and impact speed. **Solution.** Downward positive; u = 0, a = 10, s = 80. **Time:** 80 = 0 + ½·10·t$^2$ ⟹ t$^2$ = 16 ⟹ **t = 4 s**. **Impact speed:** v$^2$ = 2·10·80 = 1600 ⟹ **v = 40 m/s**. **Consistency:** v = u + at = 40 ✓. **Deep point:** 'dropped' means u = 0 - the free-fall case is the general equations with one datum supplied by the wording; reading the language into the data list (dropped, thrown, projected) is half the problem.",
+      "Q5. **NEB-style (6m):** A ball is thrown vertically upward at 20 m/s (g = 10 m/s$^2$). Find the maximum height, time to the top, and total flight time. **Solution.** Upward positive. **At the top v = 0:** 0 = 400 - 20h ⟹ **h = 20 m**. **Time up:** 0 = 20 - 10t ⟹ **t = 2 s**. **Total flight:** displacement s = 0 on return ⟹ 0 = 20t - 5t$^2$ ⟹ t = 4 s (non-zero root) ⟹ **4 s**; the descent from 20 m takes 2 s by symmetry. **Deep point:** the s = 0 root of the displacement equation is the *return* - reading quadratic roots as physical events (launch, return) turns the symmetry from an assumption into a computation."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Mechanics (optional): Dynamics — motion of particle in a straight line, motion with uniform acceleration, motion under gravity, motion down a smooth inclined plane\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Mechanics (optional): Dynamics — motion of particle in a straight line, motion with uniform acceleration, motion under gravity, motion down a smooth inclined plane — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "• Mechanics",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "• Optional",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "• : Dynamics — motion of particle in a straight line",
+          "concept"
+        ],
+        [
+          "Key point 4",
+          "• Motion with uniform acceleration",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "F = ma",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "J = F·Δt = m·Δv",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error"
+        ],
+        [
+          "Common error",
+          "❌ answer with no steps → ✅ show each step and box the result."
+        ],
+        [
+          "❌ skip the key fact → ✅ 1st law (inertia)",
+          "a body stays in uniform motion unless acted on by a net external force.."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "F = ma",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "J = F·Δt = m·Δv",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "p = mv",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Trick 1: The SUVAT set: v = u + at, s = ut + ½at², v² = u² + 2as — pick by what is ABSENT (no v → second; no s → first; no t → third).",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Trick 2: Sign discipline: take one direction positive; deceleration is negative a; 'comes to rest' means v = 0 — most mistakes are sign errors, not formulas.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Trick 3: Distance in the nth second: s_n = u + a(2n − 1)/2 — the favourite 2-mark formula.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "For uniform acceleration, the v–t graph is:",
+          "B",
+          "v changes linearly with t."
+        ],
+        [
+          "Q2",
+          "The area under a v–t graph gives:",
+          "B",
+          "∫v dt = displacement."
+        ],
+        [
+          "Q3",
+          "A body thrown up has velocity zero:",
+          "B",
+          "v = 0 momentarily at the top; a = g still acts."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Velocity–time relation",
+      "type": "line-graph",
+      "xAxis": "Time (s)",
+      "yAxis": "Velocity (m/s)",
+      "relation": "Slope gives acceleration; area under curve gives displacement",
+      "shapeDescription": "Straight line for uniform acceleration; curved for non-uniform acceleration",
+      "examUse": "Read slope and area in 5-mark SAQ / 8-mark LAQ",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Mechanics (optional): Dynamics — motion of particle in a straight line, motion with uniform acceleration, motion under gravity, motion down a smooth inclined plane — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Mechanics (optional): Dynamics — motion of particle in a straight line, motion with uniform acceleration, motion under gravity, motion down a smooth inclined plane Computational Methods or Mechanics diagram",
+      "schematic": true,
+      "nodes": [
+        "Mechanics (optional): Statics — forces and resultant forces, parallelogram law of forces, composition and resolution of forces, resultant of coplanar forces acting on a point",
+        "Mechanics (optional): Dynamics — motion of particle in a straight line, motion with uniform acceleration, motion under gravity, motion down a smooth inclined plane",
+        "Mechanics (optional): Dynamics — motion of particle in a straight line, motion with uniform acceleration, motion under gravity, motion down a smooth inclined plane",
+        "3. Formula sheet",
+        "4. Methods and standard forms",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Mechanics (optional): Dynamics — motion of particle in a straight line, motion with uniform acceleration, motion under gravity, motion down a smooth inclined plane — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Mechanics (optional): Dynamics — motion of particle in a straight line, motion with uniform acceleration, motion under gravity, motion down a smooth inclined plane labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "• Mechanics",
+        "• Optional",
+        "• : Dynamics — motion of particle in a straight line",
+        "F = ma",
+        "J = F·Δt = m·Δv"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Mechanics (optional): Dynamics — motion of particle in a straight line, motion with uniform acceleration, motion under gravity, motion down a smooth inclined plane",
+    "classification": "NEB low priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Mechanics (optional): Dynamics — motion of particle in a … (Computational Methods or Mechanics, Mathematics, class-11-notes) covers Mechanics, optional, : Dynamics — motion of particle in a straight line. Master the standard form, the sub-ideas and one worked example; most exam questions on this topic are built from exactly these.",
+          "The four equations of uniform acceleration: v = u + at, s = ut + ½at², v² = u² + 2as, s = (u+v)t/2 — pick the one omitting the quantity you neither know nor need. Example: braking from 20 m/s over 50 m: v² = u² + 2as gives a = −4 m/s².",
+          "Displacement vs distance: displacement is net change (signed), distance is path length — for reversing motion they differ. Example: a ball thrown up at 20 m/s returns in 4 s: displacement 0, distance 40 m.",
+          "Free fall: a = g = 9.8 m/s² downward, independent of mass — Galileo's result embedded in the same equations. Example: dropped from rest, 3 s of fall covers ½(9.8)(9) = 44.1 m.",
+          "• Mechanics",
+          "• Optional"
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Mechanics (optional): Dynamics — motion of particle in a straight line, motion with uniform acceleration, motion under gravity, motion down a smooth inclined plane",
+          "3. Formula sheet",
+          "4. Methods and standard forms",
+          "5. Figures and graphs",
+          "For motion with uniform acceleration, the velocity changes linearly with time and the displacement changes quadratically.",
+          "The area under a velocity–time graph represents the displacement of the particle."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "F = ma",
+          "J = F·Δt = m·Δv",
+          "p = mv"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Worked: identify given → pick sub-concept → apply standard form → check units / edges."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ answer with no steps → ✅ show each step and box the result.",
+          "❌ skip the key fact → ✅ 1st law (inertia): a body stays in uniform motion unless acted on by a net external force.."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Trick 1: The SUVAT set: v = u + at, s = ut + ½at², v² = u² + 2as — pick by what is ABSENT (no v → second; no s → first; no t → third).",
+          "Trick 2: Sign discipline: take one direction positive; deceleration is negative a; 'comes to rest' means v = 0 — most mistakes are sign errors, not formulas.",
+          "Trick 3: Distance in the nth second: s_n = u + a(2n − 1)/2 — the favourite 2-mark formula.",
+          "Choose the equation of motion by the unknown: v = u+at (no s), s = ut+½at² (no v), v² = u²+2as (no t).",
+          "Sign convention first: pick a positive direction; g acts opposite to upward motion."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks)",
+          "Q1. **NEB-style (5m):** A body starts from rest with uniform acceleration 4 m/s$^2$. Find its velocity and displacement after 3 s. **Solution.** u = 0, a = 4, t = 3. **v** = u + at = 12 **m/s**. **s** = ut + ½at$^2$ = 0 + ½·4·9 = **18 m**. **Deep point:** two equations, each omitting one unneeded quantity (s-equation omits v, v-equation omits s) - the data list against (u, v, a, t, s) picks the tools before any algebra.",
+          "Q2. **NEB-style (6m):** A car travelling at 20 m/s brakes with uniform deceleration 5 m/s$^2$. Find the stopping time and stopping distance. **Solution.** Take the direction of motion positive: u = 20, a = -5, v = 0. **Time:** v = u + at ⟹ 0 = 20 - 5t ⟹ **t = 4 s**. **Distance (omitting t):** v$^2$ = u$^2$ + 2as ⟹ 0 = 400 - 10s ⟹ **s = 40 m**. **Deep point:** declaring the positive direction first makes the deceleration enter as a = -5 without sign agonising; the stopping distance is the v$^2$ equation's home turf - no time is asked, so no time is computed."
+        ]
+      }
+    ]
+  }
 }

@@ -616,6 +616,430 @@
       "caption": "Flagella types in bacteria",
       "searchQuery": "bacterial flagella monotrichous peritrichous atrichous diagram",
       "imageUrl": null
+    },
+    {
+      "title": "Monera and Bacteria — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Monera and Bacteria  diagram",
+      "schematic": true,
+      "nodes": [
+        "Monera and Bacteria",
+        "Bacteria (Monera)",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Monera and Bacteria — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Monera and Bacteria labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Monera = prokaryotic: no true nucleus, 70S ribosomes, circular DNA.",
+        "Shapes: cocci, bacilli, spirilla; arrangements: diplo-, strepto-, staphylo-.",
+        "Nutrition: autotrophic (photo/chemo) + heterotrophic (saprophytes, parasites).",
+        "Binary fission: 1 cell → 2 identical daughter cells (asexual)",
+        "Growth curve: N(t) = N₀ × 2ⁿ (n = number of generations in log phase)"
+      ],
+      "source": "hd-enrichment"
     }
-  ]
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "biology",
+    "unitId": "introductory-microbiology",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "biology",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Biology (), \"Monera and Bacteria\" is a quantitative concept topic. It is an entry concept of this unit. It completes the unit's conceptual chain.",
+    "coreConcept": "Prokaryotic cell structure — no nuclear envelope, circular naked DNA in a nucleoid, 70S ribosomes, plasma membrane with mesosomes, peptidoglycan wall, capsule, pili and flagella (rotor-like, 40,000 rpm); everything in ~2 μm. Example: the bacterial flagellum is a true rotary motor driven by proton flow — the only known wheel in biology.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: ."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Prokaryotic cell structure — no nuclear envelope, circular naked DNA in a nucleoid, 70S ribosomes, plasma membrane with mesosomes, peptidoglycan wall, capsule, pili and flagella (rotor-like, 40,000 rpm); everything in ~2 μm. Example: the bacterial flagellum is a true rotary motor driven by proton flow — the only known wheel in biology."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Monera = prokaryotic: no true nucleus, 70S ribosomes, circular DNA. · Shapes: cocci, bacilli, spirilla; arrangements: diplo-, strepto-, staphylo-. · Nutrition: autotrophic (photo/chemo) + heterotrophic (saprophytes, parasites). · Growth curve: lag, log, stationary, death."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Binary fission: 1 cell → 2 identical daughter cells (asexual) · Growth curve: N(t) = N₀ × 2ⁿ (n = number of generations in log phase) · Bacterial growth phases: Lag (adaptation, no division) → Log (exponential, ~20-minute doubling in E. coli) → Stationary (nutrients exhausted, waste accumulated) → Death (viable count falls) — label all four on the curve. · Gram +ve: thick peptidoglycan → retains crystal violet (purple); Gram -ve: thin + LPS → pink (safranin)"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Bacteria (Monera)"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Escherichia coli — rod-shaped, Gram-negative, model organism for genetics. · Lactobacillus — rod, used in curd/cheese making (lactic acid fermentation). · Nostoc / Anabaena — cyanobacteria, filamentous, nitrogen-fixing in rice fields."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Draw and label a typical bacterium — very common. · Describe the bacterial growth curve (4 phases). · Explain Gram-staining and differentiate +ve and -ve."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite:",
+      "Read the core definition: Prokaryotic cell structure — no nuclear envelope, circular naked DNA in a nucleoid, 70S ribosomes, plasma membrane with mesosomes, peptidogl…",
+      "Study Bacteria (Monera)",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "P…",
+        "Ba…"
+      ],
+      "mechanism": [
+        "Bacteria (Monera)"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "G…",
+        "Ba…",
+        "Gra…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "L…",
+        "No…",
+        "Myc…"
+      ],
+      "commonErrors": [
+        "…",
+        "C…",
+        "My…",
+        "Arc…"
+      ],
+      "workedPractice": [
+        "…",
+        "D…",
+        "Ex…",
+        "Wha…"
+      ],
+      "examFocus": [
+        "…",
+        "D…",
+        "Ex…",
+        "Tab…"
+      ]
+    },
+    "summary": "Kingdom Monera comprises prokaryotic organisms: bacteria, cyanobacteria, mycoplasma, and archaebacteria. Bacteria show diverse shapes, nutrition, and reproduction (binary fission + genetic exchange). The growth curve (lag, log, stationary, death) and Gram staining are fundamental microbiology tools. Cyanobacteria fix nitrogen and photosynthesise. Bacteria are ecologically indispensable as decomposers, nitrogen fixers, and symbionts, and economically vital in food, industry, and medicine."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "Why are bacteria called \"prokaryotes\"?",
+      "Differentiate the four phases of the bacterial growth curve.",
+      "Explain the Gram-staining test and its significance.",
+      "What are the different shapes of bacteria with one example each?",
+      "State the ecological importance of bacteria (decomposition, nitrogen cycle, symbiosis)."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Monera and Bacteria\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Monera and Bacteria — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Monera = prokaryotic: no true nucleus, 70S ribosomes, circular DNA.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Shapes: cocci, bacilli, spirilla; arrangements: diplo-, strepto-, staphylo-.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "Nutrition: autotrophic (photo/chemo) + heterotrophic (saprophytes, parasites).",
+          "concept"
+        ],
+        [
+          "Key point 4",
+          "Growth curve: lag, log, stationary, death.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Binary fission: 1 cell → 2 identical daughter cells (asexual)",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Growth curve: N(t) = N₀ × 2ⁿ (n = number of generations in log phase)",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Bacteria are prokaryotic",
+          "they have no true nucleus and no membrane-bound organelles."
+        ],
+        [
+          "Common error",
+          "Cyanobacteria are bacteria (prokaryotes), NOT algae; they fix nitrogen but are not \"true\" algae."
+        ],
+        [
+          "Common error",
+          "Mycoplasma lacks a cell wall; it is the smallest known living cell."
+        ],
+        [
+          "Common error",
+          "Archaea differ from Bacteria in cell wall (no peptidoglycan) and membrane lipids; they live in extreme environments."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Binary fission: 1 cell → 2 identical daughter cells (asexual)",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Growth curve: N(t) = N₀ × 2ⁿ (n = number of generations in log phase)",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Bacterial growth phases: Lag (adaptation, no division) → Log (exponential, ~20-minute doubling in E. coli) → Stationary (nutrients exhausted, waste accumulated) → Death (viable count falls) — label all four on the curve.",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Monera = M-O-N (Micro, Osmotic, No nucleus).",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Shapes: Cocci = round; Bacilli = rod; Spirilla = spiral.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Gram +ve = thick wall = purple; Gram -ve = thin + LPS = pink.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The smallest known living cell is:",
+          "B"
+        ],
+        [
+          "Q2",
+          "The cell wall of most bacteria is made of:",
+          "C"
+        ],
+        [
+          "Q3",
+          "Gram-positive bacteria appear what colour after Gram staining?",
+          "B"
+        ],
+        [
+          "Q4",
+          "The primary asexual reproduction method in bacteria is:",
+          "B"
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Population growth curve",
+      "type": "curve-graph",
+      "xAxis": "Time",
+      "yAxis": "Population size (N)",
+      "relation": "Exponential (J-shaped) vs logistic (S-shaped) growth",
+      "shapeDescription": "J-curve under unlimited resources; S-curve approaching carrying capacity K",
+      "examUse": "Compare exponential and logistic growth in Biology LAQ",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Monera and Bacteria — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Monera and Bacteria  diagram",
+      "schematic": true,
+      "nodes": [
+        "Monera and Bacteria",
+        "Bacteria (Monera)",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Monera and Bacteria — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Monera and Bacteria labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Monera = prokaryotic: no true nucleus, 70S ribosomes, circular DNA.",
+        "Shapes: cocci, bacilli, spirilla; arrangements: diplo-, strepto-, staphylo-.",
+        "Nutrition: autotrophic (photo/chemo) + heterotrophic (saprophytes, parasites).",
+        "Binary fission: 1 cell → 2 identical daughter cells (asexual)",
+        "Growth curve: N(t) = N₀ × 2ⁿ (n = number of generations in log phase)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Monera and Bacteria",
+    "classification": "Syllabus topic",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Kingdom Monera comprises prokaryotic organisms: bacteria, cyanobacteria, mycoplasma, and archaebacteria. Bacteria show diverse shapes, nutrition, and reproduction (binary fission + genetic exchange). The growth curve (lag, log, stationary, death) and Gram staining are fundamental microbiology tools. Cyanobacteria fix nitrogen and photosynthesise. Bacteria are ecologically indispensable as decomposers, nitrogen fixers, and symbionts, and economically vital in food, industry, and medicine.",
+          "Prokaryotic cell structure — no nuclear envelope, circular naked DNA in a nucleoid, 70S ribosomes, plasma membrane with mesosomes, peptidoglycan wall, capsule, pili and flagella (rotor-like, 40,000 rpm); everything in ~2 μm. Example: the bacterial flagellum is a true rotary motor driven by proton flow — the only known wheel in biology.",
+          "Bacterial shapes — cocci (spherical: single, diplo-, strepto-, staphylo- arrangements), bacilli (rods), spirilla (spiral), vibrio (comma); arrangement prefixes multiply the shapes into a naming system. Example: Streptococcus = chain of spheres, Staphylococcus = cluster of spheres — same shape, different arrangement, different genus.",
+          "Nutrition modes — autotrophic (photoautotrophs: cyanobacteria; chemoautotrophs: nitrifying bacteria oxidising NH₃/NO₂⁻ for energy) and heterotrophic (saprophytic decomposers, parasitic pathogens, symbiotic Rhizobium). Example: Nitrosomonas builds its body from CO₂ and its energy from ammonia oxidation — a chemolithotroph feeding the nitrogen cycle.",
+          "Monera = prokaryotic: no true nucleus, 70S ribosomes, circular DNA.",
+          "Shapes: cocci, bacilli, spirilla; arrangements: diplo-, strepto-, staphylo-."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Bacteria (Monera)",
+          "Bacteria are the oldest and most abundant life forms on Earth.",
+          "Binary fission is the primary mode of asexual reproduction in bacteria."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Binary fission: 1 cell → 2 identical daughter cells (asexual)",
+          "Growth curve: N(t) = N₀ × 2ⁿ (n = number of generations in log phase)",
+          "Bacterial growth phases: Lag (adaptation, no division) → Log (exponential, ~20-minute doubling in E. coli) → Stationary (nutrients exhausted, waste accumulated) → Death (viable count falls) — label all four on the curve.",
+          "Gram +ve: thick peptidoglycan → retains crystal violet (purple); Gram -ve: thin + LPS → pink (safranin)"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Escherichia coli — rod-shaped, Gram-negative, model organism for genetics.",
+          "Lactobacillus — rod, used in curd/cheese making (lactic acid fermentation).",
+          "Nostoc / Anabaena — cyanobacteria, filamentous, nitrogen-fixing in rice fields.",
+          "Mycoplasma pneumoniae — smallest living cell (no cell wall), causes atypical pneumonia."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "Bacteria are prokaryotic: they have no true nucleus and no membrane-bound organelles.",
+          "Cyanobacteria are bacteria (prokaryotes), NOT algae; they fix nitrogen but are not \"true\" algae.",
+          "Mycoplasma lacks a cell wall; it is the smallest known living cell.",
+          "Archaea differ from Bacteria in cell wall (no peptidoglycan) and membrane lipids; they live in extreme environments."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Monera = M-O-N (Micro, Osmotic, No nucleus).",
+          "Shapes: Cocci = round; Bacilli = rod; Spirilla = spiral.",
+          "Gram +ve = thick wall = purple; Gram -ve = thin + LPS = pink.",
+          "Draw and label a typical bacterium — very common.",
+          "Describe the bacterial growth curve (4 phases)."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Why are bacteria called \"prokaryotes\"?",
+          "Differentiate the four phases of the bacterial growth curve."
+        ]
+      }
+    ]
+  }
 }

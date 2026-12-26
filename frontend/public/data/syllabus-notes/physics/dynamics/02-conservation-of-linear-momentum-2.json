@@ -572,6 +572,394 @@
       "caption": "Atwood machine (pulley system)",
       "imageUrl": null,
       "searchQuery": "Atwood machine pulley two masses diagram"
+    },
+    {
+      "title": "Conservation of linear momentum — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Conservation of linear momentum Dynamics diagram",
+      "schematic": true,
+      "nodes": [
+        "Linear momentum, impulse",
+        "Conservation of linear momentum",
+        "1. Topic Introduction — The Unbreakable Ledger",
+        "2. Fundamental Concepts",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Conservation of linear momentum — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Conservation of linear momentum labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Law: m₁u₁ + m₂u₂ = m₁v₁ + m₂v₂ (vector), when no net external force acts.",
+        "Derivation: third law (F_AB = −F_BA) + second law (FΔt = Δp) → Δp_A + Δp_B = 0.",
+        "Embedding (perfectly inelastic): v = m_b u_b/(m_b + M).",
+        "- m₁u₁ + m₂u₂ = m₁v₁ + m₂v₂\n- Recoil: v_g = −m_b v_b/m_g\n- Perfectly inelastic: v = m₁u₁/(m₁ + m₂)"
+      ],
+      "source": "hd-enrichment"
     }
-  ]
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "dynamics",
+    "syllabusIndex": 24,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Linear momentum, impulse"
+    ],
+    "leadsTo": [
+      "Moment, torque and equilibrium",
+      "Solid friction: laws of solid friction and their verifications"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Dynamics",
+    "nebPriorityScore": 75,
+    "nebPriorityTier": "high",
+    "nebPriorityRank": 24,
+    "nebQuestionNumbers": "Group B SAQ (5 marks)",
+    "askingPattern": "Group B SAQ (5 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Dynamics), \"Conservation of linear momentum\" is a quantitative concept topic. It builds on: Linear momentum, impulse. It prepares the learner for: Application of Newton's laws; Moment, torque and equilibrium. NEB asks it through Group B SAQ (5 marks).",
+    "coreConcept": "Third law + second law = conservation: the equal-and-opposite force pair exchanges momentum internally, leaving the total untouched.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Linear momentum, impulse before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Third law + second law = conservation: the equal-and-opposite force pair exchanges momentum internally, leaving the total untouched."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Law: m₁u₁ + m₂u₂ = m₁v₁ + m₂v₂ (vector), when no net external force acts. · Derivation: third law (F_AB = −F_BA) + second law (FΔt = Δp) → Δp_A + Δp_B = 0. · Embedding (perfectly inelastic): v = m_b u_b/(m_b + M). · Third law + second law = conservation: the equal-and-opposite force pair exchanges momentum internally, leaving the total untouched."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- m₁u₁ + m₂u₂ = m₁v₁ + m₂v₂\n- Recoil: v_g = −m_b v_b/m_g\n- Perfectly inelastic: v = m₁u₁/(m₁ + m₂)"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — The Unbreakable Ledger → 2. Fundamental Concepts → 3. Conceptual Relationships → 4. Exam Orientation and Previous Year Questions (NEB)"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Bullet in block — 0.02 kg at 500 m/s into 4.98 kg → common velocity 2 m/s (2022). · Why can internal forces never change a system's total momentum?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "Most-tested: the 2018 derivation and embedding/recoil numericals. State the law's condition (no net external force) explicitly. · \"Third law cancels internal forces — total p stands.\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Linear momentum, impulse",
+      "Read the core definition: Third law + second law = conservation: the equal-and-opposite force pair exchanges momentum internally, leaving the total untouched.",
+      "Study 1. Topic Introduction — The Unbreakable Ledger",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Conceptual Relationships",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — The Unbreakable Ledger",
+        "2. Fundamental Concepts",
+        "3. Conceptual Relationships",
+        "4. Exam Orientation and Previous Year Questions (NEB)"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "W…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "S…",
+        "Ex…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "Conservation of linear momentum: in an isolated system (no net external force) the total momentum $m_1u_1 + m_2u_2 = m_1v_1 + m_2v_2$ never changes. The derivation needs only Newton: the third law's equal-and-opposite contact forces, acting for the same time, deliver equal-and-opposite impulses; the momentum changes cancel, so $\\Delta(\\vec p_A + \\vec p_B) = 0$ (NEB 2018). Applications are ledger arithmetic: a 5 kg gun recoils at 0.8 m/s firing a 10 g bullet at 400 m/s (2024); a 0.02 kg bullet embedding in a 4.98 kg block leaves the pair at 2 m/s (2022). Momentum survives every collision; kinetic energy does not — the distinction that classifies collisions."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**Numerical (3m): A 60 kg skater at rest throws a 3 kg ball horizontally at 10 m/s. Find her recoil velocity.** — 0 = 60v + 3×10 → v = −0.5 m/s; she recoils at 0.5 m/s opposite the throw.",
+      "***Bullet in block*** — 0.02 kg at 500 m/s into 4.98 kg → common velocity 2 m/s (2022).",
+      "Explain: Law: m₁u₁ + m₂u₂ = m₁v₁ + m₂v₂ (vector), when no net external force acts.",
+      "Explain: Derivation: third law (F_AB = −F_BA) + second law (FΔt = Δp) → Δp_A + Δp_B = 0.",
+      "Explain: Embedding (perfectly inelastic): v = m_b u_b/(m_b + M)."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Conservation of linear momentum\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Conservation of linear momentum — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Law: m₁u₁ + m₂u₂ = m₁v₁ + m₂v₂ (vector), when no net external force acts.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Derivation: third law (F_AB = −F_BA) + second law (FΔt = Δp) → Δp_A + Δp_B = 0.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "Embedding (perfectly inelastic): v = m_b u_b/(m_b + M).",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- m₁u₁ + m₂u₂ = m₁v₁ + m₂v₂\n- Recoil: v_g = −m_b v_b/m_g\n- Perfectly inelastic: v = m₁u₁/(m₁ + m₂)",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Third law + second law = conservation: the equal-and-opposite force pair exchanges momentum internally, leaving the total untouched.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Momentum vs energy conservation",
+          "total momentum is conserved in every collision of an isolated system; kinetic energy only in elastic ones — the missing KE becomes heat, sound, deformation."
+        ],
+        [
+          "Isolated system",
+          "no net external force — internal forces (between the bodies) can never change the total."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- m₁u₁ + m₂u₂ = m₁v₁ + m₂v₂\n- Recoil: v_g = −m_b v_b/m_g\n- Perfectly inelastic: v = m₁u₁/(m₁ + m₂)",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "\"Third law cancels internal forces — total p stands.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The SI unit of impulse is:",
+          "C"
+        ],
+        [
+          "Q2",
+          "A 2 kg ball at 10 m/s bounces back at 10 m/s. The impulse magnitude is:",
+          "C"
+        ],
+        [
+          "Q3",
+          "Doubling the collision time for the same momentum change makes the average force:",
+          "B"
+        ],
+        [
+          "Q4",
+          "$F = dp/dt$ reduces to $F = ma$ when:",
+          "B"
+        ],
+        [
+          "Q5",
+          "A cricket player pulling hands back while catching reduces:",
+          "C"
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Stress–strain curve",
+      "type": "curve-graph",
+      "xAxis": "Strain",
+      "yAxis": "Stress",
+      "relation": "Linear elastic region → yield point → plastic region → fracture",
+      "shapeDescription": "Initial straight line (Hooke's law), then yield plateau and necking",
+      "examUse": "Identify proportional limit, yield point and ultimate tensile strength",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Conservation of linear momentum — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Conservation of linear momentum Dynamics diagram",
+      "schematic": true,
+      "nodes": [
+        "Linear momentum, impulse",
+        "Conservation of linear momentum",
+        "1. Topic Introduction — The Unbreakable Ledger",
+        "2. Fundamental Concepts",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Conservation of linear momentum — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Conservation of linear momentum labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Law: m₁u₁ + m₂u₂ = m₁v₁ + m₂v₂ (vector), when no net external force acts.",
+        "Derivation: third law (F_AB = −F_BA) + second law (FΔt = Δp) → Δp_A + Δp_B = 0.",
+        "Embedding (perfectly inelastic): v = m_b u_b/(m_b + M).",
+        "- m₁u₁ + m₂u₂ = m₁v₁ + m₂v₂\n- Recoil: v_g = −m_b v_b/m_g\n- Perfectly inelastic: v = m₁u₁/(m₁ + m₂)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Conservation of linear momentum",
+    "classification": "NEB high priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Conservation of linear momentum: in an isolated system (no net external force) the total momentum $m_1u_1 + m_2u_2 = m_1v_1 + m_2v_2$ never changes. The derivation needs only Newton: the third law's equal-and-opposite contact forces, acting for the same time, deliver equal-and-opposite impulses; the momentum changes cancel, so $\\Delta(\\vec p_A + \\vec p_B) = 0$ (NEB 2018). Applications are ledger arithmetic: a 5 kg gun recoils at 0.8 m/s firing a 10 g bullet at 400 m/s (2024); a 0.02 kg bullet embedding in a 4.98 kg block leaves the pair at 2 m/s (2022). Momentum survives every collision; kinetic energy does not — the distinction that classifies collisions.",
+          "**Third law + second law = conservation:** the equal-and-opposite force pair exchanges momentum internally, leaving the total untouched.",
+          "Law: m₁u₁ + m₂u₂ = m₁v₁ + m₂v₂ (vector), when no net external force acts.",
+          "Derivation: third law (F_AB = −F_BA) + second law (FΔt = Δp) → Δp_A + Δp_B = 0."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — The Unbreakable Ledger",
+          "2. Fundamental Concepts",
+          "3. Conceptual Relationships",
+          "4. Exam Orientation and Previous Year Questions (NEB)",
+          "\"The universe keeps perfect momentum books.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- m₁u₁ + m₂u₂ = m₁v₁ + m₂v₂\n- Recoil: v_g = −m_b v_b/m_g\n- Perfectly inelastic: v = m₁u₁/(m₁ + m₂)"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***Bullet in block*** — 0.02 kg at 500 m/s into 4.98 kg → common velocity 2 m/s (2022)."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**Momentum vs energy conservation:** total momentum is conserved in every collision of an isolated system; kinetic energy only in elastic ones — the missing KE becomes heat, sound, deformation.",
+          "**Isolated system:** no net *external* force — internal forces (between the bodies) can never change the total."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"Third law cancels internal forces — total p stands.\"",
+          "Most-tested: the 2018 derivation and embedding/recoil numericals. State the law's condition (no net external force) explicitly."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks)",
+          "**Numerical (3m): A 60 kg skater at rest throws a 3 kg ball horizontally at 10 m/s. Find her recoil velocity.** — 0 = 60v + 3×10 → v = −0.5 m/s; she recoils at 0.5 m/s opposite the throw."
+        ]
+      }
+    ]
+  }
 }

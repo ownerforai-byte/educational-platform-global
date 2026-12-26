@@ -175,5 +175,383 @@
   ],
   "numericals": [
     "Problem: Explain why the converter operates at 450 °C rather than lower despite the exothermic equilibrium."
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Manufacture of sulphuric acid by contact process — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Manufacture of sulphuric acid by contact process Modern Chemical Manufactures diagram",
+      "schematic": true,
+      "nodes": [
+        "Manufacture of nitric acid by Ostwald's process",
+        "Manufacture of sulphuric acid by contact process",
+        "1. Topic Introduction — The Contact Process: The King of Acids",
+        "2. Theorem Mirror",
+        "3. Deep Conceptual — Why Oleum and Not Water: The Fog Problem",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Manufacture of sulphuric acid by contact process — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Manufacture of sulphuric acid by contact process labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Step 1: S + O2 -> SO2 (or 4FeS2 + 11O2 -> 2Fe2O3 + 8SO2). Step 2 purification: dust -> scrubber -> drying (conc. H2SO4) -> arsenic remover - protects the catalyst from poisoning. Step 3: 2SO2 + O2 <-> 2SO3, V2O5, ~450 C, 1-2 atm, excess air; 3 mol -> 2 mol but ~99% conversion without pressure - contrast with Haber's 15%. Step 4: SO3 absorbed in 98% H2SO4 -> H2S2O7 (oleum), then diluted to 98% acid; direct water absorption gives an uncondensable H2SO4 fog. Low T favours SO3 (exothermic) but rate needs heat - the 450 C compromise.",
+        "- S + O₂ → SO₂; 2SO₂ + O₂ ⇌ 2SO₃ (V₂O₅, 450 °C, ΔH = −196 kJ/mol)\n- H₂SO₄ + SO₃ → H₂S₂O₇ (oleum); H₂S₂O₇ + H₂O → 2H₂SO₄"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "modern-chemical-manufactures",
+    "syllabusIndex": 25,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Manufacture of ammonia by Haber's process (principle and flow sheet diagram only)",
+      "Manufacture of nitric acid by Ostwald's process"
+    ],
+    "leadsTo": [
+      "Manufacture of sodium hydroxide by Diaphragm Cell",
+      "Manufacture of sodium carbonate by ammonia soda or Solvay process",
+      "Fertilizers: chemical fertilizers, types of chemical fertilizers, production of urea with flow-sheet diagram"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Process & mechanism",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Modern Chemical Manufactures",
+    "nebPriorityScore": 72,
+    "nebPriorityTier": "high",
+    "nebPriorityRank": 25,
+    "nebQuestionNumbers": "Group B SAQ (5 marks)",
+    "askingPattern": "Group B SAQ (5 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (Modern Chemical Manufactures), \"Manufacture of sulphuric acid by contact process\" is a process & mechanism topic. It builds on: Manufacture of ammonia by Haber's process (principle and flow sheet diagram only); Manufacture of nitric acid by Ostwald's process. It prepares the learner for: Manufacture of sodium hydroxide by Diaphragm Cell; Manufacture of sodium carbonate by ammonia soda or Solvay process. NEB asks it through Group B SAQ (5 marks).",
+    "coreConcept": "Pressure is purchased only when the pressureless equilibrium is too low - Contact's 99% needs none, Haber's 15% demands it.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Manufacture of ammonia by Haber's process (principle and flow sheet diagram only) and Manufacture of nitric acid by Ostwald's process before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Pressure is purchased only when the pressureless equilibrium is too low - Contact's 99% needs none, Haber's 15% demands it."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Step 1: S + O2 -> SO2 (or 4FeS2 + 11O2 -> 2Fe2O3 + 8SO2). Step 2 purification: dust -> scrubber -> drying (conc. H2SO4) -> arsenic remover - protects the catalyst from poisoning. Step 3: 2SO2 + O2 <-> 2SO3, V2O5, ~450 C, 1-2 atm, excess air; 3 mol -> 2 mol but ~99% conversion without pressure - contrast with Haber's 15%. Step 4: SO3 absorbed in 98% H2SO4 -> H2S2O7 (oleum), then diluted to 98% acid; direct water absorption gives an uncondensable H2SO4 fog. Low T favours SO3 (exothermic) but rate needs heat - the 450 C compromise. · Pressure is purchased only when the pressureless equilibrium is too low - Contact's 99% needs none, Haber's 15% demands it."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- S + O₂ → SO₂; 2SO₂ + O₂ ⇌ 2SO₃ (V₂O₅, 450 °C, ΔH = −196 kJ/mol)\n- H₂SO₄ + SO₃ → H₂S₂O₇ (oleum); H₂S₂O₇ + H₂O → 2H₂SO₄"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — The Contact Process: The King of Acids → 2. Theorem Mirror → 3. Deep Conceptual — Why Oleum and Not Water: The Fog Problem → 4. Deep Conceptual — Why the Pressure Is Low: Reading an Equilibrium Economically"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Covers only: manufacture of sulphuric acid by contact process (within Modern Chemical Manufactures). · Out of scope here: topics of neighbouring units in Chemistry — don't mix them. · State the limit / condition where a formula or rule stops being valid before applying it."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "The fog problem - SO3 into water gives an acid mist that cannot be condensed; SO3 into 98% acid gives oleum, a controlled intermediate - chemistry right, engineering wrong, fixed by diluent choice. · Describe the Contact process with a flow sheet and conditions. · Explain why SO3 is absorbed in concentrated acid rather than water."
+      },
+      {
+        "stage": "Exam link",
+        "content": "In the flow sheet, label the purification train before the converter - unlabelled purification is the most-dropped mark. · Four stages, two equations, two questions (why oleum, why low pressure) - the Contact answer's fixed skeleton."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Manufacture of nitric acid by Ostwald's process",
+      "Read the core definition: Pressure is purchased only when the pressureless equilibrium is too low - Contact's 99% needs none, Haber's 15% demands it.",
+      "Study 1. Topic Introduction — The Contact Process: The King of Acids",
+      "Study 2. Theorem Mirror",
+      "Study 3. Deep Conceptual — Why Oleum and Not Water: The Fog Problem",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "P…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — The Contact Process: The King of Acids",
+        "2. Theorem Mirror",
+        "3. Deep Conceptual — Why Oleum and Not Water: The Fog Problem",
+        "4. Deep Conceptual — Why the Pressure Is Low: Reading an Equilibrium Economically"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "O…",
+        "St…"
+      ],
+      "applications": [
+        "…",
+        "D…",
+        "Ex…",
+        "Con…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "**N…"
+      ],
+      "examFocus": [
+        "…",
+        "F…"
+      ]
+    },
+    "summary": "The Contact process makes the king of acids in four stages: burn sulphur to SO₂, purify the gas exhaustively for the V₂O₅ catalyst's sake, oxidise 2SO₂ + O₂ ⇌ 2SO₃ at 450 °C and barely any pressure (the equilibrium is already ~99% converted — the deliberate contrast with Haber's bought pressure), and absorb the SO₃ in 98% acid to oleum because direct water would boil off an uncondensable fog. Purify for the catalyst, dilute through oleum for the condenser, skip the pressure because the chemistry already pays — the process is industrial equilibrium taught by exception."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB 2024 (4m): Describe the manufacture of sulphuric acid by the Contact process.** — **Stage 1 — SO₂ generation:** sulphur is burned in dry air: S + O₂ → SO₂ (or pyrite roasted: 4FeS₂ + 11O₂ → 2Fe₂O₃ + 8SO₂). **Stage 2 — purification:** the gas passes through a dust chamber, a scrubbing tower, a drying tower (concentrated H₂SO₄) and an arsenic remover — essential because dust and arsenic impurities **poison the catalyst**. **Stage 3 — contact step:** the purified gas (with excess air) passes over a **vanadium(V) oxide catalyst at ~450 °C and 1–2 atm**: 2SO₂ + O₂ ⇌ 2SO₃ + 196 kJ — about 99% conversion. **Stage 4 — absorption:** SO₃ is absorbed in **concentrated (98%) sulphuric acid**, forming oleum: H₂SO₄ + SO₃ → H₂S₂O₇; the oleum is diluted with water to give 98% H₂SO₄: H₂S₂O₇ + H₂O → 2H₂SO₄. **Deep point:** the process's two design decisions — the low pressure (the equilibrium is already ~99% converted, so pressure would buy nothing) and the oleum absorption (direct water gives an uncondensable acid fog) — are the two places where reading the chemistry economically separates a full answer from a list.",
+      "**NEB-style (5m): In the Contact process, SO3 could in principle be dissolved directly in water to give H2SO4. Explain why the plant absorbs it in concentrated acid instead, and write both relevant equations.** — **The direct route fails in practice:** SO₃ + H₂O → H₂SO₄ is violently exothermic, and at the gas–liquid interface the heat boils off a **mist of tiny sulphuric acid droplets** — an aerosol with enormous surface area that passes straight through ordinary condensers and escapes as acid fog, polluting and losing product. **The plant route:** the SO₃ is absorbed into **98% H₂SO₄**, whose very low vapour pressure keeps the product in the liquid phase: H₂SO₄ + SO₃ → H₂S₂O₇ (oleum, fuming liquid). The oleum is then diluted with water at controlled rate downstream: H₂S₂O₇ + H₂O → 2H₂SO₄ — the same chemistry, executed where it can be contained. **Deep point:** the general principle is that in gas absorption the *absorbing medium's vapour pressure* is as decisive as its reactivity — the diluent's role is to hold the product in the liquid phase, and \"chemistry right, engineering wrong\" is the phrase that earns the analysis mark.",
+      "**NEB-style (5m): Both the Haber and Contact processes involve an exothermic gas-phase oxidation whose product mole count falls. Explain why one runs at 200-300 atm and the other at 1-2 atm.** — **Haber:** N₂ + 3H₂ ⇌ 2NH₃ (4 → 2 mol) has a *low* equilibrium conversion at plant temperature — only ~15% per pass at 450–500 °C — so pressure is essential on two counts: it raises the per-pass yield (Le Chatelier) and the collision-driven rate; the plant must buy pressure to be viable. **Contact:** 2SO₂ + O₂ ⇌ 2SO₃ (3 → 2 mol) at 450 °C with excess air already reaches **~99% conversion at 1–2 atm** — the equilibrium sits almost entirely on the product side without help. **The economic law:** pressure equipment (compressors, thick vessels, pumping power) is capital and operating cost; it is purchased only when the pressureless equilibrium is too low to pay. A marginal improvement from ~99% to ~99.5% cannot justify the plant. **Shared compromise:** both run at ~450 °C for the same reason — the exothermic equilibrium wants cold, the rate wants heat, and the catalyst lets the compromise sit as low as it does. **Deep point:** the pairing teaches the meta-lesson of industrial equilibrium — Le Chatelier tells you the *direction* of the lever, the equilibrium constant tells you whether you *need to pull it*, and economics tells you how hard.",
+      "**NEB-style (5m): The gases entering the converter in the Contact process are washed, dried and passed through an arsenic remover. Explain what each stage protects, and what would happen if the gas went in dirty.** — **Dust chamber:** removes solid particles that would otherwise physically blanket the catalyst surface and block the beds. **Scrubber (washing tower):** removes soluble impurities (acid mists, HCl traces) that would corrode and contaminate downstream equipment. **Drying tower (conc. H₂SO₄):** removes moisture — water in the converter would form acid mist and, with SO₃, cause corrosion and product loss before the absorption stage. **Arsenic remover:** removes As₂O₃ vapour (from pyrite ores) — arsenic compounds **chemically poison the V₂O₅ catalyst**, binding to its active sites and destroying its activity permanently. **If the gas went in dirty:** the catalyst's activity would fall within weeks — conversion would drop from ~99%, the exit SO₂ would rise, and the plant would need a costly catalyst change; the entire purification train is cheaper than one poisoned catalyst bed. **Deep point:** catalyst poisoning is a *capital* problem, not a running cost — the purification stages exist because replacing the catalyst costs more than years of washing, drying and filtering, which is why the flow sheet's order (purify, then convert) is not negotiable.",
+      "***The fog problem*** - SO3 into water gives an acid mist that cannot be condensed; SO3 into 98% acid gives oleum, a controlled intermediate - chemistry right, engineering wrong, fixed by diluent choice."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Manufacture of sulphuric acid by contact process\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Manufacture of sulphuric acid by contact process — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Step 1: S + O2 -> SO2 (or 4FeS2 + 11O2 -> 2Fe2O3 + 8SO2). Step 2 purification: dust -> scrubber -> drying (conc. H2SO4) -> arsenic remover - protects the catalyst from poisoning. Step 3: 2SO2 + O2 <-> 2SO3, V2O5, ~450 C,…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- S + O₂ → SO₂; 2SO₂ + O₂ ⇌ 2SO₃ (V₂O₅, 450 °C, ΔH = −196 kJ/mol)\n- H₂SO₄ + SO₃ → H₂S₂O₇ (oleum); H₂S₂O₇ + H₂O → 2H₂SO₄",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Pressure is purchased only when the pressureless equilibrium is too low - Contact's 99% needs none, Haber's 15% demands it.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ SO₃ is dissolved directly in water to make H₂SO₄. ✅ Direct absorption gives acid mist; SO₃ is absorbed in 98% H₂SO₄ to form oleum (H₂S₂O₇), then diluted."
+        ],
+        [
+          "❌ V₂O₅ raises the yield of SO₃. ✅ Like all catalysts it only speeds equilibrium; the yield is set by T, P and the 2",
+          "1 mole contraction."
+        ],
+        [
+          "Common error",
+          "❌ The process runs at atmospheric pressure for best yield. ✅ Higher pressure favours SO₃ (fewer moles), but 1–2 atm suffices because conversion is already ~97% at optimum temperature."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- S + O₂ → SO₂; 2SO₂ + O₂ ⇌ 2SO₃ (V₂O₅, 450 °C, ΔH = −196 kJ/mol)\n- H₂SO₄ + SO₃ → H₂S₂O₇ (oleum); H₂S₂O₇ + H₂O → 2H₂SO₄",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Four stages, two equations, two questions (why oleum, why low pressure) - the Contact answer's fixed skeleton.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The catalyst in the contact process is:",
+          "B",
+          "Vanadium pentoxide."
+        ],
+        [
+          "Q2",
+          "SO₃ is absorbed in ___ not water.",
+          "A",
+          "Avoids acid mist."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Titration pH curve",
+      "type": "sigmoid-curve",
+      "xAxis": "Volume of titrant added",
+      "yAxis": "pH",
+      "relation": "Sharp pH jump near the equivalence point",
+      "shapeDescription": "Flat buffer region followed by steep inflection at endpoint",
+      "examUse": "Select indicator and identify equivalence point",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Manufacture of sulphuric acid by contact process — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Manufacture of sulphuric acid by contact process Modern Chemical Manufactures diagram",
+      "schematic": true,
+      "nodes": [
+        "Manufacture of nitric acid by Ostwald's process",
+        "Manufacture of sulphuric acid by contact process",
+        "1. Topic Introduction — The Contact Process: The King of Acids",
+        "2. Theorem Mirror",
+        "3. Deep Conceptual — Why Oleum and Not Water: The Fog Problem",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Manufacture of sulphuric acid by contact process — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Manufacture of sulphuric acid by contact process labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Step 1: S + O2 -> SO2 (or 4FeS2 + 11O2 -> 2Fe2O3 + 8SO2). Step 2 purification: dust -> scrubber -> drying (conc. H2SO4) -> arsenic remover - protects the catalyst from poisoning. Step 3: 2SO2 + O2 <-> 2SO3, V2O5, ~450 C, 1-2 atm, excess air; 3 mol -> 2 mol but ~99% conversion without pressure - contrast with Haber's 15%. Step 4: SO3 absorbed in 98% H2SO4 -> H2S2O7 (oleum), then diluted to 98% acid; direct water absorption gives an uncondensable H2SO4 fog. Low T favours SO3 (exothermic) but rate needs heat - the 450 C compromise.",
+        "- S + O₂ → SO₂; 2SO₂ + O₂ ⇌ 2SO₃ (V₂O₅, 450 °C, ΔH = −196 kJ/mol)\n- H₂SO₄ + SO₃ → H₂S₂O₇ (oleum); H₂S₂O₇ + H₂O → 2H₂SO₄"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Manufacture of sulphuric acid by contact process",
+    "classification": "NEB high priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "The Contact process makes the king of acids in four stages: burn sulphur to SO₂, purify the gas exhaustively for the V₂O₅ catalyst's sake, oxidise 2SO₂ + O₂ ⇌ 2SO₃ at 450 °C and barely any pressure (the equilibrium is already ~99% converted — the deliberate contrast with Haber's bought pressure), and absorb the SO₃ in 98% acid to oleum because direct water would boil off an uncondensable fog. Purify for the catalyst, dilute through oleum for the condenser, skip the pressure because the chemistry already pays — the process is industrial equilibrium taught by exception.",
+          "Pressure is purchased only when the pressureless equilibrium is too low - Contact's 99% needs none, Haber's 15% demands it.",
+          "Step 1: S + O2 -> SO2 (or 4FeS2 + 11O2 -> 2Fe2O3 + 8SO2). Step 2 purification: dust -> scrubber -> drying (conc. H2SO4) -> arsenic remover - protects the catalyst from poisoning. Step 3: 2SO2 + O2 <-> 2SO3, V2O5, ~450 C, 1-2 atm, excess air; 3 mol -> 2 mol but ~99% conversion without pressure - contrast with Haber's 15%. Step 4: SO3 absorbed in 98% H2SO4 -> H2S2O7 (oleum), then diluted to 98% acid; direct water absorption gives an uncondensable H2SO4 fog. Low T favours SO3 (exothermic) but rate needs heat - the 450 C compromise."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — The Contact Process: The King of Acids",
+          "2. Theorem Mirror",
+          "3. Deep Conceptual — Why Oleum and Not Water: The Fog Problem",
+          "4. Deep Conceptual — Why the Pressure Is Low: Reading an Equilibrium Economically",
+          "The absorbing medium's vapour pressure matters as much as its reactivity."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- S + O₂ → SO₂; 2SO₂ + O₂ ⇌ 2SO₃ (V₂O₅, 450 °C, ΔH = −196 kJ/mol)\n- H₂SO₄ + SO₃ → H₂S₂O₇ (oleum); H₂S₂O₇ + H₂O → 2H₂SO₄"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***The fog problem*** - SO3 into water gives an acid mist that cannot be condensed; SO3 into 98% acid gives oleum, a controlled intermediate - chemistry right, engineering wrong, fixed by diluent choice."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ SO₃ is dissolved directly in water to make H₂SO₄. ✅ Direct absorption gives acid mist; SO₃ is absorbed in 98% H₂SO₄ to form oleum (H₂S₂O₇), then diluted.",
+          "❌ V₂O₅ raises the yield of SO₃. ✅ Like all catalysts it only speeds equilibrium; the yield is set by T, P and the 2:1 mole contraction.",
+          "❌ The process runs at atmospheric pressure for best yield. ✅ Higher pressure favours SO₃ (fewer moles), but 1–2 atm suffices because conversion is already ~97% at optimum temperature."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Four stages, two equations, two questions (why oleum, why low pressure) - the Contact answer's fixed skeleton.",
+          "In the flow sheet, label the purification train before the converter - unlabelled purification is the most-dropped mark."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks)",
+          "**NEB 2024 (4m): Describe the manufacture of sulphuric acid by the Contact process.** — **Stage 1 — SO₂ generation:** sulphur is burned in dry air: S + O₂ → SO₂ (or pyrite roasted: 4FeS₂ + 11O₂ → 2Fe₂O₃ + 8SO₂). **Stage 2 — purification:** the gas passes through a dust chamber, a scrubbing tower, a drying tower (concentrated H₂SO₄) and an arsenic remover — essential because dust and arsenic impurities **poison the catalyst**. **Stage 3 — contact step:** the purified gas (with excess air) passes over a **vanadium(V) oxide catalyst at ~450 °C and 1–2 atm**: 2SO₂ + O₂ ⇌ 2SO₃ + 196 kJ — about 99% conversion. **Stage 4 — absorption:** SO₃ is absorbed in **concentrated (98%) sulphuric acid**, forming oleum: H₂SO₄ + SO₃ → H₂S₂O₇; the oleum is diluted with water to give 98% H₂SO₄: H₂S₂O₇ + H₂O → 2H₂SO₄. **Deep point:** the process's two design decisions — the low pressure (the equilibrium is already ~99% converted, so pressure would buy nothing) and the oleum absorption (direct water gives an uncondensable acid fog) — are the two places where reading the chemistry economically separates a full answer from a list.",
+          "**NEB-style (5m): In the Contact process, SO3 could in principle be dissolved directly in water to give H2SO4. Explain why the plant absorbs it in concentrated acid instead, and write both relevant equations.** — **The direct route fails in practice:** SO₃ + H₂O → H₂SO₄ is violently exothermic, and at the gas–liquid interface the heat boils off a **mist of tiny sulphuric acid droplets** — an aerosol with enormous surface area that passes straight through ordinary condensers and escapes as acid fog, polluting and losing product. **The plant route:** the SO₃ is absorbed into **98% H₂SO₄**, whose very low vapour pressure keeps the product in the liquid phase: H₂SO₄ + SO₃ → H₂S₂O₇ (oleum, fuming liquid). The oleum is then diluted with water at controlled rate downstream: H₂S₂O₇ + H₂O → 2H₂SO₄ — the same chemistry, executed where it can be contained. **Deep point:** the general principle is that in gas absorption the *absorbing medium's vapour pressure* is as decisive as its reactivity — the diluent's role is to hold the product in the liquid phase, and \"chemistry right, engineering wrong\" is the phrase that earns the analysis mark."
+        ]
+      }
+    ]
+  }
 }

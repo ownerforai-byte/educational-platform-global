@@ -141,5 +141,402 @@
   "importantStatements": [
     "When two elements combine separately with a fixed mass of a third, the ratio in which they do so is the same as, or a simple multiple of, the ratio in which they combine with each other.",
     "The law underlies the concept of equivalent weights."
-  ]
+  ],
+  "summary": "The law of reciprocal proportions (Richter, 1792; also called the law of equivalent proportions) — statement, the reference-element method, worked verification and its link to equivalent masses.",
+  "diagrams": [
+    {
+      "title": "Laws of stoichiometry — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Laws of stoichiometry  diagram",
+      "schematic": true,
+      "nodes": [
+        "Dalton's atomic theory and its postulates",
+        "Laws of stoichiometry",
+        "Focus of this tab",
+        "Statement",
+        "The standard verification (H as reference)",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Laws of stoichiometry — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Laws of stoichiometry labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Two elements each combining with a third combine with each other in ratios that are simple multiples: C–H is 3:1 (CH₄), C–O is 3:4 (CO₂); predicted C:O = (3/1) : (4/1) → 3:4 — matching CO₂'s actual 3:4.",
+        "$$\\frac{m_{C}\\ (\\text{with fixed H})}{m_{O}\\ (\\text{with fixed H})}=\\frac{m_{C}}{m_{O}}\\ (\\text{in }CO_{2})\\quad\\text{or a simple multiple}$$",
+        "$$\\text{equivalent mass}=\\frac{\\text{atomic mass}}{\\text{valency}}$$"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "stoichiometry",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Dalton's atomic theory and its postulates"
+    ],
+    "leadsTo": [
+      "Avogadro's law and some deductions: molecular mass and vapour density, molecular mass and volume of gas, molecular mass and number of particles",
+      "Mole and its relation with mass, volume and number of particles",
+      "Calculations based on mole concept"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Law & principle",
+    "bloomLevel": "Understand",
+    "difficulty": "Intermediate",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (), \"Laws of stoichiometry\" is a law & principle topic. It builds on: Dalton's atomic theory and its postulates. It prepares the learner for: Avogadro's law and some deductions: molecular mass and vapour density, molecular mass and volume of gas, molecular mass and number of particles; Mole and its relation with mass, volume and number of particles.",
+    "coreConcept": "The law extends definite proportions across a chain: it is the mass-based version of equivalent weights — every element's combining mass is its equivalent. Example: H = 1, O = 8, C = 3 (in CH₄ context) as equivalent-scale anchors.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Dalton's atomic theory and its postulates before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "The law extends definite proportions across a chain: it is the mass-based version of equivalent weights — every element's combining mass is its equivalent. Example: H = 1, O = 8, C = 3 (in CH₄ context) as equivalent-scale anchors."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Two elements each combining with a third combine with each other in ratios that are simple multiples: C–H is 3:1 (CH₄), C–O is 3:4 (CO₂); predicted C:O = (3/1) : (4/1) → 3:4 — matching CO₂'s actual 3:4. · The law extends definite proportions across a chain: it is the mass-based version of equivalent weights — every element's combining mass is its equivalent. Example: H = 1, O = 8, C = 3 (in CH₄ context) as equivalent-scale anchors. · Equivalent weights from the law: once two elements' equivalents are known via a common third, all stoichiometry becomes ratio arithmetic — pre-mole chemistry's working tool."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "$$\\frac{m_{C}\\ (\\text{with fixed H})}{m_{O}\\ (\\text{with fixed H})}=\\frac{m_{C}}{m_{O}}\\ (\\text{in }CO_{2})\\quad\\text{or a simple multiple}$$ · $$\\text{equivalent mass}=\\frac{\\text{atomic mass}}{\\text{valency}}$$"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Focus of this tab → Statement → The standard verification (H as reference) → Deep dive — the bridge element trick"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Problem: Given C : H = 3 : 1 in CH₄ and H : O = 1 : 8 in H₂O, predict C : O in carbon's oxide. Solution: fix H = 1 g → C = 3 g, O = 8 g → predicted C : O = 3 : 8. Experiment gives 3 : 8 in CO₂ — verified (and 3 : 4 would be a simple multiple form, as in CO). · State the law of reciprocal proportions and verify it with H₂O, CH₄ and CO₂. · How is the law related to the concept of equivalent mass?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "Each law needs a statement + a named example — the pair is the answer. · Set up the equivalent table: element ↔ mass combined with the reference (H = 1) — then the cross-ratio verifies the law in one line. · Quote the CH₄/CO₂/CO triangle: three compounds, one law — the compact proof."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Dalton's atomic theory and its postulates",
+      "Read the core definition: The law extends definite proportions across a chain: it is the mass-based version of equivalent weights — every element's combining mass is…",
+      "Study Focus of this tab",
+      "Study Statement",
+      "Study The standard verification (H as reference)",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "T…",
+        "Eq…"
+      ],
+      "mechanism": [
+        "Focus of this tab",
+        "Statement",
+        "The standard verification (H as reference)",
+        "Deep dive — the bridge element trick"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "$…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "S…",
+        "Ho…",
+        "Ver…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…"
+      ],
+      "workedPractice": [
+        "…",
+        "S…"
+      ],
+      "examFocus": [
+        "…",
+        "S…",
+        "Qu…"
+      ]
+    },
+    "summary": "The law of reciprocal proportions (Richter, 1792; also called the law of equivalent proportions) — statement, the reference-element method, worked verification and its link to equivalent masses."
+  },
+  "comprehension": {
+    "bloomLevel": "Understand",
+    "conceptualQuestions": [
+      "Question bank: four laws + examples.",
+      "**Problem:** Given C : H = 3 : 1 in CH₄ and H : O = 1 : 8 in H₂O, predict C : O in carbon's oxide. **Solution:** fix H = 1 g → C = 3 g, O = 8 g → predicted C : O = 3 : 8. Experiment gives 3 : 8 in CO₂ — verified (and 3 : 4 would be a simple multiple form, as in CO).",
+      "Explain: Two elements each combining with a third combine with each other in ratios that are simple multiples: C–H is 3:1 (CH₄), C–O is 3:4 (CO₂); predicted C:O = (3/1) : (4/1) → 3:4 — matching CO₂'s actual 3:4."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Laws of stoichiometry\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Laws of stoichiometry — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Two elements each combining with a third combine with each other in ratios that are simple multiples: C–H is 3:1 (CH₄), C–O is 3:4 (CO₂); predicted C:O = (3/1) : (4/1) → 3:4 — matching CO₂'s actual 3:4.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "$$\\frac{m_{C}\\ (\\text{with fixed H})}{m_{O}\\ (\\text{with fixed H})}=\\frac{m_{C}}{m_{O}}\\ (\\text{in }CO_{2})\\quad\\text{or a simple multiple}$$",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "$$\\text{equivalent mass}=\\frac{\\text{atomic mass}}{\\text{valency}}$$",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "The law extends definite proportions across a chain: it is the mass-based version of equivalent weights — every element's combining mass is its equivalent. Example: H = 1, O = 8, C = 3 (in CH₄ context) as equivalent-scal…",
+          "definition"
+        ],
+        [
+          "Core concept",
+          "Equivalent weights from the law: once two elements' equivalents are known via a common third, all stoichiometry becomes ratio arithmetic — pre-mole chemistry's working tool.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ This law compares two compounds of the same two elements. ✅ That is multiple proportions; reciprocal proportions links three elements through two compounds."
+        ],
+        [
+          "❌ The ratio must be identical. ✅ It may be the same or a simple multiple",
+          "the 'simple multiple' clause is part of the statement."
+        ],
+        [
+          "Common error",
+          "❌ The reference element must be hydrogen. ✅ Any common third element works; hydrogen and oxygen are just the textbook choices."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "$$\\frac{m_{C}\\ (\\text{with fixed H})}{m_{O}\\ (\\text{with fixed H})}=\\frac{m_{C}}{m_{O}}\\ (\\text{in }CO_{2})\\quad\\text{or a simple multiple}$$",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "$$\\text{equivalent mass}=\\frac{\\text{atomic mass}}{\\text{valency}}$$",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Set up the equivalent table: element ↔ mass combined with the reference (H = 1) — then the cross-ratio verifies the law in one line.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Quote the CH₄/CO₂/CO triangle: three compounds, one law — the compact proof.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "CO and CO₂ demonstrate:",
+          "B",
+          "Fixed oxygen ratio 1:2."
+        ],
+        [
+          "Q2",
+          "The law of definite proportions was given by:",
+          "B",
+          "Constant composition."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Laws of stoichiometry — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Laws of stoichiometry  diagram",
+      "schematic": true,
+      "nodes": [
+        "Dalton's atomic theory and its postulates",
+        "Laws of stoichiometry",
+        "Focus of this tab",
+        "Statement",
+        "The standard verification (H as reference)",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Laws of stoichiometry — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Laws of stoichiometry labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Two elements each combining with a third combine with each other in ratios that are simple multiples: C–H is 3:1 (CH₄), C–O is 3:4 (CO₂); predicted C:O = (3/1) : (4/1) → 3:4 — matching CO₂'s actual 3:4.",
+        "$$\\frac{m_{C}\\ (\\text{with fixed H})}{m_{O}\\ (\\text{with fixed H})}=\\frac{m_{C}}{m_{O}}\\ (\\text{in }CO_{2})\\quad\\text{or a simple multiple}$$",
+        "$$\\text{equivalent mass}=\\frac{\\text{atomic mass}}{\\text{valency}}$$"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Laws of stoichiometry",
+    "classification": "Syllabus topic",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "The law of reciprocal proportions (Richter, 1792; also called the law of equivalent proportions) — statement, the reference-element method, worked verification and its link to equivalent masses.",
+          "The law extends definite proportions across a chain: it is the mass-based version of equivalent weights — every element's combining mass is its equivalent. Example: H = 1, O = 8, C = 3 (in CH₄ context) as equivalent-scale anchors.",
+          "Equivalent weights from the law: once two elements' equivalents are known via a common third, all stoichiometry becomes ratio arithmetic — pre-mole chemistry's working tool.",
+          "Two elements each combining with a third combine with each other in ratios that are simple multiples: C–H is 3:1 (CH₄), C–O is 3:4 (CO₂); predicted C:O = (3/1) : (4/1) → 3:4 — matching CO₂'s actual 3:4."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Focus of this tab",
+          "Statement",
+          "The standard verification (H as reference)",
+          "Deep dive — the bridge element trick",
+          "When two elements combine separately with a fixed mass of a third, the ratio in which they do so is the same as, or a simple multiple of, the ratio in which they combine with each other.",
+          "The law underlies the concept of equivalent weights."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "$$\\frac{m_{C}\\ (\\text{with fixed H})}{m_{O}\\ (\\text{with fixed H})}=\\frac{m_{C}}{m_{O}}\\ (\\text{in }CO_{2})\\quad\\text{or a simple multiple}$$",
+          "$$\\text{equivalent mass}=\\frac{\\text{atomic mass}}{\\text{valency}}$$"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "**Problem:** Given C : H = 3 : 1 in CH₄ and H : O = 1 : 8 in H₂O, predict C : O in carbon's oxide. **Solution:** fix H = 1 g → C = 3 g, O = 8 g → predicted C : O = 3 : 8. Experiment gives 3 : 8 in CO₂ — verified (and 3 : 4 would be a simple multiple form, as in CO)."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ This law compares two compounds of the same two elements. ✅ That is multiple proportions; reciprocal proportions links three elements through two compounds.",
+          "❌ The ratio must be identical. ✅ It may be the same or a *simple multiple* — the 'simple multiple' clause is part of the statement.",
+          "❌ The reference element must be hydrogen. ✅ Any common third element works; hydrogen and oxygen are just the textbook choices."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Set up the equivalent table: element ↔ mass combined with the reference (H = 1) — then the cross-ratio verifies the law in one line.",
+          "Quote the CH₄/CO₂/CO triangle: three compounds, one law — the compact proof.",
+          "Each law needs a statement + a named example — the pair is the answer."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Question bank: four laws + examples."
+        ]
+      }
+    ]
+  }
 }

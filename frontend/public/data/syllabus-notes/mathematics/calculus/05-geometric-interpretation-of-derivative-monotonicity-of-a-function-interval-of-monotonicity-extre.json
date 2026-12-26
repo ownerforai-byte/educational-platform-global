@@ -283,6 +283,413 @@
     {
       "caption": "Fundamental theorem of calculus area",
       "searchQuery": "fundamental theorem calculus area under curve integral"
+    },
+    {
+      "title": "Geometric interpretation of derivative; monotonicity of a function, interval of monotonicity, extreme values of a function, concavity, points of inflection — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Geometric interpretation of derivative; monotonicity of a function, interval of monotonicity, extreme values of a function, concavity, points of inflection Calculus diagram",
+      "schematic": true,
+      "nodes": [
+        "Rules of differentiation; derivatives of parametric and implicit functions; higher order derivatives",
+        "Geometric interpretation of derivative; monotonicity of a function, interval of monotonicity, extreme values of a function, concavity, points of inflection",
+        "1. Topic Introduction — Reading Slopes, Finding Peaks",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Geometric interpretation of derivative; monotonicity of a function, interval of monotonicity, extreme values of a function, concavity, points of inflection — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Geometric interpretation of derivative; monotonicity of a function, interval of monotonicity, extreme values of a function, concavity, points of inflection labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Geometric reading: f'(c) = tangent slope; f' > 0 rising, f' < 0 falling, f' = 0 stationary; f'' > 0 concave up, f'' < 0 concave down, f'' sign change = inflection. Monotonicity theorem: f' > 0 on interval => strictly increasing (MVT proof); procedure: solve f' = 0/undefined, sign chart, read intervals. Critical point: f' = 0 or undefined (Fermat: interior extrema need f' = 0); critical != extremum (x^3 at 0 - inflection). First-derivative test: sign change + to - = local max, - to + = local min. Second-derivative test: f'(c) = 0, f''(c) > 0 => min, < 0 => max, = 0 inconclusive. Closed-interval method: compare f at critical points AND endpoints for absolute extrema.",
+        "MVT: f(b) − f(a) = f′(c)(b − a)",
+        "1st-deriv test: sign change at c decides the extremum"
+      ],
+      "source": "hd-enrichment"
     }
-  ]
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "mathematics",
+    "unitId": "calculus",
+    "syllabusIndex": 5,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Continuity of a function, types of discontinuity, graphs of discontinuous function",
+      "Derivatives: derivative of a function, derivatives of algebraic, trigonometric, inverse trigonometric, exponential and logarithmic functions by definition (simple forms)",
+      "Rules of differentiation; derivatives of parametric and implicit functions; higher order derivatives"
+    ],
+    "leadsTo": [
+      "Anti-derivatives: integration using basic integrals, integration by substitution and by parts methods",
+      "The definite integral; the definite integral as an area under the given curve; area between two curves"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "mathematics",
+    "category": "Derivation & proof",
+    "bloomLevel": "Apply",
+    "difficulty": "Advanced",
+    "nebContentArea": "Calculus",
+    "nebPriorityScore": 98,
+    "nebPriorityTier": "high",
+    "nebPriorityRank": 5,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Mathematics (Calculus), \"Geometric interpretation of derivative; monotonicity of a function, interval of monotonicity, extreme values of a function, concavity, points of inflection\" is a derivation & proof topic. It builds on: Derivatives: derivative of a function, derivatives of algebraic, trigonometric, inverse trigonometric, exponential and logarithmic functions by definition (simple forms); Rules of differentiation; derivatives of parametric and implicit functions; higher order derivatives. It prepares the learner for: Anti-derivatives: integration using basic integrals, integration by substitution and by parts methods; The definite integral; the definite integral as an area under the given curve; area between two curves. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "The sign of f' is the function's direction and the sign change across a critical point - not the zero itself - is the extremum verdict.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Derivatives: derivative of a function, derivatives of algebraic, trigonometric, inverse trigonometric, exponential and logarithmic functions by definition (simple forms) and Rules of differentiation; derivatives of parametric and implicit functions; higher order derivatives before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "The sign of f' is the function's direction and the sign change across a critical point - not the zero itself - is the extremum verdict."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Geometric reading: f'(c) = tangent slope; f' > 0 rising, f' < 0 falling, f' = 0 stationary; f'' > 0 concave up, f'' < 0 concave down, f'' sign change = inflection. Monotonicity theorem: f' > 0 on interval => strictly increasing (MVT proof); procedure: solve f' = 0/undefined, sign chart, read intervals. Critical point: f' = 0 or undefined (Fermat: interior extrema need f' = 0); critical != extremum (x^3 at 0 - inflection). First-derivative test: sign change + to - = local max, - to + = local min. Second-derivative test: f'(c) = 0, f''(c) > 0 => min, < 0 => max, = 0 inconclusive. Closed-interval method: compare f at critical points AND endpoints for absolute extrema. · The sign of f' is the function's direction and the sign change across a critical point - not the zero itself - is the extremum verdict."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "MVT: f(b) − f(a) = f′(c)(b − a) · 1st-deriv test: sign change at c decides the extremum · 2nd-deriv test: f′(c) = 0, f′′(c) > 0 ⟹ min; < 0 ⟹ max"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Reading Slopes, Finding Peaks → 2. Fundamental Concepts → 3. Scientific Definitions → 4. Detailed Explanation"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Covers only: geometric interpretation of derivative, monotonicity of a function, interval of monotonicity, extreme values of a function (within Calculus). · Out of scope here: topics of neighbouring units in Mathematics — don't mix them. · State the limit / condition where a formula or rule stops being valid before applying it."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "The cubic case study - x^3 - 6x^2 + 9x - 2: two critical points, second-derivative verdicts, a clean four-part NEB answer - the machinery in miniature. · Fully analyse y = x³ − 6x² + 9x − 2. · Show x³ is increasing on ℝ despite f′(0) = 0."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Present the sign chart as a numbered line with test values - the visible chart is the analysis the marker checks. · Differentiate, factor, sign chart. f'' for quick classification. Endpoints for absolute extrema. Isolated f' zeros do not break monotonicity."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Rules of differentiation; derivatives of parametric and implicit functions; higher order derivatives",
+      "Read the core definition: The sign of f' is the function's direction and the sign change across a critical point - not the zero itself - is the extremum verdict.",
+      "Study 1. Topic Introduction — Reading Slopes, Finding Peaks",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Scientific Definitions",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "T…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Reading Slopes, Finding Peaks",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "4. Detailed Explanation"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "1…",
+        "2n…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "O…",
+        "St…",
+        "Lim…"
+      ],
+      "applications": [
+        "…",
+        "F…",
+        "Sh…",
+        "Fin…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "**N…"
+      ],
+      "examFocus": [
+        "…",
+        "D…"
+      ]
+    },
+    "summary": "The derivative becomes an **analytical instrument**: f′(c) is the tangent's slope — positive rising, negative falling, zero stationary — and f′′ reads concavity (up/down, with sign changes marking inflections). The **monotonicity theorem** (f′ > 0 ⟹ strictly increasing, via the MVT) powers the **sign-chart procedure**: solve f′ = 0 or undefined, test between, read intervals. **Fermat's theorem** makes f′ = 0 necessary for interior extrema but never sufficient — the **sign change** decides (x³'s stationary point is an inflection, and x³ still increases on all of ℝ). The **first-derivative test** (+ → − max, − → + min) and **second-derivative test** (f′′(c) > 0 min, < 0 max) classify; the **closed-interval method** adds endpoints for absolute extrema (x³ − 3x on [−2, 2]: max 2, min −2, with ties). NEB 2024's cubic — stationary points (1, 2), (3, −2), classified by y′′, monotonicity read from 3(x−1)(x−3) — is the whole machinery in one exam question."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB 2024 (verified PYQ): For y = x³ − 6x² + 9x − 2, find (i) the stationary points, (ii) classify each, (iii) the intervals of increase and decrease. (4m)** — **(i) Stationary points:** dy/dx = 3x² − 12x + 9 = **3(x − 1)(x − 3)**; setting zero: **x = 1 and x = 3**. Points: y(1) = 1 − 6 + 9 − 2 = **2** ⟹ (1, 2); y(3) = 27 − 54 + 27 − 2 = **−2** ⟹ (3, −2). **(ii) Classification (second-derivative test):** y′′ = 6x − 12; y′′(1) = **−6 < 0** ⟹ concave down ⟹ **local maximum at (1, 2)**; y′′(3) = **6 > 0** ⟹ concave up ⟹ **local minimum at (3, −2)**. **(iii) Monotonicity (sign chart of y′):** test x = 0: 3(−1)(−3) = +9 > 0; x = 2: 3(1)(−1) = −3 < 0; x = 4: 3(3)(1) = +9 > 0 ⟹ **increasing on (−∞, 1) ∪ (3, ∞)**, **decreasing on (1, 3)**. The full cubic analysis — stationary points, classification, monotonicity — in one sign chart.",
+      "**NEB-style (2m): Show that f(x) = x³ is increasing on all of ℝ even though f′(0) = 0.** — **Derivative:** f′(x) = 3x² ≥ 0 everywhere, with equality **only at the isolated point** x = 0. On (−∞, 0) and (0, ∞), f′ > 0 ⟹ strictly increasing on each side. **Across 0:** for a < 0 < b, b³ − a³ = (b − a)(b² + ab + a²); here b − a > 0 and b² + ab + a² = ½[(a+b)² + a² + b²] > 0 (not both a, b zero) ⟹ b³ > a³. **Conclusion:** f is strictly increasing on all of ℝ — the single stationary point is an **inflection**, not an extremum, because f′ does not change sign there. **Moral:** monotonicity is governed by the *sign of f′*, and isolated zeros without sign change are harmless.",
+      "**NEB-style (3m): Find the absolute maximum and minimum values of f(x) = x³ − 3x on the closed interval [−2, 2].** — **Critical points:** f′(x) = 3x² − 3 = 3(x−1)(x+1) = 0 ⟹ x = ±1 (both interior). **Closed-interval method — candidate list:** the critical points **x = −1, 1** plus the **endpoints x = −2, 2**. **Evaluate:** f(−2) = −8 + 6 = **−2**; f(−1) = −1 + 3 = **2**; f(1) = 1 − 3 = **−2**; f(2) = 8 − 6 = **2**. **Verdict:** absolute maximum value **2**, attained at x = −1 and x = 2; absolute minimum value **−2**, attained at x = −2 and x = 1. **Lessons:** endpoints are mandatory candidates (a local-extremum test would miss x = ±2), and ties are legal — two points may share the extreme value.",
+      "**NEB-style (6m): Fully analyse y = 2x³ − 9x² + 12x − 3: stationary points, their classification, intervals of increase/decrease, and concavity.** — **First derivative:** y′ = 6x² − 18x + 12 = **6(x − 1)(x − 2)** ⟹ stationary points at x = 1, 2. **Points:** y(1) = 2 − 9 + 12 − 3 = **2** ⟹ (1, 2); y(2) = 16 − 36 + 24 − 3 = **1** ⟹ (2, 1). **Classification (second-derivative test):** y′′ = 12x − 18; y′′(1) = **−6 < 0** ⟹ **local maximum at (1, 2)**; y′′(2) = **6 > 0** ⟹ **local minimum at (2, 1)**. **Monotonicity (sign chart of y′):** x = 0: +; x = 1.5: −; x = 3: + ⟹ **increasing on (−∞, 1) ∪ (2, ∞)**, **decreasing on (1, 2)**. **Concavity:** y′′ = 12x − 18 = 0 at x = 3/2; y′′ < 0 on (−∞, 3/2) (concave down), > 0 on (3/2, ∞) (concave up) ⟹ **inflection at (3/2, 3/2)** — check: y(3/2) = 2(27/8) − 9(9/4) + 18 − 3 = 27/4 − 81/4 + 15 = −54/4 + 15 = 3/2 ✓. **Complete graph certificate:** every feature — peaks, valleys, turn of curvature — located and classified.",
+      "**NEB-style (5m): Prove that eˣ > 1 + x for all x ≠ 0.** — **Construct the gap function:** h(x) = eˣ − 1 − x; the claim is h(x) > 0 for x ≠ 0. **Anchor:** h(0) = e⁰ − 1 − 0 = **0** — equality exactly at the origin. **Monotonicity:** h′(x) = eˣ − 1. **For x > 0:** eˣ > 1 ⟹ h′ > 0 ⟹ h is strictly increasing on (0, ∞); since h(0) = 0, h(x) > 0 for all x > 0. **For x < 0:** eˣ < 1 ⟹ h′ < 0 ⟹ h is strictly decreasing on (−∞, 0); moving *leftward* from h(0) = 0 while decreasing means h(x) > 0 for x < 0 as well (as x increases to 0, h falls to 0 — so it was above 0 before). **Conclusion:** h(x) > 0 for all x ≠ 0, i.e. **eˣ > 1 + x** ∎. **Deep point:** the inequality is the statement that the exponential curve lies strictly above its tangent line at 0 — strict convexity in action — and the proof is pure monotonicity bookkeeping: anchor at the point of equality, then let the derivative's sign carry the claim to both rays."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Geometric interpretation of derivative; monotonicity of a function, interval of monotonicity, extreme values of a function, concavity, points of inflection\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Geometric interpretation of derivative; monotonicity of a function, interval of monotonicity, extreme values of a function, concavity, points of inflection — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Geometric reading: f'(c) = tangent slope; f' > 0 rising, f' < 0 falling, f' = 0 stationary; f'' > 0 concave up, f'' < 0 concave down, f'' sign change = inflection. Monotonicity theorem: f' > 0 on interval => strictly inc…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "MVT: f(b) − f(a) = f′(c)(b − a)",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "1st-deriv test: sign change at c decides the extremum",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "2nd-deriv test: f′(c) = 0, f′′(c) > 0 ⟹ min; < 0 ⟹ max",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "The sign of f' is the function's direction and the sign change across a critical point - not the zero itself - is the extremum verdict.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error"
+        ],
+        [
+          "Common error",
+          "❌ answer with no steps → ✅ show each step and box the result."
+        ],
+        [
+          "❌ skip the key fact → ✅ derivative f'(x) = lim_{h→0} [f(x+h) − f(x)]/h = tangent slope; rules",
+          "sum, product, quotient, chain.."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "MVT: f(b) − f(a) = f′(c)(b − a)",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "1st-deriv test: sign change at c decides the extremum",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "2nd-deriv test: f′(c) = 0, f′′(c) > 0 ⟹ min; < 0 ⟹ max",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Differentiate, factor, sign chart. f'' for quick classification. Endpoints for absolute extrema. Isolated f' zeros do not break monotonicity.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "At a local maximum of a differentiable function:",
+          "B",
+          "Second-derivative test for maxima."
+        ],
+        [
+          "Q2",
+          "The tangent slope to y = f(x) at x = a is:",
+          "B",
+          "Derivative = slope of tangent."
+        ],
+        [
+          "Q3",
+          "A point of inflection has:",
+          "B",
+          "Concavity flips there."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Function and tangent slope",
+      "type": "line-graph",
+      "xAxis": "x",
+      "yAxis": "f(x) and f'(x)",
+      "relation": "Derivative at a point equals slope of tangent to f(x)",
+      "shapeDescription": "Tangent line touches curve at one point; slope changes with x",
+      "examUse": "Interpret max/min and monotonicity in 8-mark LAQ",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Geometric interpretation of derivative; monotonicity of a function, interval of monotonicity, extreme values of a function, concavity, points of inflection — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Geometric interpretation of derivative; monotonicity of a function, interval of monotonicity, extreme values of a function, concavity, points of inflection Calculus diagram",
+      "schematic": true,
+      "nodes": [
+        "Rules of differentiation; derivatives of parametric and implicit functions; higher order derivatives",
+        "Geometric interpretation of derivative; monotonicity of a function, interval of monotonicity, extreme values of a function, concavity, points of inflection",
+        "1. Topic Introduction — Reading Slopes, Finding Peaks",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Geometric interpretation of derivative; monotonicity of a function, interval of monotonicity, extreme values of a function, concavity, points of inflection — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Geometric interpretation of derivative; monotonicity of a function, interval of monotonicity, extreme values of a function, concavity, points of inflection labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Geometric reading: f'(c) = tangent slope; f' > 0 rising, f' < 0 falling, f' = 0 stationary; f'' > 0 concave up, f'' < 0 concave down, f'' sign change = inflection. Monotonicity theorem: f' > 0 on interval => strictly increasing (MVT proof); procedure: solve f' = 0/undefined, sign chart, read intervals. Critical point: f' = 0 or undefined (Fermat: interior extrema need f' = 0); critical != extremum (x^3 at 0 - inflection). First-derivative test: sign change + to - = local max, - to + = local min. Second-derivative test: f'(c) = 0, f''(c) > 0 => min, < 0 => max, = 0 inconclusive. Closed-interval method: compare f at critical points AND endpoints for absolute extrema.",
+        "MVT: f(b) − f(a) = f′(c)(b − a)",
+        "1st-deriv test: sign change at c decides the extremum"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Geometric interpretation of derivative; monotonicity of a function, interval of monotonicity, extreme values of a function, concavity, points of inflection",
+    "classification": "NEB high priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "The derivative becomes an **analytical instrument**: f′(c) is the tangent's slope — positive rising, negative falling, zero stationary — and f′′ reads concavity (up/down, with sign changes marking inflections). The **monotonicity theorem** (f′ > 0 ⟹ strictly increasing, via the MVT) powers the **sign-chart procedure**: solve f′ = 0 or undefined, test between, read intervals. **Fermat's theorem** makes f′ = 0 necessary for interior extrema but never sufficient — the **sign change** decides (x³'s stationary point is an inflection, and x³ still increases on all of ℝ). The **first-derivative test** (+ → − max, − → + min) and **second-derivative test** (f′′(c) > 0 min, < 0 max) classify; the **closed-interval method** adds endpoints for absolute extrema (x³ − 3x on [−2, 2]: max 2, min −2, with ties). NEB 2024's cubic — stationary points (1, 2), (3, −2), classified by y′′, monotonicity read from 3(x−1)(x−3) — is the whole machinery in one exam question.",
+          "The sign of f' is the function's direction and the sign change across a critical point - not the zero itself - is the extremum verdict.",
+          "Geometric reading: f'(c) = tangent slope; f' > 0 rising, f' < 0 falling, f' = 0 stationary; f'' > 0 concave up, f'' < 0 concave down, f'' sign change = inflection. Monotonicity theorem: f' > 0 on interval => strictly increasing (MVT proof); procedure: solve f' = 0/undefined, sign chart, read intervals. Critical point: f' = 0 or undefined (Fermat: interior extrema need f' = 0); critical != extremum (x^3 at 0 - inflection). First-derivative test: sign change + to - = local max, - to + = local min. Second-derivative test: f'(c) = 0, f''(c) > 0 => min, < 0 => max, = 0 inconclusive. Closed-interval method: compare f at critical points AND endpoints for absolute extrema."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Reading Slopes, Finding Peaks",
+          "2. Fundamental Concepts",
+          "3. Scientific Definitions",
+          "4. Detailed Explanation",
+          "\"f' > 0 => increasing; f'(c) = 0 with sign change => local extremum; absolute extrema compare critical points and endpoints.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "MVT: f(b) − f(a) = f′(c)(b − a)",
+          "1st-deriv test: sign change at c decides the extremum",
+          "2nd-deriv test: f′(c) = 0, f′′(c) > 0 ⟹ min; < 0 ⟹ max"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***The cubic case study*** - x^3 - 6x^2 + 9x - 2: two critical points, second-derivative verdicts, a clean four-part NEB answer - the machinery in miniature."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ answer with no steps → ✅ show each step and box the result.",
+          "❌ skip the key fact → ✅ derivative f'(x) = lim_{h→0} [f(x+h) − f(x)]/h = tangent slope; rules: sum, product, quotient, chain.."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Differentiate, factor, sign chart. f'' for quick classification. Endpoints for absolute extrema. Isolated f' zeros do not break monotonicity.",
+          "Present the sign chart as a numbered line with test values - the visible chart is the analysis the marker checks."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**NEB 2024 (verified PYQ): For y = x³ − 6x² + 9x − 2, find (i) the stationary points, (ii) classify each, (iii) the intervals of increase and decrease. (4m)** — **(i) Stationary points:** dy/dx = 3x² − 12x + 9 = **3(x − 1)(x − 3)**; setting zero: **x = 1 and x = 3**. Points: y(1) = 1 − 6 + 9 − 2 = **2** ⟹ (1, 2); y(3) = 27 − 54 + 27 − 2 = **−2** ⟹ (3, −2). **(ii) Classification (second-derivative test):** y′′ = 6x − 12; y′′(1) = **−6 < 0** ⟹ concave down ⟹ **local maximum at (1, 2)**; y′′(3) = **6 > 0** ⟹ concave up ⟹ **local minimum at (3, −2)**. **(iii) Monotonicity (sign chart of y′):** test x = 0: 3(−1)(−3) = +9 > 0; x = 2: 3(1)(−1) = −3 < 0; x = 4: 3(3)(1) = +9 > 0 ⟹ **increasing on (−∞, 1) ∪ (3, ∞)**, **decreasing on (1, 3)**. The full cubic analysis — stationary points, classification, monotonicity — in one sign chart.",
+          "**NEB-style (2m): Show that f(x) = x³ is increasing on all of ℝ even though f′(0) = 0.** — **Derivative:** f′(x) = 3x² ≥ 0 everywhere, with equality **only at the isolated point** x = 0. On (−∞, 0) and (0, ∞), f′ > 0 ⟹ strictly increasing on each side. **Across 0:** for a < 0 < b, b³ − a³ = (b − a)(b² + ab + a²); here b − a > 0 and b² + ab + a² = ½[(a+b)² + a² + b²] > 0 (not both a, b zero) ⟹ b³ > a³. **Conclusion:** f is strictly increasing on all of ℝ — the single stationary point is an **inflection**, not an extremum, because f′ does not change sign there. **Moral:** monotonicity is governed by the *sign of f′*, and isolated zeros without sign change are harmless."
+        ]
+      }
+    ]
+  }
 }

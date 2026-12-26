@@ -205,5 +205,448 @@
   "numericals": [
     "Problem: A 50 N force at 60° moves a body 5 m. Find the work done.",
     "Problem: A 60 kg person climbs 5 m stairs in 10 s. Find the power (g = 10)."
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Dispersive Power — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Dispersive Power  diagram",
+      "schematic": true,
+      "nodes": [
+        "Dispersive Power",
+        "Dispersion",
+        "Diagram: Dispersive power - figure 2",
+        "Diagram: Dispersive power - figure 3",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Dispersive Power — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Dispersive Power labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "ω = (μ_v − μ_r)/(μ − 1): dispersive power as a ratio — crown ~0.016, flint ~0.030; it says how much colour per unit deviation, not how much deviation.",
+        "Convert units before substituting: A in degrees and refractive indices as decimals — δ_v − δ_r = (μ_v − μ_r)A comes out in degrees directly.",
+        "Quote the unit with the result: 'ω = 0.016 (crown)' — dispersive power is dimensionless; angular dispersion is in degrees, and the two must not be conflated.",
+        "δ=(n−1)A for a thin prism at small angles.",
+        "ω=(δv−δr)/δy=(nv−nr)/(ny−1) for a prism in air."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "dispersion",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (), \"Dispersive Power\" is a quantitative concept topic. It is an entry concept of this unit. It completes the unit's conceptual chain.",
+    "coreConcept": "Dispersive power definition — ω = (μ_v − μ_r)/(μ − 1): the fractional spread of refractive index over the mean; a material property, angle-independent. Example: crown glass ω ≈ 0.016, flint ω ≈ 0.030 — flint disperses nearly twice as much per unit deviation, which is why it takes the second seat in achromats.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: ."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Dispersive power definition — ω = (μ_v − μ_r)/(μ − 1): the fractional spread of refractive index over the mean; a material property, angle-independent. Example: crown glass ω ≈ 0.016, flint ω ≈ 0.030 — flint disperses nearly twice as much per unit deviation, which is why it takes the second seat in achromats."
+      },
+      {
+        "stage": "Key principles",
+        "content": "ω = (μ_v − μ_r)/(μ − 1): dispersive power as a ratio — crown ~0.016, flint ~0.030; it says how much colour per unit deviation, not how much deviation. · Convert units before substituting: A in degrees and refractive indices as decimals — δ_v − δ_r = (μ_v − μ_r)A comes out in degrees directly. · Quote the unit with the result: 'ω = 0.016 (crown)' — dispersive power is dimensionless; angular dispersion is in degrees, and the two must not be conflated. · Dispersive power definition — ω = (μ_v − μ_r)/(μ − 1): the fractional spread of refractive index over the mean; a material property, angle-independent. Example: crown glass ω ≈ 0.016, flint ω ≈ 0.030 — flint disperses nearly twice as much per unit deviation, which is why it takes the second seat in achromats."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "δ=(n−1)A for a thin prism at small angles. · ω=(δv−δr)/δy=(nv−nr)/(ny−1) for a prism in air. · Dispersion Definition: Dispersion is the separation of white light into its constituent colors (spectrum) due to the dependence of the refractive index $n$ on the wavelength $\\lambda$ of light ($n(\\lambda)$). · Cauchy's Equation: For many transparent materials, the refractive index follows Cauchy's equation $n(\\lambda) = A + B/\\lambda^2 + C/\\lambda^4$. This explains why blue light ($\\lambda$ smaller) is refracted more than red light ($\\lambda$ larger)."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Dispersion → Diagram: Dispersive power - figure 2 → Diagram: Dispersive power - figure 3 → Diagram: Dispersive power - figure 4"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Dispersion Definition: Dispersion is the separation of white light into its constituent colors (spectrum) due to the dependence of the refractive index $n$ on the wavelength $\\lambda$ of light ($n(\\lambda)$). · Cauchy's Equation: For many transparent materials, the refractive index follows Cauchy's equation $n(\\lambda) = A + B/\\lambda^2 + C/\\lambda^4$. This explains why blue light ($\\lambda$ smaller) is refracted more than red light ($\\lambda$ larger). · Prism Validity: The formula for dispersive power $\\omega = (n_v - n_r)/(n_y - 1)$ assumes small angle of deviation and that the prism is in air. For non-thin prisms or different mediums, angular dispersion depends on the geometry."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "A=4°, nred=1.50 and nviolet=1.52 give deviations 2.00° and 2.08°; spread=0.08°. · nv=1.532, nr=1.514, ny=1.523 gives ω≈0.0344. · Dispersive power compares the spread of colours with the mean deviation. A flint glass can have a larger dispersive power than crown glass even when a particular prism of flint deviates the mean ray less, because the ratio, not the deviation alone, is ω."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Find ω for nv=1.60, nr=1.58 and ny=1.59. · Explain why dispersive power is dimensionless. · Distinguish angular dispersion from mean deviation."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite:",
+      "Read the core definition: Dispersive power definition — ω = (μ_v − μ_r)/(μ − 1): the fractional spread of refractive index over the mean; a material property, angle-i…",
+      "Study Dispersion",
+      "Study Diagram: Dispersive power - figure 2",
+      "Study Diagram: Dispersive power - figure 3",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "D…",
+        "An…"
+      ],
+      "mechanism": [
+        "Dispersion",
+        "Diagram: Dispersive power - figure 2",
+        "Diagram: Dispersive power - figure 3",
+        "Diagram: Dispersive power - figure 4"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "ω…",
+        "**…",
+        "**C…",
+        "**Pr…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "*…",
+        "**…"
+      ],
+      "applications": [
+        "…",
+        "n…",
+        "Di…",
+        "The…"
+      ],
+      "commonErrors": [
+        "…",
+        "U…",
+        "A…",
+        "A p…"
+      ],
+      "workedPractice": [
+        "…",
+        "E…",
+        "Di…",
+        "A t…"
+      ],
+      "examFocus": [
+        "…",
+        "E…",
+        "Di…",
+        "δ=(…"
+      ]
+    },
+    "summary": "A prism separates colours because refractive index varies with wavelength. For a thin prism, ω=(nv−nr)/(ny−1) measures relative colour spread."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "Find ω for nv=1.60, nr=1.58 and ny=1.59.",
+      "Explain why dispersive power is dimensionless.",
+      "Distinguish angular dispersion from mean deviation.",
+      "A=4°, nred=1.50 and nviolet=1.52 give deviations 2.00° and 2.08°; spread=0.08°.",
+      "nv=1.532, nr=1.514, ny=1.523 gives ω≈0.0344."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Dispersive Power\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Dispersive Power — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "ω = (μ_v − μ_r)/(μ − 1): dispersive power as a ratio — crown ~0.016, flint ~0.030; it says how much colour per unit deviation, not how much deviation.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Convert units before substituting: A in degrees and refractive indices as decimals — δ_v − δ_r = (μ_v − μ_r)A comes out in degrees directly.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "Quote the unit with the result: 'ω = 0.016 (crown)' — dispersive power is dimensionless; angular dispersion is in degrees, and the two must not be conflated.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "δ=(n−1)A for a thin prism at small angles.",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "ω=(δv−δr)/δy=(nv−nr)/(ny−1) for a prism in air.",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Dispersive power definition — ω = (μ_v − μ_r)/(μ − 1): the fractional spread of refractive index over the mean; a material property, angle-independent. Example: crown glass ω ≈ 0.016, flint ω ≈ 0.030 — flint disperses ne…",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "Do not confuse dispersive power with total deviation; total deviation depends on apex angle."
+        ],
+        [
+          "Common error",
+          "Use small-angle thin-prism relations only within their approximation."
+        ],
+        [
+          "Common error",
+          "A symbol is not a number until the unit is named."
+        ],
+        [
+          "Common error",
+          "A proportional relation is not an equality until the constant is included."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "δ=(n−1)A for a thin prism at small angles.",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "ω=(δv−δr)/δy=(nv−nr)/(ny−1) for a prism in air.",
+          "State symbols and conditions"
+        ],
+        [
+          "Condition / bound",
+          "Dispersion Definition: Dispersion is the separation of white light into its constituent colors (spectrum) due to the dependence of the refractive index $n$ on the wavelength $\\lambda$ of light ($n(\\lambda)$).",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Cauchy's Equation: For many transparent materials, the refractive index follows Cauchy's equation $n(\\lambda) = A + B/\\lambda^2 + C/\\lambda^4$. This explains why blue light ($\\lambda$ smaller) is refracted more than red…",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Prism Validity: The formula for dispersive power $\\omega = (n_v - n_r)/(n_y - 1)$ assumes small angle of deviation and that the prism is in air. For non-thin prisms or different mediums, angular dispersion depends on the…",
+          "Check before applying"
+        ],
+        [
+          "Exam shortcut",
+          "δ=(n−1)A for a thin prism at small angles.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Dispersive power is",
+          "A"
+        ],
+        [
+          "Q2",
+          "ω has",
+          "B"
+        ],
+        [
+          "Q3",
+          "Violet is deviated",
+          "B"
+        ],
+        [
+          "Q4",
+          "A thin-prism deviation is about",
+          "A"
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Dispersive Power — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Dispersive Power  diagram",
+      "schematic": true,
+      "nodes": [
+        "Dispersive Power",
+        "Dispersion",
+        "Diagram: Dispersive power - figure 2",
+        "Diagram: Dispersive power - figure 3",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Dispersive Power — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Dispersive Power labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "ω = (μ_v − μ_r)/(μ − 1): dispersive power as a ratio — crown ~0.016, flint ~0.030; it says how much colour per unit deviation, not how much deviation.",
+        "Convert units before substituting: A in degrees and refractive indices as decimals — δ_v − δ_r = (μ_v − μ_r)A comes out in degrees directly.",
+        "Quote the unit with the result: 'ω = 0.016 (crown)' — dispersive power is dimensionless; angular dispersion is in degrees, and the two must not be conflated.",
+        "δ=(n−1)A for a thin prism at small angles.",
+        "ω=(δv−δr)/δy=(nv−nr)/(ny−1) for a prism in air."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Dispersive Power",
+    "classification": "Syllabus topic",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "A prism separates colours because refractive index varies with wavelength. For a thin prism, ω=(nv−nr)/(ny−1) measures relative colour spread.",
+          "Dispersive power definition — ω = (μ_v − μ_r)/(μ − 1): the fractional spread of refractive index over the mean; a material property, angle-independent. Example: crown glass ω ≈ 0.016, flint ω ≈ 0.030 — flint disperses nearly twice as much per unit deviation, which is why it takes the second seat in achromats.",
+          "Angular dispersion — δ_v − δ_r = (μ_v − μ_r)A for a thin prism: the actual colour spread in degrees. Example: A = 8° crown prism with μ_v − μ_r = 0.012 spreads colours by 0.096° — small, but a spectroscope slit turns it into a measurable spectrum.",
+          "Mean deviation — δ = (μ − 1)A with μ the mean index (yellow): the yellow ray's bending defines the prism's 'main' deviation. Example: the 8° crown prism deviates yellow by (1.52 − 1) × 8° = 4.2° while spreading violet-red by only 0.1° — deviation dominates dispersion, the fact achromats exploit.",
+          "ω = (μ_v − μ_r)/(μ − 1): dispersive power as a ratio — crown ~0.016, flint ~0.030; it says how much colour per unit deviation, not how much deviation.",
+          "Convert units before substituting: A in degrees and refractive indices as decimals — δ_v − δ_r = (μ_v − μ_r)A comes out in degrees directly."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Dispersion",
+          "Diagram: Dispersive power - figure 2",
+          "Diagram: Dispersive power - figure 3",
+          "Diagram: Dispersive power - figure 4",
+          "For normal dispersion in glass, violet deviates more than red.",
+          "Dispersive power is a relative spread; total deviation also depends on A."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "δ=(n−1)A for a thin prism at small angles.",
+          "ω=(δv−δr)/δy=(nv−nr)/(ny−1) for a prism in air.",
+          "**Dispersion Definition:** Dispersion is the separation of white light into its constituent colors (spectrum) due to the dependence of the refractive index $n$ on the wavelength $\\lambda$ of light ($n(\\lambda)$).",
+          "**Cauchy's Equation:** For many transparent materials, the refractive index follows Cauchy's equation $n(\\lambda) = A + B/\\lambda^2 + C/\\lambda^4$. This explains why blue light ($\\lambda$ smaller) is refracted more than red light ($\\lambda$ larger).",
+          "**Prism Validity:** The formula for dispersive power $\\omega = (n_v - n_r)/(n_y - 1)$ assumes small angle of deviation and that the prism is in air. For non-thin prisms or different mediums, angular dispersion depends on the geometry."
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "A=4°, nred=1.50 and nviolet=1.52 give deviations 2.00° and 2.08°; spread=0.08°.",
+          "nv=1.532, nr=1.514, ny=1.523 gives ω≈0.0344.",
+          "Dispersive power compares the spread of colours with the mean deviation. A flint glass can have a larger dispersive power than crown glass even when a particular prism of flint deviates the mean ray less, because the ratio, not the deviation alone, is ω.",
+          "The working relations are ω = (μ_v − μ_r) / (μ − 1) and Deviation of a thin prism ≈ (μ − 1) A. Name each symbol, convert the data into SI units, and only then substitute."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "Do not confuse dispersive power with total deviation; total deviation depends on apex angle.",
+          "Use small-angle thin-prism relations only within their approximation.",
+          "A symbol is not a number until the unit is named.",
+          "A proportional relation is not an equality until the constant is included."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "δ=(n−1)A for a thin prism at small angles.",
+          "ω=(δv−δr)/δy=(nv−nr)/(ny−1) for a prism in air.",
+          "Find ω for nv=1.60, nr=1.58 and ny=1.59.",
+          "Explain why dispersive power is dimensionless."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Find ω for nv=1.60, nr=1.58 and ny=1.59.",
+          "Explain why dispersive power is dimensionless."
+        ]
+      }
+    ]
+  }
 }

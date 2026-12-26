@@ -268,5 +268,395 @@
   "numericals": [
     "Problem: A 50 N force at 60° moves a body 5 m. Find the work done.",
     "Problem: A 60 kg person climbs 5 m stairs in 10 s. Find the power (g = 10)."
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Power of a lens — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Power of a lens Lenses diagram",
+      "schematic": true,
+      "nodes": [
+        "Lens maker's formula",
+        "Power of a lens",
+        "1. Topic Introduction — Measuring a Lens in Dioptres",
+        "2. Fundamental Concepts (NEB 2024)",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Power of a lens — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Power of a lens labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "P = 1/f (metres), unit dioptre; powers add in contact.",
+        "- P = 1/f (dioptre, f in m)\n- P = P₁ + P₂ (contact)\n- f(cm) = 100/P"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "lenses",
+    "syllabusIndex": 82,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Spherical lenses, angular magnification",
+      "Lens maker's formula"
+    ],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Lenses",
+    "nebPriorityScore": 54,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 82,
+    "nebQuestionNumbers": "Group B SAQ (5 marks)",
+    "askingPattern": "Group B SAQ (5 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Lenses), \"Power of a lens\" is a quantitative concept topic. It builds on: Spherical lenses, angular magnification; Lens maker's formula. It completes the unit's conceptual chain. NEB asks it through Group B SAQ (5 marks).",
+    "coreConcept": "Power measures bending strength — shorter focus, stronger lens, higher dioptres.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Spherical lenses, angular magnification and Lens maker's formula before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Power measures bending strength — shorter focus, stronger lens, higher dioptres."
+      },
+      {
+        "stage": "Key principles",
+        "content": "P = 1/f (metres), unit dioptre; powers add in contact. · Power measures bending strength — shorter focus, stronger lens, higher dioptres."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- P = 1/f (dioptre, f in m)\n- P = P₁ + P₂ (contact)\n- f(cm) = 100/P · Lens Power Definition: Power $P = 1/f$ (in meters) measured in diopters (D). A converging lens has $P > 0$, a diverging lens has $P < 0$. Power is additive for thin lenses in contact: $P_{total} = \\sum P_i$. · Combination of Thin Lenses: For thin lenses in contact, the total focal length is given by $1/f_{total} = \\sum 1/f_i$, or equivalently $P_{total} = \\sum P_i$. This assumes negligible separation between lenses. For separated lenses, use the equivalent focal length formula including the separation $d$. · Power vs Magnification: Lens power $P = 1/f$ relates to focal length, not directly to magnification. Magnification $m = v/u = f/(f-u)$ depends on object distance. A high-power lens (short $f$) gives larger magnification for a given object distance, but $m$ is not simply proportional to $P$."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Measuring a Lens in Dioptres → 2. Fundamental Concepts (NEB 2024) → 3. Conceptual Relationships → 4. Exam Orientation and Previous Year Questions (NEB)"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Lens Power Definition: Power $P = 1/f$ (in meters) measured in diopters (D). A converging lens has $P > 0$, a diverging lens has $P < 0$. Power is additive for thin lenses in contact: $P_{total} = \\sum P_i$. · Combination of Thin Lenses: For thin lenses in contact, the total focal length is given by $1/f_{total} = \\sum 1/f_i$, or equivalently $P_{total} = \\sum P_i$. This assumes negligible separation between lenses. For separated lenses, use the equivalent focal length formula including the separation $d$. · Power vs Magnification: Lens power $P = 1/f$ relates to focal length, not directly to magnification. Magnification $m = v/u = f/(f-u)$ depends on object distance. A high-power lens (short $f$) gives larger magnification for a given object distance, but $m$ is not simply proportional to $P$."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "NEB 2024 — +5 D and −2 D in contact: +3 D, f ≈ 33.3 cm. · Why can an optometrist just add prescription powers?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "Name the corrective lens and its sign for the 3m vision question. · \"f(cm) = 100/P — a 2 dioptre lens has f = 50 cm.\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Lens maker's formula",
+      "Read the core definition: Power measures bending strength — shorter focus, stronger lens, higher dioptres.",
+      "Study 1. Topic Introduction — Measuring a Lens in Dioptres",
+      "Study 2. Fundamental Concepts (NEB 2024)",
+      "Study 3. Conceptual Relationships",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Measuring a Lens in Dioptres",
+        "2. Fundamental Concepts (NEB 2024)",
+        "3. Conceptual Relationships",
+        "4. Exam Orientation and Previous Year Questions (NEB)"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "*…",
+        "**…",
+        "**P…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "*…",
+        "**…"
+      ],
+      "applications": [
+        "…",
+        "W…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "A…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "The **power** of a lens is $P = 1/f$ with f in metres, measured in **dioptres** (D): convex lenses positive, concave negative; a shorter focal length is a stronger lens. Thin lenses in contact simply **add powers**: P = P₁ + P₂ — NEB 2024's +5 D and −2 D pair gives +3 D, f = 100/3 ≈ 33.3 cm (2m). Power language powers vision correction: **myopia** (eyeball too long, image in front of the retina) needs a **concave** lens; **hypermetropia** (eyeball too short, image behind the retina) needs a **convex** lens (NEB 2024, 3m)."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**Numerical (2m): Two lenses of powers +4 D and +2 D in contact. Find the combined focal length.** — P = 6 D → f = 1/6 m ≈ 16.7 cm.",
+      "***NEB 2024*** — +5 D and −2 D in contact: +3 D, f ≈ 33.3 cm.",
+      "Explain: P = 1/f (metres), unit dioptre; powers add in contact."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Power of a lens\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Power of a lens — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "P = 1/f (metres), unit dioptre; powers add in contact.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- P = 1/f (dioptre, f in m)\n- P = P₁ + P₂ (contact)\n- f(cm) = 100/P",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Power measures bending strength — shorter focus, stronger lens, higher dioptres.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Dioptres need metres",
+          "f = 20 cm → P = +5 D, not +0.05 D."
+        ],
+        [
+          "Common error",
+          "Myopia → concave (−); hypermetropia → convex (+)."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- P = 1/f (dioptre, f in m)\n- P = P₁ + P₂ (contact)\n- f(cm) = 100/P",
+          "State symbols and conditions"
+        ],
+        [
+          "Condition / bound",
+          "Lens Power Definition: Power $P = 1/f$ (in meters) measured in diopters (D). A converging lens has $P > 0$, a diverging lens has $P < 0$. Power is additive for thin lenses in contact: $P_{total} = \\sum P_i$.",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Combination of Thin Lenses: For thin lenses in contact, the total focal length is given by $1/f_{total} = \\sum 1/f_i$, or equivalently $P_{total} = \\sum P_i$. This assumes negligible separation between lenses. For separa…",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Power vs Magnification: Lens power $P = 1/f$ relates to focal length, not directly to magnification. Magnification $m = v/u = f/(f-u)$ depends on object distance. A high-power lens (short $f$) gives larger magnification…",
+          "Check before applying"
+        ],
+        [
+          "Exam shortcut",
+          "\"f(cm) = 100/P — a 2 dioptre lens has f = 50 cm.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Submerging a glass lens in water",
+          "B"
+        ],
+        [
+          "Q2",
+          "The reason is",
+          "A"
+        ],
+        [
+          "Q3",
+          "Power is",
+          "A"
+        ],
+        [
+          "Q4",
+          "The shape in this comparison",
+          "A"
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Power of a lens — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Power of a lens Lenses diagram",
+      "schematic": true,
+      "nodes": [
+        "Lens maker's formula",
+        "Power of a lens",
+        "1. Topic Introduction — Measuring a Lens in Dioptres",
+        "2. Fundamental Concepts (NEB 2024)",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Power of a lens — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Power of a lens labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "P = 1/f (metres), unit dioptre; powers add in contact.",
+        "- P = 1/f (dioptre, f in m)\n- P = P₁ + P₂ (contact)\n- f(cm) = 100/P"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Power of a lens",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "The **power** of a lens is $P = 1/f$ with f in metres, measured in **dioptres** (D): convex lenses positive, concave negative; a shorter focal length is a stronger lens. Thin lenses in contact simply **add powers**: P = P₁ + P₂ — NEB 2024's +5 D and −2 D pair gives +3 D, f = 100/3 ≈ 33.3 cm (2m). Power language powers vision correction: **myopia** (eyeball too long, image in front of the retina) needs a **concave** lens; **hypermetropia** (eyeball too short, image behind the retina) needs a **convex** lens (NEB 2024, 3m).",
+          "**Power measures bending strength** — shorter focus, stronger lens, higher dioptres.",
+          "P = 1/f (metres), unit dioptre; powers add in contact."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Measuring a Lens in Dioptres",
+          "2. Fundamental Concepts (NEB 2024)",
+          "3. Conceptual Relationships",
+          "4. Exam Orientation and Previous Year Questions (NEB)",
+          "\"The power of a lens is the reciprocal of its focal length expressed in metres.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- P = 1/f (dioptre, f in m)\n- P = P₁ + P₂ (contact)\n- f(cm) = 100/P",
+          "**Lens Power Definition:** Power $P = 1/f$ (in meters) measured in diopters (D). A converging lens has $P > 0$, a diverging lens has $P < 0$. Power is additive for thin lenses in contact: $P_{total} = \\sum P_i$.",
+          "**Combination of Thin Lenses:** For thin lenses in contact, the total focal length is given by $1/f_{total} = \\sum 1/f_i$, or equivalently $P_{total} = \\sum P_i$. This assumes negligible separation between lenses. For separated lenses, use the equivalent focal length formula including the separation $d$.",
+          "**Power vs Magnification:** Lens power $P = 1/f$ relates to focal length, not directly to magnification. Magnification $m = v/u = f/(f-u)$ depends on object distance. A high-power lens (short $f$) gives larger magnification for a given object distance, but $m$ is not simply proportional to $P$."
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***NEB 2024*** — +5 D and −2 D in contact: +3 D, f ≈ 33.3 cm."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**Dioptres need metres:** f = 20 cm → P = +5 D, not +0.05 D.",
+          "**Myopia → concave (−); hypermetropia → convex (+).**"
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"f(cm) = 100/P — a 2 dioptre lens has f = 50 cm.\"",
+          "Name the corrective lens *and* its sign for the 3m vision question."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks)",
+          "**Numerical (2m): Two lenses of powers +4 D and +2 D in contact. Find the combined focal length.** — P = 6 D → f = 1/6 m ≈ 16.7 cm."
+        ]
+      }
+    ]
+  }
 }

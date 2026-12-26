@@ -5,13 +5,14 @@
   "topicTitle": "Ecology and Ecosystems",
   "relevance": 84,
   "notes": [
-    "A population is the members of one species in a place. A community is the populations living together. An ecosystem adds the physical surroundings.",
-    "A niche is the role: what the organism eats, when it is active, and which conditions it tolerates. Two species do not keep identical niches for long.",
-    "Biotic factors are the living influences. Abiotic factors are light, temperature, water, soil and salinity.",
-    "A food chain moves energy from a producer to consumers. A food web is many chains joined. Decomposers return matter to the soil.",
-    "Only about ten percent of the energy at one level is available at the next. The rest is lost as heat and as work of staying alive. Chains therefore stay short.",
-    "A pond and a forest are both ecosystems. The pond's producers are algae and water plants. The forest's are trees. The structure differs. The energy rule does not.",
-    "**Ecosystem components — classified**\n\n| Component | Role | Example |\n|---|---|---|\n| Producer | Fixes energy | Green plants |\n| Consumer | Eats others | Herbivore, carnivore |\n| Decomposer | Recycles matter | Bacteria, fungi |\n| Abiotic | Physical frame | Light, water, soil |"
+    "An ecosystem comprises all living organisms (the community) interacting with the non‑living (abiotic) components of their environment, such as light, temperature, water, soil, and nutrients.",
+    "A niche describes the functional role of a species, including what it eats, when it is active, how it obtains energy, and the range of environmental conditions it tolerates.",
+    "Biotic factors are the living components (plants, animals, microbes, fungi) while abiotic factors are the physical and chemical elements (sunlight, temperature, water, soil, salinity) that influence organisms.",
+    "Energy flows through ecosystems in one direction, with approximately 10 % of the energy at one trophic level being transferred to the next, known as the 10 % law.",
+    "A food chain is a linear sequence of who eats whom, whereas a food web consists of many interconnected food chains, illustrating the complexity of feeding relationships.",
+    "Ecological pyramids can be of three types—energy, biomass, and number—each depicting different aspects of ecosystem structure and often showing distinct shapes.",
+    "Primary succession occurs on newly formed substrates lacking soil, while secondary succession follows disturbance that leaves soil intact, with both progressing through predictable stages.",
+    "Decomposers (bacteria, fungi) break down dead organic matter, returning nutrients to the soil and completing nutrient cycles such as carbon and nitrogen within the ecosystem."
   ],
   "importantConcepts": [
     "Food webs: interconnected feeding relationships between producers, consumers, and decomposers",
@@ -26,10 +27,11 @@
     "Keystone species have disproportionately large effects on ecosystem structure."
   ],
   "keyPoints": [
-    "Population, community and ecosystem are nested levels: all individuals of one species form a population, all species together a community, and community plus abiotic stage an ecosystem.",
-    "Niche versus habitat: the habitat is the organism's address, the niche its profession — what it eats, when it feeds, how it tolerates conditions.",
-    "Food chains show single linear feeding paths; food webs interweave all chains, which is why webs buffer species loss better than any one chain.",
-    "About 10% of energy transfers to the next trophic level — the rest is lost as heat and respiration, capping food chains at 4–5 levels."
+    "An ecosystem = community + abiotic environment.",
+    "Niche defines functional role, not just physical location.",
+    "Energy transfer efficiency between trophic levels is roughly 10 %.",
+    "Food webs illustrate multiple, intersecting feeding relationships.",
+    "Carrying capacity (K) limits the maximum population size of a species in a given environment."
   ],
   "specialNotes": [
     "A keystone predator (e.g., sea otters) maintains balanced predator-prey dynamics.",
@@ -42,9 +44,11 @@
     "Keystone species = has large impact relative to abundance."
   ],
   "examNotes": [
-    "Distinguish between biotic (living) and abiotic (non-living) factors.",
-    "Understand the difference between population density and carrying capacity.",
-    "Learn about ecological succession stages (primary vs secondary)."
+    "Always define niche as the organism’s role (diet, activity pattern, environmental tolerance) rather than its habitat.",
+    "Apply the 10 % rule correctly: energy at the next trophic level = 0.10 × energy at the current level.",
+    "When drawing food webs, include all possible feeding links; a missing link can cause loss of marks.",
+    "Use the logistic growth equation dN/dt = rN(1 – N/K) for questions on population regulation near carrying capacity.",
+    "Remember that energy pyramids are never inverted, whereas biomass and number pyramids may be inverted in certain ecosystems."
   ],
   "practiceQuestions": [
     "What is a food web, and why does an ecosystem with more interconnections survive the loss of one species better than a simple food chain?",
@@ -53,64 +57,37 @@
   ],
   "mcs": [
     {
-      "question": "An ecosystem includes",
+      "question": "Which of the following statements about ecological pyramids is correct?",
       "options": [
-        "Community plus physical environment",
-        "Only one animal",
-        "Only the name of a species",
-        "A vaccine"
+        "Energy pyramids are always upright.",
+        "Biomass pyramids can be inverted in aquatic ecosystems.",
+        "Number pyramids never change with season.",
+        "All pyramids show the same trophic structure."
       ],
-      "answer": "A"
-    },
-    {
-      "question": "Energy reaching the next trophic level is about",
-      "options": [
-        "10 percent",
-        "100 percent",
-        "Zero in every chain",
-        "More than the producers captured"
-      ],
-      "answer": "A"
-    },
-    {
-      "question": "A niche is",
-      "options": [
-        "The role of a species",
-        "Only a map square",
-        "A seed bank",
-        "A kingdom"
-      ],
-      "answer": "A"
-    },
-    {
-      "question": "Producers in a pond are",
-      "options": [
-        "Algae and water plants",
-        "Hawks",
-        "Fungi only",
-        "Viruses"
-      ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Biomass pyramids represent standing crop and can be inverted when primary producers have low biomass but high turnover (e.g., phytoplankton), unlike energy pyramids which are always upright due to the 10% law."
     }
   ],
   "confusion": [
-    "A community does not include the climate. An ecosystem does.",
-    "Ten percent transfer is a loss, not a gain, at each step.",
-    "A niche is not a habitat. The habitat is the address. The niche is the job.",
-    "Decomposers are not producers: producers make food from sunlight while decomposers recycle dead matter back into nutrients — one captures energy, the other returns matter."
+    "Confusing niche with habitat – niche = functional role, habitat = physical environment.",
+    "Assuming 100 % energy transfer – only ~10 % is passed to the next trophic level; the rest is lost as heat.",
+    "Treating a food chain and food web as the same – a chain is linear, a web shows multiple intersecting chains.",
+    "Omitting decomposers from nutrient cycle descriptions – decomposers recycle organic matter back into inorganic forms."
   ],
   "examples": [
-    "A population is the members of one species in a place. A community is the populations living together. An ecosystem adds the physical surroundings.",
-    "A niche is the role: what the organism eats, when it is active, and which conditions it tolerates. Two species do not keep identical niches for long.",
-    "Biotic factors are the living influences. Abiotic factors are light, temperature, water, soil and salinity."
+    "If a grassland produces 12,000 kcal of energy, a primary consumer receives 10 % (1,200 kcal) and a secondary consumer receives 10 % of that (120 kcal), illustrating the 10 % energy transfer rule.",
+    "A species that obtains 25 % of the energy from its prey is placed at trophic level 2 (primary consumer) because TL = log₂(0.25) ≈ –2, indicating it is one level above the producer.",
+    "Using logistic growth dN/dt = 0.4N(1 – N/500) with current N = 300, the population is expected to increase toward the carrying capacity K = 500, giving a growth rate of 0.4 × 300 × (1 – 300/500) = 96 individuals per time unit."
   ],
   "universalFacts": [
     "A population is the members of one species in a place. A community is the populations living together. An ecosystem adds the physical surroundings.",
     "A niche is the role: what the organism eats, when it is active, and which conditions it tolerates. Two species do not keep identical niches for long."
   ],
   "formulas": [
-    "A population is the members of one species in a place. A community is the populations living together. An ecosystem adds the physical surroundings.",
-    "A niche is the role: what the organism eats, when it is active, and which conditions it tolerates. Two species do not keep identical niches for long."
+    "$E_{n+1}=0.10\\,E_{n}$",
+    "$TL=\\log_{2}\\left(\\frac{E_{\\text{level}}}{E_{\\text{producer}}}\\right)$",
+    "$\\frac{dN}{dt}=rN\\left(1-\\frac{N}{K}\\right)$",
+    "$O=1-\\sum_{i}p_{i}q_{i}$"
   ],
   "practice": [
     "Give the character and one example.",
@@ -202,53 +179,65 @@
     "Do not add an unsupported count."
   ],
   "mindmap": {
-    "centralConcept": "Ecology and ecosystems — organisms in context",
+    "centralConcept": "Ecology and Ecosystems",
+    "classification": "Syllabus topic",
     "branches": [
       {
-        "topic": "Level 1 — Foundation",
-        "subtopics": [
-          {
-            "name": "Definitions",
-            "points": [
-              "Ecology studies interactions between organisms and their environment",
-              "An ecosystem is a functional unit of biotic and abiotic components interacting",
-              "Levels: organism -> population -> community -> ecosystem -> biosphere"
-            ]
-          }
+        "topic": "Core definition",
+        "details": [
+          "Ecology scales from organism to population, community and ecosystem. A niche is a role, a habitat an address. Food chains pass on about ten percent of the energy at each step, which is why they stay short. Ponds and forests differ in their producers and share that energy rule.",
+          "Food webs: interconnected feeding relationships between producers, consumers, and decomposers",
+          "Energy flow: energy transfers through trophic levels (producers → herbivores → carnivores)",
+          "Biomass: total mass of living organisms in an ecosystem",
+          "Population, community and ecosystem are nested levels: all individuals of one species form a population, all species together a community, and community plus abiotic stage an ecosystem.",
+          "Niche versus habitat: the habitat is the organism's address, the niche its profession — what it eats, when it feeds, how it tolerates conditions."
         ]
       },
       {
-        "topic": "Level 2 — Core",
-        "subtopics": [
-          {
-            "name": "Structure and function",
-            "points": [
-              "Structural: producers, consumers, decomposers, trophic levels",
-              "Functional: energy flow (unidirectional) and nutrient cycling (biogeochemical)",
-              "Food chains and webs map the transfer pathways"
-            ]
-          },
-          {
-            "name": "Ecosystem types",
-            "points": [
-              "Aquatic: pond, lake, river, ocean",
-              "Terrestrial: forest, grassland, desert, tundra",
-              "Nepal spans Terai, hill and alpine ecosystems with distinct communities"
-            ]
-          }
+        "topic": "Principles & structure",
+        "details": [
+          "Energy flows through ecosystems but matter cycles continuously.",
+          "Ecological succession describes how communities change over time after disturbance."
         ]
       },
       {
-        "topic": "Level 3 — Upgraded",
-        "subtopics": [
-          {
-            "name": "Energy and matter",
-            "points": [
-              "Energy flows one way and is lost as heat at each transfer (~10% rule)",
-              "Matter cycles repeatedly through biogeochemical pathways",
-              "Productivity (GPP, NPP) measures the rate of energy capture"
-            ]
-          }
+        "topic": "Formulas & rules",
+        "details": [
+          "A population is the members of one species in a place. A community is the populations living together. An ecosystem adds the physical surroundings.",
+          "A niche is the role: what the organism eats, when it is active, and which conditions it tolerates. Two species do not keep identical niches for long."
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "A population is the members of one species in a place. A community is the populations living together. An ecosystem adds the physical surroundings.",
+          "A niche is the role: what the organism eats, when it is active, and which conditions it tolerates. Two species do not keep identical niches for long.",
+          "Biotic factors are the living influences. Abiotic factors are light, temperature, water, soil and salinity."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "A community does not include the climate. An ecosystem does.",
+          "Ten percent transfer is a loss, not a gain, at each step.",
+          "A niche is not a habitat. The habitat is the address. The niche is the job.",
+          "Decomposers are not producers: producers make food from sunlight while decomposers recycle dead matter back into nutrients — one captures energy, the other returns matter."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Food web = complex network of feeding relationships.",
+          "Carrying capacity = max population sustainable by the environment.",
+          "Keystone species = has large impact relative to abundance.",
+          "Distinguish between biotic (living) and abiotic (non-living) factors.",
+          "Understand the difference between population density and carrying capacity."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "What is a food web, and why does an ecosystem with more interconnections survive the loss of one species better than a simple food chain?"
         ]
       }
     ]
@@ -311,6 +300,351 @@
       "caption": "Endoplasmic reticulum structure",
       "imageUrl": null,
       "searchQuery": "endoplasmic reticulum rough smooth structure diagram"
+    },
+    {
+      "title": "Ecology and Ecosystems — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Ecology and Ecosystems  diagram",
+      "schematic": true,
+      "nodes": [
+        "Ecology and Ecosystems",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Ecology and Ecosystems — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Ecology and Ecosystems labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Population, community and ecosystem are nested levels: all individuals of one species form a population, all species together a community, and community plus abiotic stage an ecosystem.",
+        "Niche versus habitat: the habitat is the organism's address, the niche its profession — what it eats, when it feeds, how it tolerates conditions.",
+        "Food chains show single linear feeding paths; food webs interweave all chains, which is why webs buffer species loss better than any one chain.",
+        "A population is the members of one species in a place. A community is the populations living together. An ecosystem adds the physical surroundings.",
+        "A niche is the role: what the organism eats, when it is active, and which conditions it tolerates. Two species do not keep identical niches for long."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "biology",
+    "unitId": "biomolecules-and-cell-biology",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "biology",
+    "category": "Structure & morphology",
+    "bloomLevel": "Understand",
+    "difficulty": "Intermediate",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Biology (), \"Ecology and Ecosystems\" is a structure & morphology topic. It is an entry concept of this unit. It completes the unit's conceptual chain.",
+    "coreConcept": "Food webs: interconnected feeding relationships between producers, consumers, and decomposers",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: ."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Food webs: interconnected feeding relationships between producers, consumers, and decomposers"
+      },
+      {
+        "stage": "Key principles",
+        "content": "Population, community and ecosystem are nested levels: all individuals of one species form a population, all species together a community, and community plus abiotic stage an ecosystem. · Niche versus habitat: the habitat is the organism's address, the niche its profession — what it eats, when it feeds, how it tolerates conditions. · Food chains show single linear feeding paths; food webs interweave all chains, which is why webs buffer species loss better than any one chain. · About 10% of energy transfers to the next trophic level — the rest is lost as heat and respiration, capping food chains at 4–5 levels."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "A population is the members of one species in a place. A community is the populations living together. An ecosystem adds the physical surroundings. · A niche is the role: what the organism eats, when it is active, and which conditions it tolerates. Two species do not keep identical niches for long."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "A population is the members of one species in a place. A community is the populations living together. An ecosystem adds the physical surroundings."
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Stay inside this class 11 topic. · Do not add an unsupported count."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "A population is the members of one species in a place. A community is the populations living together. An ecosystem adds the physical surroundings. · A niche is the role: what the organism eats, when it is active, and which conditions it tolerates. Two species do not keep identical niches for long. · Biotic factors are the living influences. Abiotic factors are light, temperature, water, soil and salinity."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Distinguish between biotic (living) and abiotic (non-living) factors. · Understand the difference between population density and carrying capacity. · Learn about ecological succession stages (primary vs secondary)."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite:",
+      "Read the core definition: Food webs: interconnected feeding relationships between producers, consumers, and decomposers",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "F…",
+        "En…"
+      ],
+      "mechanism": [],
+      "formulasOrStructure": [
+        "…",
+        "A…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "D…"
+      ],
+      "applications": [
+        "…",
+        "A…",
+        "Bi…",
+        "Giv…"
+      ],
+      "commonErrors": [
+        "…",
+        "T…",
+        "A…",
+        "Dec…"
+      ],
+      "workedPractice": [
+        "…",
+        "D…",
+        "Ho…",
+        "Exp…"
+      ],
+      "examFocus": [
+        "…",
+        "U…",
+        "Le…",
+        "Foo…"
+      ]
+    },
+    "summary": "Ecology scales from organism to population, community and ecosystem. A niche is a role, a habitat an address. Food chains pass on about ten percent of the energy at each step, which is why they stay short. Ponds and forests differ in their producers and share that energy rule."
+  },
+  "comprehension": {
+    "bloomLevel": "Understand",
+    "conceptualQuestions": [
+      "What is a food web, and why does an ecosystem with more interconnections survive the loss of one species better than a simple food chain?",
+      "How do keystone species influence ecosystem structure?",
+      "Explain primary vs secondary ecological succession.",
+      "A population is the members of one species in a place. A community is the populations living together. An ecosystem adds the physical surroundings."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Ecology and Ecosystems\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Ecology and Ecosystems — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Population, community and ecosystem are nested levels: all individuals of one species form a population, all species together a community, and community plus abiotic stage an ecosystem.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Niche versus habitat: the habitat is the organism's address, the niche its profession — what it eats, when it feeds, how it tolerates conditions.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "Food chains show single linear feeding paths; food webs interweave all chains, which is why webs buffer species loss better than any one chain.",
+          "concept"
+        ],
+        [
+          "Key point 4",
+          "About 10% of energy transfers to the next trophic level — the rest is lost as heat and respiration, capping food chains at 4–5 levels.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "A population is the members of one species in a place. A community is the populations living together. An ecosystem adds the physical surroundings.",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "A niche is the role: what the organism eats, when it is active, and which conditions it tolerates. Two species do not keep identical niches for long.",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "A community does not include the climate. An ecosystem does."
+        ],
+        [
+          "Common error",
+          "Ten percent transfer is a loss, not a gain, at each step."
+        ],
+        [
+          "Common error",
+          "A niche is not a habitat. The habitat is the address. The niche is the job."
+        ],
+        [
+          "Decomposers are not producers",
+          "producers make food from sunlight while decomposers recycle dead matter back into nutrients — one captures energy, the other returns matter."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "A population is the members of one species in a place. A community is the populations living together. An ecosystem adds the physical surroundings.",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "A niche is the role: what the organism eats, when it is active, and which conditions it tolerates. Two species do not keep identical niches for long.",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Food web = complex network of feeding relationships.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Carrying capacity = max population sustainable by the environment.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Keystone species = has large impact relative to abundance.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "An ecosystem includes",
+          "A"
+        ],
+        [
+          "Q2",
+          "Energy reaching the next trophic level is about",
+          "A"
+        ],
+        [
+          "Q3",
+          "A niche is",
+          "A"
+        ],
+        [
+          "Q4",
+          "Producers in a pond are",
+          "A"
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Population growth curve",
+      "type": "curve-graph",
+      "xAxis": "Time",
+      "yAxis": "Population size (N)",
+      "relation": "Exponential (J-shaped) vs logistic (S-shaped) growth",
+      "shapeDescription": "J-curve under unlimited resources; S-curve approaching carrying capacity K",
+      "examUse": "Compare exponential and logistic growth in Biology LAQ",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Ecology and Ecosystems — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Ecology and Ecosystems  diagram",
+      "schematic": true,
+      "nodes": [
+        "Ecology and Ecosystems",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Ecology and Ecosystems — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Ecology and Ecosystems labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Population, community and ecosystem are nested levels: all individuals of one species form a population, all species together a community, and community plus abiotic stage an ecosystem.",
+        "Niche versus habitat: the habitat is the organism's address, the niche its profession — what it eats, when it feeds, how it tolerates conditions.",
+        "Food chains show single linear feeding paths; food webs interweave all chains, which is why webs buffer species loss better than any one chain.",
+        "A population is the members of one species in a place. A community is the populations living together. An ecosystem adds the physical surroundings.",
+        "A niche is the role: what the organism eats, when it is active, and which conditions it tolerates. Two species do not keep identical niches for long."
+      ],
+      "source": "hd-enrichment"
     }
   ]
 }

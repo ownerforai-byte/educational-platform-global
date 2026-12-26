@@ -297,5 +297,408 @@
   ],
   "importantTasks": [
     "Compute one linear, one superficial and one cubical expansion."
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Cubical expansion, superficial expansion and their relation with linear expansion — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Cubical expansion, superficial expansion and their relation with linear expansion Thermal Expansion diagram",
+      "schematic": true,
+      "nodes": [
+        "Linear expansion and its measurement",
+        "Cubical expansion, superficial expansion and their relation with linear expansion",
+        "1. Topic Introduction — Expanding in Two and Three Dimensions",
+        "2. Fundamental Concepts",
+        "Deep dive: derive &#946; = 2&#945; and &#947; = 3&#945; yourself",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Cubical expansion, superficial expansion and their relation with linear expansion — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Cubical expansion, superficial expansion and their relation with linear expansion labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "β = 2α; γ = 3α; A = A₀(1+βΔT); V = V₀(1+γΔT).",
+        "- A = A₀(1+βΔT); β = 2α\n- V = V₀(1+γΔT); γ = 3α\n- α : β : γ = 1 : 2 : 3"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "thermal-expansion",
+    "syllabusIndex": 106,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Linear expansion and its measurement"
+    ],
+    "leadsTo": [
+      "Liquid expansion: absolute and apparent",
+      "Dulong and Petit method of determining expansivity of liquid"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Thermal Expansion",
+    "nebPriorityScore": 42,
+    "nebPriorityTier": "low",
+    "nebPriorityRank": 106,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Thermal Expansion), \"Cubical expansion, superficial expansion and their relation with linear expansion\" is a quantitative concept topic. It builds on: Linear expansion and its measurement. It prepares the learner for: Liquid expansion: absolute and apparent; Dulong and Petit method of determining expansivity of liquid. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "All expansion is linear expansion wearing different clothes — area and volume laws derive from the edge law.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Linear expansion and its measurement before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "All expansion is linear expansion wearing different clothes — area and volume laws derive from the edge law."
+      },
+      {
+        "stage": "Key principles",
+        "content": "β = 2α; γ = 3α; A = A₀(1+βΔT); V = V₀(1+γΔT). · All expansion is linear expansion wearing different clothes — area and volume laws derive from the edge law."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- A = A₀(1+βΔT); β = 2α\n- V = V₀(1+γΔT); γ = 3α\n- α : β : γ = 1 : 2 : 3 · Isotropic Material: γ = 3α and β = 2α only for isotropic solids. Crystalline anisotropic materials have different α along different axes. · Small ΔT: Formulas assume constant α over temperature range. For large ΔT, α may vary. · Solid Container: For liquid expansion, container expansion must be accounted for to get real expansion."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Expanding in Two and Three Dimensions → 2. Fundamental Concepts → Deep dive: derive &#946; = 2&#945; and &#947; = 3&#945; yourself → 3. Conceptual Relationships"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Isotropic Material: γ = 3α and β = 2α only for isotropic solids. Crystalline anisotropic materials have different α along different axes. · Small ΔT: Formulas assume constant α over temperature range. For large ΔT, α may vary. · Solid Container: For liquid expansion, container expansion must be accounted for to get real expansion."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Steel plate — 2 m² over 100 °C: ΔA = 4.8×10⁻³ m². · Why does a tight metal lid loosen under hot water?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "The β = 2α and γ = 3α derivations are the likely 3m questions. · \"Need ΔA? Use 2α. Need ΔV? Use 3α.\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Linear expansion and its measurement",
+      "Read the core definition: All expansion is linear expansion wearing different clothes — area and volume laws derive from the edge law.",
+      "Study 1. Topic Introduction — Expanding in Two and Three Dimensions",
+      "Study 2. Fundamental Concepts",
+      "Study Deep dive: derive &#946; = 2&#945; and &#947; = 3&#945; yourself",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Expanding in Two and Three Dimensions",
+        "2. Fundamental Concepts",
+        "Deep dive: derive &#946; = 2&#945; and &#947; = 3&#945; yourself",
+        "3. Conceptual Relationships"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "I…",
+        "Sm…",
+        "Sol…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "S…",
+        "So…"
+      ],
+      "applications": [
+        "…",
+        "W…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "E…",
+        "De…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "Every edge of a heated solid obeys $\\Delta L = \\alpha L \\Delta T$, so area and volume follow automatically: $A = A_0(1+2\\alpha\\Delta T)$ and $V = V_0(1+3\\alpha\\Delta T)$ — the binomial's higher terms vanish because αΔT is minuscule. Hence the **superficial coefficient β = 2α** and the **cubical coefficient γ = 3α**, with the ratio chain $\\alpha:\\beta:\\gamma = 1:2:3$. A 2 m² steel plate over 100 °C gains 4.8×10⁻³ m² of area; a 1 dm³ lead sphere over 100 °C gains 8.7 mm³ of volume. Even holes expand as if filled with surrounding material — a hot lid loosens, never tightens."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**Numerical (3m): A copper cube of volume 500 cm³ at 0 °C is heated to 200 °C (α = 1.7×10⁻⁵ K⁻¹). Find ΔV.** — γ = 5.1×10⁻⁵ K⁻¹; ΔV = 5.1×10⁻⁵ × 500×10⁻⁶ × 200 = 5.1×10⁻⁹ m³ = 5.1 cm³... check: 5.1×10⁻⁵×5×10⁻⁴×200 = 5.1×10⁻⁶ m³ = 5.1 cm³.",
+      "***Steel plate*** — 2 m² over 100 °C: ΔA = 4.8×10⁻³ m².",
+      "Explain: β = 2α; γ = 3α; A = A₀(1+βΔT); V = V₀(1+γΔT)."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Cubical expansion, superficial expansion and their relation with linear expansion\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Cubical expansion, superficial expansion and their relation with linear expansion — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "β = 2α; γ = 3α; A = A₀(1+βΔT); V = V₀(1+γΔT).",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- A = A₀(1+βΔT); β = 2α\n- V = V₀(1+γΔT); γ = 3α\n- α : β : γ = 1 : 2 : 3",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "All expansion is linear expansion wearing different clothes — area and volume laws derive from the edge law.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "The 1",
+          "2 — 3 chain —  α — β — γ = 1 — 2 — 3 — memorise it and half the numericals solve themselves."
+        ],
+        [
+          "Binomial truncation",
+          "(1+αΔT)² ≈ 1+2αΔT only because αΔT is tiny."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- A = A₀(1+βΔT); β = 2α\n- V = V₀(1+γΔT); γ = 3α\n- α : β : γ = 1 : 2 : 3",
+          "State symbols and conditions"
+        ],
+        [
+          "Condition / bound",
+          "Isotropic Material: γ = 3α and β = 2α only for isotropic solids. Crystalline anisotropic materials have different α along different axes.",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Small ΔT: Formulas assume constant α over temperature range. For large ΔT, α may vary.",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Solid Container: For liquid expansion, container expansion must be accounted for to get real expansion.",
+          "Check before applying"
+        ],
+        [
+          "Exam shortcut",
+          "\"Need ΔA? Use 2α. Need ΔV? Use 3α.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "For isotropic solids, γ : β : α =",
+          "B",
+          "γ = 3α, β = 2α, so γ:β:α = 3:2:1."
+        ],
+        [
+          "Q2",
+          "Coefficient of cubical expansion is approximately:",
+          "C",
+          "γ = 3α for isotropic solids."
+        ],
+        [
+          "Q3",
+          "A liquid's real expansion equals:",
+          "C",
+          "γ_real = γ_apparent + γ_container."
+        ],
+        [
+          "Q4",
+          "Water shows anomalous expansion:",
+          "B",
+          "Water contracts from 0°C to 4°C (density maximum at 4°C)."
+        ],
+        [
+          "Q5",
+          "The relation α : β : γ = 1 : 2 : 3 applies to:",
+          "B",
+          "Valid for isotropic solids where expansion is same in all directions."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Cubical expansion, superficial expansion and their relation with linear expansion — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Cubical expansion, superficial expansion and their relation with linear expansion Thermal Expansion diagram",
+      "schematic": true,
+      "nodes": [
+        "Linear expansion and its measurement",
+        "Cubical expansion, superficial expansion and their relation with linear expansion",
+        "1. Topic Introduction — Expanding in Two and Three Dimensions",
+        "2. Fundamental Concepts",
+        "Deep dive: derive &#946; = 2&#945; and &#947; = 3&#945; yourself",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Cubical expansion, superficial expansion and their relation with linear expansion — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Cubical expansion, superficial expansion and their relation with linear expansion labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "β = 2α; γ = 3α; A = A₀(1+βΔT); V = V₀(1+γΔT).",
+        "- A = A₀(1+βΔT); β = 2α\n- V = V₀(1+γΔT); γ = 3α\n- α : β : γ = 1 : 2 : 3"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Cubical expansion, superficial expansion and their relation with linear expansion",
+    "classification": "NEB low priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Every edge of a heated solid obeys $\\Delta L = \\alpha L \\Delta T$, so area and volume follow automatically: $A = A_0(1+2\\alpha\\Delta T)$ and $V = V_0(1+3\\alpha\\Delta T)$ — the binomial's higher terms vanish because αΔT is minuscule. Hence the **superficial coefficient β = 2α** and the **cubical coefficient γ = 3α**, with the ratio chain $\\alpha:\\beta:\\gamma = 1:2:3$. A 2 m² steel plate over 100 °C gains 4.8×10⁻³ m² of area; a 1 dm³ lead sphere over 100 °C gains 8.7 mm³ of volume. Even holes expand as if filled with surrounding material — a hot lid loosens, never tightens.",
+          "**All expansion is linear expansion wearing different clothes** — area and volume laws derive from the edge law.",
+          "β = 2α; γ = 3α; A = A₀(1+βΔT); V = V₀(1+γΔT)."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Expanding in Two and Three Dimensions",
+          "2. Fundamental Concepts",
+          "Deep dive: derive &#946; = 2&#945; and &#947; = 3&#945; yourself",
+          "3. Conceptual Relationships",
+          "\"The coefficient of cubical expansion is three times the coefficient of linear expansion.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- A = A₀(1+βΔT); β = 2α\n- V = V₀(1+γΔT); γ = 3α\n- α : β : γ = 1 : 2 : 3",
+          "Isotropic Material: γ = 3α and β = 2α only for isotropic solids. Crystalline anisotropic materials have different α along different axes.",
+          "Small ΔT: Formulas assume constant α over temperature range. For large ΔT, α may vary.",
+          "Solid Container: For liquid expansion, container expansion must be accounted for to get real expansion."
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***Steel plate*** — 2 m² over 100 °C: ΔA = 4.8×10⁻³ m²."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**The 1:2:3 chain:** α : β : γ = 1 : 2 : 3 — memorise it and half the numericals solve themselves.",
+          "**Binomial truncation:** (1+αΔT)² ≈ 1+2αΔT only because αΔT is tiny."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"Need ΔA? Use 2α. Need ΔV? Use 3α.\"",
+          "The β = 2α and γ = 3α derivations are the likely 3m questions."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**Numerical (3m): A copper cube of volume 500 cm³ at 0 °C is heated to 200 °C (α = 1.7×10⁻⁵ K⁻¹). Find ΔV.** — γ = 5.1×10⁻⁵ K⁻¹; ΔV = 5.1×10⁻⁵ × 500×10⁻⁶ × 200 = 5.1×10⁻⁹ m³ = 5.1 cm³... check: 5.1×10⁻⁵×5×10⁻⁴×200 = 5.1×10⁻⁶ m³ = 5.1 cm³."
+        ]
+      }
+    ]
+  }
 }

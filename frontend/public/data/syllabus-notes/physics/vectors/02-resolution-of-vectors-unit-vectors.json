@@ -356,5 +356,399 @@
   "importantStatements": [
     "A vector in a plane may be resolved into two perpendicular components whose vector sum equals the original vector.",
     "The rectangular components of a vector are its projections on the coordinate axes, each equal to the magnitude times the cosine of the angle with that axis."
-  ]
+  ],
+  "summary": "Resolution of vectors; unit vectors\n\n## 1. Introduction\nPhysical picture of Resolution of vectors; unit vectors — what the phenomenon is, a real-world hook (Nepal where possible), the map of what follows, and the learning outcomes (physics-plan.md §3, block I). Prose depth is written in the Vectors fill pass.\n\n## 2. Co…",
+  "diagrams": [
+    {
+      "title": "Resolution of vectors; unit vectors — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Resolution of vectors; unit vectors Vectors diagram",
+      "schematic": true,
+      "nodes": [
+        "Triangle, parallelogram and polygon laws of vectors",
+        "Resolution of vectors; unit vectors",
+        "Resolution of vectors; unit vectors",
+        "3. Derivation block",
+        "4. Formula and units table",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Resolution of vectors; unit vectors — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Resolution of vectors; unit vectors labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Resolution splits a vector into perpendicular components: aₓ = a cos θ, a_y = a sin θ — the 50 N force at 37° becomes (40, 30) N by the 3-4-5 triangle.",
+        "Unit vectors î, ĵ, k̂ are the coordinate grammar: a = aₓî + a_yĵ + a_zk̂ — components plus basis vectors rebuild the vector anywhere in space."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "vectors",
+    "syllabusIndex": 63,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Triangle, parallelogram and polygon laws of vectors"
+    ],
+    "leadsTo": [
+      "Scalar and vector products"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Vectors",
+    "nebPriorityScore": 58,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 63,
+    "nebQuestionNumbers": "Group A MCQ (1 mark) · Group B SAQ (5 marks)",
+    "askingPattern": "Group A MCQ (1 mark) / Group B SAQ (5 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Vectors), \"Resolution of vectors; unit vectors\" is a quantitative concept topic. It builds on: Triangle, parallelogram and polygon laws of vectors. It prepares the learner for: Scalar and vector products. NEB asks it through Group A MCQ (1 mark) · Group B SAQ (5 marks).",
+    "coreConcept": "Unit vectors î, ĵ, k̂ form an orthonormal basis: any vector = x î + y ĵ + z k̂ with magnitude √(x²+y²+z²) — the algebraic home of geometry.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Triangle, parallelogram and polygon laws of vectors before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Unit vectors î, ĵ, k̂ form an orthonormal basis: any vector = x î + y ĵ + z k̂ with magnitude √(x²+y²+z²) — the algebraic home of geometry."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Resolution splits a vector into perpendicular components: aₓ = a cos θ, a_y = a sin θ — the 50 N force at 37° becomes (40, 30) N by the 3-4-5 triangle. · Unit vectors î, ĵ, k̂ are the coordinate grammar: a = aₓî + a_yĵ + a_zk̂ — components plus basis vectors rebuild the vector anywhere in space. · Unit vectors î, ĵ, k̂ form an orthonormal basis: any vector = x î + y ĵ + z k̂ with magnitude √(x²+y²+z²) — the algebraic home of geometry. · Direction cosines (l, m, n) satisfy l² + m² + n² = 1 — the 3D generalisation of the unit-vector idea."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Application formula for Resolution of Vectors and Unit Vectors · Derivation result for Resolution of Vectors and Unit Vectors"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Resolution of vectors; unit vectors → 3. Derivation block → 4. Formula and units table → 5. Diagrams and figures"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Real-world application of Resolution of Vectors and Unit Vectors · Practical demonstration of Resolution of Vectors and Unit Vectors concepts · Diagram-based question on Resolution of Vectors and Unit Vectors"
+      },
+      {
+        "stage": "Exam link",
+        "content": "Exam Tip 1: Focus on numerical problems from Resolution of vectors; unit vectors · Exam Tip 2: Practice previous year questions on Resolution of vectors; unit vectors · Exam Tip 4: Learn the derivations for Resolution of vectors; unit vectors thoroughly"
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Triangle, parallelogram and polygon laws of vectors",
+      "Read the core definition: Unit vectors î, ĵ, k̂ form an orthonormal basis: any vector = x î + y ĵ + z k̂ with magnitude √(x²+y²+z²) — the algebraic home of geometry.",
+      "Study Resolution of vectors; unit vectors",
+      "Study 3. Derivation block",
+      "Study 4. Formula and units table",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group A MCQ (1 mark) · Group B SAQ (5 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "U…",
+        "Di…"
+      ],
+      "mechanism": [
+        "Resolution of vectors; unit vectors",
+        "3. Derivation block",
+        "4. Formula and units table",
+        "5. Diagrams and figures"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "D…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "P…",
+        "Di…",
+        "App…"
+      ],
+      "commonErrors": [
+        "…"
+      ],
+      "workedPractice": [
+        "…",
+        "Q…",
+        "Q3…",
+        "Q4.…"
+      ],
+      "examFocus": [
+        "…",
+        "E…",
+        "Ex…",
+        "Exa…"
+      ]
+    },
+    "summary": "Resolution of vectors; unit vectors\n\n## 1. Introduction\nPhysical picture of Resolution of vectors; unit vectors — what the phenomenon is, a real-world hook (Nepal where possible), the map of what follows, and the learning outcomes (physics-plan.md §3, block I). Prose depth is written in the Vectors fill pass.\n\n## 2. Co…"
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "Q2. Solve problems related to Resolution of vectors; unit vectors.",
+      "Q3. Differentiate between various aspects of Resolution of vectors; unit vectors.",
+      "Q4. Derive the key formula related to Resolution of vectors; unit vectors.",
+      "Q5. What are the applications of Resolution of vectors; unit vectors?"
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Resolution of vectors; unit vectors\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group A MCQ (1 mark) · Group B SAQ (5 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Resolution of vectors; unit vectors — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Resolution splits a vector into perpendicular components: aₓ = a cos θ, a_y = a sin θ — the 50 N force at 37° becomes (40, 30) N by the 3-4-5 triangle.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Unit vectors î, ĵ, k̂ are the coordinate grammar: a = aₓî + a_yĵ + a_zk̂ — components plus basis vectors rebuild the vector anywhere in space.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Unit vectors î, ĵ, k̂ form an orthonormal basis: any vector = x î + y ĵ + z k̂ with magnitude √(x²+y²+z²) — the algebraic home of geometry.",
+          "definition"
+        ],
+        [
+          "Core concept",
+          "Direction cosines (l, m, n) satisfy l² + m² + n² = 1 — the 3D generalisation of the unit-vector idea.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "❌ Components of a vector are new forces. ✅ They are the same force's projections",
+          "equivalent parts, not additions."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Unit vectors give direction algebraically: â = (cos θ, sin θ) in 2D — components ARE the direction cosines.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Resolution check: |a|² = aₓ² + a_y² — verify every resolution by the Pythagorean identity before using it.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The y-component of A at angle θ to x-axis is:",
+          "B",
+          "Opposite side."
+        ],
+        [
+          "Q2",
+          "Maximum component of a vector is along:",
+          "B",
+          "cos0 = 1."
+        ],
+        [
+          "Q3",
+          "Which statement about Resolution of vectors; unit vectors is FALSE?",
+          "C"
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Resolution of vectors; unit vectors — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Resolution of vectors; unit vectors Vectors diagram",
+      "schematic": true,
+      "nodes": [
+        "Triangle, parallelogram and polygon laws of vectors",
+        "Resolution of vectors; unit vectors",
+        "Resolution of vectors; unit vectors",
+        "3. Derivation block",
+        "4. Formula and units table",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Resolution of vectors; unit vectors — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Resolution of vectors; unit vectors labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Resolution splits a vector into perpendicular components: aₓ = a cos θ, a_y = a sin θ — the 50 N force at 37° becomes (40, 30) N by the 3-4-5 triangle.",
+        "Unit vectors î, ĵ, k̂ are the coordinate grammar: a = aₓî + a_yĵ + a_zk̂ — components plus basis vectors rebuild the vector anywhere in space."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Resolution of vectors; unit vectors",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Resolution of vectors; unit vectors\n\n## 1. Introduction\nPhysical picture of Resolution of vectors; unit vectors — what the phenomenon is, a real-world hook (Nepal where possible), the map of what follows, and the learning outcomes (physics-plan.md §3, block I). Prose depth is written in the Vectors fill pass.\n\n## 2. Co…",
+          "Unit vectors î, ĵ, k̂ form an orthonormal basis: any vector = x î + y ĵ + z k̂ with magnitude √(x²+y²+z²) — the algebraic home of geometry.",
+          "Direction cosines (l, m, n) satisfy l² + m² + n² = 1 — the 3D generalisation of the unit-vector idea.",
+          "Resolution splits a vector into perpendicular components: aₓ = a cos θ, a_y = a sin θ — the 50 N force at 37° becomes (40, 30) N by the 3-4-5 triangle.",
+          "Unit vectors î, ĵ, k̂ are the coordinate grammar: a = aₓî + a_yĵ + a_zk̂ — components plus basis vectors rebuild the vector anywhere in space."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Resolution of vectors; unit vectors",
+          "3. Derivation block",
+          "4. Formula and units table",
+          "5. Diagrams and figures",
+          "A vector in a plane may be resolved into two perpendicular components whose vector sum equals the original vector.",
+          "The rectangular components of a vector are its projections on the coordinate axes, each equal to the magnitude times the cosine of the angle with that axis."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": []
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Real-world application of Resolution of Vectors and Unit Vectors",
+          "Practical demonstration of Resolution of Vectors and Unit Vectors concepts",
+          "Diagram-based question on Resolution of Vectors and Unit Vectors",
+          "Application in daily life involving Resolution of Vectors and Unit Vectors"
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ Components of a vector are new forces. ✅ They are the same force's projections — equivalent parts, not additions."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Unit vectors give direction algebraically: â = (cos θ, sin θ) in 2D — components ARE the direction cosines.",
+          "Resolution check: |a|² = aₓ² + a_y² — verify every resolution by the Pythagorean identity before using it.",
+          "Exam Tip 1: Focus on numerical problems from Resolution of vectors; unit vectors",
+          "Exam Tip 2: Practice previous year questions on Resolution of vectors; unit vectors"
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group A MCQ (1 mark) · Group B SAQ (5 marks)",
+          "Q2. Solve problems related to Resolution of vectors; unit vectors."
+        ]
+      }
+    ]
+  }
 }

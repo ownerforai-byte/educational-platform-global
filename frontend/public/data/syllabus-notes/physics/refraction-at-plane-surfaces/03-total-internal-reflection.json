@@ -263,5 +263,378 @@
   "numericals": [
     "Problem: Light passes from water (n = 1.33) to glass (n = 1.5) at 40° incidence — find the refraction angle.",
     "Problem: Find the critical angle for glass–air (n = 1.5)."
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Total Internal Reflection — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Total Internal Reflection Refraction at Plane Surfaces diagram",
+      "schematic": true,
+      "nodes": [
+        "Lateral shift",
+        "Total Internal Reflection",
+        "1. Topic Introduction — Light Trapped Inside",
+        "2. Fundamental Concepts (NEB 2021, 2022, 2024)",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Total Internal Reflection — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Total Internal Reflection labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Conditions: denser→rarer; i > C. sin C = 1/n.",
+        "TIR is lossless — better than any silvered mirror.",
+        "- sin C = 1/n = n₂/n₁\n- Glass-air: C ≈ 41.8°; diamond: C ≈ 24.4°"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "refraction-at-plane-surfaces",
+    "syllabusIndex": 70,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Laws of refraction: refractive index",
+      "Relation between refractive indices",
+      "Lateral shift"
+    ],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Refraction at Plane Surfaces",
+    "nebPriorityScore": 58,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 70,
+    "nebQuestionNumbers": "Group B SAQ (5 marks)",
+    "askingPattern": "Group B SAQ (5 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Refraction at Plane Surfaces), \"Total Internal Reflection\" is a quantitative concept topic. It builds on: Relation between refractive indices; Lateral shift. It completes the unit's conceptual chain. NEB asks it through Group B SAQ (5 marks).",
+    "coreConcept": "The critical angle is where refraction dies — sin C = 1/n comes straight from Snell's law with r = 90°.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Relation between refractive indices and Lateral shift before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "The critical angle is where refraction dies — sin C = 1/n comes straight from Snell's law with r = 90°."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Conditions: denser→rarer; i > C. sin C = 1/n. · TIR is lossless — better than any silvered mirror. · The critical angle is where refraction dies — sin C = 1/n comes straight from Snell's law with r = 90°."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- sin C = 1/n = n₂/n₁\n- Glass-air: C ≈ 41.8°; diamond: C ≈ 24.4°"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Light Trapped Inside → 2. Fundamental Concepts (NEB 2021, 2022, 2024) → 3. Conceptual Relationships → 4. Exam Orientation and Previous Year Questions (NEB)"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Diamond — C = 24.4° traps light, creating brilliance. · Why do optical fibres keep light inside even when bent?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "The 2024 paper asked TIR twice (2m + 3m prisms) — a heavily weighted topic. · \"n = 1/sin C and C = sin⁻¹(1/n) — both directions asked.\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Lateral shift",
+      "Read the core definition: The critical angle is where refraction dies — sin C = 1/n comes straight from Snell's law with r = 90°.",
+      "Study 1. Topic Introduction — Light Trapped Inside",
+      "Study 2. Fundamental Concepts (NEB 2021, 2022, 2024)",
+      "Study 3. Conceptual Relationships",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Light Trapped Inside",
+        "2. Fundamental Concepts (NEB 2021, 2022, 2024)",
+        "3. Conceptual Relationships",
+        "4. Exam Orientation and Previous Year Questions (NEB)"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "W…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "S…",
+        "Ex…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "When light in a denser medium meets a rarer boundary, the refracted ray bends away; at the **critical angle** C it grazes the surface ($\\sin C = 1/n$), and beyond C the light is **totally internally reflected** — returned completely into the denser medium. Two conditions: travel **denser → rarer** and **i > C** (NEB 2022, 2024, 2m). For glass (n = 1.5) C ≈ 41.8° (NEB 2024, 2m); a measured C = 42° gives n ≈ 1.49 (NEB 2021, 2m). Because TIR is lossless it powers **totally reflecting prisms** (periscopes, binoculars — NEB 2024, 3m), optical fibres, diamond brilliance and mirages."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**Numerical (2m): The critical angle of a medium is 30°. Find its refractive index.** — n = 1/sin 30° = 1/0.5 = 2.0.",
+      "***Diamond*** — C = 24.4° traps light, creating brilliance.",
+      "Explain: Conditions: denser→rarer; i > C. sin C = 1/n.",
+      "Explain: TIR is lossless — better than any silvered mirror."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Total Internal Reflection\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Total Internal Reflection — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Conditions: denser→rarer; i > C. sin C = 1/n.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "TIR is lossless — better than any silvered mirror.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- sin C = 1/n = n₂/n₁\n- Glass-air: C ≈ 41.8°; diamond: C ≈ 24.4°",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "The critical angle is where refraction dies — sin C = 1/n comes straight from Snell's law with r = 90°.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Denser → rarer only",
+          "light going from air into glass can never totally internally reflect."
+        ],
+        [
+          "sin C = 1/n",
+          "the critical angle shrinks as the refractive index grows."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- sin C = 1/n = n₂/n₁\n- Glass-air: C ≈ 41.8°; diamond: C ≈ 24.4°",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "\"n = 1/sin C and C = sin⁻¹(1/n) — both directions asked.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The critical angle for a medium of n = 2 is:",
+          "A",
+          "sin C = 1/2."
+        ],
+        [
+          "Q2",
+          "Light travelling from glass to air above C undergoes:",
+          "C",
+          "No refracted ray."
+        ],
+        [
+          "Q3",
+          "Which statement about Total Internal Reflection is FALSE?",
+          "C"
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Total Internal Reflection — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Total Internal Reflection Refraction at Plane Surfaces diagram",
+      "schematic": true,
+      "nodes": [
+        "Lateral shift",
+        "Total Internal Reflection",
+        "1. Topic Introduction — Light Trapped Inside",
+        "2. Fundamental Concepts (NEB 2021, 2022, 2024)",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Total Internal Reflection — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Total Internal Reflection labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Conditions: denser→rarer; i > C. sin C = 1/n.",
+        "TIR is lossless — better than any silvered mirror.",
+        "- sin C = 1/n = n₂/n₁\n- Glass-air: C ≈ 41.8°; diamond: C ≈ 24.4°"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Total Internal Reflection",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "When light in a denser medium meets a rarer boundary, the refracted ray bends away; at the **critical angle** C it grazes the surface ($\\sin C = 1/n$), and beyond C the light is **totally internally reflected** — returned completely into the denser medium. Two conditions: travel **denser → rarer** and **i > C** (NEB 2022, 2024, 2m). For glass (n = 1.5) C ≈ 41.8° (NEB 2024, 2m); a measured C = 42° gives n ≈ 1.49 (NEB 2021, 2m). Because TIR is lossless it powers **totally reflecting prisms** (periscopes, binoculars — NEB 2024, 3m), optical fibres, diamond brilliance and mirages.",
+          "**The critical angle is where refraction dies** — sin C = 1/n comes straight from Snell's law with r = 90°.",
+          "Conditions: denser→rarer; i > C. sin C = 1/n.",
+          "TIR is lossless — better than any silvered mirror."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Light Trapped Inside",
+          "2. Fundamental Concepts (NEB 2021, 2022, 2024)",
+          "3. Conceptual Relationships",
+          "4. Exam Orientation and Previous Year Questions (NEB)",
+          "\"When light travels from a denser to a rarer medium at an angle greater than the critical angle, it is totally reflected back into the denser medium.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- sin C = 1/n = n₂/n₁\n- Glass-air: C ≈ 41.8°; diamond: C ≈ 24.4°"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***Diamond*** — C = 24.4° traps light, creating brilliance."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**Denser → rarer only:** light going from air into glass can never totally internally reflect.",
+          "**sin C = 1/n** — the critical angle shrinks as the refractive index grows."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"n = 1/sin C and C = sin⁻¹(1/n) — both directions asked.\"",
+          "The 2024 paper asked TIR twice (2m + 3m prisms) — a heavily weighted topic."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks)",
+          "**Numerical (2m): The critical angle of a medium is 30°. Find its refractive index.** — n = 1/sin 30° = 1/0.5 = 2.0."
+        ]
+      }
+    ]
+  }
 }

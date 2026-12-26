@@ -279,6 +279,394 @@
     {
       "caption": "Fundamental theorem of calculus area",
       "searchQuery": "fundamental theorem calculus area under curve integral"
+    },
+    {
+      "title": "Derivatives: algebraic and trigonometric functions — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Derivatives: algebraic and trigonometric functions  diagram",
+      "schematic": true,
+      "nodes": [
+        "Derivatives: algebraic and trigonometric functions",
+        "1. Topic Introduction — The Companion Doorway to Algebraic and Trig Derivatives",
+        "2. Theorem Mirror",
+        "3. Deep Conceptual — The Table Is Three Facts and Closure",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Derivatives: algebraic and trigonometric functions — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Derivatives: algebraic and trigonometric functions labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Power rule (x^n)' = n x^(n-1) for all real n; linearity. Trig table (radians): sin->cos, cos->-sin, tan->sec^2, cot->-cosec^2, sec->sec tan, cosec->-cosec cot. Two first-principles proofs plus the quotient rule generate the whole table; co-functions carry minus signs. Radians are the derivative's native unit - slope 1 at 0.",
+        "(xⁿ)′ = n·xⁿ⁻¹; (sin x)′ = cos x; (cos x)′ = −sin x",
+        "(tan x)′ = sec²x; (sec x)′ = sec x·tan x"
+      ],
+      "source": "hd-enrichment"
     }
-  ]
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "mathematics",
+    "unitId": "calculus",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "mathematics",
+    "category": "Derivation & proof",
+    "bloomLevel": "Apply",
+    "difficulty": "Advanced",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Mathematics (), \"Derivatives: algebraic and trigonometric functions\" is a derivation & proof topic. It is an entry concept of this unit. It completes the unit's conceptual chain.",
+    "coreConcept": "The table is three facts and closure: two first-principles computations, the quotient rule, and the co-derivative sign pattern.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: ."
+      },
+      {
+        "stage": "Core concept",
+        "content": "The table is three facts and closure: two first-principles computations, the quotient rule, and the co-derivative sign pattern."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Power rule (x^n)' = n x^(n-1) for all real n; linearity. Trig table (radians): sin->cos, cos->-sin, tan->sec^2, cot->-cosec^2, sec->sec tan, cosec->-cosec cot. Two first-principles proofs plus the quotient rule generate the whole table; co-functions carry minus signs. Radians are the derivative's native unit - slope 1 at 0. · The table is three facts and closure: two first-principles computations, the quotient rule, and the co-derivative sign pattern."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "(xⁿ)′ = n·xⁿ⁻¹; (sin x)′ = cos x; (cos x)′ = −sin x · (tan x)′ = sec²x; (sec x)′ = sec x·tan x"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — The Companion Doorway to Algebraic and Trig Derivatives → 2. Theorem Mirror → 3. Deep Conceptual — The Table Is Three Facts and Closure → 4. Deep Conceptual — Radians Are the Derivative's Native Unit"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "The co-derivative pattern - cos x = sin(pi/2 - x): the chain rule's inner derivative -1 explains every minus sign in the co-function column. · Differentiate y = 3x⁴ − 2x² + 7. · Differentiate y = √x + 1/x²."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Write angles in radians throughout; convert any degree data first. · Co-function? Flip the sign. Fractional power? The power rule still applies."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite:",
+      "Read the core definition: The table is three facts and closure: two first-principles computations, the quotient rule, and the co-derivative sign pattern.",
+      "Study 1. Topic Introduction — The Companion Doorway to Algebraic and Trig Derivatives",
+      "Study 2. Theorem Mirror",
+      "Study 3. Deep Conceptual — The Table Is Three Facts and Closure",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "T…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — The Companion Doorway to Algebraic and Trig Derivatives",
+        "2. Theorem Mirror",
+        "3. Deep Conceptual — The Table Is Three Facts and Closure",
+        "4. Deep Conceptual — Radians Are the Derivative's Native Unit"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "(…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "D…",
+        "Di…",
+        "Der…"
+      ],
+      "commonErrors": [
+        "…",
+        "R…",
+        "Wr…",
+        "App…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "**N…"
+      ],
+      "examFocus": [
+        "…",
+        "C…"
+      ]
+    },
+    "summary": "The algebraic and trigonometric derivative table is three facts and closure: the power rule for all real exponents, two first-principles trig proofs, and the quotient rule generating the remaining four entries — with the co-derivative pattern explaining every minus sign. Radians are the native unit, the domain statement travels with the answer, and linearity makes polynomials term-by-term. Know the two proofs and the rules, and the table is derivable rather than memorised."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB-style (5m): Differentiate y = 3x⁴ − 2x² + 7 and evaluate y′ at x = 1.** — **Linearity + power rule:** y′ = 3·4x³ − 2·2x + 0 = **12x³ − 4x**. **At x = 1:** 12 − 4 = **8**. **Deep point:** the constant's derivative is 0 because constants do not change — the power rule at n = 0; linearity lets each term ride its own coefficient, which is why polynomials differentiate term by term without ceremony.",
+      "**NEB-style (5m): Differentiate y = √x + 1/x² and state where each term's rule applies.** — **Rewrite in powers:** y = x^{1/2} + x^{−2}. **Power rule (real exponents):** y′ = (1/2)x^{−1/2} + (−2)x^{−3} = **1/(2√x) − 2/x³**. **Domains:** the first term needs x > 0 (the root's domain), the second x ≠ 0 ⟹ y′ valid for x > 0. **Deep point:** negative and fractional exponents are the power rule's full generality — rewriting roots and reciprocals as powers makes one rule serve the whole algebraic family; the domain statement travels with the answer.",
+      "**NEB-style (6m): Derive (cot x)′ = −cosec²x using the quotient rule, and explain the minus sign.** — **Quotient rule:** cot x = cos x/sin x ⟹ (cot)′ = [(cos)′·sin − cos·(sin)′]/sin²x = [(−sin x)·sin x − cos x·cos x]/sin²x = [−sin²x − cos²x]/sin²x = **−(sin²x + cos²x)/sin²x = −1/sin²x = −cosec²x** ∎. **The minus sign:** cot x is *decreasing* wherever it is defined (its graph falls through every quadrant) — the derivative's sign reports the function's direction; algebraically the minus came from (cos)′ = −sin, the co-derivative pattern. **Deep point:** one quotient-rule computation plus the Pythagorean identity produced the entry — the table's entries are derived facts, each reducible to the two first-principles proofs and one rule.",
+      "**NEB-style (6m): Using first principles, prove that d/dx (sin x) = cos x, and state where each standard limit is used.** — **Quotient:** [sin(x+h) − sin x]/h. **Angle addition:** sin(x+h) = sin x cos h + cos x sin h ⟹ numerator = sin x(cos h − 1) + cos x·sin h ⟹ quotient = sin x·[(cos h − 1)/h] + cos x·[sin h/h]. **The two stars (h → 0, radians):** (cos h − 1)/h → **0**; sin h/h → **1**. **Result:** sin x·0 + cos x·1 = **cos x** ∎. **Star roles:** the first star kills the sin x term; the second delivers the cos x term — the proof is exactly two standard limits and one identity. **Deep point:** the split into two pieces was licensed by the sum law (both pieces' limits exist) — even the derivative's founding proof audits its limit laws.",
+      "***The co-derivative pattern*** - cos x = sin(pi/2 - x): the chain rule's inner derivative -1 explains every minus sign in the co-function column."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Derivatives: algebraic and trigonometric functions\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Derivatives: algebraic and trigonometric functions — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Power rule (x^n)' = n x^(n-1) for all real n; linearity. Trig table (radians): sin->cos, cos->-sin, tan->sec^2, cot->-cosec^2, sec->sec tan, cosec->-cosec cot. Two first-principles proofs plus the quotient rule generate…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "(xⁿ)′ = n·xⁿ⁻¹; (sin x)′ = cos x; (cos x)′ = −sin x",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "(tan x)′ = sec²x; (sec x)′ = sec x·tan x",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "The table is three facts and closure: two first-principles computations, the quotient rule, and the co-derivative sign pattern.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "Forgetting the negative sign on $\\frac{d}{dx}\\cos x$ and on $\\frac{d}{dx}\\csc x$."
+        ],
+        [
+          "Common error",
+          "Reversing the quotient rule to $\\frac{uv'-u'v}{v^2}$."
+        ],
+        [
+          "Writing $\\sin^2x$ as $\\sin(x^2)$",
+          "the exponent squares the value, not the argument."
+        ],
+        [
+          "Common error",
+          "Applying these rules in degrees; the standard derivatives assume radians."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "(xⁿ)′ = n·xⁿ⁻¹; (sin x)′ = cos x; (cos x)′ = −sin x",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "(tan x)′ = sec²x; (sec x)′ = sec x·tan x",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Co-function? Flip the sign. Fractional power? The power rule still applies.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "$\\frac{d}{dx}\\cos x$ is:",
+          "B",
+          "The sine and cosine derivatives swap and the cosine derivative takes a negative sign."
+        ],
+        [
+          "Q2",
+          "If $y=\\frac{u}{v}$, then $y'$ is:",
+          "C",
+          "The quotient rule gives low-d-high minus high-d-low, all over low squared."
+        ],
+        [
+          "Q3",
+          "$\\frac{d}{dx}(\\sin x)^2$ is:",
+          "B",
+          "Chain rule with outer $u^2$ gives $2\\sin x\\cdot\\cos x$, which equals $\\sin 2x$."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Function and tangent slope",
+      "type": "line-graph",
+      "xAxis": "x",
+      "yAxis": "f(x) and f'(x)",
+      "relation": "Derivative at a point equals slope of tangent to f(x)",
+      "shapeDescription": "Tangent line touches curve at one point; slope changes with x",
+      "examUse": "Interpret max/min and monotonicity in 8-mark LAQ",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Derivatives: algebraic and trigonometric functions — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Derivatives: algebraic and trigonometric functions  diagram",
+      "schematic": true,
+      "nodes": [
+        "Derivatives: algebraic and trigonometric functions",
+        "1. Topic Introduction — The Companion Doorway to Algebraic and Trig Derivatives",
+        "2. Theorem Mirror",
+        "3. Deep Conceptual — The Table Is Three Facts and Closure",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Derivatives: algebraic and trigonometric functions — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Derivatives: algebraic and trigonometric functions labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Power rule (x^n)' = n x^(n-1) for all real n; linearity. Trig table (radians): sin->cos, cos->-sin, tan->sec^2, cot->-cosec^2, sec->sec tan, cosec->-cosec cot. Two first-principles proofs plus the quotient rule generate the whole table; co-functions carry minus signs. Radians are the derivative's native unit - slope 1 at 0.",
+        "(xⁿ)′ = n·xⁿ⁻¹; (sin x)′ = cos x; (cos x)′ = −sin x",
+        "(tan x)′ = sec²x; (sec x)′ = sec x·tan x"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Derivatives: algebraic and trigonometric functions",
+    "classification": "Syllabus topic",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "The algebraic and trigonometric derivative table is three facts and closure: the power rule for all real exponents, two first-principles trig proofs, and the quotient rule generating the remaining four entries — with the co-derivative pattern explaining every minus sign. Radians are the native unit, the domain statement travels with the answer, and linearity makes polynomials term-by-term. Know the two proofs and the rules, and the table is derivable rather than memorised.",
+          "The table is three facts and closure: two first-principles computations, the quotient rule, and the co-derivative sign pattern.",
+          "Power rule (x^n)' = n x^(n-1) for all real n; linearity. Trig table (radians): sin->cos, cos->-sin, tan->sec^2, cot->-cosec^2, sec->sec tan, cosec->-cosec cot. Two first-principles proofs plus the quotient rule generate the whole table; co-functions carry minus signs. Radians are the derivative's native unit - slope 1 at 0."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — The Companion Doorway to Algebraic and Trig Derivatives",
+          "2. Theorem Mirror",
+          "3. Deep Conceptual — The Table Is Three Facts and Closure",
+          "4. Deep Conceptual — Radians Are the Derivative's Native Unit",
+          "The memorised trig table is a radian table; degrees carry pi/180 through every entry."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "(xⁿ)′ = n·xⁿ⁻¹; (sin x)′ = cos x; (cos x)′ = −sin x",
+          "(tan x)′ = sec²x; (sec x)′ = sec x·tan x"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***The co-derivative pattern*** - cos x = sin(pi/2 - x): the chain rule's inner derivative -1 explains every minus sign in the co-function column."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "Forgetting the negative sign on $\\frac{d}{dx}\\cos x$ and on $\\frac{d}{dx}\\csc x$.",
+          "Reversing the quotient rule to $\\frac{uv'-u'v}{v^2}$.",
+          "Writing $\\sin^2x$ as $\\sin(x^2)$ — the exponent squares the value, not the argument.",
+          "Applying these rules in degrees; the standard derivatives assume radians."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Co-function? Flip the sign. Fractional power? The power rule still applies.",
+          "Write angles in radians throughout; convert any degree data first."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "**NEB-style (5m): Differentiate y = 3x⁴ − 2x² + 7 and evaluate y′ at x = 1.** — **Linearity + power rule:** y′ = 3·4x³ − 2·2x + 0 = **12x³ − 4x**. **At x = 1:** 12 − 4 = **8**. **Deep point:** the constant's derivative is 0 because constants do not change — the power rule at n = 0; linearity lets each term ride its own coefficient, which is why polynomials differentiate term by term without ceremony.",
+          "**NEB-style (5m): Differentiate y = √x + 1/x² and state where each term's rule applies.** — **Rewrite in powers:** y = x^{1/2} + x^{−2}. **Power rule (real exponents):** y′ = (1/2)x^{−1/2} + (−2)x^{−3} = **1/(2√x) − 2/x³**. **Domains:** the first term needs x > 0 (the root's domain), the second x ≠ 0 ⟹ y′ valid for x > 0. **Deep point:** negative and fractional exponents are the power rule's full generality — rewriting roots and reciprocals as powers makes one rule serve the whole algebraic family; the domain statement travels with the answer."
+        ]
+      }
+    ]
+  }
 }

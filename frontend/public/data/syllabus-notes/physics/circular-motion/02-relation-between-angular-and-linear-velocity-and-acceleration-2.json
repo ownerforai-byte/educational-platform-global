@@ -209,60 +209,62 @@
     ]
   },
   "mindmap": {
-    "centralConcept": "Angular Displacement, Velocity & Acceleration",
+    "centralConcept": "Relation between angular and linear velocity and acceleration",
+    "classification": "NEB high priority",
     "branches": [
       {
-        "topic": "Angular Displacement (θ)",
+        "topic": "Core definition",
         "details": [
-          "Measured in radians: 2π rad = 360° = 1 rev",
-          "Vector quantity — direction along axis (RHR)",
-          "θ > 2π allowed (unlike plain angle)",
-          "θ = s/r where s is arc length, r is radius"
+          "The radius is the exchange rate between rotational and linear descriptions: $s = r\\theta$, $v = r\\omega$, $a_t = r\\alpha$. Circular motion also carries a direction-changing acceleration $a_c = v^2/r = \\omega^2 r$ toward the centre; the tangential part $r\\alpha$ changes speed, and total acceleration is $\\sqrt{a_c^2 + a_t^2}$. A car rounding a 50 m turn at 10 m/s has $\\omega = 0.2$ rad/s and $a_c = 2$ m/s² (NEB 2022, 2024). On one rigid body all points share ω but outer points move faster and feel larger centripetal acceleration — the working principle of centrifuges.",
+          "**Two forms of the same acceleration:** $a_c = v^2/r$ when speed is given, $a_c = \\omega^2 r$ when rotation rate is given.",
+          "$v = r\\omega$; $a_t = r\\alpha$; $a_c = v^2/r = \\omega^2 r$; total $a = \\sqrt{a_c^2 + a_t^2}$.",
+          "Uniform circular motion: $a_t = 0$, acceleration is purely centripetal."
         ]
       },
       {
-        "topic": "Angular Velocity (ω)",
+        "topic": "Principles & structure",
         "details": [
-          "ω = dθ/dt (instantaneous), ω = Δθ/Δt (average)",
-          "Unit: rad/s; also rpm (revolutions per minute)",
-          "Vector along axis via right-hand rule",
-          "Uniform circular motion: ω = constant"
+          "1. Topic Introduction — One Motion, Two Languages",
+          "2. Fundamental Concepts",
+          "3. Worked Numericals",
+          "4. Conceptual Relationships",
+          "\"Linear speed is radius times angular speed.\""
         ]
       },
       {
-        "topic": "Angular Acceleration (α)",
+        "topic": "Formulas & rules",
         "details": [
-          "α = dω/dt = d²θ/dt²",
-          "Unit: rad/s²",
-          "Positive α: speeding up (if ω > 0)",
-          "Negative α: slowing down (if ω > 0)"
+          "- v = rω; a_t = rα\n- a_c = v²/r = ω²r = 4π²r/T²\n- a = √(a_c² + a_t²)",
+          "**Rigid Body Constraint:** Relations like $v = r\\omega$ and $a_t = r\\alpha$ assume the particles are at a fixed distance $r$ from the axis of rotation (e.g., points on a rotating rigid body).",
+          "**Instantaneous Values:** These relationships hold at any instant, even if $\\omega$ or $\\alpha$ are changing over time. They are local relations between linear and angular kinematics.",
+          "**Vector Interpretation:** These are scalar magnitudes of the cross-product relations $\\vec{v} = \\vec{\\omega} \\times \\vec{r}$ and $\\vec{a} = \\vec{\\alpha} \\times \\vec{r} + \\vec{\\omega} \\times (\\vec{\\omega} \\times \\vec{r})$. The latter vector equation includes both tangential and centripetal terms."
         ]
       },
       {
-        "topic": "Linear-Angular Links",
+        "topic": "Worked examples",
         "details": [
-          "v = rω (linear speed)",
-          "a_t = rα (tangential acceleration)",
-          "a_c = v²/r = rω² (centripetal acceleration)",
-          "s = rθ (arc length)"
+          "***Car turn 2022/2024*** — r = 50 m, v = 10 m/s: ω = 0.2 rad/s, a_c = 2 m/s²."
         ]
       },
       {
-        "topic": "Kinematic Equations",
+        "topic": "Common confusions",
         "details": [
-          "ω = ω₀ + αt",
-          "θ = ω₀t + ½αt²",
-          "ω² = ω₀² + 2αθ",
-          "θ = (ω + ω₀)t/2"
+          "**Tangential vs centripetal:** $a_t = r\\alpha$ changes speed; $a_c = v^2/r$ changes direction — uniform circular motion has only the second.",
+          "**ω same for all points of a rigid body; v is not** — v scales with r."
         ]
       },
       {
-        "topic": "Conversions",
+        "topic": "Exam shortcuts",
         "details": [
-          "rpm → rad/s: multiply by 2π/60",
-          "rad/s → rpm: multiply by 60/2π",
-          "Degrees → rad: multiply by π/180",
-          "Revolutions → rad: multiply by 2π"
+          "\"Speed given → v²/r; rpm given → ω²r.\"",
+          "The car-turn numerical repeats (2022, 2024) — memorise ω = v/r then a_c = v²/r."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**Numerical (3m): A particle moves in a circle of radius 2 m at 20 rad/s. Find its linear speed and centripetal acceleration.** — v = rω = 40 m/s; a_c = ω²r = 400 × 2 = 800 m/s², directed to the centre."
         ]
       }
     ]
@@ -429,5 +431,351 @@
   "numericals": [
     "Problem: A wheel rotates from rest with α = 2 rad/s². Find ω and θ after 5 s.",
     "Problem: A point at 0.5 m from the centre moves at 4 m/s. Find ω and a_c."
+  ],
+  "diagrams": [
+    {
+      "title": "Relation between angular and linear velocity and acceleration — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Relation between angular and linear velocity and acceleration Circular Motion diagram",
+      "schematic": true,
+      "nodes": [
+        "Angular displacement, velocity and acceleration",
+        "Relation between angular and linear velocity and acceleration",
+        "1. Topic Introduction — One Motion, Two Languages",
+        "2. Fundamental Concepts",
+        "3. Worked Numericals",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Relation between angular and linear velocity and acceleration — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Relation between angular and linear velocity and acceleration labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "$v = r\\omega$; $a_t = r\\alpha$; $a_c = v^2/r = \\omega^2 r$; total $a = \\sqrt{a_c^2 + a_t^2}$.",
+        "Uniform circular motion: $a_t = 0$, acceleration is purely centripetal.",
+        "- v = rω; a_t = rα\n- a_c = v²/r = ω²r = 4π²r/T²\n- a = √(a_c² + a_t²)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "circular-motion",
+    "syllabusIndex": 33,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Angular displacement, velocity and acceleration"
+    ],
+    "leadsTo": [
+      "Centripetal acceleration and centripetal force",
+      "Conical pendulum",
+      "Motion in a vertical circle"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Derivation & proof",
+    "bloomLevel": "Apply",
+    "difficulty": "Advanced",
+    "nebContentArea": "Circular Motion",
+    "nebPriorityScore": 75,
+    "nebPriorityTier": "high",
+    "nebPriorityRank": 33,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Circular Motion), \"Relation between angular and linear velocity and acceleration\" is a derivation & proof topic. It builds on: Angular displacement, velocity and acceleration. It prepares the learner for: Centripetal acceleration and centripetal force; Conical pendulum. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Two forms of the same acceleration: $a_c = v^2/r$ when speed is given, $a_c = \\omega^2 r$ when rotation rate is given.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Angular displacement, velocity and acceleration before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Two forms of the same acceleration: $a_c = v^2/r$ when speed is given, $a_c = \\omega^2 r$ when rotation rate is given."
+      },
+      {
+        "stage": "Key principles",
+        "content": "$v = r\\omega$; $a_t = r\\alpha$; $a_c = v^2/r = \\omega^2 r$; total $a = \\sqrt{a_c^2 + a_t^2}$. · Uniform circular motion: $a_t = 0$, acceleration is purely centripetal. · Two forms of the same acceleration: $a_c = v^2/r$ when speed is given, $a_c = \\omega^2 r$ when rotation rate is given."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- v = rω; a_t = rα\n- a_c = v²/r = ω²r = 4π²r/T²\n- a = √(a_c² + a_t²) · Rigid Body Constraint: Relations like $v = r\\omega$ and $a_t = r\\alpha$ assume the particles are at a fixed distance $r$ from the axis of rotation (e.g., points on a rotating rigid body). · Instantaneous Values: These relationships hold at any instant, even if $\\omega$ or $\\alpha$ are changing over time. They are local relations between linear and angular kinematics. · Vector Interpretation: These are scalar magnitudes of the cross-product relations $\\vec{v} = \\vec{\\omega} \\times \\vec{r}$ and $\\vec{a} = \\vec{\\alpha} \\times \\vec{r} + \\vec{\\omega} \\times (\\vec{\\omega} \\times \\vec{r})$. The latter vector equation includes both tangential and centripetal terms."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — One Motion, Two Languages → 2. Fundamental Concepts → 3. Worked Numericals → 4. Conceptual Relationships"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Rigid Body Constraint: Relations like $v = r\\omega$ and $a_t = r\\alpha$ assume the particles are at a fixed distance $r$ from the axis of rotation (e.g., points on a rotating rigid body). · Instantaneous Values: These relationships hold at any instant, even if $\\omega$ or $\\alpha$ are changing over time. They are local relations between linear and angular kinematics. · Vector Interpretation: These are scalar magnitudes of the cross-product relations $\\vec{v} = \\vec{\\omega} \\times \\vec{r}$ and $\\vec{a} = \\vec{\\alpha} \\times \\vec{r} + \\vec{\\omega} \\times (\\vec{\\omega} \\times \\vec{r})$. The latter vector equation includes both tangential and centripetal terms."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Car turn 2022/2024 — r = 50 m, v = 10 m/s: ω = 0.2 rad/s, a_c = 2 m/s². · Why do passengers feel pushed outward on a turning bus even though no outward force acts?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "The car-turn numerical repeats (2022, 2024) — memorise ω = v/r then a_c = v²/r. · \"Speed given → v²/r; rpm given → ω²r.\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Angular displacement, velocity and acceleration",
+      "Read the core definition: Two forms of the same acceleration: $a_c = v^2/r$ when speed is given, $a_c = \\omega^2 r$ when rotation rate is given.",
+      "Study 1. Topic Introduction — One Motion, Two Languages",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Worked Numericals",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — One Motion, Two Languages",
+        "2. Fundamental Concepts",
+        "3. Worked Numericals",
+        "4. Conceptual Relationships"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "*…",
+        "**…",
+        "**V…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "*…",
+        "**…"
+      ],
+      "applications": [
+        "…",
+        "W…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "D…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "The radius is the exchange rate between rotational and linear descriptions: $s = r\\theta$, $v = r\\omega$, $a_t = r\\alpha$. Circular motion also carries a direction-changing acceleration $a_c = v^2/r = \\omega^2 r$ toward the centre; the tangential part $r\\alpha$ changes speed, and total acceleration is $\\sqrt{a_c^2 + a_t^2}$. A car rounding a 50 m turn at 10 m/s has $\\omega = 0.2$ rad/s and $a_c = 2$ m/s² (NEB 2022, 2024). On one rigid body all points share ω but outer points move faster and feel larger centripetal acceleration — the working principle of centrifuges."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**Numerical (3m): A particle moves in a circle of radius 2 m at 20 rad/s. Find its linear speed and centripetal acceleration.** — v = rω = 40 m/s; a_c = ω²r = 400 × 2 = 800 m/s², directed to the centre.",
+      "***Car turn 2022/2024*** — r = 50 m, v = 10 m/s: ω = 0.2 rad/s, a_c = 2 m/s².",
+      "Explain: $v = r\\omega$; $a_t = r\\alpha$; $a_c = v^2/r = \\omega^2 r$; total $a = \\sqrt{a_c^2 + a_t^2}$.",
+      "Explain: Uniform circular motion: $a_t = 0$, acceleration is purely centripetal."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Relation between angular and linear velocity and acceleration\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Relation between angular and linear velocity and acceleration — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "$v = r\\omega$; $a_t = r\\alpha$; $a_c = v^2/r = \\omega^2 r$; total $a = \\sqrt{a_c^2 + a_t^2}$.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Uniform circular motion: $a_t = 0$, acceleration is purely centripetal.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- v = rω; a_t = rα\n- a_c = v²/r = ω²r = 4π²r/T²\n- a = √(a_c² + a_t²)",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Two forms of the same acceleration: $a_c = v^2/r$ when speed is given, $a_c = \\omega^2 r$ when rotation rate is given.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Tangential vs centripetal",
+          "$a_t = r\\alpha$ changes speed; $a_c = v^2/r$ changes direction — uniform circular motion has only the second."
+        ],
+        [
+          "ω same for all points of a rigid body; v is not",
+          "v scales with r."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- v = rω; a_t = rα\n- a_c = v²/r = ω²r = 4π²r/T²\n- a = √(a_c² + a_t²)",
+          "State symbols and conditions"
+        ],
+        [
+          "Condition / bound",
+          "Rigid Body Constraint: Relations like $v = r\\omega$ and $a_t = r\\alpha$ assume the particles are at a fixed distance $r$ from the axis of rotation (e.g., points on a rotating rigid body).",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Instantaneous Values: These relationships hold at any instant, even if $\\omega$ or $\\alpha$ are changing over time. They are local relations between linear and angular kinematics.",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Vector Interpretation: These are scalar magnitudes of the cross-product relations $\\vec{v} = \\vec{\\omega} \\times \\vec{r}$ and $\\vec{a} = \\vec{\\alpha} \\times \\vec{r} + \\vec{\\omega} \\times (\\vec{\\omega} \\times \\vec{r})$. T…",
+          "Check before applying"
+        ],
+        [
+          "Exam shortcut",
+          "\"Speed given → v²/r; rpm given → ω²r.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "A wheel rotates at 120 rpm. Its angular velocity in rad/s is:",
+          "B"
+        ],
+        [
+          "Q2",
+          "A disc starts from rest and accelerates at 2 rad/s². After 5 s, the angular displacement is:",
+          "B"
+        ],
+        [
+          "Q3",
+          "A particle moves in a circle of radius 2 m at 6 m/s. Its angular velocity is:",
+          "A"
+        ],
+        [
+          "Q4",
+          "Which statement about angular velocity is correct?",
+          "C"
+        ],
+        [
+          "Q5",
+          "A wheel of radius 0.5 m rotates at 20 rad/s. The linear speed at the edge is:",
+          "B"
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Relation between angular and linear velocity and acceleration — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Relation between angular and linear velocity and acceleration Circular Motion diagram",
+      "schematic": true,
+      "nodes": [
+        "Angular displacement, velocity and acceleration",
+        "Relation between angular and linear velocity and acceleration",
+        "1. Topic Introduction — One Motion, Two Languages",
+        "2. Fundamental Concepts",
+        "3. Worked Numericals",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Relation between angular and linear velocity and acceleration — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Relation between angular and linear velocity and acceleration labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "$v = r\\omega$; $a_t = r\\alpha$; $a_c = v^2/r = \\omega^2 r$; total $a = \\sqrt{a_c^2 + a_t^2}$.",
+        "Uniform circular motion: $a_t = 0$, acceleration is purely centripetal.",
+        "- v = rω; a_t = rα\n- a_c = v²/r = ω²r = 4π²r/T²\n- a = √(a_c² + a_t²)"
+      ],
+      "source": "hd-enrichment"
+    }
   ]
 }

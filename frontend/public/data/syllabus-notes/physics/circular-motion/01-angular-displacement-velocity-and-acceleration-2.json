@@ -237,60 +237,76 @@
     ]
   },
   "mindmap": {
-    "centralConcept": "Angular Displacement, Velocity & Acceleration",
+    "centralConcept": "Angular displacement, velocity and acceleration",
+    "classification": "NEB high priority",
     "branches": [
       {
-        "topic": "Angular Displacement (θ)",
+        "topic": "Core definition",
         "details": [
-          "Measured in radians: 2π rad = 360° = 1 rev",
-          "Vector quantity — direction along axis (RHR)",
-          "θ > 2π allowed (unlike plain angle)",
-          "θ = s/r where s is arc length, r is radius"
+          "Angular displacement (θ), angular velocity (ω = dθ/dt), and angular acceleration (α = dω/dt) describe rotational motion. For constant angular acceleration, the kinematic equations mirror linear motion. The links v = rω and a_c = rω² connect rotational and translational quantities. rpm is converted to rad/s by multiplying by 2π/60.",
+          "Angular velocity (ω = dθ/dt) is the rate of change of angular displacement, with direction along the axis.",
+          "The kinematic equations for constant angular acceleration mirror linear motion: ω = ω₀ + αt, θ = ω₀t + ½αt², ω² = ω₀² + 2αθ.",
+          "Linear speed and angular speed are linked by v = rω — the basis of circular motion problems.",
+          "Angular displacement is measured in radians; 2π rad = 360° = 1 revolution.",
+          "Angular velocity is a vector along the axis (right-hand rule), not tangential."
         ]
       },
       {
-        "topic": "Angular Velocity (ω)",
+        "topic": "Principles & structure",
         "details": [
-          "ω = dθ/dt (instantaneous), ω = Δθ/Δt (average)",
-          "Unit: rad/s; also rpm (revolutions per minute)",
-          "Vector along axis via right-hand rule",
-          "Uniform circular motion: ω = constant"
+          "Angular displacement, velocity and acceleration",
+          "3. Derivation block",
+          "4. Formula and units table",
+          "5. Diagrams and figures",
+          "Angular velocity is the rate of change of angular displacement: ω = dθ/dt, with direction along the axis (right-hand rule).",
+          "For constant angular acceleration, the kinematic equations are: ω = ω₀ + αt, θ = ω₀t + ½αt², ω² = ω₀² + 2αθ."
         ]
       },
       {
-        "topic": "Angular Acceleration (α)",
+        "topic": "Formulas & rules",
         "details": [
-          "α = dω/dt = d²θ/dt²",
-          "Unit: rad/s²",
-          "Positive α: speeding up (if ω > 0)",
-          "Negative α: slowing down (if ω > 0)"
+          "Angular velocity: ω = dθ/dt (instantaneous), ω = Δθ/t (average)",
+          "Angular acceleration: α = dω/dt = d²θ/dt²",
+          "Kinematic equations (constant α): ω = ω₀ + αt; θ = ω₀t + ½αt²; ω² = ω₀² + 2αθ",
+          "Linear-angular links: v = rω; a_t = rα; a_c = v²/r = rω²",
+          "rpm conversion: ω (rad/s) = rpm × 2π/60; revolutions = θ/(2π)",
+          "**Axis of Rotation Constraint:** Angular quantities ($\\theta$, $\\omega$, $\\alpha$) are defined with respect to a specific fixed axis. If the axis of rotation changes orientation, the angular velocity becomes a time-dependent vector, and simple scalar kinematics no longer apply."
         ]
       },
       {
-        "topic": "Linear-Angular Links",
+        "topic": "Worked examples",
         "details": [
-          "v = rω (linear speed)",
-          "a_t = rα (tangential acceleration)",
-          "a_c = v²/r = rω² (centripetal acceleration)",
-          "s = rθ (arc length)"
+          "rpm to rad/s: A wheel rotates at 180 rpm. ω = 180 × 2π/60 = 18.85 rad/s.",
+          "Kinematic equation: A wheel starts from rest and accelerates at 3 rad/s². After 4 s: ω = 12 rad/s, θ = 24 rad, revolutions = 24/2π ≈ 3.82 rev.",
+          "Linear-angular link: A disc of radius 0.5 m rotates at 10 rad/s. Linear speed at the edge: v = 0.5 × 10 = 5 m/s. Centripetal acceleration: a = 0.5 × 100 = 50 m/s².",
+          "Deceleration: A fan at 90 rpm stops in 6 s. ω₀ = 9.42 rad/s. α = −1.57 rad/s². θ = 9.42 × 6/2 = 28.27 rad ≈ 4.5 rev."
         ]
       },
       {
-        "topic": "Kinematic Equations",
+        "topic": "Common confusions",
         "details": [
-          "ω = ω₀ + αt",
-          "θ = ω₀t + ½αt²",
-          "ω² = ω₀² + 2αθ",
-          "θ = (ω + ω₀)t/2"
+          "❌ 'Angular displacement and angle are the same.' ✅ Angular displacement is a vector (along the axis), while angle is a scalar. For a full revolution, angular displacement = 2π rad, but the body returns to its starting position.",
+          "❌ 'Angular velocity is always constant in circular motion.' ✅ Only in UNIFORM circular motion is ω constant. In non-uniform circular motion, ω changes and there is angular acceleration.",
+          "❌ 'The direction of angular velocity is tangential.' ❌ The direction of angular velocity is ALONG THE AXIS of rotation (right-hand rule), not tangential. Tangential velocity is v = rω, but ω itself points along the axis.",
+          "❌ 'Angular acceleration means the body is speeding up.' ✅ Angular acceleration is the rate of change of angular velocity. If α and ω have the same sign, the body speeds up; if opposite signs, it slows down."
         ]
       },
       {
-        "topic": "Conversions",
+        "topic": "Exam shortcuts",
         "details": [
-          "rpm → rad/s: multiply by 2π/60",
-          "rad/s → rpm: multiply by 60/2π",
-          "Degrees → rad: multiply by π/180",
-          "Revolutions → rad: multiply by 2π"
+          "rpm shortcut: multiply by 2π/60 to get rad/s — memorize this conversion factor.",
+          "Revolutions shortcut: divide θ (in radians) by 2π — no conversion needed.",
+          "Kinematic shortcut: the four equations mirror linear motion — use the same problem-solving approach.",
+          "rpm to rad/s conversion is tested every year — know the factor 2π/60.",
+          "Kinematic equation problems (constant α) are standard — practice all four equations."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "A wheel rotates at 240 rpm. Find its angular velocity in rad/s.",
+          "A disc starts from rest and accelerates uniformly at 4 rad/s² for 6 s. Find the final angular velocity and the number of revolutions."
         ]
       }
     ]
@@ -343,5 +359,388 @@
   "numericals": [
     "Problem: A wheel rotates from rest with α = 2 rad/s². Find ω and θ after 5 s.",
     "Problem: A point at 0.5 m from the centre moves at 4 m/s. Find ω and a_c."
+  ],
+  "diagrams": [
+    {
+      "title": "Angular displacement, velocity and acceleration — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Angular displacement, velocity and acceleration Circular Motion diagram",
+      "schematic": true,
+      "nodes": [
+        "Circular Motion",
+        "Angular displacement, velocity and acceleration",
+        "Angular displacement, velocity and acceleration",
+        "3. Derivation block",
+        "4. Formula and units table",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Angular displacement, velocity and acceleration — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Angular displacement, velocity and acceleration labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Angular displacement is measured in radians; 2π rad = 360° = 1 revolution.",
+        "Angular velocity is a vector along the axis (right-hand rule), not tangential.",
+        "The kinematic equations for rotation mirror linear motion: x→θ, v→ω, a→α.",
+        "Angular velocity: ω = dθ/dt (instantaneous), ω = Δθ/t (average)",
+        "Angular acceleration: α = dω/dt = d²θ/dt²"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "circular-motion",
+    "syllabusIndex": 32,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [
+      "Relation between angular and linear velocity and acceleration",
+      "Centripetal acceleration and centripetal force",
+      "Conical pendulum"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Circular Motion",
+    "nebPriorityScore": 75,
+    "nebPriorityTier": "high",
+    "nebPriorityRank": 32,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Circular Motion), \"Angular displacement, velocity and acceleration\" is a quantitative concept topic. It is an entry concept of this unit. It prepares the learner for: Relation between angular and linear velocity and acceleration; Centripetal acceleration and centripetal force. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Angular velocity (ω = dθ/dt) is the rate of change of angular displacement, with direction along the axis.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: Circular Motion."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Angular velocity (ω = dθ/dt) is the rate of change of angular displacement, with direction along the axis."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Angular displacement is measured in radians; 2π rad = 360° = 1 revolution. · Angular velocity is a vector along the axis (right-hand rule), not tangential. · The kinematic equations for rotation mirror linear motion: x→θ, v→ω, a→α. · v = rω links linear and angular speed — the basis of all circular motion problems."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Angular velocity: ω = dθ/dt (instantaneous), ω = Δθ/t (average) · Angular acceleration: α = dω/dt = d²θ/dt² · Kinematic equations (constant α): ω = ω₀ + αt; θ = ω₀t + ½αt²; ω² = ω₀² + 2αθ · Linear-angular links: v = rω; a_t = rα; a_c = v²/r = rω²"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Angular displacement, velocity and acceleration → 3. Derivation block → 4. Formula and units table → 5. Diagrams and figures"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Axis of Rotation Constraint: Angular quantities ($\\theta$, $\\omega$, $\\alpha$) are defined with respect to a specific fixed axis. If the axis of rotation changes orientation, the angular velocity becomes a time-dependent vector, and simple scalar kinematics no longer apply. · Kinematic Equations Applicability: The kinematic equations (analogs of $v = u + at$) for angular motion are strictly valid only for constant angular acceleration ($\\alpha = \\text{constant}$). For time-varying $\\alpha(t)$, direct integration of $d\\omega/dt$ is required. · Reference Frame: Angular velocity is defined in an inertial frame. If observing from a rotating reference frame, non-inertial (fictitious) forces like centrifugal or Coriolis forces appear, which must be accounted for if analyzing dynamics in that frame."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "rpm to rad/s: A wheel rotates at 180 rpm. ω = 180 × 2π/60 = 18.85 rad/s. · Kinematic equation: A wheel starts from rest and accelerates at 3 rad/s². After 4 s: ω = 12 rad/s, θ = 24 rad, revolutions = 24/2π ≈ 3.82 rev. · Linear-angular link: A disc of radius 0.5 m rotates at 10 rad/s. Linear speed at the edge: v = 0.5 × 10 = 5 m/s. Centripetal acceleration: a = 0.5 × 100 = 50 m/s²."
+      },
+      {
+        "stage": "Exam link",
+        "content": "rpm to rad/s conversion is tested every year — know the factor 2π/60. · Kinematic equation problems (constant α) are standard — practice all four equations. · Linear-angular link problems (v = rω, a = rω²) are common — know both formulas."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Circular Motion",
+      "Read the core definition: Angular velocity (ω = dθ/dt) is the rate of change of angular displacement, with direction along the axis.",
+      "Study Angular displacement, velocity and acceleration",
+      "Study 3. Derivation block",
+      "Study 4. Formula and units table",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "A…",
+        "Th…"
+      ],
+      "mechanism": [
+        "Angular displacement, velocity and acceleration",
+        "3. Derivation block",
+        "4. Formula and units table",
+        "5. Diagrams and figures"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "A…",
+        "Ki…",
+        "Lin…",
+        "rpm…",
+        "**Axi…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "*…",
+        "**…"
+      ],
+      "applications": [
+        "…",
+        "K…",
+        "Li…",
+        "Dec…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…",
+        "❌ '…"
+      ],
+      "workedPractice": [
+        "…",
+        "A…",
+        "A…",
+        "A p…"
+      ],
+      "examFocus": [
+        "…",
+        "K…",
+        "Li…",
+        "Num…"
+      ]
+    },
+    "summary": "Angular displacement (θ), angular velocity (ω = dθ/dt), and angular acceleration (α = dω/dt) describe rotational motion. For constant angular acceleration, the kinematic equations mirror linear motion. The links v = rω and a_c = rω² connect rotational and translational quantities. rpm is converted to rad/s by multiplying by 2π/60."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "A wheel rotates at 240 rpm. Find its angular velocity in rad/s.",
+      "A disc starts from rest and accelerates uniformly at 4 rad/s² for 6 s. Find the final angular velocity and the number of revolutions.",
+      "A fan blade rotating at 150 rpm comes to rest in 10 s. Find the angular acceleration and the angular displacement.",
+      "A particle moves in a circle of radius 3 m with angular velocity ω = 2t rad/s. Find the linear speed, tangential acceleration, and centripetal acceleration at t = 3 s.",
+      "A wheel of radius 0.4 m rotates at 30 rad/s. Find the linear speed at the edge and the centripetal acceleration."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Angular displacement, velocity and acceleration\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Angular displacement, velocity and acceleration — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Angular displacement is measured in radians; 2π rad = 360° = 1 revolution.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Angular velocity is a vector along the axis (right-hand rule), not tangential.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "The kinematic equations for rotation mirror linear motion: x→θ, v→ω, a→α.",
+          "concept"
+        ],
+        [
+          "Key point 4",
+          "v = rω links linear and angular speed — the basis of all circular motion problems.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Angular velocity: ω = dθ/dt (instantaneous), ω = Δθ/t (average)",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Angular acceleration: α = dω/dt = d²θ/dt²",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ 'Angular displacement and angle are the same.' ✅ Angular displacement is a vector (along the axis), while angle is a scalar. For a full revolution, angular displacement = 2π rad, but the body returns to its starting position."
+        ],
+        [
+          "Common error",
+          "❌ 'Angular velocity is always constant in circular motion.' ✅ Only in UNIFORM circular motion is ω constant. In non-uniform circular motion, ω changes and there is angular acceleration."
+        ],
+        [
+          "Common error",
+          "❌ 'The direction of angular velocity is tangential.' ❌ The direction of angular velocity is ALONG THE AXIS of rotation (right-hand rule), not tangential. Tangential velocity is v = rω, but ω itself points along the axis."
+        ],
+        [
+          "Common error",
+          "❌ 'Angular acceleration means the body is speeding up.' ✅ Angular acceleration is the rate of change of angular velocity. If α and ω have the same sign, the body speeds up; if opposite signs, it slows down."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Angular velocity: ω = dθ/dt (instantaneous), ω = Δθ/t (average)",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Angular acceleration: α = dω/dt = d²θ/dt²",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Kinematic equations (constant α): ω = ω₀ + αt; θ = ω₀t + ½αt²; ω² = ω₀² + 2αθ",
+          "State symbols and conditions"
+        ],
+        [
+          "Condition / bound",
+          "Axis of Rotation Constraint: Angular quantities ($\\theta$, $\\omega$, $\\alpha$) are defined with respect to a specific fixed axis. If the axis of rotation changes orientation, the angular velocity becomes a time-dependent…",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Kinematic Equations Applicability: The kinematic equations (analogs of $v = u + at$) for angular motion are strictly valid only for constant angular acceleration ($\\alpha = \\text{constant}$). For time-varying $\\alpha(t)$…",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Reference Frame: Angular velocity is defined in an inertial frame. If observing from a rotating reference frame, non-inertial (fictitious) forces like centrifugal or Coriolis forces appear, which must be accounted for if…",
+          "Check before applying"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "A wheel rotates at 120 rpm. Its angular velocity in rad/s is:",
+          "B"
+        ],
+        [
+          "Q2",
+          "A disc starts from rest and accelerates at 2 rad/s². After 5 s, the angular displacement is:",
+          "B"
+        ],
+        [
+          "Q3",
+          "A particle moves in a circle of radius 2 m at 6 m/s. Its angular velocity is:",
+          "A"
+        ],
+        [
+          "Q4",
+          "Which statement about angular velocity is correct?",
+          "C"
+        ],
+        [
+          "Q5",
+          "A wheel of radius 0.5 m rotates at 20 rad/s. The linear speed at the edge is:",
+          "B"
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Angular displacement, velocity and acceleration — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Angular displacement, velocity and acceleration Circular Motion diagram",
+      "schematic": true,
+      "nodes": [
+        "Circular Motion",
+        "Angular displacement, velocity and acceleration",
+        "Angular displacement, velocity and acceleration",
+        "3. Derivation block",
+        "4. Formula and units table",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Angular displacement, velocity and acceleration — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Angular displacement, velocity and acceleration labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Angular displacement is measured in radians; 2π rad = 360° = 1 revolution.",
+        "Angular velocity is a vector along the axis (right-hand rule), not tangential.",
+        "The kinematic equations for rotation mirror linear motion: x→θ, v→ω, a→α.",
+        "Angular velocity: ω = dθ/dt (instantaneous), ω = Δθ/t (average)",
+        "Angular acceleration: α = dω/dt = d²θ/dt²"
+      ],
+      "source": "hd-enrichment"
+    }
   ]
 }

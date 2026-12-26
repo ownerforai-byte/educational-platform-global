@@ -278,6 +278,388 @@
     {
       "caption": "Fundamental theorem of calculus area",
       "searchQuery": "fundamental theorem calculus area under curve integral"
+    },
+    {
+      "title": "Algebraic properties of limits — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Algebraic properties of limits  diagram",
+      "schematic": true,
+      "nodes": [
+        "Algebraic properties of limits",
+        "1. Topic Introduction — Drill Gallery: 0/0 Transformation Speed",
+        "2. Theorem Mirror — The 0/0 Toolkit",
+        "3. Deep Conceptual — Speed Comes From Recognition, Not Algebra",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Algebraic properties of limits — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Algebraic properties of limits labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "0/0 toolkit: factor theorem promises the shared root; double factoring for rational pairs; conjugate for radical differences; steering for trig ratios; coefficient ratios for matched stars; slope ratios for mixed families. Re-diagnose after every cancellation - the form may change species. Every answer cross-checks against the corresponding star.",
+        "Aⁿ − Bⁿ = (A − B)(Aⁿ⁻¹ + Aⁿ⁻²B + ⋯ + Bⁿ⁻¹)",
+        "√g(x) − √g(a) = [g(x) − g(a)]/[√g(x) + √g(a)]"
+      ],
+      "source": "hd-enrichment"
     }
-  ]
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "mathematics",
+    "unitId": "calculus",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "mathematics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Mathematics (), \"Algebraic properties of limits\" is a quantitative concept topic. It is an entry concept of this unit. It completes the unit's conceptual chain.",
+    "coreConcept": "0/0 is a promise of a shared root; the toolkit is the list of places roots hide.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: ."
+      },
+      {
+        "stage": "Core concept",
+        "content": "0/0 is a promise of a shared root; the toolkit is the list of places roots hide."
+      },
+      {
+        "stage": "Key principles",
+        "content": "0/0 toolkit: factor theorem promises the shared root; double factoring for rational pairs; conjugate for radical differences; steering for trig ratios; coefficient ratios for matched stars; slope ratios for mixed families. Re-diagnose after every cancellation - the form may change species. Every answer cross-checks against the corresponding star. · 0/0 is a promise of a shared root; the toolkit is the list of places roots hide."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Aⁿ − Bⁿ = (A − B)(Aⁿ⁻¹ + Aⁿ⁻²B + ⋯ + Bⁿ⁻¹) · √g(x) − √g(a) = [g(x) − g(a)]/[√g(x) + √g(a)]"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Drill Gallery: 0/0 Transformation Speed → 2. Theorem Mirror — The 0/0 Toolkit → 3. Deep Conceptual — Speed Comes From Recognition, Not Algebra → 4. Deep Conceptual — Why 0/0 Always Yields"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "The re-diagnosis - (x^2-a^2)/(x-a)^2 cancels to (x+a)/(x-a): re-substituting gives c/0, a wall - the second look changed the species. · Evaluate lim_{x→3} (x² − 8x + 15)/(x² − 9). · Evaluate lim_{x→0} (√(4 + x) − 2)/x."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Cross-check factoring answers with the star (x^n - a^n)/(x - a) -> n a^(n-1) - one line, full confidence. · Name the hiding place: polynomial (factor), radical (conjugate), trig (steer), exp/log (slope)."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite:",
+      "Read the core definition: 0/0 is a promise of a shared root; the toolkit is the list of places roots hide.",
+      "Study 1. Topic Introduction — Drill Gallery: 0/0 Transformation Speed",
+      "Study 2. Theorem Mirror — The 0/0 Toolkit",
+      "Study 3. Deep Conceptual — Speed Comes From Recognition, Not Algebra",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "0…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Drill Gallery: 0/0 Transformation Speed",
+        "2. Theorem Mirror — The 0/0 Toolkit",
+        "3. Deep Conceptual — Speed Comes From Recognition, Not Algebra",
+        "4. Deep Conceptual — Why 0/0 Always Yields"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "√…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "E…",
+        "Ev…",
+        "Eva…"
+      ],
+      "commonErrors": [
+        "…",
+        "T…",
+        "Ap…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "**N…"
+      ],
+      "examFocus": [
+        "…",
+        "N…"
+      ]
+    },
+    "summary": "The 0/0 drill's speed comes from recognition: polynomials hide their shared root in factors (conjugate-free), radicals behind roots (conjugate), trig functions behind identities (factor out the common term), exponentials and logs behind their stars (slope ratios). The form is a promise — both functions vanish, so cancellation always exists — and re-diagnosis after every cancellation keeps the species honest. Substitute, cross-check against the matching star, and the fastest legal cure is always the right answer."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB-style (6m): Evaluate lim_{x→3} (x² − 8x + 15)/(x² − 9).** — **Form:** (9 − 24 + 15)/(9 − 9) = **0/0** ✓. **Double factor:** numerator (x − 3)(x − 5); denominator (x − 3)(x + 3) ⟹ for x ≠ 3: (x − 5)/(x + 3). **Substitute:** (−2)/(6) = **−1/3**. **Cross-check:** both stars give numerator 2·3 = 6, denominator 2·3 = 6 ⟹ 6/6? — no: the stars give the *derivatives'* ratio only for the shared-factor part; the correct check is that after cancelling (x−3), the remaining factors at 3 are (3−5) = −2 and (3+3) = 6 ✓. **Deep point:** the star cross-check applies to each factor's vanishing part — the surviving factors are evaluated by substitution; knowing which part the star prices avoids its misuse.",
+      "**NEB-style (5m): Evaluate lim_{x→0} (√(4 + x) − 2)/x.** — **Form:** (2 − 2)/0 = **0/0** ✓. **Conjugate:** multiply by (√(4+x) + 2)/(same): numerator = (4 + x) − 4 = x ⟹ expression = 1/(√(4+x) + 2) for x ≠ 0. **Substitute:** 1/(2 + 2) = **1/4**. **Cross-check:** the radical star √(a+u) − √a ~ u/(2√a) at a = 4 gives 1/(2·2) = 1/4 ✓. **Deep point:** the answer 1/4 is the square root's slope at 4 — d/dx √x = 1/(2√x); every conjugate drill is a derivative in embryo, which is why the star cross-check works.",
+      "**NEB-style (6m): Evaluate lim_{x→0} (sin 5x − tan 5x)/x³.** — **Identity reshape:** sin 5x − tan 5x = sin 5x(1 − cos 5x)/cos 5x. **Assemble:** = [(sin 5x)/(5x)]·[(1 − cos 5x)/(5x)²]·[(5x)³/x³]·[1/cos 5x]. **Stars:** 1 · 1/2 · 125 · 1 = **125/2**. **Order check:** sin 5x − tan 5x ~ 5x·(25x²/2) = 125x³/2 ⟹ over x³ ⟹ 125/2 ✓. **Deep point:** the difference of two order-1 functions is order 3 — the leading orders cancel, which is why the answer lives at x³ and why factoring out the common sin 5x was the enabling move; leading-order cancellation is the mechanism behind every higher-order drill.",
+      "**NEB-style (6m): Evaluate lim_{x→2} (√(x + 2) − 2)/(x² − 4).** — **Form:** (2 − 2)/0 = **0/0** ✓. **Both functions vanish at 2:** the numerator hides its root behind the radical; the denominator factors (x−2)(x+2). **Conjugate the numerator:** √(x+2) − 2 = (x − 2)/(√(x+2) + 2) ⟹ the expression = (x − 2)/[(√(x+2) + 2)(x − 2)(x + 2)] = 1/[(√(x+2) + 2)(x + 2)] for x ≠ 2. **Substitute:** 1/[(2 + 2)(4)] = **1/16**. **Deep point:** two cures in one problem — the conjugate exposed the numerator's shared root, which then cancelled against the denominator's explicit factor; composite 0/0 forms are solved by treating each hiding place in turn until one clean quotient remains.",
+      "***The re-diagnosis*** - (x^2-a^2)/(x-a)^2 cancels to (x+a)/(x-a): re-substituting gives c/0, a wall - the second look changed the species."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Algebraic properties of limits\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Algebraic properties of limits — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "0/0 toolkit: factor theorem promises the shared root; double factoring for rational pairs; conjugate for radical differences; steering for trig ratios; coefficient ratios for matched stars; slope ratios for mixed familie…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Aⁿ − Bⁿ = (A − B)(Aⁿ⁻¹ + Aⁿ⁻²B + ⋯ + Bⁿ⁻¹)",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "√g(x) − √g(a) = [g(x) − g(a)]/[√g(x) + √g(a)]",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "0/0 is a promise of a shared root; the toolkit is the list of places roots hide.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Using the quotient law when the denominator's limit is 0",
+          "the law does not apply and the form is indeterminate."
+        ],
+        [
+          "Common error",
+          "Taking $\\lim\\sqrt{f(x)}=\\sqrt{\\lim f}$ without checking the sign; an even root needs a non-negative limit."
+        ],
+        [
+          "Common error",
+          "Applying the composition rule through a discontinuous outer function such as $\\tan$."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Aⁿ − Bⁿ = (A − B)(Aⁿ⁻¹ + Aⁿ⁻²B + ⋯ + Bⁿ⁻¹)",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "√g(x) − √g(a) = [g(x) − g(a)]/[√g(x) + √g(a)]",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Name the hiding place: polynomial (factor), radical (conjugate), trig (steer), exp/log (slope).",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The quotient limit law requires:",
+          "B",
+          "The law needs the DENOMINATOR's limit $M$ to be non-zero; the numerator may tend to 0."
+        ],
+        [
+          "Q2",
+          "$\\lim_{x\\to0}x\\sin\\frac1x$ is best evaluated using:",
+          "B",
+          "$\\sin\\frac1x$ has no limit, so the product law cannot apply. Bounding by $\\pm|x|\\to0$ settles it."
+        ],
+        [
+          "Q3",
+          "$\\lim_{x\\to0}\\cos(\\sin x)$ is found with the:",
+          "C",
+          "$\\cos$ is continuous at $0$, so the composition law gives $\\cos(\\lim\\sin x)=\\cos0=1$."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Function and tangent slope",
+      "type": "line-graph",
+      "xAxis": "x",
+      "yAxis": "f(x) and f'(x)",
+      "relation": "Derivative at a point equals slope of tangent to f(x)",
+      "shapeDescription": "Tangent line touches curve at one point; slope changes with x",
+      "examUse": "Interpret max/min and monotonicity in 8-mark LAQ",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Algebraic properties of limits — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Algebraic properties of limits  diagram",
+      "schematic": true,
+      "nodes": [
+        "Algebraic properties of limits",
+        "1. Topic Introduction — Drill Gallery: 0/0 Transformation Speed",
+        "2. Theorem Mirror — The 0/0 Toolkit",
+        "3. Deep Conceptual — Speed Comes From Recognition, Not Algebra",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Algebraic properties of limits — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Algebraic properties of limits labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "0/0 toolkit: factor theorem promises the shared root; double factoring for rational pairs; conjugate for radical differences; steering for trig ratios; coefficient ratios for matched stars; slope ratios for mixed families. Re-diagnose after every cancellation - the form may change species. Every answer cross-checks against the corresponding star.",
+        "Aⁿ − Bⁿ = (A − B)(Aⁿ⁻¹ + Aⁿ⁻²B + ⋯ + Bⁿ⁻¹)",
+        "√g(x) − √g(a) = [g(x) − g(a)]/[√g(x) + √g(a)]"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Algebraic properties of limits",
+    "classification": "Syllabus topic",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "The 0/0 drill's speed comes from recognition: polynomials hide their shared root in factors (conjugate-free), radicals behind roots (conjugate), trig functions behind identities (factor out the common term), exponentials and logs behind their stars (slope ratios). The form is a promise — both functions vanish, so cancellation always exists — and re-diagnosis after every cancellation keeps the species honest. Substitute, cross-check against the matching star, and the fastest legal cure is always the right answer.",
+          "0/0 is a promise of a shared root; the toolkit is the list of places roots hide.",
+          "0/0 toolkit: factor theorem promises the shared root; double factoring for rational pairs; conjugate for radical differences; steering for trig ratios; coefficient ratios for matched stars; slope ratios for mixed families. Re-diagnose after every cancellation - the form may change species. Every answer cross-checks against the corresponding star."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Drill Gallery: 0/0 Transformation Speed",
+          "2. Theorem Mirror — The 0/0 Toolkit",
+          "3. Deep Conceptual — Speed Comes From Recognition, Not Algebra",
+          "4. Deep Conceptual — Why 0/0 Always Yields",
+          "Substitute after every cancellation; the form is a property of the current expression."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Aⁿ − Bⁿ = (A − B)(Aⁿ⁻¹ + Aⁿ⁻²B + ⋯ + Bⁿ⁻¹)",
+          "√g(x) − √g(a) = [g(x) − g(a)]/[√g(x) + √g(a)]"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***The re-diagnosis*** - (x^2-a^2)/(x-a)^2 cancels to (x+a)/(x-a): re-substituting gives c/0, a wall - the second look changed the species."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "Using the quotient law when the denominator's limit is 0 — the law does not apply and the form is indeterminate.",
+          "Taking $\\lim\\sqrt{f(x)}=\\sqrt{\\lim f}$ without checking the sign; an even root needs a non-negative limit.",
+          "Applying the composition rule through a discontinuous outer function such as $\\tan$."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Name the hiding place: polynomial (factor), radical (conjugate), trig (steer), exp/log (slope).",
+          "Cross-check factoring answers with the star (x^n - a^n)/(x - a) -> n a^(n-1) - one line, full confidence."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "**NEB-style (6m): Evaluate lim_{x→3} (x² − 8x + 15)/(x² − 9).** — **Form:** (9 − 24 + 15)/(9 − 9) = **0/0** ✓. **Double factor:** numerator (x − 3)(x − 5); denominator (x − 3)(x + 3) ⟹ for x ≠ 3: (x − 5)/(x + 3). **Substitute:** (−2)/(6) = **−1/3**. **Cross-check:** both stars give numerator 2·3 = 6, denominator 2·3 = 6 ⟹ 6/6? — no: the stars give the *derivatives'* ratio only for the shared-factor part; the correct check is that after cancelling (x−3), the remaining factors at 3 are (3−5) = −2 and (3+3) = 6 ✓. **Deep point:** the star cross-check applies to each factor's vanishing part — the surviving factors are evaluated by substitution; knowing which part the star prices avoids its misuse.",
+          "**NEB-style (5m): Evaluate lim_{x→0} (√(4 + x) − 2)/x.** — **Form:** (2 − 2)/0 = **0/0** ✓. **Conjugate:** multiply by (√(4+x) + 2)/(same): numerator = (4 + x) − 4 = x ⟹ expression = 1/(√(4+x) + 2) for x ≠ 0. **Substitute:** 1/(2 + 2) = **1/4**. **Cross-check:** the radical star √(a+u) − √a ~ u/(2√a) at a = 4 gives 1/(2·2) = 1/4 ✓. **Deep point:** the answer 1/4 is the square root's slope at 4 — d/dx √x = 1/(2√x); every conjugate drill is a derivative in embryo, which is why the star cross-check works."
+        ]
+      }
+    ]
+  }
 }

@@ -205,42 +205,59 @@
     }
   ],
   "mindmap": {
-    "centralConcept": "Resolution of Vectors & Unit Vectors",
+    "centralConcept": "Resolution of vectors; unit vectors",
+    "classification": "NEB medium priority",
     "branches": [
       {
-        "topic": "Rectangular components",
+        "topic": "Core definition",
         "details": [
-          "A vector splits into perpendicular components along chosen axes",
-          "A_x = A cos θ, A_y = A sin θ",
-          "Recombine with A = √(A_x² + A_y²)",
-          "Direction: tan θ = A_y / A_x"
+          "Dimensions are the grammar of physics: every quantity reduces to powers of M, L, T — force $MLT^{-2}$, work $ML^2T^{-2}$, power $ML^2T^{-3}$, pressure $ML^{-1}T^{-2}$. The **principle of homogeneity** demands the same dimensions in every term of a correct equation, which powers the four uses of dimensional analysis: verifying equations ($s = ut + \\frac{1}{2}at^2$ and $v^2 = u^2 + 2as$ both check out), deriving relations ($T = k\\sqrt{l/g}$ for the pendulum), converting units ($n_2 = n_1(M_1/M_2)^a(L_1/L_2)^b(T_1/T_2)^c$, e.g. 5 kg = 5000 g), and finding the units of constants. Its limits: dimensionless constants stay hidden, added terms of different dimensions and transcendental functions cannot be handled, and identical dimensions (work vs torque) are indistinguishable.",
+          "**Homogeneity is a necessary, not sufficient, condition:** it can reject wrong equations but cannot prove right ones.",
+          "Principle of homogeneity: every term of a correct equation has the same dimensions.",
+          "Uses: check equations, derive relations, convert units ($n_2 = n_1(M_1/M_2)^a(L_1/L_2)^b(T_1/T_2)^c$), find units of constants."
         ]
       },
       {
-        "topic": "Unit vectors",
+        "topic": "Principles & structure",
         "details": [
-          "A unit vector has magnitude 1 and shows direction only",
-          "Â = A / |A|",
-          "Cartesian basis: î, ĵ, k̂ along x, y, z",
-          "A = A_x î + A_y ĵ + A_z k̂, and |A| = √(A_x² + A_y² + A_z²)"
+          "1. Topic Introduction — The Grammar of Physical Equations",
+          "2. Fundamental Concepts",
+          "3. Uses of Dimensional Analysis",
+          "4. Conceptual Relationships",
+          "\"Nature's equations are dimensionally literate — a wrong equation cannot spell its own units.\""
         ]
       },
       {
-        "topic": "Why resolve?",
+        "topic": "Formulas & rules",
         "details": [
-          "Turns a 2D/3D problem into independent 1D problems",
-          "Essential for inclined planes and force analysis",
-          "Components along different axes are independent",
-          "Choose axes to minimise the number of component vectors"
+          "- Unit conversion: n₂ = n₁ (M₁/M₂)ᵃ (L₁/L₂)ᵇ (T₁/T₂)ᶜ for quantity MᵃLᵇTᶜ\n- Force = MLT⁻²; Work = ML²T⁻²; Power = ML²T⁻³; Pressure = ML⁻¹T⁻²\n- G = M⁻¹L³T⁻²; h = ML²T⁻¹; Surface tension = MT⁻²"
         ]
       },
       {
-        "topic": "Traps",
+        "topic": "Worked examples",
         "details": [
-          "Components are not the original vector — never add them as scalars without direction",
-          "Resolution is not unique; it depends on the chosen axes",
-          "cos/sin swap if the angle is measured from the other axis",
-          "A component can exceed the magnitude only if signs are mishandled"
+          "***Pendulum derivation*** — $T \\propto l^a g^c$ forces $a = 1/2$, $c = -1/2$: $T = k\\sqrt{l/g}$."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**Dimensionally correct vs physically correct:** homogeneity is necessary but not sufficient — $s = ut + \\frac{1}{3}at^2$ is dimensionally correct yet physically wrong (the ⅓ should be ½).",
+          "**Work vs torque:** both have dimensions $ML^2T^{-2}$; dimensional analysis cannot tell them apart."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"Same dimensions in every term — that's the whole principle.\"",
+          "Most-tested: homogeneity checks of the kinematic equations (2017, 2023) and unit conversion (2015). Memorise the dimensional-formula table — it powers every check."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group A MCQ (1 mark) · Group B SAQ (5 marks)",
+          "**Short answer (3m): Derive by dimensional analysis the period of a simple pendulum as T = k√(l/g).** — Assume T ∝ lᵃ gᵇ: dimensions give $[T] = L^a (LT^{-2})^b = L^{a+b}T^{-2b}$. Equating with T: $-2b = 1 → b = -1/2$; $a + b = 0 → a = 1/2$. So $T = k\\sqrt{l/g}$, where k is a dimensionless constant dimensional analysis cannot determine (in fact $2\\pi$)."
         ]
       }
     ]
@@ -297,5 +314,327 @@
   "numericals": [
     "Problem: Two forces 3 N and 4 N act at 90°. Find the resultant magnitude and direction.",
     "Problem: Find R for A = 5 N, B = 12 N at θ = 60°."
+  ],
+  "diagrams": [
+    {
+      "title": "Resolution of vectors; unit vectors — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Resolution of vectors; unit vectors Vectors diagram",
+      "schematic": true,
+      "nodes": [
+        "Triangle, parallelogram and polygon laws of vectors",
+        "Resolution of vectors; unit vectors",
+        "1. Topic Introduction — The Grammar of Physical Equations",
+        "2. Fundamental Concepts",
+        "3. Uses of Dimensional Analysis",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Resolution of vectors; unit vectors — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Resolution of vectors; unit vectors labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Principle of homogeneity: every term of a correct equation has the same dimensions.",
+        "Uses: check equations, derive relations, convert units ($n_2 = n_1(M_1/M_2)^a(L_1/L_2)^b(T_1/T_2)^c$), find units of constants.",
+        "Limitations: no dimensionless constants; no added different-dimension terms; no trig/exp/log arguments; identical dimensions not distinguished.",
+        "- Unit conversion: n₂ = n₁ (M₁/M₂)ᵃ (L₁/L₂)ᵇ (T₁/T₂)ᶜ for quantity MᵃLᵇTᶜ\n- Force = MLT⁻²; Work = ML²T⁻²; Power = ML²T⁻³; Pressure = ML⁻¹T⁻²\n- G = M⁻¹L³T⁻²; h = ML²T⁻¹; Surface tension = MT⁻²"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "vectors",
+    "syllabusIndex": 63,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Triangle, parallelogram and polygon laws of vectors"
+    ],
+    "leadsTo": [
+      "Scalar and vector products"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Vectors",
+    "nebPriorityScore": 58,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 63,
+    "nebQuestionNumbers": "Group A MCQ (1 mark) · Group B SAQ (5 marks)",
+    "askingPattern": "Group A MCQ (1 mark) / Group B SAQ (5 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Vectors), \"Resolution of vectors; unit vectors\" is a quantitative concept topic. It builds on: Triangle, parallelogram and polygon laws of vectors. It prepares the learner for: Scalar and vector products. NEB asks it through Group A MCQ (1 mark) · Group B SAQ (5 marks).",
+    "coreConcept": "Homogeneity is a necessary, not sufficient, condition: it can reject wrong equations but cannot prove right ones.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Triangle, parallelogram and polygon laws of vectors before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Homogeneity is a necessary, not sufficient, condition: it can reject wrong equations but cannot prove right ones."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Principle of homogeneity: every term of a correct equation has the same dimensions. · Uses: check equations, derive relations, convert units ($n_2 = n_1(M_1/M_2)^a(L_1/L_2)^b(T_1/T_2)^c$), find units of constants. · Limitations: no dimensionless constants; no added different-dimension terms; no trig/exp/log arguments; identical dimensions not distinguished. · Homogeneity is a necessary, not sufficient, condition: it can reject wrong equations but cannot prove right ones."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- Unit conversion: n₂ = n₁ (M₁/M₂)ᵃ (L₁/L₂)ᵇ (T₁/T₂)ᶜ for quantity MᵃLᵇTᶜ\n- Force = MLT⁻²; Work = ML²T⁻²; Power = ML²T⁻³; Pressure = ML⁻¹T⁻²\n- G = M⁻¹L³T⁻²; h = ML²T⁻¹; Surface tension = MT⁻²"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — The Grammar of Physical Equations → 2. Fundamental Concepts → 3. Uses of Dimensional Analysis → 4. Conceptual Relationships"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Pendulum derivation — $T \\propto l^a g^c$ forces $a = 1/2$, $c = -1/2$: $T = k\\sqrt{l/g}$. · Why can dimensional analysis never fix the numerical constant in a derived formula?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "Most-tested: homogeneity checks of the kinematic equations (2017, 2023) and unit conversion (2015). Memorise the dimensional-formula table — it powers every check. · \"Same dimensions in every term — that's the whole principle.\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Triangle, parallelogram and polygon laws of vectors",
+      "Read the core definition: Homogeneity is a necessary, not sufficient, condition: it can reject wrong equations but cannot prove right ones.",
+      "Study 1. Topic Introduction — The Grammar of Physical Equations",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Uses of Dimensional Analysis",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group A MCQ (1 mark) · Group B SAQ (5 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — The Grammar of Physical Equations",
+        "2. Fundamental Concepts",
+        "3. Uses of Dimensional Analysis",
+        "4. Conceptual Relationships"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "W…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "F…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "Dimensions are the grammar of physics: every quantity reduces to powers of M, L, T — force $MLT^{-2}$, work $ML^2T^{-2}$, power $ML^2T^{-3}$, pressure $ML^{-1}T^{-2}$. The **principle of homogeneity** demands the same dimensions in every term of a correct equation, which powers the four uses of dimensional analysis: verifying equations ($s = ut + \\frac{1}{2}at^2$ and $v^2 = u^2 + 2as$ both check out), deriving relations ($T = k\\sqrt{l/g}$ for the pendulum), converting units ($n_2 = n_1(M_1/M_2)^a(L_1/L_2)^b(T_1/T_2)^c$, e.g. 5 kg = 5000 g), and finding the units of constants. Its limits: dimensionless constants stay hidden, added terms of different dimensions and transcendental functions cannot be handled, and identical dimensions (work vs torque) are indistinguishable."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**Short answer (3m): Derive by dimensional analysis the period of a simple pendulum as T = k√(l/g).** — Assume T ∝ lᵃ gᵇ: dimensions give $[T] = L^a (LT^{-2})^b = L^{a+b}T^{-2b}$. Equating with T: $-2b = 1 → b = -1/2$; $a + b = 0 → a = 1/2$. So $T = k\\sqrt{l/g}$, where k is a dimensionless constant dimensional analysis cannot determine (in fact $2\\pi$).",
+      "***Pendulum derivation*** — $T \\propto l^a g^c$ forces $a = 1/2$, $c = -1/2$: $T = k\\sqrt{l/g}$.",
+      "Explain: Principle of homogeneity: every term of a correct equation has the same dimensions.",
+      "Explain: Uses: check equations, derive relations, convert units ($n_2 = n_1(M_1/M_2)^a(L_1/L_2)^b(T_1/T_2)^c$), find units of constants.",
+      "Explain: Limitations: no dimensionless constants; no added different-dimension terms; no trig/exp/log arguments; identical dimensions not distinguished."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Resolution of vectors; unit vectors\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group A MCQ (1 mark) · Group B SAQ (5 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Resolution of vectors; unit vectors — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Principle of homogeneity: every term of a correct equation has the same dimensions.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Uses: check equations, derive relations, convert units ($n_2 = n_1(M_1/M_2)^a(L_1/L_2)^b(T_1/T_2)^c$), find units of constants.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "Limitations: no dimensionless constants; no added different-dimension terms; no trig/exp/log arguments; identical dimensions not distinguished.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- Unit conversion: n₂ = n₁ (M₁/M₂)ᵃ (L₁/L₂)ᵇ (T₁/T₂)ᶜ for quantity MᵃLᵇTᶜ\n- Force = MLT⁻²; Work = ML²T⁻²; Power = ML²T⁻³; Pressure = ML⁻¹T⁻²\n- G = M⁻¹L³T⁻²; h = ML²T⁻¹; Surface tension = MT⁻²",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Homogeneity is a necessary, not sufficient, condition: it can reject wrong equations but cannot prove right ones.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Dimensionally correct vs physically correct",
+          "homogeneity is necessary but not sufficient — $s = ut + \\frac{1}{3}at^2$ is dimensionally correct yet physically wrong (the ⅓ should be ½)."
+        ],
+        [
+          "Work vs torque",
+          "both have dimensions $ML^2T^{-2}$; dimensional analysis cannot tell them apart."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- Unit conversion: n₂ = n₁ (M₁/M₂)ᵃ (L₁/L₂)ᵇ (T₁/T₂)ᶜ for quantity MᵃLᵇTᶜ\n- Force = MLT⁻²; Work = ML²T⁻²; Power = ML²T⁻³; Pressure = ML⁻¹T⁻²\n- G = M⁻¹L³T⁻²; h = ML²T⁻¹; Surface tension = MT⁻²",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "\"Same dimensions in every term — that's the whole principle.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "If |A + B| = |A − B|, then A and B are:",
+          "B",
+          "Cosθ = 0."
+        ],
+        [
+          "Q2",
+          "A unit vector has magnitude:",
+          "B",
+          "Pure direction."
+        ],
+        [
+          "Q3",
+          "Which statement about Resolution of vectors; unit vectors is FALSE?",
+          "C"
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Force–acceleration relation",
+      "type": "line-graph",
+      "xAxis": "Net force (N)",
+      "yAxis": "Acceleration (m/s²)",
+      "relation": "F = ma (linear through origin, slope = 1/m)",
+      "shapeDescription": "Straight line through origin; steeper for smaller mass",
+      "examUse": "Interpret slope and predict change when mass doubles",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Resolution of vectors; unit vectors — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Resolution of vectors; unit vectors Vectors diagram",
+      "schematic": true,
+      "nodes": [
+        "Triangle, parallelogram and polygon laws of vectors",
+        "Resolution of vectors; unit vectors",
+        "1. Topic Introduction — The Grammar of Physical Equations",
+        "2. Fundamental Concepts",
+        "3. Uses of Dimensional Analysis",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Resolution of vectors; unit vectors — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Resolution of vectors; unit vectors labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Principle of homogeneity: every term of a correct equation has the same dimensions.",
+        "Uses: check equations, derive relations, convert units ($n_2 = n_1(M_1/M_2)^a(L_1/L_2)^b(T_1/T_2)^c$), find units of constants.",
+        "Limitations: no dimensionless constants; no added different-dimension terms; no trig/exp/log arguments; identical dimensions not distinguished.",
+        "- Unit conversion: n₂ = n₁ (M₁/M₂)ᵃ (L₁/L₂)ᵇ (T₁/T₂)ᶜ for quantity MᵃLᵇTᶜ\n- Force = MLT⁻²; Work = ML²T⁻²; Power = ML²T⁻³; Pressure = ML⁻¹T⁻²\n- G = M⁻¹L³T⁻²; h = ML²T⁻¹; Surface tension = MT⁻²"
+      ],
+      "source": "hd-enrichment"
+    }
   ]
 }

@@ -41,61 +41,59 @@
   ],
   "visualType": "angle-bisector-formula",
   "mindmap": {
-    "centralConcept": "Pair of straight lines from a second-degree equation",
+    "centralConcept": "Pair of straight lines: general equation of second degree in x and y, condition for representing a pair of lines, homogenous second-degree equation in x and y, angle between pair of lines, bisectors of the angles between pair of lines",
+    "classification": "Syllabus topic",
     "branches": [
       {
-        "topic": "Level 1 — Foundation",
-        "subtopics": [
-          {
-            "name": "General second-degree equation",
-            "points": [
-              "ax^2 + 2hxy + by^2 + 2gx + 2fy + c = 0",
-              "Represents a pair of straight lines when a specific condition holds",
-              "The condition is abc + 2fgh - af^2 - bg^2 - ch^2 = 0"
-            ]
-          }
+        "topic": "Core definition",
+        "details": [
+          "The tan θ verification is the geometric audit of a bisector's label: measure the arm-to-bisector tangent, compare with 1 — the right angle's threshold — and the acute/obtuse verdict is certified without computing any angle. The acute and obtuse half-angles emerge as tangent reciprocals, their complementarity being the bisectors' perpendicularity visible inside the arithmetic. Algebra derives the bisectors, geometry confirms them — dual-channel agreement is the standard of proof this unit teaches.",
+          "The test reads the wedge's own geometry: a ray inside the acute wedge stays below 45 degrees from each arm.",
+          "tan theta = |(m2-m1)/(1+m1 m2)|. The acute bisector's half-angle is below 45 degrees, so tan theta < 1 certifies acute, > 1 certifies obtuse - the threshold is the right angle. One tangent comparison replaces angle computation. Dual-channel verification: algebra (the rule) derives, geometry (tan theta) confirms. 1 + m1 m2 = 0 means perpendicular - the formula's failure mode is the answer."
         ]
       },
       {
-        "topic": "Level 2 — Core: homogeneous case",
-        "subtopics": [
-          {
-            "name": "Homogeneous equation",
-            "points": [
-              "ax^2 + 2hxy + by^2 = 0 always represents two lines through the origin",
-              "Divide by x^2 to get a quadratic in (y/x)",
-              "The two roots are the slopes of the two lines"
-            ]
-          },
-          {
-            "name": "Angle between the lines",
-            "points": [
-              "tan(theta) = 2 sqrt(h^2 - ab) / (a + b)",
-              "Lines are perpendicular when a + b = 0",
-              "Lines are coincident when h^2 = ab"
-            ]
-          }
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — The tan θ Verification of a Bisector",
+          "2. Theorem Mirror",
+          "3. Deep Conceptual — The Verification Reads the Angle's Own Geometry",
+          "4. Deep Conceptual — Verification as an Independent Channel",
+          "The 45-degree threshold is the right angle - the wedge's boundary case."
         ]
       },
       {
-        "topic": "Level 3 — Upgraded",
-        "subtopics": [
-          {
-            "name": "Bisectors and combined properties",
-            "points": [
-              "The bisectors of a homogeneous pair are given by h(x^2 - y^2) = (a - b)xy",
-              "Sum and product of slopes come from the quadratic in y/x",
-              "The non-homogeneous case factorises into two lines not necessarily through the origin"
-            ]
-          },
-          {
-            "name": "Exam technique",
-            "points": [
-              "Check the condition for a pair of lines before factorising",
-              "Factorise by treating the equation as a quadratic in one variable",
-              "Verify by expanding the factorised form back"
-            ]
-          }
+        "topic": "Formulas & rules",
+        "details": [
+          "tan θ = |(m₂ − m₁)/(1 + m₁m₂)|",
+          "tan θ < 1 ⟹ acute bisector; tan θ > 1 ⟹ obtuse bisector"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***The threshold*** - tan theta = 1/3 < 1 certifies the acute label in one fraction; no angle needs to be computed."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ Both bisector equations come from taking the + sign. ✅ The two bisectors come from the ± pair; the origin-side one is selected by making c₁, c₂ the same sign first.",
+          "❌ Angle bisectors bisect the 180° angle between the lines. ✅ They bisect the two angles formed — internal and external — which are supplementary."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Compare tan theta with 1, not with 45 degrees - the fraction comparison is the whole test.",
+          "State the certifying sentence explicitly: \"tan theta < 1, hence the acute bisector\" - the conclusion needs its licence."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "**NEB-style (6m): Using the tangent formula, verify that 6x + 6y − 1 = 0 is the acute angle bisector of the lines x + 2y − 5 = 0 and 4x + 2y + 9 = 0.** — **Slopes:** bisector m_b = −6/6 = **−1**; L₁: y = (5−x)/2 ⟹ m₁ = **−1/2**. **Tangent:** tan θ = |(−1 − (−1/2))/(1 + (−1)(−1/2))| = |−1/2|/(1 + 1/2) = (1/2)/(3/2) = **1/3**. **Verdict:** tan θ = 1/3 < 1 ⟹ θ ≈ 18.4° < 45° ⟹ the bisector splits the **acute** angle ✓ — the label is certified geometrically. **Consistency:** the lines' full acute angle is 2θ ≈ 36.9°, plausible for slopes −1/2 and −2 (tan = |(−2+1/2)/(1+1)| = 3/4 ⟹ 36.9° ✓ — the doubling checks). **Deep point:** the verification's last line (the doubled angle matching the two lines' computed angle) is the complete audit: half-angle, threshold comparison, and doubling all agree — three independent confirmations in three fractions.",
+          "**NEB-style (6m): Verify that 2x − 2y + 19 = 0 is the obtuse bisector of x + 2y − 5 = 0 and 4x + 2y + 9 = 0.** — **Slopes:** bisector m_b = 1; L₁ slope m₁ = −1/2. **Tangent:** tan θ = |(1 + 1/2)/(1 + (1)(−1/2))| = (3/2)/(1/2) = **3**. **Verdict:** tan θ = 3 > 1 ⟹ θ ≈ 71.6° > 45° ⟹ this bisector splits the **obtuse** angle ✓. **Consistency:** the obtuse angle is 180° − 36.9° = 143.1°, half is 71.55° ✓ — the half-angle lands exactly where the tangent predicted. **Deep point:** the two verifications (1/3 and 3) are tangent reciprocals — the acute and obtuse half-angles are complementary (18.4° + 71.6° = 90°), which is the perpendicularity of the bisectors showing up inside the tangent arithmetic itself."
         ]
       }
     ]
@@ -291,6 +289,332 @@
       ],
       "answer": "A",
       "explanation": "Defining property of angle bisectors."
+    }
+  ],
+  "diagrams": [
+    {
+      "title": "Pair of straight lines: general equation of second degree in x and y, condition for representing a pair of lines, homogenous second-degree equation in x and y, angle between pair of lines, bisectors of the angles between pair of lines — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Pair of straight lines: general equation of second degree in x and y, condition for representing a pair of lines, homogenous second-degree equation in x and y, angle between pair of lines, bisectors of the angles between pair of lines  diagram",
+      "schematic": true,
+      "nodes": [
+        "Straight line: length of perpendicular from a given point to a given line, bisectors of the angles between two straight lines",
+        "Pair of straight lines: general equation of second degree in x and y, condition for representing a pair of lines, homogenous second-degree equation in x and y, angle between pair of lines, bisectors of the angles between pair of lines",
+        "1. Topic Introduction — The tan θ Verification of a Bisector",
+        "2. Theorem Mirror",
+        "3. Deep Conceptual — The Verification Reads the Angle's Own Geometry",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Pair of straight lines: general equation of second degree in x and y, condition for representing a pair of lines, homogenous second-degree equation in x and y, angle between pair of lines, bisectors of the angles between pair of lines — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Pair of straight lines: general equation of second degree in x and y, condition for representing a pair of lines, homogenous second-degree equation in x and y, angle between pair of lines, bisectors of the angles between pair of lines labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "tan theta = |(m2-m1)/(1+m1 m2)|. The acute bisector's half-angle is below 45 degrees, so tan theta < 1 certifies acute, > 1 certifies obtuse - the threshold is the right angle. One tangent comparison replaces angle computation. Dual-channel verification: algebra (the rule) derives, geometry (tan theta) confirms. 1 + m1 m2 = 0 means perpendicular - the formula's failure mode is the answer.",
+        "tan θ = |(m₂ − m₁)/(1 + m₁m₂)|",
+        "tan θ < 1 ⟹ acute bisector; tan θ > 1 ⟹ obtuse bisector"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "mathematics",
+    "unitId": "analytic-geometry",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Straight line: length of perpendicular from a given point to a given line, bisectors of the angles between two straight lines"
+    ],
+    "leadsTo": [
+      "Coordinates in space: points in space, distance between two points, direction cosines and ratios of a line"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "mathematics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Mathematics (), \"Pair of straight lines: general equation of second degree in x and y, condition for representing a pair of lines, homogenous second-degree equation in x and y, angle between pair of lines, bisectors of the angles between pair of lines\" is a quantitative concept topic. It builds on: Straight line: length of perpendicular from a given point to a given line, bisectors of the angles between two straight lines. It prepares the learner for: Coordinates in space: points in space, distance between two points, direction cosines and ratios of a line.",
+    "coreConcept": "The test reads the wedge's own geometry: a ray inside the acute wedge stays below 45 degrees from each arm.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Straight line: length of perpendicular from a given point to a given line, bisectors of the angles between two straight lines before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "The test reads the wedge's own geometry: a ray inside the acute wedge stays below 45 degrees from each arm."
+      },
+      {
+        "stage": "Key principles",
+        "content": "tan theta = |(m2-m1)/(1+m1 m2)|. The acute bisector's half-angle is below 45 degrees, so tan theta < 1 certifies acute, > 1 certifies obtuse - the threshold is the right angle. One tangent comparison replaces angle computation. Dual-channel verification: algebra (the rule) derives, geometry (tan theta) confirms. 1 + m1 m2 = 0 means perpendicular - the formula's failure mode is the answer. · The test reads the wedge's own geometry: a ray inside the acute wedge stays below 45 degrees from each arm."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "tan θ = |(m₂ − m₁)/(1 + m₁m₂)| · tan θ < 1 ⟹ acute bisector; tan θ > 1 ⟹ obtuse bisector"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — The tan θ Verification of a Bisector → 2. Theorem Mirror → 3. Deep Conceptual — The Verification Reads the Angle's Own Geometry → 4. Deep Conceptual — Verification as an Independent Channel"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "The threshold - tan theta = 1/3 < 1 certifies the acute label in one fraction; no angle needs to be computed. · Verify via tan θ that 6x + 6y − 1 = 0 is the acute bisector of x + 2y − 5 = 0 and 4x + 2y + 9 = 0. · Verify via tan θ that 2x − 2y + 19 = 0 is the obtuse bisector of the same pair."
+      },
+      {
+        "stage": "Exam link",
+        "content": "State the certifying sentence explicitly: \"tan theta < 1, hence the acute bisector\" - the conclusion needs its licence. · Compare tan theta with 1, not with 45 degrees - the fraction comparison is the whole test."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Straight line: length of perpendicular from a given point to a given line, bisectors of the angles between two straight lines",
+      "Read the core definition: The test reads the wedge's own geometry: a ray inside the acute wedge stays below 45 degrees from each arm.",
+      "Study 1. Topic Introduction — The tan θ Verification of a Bisector",
+      "Study 2. Theorem Mirror",
+      "Study 3. Deep Conceptual — The Verification Reads the Angle's Own Geometry",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "T…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — The tan θ Verification of a Bisector",
+        "2. Theorem Mirror",
+        "3. Deep Conceptual — The Verification Reads the Angle's Own Geometry",
+        "4. Deep Conceptual — Verification as an Independent Channel"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "t…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "V…",
+        "Ve…",
+        "Che…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "**N…"
+      ],
+      "examFocus": [
+        "…",
+        "C…"
+      ]
+    },
+    "summary": "The tan θ verification is the geometric audit of a bisector's label: measure the arm-to-bisector tangent, compare with 1 — the right angle's threshold — and the acute/obtuse verdict is certified without computing any angle. The acute and obtuse half-angles emerge as tangent reciprocals, their complementarity being the bisectors' perpendicularity visible inside the arithmetic. Algebra derives the bisectors, geometry confirms them — dual-channel agreement is the standard of proof this unit teaches."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB-style (6m): Using the tangent formula, verify that 6x + 6y − 1 = 0 is the acute angle bisector of the lines x + 2y − 5 = 0 and 4x + 2y + 9 = 0.** — **Slopes:** bisector m_b = −6/6 = **−1**; L₁: y = (5−x)/2 ⟹ m₁ = **−1/2**. **Tangent:** tan θ = |(−1 − (−1/2))/(1 + (−1)(−1/2))| = |−1/2|/(1 + 1/2) = (1/2)/(3/2) = **1/3**. **Verdict:** tan θ = 1/3 < 1 ⟹ θ ≈ 18.4° < 45° ⟹ the bisector splits the **acute** angle ✓ — the label is certified geometrically. **Consistency:** the lines' full acute angle is 2θ ≈ 36.9°, plausible for slopes −1/2 and −2 (tan = |(−2+1/2)/(1+1)| = 3/4 ⟹ 36.9° ✓ — the doubling checks). **Deep point:** the verification's last line (the doubled angle matching the two lines' computed angle) is the complete audit: half-angle, threshold comparison, and doubling all agree — three independent confirmations in three fractions.",
+      "**NEB-style (6m): Verify that 2x − 2y + 19 = 0 is the obtuse bisector of x + 2y − 5 = 0 and 4x + 2y + 9 = 0.** — **Slopes:** bisector m_b = 1; L₁ slope m₁ = −1/2. **Tangent:** tan θ = |(1 + 1/2)/(1 + (1)(−1/2))| = (3/2)/(1/2) = **3**. **Verdict:** tan θ = 3 > 1 ⟹ θ ≈ 71.6° > 45° ⟹ this bisector splits the **obtuse** angle ✓. **Consistency:** the obtuse angle is 180° − 36.9° = 143.1°, half is 71.55° ✓ — the half-angle lands exactly where the tangent predicted. **Deep point:** the two verifications (1/3 and 3) are tangent reciprocals — the acute and obtuse half-angles are complementary (18.4° + 71.6° = 90°), which is the perpendicularity of the bisectors showing up inside the tangent arithmetic itself.",
+      "**NEB-style (5m): Show that the bisectors 6x + 6y − 1 = 0 and 2x − 2y + 19 = 0 are perpendicular, and explain why this had to happen.** — **Slopes:** m₁ = −6/6 = −1; m₂ = 2/2 = 1 ⟹ m₁m₂ = **−1** ⟹ perpendicular ✓. **Why necessary:** each bisector makes equal angles with the two arms; the two bisectors' directions differ by (half-angle + half-angle) measured around the intersection — one from the acute side, one from the obtuse — summing to half the full 180° sweep ⟹ 90°. Algebraically the normalised coefficients' cross terms cancel in the dot product (an identity). **Deep point:** the perpendicularity is the bisector system's invariant — it holds for *every* pair of intersecting lines, which is why it works as a falsification test: a non-right pair of \"bisectors\" is proof of an arithmetic slip somewhere.",
+      "**NEB-style (6m): The line y = 2x is claimed to be a bisector of the angle between x = 0 and y = x. Verify or refute using the tangent test.** — **Slopes:** candidate m_b = 2; arms m₁ = ∞ (the y-axis, vertical) and m₂ = 1. **Angle with the vertical arm (via axis angles):** y = 2x makes atan(2) ≈ 63.43° with the x-axis; the y-axis is at 90° ⟹ angle between = **26.57°**. **Angle with y = x (45°):** 63.43° − 45° = **18.43°**. **Verdict:** 26.57° ≠ 18.43° ⟹ the angles are **unequal** ⟹ y = 2x is **not** a bisector — refuted. **What the true bisector is:** the wedge between 90° and 45° has its bisector at 67.5° ⟹ slope tan(67.5°) = 1 + √2 ≈ 2.414, not 2. **Deep point:** the definition (equal angles) is the ultimate court — the tangent test compares against 45° for *labelled* bisectors, but the equal-angle check works even for vertical arms where slopes fail; when a claim is refuted, the definition shows what the true answer must be.",
+      "***The threshold*** - tan theta = 1/3 < 1 certifies the acute label in one fraction; no angle needs to be computed."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Pair of straight lines: general equation of second degree in x and y, condition for representing a pair of lines, homogenous second-degree equation in x and y, angle between pair of lines, bisectors of the angles between pair of lines\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Pair of straight lines: general equation of second degree in x and y, condition for representing a pair of lines, homogenous second-degree equation in x and y, angle between pair of lines, bisectors of the angles between pair of lines — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "tan theta = |(m2-m1)/(1+m1 m2)|. The acute bisector's half-angle is below 45 degrees, so tan theta < 1 certifies acute, > 1 certifies obtuse - the threshold is the right angle. One tangent comparison replaces angle compu…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "tan θ = |(m₂ − m₁)/(1 + m₁m₂)|",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "tan θ < 1 ⟹ acute bisector; tan θ > 1 ⟹ obtuse bisector",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "The test reads the wedge's own geometry: a ray inside the acute wedge stays below 45 degrees from each arm.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ Both bisector equations come from taking the + sign. ✅ The two bisectors come from the ± pair; the origin-side one is selected by making c₁, c₂ the same sign first."
+        ],
+        [
+          "❌ Angle bisectors bisect the 180° angle between the lines. ✅ They bisect the two angles formed",
+          "internal and external — which are supplementary."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "tan θ = |(m₂ − m₁)/(1 + m₁m₂)|",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "tan θ < 1 ⟹ acute bisector; tan θ > 1 ⟹ obtuse bisector",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Compare tan theta with 1, not with 45 degrees - the fraction comparison is the whole test.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The bisectors of angles between two lines pass through:",
+          "B",
+          "Angle bisectors meet where the lines meet."
+        ],
+        [
+          "Q2",
+          "Bisector selection rule (same-sign method) uses:",
+          "B",
+          "Align constants' signs, then the + branch bisects the angle containing the origin."
+        ],
+        [
+          "Q3",
+          "A point on an angle bisector is:",
+          "A",
+          "Defining property of angle bisectors."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Pair of straight lines: general equation of second degree in x and y, condition for representing a pair of lines, homogenous second-degree equation in x and y, angle between pair of lines, bisectors of the angles between pair of lines — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Pair of straight lines: general equation of second degree in x and y, condition for representing a pair of lines, homogenous second-degree equation in x and y, angle between pair of lines, bisectors of the angles between pair of lines  diagram",
+      "schematic": true,
+      "nodes": [
+        "Straight line: length of perpendicular from a given point to a given line, bisectors of the angles between two straight lines",
+        "Pair of straight lines: general equation of second degree in x and y, condition for representing a pair of lines, homogenous second-degree equation in x and y, angle between pair of lines, bisectors of the angles between pair of lines",
+        "1. Topic Introduction — The tan θ Verification of a Bisector",
+        "2. Theorem Mirror",
+        "3. Deep Conceptual — The Verification Reads the Angle's Own Geometry",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Pair of straight lines: general equation of second degree in x and y, condition for representing a pair of lines, homogenous second-degree equation in x and y, angle between pair of lines, bisectors of the angles between pair of lines — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Pair of straight lines: general equation of second degree in x and y, condition for representing a pair of lines, homogenous second-degree equation in x and y, angle between pair of lines, bisectors of the angles between pair of lines labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "tan theta = |(m2-m1)/(1+m1 m2)|. The acute bisector's half-angle is below 45 degrees, so tan theta < 1 certifies acute, > 1 certifies obtuse - the threshold is the right angle. One tangent comparison replaces angle computation. Dual-channel verification: algebra (the rule) derives, geometry (tan theta) confirms. 1 + m1 m2 = 0 means perpendicular - the formula's failure mode is the answer.",
+        "tan θ = |(m₂ − m₁)/(1 + m₁m₂)|",
+        "tan θ < 1 ⟹ acute bisector; tan θ > 1 ⟹ obtuse bisector"
+      ],
+      "source": "hd-enrichment"
     }
   ]
 }

@@ -324,5 +324,398 @@
   ],
   "numericals": [
     "Problem: Write the fuel-cell reaction and name its product."
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Application of hydrogen as fuel; heavy water and its applications — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Application of hydrogen as fuel; heavy water and its applications Chemistry of Non-metals diagram",
+      "schematic": true,
+      "nodes": [
+        "Hydrogen: chemistry of atomic and nascent hydrogen; isotopes of hydrogen and their uses",
+        "1. Topic Introduction — Hydrogen as Fuel and the Water That Is Not",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Application of hydrogen as fuel; heavy water and its applications — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Application of hydrogen as fuel; heavy water and its applications labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Hydrogen fuel: 2H2 + O2 -> 2H2O, dH = -286 kJ/mol, ~142 kJ/g (3x petrol), only product water. Uses: oxy-hydrogen flame ~2800 C, fuel cells (anode H2 -> 2H+ + 2e-, cathode 1/2O2 + 2H+ + 2e- -> H2O, ~60-70% efficient), rocket propellant. Storage: compressed ~700 bar, liquid -253 C (30% energy cost), metal hydrides LaNi5H6. Heavy water D2O: mp 3.8 C, bp 101.4 C, d 1.108; prepared by prolonged electrolysis (H evolves faster - isotope effect) to ~99.75%; used as neutron moderator (capture cross-section ~600x smaller than H) + coolant; also deuterium tracer.",
+        "- 2H₂ + O₂ → 2H₂O, ΔH = −286 kJ/mol\n- Anode: H₂ → 2H⁺ + 2e⁻; Cathode: ½O₂ + 2H⁺ + 2e⁻ → H₂O\n- CH₄ + H₂O → CO + 3H₂ (steam reforming, current H₂ source)\n- D₂O: mp 3.8 °C, bp 101.4 °C, d = 1.108 g/mL"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "chemistry-of-non-metals",
+    "syllabusIndex": 19,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Hydrogen: chemistry of atomic and nascent hydrogen; isotopes of hydrogen and their uses"
+    ],
+    "leadsTo": [
+      "Allotropes of oxygen: definition of allotropy and examples; oxygen — types of oxides (acidic, basic, neutral, amphoteric, peroxide and mixed oxides)",
+      "Applications of hydrogen peroxide; medical and industrial application of oxygen",
+      "Ozone: occurrence, preparation of ozone from oxygen, structure of ozone, test for ozone, uses of ozone"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Application & impact",
+    "bloomLevel": "Evaluate",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Chemistry of Non-metals",
+    "nebPriorityScore": 92,
+    "nebPriorityTier": "high",
+    "nebPriorityRank": 19,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (Chemistry of Non-metals), \"Application of hydrogen as fuel; heavy water and its applications\" is a application & impact topic. It builds on: Hydrogen: chemistry of atomic and nascent hydrogen; isotopes of hydrogen and their uses. It prepares the learner for: Allotropes of oxygen: definition of allotropy and examples; oxygen — types of oxides (acidic, basic, neutral, amphoteric, peroxide and mixed oxides); Applications of hydrogen peroxide; medical and industrial application of oxygen. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "The isotope effect is the engine of heavy-water production: identical chemistry, different bond-breaking speeds — electrolysis separates what chemistry cannot.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Hydrogen: chemistry of atomic and nascent hydrogen; isotopes of hydrogen and their uses before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "The isotope effect is the engine of heavy-water production: identical chemistry, different bond-breaking speeds — electrolysis separates what chemistry cannot."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Hydrogen fuel: 2H2 + O2 -> 2H2O, dH = -286 kJ/mol, ~142 kJ/g (3x petrol), only product water. Uses: oxy-hydrogen flame ~2800 C, fuel cells (anode H2 -> 2H+ + 2e-, cathode 1/2O2 + 2H+ + 2e- -> H2O, ~60-70% efficient), rocket propellant. Storage: compressed ~700 bar, liquid -253 C (30% energy cost), metal hydrides LaNi5H6. Heavy water D2O: mp 3.8 C, bp 101.4 C, d 1.108; prepared by prolonged electrolysis (H evolves faster - isotope effect) to ~99.75%; used as neutron moderator (capture cross-section ~600x smaller than H) + coolant; also deuterium tracer. · The isotope effect is the engine of heavy-water production: identical chemistry, different bond-breaking speeds — electrolysis separates what chemistry cannot."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- 2H₂ + O₂ → 2H₂O, ΔH = −286 kJ/mol\n- Anode: H₂ → 2H⁺ + 2e⁻; Cathode: ½O₂ + 2H⁺ + 2e⁻ → H₂O\n- CH₄ + H₂O → CO + 3H₂ (steam reforming, current H₂ source)\n- D₂O: mp 3.8 °C, bp 101.4 °C, d = 1.108 g/mL"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Hydrogen as Fuel and the Water That Is Not → 2. Fundamental Concepts → 3. Scientific Definitions → 4. Detailed Explanation"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Covers only: application of hydrogen as fuel, heavy water, its applications (within Chemistry of Non-metals). · Out of scope here: topics of neighbouring units in Chemistry — don't mix them. · State the limit / condition where a formula or rule stops being valid before applying it."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "The rocket tank — liquid hydrogen plus liquid oxygen lifts every heavy launcher: highest specific energy in a tank, and the exhaust is a cloud of steam. · Write the overall and electrode reactions of the H2-O2 fuel cell. · Explain why electrolysis enriches the residual water in deuterium."
+      },
+      {
+        "stage": "Exam link",
+        "content": "In the heavy-water answer, name the isotope effect explicitly (H evolves faster than D at the cathode) — that mechanism sentence is the distinguishing mark between average and full-credit answers. · 142 kJ/g, 3x petrol, product = water only. Fuel cell: anode H2 -> 2H+ + 2e-, cathode O2 + 2H+ + 2e- -> H2O. D2O numbers: 3.8 / 101.4 / 1.108 / 99.75%. Moderator slows, control rods absorb."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Hydrogen: chemistry of atomic and nascent hydrogen; isotopes of hydrogen and their uses",
+      "Read the core definition: The isotope effect is the engine of heavy-water production: identical chemistry, different bond-breaking speeds — electrolysis separates wha…",
+      "Study 1. Topic Introduction — Hydrogen as Fuel and the Water That Is Not",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Scientific Definitions",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "T…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Hydrogen as Fuel and the Water That Is Not",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "4. Detailed Explanation"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "O…",
+        "St…"
+      ],
+      "applications": [
+        "…",
+        "W…",
+        "Ex…",
+        "Lis…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "Dis…"
+      ],
+      "examFocus": [
+        "…",
+        "1…"
+      ]
+    },
+    "summary": "Hydrogen's applied chapter has two stars. As a **fuel**, H₂ outranks every chemical energy carrier per gram (~142 kJ/g, three times petrol) and burns to nothing but water — in the oxy-hydrogen flame at ~2800 °C, in rocket tanks as cryogenic liquid, and most elegantly in the **fuel cell**, where anode H₂ → 2H⁺ + 2e⁻ and cathode ½O₂ + 2H⁺ + 2e⁻ → H₂O deliver electricity at 60–70 % efficiency with steam the only exhaust. The catch is storage: 700-bar cylinders, −253 °C liquefaction (costing ~30 % of the energy), or heavy metal hydrides like LaNi₅H₆. As **heavy water**, D₂O — mp 3.8 °C, bp 101.4 °C, density 1.108 g/mL — is won from ordinary water by prolonged electrolysis, where the isotope effect lets light hydrogen escape faster and the residue enriches to ~99.75 % D₂O. In the reactor it is the moderator of choice: deuterium slows fast neutrons to fission-friendly thermal speeds while capturing several hundred times fewer of them than protium, letting natural uranium sustain the chain, and doubles as the coolant. One isotope effect makes it; one cross-section difference justifies it."
+  },
+  "comprehension": {
+    "bloomLevel": "Evaluate",
+    "conceptualQuestions": [
+      "**NEB-style (3m): What is heavy water? How is it prepared, and why is it used in nuclear reactors?** — **Heavy water** is deuterium oxide, D₂O — water in which both hydrogen atoms are the isotope deuterium (²H) instead of ordinary protium. Its physical constants differ measurably from ordinary water: melting point 3.8 °C, boiling point 101.4 °C, density 1.108 g/mL. **Preparation:** by the prolonged electrolysis of ordinary water (NaOH solution). Because the O–H bond breaks more readily than the O–D bond (the isotope effect), light hydrogen gas evolves at the cathode faster than deuterium, so as electrolysis proceeds the residual water becomes progressively richer in D₂O; after many stages of electrolysis and concentration, water containing up to about 99.75 % D₂O is obtained. Fractional distillation (exploiting the 1.4 °C boiling-point difference) can assist the concentration. **Use in reactors:** D₂O acts as the **neutron moderator** — fast neutrons from fission collide with deuterium nuclei and are slowed to thermal speeds at which they can efficiently induce further fission of ²³⁵U — and, crucially, deuterium's neutron-capture cross-section is several hundred times smaller than that of protium, so very few neutrons are wasted; this allows the chain reaction to run even with **natural uranium** fuel. D₂O also serves as the reactor coolant, circulating heat from the core.",
+      "**NEB-style (2m): Give two advantages of hydrogen as a fuel and one major difficulty in its use.** — **Advantages:** (1) **Highest energy density per unit mass** of any chemical fuel — about 142 kJ per gram, roughly three times that of petrol — so a small mass of hydrogen delivers a large amount of energy. (2) **Clean combustion:** whether burned or used in a fuel cell, hydrogen combines with oxygen to give only water (2H₂ + O₂ → 2H₂O) — no carbon dioxide, carbon monoxide, sulphur dioxide or particulates, so it does not contribute to global warming or urban air pollution. **Difficulty:** **storage and transport.** Hydrogen's extremely low density means a given mass occupies a huge volume; it must be stored as a highly compressed gas (up to ~700 bar in heavy cylinders), as a cryogenic liquid at −253 °C (with liquefaction consuming about 30 % of the fuel's own energy), or absorbed in metal hydrides such as LaNi₅H₆ (safe but very heavy) — each option is expensive, bulky or weighty.",
+      "**NEB-style (2m): Write the electrode reactions of the hydrogen–oxygen fuel cell and state one advantage it has over an internal-combustion engine.** — **Anode (negative electrode):** H₂ → 2H⁺ + 2e⁻ — hydrogen is oxidised, releasing electrons to the external circuit. **Cathode (positive electrode):** ½O₂ + 2H⁺ + 2e⁻ → H₂O — oxygen is reduced, consuming the returning electrons. **Overall cell reaction:** 2H₂ + O₂ → 2H₂O. **Advantage:** the fuel cell converts chemical energy **directly** into electrical energy without any combustion step, achieving efficiencies of roughly 60–70 % — about double the ~30–40 % of an internal-combustion engine — while emitting only water vapour.",
+      "***The rocket tank*** — liquid hydrogen plus liquid oxygen lifts every heavy launcher: highest specific energy in a tank, and the exhaust is a cloud of steam.",
+      "Explain: Hydrogen fuel: 2H2 + O2 -> 2H2O, dH = -286 kJ/mol, ~142 kJ/g (3x petrol), only product water. Uses: oxy-hydrogen flame ~2800 C, fuel cells (anode H2 -> 2H+ + 2e-, cathode 1/2O2 + 2H+ + 2e- -> H2O, ~60-70% efficient), rocket propellant. Storage: compressed ~700 bar, liquid -253 C (30% energy cost), metal hydrides LaNi5H6. Heavy water D2O: mp 3.8 C, bp 101.4 C, d 1.108; prepared by prolonged electrolysis (H evolves faster - isotope effect) to ~99.75%; used as neutron moderator (capture cross-section ~600x smaller than H) + coolant; also deuterium tracer."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Application of hydrogen as fuel; heavy water and its applications\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Application of hydrogen as fuel; heavy water and its applications — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Hydrogen fuel: 2H2 + O2 -> 2H2O, dH = -286 kJ/mol, ~142 kJ/g (3x petrol), only product water. Uses: oxy-hydrogen flame ~2800 C, fuel cells (anode H2 -> 2H+ + 2e-, cathode 1/2O2 + 2H+ + 2e- -> H2O, ~60-70% efficient), roc…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- 2H₂ + O₂ → 2H₂O, ΔH = −286 kJ/mol\n- Anode: H₂ → 2H⁺ + 2e⁻; Cathode: ½O₂ + 2H⁺ + 2e⁻ → H₂O\n- CH₄ + H₂O → CO + 3H₂ (steam reforming, current H₂ source)\n- D₂O: mp 3.8 °C, bp 101.4 °C, d = 1.108 g/mL",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "The isotope effect is the engine of heavy-water production: identical chemistry, different bond-breaking speeds — electrolysis separates what chemistry cannot.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "❌ Hydrogen fuel pollutes because it is burned. ✅ Its combustion product is only water",
+          "the pollution comes from how the hydrogen is made (steam reforming emits CO₂)."
+        ],
+        [
+          "Common error",
+          "❌ Heavy water is radioactive. ✅ D₂O is stable and non-radioactive; tritium (T) is the radioactive isotope, not deuterium."
+        ],
+        [
+          "❌ Nascent hydrogen can be stored in cylinders like ordinary H₂. ✅ It exists only at the moment of liberation in solution",
+          "it cannot be bottled."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- 2H₂ + O₂ → 2H₂O, ΔH = −286 kJ/mol\n- Anode: H₂ → 2H⁺ + 2e⁻; Cathode: ½O₂ + 2H⁺ + 2e⁻ → H₂O\n- CH₄ + H₂O → CO + 3H₂ (steam reforming, current H₂ source)\n- D₂O: mp 3.8 °C, bp 101.4 °C, d = 1.108 g/mL",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "142 kJ/g, 3x petrol, product = water only. Fuel cell: anode H2 -> 2H+ + 2e-, cathode O2 + 2H+ + 2e- -> H2O. D2O numbers: 3.8 / 101.4 / 1.108 / 99.75%. Moderator slows, control rods absorb.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Energy per gram of hydrogen is about:",
+          "B",
+          "Roughly three times petrol."
+        ],
+        [
+          "Q2",
+          "The only combustion product of hydrogen fuel is:",
+          "B",
+          "The clean-fuel claim rests on this."
+        ],
+        [
+          "Q3",
+          "In the H2-O2 fuel cell, the anode reaction is:",
+          "B",
+          "Hydrogen is oxidised at the anode."
+        ],
+        [
+          "Q4",
+          "Heavy water boils at:",
+          "B",
+          "1.4 degrees above ordinary water."
+        ],
+        [
+          "Q5",
+          "D2O is prepared industrially by:",
+          "B",
+          "H evolves faster than D - the residue enriches."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Application of hydrogen as fuel; heavy water and its applications — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Application of hydrogen as fuel; heavy water and its applications Chemistry of Non-metals diagram",
+      "schematic": true,
+      "nodes": [
+        "Hydrogen: chemistry of atomic and nascent hydrogen; isotopes of hydrogen and their uses",
+        "1. Topic Introduction — Hydrogen as Fuel and the Water That Is Not",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Application of hydrogen as fuel; heavy water and its applications — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Application of hydrogen as fuel; heavy water and its applications labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Hydrogen fuel: 2H2 + O2 -> 2H2O, dH = -286 kJ/mol, ~142 kJ/g (3x petrol), only product water. Uses: oxy-hydrogen flame ~2800 C, fuel cells (anode H2 -> 2H+ + 2e-, cathode 1/2O2 + 2H+ + 2e- -> H2O, ~60-70% efficient), rocket propellant. Storage: compressed ~700 bar, liquid -253 C (30% energy cost), metal hydrides LaNi5H6. Heavy water D2O: mp 3.8 C, bp 101.4 C, d 1.108; prepared by prolonged electrolysis (H evolves faster - isotope effect) to ~99.75%; used as neutron moderator (capture cross-section ~600x smaller than H) + coolant; also deuterium tracer.",
+        "- 2H₂ + O₂ → 2H₂O, ΔH = −286 kJ/mol\n- Anode: H₂ → 2H⁺ + 2e⁻; Cathode: ½O₂ + 2H⁺ + 2e⁻ → H₂O\n- CH₄ + H₂O → CO + 3H₂ (steam reforming, current H₂ source)\n- D₂O: mp 3.8 °C, bp 101.4 °C, d = 1.108 g/mL"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Application of hydrogen as fuel; heavy water and its applications",
+    "classification": "NEB high priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Hydrogen's applied chapter has two stars. As a **fuel**, H₂ outranks every chemical energy carrier per gram (~142 kJ/g, three times petrol) and burns to nothing but water — in the oxy-hydrogen flame at ~2800 °C, in rocket tanks as cryogenic liquid, and most elegantly in the **fuel cell**, where anode H₂ → 2H⁺ + 2e⁻ and cathode ½O₂ + 2H⁺ + 2e⁻ → H₂O deliver electricity at 60–70 % efficiency with steam the only exhaust. The catch is storage: 700-bar cylinders, −253 °C liquefaction (costing ~30 % of the energy), or heavy metal hydrides like LaNi₅H₆. As **heavy water**, D₂O — mp 3.8 °C, bp 101.4 °C, density 1.108 g/mL — is won from ordinary water by prolonged electrolysis, where the isotope effect lets light hydrogen escape faster and the residue enriches to ~99.75 % D₂O. In the reactor it is the moderator of choice: deuterium slows fast neutrons to fission-friendly thermal speeds while capturing several hundred times fewer of them than protium, letting natural uranium sustain the chain, and doubles as the coolant. One isotope effect makes it; one cross-section difference justifies it.",
+          "The isotope effect is the engine of heavy-water production: identical chemistry, different bond-breaking speeds — electrolysis separates what chemistry cannot.",
+          "Hydrogen fuel: 2H2 + O2 -> 2H2O, dH = -286 kJ/mol, ~142 kJ/g (3x petrol), only product water. Uses: oxy-hydrogen flame ~2800 C, fuel cells (anode H2 -> 2H+ + 2e-, cathode 1/2O2 + 2H+ + 2e- -> H2O, ~60-70% efficient), rocket propellant. Storage: compressed ~700 bar, liquid -253 C (30% energy cost), metal hydrides LaNi5H6. Heavy water D2O: mp 3.8 C, bp 101.4 C, d 1.108; prepared by prolonged electrolysis (H evolves faster - isotope effect) to ~99.75%; used as neutron moderator (capture cross-section ~600x smaller than H) + coolant; also deuterium tracer."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Hydrogen as Fuel and the Water That Is Not",
+          "2. Fundamental Concepts",
+          "3. Scientific Definitions",
+          "4. Detailed Explanation",
+          "\"Heavy water (D2O) is used as a moderator in nuclear reactors because it slows neutrons efficiently while absorbing very few of them.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- 2H₂ + O₂ → 2H₂O, ΔH = −286 kJ/mol\n- Anode: H₂ → 2H⁺ + 2e⁻; Cathode: ½O₂ + 2H⁺ + 2e⁻ → H₂O\n- CH₄ + H₂O → CO + 3H₂ (steam reforming, current H₂ source)\n- D₂O: mp 3.8 °C, bp 101.4 °C, d = 1.108 g/mL"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***The rocket tank*** — liquid hydrogen plus liquid oxygen lifts every heavy launcher: highest specific energy in a tank, and the exhaust is a cloud of steam."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ Hydrogen fuel pollutes because it is burned. ✅ Its combustion product is only water — the pollution comes from how the hydrogen is made (steam reforming emits CO₂).",
+          "❌ Heavy water is radioactive. ✅ D₂O is stable and non-radioactive; tritium (T) is the radioactive isotope, not deuterium.",
+          "❌ Nascent hydrogen can be stored in cylinders like ordinary H₂. ✅ It exists only at the moment of liberation in solution — it cannot be bottled."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "142 kJ/g, 3x petrol, product = water only. Fuel cell: anode H2 -> 2H+ + 2e-, cathode O2 + 2H+ + 2e- -> H2O. D2O numbers: 3.8 / 101.4 / 1.108 / 99.75%. Moderator slows, control rods absorb.",
+          "In the heavy-water answer, name the isotope effect explicitly (H evolves faster than D at the cathode) — that mechanism sentence is the distinguishing mark between average and full-credit answers."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**NEB-style (3m): What is heavy water? How is it prepared, and why is it used in nuclear reactors?** — **Heavy water** is deuterium oxide, D₂O — water in which both hydrogen atoms are the isotope deuterium (²H) instead of ordinary protium. Its physical constants differ measurably from ordinary water: melting point 3.8 °C, boiling point 101.4 °C, density 1.108 g/mL. **Preparation:** by the prolonged electrolysis of ordinary water (NaOH solution). Because the O–H bond breaks more readily than the O–D bond (the isotope effect), light hydrogen gas evolves at the cathode faster than deuterium, so as electrolysis proceeds the residual water becomes progressively richer in D₂O; after many stages of electrolysis and concentration, water containing up to about 99.75 % D₂O is obtained. Fractional distillation (exploiting the 1.4 °C boiling-point difference) can assist the concentration. **Use in reactors:** D₂O acts as the **neutron moderator** — fast neutrons from fission collide with deuterium nuclei and are slowed to thermal speeds at which they can efficiently induce further fission of ²³⁵U — and, crucially, deuterium's neutron-capture cross-section is several hundred times smaller than that of protium, so very few neutrons are wasted; this allows the chain reaction to run even with **natural uranium** fuel. D₂O also serves as the reactor coolant, circulating heat from the core.",
+          "**NEB-style (2m): Give two advantages of hydrogen as a fuel and one major difficulty in its use.** — **Advantages:** (1) **Highest energy density per unit mass** of any chemical fuel — about 142 kJ per gram, roughly three times that of petrol — so a small mass of hydrogen delivers a large amount of energy. (2) **Clean combustion:** whether burned or used in a fuel cell, hydrogen combines with oxygen to give only water (2H₂ + O₂ → 2H₂O) — no carbon dioxide, carbon monoxide, sulphur dioxide or particulates, so it does not contribute to global warming or urban air pollution. **Difficulty:** **storage and transport.** Hydrogen's extremely low density means a given mass occupies a huge volume; it must be stored as a highly compressed gas (up to ~700 bar in heavy cylinders), as a cryogenic liquid at −253 °C (with liquefaction consuming about 30 % of the fuel's own energy), or absorbed in metal hydrides such as LaNi₅H₆ (safe but very heavy) — each option is expensive, bulky or weighty."
+        ]
+      }
+    ]
+  }
 }

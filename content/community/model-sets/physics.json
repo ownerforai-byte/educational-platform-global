@@ -267,5 +267,60 @@
     "provider": "nvidia",
     "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
     "createdAt": "2026-12-26T05:47:25Z"
+  },
+  {
+    "question": "A spaceship of mass 1000 kg is at rest on the surface of the Earth.\n(a) Calculate its gravitational potential energy (U) at the surface.\n(b) What is its escape velocity (vₑ) from the Earth's surface?\n(c) If the spaceship starts from the surface with a speed equal to half the escape velocity, calculate the total mechanical energy (E) it possesses.\n\nGiven: Mass of Earth, M = 6 × 10^24 kg, Radius of Earth, R = 6.4 × 10^6 m, G = 6.67 × 10^-11 Nm²/kg².",
+    "answer": "(a) Gravitational Potential Energy: U = -\\frac{GMm}{R}\nU = -\\frac{(6.67 \\times 10^{-11})(6 \\times 10^{24})(1000)}{6.4 \\times 10^6}\nU = -\\frac{40.02 \\times 10^{13}}{6.4 \\times 10^6}\nU = -6.253 \\times 10^7 J\n\n(b) Escape Velocity: vₑ = \\sqrt{\\frac{2GM}{R}}\nvₑ = \\sqrt{\\frac{2(6.67 \\times 10^{-11})(6 \\times 10^{24})}{6.4 \\times 10^6}}\nvₑ = \\sqrt{\\frac{80.04 \\times 10^{13}}{6.4 \\times 10^6}}\nvₑ = \\sqrt{12.506 \\times 10^7}\nvₑ = \\sqrt{125.06 \\times 10^6}\nvₑ \\approx 11.18 \\times 10^3 m/s = 11.18 km/s\n\n(c) Total Mechanical Energy: E = K + U\nGiven speed v = \\frac{vₑ}{2} = \\frac{11.18 \\times 10^3}{2} = 5.59 \\times 10^3 m/s\nKinetic Energy, K = \\frac{1}{2}mv^2 = \\frac{1}{2}(1000)(5.59 \\times 10^3)^2\nK = 500(31.25 \\times 10^6) = 1.5625 \\times 10^{10} J\nPotential Energy, U = -6.253 \\times 10^7 J\nTotal Energy, E = 1.5625 \\times 10^{10} - 6.253 \\times 10^7\nE \\approx 1.5562 \\times 10^{10} J",
+    "explanation": "1. **Gravitational Potential Energy:** The formula U = -GMm/R is used to calculate the work done by an external force in bringing a mass 'm' from infinity to a distance 'R' from the center of mass 'M'. The negative sign signifies the bound state.\n2. **Escape Velocity:** This is the minimum velocity required for an object to escape the gravitational field of a planet without further propulsion. It is derived by equating the Kinetic Energy to the magnitude of the Gravitational Potential Energy (½mv² = GMm/R).\n3. **Total Mechanical Energy:** For an object moving with speed less than escape velocity, the total energy is the sum of its kinetic energy (½mv²) and its gravitational potential energy (U). Since the kinetic energy is positive and the potential energy is negative, we sum them to find the net energy.",
+    "kind": "neb",
+    "subject": "physics",
+    "classLevel": "class-11",
+    "provider": "zai",
+    "model": "glm-4.7-flash",
+    "createdAt": "2026-12-26T08:30:07Z"
+  },
+  {
+    "question": "A copper rod of length 1.50 m and cross‑sectional area 4.00 × 10⁻⁴ m² is heated from 25°C to 150°C. The coefficient of linear expansion of copper is α = 15×10⁻⁶ °C⁻¹ and Young’s modulus is Y = 1.2×10¹¹ N m⁻². (a) Determine the increase in length of the rod. (b) Find the final length of the rod. (c) Calculate the thermal stress developed if the rod is prevented from expanding.",
+    "answer": "(a) ΔL = α L₀ ΔT = 15×10⁻⁶ °C⁻¹ × 1.50 m × (150‑25)°C = 2.93×10⁻³ m = 2.93 mm.\n(b) L_f = L₀ + ΔL = 1.50 m + 0.00293 m = 1.50293 m ≈ 1.503 m.\n(c) Thermal stress σ = Y α ΔT = 1.2×10¹¹ N m⁻² × 15×10⁻⁶ °C⁻¹ × 130°C = 2.34×10⁸ Pa.",
+    "explanation": "First, compute the temperature change ΔT = 150‑25 = 130 °C. Then use the linear expansion formula ΔL = α L₀ ΔT to get the increase in length (2.93 mm). Second, add this ΔL to the original length to obtain the final length (≈1.503 m). Third, since the rod cannot expand, the strain is prevented; the stress is σ = Y (ΔL/L₀) = Y α ΔT, giving 2.34×10⁸ Pa.",
+    "kind": "neb",
+    "subject": "physics",
+    "classLevel": "class-11",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T08:32:20Z"
+  },
+  {
+    "question": "A simple pendulum has a length of 1.20 m and makes 30 oscillations in 66 s at a place. (a) Find the acceleration due to gravity at that place. (b) If the pendulum is taken to the surface of the Moon where g is 1/6 of that on the Earth, what will be its new time period? (c) How many oscillations will it make in 66 s on the Moon?",
+    "answer": "(a) Time period T = time/oscillations = 66/30 = 2.2 s. For a simple pendulum, T = 2π√(L/g). Squaring: T² = 4π²L/g, so g = 4π²L/T² = 4 × (3.142)² × 1.20 / (2.2)² = 4 × 9.872 × 1.20 / 4.84 = 47.38/4.84 ≈ 9.79 m/s². (b) On the Moon, g_M = g/6 = 9.79/6 ≈ 1.63 m/s². New period T_M = 2π√(L/g_M) = √6 × T = 2.449 × 2.2 ≈ 5.39 s. (c) Number of oscillations in 66 s = 66/5.39 ≈ 12.2 ≈ 12 oscillations.",
+    "explanation": "First, the period is found from the number of oscillations: T = 66/30 = 2.2 s. Second, using T = 2π√(L/g), rearrange to g = 4π²L/T² and substitute L = 1.20 m and T = 2.2 s to get g ≈ 9.79 m/s². Third, because T ∝ 1/√g, reducing g to one-sixth increases T by √6, giving T_M ≈ 5.39 s; dividing the 66 s interval by this period gives about 12 oscillations on the Moon.",
+    "kind": "neb",
+    "subject": "physics",
+    "classLevel": "class-11",
+    "provider": "sybil",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "createdAt": "2026-12-26T08:34:45Z"
+  },
+  {
+    "question": "a) What is meant by terminal velocity of a body falling through a viscous fluid? [1]\nb) Using Stokes' law, derive an expression for the terminal velocity of a spherical body falling vertically through a viscous liquid. [3]\nc) A steel ball of radius 2.0 mm and density 7800 kg/m³ falls through glycerine of density 1260 kg/m³ and coefficient of viscosity 0.83 Pa·s. Calculate the terminal velocity of the ball. (g = 9.8 m/s²) [2]",
+    "answer": "a) Terminal velocity is the constant maximum velocity attained by a body falling through a viscous fluid when the net force on it becomes zero, i.e., when the upward viscous drag plus the upward buoyant force exactly balances the downward weight of the body.\n\nb) Derivation:\nConsider a spherical body of radius r and density ρ falling through a fluid of density σ and coefficient of viscosity η. When it reaches terminal velocity v_t, the forces on it are:\n• Weight, W = (4/3)πr³ρg (downward)\n• Buoyant force (weight of displaced fluid), B = (4/3)πr³σg (upward)\n• Viscous drag by Stokes' law, F = 6πηrv_t (upward)\n\nAt terminal velocity the net force is zero, so:\n(4/3)πr³ρg = (4/3)πr³σg + 6πηrv_t\n\n6πηrv_t = (4/3)πr³(ρ − σ)g\n\nv_t = [2r²(ρ − σ)g] / (9η)\n\nc) Numerical calculation:\nr = 2.0 mm = 2.0 × 10⁻³ m, so r² = 4.0 × 10⁻⁶ m²\nρ − σ = 7800 − 1260 = 6540 kg/m³\nη = 0.83 Pa·s, g = 9.8 m/s²\n\nv_t = [2 × 4.0 × 10⁻⁶ × 6540 × 9.8] / (9 × 0.83)\nv_t = 0.5127 / 7.47\nv_t = 0.0686 m/s ≈ 6.9 × 10⁻² m/s\n\nThe terminal velocity of the steel ball in glycerine is 0.0686 m/s (about 6.9 cm/s).",
+    "explanation": "This answer is correct for the following reasons:\n\nFirst, the force balance is complete and correct: at terminal velocity the acceleration is zero, so by Newton's first law the net force must vanish. The three relevant forces — weight (4/3)πr³ρg downward, buoyancy (4/3)πr³σg upward (Archimedes' principle), and viscous drag 6πηrv_t upward (Stokes' law) — are the only forces acting, and setting their sum to zero gives the standard result v_t = 2r²(ρ − σ)g / 9η.\n\nSecond, Stokes' law is legitimately applicable here: the ball is a small sphere moving slowly through the fluid, so the flow around it is laminar (low Reynolds number) and the drag is 6πηrv_t, exactly the condition under which the derived formula is valid.\n\nThird, the numerical substitution checks out in every detail: all quantities are converted to SI units (radius 2.0 mm = 2.0 × 10⁻³ m), the density difference (7800 − 1260 = 6540 kg/m³) is used because buoyancy reduces the effective driving force, and the units of v_t reduce correctly to m/s since [m² × kg/m³ × m/s²] ÷ [Pa·s = kg/(m·s)] gives m/s. The result 0.0686 m/s is physically sensible — a few centimetres per second — which is the typical slow, constant fall of a small steel ball in viscous glycerine, confirming the calculation.",
+    "kind": "neb",
+    "subject": "physics",
+    "classLevel": "class-11",
+    "provider": "sybil",
+    "model": "zai-org/GLM-5.3-Flash",
+    "createdAt": "2026-12-26T08:38:15Z"
+  },
+  {
+    "question": "A particle is projected with an initial speed of 12 m/s at an angle of 30° above the horizontal. (i) Derive the expression for the horizontal range R. (ii) Calculate the time of flight. (iii) Determine the maximum height attained. (4 marks each part, total 6 marks)",
+    "answer": "(i) R = (u^2 sin 2θ)/g → R = (12^2 × sin 60°)/9.8 = (144 × 0.8660)/9.8 ≈ 12.7 m.\n(ii) T = 2u sinθ / g → T = 2×12 × sin 30°/9.8 = 12/9.8 ≈ 1.22 s.\n(iii) H = (u^2 sin^2θ)/(2g) → H = (12^2 × (0.5)^2)/(2×9.8) = 36/19.6 ≈ 1.84 m.",
+    "explanation": "First, decompose the initial velocity into horizontal (u cosθ) and vertical (u sinθ) components; the range is the horizontal distance covered during the total time of flight, leading to R = (u^2 sin 2θ)/g. Second, the time of flight equals twice the time taken for the vertical component to rise to its highest point, giving T = 2u sinθ / g. Third, the maximum height is reached when the vertical velocity becomes zero, which yields H = (u^2 sin^2θ)/(2g). Substituting u = 12 m/s, θ = 30°, and g = 9.8 m/s^2 provides the numerical results shown.",
+    "kind": "neb",
+    "subject": "physics",
+    "classLevel": "class-11",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T08:40:21Z"
   }
 ]

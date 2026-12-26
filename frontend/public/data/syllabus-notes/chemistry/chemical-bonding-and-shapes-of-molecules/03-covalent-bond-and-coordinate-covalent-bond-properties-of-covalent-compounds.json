@@ -311,53 +311,59 @@
     }
   ],
   "mindmap": {
-    "centralConcept": "Covalent and coordinate bonds and the properties they produce",
+    "centralConcept": "Covalent bond and coordinate covalent bond; properties of covalent compounds",
+    "classification": "NEB medium priority",
     "branches": [
       {
-        "topic": "Level 1 — Foundation",
-        "subtopics": [
-          {
-            "name": "Sharing versus donation",
-            "points": [
-              "Ordinary covalent: each atom contributes one electron",
-              "Coordinate covalent: one atom contributes both",
-              "Once formed, a coordinate bond is indistinguishable from an ordinary covalent bond"
-            ]
-          }
+        "topic": "Core definition",
+        "details": [
+          "Where transfer is impossible, sharing takes over. Two chlorine atoms each contribute one electron to a pair both nuclei pull on — the **covalent bond**, with its single (H₂), double (CO₂) and triple (N₂) grades trading length for strength. A variant where one atom donates the whole pair — the **coordinate bond** — builds NH₄⁺ from NH₃ + H⁺ and H₃O⁺ from H₂O + H⁺, yet becomes electronically identical to any covalent bond once formed. Covalent compounds are molecular: low melting points (weak intermolecular forces, not weak bonds — diamond proves the point at 3500 °C), non-conducting (no free carriers), organic-soluble (\"like dissolves like\"), capable of isomerism (directional bonds), and slow to react (bonds must be broken, not just recombined). Ionic vs covalent is the NEB 2024 distinction question; the coordinate-bond trio NH₄⁺/H₃O⁺/NH₃·BF₃ is the stock 3m answer.",
+          "Distinguish intramolecular (covalent, strong) from intermolecular (van der Waals, weak) forces — boiling breaks the latter, never the former. This single distinction answers most \"why low mp\" questions correctly.",
+          "Covalent bond = mutual sharing of electron pairs (single/double/triple; energy rises, length falls with multiplicity). Coordinate bond = shared pair from one atom (donor→acceptor): NH₄⁺, H₃O⁺, NH₃·BF₃; identical to covalent once formed. Properties of covalent compounds: low mp/bp (weak intermolecular forces), non-conducting, organic-solvent soluble, molecular, isomerism shown, slow reactions."
         ]
       },
       {
-        "topic": "Level 2 — Core",
-        "subtopics": [
-          {
-            "name": "Properties",
-            "points": [
-              "Simple molecular compounds: low melting point, soft, volatile",
-              "Non-conducting in all states unless they ionise in water",
-              "Intermolecular forces, not covalent bonds, are broken on melting"
-            ]
-          },
-          {
-            "name": "Coordinate bond examples",
-            "points": [
-              "NH3 + H+ gives NH4+ — nitrogen donates its lone pair",
-              "H2O + H+ gives H3O+",
-              "Carbon monoxide has a coordinate bond from oxygen to carbon"
-            ]
-          }
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — The Bond of Shared Ownership",
+          "2. Fundamental Concepts",
+          "3. Scientific Definitions",
+          "4. Detailed Explanation",
+          "\"A coordinate bond is a covalent bond in which the shared pair of electrons is contributed by only one of the two bonded atoms.\""
         ]
       },
       {
-        "topic": "Level 3 — Upgraded",
-        "subtopics": [
-          {
-            "name": "Consequences",
-            "points": [
-              "Coordinate bonding explains why NH4+ salts behave like ionic compounds despite a covalent cation",
-              "Ligand bonding in complexes is coordinate bonding",
-              "Giant covalent solids break the low-melting-point generalisation"
-            ]
-          }
+        "topic": "Formulas & rules",
+        "details": [
+          "- Bond order = shared pairs per link (1, 2, 3)\n- Bond energy: single < double < triple\n- Bond length: single > double > triple"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***NH₄⁺: all four N–H bonds are equivalent*** — the donated pair becomes indistinguishable from the three original pairs; bond-length measurements confirm no special \"dative\" bond remains."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**Origin vs identity:** a coordinate bond looks identical to a covalent bond after formation — the arrow is history, not a property.",
+          "**Diamond vs iodine:** both covalent, yet diamond melts above 3500 °C and iodine at 184 °C — network vs molecular solid; intermolecular forces set the difference."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Coordinate examples: \"NH₄⁺, H₃O⁺, NH₃·BF₃, O₃\" — quote four. Bond energy ladder: triple > double > single. Covalent property set: \"low mp, no conduct, organic-soluble, isomers, slow.\"",
+          "When asked for properties, attach the cause: \"low mp — weak intermolecular forces\", \"non-conducting — no free ions/electrons\". Causeless lists score half."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**NEB 2024 (2m): Distinguish between ionic and covalent bonds with one example of each.** — **Ionic bond:** complete electron transfer from metal to non-metal; oppositely charged ions attract electrostatically in a lattice — **NaCl**. **Covalent bond:** mutual sharing of electron pairs between non-metal atoms — **H₂O**. Consequences: ionic compounds are high-melting, molten/aqueous conductors, water-soluble; covalent compounds are low-melting, non-conducting molecular species, generally organic-soluble.",
+          "**NEB-style (3m): Define coordinate covalent bond. Describe the formation of the ammonium ion and the hydronium ion.** — A coordinate (dative) bond forms when **one atom supplies both electrons** of the shared pair: the donor must own a lone pair, the acceptor an empty orbital. **NH₄⁺:** ammonia's nitrogen has a lone pair; it donates it to H⁺ (bare proton, empty 1s orbital) → N→H⁺; the ion carries four equivalent N–H bonds and one positive charge. **H₃O⁺:** water's oxygen donates a lone pair to H⁺ → O→H⁺; the hydronium ion carries two ordinary O–H bonds, one dative O→H bond, and one positive charge — it is the actual form of \"H⁺\" in aqueous acid."
         ]
       }
     ]
@@ -458,6 +464,336 @@
       "caption": "Resonance structures (benzene)",
       "imageUrl": null,
       "searchQuery": "benzene resonance structures delocalized electrons diagram"
+    },
+    {
+      "title": "Covalent bond and coordinate covalent bond; properties of covalent compounds — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Covalent bond and coordinate covalent bond; properties of covalent compounds Chemical Bonding and Shapes of Molecules diagram",
+      "schematic": true,
+      "nodes": [
+        "Ionic bond and its properties",
+        "Covalent bond and coordinate covalent bond; properties of covalent compounds",
+        "1. Topic Introduction — The Bond of Shared Ownership",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Covalent bond and coordinate covalent bond; properties of covalent compounds — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Covalent bond and coordinate covalent bond; properties of covalent compounds labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Covalent bond = mutual sharing of electron pairs (single/double/triple; energy rises, length falls with multiplicity). Coordinate bond = shared pair from one atom (donor→acceptor): NH₄⁺, H₃O⁺, NH₃·BF₃; identical to covalent once formed. Properties of covalent compounds: low mp/bp (weak intermolecular forces), non-conducting, organic-solvent soluble, molecular, isomerism shown, slow reactions.",
+        "- Bond order = shared pairs per link (1, 2, 3)\n- Bond energy: single < double < triple\n- Bond length: single > double > triple"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "chemical-bonding-and-shapes-of-molecules",
+    "syllabusIndex": 42,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Valence shell, valence electron and octet theory",
+      "Ionic bond and its properties"
+    ],
+    "leadsTo": [
+      "Lewis dot structure of some common compounds of s and p block elements",
+      "Resonance",
+      "VSEPR theory and shapes of simple molecules (BeF2, BF3, CH4, CH3Cl, PCl5, SF6, H2O, NH3, CO2, H2S, PH3)"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Chemical Bonding and Shapes of Molecules",
+    "nebPriorityScore": 67,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 42,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (Chemical Bonding and Shapes of Molecules), \"Covalent bond and coordinate covalent bond; properties of covalent compounds\" is a quantitative concept topic. It builds on: Valence shell, valence electron and octet theory; Ionic bond and its properties. It prepares the learner for: Lewis dot structure of some common compounds of s and p block elements; Resonance. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Distinguish intramolecular (covalent, strong) from intermolecular (van der Waals, weak) forces — boiling breaks the latter, never the former. This single distinction answers most \"why low mp\" questions correctly.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Valence shell, valence electron and octet theory and Ionic bond and its properties before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Distinguish intramolecular (covalent, strong) from intermolecular (van der Waals, weak) forces — boiling breaks the latter, never the former. This single distinction answers most \"why low mp\" questions correctly."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Covalent bond = mutual sharing of electron pairs (single/double/triple; energy rises, length falls with multiplicity). Coordinate bond = shared pair from one atom (donor→acceptor): NH₄⁺, H₃O⁺, NH₃·BF₃; identical to covalent once formed. Properties of covalent compounds: low mp/bp (weak intermolecular forces), non-conducting, organic-solvent soluble, molecular, isomerism shown, slow reactions. · Distinguish intramolecular (covalent, strong) from intermolecular (van der Waals, weak) forces — boiling breaks the latter, never the former. This single distinction answers most \"why low mp\" questions correctly."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- Bond order = shared pairs per link (1, 2, 3)\n- Bond energy: single < double < triple\n- Bond length: single > double > triple"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — The Bond of Shared Ownership → 2. Fundamental Concepts → 3. Scientific Definitions → 4. Detailed Explanation"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Covers only: covalent bond, coordinate covalent bond, properties of covalent compounds (within Chemical Bonding and Shapes of Molecules). · Out of scope here: topics of neighbouring units in Chemistry — don't mix them. · State the limit / condition where a formula or rule stops being valid before applying it."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "NH₄⁺: all four N–H bonds are equivalent — the donated pair becomes indistinguishable from the three original pairs; bond-length measurements confirm no special \"dative\" bond remains. · Why does the coordinate bond become indistinguishable from ordinary covalent bonds after formation? · Explain why C₂H₆O has two isomers but NaCl has none."
+      },
+      {
+        "stage": "Exam link",
+        "content": "When asked for properties, attach the cause: \"low mp — weak intermolecular forces\", \"non-conducting — no free ions/electrons\". Causeless lists score half. · Coordinate examples: \"NH₄⁺, H₃O⁺, NH₃·BF₃, O₃\" — quote four. Bond energy ladder: triple > double > single. Covalent property set: \"low mp, no conduct, organic-soluble, isomers, slow.\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Ionic bond and its properties",
+      "Read the core definition: Distinguish intramolecular (covalent, strong) from intermolecular (van der Waals, weak) forces — boiling breaks the latter, never the former…",
+      "Study 1. Topic Introduction — The Bond of Shared Ownership",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Scientific Definitions",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "D…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — The Bond of Shared Ownership",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "4. Detailed Explanation"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "O…",
+        "St…"
+      ],
+      "applications": [
+        "…",
+        "W…",
+        "Ex…",
+        "Com…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "Con…"
+      ],
+      "examFocus": [
+        "…",
+        "C…"
+      ]
+    },
+    "summary": "Where transfer is impossible, sharing takes over. Two chlorine atoms each contribute one electron to a pair both nuclei pull on — the **covalent bond**, with its single (H₂), double (CO₂) and triple (N₂) grades trading length for strength. A variant where one atom donates the whole pair — the **coordinate bond** — builds NH₄⁺ from NH₃ + H⁺ and H₃O⁺ from H₂O + H⁺, yet becomes electronically identical to any covalent bond once formed. Covalent compounds are molecular: low melting points (weak intermolecular forces, not weak bonds — diamond proves the point at 3500 °C), non-conducting (no free carriers), organic-soluble (\"like dissolves like\"), capable of isomerism (directional bonds), and slow to react (bonds must be broken, not just recombined). Ionic vs covalent is the NEB 2024 distinction question; the coordinate-bond trio NH₄⁺/H₃O⁺/NH₃·BF₃ is the stock 3m answer."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB 2024 (2m): Distinguish between ionic and covalent bonds with one example of each.** — **Ionic bond:** complete electron transfer from metal to non-metal; oppositely charged ions attract electrostatically in a lattice — **NaCl**. **Covalent bond:** mutual sharing of electron pairs between non-metal atoms — **H₂O**. Consequences: ionic compounds are high-melting, molten/aqueous conductors, water-soluble; covalent compounds are low-melting, non-conducting molecular species, generally organic-soluble.",
+      "**NEB-style (3m): Define coordinate covalent bond. Describe the formation of the ammonium ion and the hydronium ion.** — A coordinate (dative) bond forms when **one atom supplies both electrons** of the shared pair: the donor must own a lone pair, the acceptor an empty orbital. **NH₄⁺:** ammonia's nitrogen has a lone pair; it donates it to H⁺ (bare proton, empty 1s orbital) → N→H⁺; the ion carries four equivalent N–H bonds and one positive charge. **H₃O⁺:** water's oxygen donates a lone pair to H⁺ → O→H⁺; the hydronium ion carries two ordinary O–H bonds, one dative O→H bond, and one positive charge — it is the actual form of \"H⁺\" in aqueous acid.",
+      "**NEB-style (3m): Explain three properties of covalent compounds, each with its cause.** — **(a) Low melting and boiling points:** the forces between molecules are weak van der Waals/dipole attractions; melting separates molecules without touching the strong C–H or O–H bonds inside them. **(b) Non-conduction:** no free ions and no delocalised electrons — shared pairs are fixed between particular nuclei (graphite and ionising acids like HCl are the standard exceptions). **(c) Solubility in organic, not aqueous, solvents:** \"like dissolves like\" — non-polar molecular solutes interact well with non-polar solvents; water's hydrogen-bond network does not accommodate them (sugar and ethanol are the polar-covalent exceptions that do dissolve).",
+      "***NH₄⁺: all four N–H bonds are equivalent*** — the donated pair becomes indistinguishable from the three original pairs; bond-length measurements confirm no special \"dative\" bond remains.",
+      "Explain: Covalent bond = mutual sharing of electron pairs (single/double/triple; energy rises, length falls with multiplicity). Coordinate bond = shared pair from one atom (donor→acceptor): NH₄⁺, H₃O⁺, NH₃·BF₃; identical to covalent once formed. Properties of covalent compounds: low mp/bp (weak intermolecular forces), non-conducting, organic-solvent soluble, molecular, isomerism shown, slow reactions."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Covalent bond and coordinate covalent bond; properties of covalent compounds\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Covalent bond and coordinate covalent bond; properties of covalent compounds — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Covalent bond = mutual sharing of electron pairs (single/double/triple; energy rises, length falls with multiplicity). Coordinate bond = shared pair from one atom (donor→acceptor): NH₄⁺, H₃O⁺, NH₃·BF₃; identical to coval…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- Bond order = shared pairs per link (1, 2, 3)\n- Bond energy: single < double < triple\n- Bond length: single > double > triple",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Distinguish intramolecular (covalent, strong) from intermolecular (van der Waals, weak) forces — boiling breaks the latter, never the former. This single distinction answers most \"why low mp\" questions correctly.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Origin vs identity",
+          "a coordinate bond looks identical to a covalent bond after formation — the arrow is history, not a property."
+        ],
+        [
+          "Diamond vs iodine",
+          "both covalent, yet diamond melts above 3500 °C and iodine at 184 °C — network vs molecular solid; intermolecular forces set the difference."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- Bond order = shared pairs per link (1, 2, 3)\n- Bond energy: single < double < triple\n- Bond length: single > double > triple",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Coordinate examples: \"NH₄⁺, H₃O⁺, NH₃·BF₃, O₃\" — quote four. Bond energy ladder: triple > double > single. Covalent property set: \"low mp, no conduct, organic-soluble, isomers, slow.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "A coordinate bond is formed when:",
+          "B",
+          "Donor has a lone pair; acceptor an empty orbital."
+        ],
+        [
+          "Q2",
+          "In NH4+, the number of N-H bonds is:",
+          "C",
+          "Three covalent + one coordinate, all equivalent."
+        ],
+        [
+          "Q3",
+          "Which contains a coordinate bond?",
+          "A",
+          "Water donates a lone pair to H+."
+        ],
+        [
+          "Q4",
+          "Covalent compounds generally have low melting points because:",
+          "B",
+          "Melting separates molecules, not bonds."
+        ],
+        [
+          "Q5",
+          "Bond energy order for C-C, C=C, C=C(triple):",
+          "B",
+          "More shared pairs, stronger bond."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Covalent bond and coordinate covalent bond; properties of covalent compounds — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Covalent bond and coordinate covalent bond; properties of covalent compounds Chemical Bonding and Shapes of Molecules diagram",
+      "schematic": true,
+      "nodes": [
+        "Ionic bond and its properties",
+        "Covalent bond and coordinate covalent bond; properties of covalent compounds",
+        "1. Topic Introduction — The Bond of Shared Ownership",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Covalent bond and coordinate covalent bond; properties of covalent compounds — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Covalent bond and coordinate covalent bond; properties of covalent compounds labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Covalent bond = mutual sharing of electron pairs (single/double/triple; energy rises, length falls with multiplicity). Coordinate bond = shared pair from one atom (donor→acceptor): NH₄⁺, H₃O⁺, NH₃·BF₃; identical to covalent once formed. Properties of covalent compounds: low mp/bp (weak intermolecular forces), non-conducting, organic-solvent soluble, molecular, isomerism shown, slow reactions.",
+        "- Bond order = shared pairs per link (1, 2, 3)\n- Bond energy: single < double < triple\n- Bond length: single > double > triple"
+      ],
+      "source": "hd-enrichment"
     }
   ]
 }

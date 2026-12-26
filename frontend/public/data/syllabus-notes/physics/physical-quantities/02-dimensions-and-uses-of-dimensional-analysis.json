@@ -211,41 +211,62 @@
     "Spring constant [k] = [MT⁻²] — same as surface tension (the clash)."
   ],
   "mindmap": {
-    "centralConcept": "Dimensions & Dimensional Analysis",
+    "centralConcept": "Dimensions and uses of dimensional analysis",
+    "classification": "NEB medium priority",
     "branches": [
       {
-        "topic": "Base dimensions",
+        "topic": "Core definition",
         "details": [
-          "Seven bases: M, L, T, A (current), K (temperature), mol, cd",
-          "Derived quantities are products of powers of the bases",
-          "Force: [M L T⁻²]; Energy/Work: [M L² T⁻²]",
-          "Pressure: [M L⁻¹ T⁻²]; Power: [M L² T⁻³]"
+          "Dimensions are the grammar of physics: every quantity reduces to powers of M, L, T — force $MLT^{-2}$, work $ML^2T^{-2}$, power $ML^2T^{-3}$, pressure $ML^{-1}T^{-2}$. The **principle of homogeneity** demands the same dimensions in every term of a correct equation, which powers the four uses of dimensional analysis: verifying equations ($s = ut + \\frac{1}{2}at^2$ and $v^2 = u^2 + 2as$ both check out), deriving relations ($T = k\\sqrt{l/g}$ for the pendulum), converting units ($n_2 = n_1(M_1/M_2)^a(L_1/L_2)^b(T_1/T_2)^c$, e.g. 5 kg = 5000 g), and finding the units of constants. Its limits: dimensionless constants stay hidden, added terms of different dimensions and transcendental functions cannot be handled, and identical dimensions (work vs torque) are indistinguishable.",
+          "**Homogeneity is a necessary, not sufficient, condition:** it can reject wrong equations but cannot prove right ones.",
+          "Principle of homogeneity: every term of a correct equation has the same dimensions.",
+          "Uses: check equations, derive relations, convert units ($n_2 = n_1(M_1/M_2)^a(L_1/L_2)^b(T_1/T_2)^c$), find units of constants."
         ]
       },
       {
-        "topic": "Principle of homogeneity",
+        "topic": "Principles & structure",
         "details": [
-          "Every term in a physical equation must carry the same dimensions",
-          "Only quantities with identical dimensions can be added or equated",
-          "Dimensionless groups include angle, strain and refractive index"
+          "1. Topic Introduction — The Grammar of Physical Equations",
+          "2. Fundamental Concepts",
+          "3. Uses of Dimensional Analysis",
+          "4. Conceptual Relationships",
+          "\"Nature's equations are dimensionally literate — a wrong equation cannot spell its own units.\""
         ]
       },
       {
-        "topic": "Uses",
+        "topic": "Formulas & rules",
         "details": [
-          "Check whether an equation is dimensionally consistent",
-          "Convert units between systems",
-          "Derive the form of a relation up to a dimensionless constant",
-          "Predict how a quantity depends on the variables involved"
+          "- Unit conversion: n₂ = n₁ (M₁/M₂)ᵃ (L₁/L₂)ᵇ (T₁/T₂)ᶜ for quantity MᵃLᵇTᶜ\n- Force = MLT⁻²; Work = ML²T⁻²; Power = ML²T⁻³; Pressure = ML⁻¹T⁻²\n- G = M⁻¹L³T⁻²; h = ML²T⁻¹; Surface tension = MT⁻²",
+          "**Homogeneity Constraint:** Only quantities with the same dimensional formula can be added, subtracted, or equated in an equation. Term-by-term analysis is mandatory.",
+          "**Function Argument Constraint:** The arguments of trigonometric (e.g., sin θ, cos θ), exponential (e.g., $e^x$), and logarithmic functions must be dimensionless. This is a critical check for determining the dimensions of unknown constants in an equation.",
+          "**Dimensionless Constant Constraint:** Dimensional analysis inherently cannot identify or verify dimensionless constants (e.g., $2\\pi$, 0.5). These factors must be determined via independent theoretical derivation or experimental calibration."
         ]
       },
       {
-        "topic": "Limitations",
+        "topic": "Worked examples",
         "details": [
-          "Cannot determine dimensionless numerical constants",
-          "Cannot distinguish quantities with the same dimensions (work vs torque)",
-          "Fails for equations involving trigonometric, exponential or logarithmic functions",
-          "Cannot verify an equation that is already dimensionally consistent but physically wrong"
+          "***Pendulum derivation*** — $T \\propto l^a g^c$ forces $a = 1/2$, $c = -1/2$: $T = k\\sqrt{l/g}$."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**Dimensionally correct vs physically correct:** homogeneity is necessary but not sufficient — $s = ut + \\frac{1}{3}at^2$ is dimensionally correct yet physically wrong (the ⅓ should be ½).",
+          "**Work vs torque:** both have dimensions $ML^2T^{-2}$; dimensional analysis cannot tell them apart."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"Same dimensions in every term — that's the whole principle.\"",
+          "Most-tested: homogeneity checks of the kinematic equations (2017, 2023) and unit conversion (2015). Memorise the dimensional-formula table — it powers every check."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**Short answer (3m): Derive by dimensional analysis the period of a simple pendulum as T = k√(l/g).** — Assume T ∝ lᵃ gᵇ: dimensions give $[T] = L^a (LT^{-2})^b = L^{a+b}T^{-2b}$. Equating with T: $-2b = 1 → b = -1/2$; $a + b = 0 → a = 1/2$. So $T = k\\sqrt{l/g}$, where k is a dimensionless constant dimensional analysis cannot determine (in fact $2\\pi$)."
         ]
       }
     ]
@@ -410,6 +431,357 @@
         "T = k √(l/g); k = 2π from experiment"
       ],
       "answer": "T = 2π√(l/g) — dimensions fix the powers, experiment fixes the constant."
+    }
+  ],
+  "diagrams": [
+    {
+      "title": "Dimensions and uses of dimensional analysis — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Dimensions and uses of dimensional analysis Physical Quantities diagram",
+      "schematic": true,
+      "nodes": [
+        "Precision and significant figures",
+        "Dimensions and uses of dimensional analysis",
+        "1. Topic Introduction — The Grammar of Physical Equations",
+        "2. Fundamental Concepts",
+        "3. Uses of Dimensional Analysis",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Dimensions and uses of dimensional analysis — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Dimensions and uses of dimensional analysis labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Principle of homogeneity: every term of a correct equation has the same dimensions.",
+        "Uses: check equations, derive relations, convert units ($n_2 = n_1(M_1/M_2)^a(L_1/L_2)^b(T_1/T_2)^c$), find units of constants.",
+        "Limitations: no dimensionless constants; no added different-dimension terms; no trig/exp/log arguments; identical dimensions not distinguished.",
+        "- Unit conversion: n₂ = n₁ (M₁/M₂)ᵃ (L₁/L₂)ᵇ (T₁/T₂)ᶜ for quantity MᵃLᵇTᶜ\n- Force = MLT⁻²; Work = ML²T⁻²; Power = ML²T⁻³; Pressure = ML⁻¹T⁻²\n- G = M⁻¹L³T⁻²; h = ML²T⁻¹; Surface tension = MT⁻²"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "physical-quantities",
+    "syllabusIndex": 77,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Precision and significant figures"
+    ],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Application & impact",
+    "bloomLevel": "Evaluate",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Physical Quantities",
+    "nebPriorityScore": 54,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 77,
+    "nebQuestionNumbers": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group A MCQ (1 mark) / Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Physical Quantities), \"Dimensions and uses of dimensional analysis\" is a application & impact topic. It builds on: Precision and significant figures. It completes the unit's conceptual chain. NEB asks it through Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Homogeneity is a necessary, not sufficient, condition: it can reject wrong equations but cannot prove right ones.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Precision and significant figures before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Homogeneity is a necessary, not sufficient, condition: it can reject wrong equations but cannot prove right ones."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Principle of homogeneity: every term of a correct equation has the same dimensions. · Uses: check equations, derive relations, convert units ($n_2 = n_1(M_1/M_2)^a(L_1/L_2)^b(T_1/T_2)^c$), find units of constants. · Limitations: no dimensionless constants; no added different-dimension terms; no trig/exp/log arguments; identical dimensions not distinguished. · Homogeneity is a necessary, not sufficient, condition: it can reject wrong equations but cannot prove right ones."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- Unit conversion: n₂ = n₁ (M₁/M₂)ᵃ (L₁/L₂)ᵇ (T₁/T₂)ᶜ for quantity MᵃLᵇTᶜ\n- Force = MLT⁻²; Work = ML²T⁻²; Power = ML²T⁻³; Pressure = ML⁻¹T⁻²\n- G = M⁻¹L³T⁻²; h = ML²T⁻¹; Surface tension = MT⁻² · Homogeneity Constraint: Only quantities with the same dimensional formula can be added, subtracted, or equated in an equation. Term-by-term analysis is mandatory. · Function Argument Constraint: The arguments of trigonometric (e.g., sin θ, cos θ), exponential (e.g., $e^x$), and logarithmic functions must be dimensionless. This is a critical check for determining the dimensions of unknown constants in an equation. · Dimensionless Constant Constraint: Dimensional analysis inherently cannot identify or verify dimensionless constants (e.g., $2\\pi$, 0.5). These factors must be determined via independent theoretical derivation or experimental calibration."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — The Grammar of Physical Equations → 2. Fundamental Concepts → 3. Uses of Dimensional Analysis → 4. Conceptual Relationships"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Homogeneity Constraint: Only quantities with the same dimensional formula can be added, subtracted, or equated in an equation. Term-by-term analysis is mandatory. · Function Argument Constraint: The arguments of trigonometric (e.g., sin θ, cos θ), exponential (e.g., $e^x$), and logarithmic functions must be dimensionless. This is a critical check for determining the dimensions of unknown constants in an equation. · Dimensionless Constant Constraint: Dimensional analysis inherently cannot identify or verify dimensionless constants (e.g., $2\\pi$, 0.5). These factors must be determined via independent theoretical derivation or experimental calibration."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Pendulum derivation — $T \\propto l^a g^c$ forces $a = 1/2$, $c = -1/2$: $T = k\\sqrt{l/g}$. · Why can dimensional analysis never fix the numerical constant in a derived formula?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "Most-tested: homogeneity checks of the kinematic equations (2017, 2023) and unit conversion (2015). Memorise the dimensional-formula table — it powers every check. · \"Same dimensions in every term — that's the whole principle.\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Precision and significant figures",
+      "Read the core definition: Homogeneity is a necessary, not sufficient, condition: it can reject wrong equations but cannot prove right ones.",
+      "Study 1. Topic Introduction — The Grammar of Physical Equations",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Uses of Dimensional Analysis",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — The Grammar of Physical Equations",
+        "2. Fundamental Concepts",
+        "3. Uses of Dimensional Analysis",
+        "4. Conceptual Relationships"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "*…",
+        "**…",
+        "**D…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "*…",
+        "**…"
+      ],
+      "applications": [
+        "…",
+        "W…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "E…",
+        "De…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "Dimensions are the grammar of physics: every quantity reduces to powers of M, L, T — force $MLT^{-2}$, work $ML^2T^{-2}$, power $ML^2T^{-3}$, pressure $ML^{-1}T^{-2}$. The **principle of homogeneity** demands the same dimensions in every term of a correct equation, which powers the four uses of dimensional analysis: verifying equations ($s = ut + \\frac{1}{2}at^2$ and $v^2 = u^2 + 2as$ both check out), deriving relations ($T = k\\sqrt{l/g}$ for the pendulum), converting units ($n_2 = n_1(M_1/M_2)^a(L_1/L_2)^b(T_1/T_2)^c$, e.g. 5 kg = 5000 g), and finding the units of constants. Its limits: dimensionless constants stay hidden, added terms of different dimensions and transcendental functions cannot be handled, and identical dimensions (work vs torque) are indistinguishable."
+  },
+  "comprehension": {
+    "bloomLevel": "Evaluate",
+    "conceptualQuestions": [
+      "**Short answer (3m): Derive by dimensional analysis the period of a simple pendulum as T = k√(l/g).** — Assume T ∝ lᵃ gᵇ: dimensions give $[T] = L^a (LT^{-2})^b = L^{a+b}T^{-2b}$. Equating with T: $-2b = 1 → b = -1/2$; $a + b = 0 → a = 1/2$. So $T = k\\sqrt{l/g}$, where k is a dimensionless constant dimensional analysis cannot determine (in fact $2\\pi$).",
+      "***Pendulum derivation*** — $T \\propto l^a g^c$ forces $a = 1/2$, $c = -1/2$: $T = k\\sqrt{l/g}$.",
+      "Explain: Principle of homogeneity: every term of a correct equation has the same dimensions.",
+      "Explain: Uses: check equations, derive relations, convert units ($n_2 = n_1(M_1/M_2)^a(L_1/L_2)^b(T_1/T_2)^c$), find units of constants.",
+      "Explain: Limitations: no dimensionless constants; no added different-dimension terms; no trig/exp/log arguments; identical dimensions not distinguished."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Dimensions and uses of dimensional analysis\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Dimensions and uses of dimensional analysis — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Principle of homogeneity: every term of a correct equation has the same dimensions.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Uses: check equations, derive relations, convert units ($n_2 = n_1(M_1/M_2)^a(L_1/L_2)^b(T_1/T_2)^c$), find units of constants.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "Limitations: no dimensionless constants; no added different-dimension terms; no trig/exp/log arguments; identical dimensions not distinguished.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- Unit conversion: n₂ = n₁ (M₁/M₂)ᵃ (L₁/L₂)ᵇ (T₁/T₂)ᶜ for quantity MᵃLᵇTᶜ\n- Force = MLT⁻²; Work = ML²T⁻²; Power = ML²T⁻³; Pressure = ML⁻¹T⁻²\n- G = M⁻¹L³T⁻²; h = ML²T⁻¹; Surface tension = MT⁻²",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Homogeneity is a necessary, not sufficient, condition: it can reject wrong equations but cannot prove right ones.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Dimensionally correct vs physically correct",
+          "homogeneity is necessary but not sufficient — $s = ut + \\frac{1}{3}at^2$ is dimensionally correct yet physically wrong (the ⅓ should be ½)."
+        ],
+        [
+          "Work vs torque",
+          "both have dimensions $ML^2T^{-2}$; dimensional analysis cannot tell them apart."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- Unit conversion: n₂ = n₁ (M₁/M₂)ᵃ (L₁/L₂)ᵇ (T₁/T₂)ᶜ for quantity MᵃLᵇTᶜ\n- Force = MLT⁻²; Work = ML²T⁻²; Power = ML²T⁻³; Pressure = ML⁻¹T⁻²\n- G = M⁻¹L³T⁻²; h = ML²T⁻¹; Surface tension = MT⁻²",
+          "State symbols and conditions"
+        ],
+        [
+          "Condition / bound",
+          "Homogeneity Constraint: Only quantities with the same dimensional formula can be added, subtracted, or equated in an equation. Term-by-term analysis is mandatory.",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Function Argument Constraint: The arguments of trigonometric (e.g., sin θ, cos θ), exponential (e.g., $e^x$), and logarithmic functions must be dimensionless. This is a critical check for determining the dimensions of un…",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Dimensionless Constant Constraint: Dimensional analysis inherently cannot identify or verify dimensionless constants (e.g., $2\\pi$, 0.5). These factors must be determined via independent theoretical derivation or experim…",
+          "Check before applying"
+        ],
+        [
+          "Exam shortcut",
+          "\"Same dimensions in every term — that's the whole principle.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The dimensional formula of coefficient of viscosity is:",
+          "A"
+        ],
+        [
+          "Q2",
+          "Which pair has the SAME dimensions?",
+          "B"
+        ],
+        [
+          "Q3",
+          "The dimensions of Planck's constant are the same as those of:",
+          "C"
+        ],
+        [
+          "Q4",
+          "1 joule equals:",
+          "B"
+        ],
+        [
+          "Q5",
+          "Dimensional analysis CANNOT be used to:",
+          "C"
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Force–acceleration relation",
+      "type": "line-graph",
+      "xAxis": "Net force (N)",
+      "yAxis": "Acceleration (m/s²)",
+      "relation": "F = ma (linear through origin, slope = 1/m)",
+      "shapeDescription": "Straight line through origin; steeper for smaller mass",
+      "examUse": "Interpret slope and predict change when mass doubles",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Dimensions and uses of dimensional analysis — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Dimensions and uses of dimensional analysis Physical Quantities diagram",
+      "schematic": true,
+      "nodes": [
+        "Precision and significant figures",
+        "Dimensions and uses of dimensional analysis",
+        "1. Topic Introduction — The Grammar of Physical Equations",
+        "2. Fundamental Concepts",
+        "3. Uses of Dimensional Analysis",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Dimensions and uses of dimensional analysis — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Dimensions and uses of dimensional analysis labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Principle of homogeneity: every term of a correct equation has the same dimensions.",
+        "Uses: check equations, derive relations, convert units ($n_2 = n_1(M_1/M_2)^a(L_1/L_2)^b(T_1/T_2)^c$), find units of constants.",
+        "Limitations: no dimensionless constants; no added different-dimension terms; no trig/exp/log arguments; identical dimensions not distinguished.",
+        "- Unit conversion: n₂ = n₁ (M₁/M₂)ᵃ (L₁/L₂)ᵇ (T₁/T₂)ᶜ for quantity MᵃLᵇTᶜ\n- Force = MLT⁻²; Work = ML²T⁻²; Power = ML²T⁻³; Pressure = ML⁻¹T⁻²\n- G = M⁻¹L³T⁻²; h = ML²T⁻¹; Surface tension = MT⁻²"
+      ],
+      "source": "hd-enrichment"
     }
   ]
 }

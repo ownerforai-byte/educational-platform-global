@@ -384,6 +384,384 @@
       "caption": "Ionic crystal lattice structure (NaCl)",
       "imageUrl": null,
       "searchQuery": "sodium chloride ionic crystal lattice structure diagram"
+    },
+    {
+      "title": "Ideal gas and ideal gas equation; universal gas constant and its significance — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Ideal gas and ideal gas equation; universal gas constant and its significance States of Matter diagram",
+      "schematic": true,
+      "nodes": [
+        "Gas laws: Boyle's law, Charles' law, Avogadro's law, combined gas equation, Dalton's law of partial pressure, Graham's law of diffusion",
+        "Ideal gas and ideal gas equation; universal gas constant and its significance",
+        "1. Topic Introduction — One Equation to Rule the Gas Laws",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Ideal gas and ideal gas equation; universal gas constant and its significance — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Ideal gas and ideal gas equation; universal gas constant and its significance labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Derivation: Boyle (V ∝ 1/P) + Charles (V ∝ T) + Avogadro (V ∝ n) → V ∝ nT/P → PV = nRT. R = 0.0821 L·atm/mol·K = 8.314 J/mol·K = 1.987 cal/mol·K; universal for all ideal gases. Check: 1 atm × 22.4 L / (1 mol × 273 K) = 0.0821. Boltzmann k = R/N_A = 1.38 × 10⁻²³ J/K. Forms: n = PV/RT; d = PM/RT; M = dRT/P. Worked: 0.5 mol, 5 L, 300 K → 2.46 atm; d = 1.96 g/L at STP → M = 44.",
+        "- PV = nRT\n- R = 0.0821 L·atm/mol·K = 8.314 J/mol·K = 1.987 cal/mol·K\n- n = PV/RT; m = nM\n- d = PM/RT; M = dRT/P\n- k = R/N_A = 1.38 × 10⁻²³ J/K"
+      ],
+      "source": "hd-enrichment"
     }
-  ]
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "states-of-matter",
+    "syllabusIndex": 57,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Gaseous state: Kinetic theory of gas and its postulates",
+      "Gas laws: Boyle's law, Charles' law, Avogadro's law, combined gas equation, Dalton's law of partial pressure, Graham's law of diffusion"
+    ],
+    "leadsTo": [
+      "Deviation of real gas from ideality (solving related numerical problems based on gas laws)",
+      "Liquid state: physical properties of liquids — evaporation and condensation, vapour pressure and boiling point, surface tension and viscosity (qualitative idea only)",
+      "Liquid crystals and their applications"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "States of Matter",
+    "nebPriorityScore": 66,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 57,
+    "nebQuestionNumbers": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group A MCQ (1 mark) / Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (States of Matter), \"Ideal gas and ideal gas equation; universal gas constant and its significance\" is a quantitative concept topic. It builds on: Gaseous state: Kinetic theory of gas and its postulates; Gas laws: Boyle's law, Charles' law, Avogadro's law, combined gas equation, Dalton's law of partial pressure, Graham's law of diffusion. It prepares the learner for: Deviation of real gas from ideality (solving related numerical problems based on gas laws); Liquid state: physical properties of liquids — evaporation and condensation, vapour pressure and boiling point, surface tension and viscosity (qualitative idea only). NEB asks it through Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "R's universality is the experimental fact behind Avogadro's law: one constant for all gases means equal n gives equal V at the same P and T.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Gaseous state: Kinetic theory of gas and its postulates and Gas laws: Boyle's law, Charles' law, Avogadro's law, combined gas equation, Dalton's law of partial pressure, Graham's law of diffusion before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "R's universality is the experimental fact behind Avogadro's law: one constant for all gases means equal n gives equal V at the same P and T."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Derivation: Boyle (V ∝ 1/P) + Charles (V ∝ T) + Avogadro (V ∝ n) → V ∝ nT/P → PV = nRT. R = 0.0821 L·atm/mol·K = 8.314 J/mol·K = 1.987 cal/mol·K; universal for all ideal gases. Check: 1 atm × 22.4 L / (1 mol × 273 K) = 0.0821. Boltzmann k = R/N_A = 1.38 × 10⁻²³ J/K. Forms: n = PV/RT; d = PM/RT; M = dRT/P. Worked: 0.5 mol, 5 L, 300 K → 2.46 atm; d = 1.96 g/L at STP → M = 44. · R's universality is the experimental fact behind Avogadro's law: one constant for all gases means equal n gives equal V at the same P and T."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- PV = nRT\n- R = 0.0821 L·atm/mol·K = 8.314 J/mol·K = 1.987 cal/mol·K\n- n = PV/RT; m = nM\n- d = PM/RT; M = dRT/P\n- k = R/N_A = 1.38 × 10⁻²³ J/K"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — One Equation to Rule the Gas Laws → 2. Fundamental Concepts → 3. Scientific Definitions → 4. Detailed Explanation"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "The tyre pressure gauge — a tyre reading 32 psi at 20 °C climbs near 35 psi after highway driving: PV = nRT with V, n fixed makes P ∝ T — Charles's law wearing rubber. · Derive PV = nRT from Boyle's and Charles's laws and state the value of R in two unit systems. · A 10 L flask holds 2 mol gas at 27 °C; find the pressure in atm."
+      },
+      {
+        "stage": "Exam link",
+        "content": "In the derivation, state each contributing law with its constant variables, then combine in one line — examiners look for the three proportionalities explicitly before PV = nRT appears. · Derivation chain: \"Boyle + Charles + Avogadro → PV = nRT\". R table: 0.0821 (L·atm), 8.314 (J), 2 (cal). Density trick: d = PM/RT. Kelvin check before plugging."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Gas laws: Boyle's law, Charles' law, Avogadro's law, combined gas equation, Dalton's law of partial pressure, Graham's law of diffusion",
+      "Read the core definition: R's universality is the experimental fact behind Avogadro's law: one constant for all gases means equal n gives equal V at the same P and T.",
+      "Study 1. Topic Introduction — One Equation to Rule the Gas Laws",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Scientific Definitions",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "R…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — One Equation to Rule the Gas Laws",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "4. Detailed Explanation"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "D…",
+        "A…",
+        "A g…"
+      ],
+      "commonErrors": [
+        "…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "Der…"
+      ],
+      "examFocus": [
+        "…",
+        "D…"
+      ]
+    },
+    "summary": "Three empirical laws fold into one equation. Boyle contributes V ∝ 1/P, Charles contributes V ∝ T, Avogadro contributes V ∝ n; multiplied together they give V ∝ nT/P, and the constant that makes it an equality is **R — the universal gas constant**, 0.0821 L·atm/mol·K in laboratory units, 8.314 J/mol·K in SI, 1.987 cal/mol·K in thermochemistry, and identical for every gas — the experimental soul of Avogadro's law. Per molecule, R shrinks to Boltzmann's k = 1.38 × 10⁻²³ J/K. The equation's working forms — n = PV/RT for moles, d = PM/RT for density, M = dRT/P for molar mass — turn state data into identity answers (1.96 g/L at STP reads 44: carbon dioxide). \"Ideal\" is the price: negligible molecular volume and no intermolecular forces hold only at low pressure and high temperature, and the next topic prices the failure."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB 2023/2024 (4m): State Boyle's law and Charles's law. Derive the ideal gas equation from them.** — **Boyle's law:** at constant temperature, the volume of a given mass of gas is inversely proportional to its pressure — V ∝ 1/P, or P₁V₁ = P₂V₂. **Charles's law:** at constant pressure, the volume of a given mass of gas is directly proportional to its absolute temperature — V ∝ T, or V₁/T₁ = V₂/T₂. **Derivation:** consider n moles of gas at pressure P, volume V, temperature T. From Boyle, V ∝ 1/P; from Charles, V ∝ T; combining these proportionalities for the same gas, V ∝ T/P. Avogadro's law adds V ∝ n at fixed T and P, so overall V ∝ nT/P. Converting the proportionality into an equation introduces a constant R: V = R·nT/P, which rearranges to **PV = nRT** — the ideal gas equation. Consistency check: holding T and n constant returns Boyle's law, holding P and n constant returns Charles's law, and holding T and P constant returns Avogadro's law — each partial law is a special case of the combined equation.",
+      "**NEB-style (2m): Calculate the pressure exerted by 0.5 mol of an ideal gas occupying a 5 L vessel at 300 K (R = 0.0821 L atm/mol K).** — From PV = nRT: P = nRT/V = (0.5 mol × 0.0821 L·atm/mol·K × 300 K)/5 L = 12.315/5 = **2.46 atm**. (Unit check: mol cancels mol, K cancels K, litres divide litres — leaving atm.)",
+      "**NEB-style (2m): The density of a gas is 1.96 g/L at 1 atm and 273 K. Calculate its molar mass and identify the gas.** — From the density form of the ideal gas equation, d = PM/RT, so M = dRT/P. Substituting: M = (1.96 g/L × 0.0821 L·atm/mol·K × 273 K)/1 atm = **44 g/mol**. A molar mass of 44 identifies the gas as **carbon dioxide (CO₂)**.",
+      "***The tyre pressure gauge*** — a tyre reading 32 psi at 20 °C climbs near 35 psi after highway driving: PV = nRT with V, n fixed makes P ∝ T — Charles's law wearing rubber.",
+      "Explain: Derivation: Boyle (V ∝ 1/P) + Charles (V ∝ T) + Avogadro (V ∝ n) → V ∝ nT/P → PV = nRT. R = 0.0821 L·atm/mol·K = 8.314 J/mol·K = 1.987 cal/mol·K; universal for all ideal gases. Check: 1 atm × 22.4 L / (1 mol × 273 K) = 0.0821. Boltzmann k = R/N_A = 1.38 × 10⁻²³ J/K. Forms: n = PV/RT; d = PM/RT; M = dRT/P. Worked: 0.5 mol, 5 L, 300 K → 2.46 atm; d = 1.96 g/L at STP → M = 44."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Ideal gas and ideal gas equation; universal gas constant and its significance\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Ideal gas and ideal gas equation; universal gas constant and its significance — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Derivation: Boyle (V ∝ 1/P) + Charles (V ∝ T) + Avogadro (V ∝ n) → V ∝ nT/P → PV = nRT. R = 0.0821 L·atm/mol·K = 8.314 J/mol·K = 1.987 cal/mol·K; universal for all ideal gases. Check: 1 atm × 22.4 L / (1 mol × 273 K) = 0…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- PV = nRT\n- R = 0.0821 L·atm/mol·K = 8.314 J/mol·K = 1.987 cal/mol·K\n- n = PV/RT; m = nM\n- d = PM/RT; M = dRT/P\n- k = R/N_A = 1.38 × 10⁻²³ J/K",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "R's universality is the experimental fact behind Avogadro's law: one constant for all gases means equal n gives equal V at the same P and T.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Density form vs moles form",
+          "d = PM/RT needs M in g/mol and d in g/L; using n where M belongs doubles the error."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- PV = nRT\n- R = 0.0821 L·atm/mol·K = 8.314 J/mol·K = 1.987 cal/mol·K\n- n = PV/RT; m = nM\n- d = PM/RT; M = dRT/P\n- k = R/N_A = 1.38 × 10⁻²³ J/K",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Derivation chain: \"Boyle + Charles + Avogadro → PV = nRT\". R table: 0.0821 (L·atm), 8.314 (J), 2 (cal). Density trick: d = PM/RT. Kelvin check before plugging.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The ideal gas equation is:",
+          "B",
+          "Four variables, one universal constant."
+        ],
+        [
+          "Q2",
+          "R in L atm/mol K is:",
+          "B",
+          "8.314 belongs to J/mol K with Pa and m3."
+        ],
+        [
+          "Q3",
+          "The value of R is the same for:",
+          "A",
+          "Universality - the experimental basis of Avogadro's law."
+        ],
+        [
+          "Q4",
+          "The Boltzmann constant equals:",
+          "A",
+          "1.38e-23 J/K - R per molecule."
+        ],
+        [
+          "Q5",
+          "0.5 mol gas in 5 L at 300 K exerts about:",
+          "B",
+          "P = nRT/V = 0.5 x 0.0821 x 300/5."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Pressure–volume relation",
+      "type": "curve-graph",
+      "xAxis": "Volume (V)",
+      "yAxis": "Pressure (P)",
+      "relation": "PV = constant at fixed temperature (Boyle's law)",
+      "shapeDescription": "Rectangular hyperbola; shifts outward at higher temperature",
+      "examUse": "Explain gas-law numericals and graph-based MCQs",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Ideal gas and ideal gas equation; universal gas constant and its significance — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Ideal gas and ideal gas equation; universal gas constant and its significance States of Matter diagram",
+      "schematic": true,
+      "nodes": [
+        "Gas laws: Boyle's law, Charles' law, Avogadro's law, combined gas equation, Dalton's law of partial pressure, Graham's law of diffusion",
+        "Ideal gas and ideal gas equation; universal gas constant and its significance",
+        "1. Topic Introduction — One Equation to Rule the Gas Laws",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Ideal gas and ideal gas equation; universal gas constant and its significance — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Ideal gas and ideal gas equation; universal gas constant and its significance labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Derivation: Boyle (V ∝ 1/P) + Charles (V ∝ T) + Avogadro (V ∝ n) → V ∝ nT/P → PV = nRT. R = 0.0821 L·atm/mol·K = 8.314 J/mol·K = 1.987 cal/mol·K; universal for all ideal gases. Check: 1 atm × 22.4 L / (1 mol × 273 K) = 0.0821. Boltzmann k = R/N_A = 1.38 × 10⁻²³ J/K. Forms: n = PV/RT; d = PM/RT; M = dRT/P. Worked: 0.5 mol, 5 L, 300 K → 2.46 atm; d = 1.96 g/L at STP → M = 44.",
+        "- PV = nRT\n- R = 0.0821 L·atm/mol·K = 8.314 J/mol·K = 1.987 cal/mol·K\n- n = PV/RT; m = nM\n- d = PM/RT; M = dRT/P\n- k = R/N_A = 1.38 × 10⁻²³ J/K"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Ideal gas and ideal gas equation; universal gas constant and its significance",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Three empirical laws fold into one equation. Boyle contributes V ∝ 1/P, Charles contributes V ∝ T, Avogadro contributes V ∝ n; multiplied together they give V ∝ nT/P, and the constant that makes it an equality is **R — the universal gas constant**, 0.0821 L·atm/mol·K in laboratory units, 8.314 J/mol·K in SI, 1.987 cal/mol·K in thermochemistry, and identical for every gas — the experimental soul of Avogadro's law. Per molecule, R shrinks to Boltzmann's k = 1.38 × 10⁻²³ J/K. The equation's working forms — n = PV/RT for moles, d = PM/RT for density, M = dRT/P for molar mass — turn state data into identity answers (1.96 g/L at STP reads 44: carbon dioxide). \"Ideal\" is the price: negligible molecular volume and no intermolecular forces hold only at low pressure and high temperature, and the next topic prices the failure.",
+          "R's universality is the experimental fact behind Avogadro's law: one constant for all gases means equal n gives equal V at the same P and T.",
+          "Derivation: Boyle (V ∝ 1/P) + Charles (V ∝ T) + Avogadro (V ∝ n) → V ∝ nT/P → PV = nRT. R = 0.0821 L·atm/mol·K = 8.314 J/mol·K = 1.987 cal/mol·K; universal for all ideal gases. Check: 1 atm × 22.4 L / (1 mol × 273 K) = 0.0821. Boltzmann k = R/N_A = 1.38 × 10⁻²³ J/K. Forms: n = PV/RT; d = PM/RT; M = dRT/P. Worked: 0.5 mol, 5 L, 300 K → 2.46 atm; d = 1.96 g/L at STP → M = 44."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — One Equation to Rule the Gas Laws",
+          "2. Fundamental Concepts",
+          "3. Scientific Definitions",
+          "4. Detailed Explanation",
+          "\"The ideal gas equation PV = nRT combines Boyle's law, Charles's law and Avogadro's law; the constant R has the same value for all gases.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- PV = nRT\n- R = 0.0821 L·atm/mol·K = 8.314 J/mol·K = 1.987 cal/mol·K\n- n = PV/RT; m = nM\n- d = PM/RT; M = dRT/P\n- k = R/N_A = 1.38 × 10⁻²³ J/K"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***The tyre pressure gauge*** — a tyre reading 32 psi at 20 °C climbs near 35 psi after highway driving: PV = nRT with V, n fixed makes P ∝ T — Charles's law wearing rubber."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**Density form vs moles form:** d = PM/RT needs M in g/mol and d in g/L; using n where M belongs doubles the error."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Derivation chain: \"Boyle + Charles + Avogadro → PV = nRT\". R table: 0.0821 (L·atm), 8.314 (J), 2 (cal). Density trick: d = PM/RT. Kelvin check before plugging.",
+          "In the derivation, state each contributing law with its constant variables, then combine in one line — examiners look for the three proportionalities explicitly before PV = nRT appears."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**NEB 2023/2024 (4m): State Boyle's law and Charles's law. Derive the ideal gas equation from them.** — **Boyle's law:** at constant temperature, the volume of a given mass of gas is inversely proportional to its pressure — V ∝ 1/P, or P₁V₁ = P₂V₂. **Charles's law:** at constant pressure, the volume of a given mass of gas is directly proportional to its absolute temperature — V ∝ T, or V₁/T₁ = V₂/T₂. **Derivation:** consider n moles of gas at pressure P, volume V, temperature T. From Boyle, V ∝ 1/P; from Charles, V ∝ T; combining these proportionalities for the same gas, V ∝ T/P. Avogadro's law adds V ∝ n at fixed T and P, so overall V ∝ nT/P. Converting the proportionality into an equation introduces a constant R: V = R·nT/P, which rearranges to **PV = nRT** — the ideal gas equation. Consistency check: holding T and n constant returns Boyle's law, holding P and n constant returns Charles's law, and holding T and P constant returns Avogadro's law — each partial law is a special case of the combined equation.",
+          "**NEB-style (2m): Calculate the pressure exerted by 0.5 mol of an ideal gas occupying a 5 L vessel at 300 K (R = 0.0821 L atm/mol K).** — From PV = nRT: P = nRT/V = (0.5 mol × 0.0821 L·atm/mol·K × 300 K)/5 L = 12.315/5 = **2.46 atm**. (Unit check: mol cancels mol, K cancels K, litres divide litres — leaving atm.)"
+        ]
+      }
+    ]
+  }
 }

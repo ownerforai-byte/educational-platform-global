@@ -178,5 +178,436 @@
   "numericals": [
     "Problem: Find E at 0.2 m from a 5 μC point charge.",
     "Problem: Find the field near a large charged sheet with σ = 2 μC/m²."
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Electric field due to point charges and field lines — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Electric field due to point charges and field lines Electric Field diagram",
+      "schematic": true,
+      "nodes": [
+        "Electric Field",
+        "Electric field due to point charges and field lines",
+        "Electric field",
+        "Diagram: Electric field due to point charges and - figure 2",
+        "Diagram: Electric field due to point charges and - figure 3",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Electric field due to point charges and field lines — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Electric field due to point charges and field lines labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Electric field intensity is force per unit positive test charge ($E = F/q_0$) in N/C or V/m.",
+        "Point charge field obeys inverse square law ($E \\propto 1/r^2$); short dipole field obeys inverse cube law ($E \\propto 1/r^3$).",
+        "Field lines point outward from positive charges and inward toward negative charges, never intersecting.",
+        "Electric field definition: $\\vec{E} = \\frac{\\vec{F}}{q_0}$",
+        "Field of a point charge: $\\vec{E} = \\frac{1}{4\\pi\\varepsilon_0} \\frac{q}{r^2}\\hat{r}$"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "electric-field",
+    "syllabusIndex": 85,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [
+      "Gauss law: electric flux"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Electric Field",
+    "nebPriorityScore": 54,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 85,
+    "nebQuestionNumbers": "Group B SAQ (5 marks)",
+    "askingPattern": "Group B SAQ (5 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Electric Field), \"Electric field due to point charges and field lines\" is a quantitative concept topic. It is an entry concept of this unit. It prepares the learner for: Gauss law: electric flux; Application of Gauss law: field of a charge sphere, line charge, charged plane conductor. NEB asks it through Group B SAQ (5 marks).",
+    "coreConcept": "Definition and physical meaning of electric field vector E = F/q₀.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: Electric Field."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Definition and physical meaning of electric field vector E = F/q₀."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Electric field intensity is force per unit positive test charge ($E = F/q_0$) in N/C or V/m. · Point charge field obeys inverse square law ($E \\propto 1/r^2$); short dipole field obeys inverse cube law ($E \\propto 1/r^3$). · Field lines point outward from positive charges and inward toward negative charges, never intersecting. · Axial field of a short dipole is exactly twice the magnitude of equatorial field at equal distance ($E_{axial} = 2 E_{equatorial}$)."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Electric field definition: $\\vec{E} = \\frac{\\vec{F}}{q_0}$ · Field of a point charge: $\\vec{E} = \\frac{1}{4\\pi\\varepsilon_0} \\frac{q}{r^2}\\hat{r}$ · Electric dipole moment: $\\vec{p} = q(2\\vec{a})$ · Dipole field (axial, $r \\gg a$): $\\vec{E}_{axial} = \\frac{1}{4\\pi\\varepsilon_0} \\frac{2\\vec{p}}{r^3}$"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Electric field → Diagram: Electric field due to point charges and - figure 2 → Diagram: Electric field due to point charges and - figure 3 → Diagram: Electric field due to point charges and - figure 4"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Inkjet printers: Electrically deflected microscopic ink droplets pass between high-voltage deflection plates generating a uniform electric field, steering droplets precisely onto paper to render text and images. · Cathode Ray Oscilloscope (CRO): An electron beam accelerated by an electron gun is deflected horizontally and vertically by orthogonal electric fields between parallel plates, projecting waveforms onto a fluorescent screen. · Laser toner transfer: Controlled electrostatic fields attract charged polymer toner particles from the photoconductor drum onto paper, which is subsequently thermally fused."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Derivation of electric field due to an electric dipole at axial and equatorial points is a premier 4-mark question in NEB Class 11 Physics exams. · Dipole field ratio trick: At identical large distance r, E_axial / E_equatorial = 2. · Neutral point between like charges: E_net = 0 lies between them at distance x = d / (√(q₂/q₁) + 1) from q₁."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Electric Field",
+      "Read the core definition: Definition and physical meaning of electric field vector E = F/q₀.",
+      "Study Electric field",
+      "Study Diagram: Electric field due to point charges and - figure 2",
+      "Study Diagram: Electric field due to point charges and - figure 3",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "D…",
+        "El…"
+      ],
+      "mechanism": [
+        "Electric field",
+        "Diagram: Electric field due to point charges and - figure 2",
+        "Diagram: Electric field due to point charges and - figure 3",
+        "Diagram: Electric field due to point charges and - figure 4"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "F…",
+        "El…",
+        "Dip…",
+        "Dipo…",
+        "Dipol…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "C…",
+        "La…",
+        "Two…"
+      ],
+      "commonErrors": [
+        "…",
+        "A…",
+        "Co…"
+      ],
+      "workedPractice": [
+        "…",
+        "Q…",
+        "Q3…",
+        "Q4.…"
+      ],
+      "examFocus": [
+        "…",
+        "D…",
+        "Ne…",
+        "Acc…"
+      ]
+    },
+    "summary": "The electric field E is a vector field describing electrostatic force per unit test charge (E = F/q₀). Point charges produce radially symmetric fields falling off as 1/r², mapped visually by continuous non-intersecting field lines originating on positive and terminating on negative charges. Electric dipoles (p = 2qa) generate fields decaying as 1/r³, with axial field intensity twice that of the equatorial position at the same large distance, experiencing aligning torque τ = p × E in an external field."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "Q2. State four essential characteristics of electric field lines and explain why two field lines can never intersect each other.",
+      "Q4. An electron is released from rest in a uniform horizontal electric field of intensity 2.0 × 10⁴ N/C. Calculate its acceleration and the time taken to travel a distance of 1.5 cm.",
+      "Inkjet printers: Electrically deflected microscopic ink droplets pass between high-voltage deflection plates generating a uniform electric field, steering droplets precisely onto paper to render text and images."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Electric field due to point charges and field lines\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Electric field due to point charges and field lines — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Electric field intensity is force per unit positive test charge ($E = F/q_0$) in N/C or V/m.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Point charge field obeys inverse square law ($E \\propto 1/r^2$); short dipole field obeys inverse cube law ($E \\propto 1/r^3$).",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "Field lines point outward from positive charges and inward toward negative charges, never intersecting.",
+          "concept"
+        ],
+        [
+          "Key point 4",
+          "Axial field of a short dipole is exactly twice the magnitude of equatorial field at equal distance ($E_{axial} = 2 E_{equatorial}$).",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Electric field definition: $\\vec{E} = \\frac{\\vec{F}}{q_0}$",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Field of a point charge: $\\vec{E} = \\frac{1}{4\\pi\\varepsilon_0} \\frac{q}{r^2}\\hat{r}$",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Confusing field line direction with trajectory of a moving charge",
+          "An electric field line represents the direction of electrostatic force on a stationary positive charge, NOT the trajectory of a moving charge. A moving charge accelerates along $\\vec{F} = q\\vec{E}$, so velocity and field vectors generally d…"
+        ],
+        [
+          "Assuming field lines can intersect",
+          "If two field lines crossed, a test charge at the intersection would experience two distinct electrostatic forces in different directions simultaneously, which violates the uniqueness theorem of vector fields."
+        ],
+        [
+          "Confusing the radial fall-off of dipoles versus point charges",
+          "Point charge field scales as $1/r^2$, whereas an electric dipole field decays as $1/r^3$ because the positive and negative charges largely cancel each other out at long distances ($r \\gg a$)."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Electric field definition: $\\vec{E} = \\frac{\\vec{F}}{q_0}$",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Field of a point charge: $\\vec{E} = \\frac{1}{4\\pi\\varepsilon_0} \\frac{q}{r^2}\\hat{r}$",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Electric dipole moment: $\\vec{p} = q(2\\vec{a})$",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Dipole field ratio trick: At identical large distance r, E_axial / E_equatorial = 2.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Neutral point between like charges: E_net = 0 lies between them at distance x = d / (√(q₂/q₁) + 1) from q₁.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Acceleration of charged particle in field: a = qE / m (direction along E for positive charge, opposite E for electron).",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The electric field intensity at an axial point distance r from a short electric dipole is E. The electric field at an equatorial point at the same distance r is:",
+          "B",
+          "For a short dipole (r ≫ a), E_axial = 2kp/r³ and E_equatorial = kp/r³. Therefore, E_equatorial = E_axial / 2 = E / 2."
+        ],
+        [
+          "Q2",
+          "An electric dipole placed in a uniform electric field experiences:",
+          "C",
+          "In a uniform field, equal and opposite forces act on +q and -q (+qE and -qE), so net force is zero. However, their lines of action do not coincide, producing a…"
+        ],
+        [
+          "Q3",
+          "Electric field lines can never intersect each other because:",
+          "B",
+          "The tangent to a field line gives the direction of E. If two lines intersect, there would be two tangents, meaning two distinct field directions at a single poi…"
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Electric field due to point charges and field lines — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Electric field due to point charges and field lines Electric Field diagram",
+      "schematic": true,
+      "nodes": [
+        "Electric Field",
+        "Electric field due to point charges and field lines",
+        "Electric field",
+        "Diagram: Electric field due to point charges and - figure 2",
+        "Diagram: Electric field due to point charges and - figure 3",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Electric field due to point charges and field lines — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Electric field due to point charges and field lines labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Electric field intensity is force per unit positive test charge ($E = F/q_0$) in N/C or V/m.",
+        "Point charge field obeys inverse square law ($E \\propto 1/r^2$); short dipole field obeys inverse cube law ($E \\propto 1/r^3$).",
+        "Field lines point outward from positive charges and inward toward negative charges, never intersecting.",
+        "Electric field definition: $\\vec{E} = \\frac{\\vec{F}}{q_0}$",
+        "Field of a point charge: $\\vec{E} = \\frac{1}{4\\pi\\varepsilon_0} \\frac{q}{r^2}\\hat{r}$"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Electric field due to point charges and field lines",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "The electric field E is a vector field describing electrostatic force per unit test charge (E = F/q₀). Point charges produce radially symmetric fields falling off as 1/r², mapped visually by continuous non-intersecting field lines originating on positive and terminating on negative charges. Electric dipoles (p = 2qa) generate fields decaying as 1/r³, with axial field intensity twice that of the equatorial position at the same large distance, experiencing aligning torque τ = p × E in an external field.",
+          "Definition and physical meaning of electric field vector E = F/q₀.",
+          "Electric field of a point charge and principle of linear superposition.",
+          "Rules governing electric field lines and why they never form closed loops.",
+          "Electric field intensity is force per unit positive test charge ($E = F/q_0$) in N/C or V/m.",
+          "Point charge field obeys inverse square law ($E \\propto 1/r^2$); short dipole field obeys inverse cube law ($E \\propto 1/r^3$)."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Electric field",
+          "Diagram: Electric field due to point charges and - figure 2",
+          "Diagram: Electric field due to point charges and - figure 3",
+          "Diagram: Electric field due to point charges and - figure 4"
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Electric field definition: $\\vec{E} = \\frac{\\vec{F}}{q_0}$",
+          "Field of a point charge: $\\vec{E} = \\frac{1}{4\\pi\\varepsilon_0} \\frac{q}{r^2}\\hat{r}$",
+          "Electric dipole moment: $\\vec{p} = q(2\\vec{a})$",
+          "Dipole field (axial, $r \\gg a$): $\\vec{E}_{axial} = \\frac{1}{4\\pi\\varepsilon_0} \\frac{2\\vec{p}}{r^3}$",
+          "Dipole field (equatorial, $r \\gg a$): $\\vec{E}_{equatorial} = -\\frac{1}{4\\pi\\varepsilon_0} \\frac{\\vec{p}}{r^3}$"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Inkjet printers: Electrically deflected microscopic ink droplets pass between high-voltage deflection plates generating a uniform electric field, steering droplets precisely onto paper to render text and images.",
+          "Cathode Ray Oscilloscope (CRO): An electron beam accelerated by an electron gun is deflected horizontally and vertically by orthogonal electric fields between parallel plates, projecting waveforms onto a fluorescent screen.",
+          "Laser toner transfer: Controlled electrostatic fields attract charged polymer toner particles from the photoconductor drum onto paper, which is subsequently thermally fused."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "Confusing field line direction with trajectory of a moving charge: An electric field line represents the direction of electrostatic force on a stationary positive charge, NOT the trajectory of a moving charge. A moving charge accelerates along $\\vec{F} = q\\vec{E}$, so velocity and field vectors generally diverge due to inertia.",
+          "Assuming field lines can intersect: If two field lines crossed, a test charge at the intersection would experience two distinct electrostatic forces in different directions simultaneously, which violates the uniqueness theorem of vector fields.",
+          "Confusing the radial fall-off of dipoles versus point charges: Point charge field scales as $1/r^2$, whereas an electric dipole field decays as $1/r^3$ because the positive and negative charges largely cancel each other out at long distances ($r \\gg a$)."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Dipole field ratio trick: At identical large distance r, E_axial / E_equatorial = 2.",
+          "Neutral point between like charges: E_net = 0 lies between them at distance x = d / (√(q₂/q₁) + 1) from q₁.",
+          "Acceleration of charged particle in field: a = qE / m (direction along E for positive charge, opposite E for electron).",
+          "Derivation of electric field due to an electric dipole at axial and equatorial points is a premier 4-mark question in NEB Class 11 Physics exams."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks)",
+          "Q2. State four essential characteristics of electric field lines and explain why two field lines can never intersect each other."
+        ]
+      }
+    ]
+  }
 }

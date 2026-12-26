@@ -265,5 +265,387 @@
     "practiceQuestions": [
       "**Numerical (3m): A 0.2 kg iron block (c = 460) at 150 °C is dropped into 0.3 kg water at 20 °C. Find the final temperature (neglect calorimeter).** — 0.2×460×(150−T) = 0.3×4186×(T−20) → 92(150−T) = 1255.8(T−20) → 13800−92T = 1255.8T−25116 → T = 38916/1347.8 = 28.9 °C."
     ]
+  },
+  "diagrams": [
+    {
+      "title": "Measurement of specific heat capacity of solids and liquids — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Measurement of specific heat capacity of solids and liquids Quantity of Heat diagram",
+      "schematic": true,
+      "nodes": [
+        "Newton's law of cooling",
+        "Measurement of specific heat capacity of solids and liquids",
+        "1. Topic Introduction — How Much Heat for One Degree?",
+        "2. Fundamental Concepts (NEB 2020, 2023, 2024)",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Measurement of specific heat capacity of solids and liquids — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Measurement of specific heat capacity of solids and liquids labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Q = mcΔT; c in J kg⁻¹K⁻¹; water 4186.",
+        "Calorimetry: heat lost = heat gained (include the calorimeter!).",
+        "- Q = mcΔT; C = mc\n- m₁c₁(T₁−T) = (m_w c_w + m_c c_c)(T−T₂)\n- c_water = 4186 J kg⁻¹K⁻¹"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "quantity-of-heat",
+    "syllabusIndex": 38,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Newton's law of cooling"
+    ],
+    "leadsTo": [
+      "Change of phases: latent heat",
+      "Specific latent heat of fusion and vaporization",
+      "Measurement of specific latent heat of fusion and vaporization"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Quantity of Heat",
+    "nebPriorityScore": 75,
+    "nebPriorityTier": "high",
+    "nebPriorityRank": 38,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Quantity of Heat), \"Measurement of specific heat capacity of solids and liquids\" is a quantitative concept topic. It builds on: Newton's law of cooling. It prepares the learner for: Change of phases: latent heat; Specific latent heat of fusion and vaporization. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "The method of mixtures turns the conservation-of-energy statement into a measurement instrument.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Newton's law of cooling before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "The method of mixtures turns the conservation-of-energy statement into a measurement instrument."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Q = mcΔT; c in J kg⁻¹K⁻¹; water 4186. · Calorimetry: heat lost = heat gained (include the calorimeter!). · The method of mixtures turns the conservation-of-energy statement into a measurement instrument."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- Q = mcΔT; C = mc\n- m₁c₁(T₁−T) = (m_w c_w + m_c c_c)(T−T₂)\n- c_water = 4186 J kg⁻¹K⁻¹"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — How Much Heat for One Degree? → 2. Fundamental Concepts (NEB 2020, 2023, 2024) → 3. Conceptual Relationships → 4. Exam Orientation and Previous Year Questions (NEB)"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Covers only: measurement of specific heat capacity of solids, liquids (within Quantity of Heat). · Out of scope here: topics of neighbouring units in Physics — don't mix them. · State the limit / condition where a formula or rule stops being valid before applying it."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "NEB 2024 — 200 g Al over 80 °C: Q = 14.4 kJ. · Why does sand burn your feet while sea water feels cool at the same temperature?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "Definition + one numerical is the standard 3m package (2023, 2024). · \"Balance: m₁c₁ΔT₁ = m₂c₂ΔT₂ — include the calorimeter term.\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Newton's law of cooling",
+      "Read the core definition: The method of mixtures turns the conservation-of-energy statement into a measurement instrument.",
+      "Study 1. Topic Introduction — How Much Heat for One Degree?",
+      "Study 2. Fundamental Concepts (NEB 2020, 2023, 2024)",
+      "Study 3. Conceptual Relationships",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — How Much Heat for One Degree?",
+        "2. Fundamental Concepts (NEB 2020, 2023, 2024)",
+        "3. Conceptual Relationships",
+        "4. Exam Orientation and Previous Year Questions (NEB)"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "O…",
+        "St…",
+        "Lim…"
+      ],
+      "applications": [
+        "…",
+        "W…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "A…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "**Specific heat capacity** c is the heat per kilogram needed to raise temperature by one kelvin: $Q = mc\\Delta T$ (J kg⁻¹K⁻¹); the whole-body version is heat capacity $C = mc$. Water's 4186 J kg⁻¹K⁻¹ is exceptionally high, making it nature's coolant. The **principle of calorimetry** — heat lost equals heat gained — powers the method of mixtures: a hot solid dropped into a calorimeter of water yields $c_s = \\frac{(m_wc_w + m_cc_c)(T-T_2)}{m_s(T_1-T)}$. NEB's numericals: 500 g of water over 40 °C needs 8.4×10⁴ J (2020); 200 g of aluminium over 80 °C absorbs 14.4 kJ (2024); definitions repeat (2023, 2024)."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**Numerical (3m): A 0.2 kg iron block (c = 460) at 150 °C is dropped into 0.3 kg water at 20 °C. Find the final temperature (neglect calorimeter).** — 0.2×460×(150−T) = 0.3×4186×(T−20) → 92(150−T) = 1255.8(T−20) → 13800−92T = 1255.8T−25116 → T = 38916/1347.8 = 28.9 °C.",
+      "***NEB 2024*** — 200 g Al over 80 °C: Q = 14.4 kJ.",
+      "Explain: Q = mcΔT; c in J kg⁻¹K⁻¹; water 4186.",
+      "Explain: Calorimetry: heat lost = heat gained (include the calorimeter!)."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Measurement of specific heat capacity of solids and liquids\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Measurement of specific heat capacity of solids and liquids — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Q = mcΔT; c in J kg⁻¹K⁻¹; water 4186.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Calorimetry: heat lost = heat gained (include the calorimeter!).",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- Q = mcΔT; C = mc\n- m₁c₁(T₁−T) = (m_w c_w + m_c c_c)(T−T₂)\n- c_water = 4186 J kg⁻¹K⁻¹",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "The method of mixtures turns the conservation-of-energy statement into a measurement instrument.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "c vs C",
+          "specific heat c (J kg⁻¹K⁻¹) is per kilogram; heat capacity C = mc (J/K) is for the whole body."
+        ],
+        [
+          "Common error",
+          "Water's huge c makes it both a coolant and a climate stabiliser."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- Q = mcΔT; C = mc\n- m₁c₁(T₁−T) = (m_w c_w + m_c c_c)(T−T₂)\n- c_water = 4186 J kg⁻¹K⁻¹",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "\"Balance: m₁c₁ΔT₁ = m₂c₂ΔT₂ — include the calorimeter term.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "In the method of mixtures",
+          "A"
+        ],
+        [
+          "Q2",
+          "The hot solid cools from",
+          "B"
+        ],
+        [
+          "Q3",
+          "Electrical heat from a heater is",
+          "A"
+        ],
+        [
+          "Q4",
+          "Ignoring heat lost to the room tends to make the solid's calculated c",
+          "B"
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Temperature–time heating curve",
+      "type": "line-graph",
+      "xAxis": "Time (with constant heat input)",
+      "yAxis": "Temperature (°C)",
+      "relation": "Flat plateaus occur during phase change (latent heat)",
+      "shapeDescription": "Rising line, horizontal plateau, rising line again",
+      "examUse": "Distinguish specific heat from latent heat",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Measurement of specific heat capacity of solids and liquids — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Measurement of specific heat capacity of solids and liquids Quantity of Heat diagram",
+      "schematic": true,
+      "nodes": [
+        "Newton's law of cooling",
+        "Measurement of specific heat capacity of solids and liquids",
+        "1. Topic Introduction — How Much Heat for One Degree?",
+        "2. Fundamental Concepts (NEB 2020, 2023, 2024)",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Measurement of specific heat capacity of solids and liquids — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Measurement of specific heat capacity of solids and liquids labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Q = mcΔT; c in J kg⁻¹K⁻¹; water 4186.",
+        "Calorimetry: heat lost = heat gained (include the calorimeter!).",
+        "- Q = mcΔT; C = mc\n- m₁c₁(T₁−T) = (m_w c_w + m_c c_c)(T−T₂)\n- c_water = 4186 J kg⁻¹K⁻¹"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Measurement of specific heat capacity of solids and liquids",
+    "classification": "NEB high priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "**Specific heat capacity** c is the heat per kilogram needed to raise temperature by one kelvin: $Q = mc\\Delta T$ (J kg⁻¹K⁻¹); the whole-body version is heat capacity $C = mc$. Water's 4186 J kg⁻¹K⁻¹ is exceptionally high, making it nature's coolant. The **principle of calorimetry** — heat lost equals heat gained — powers the method of mixtures: a hot solid dropped into a calorimeter of water yields $c_s = \\frac{(m_wc_w + m_cc_c)(T-T_2)}{m_s(T_1-T)}$. NEB's numericals: 500 g of water over 40 °C needs 8.4×10⁴ J (2020); 200 g of aluminium over 80 °C absorbs 14.4 kJ (2024); definitions repeat (2023, 2024).",
+          "**The method of mixtures** turns the conservation-of-energy statement into a measurement instrument.",
+          "Q = mcΔT; c in J kg⁻¹K⁻¹; water 4186.",
+          "Calorimetry: heat lost = heat gained (include the calorimeter!)."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — How Much Heat for One Degree?",
+          "2. Fundamental Concepts (NEB 2020, 2023, 2024)",
+          "3. Conceptual Relationships",
+          "4. Exam Orientation and Previous Year Questions (NEB)",
+          "\"Specific heat capacity is the quantity of heat required to raise the temperature of unit mass of a substance through one degree.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- Q = mcΔT; C = mc\n- m₁c₁(T₁−T) = (m_w c_w + m_c c_c)(T−T₂)\n- c_water = 4186 J kg⁻¹K⁻¹"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***NEB 2024*** — 200 g Al over 80 °C: Q = 14.4 kJ."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**c vs C:** specific heat c (J kg⁻¹K⁻¹) is per kilogram; heat capacity C = mc (J/K) is for the whole body.",
+          "**Water's huge c** makes it both a coolant and a climate stabiliser."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"Balance: m₁c₁ΔT₁ = m₂c₂ΔT₂ — include the calorimeter term.\"",
+          "Definition + one numerical is the standard 3m package (2023, 2024)."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**Numerical (3m): A 0.2 kg iron block (c = 460) at 150 °C is dropped into 0.3 kg water at 20 °C. Find the final temperature (neglect calorimeter).** — 0.2×460×(150−T) = 0.3×4186×(T−20) → 92(150−T) = 1255.8(T−20) → 13800−92T = 1255.8T−25116 → T = 38916/1347.8 = 28.9 °C."
+        ]
+      }
+    ]
   }
 }

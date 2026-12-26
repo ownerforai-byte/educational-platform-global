@@ -265,69 +265,61 @@
     }
   ],
   "mindmap": {
-    "centralConcept": "Mass-energy equivalence",
+    "centralConcept": "Einstein's mass-energy relation",
+    "classification": "NEB low priority",
     "branches": [
       {
-        "topic": "Level 1 — Foundation",
-        "subtopics": [
-          {
-            "name": "The relation",
-            "points": [
-              "E = mc^2, proposed by Einstein in 1905",
-              "Mass and energy are two forms of the same quantity",
-              "1 kg of mass corresponds to about 9 x 10^16 J"
-            ]
-          },
-          {
-            "name": "Practical units",
-            "points": [
-              "1 u = 931.5 MeV of energy",
-              "Electron mass 0.511 MeV/c^2, proton 938.3 MeV/c^2",
-              "Using MeV makes nuclear calculations tractable"
-            ]
-          }
+        "topic": "Core definition",
+        "details": [
+          "**Einstein's mass-energy relation** E = mc² makes mass and energy two faces of one quantity, with c² = 9×10¹⁶ as the exchange rate. One atomic mass unit corresponds to **931.5 MeV**; an electron's rest energy is 0.51 MeV. Consequences: mass grows with speed (m = m₀/√(1 − v²/c²)), energy has inertia, and particle physics routinely converts mass ⇄ energy (pair creation, annihilation). Converting 1 kg entirely to energy yields 9×10¹⁶ J; a 100 W lamp converts only ~35 μg per year — everyday physics hides the equivalence, nuclear physics cashes it.",
+          "**Mass is a form of energy** — the c² factor makes tiny masses enormous energies.",
+          "E = mc²; 1 u ↔ 931.5 MeV; electron rest energy 0.51 MeV."
         ]
       },
       {
-        "topic": "Level 2 — Core: mass defect",
-        "subtopics": [
-          {
-            "name": "Mass defect",
-            "points": [
-              "The mass of a nucleus is less than the sum of its constituent nucleons",
-              "Delta m = (Z m_p + N m_n) - M_nucleus",
-              "The missing mass appears as binding energy"
-            ]
-          },
-          {
-            "name": "Binding energy",
-            "points": [
-              "BE = Delta m x c^2",
-              "Binding energy per nucleon measures nuclear stability",
-              "Peaks at about 8.8 MeV per nucleon near iron-56"
-            ]
-          }
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Mass Is Frozen Energy",
+          "2. Fundamental Concepts",
+          "Deep dive: mass defect is the binding energy",
+          "3. Conceptual Relationships",
+          "\"Mass and energy are equivalent: E = mc².\""
         ]
       },
       {
-        "topic": "Level 3 — Upgraded",
-        "subtopics": [
-          {
-            "name": "Why fission and fusion both release energy",
-            "points": [
-              "Fission splits heavy nuclei toward the iron peak, increasing BE per nucleon",
-              "Fusion combines light nuclei toward the peak, also increasing BE per nucleon",
-              "Both move the system toward maximum stability"
-            ]
-          },
-          {
-            "name": "Packing fraction",
-            "points": [
-              "Packing fraction = (M - A)/A, a measure of departure from A units",
-              "Negative packing fraction means the nucleus is bound and stable",
-              "A curve of packing fraction against mass number reveals the same iron peak"
-            ]
-          }
+        "topic": "Formulas & rules",
+        "details": [
+          "- E = mc²\n- 1 u = 931.5 MeV/c² → E = 931.5 MeV\n- m = m₀/√(1 − v²/c²)",
+          "Rest Frame: E = mc² gives energy in the object's rest frame. For moving objects: E² = (pc)² + (m₀c²)² (energy-momentum relation).",
+          "Nuclear vs Chemical: Chemical reactions involve eV-scale energies (negligible mass change). Nuclear reactions involve MeV-scale energies (measurable mass defect).",
+          "Conservation: Mass-energy is conserved, not mass and energy separately. In E = mc², mass converts to energy and vice versa."
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***The Sun*** — fuses ~4 million tonnes of mass into radiation every second."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**1 u = 931.5 MeV** — the nuclear conversion constant; c must be squared.",
+          "**Everyday energy changes mass immeasurably** — a year of a 100 W lamp converts 35 μg."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"Mass in u × 931.5 = energy in MeV.\"",
+          "Quote both the SI derivation and the 931.5 MeV/u shortcut."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**Numerical (3m): Find the energy released when 0.5 g of matter is fully converted.** — E = mc² = 0.5×10⁻³ × 9×10¹⁶ = 4.5×10¹³ J."
         ]
       }
     ]
@@ -365,5 +357,351 @@
   ],
   "importantTasks": [
     "Compute one nuclear radius and one binding energy."
+  ],
+  "diagrams": [
+    {
+      "title": "Einstein's mass-energy relation — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Einstein's mass-energy relation Nuclear Physics diagram",
+      "schematic": true,
+      "nodes": [
+        "Atomic mass; isotopes",
+        "Einstein's mass-energy relation",
+        "1. Topic Introduction — Mass Is Frozen Energy",
+        "2. Fundamental Concepts",
+        "Deep dive: mass defect is the binding energy",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Einstein's mass-energy relation — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Einstein's mass-energy relation labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "E = mc²; 1 u ↔ 931.5 MeV; electron rest energy 0.51 MeV.",
+        "- E = mc²\n- 1 u = 931.5 MeV/c² → E = 931.5 MeV\n- m = m₀/√(1 − v²/c²)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "nuclear-physics",
+    "syllabusIndex": 110,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Nucleus: discovery of nucleus",
+      "Nuclear density; mass number; atomic number",
+      "Atomic mass; isotopes"
+    ],
+    "leadsTo": [
+      "Mass defect, packing fraction, binding energy per nucleon",
+      "Creation and annihilation",
+      "Nuclear fission and fusion"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Nuclear Physics",
+    "nebPriorityScore": 42,
+    "nebPriorityTier": "low",
+    "nebPriorityRank": 110,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Nuclear Physics), \"Einstein's mass-energy relation\" is a quantitative concept topic. It builds on: Nuclear density; mass number; atomic number; Atomic mass; isotopes. It prepares the learner for: Mass defect, packing fraction, binding energy per nucleon; Creation and annihilation. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Mass is a form of energy — the c² factor makes tiny masses enormous energies.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Nuclear density; mass number; atomic number and Atomic mass; isotopes before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Mass is a form of energy — the c² factor makes tiny masses enormous energies."
+      },
+      {
+        "stage": "Key principles",
+        "content": "E = mc²; 1 u ↔ 931.5 MeV; electron rest energy 0.51 MeV. · Mass is a form of energy — the c² factor makes tiny masses enormous energies."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- E = mc²\n- 1 u = 931.5 MeV/c² → E = 931.5 MeV\n- m = m₀/√(1 − v²/c²) · Rest Frame: E = mc² gives energy in the object's rest frame. For moving objects: E² = (pc)² + (m₀c²)² (energy-momentum relation). · Nuclear vs Chemical: Chemical reactions involve eV-scale energies (negligible mass change). Nuclear reactions involve MeV-scale energies (measurable mass defect). · Conservation: Mass-energy is conserved, not mass and energy separately. In E = mc², mass converts to energy and vice versa."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Mass Is Frozen Energy → 2. Fundamental Concepts → Deep dive: mass defect is the binding energy → 3. Conceptual Relationships"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Rest Frame: E = mc² gives energy in the object's rest frame. For moving objects: E² = (pc)² + (m₀c²)² (energy-momentum relation). · Nuclear vs Chemical: Chemical reactions involve eV-scale energies (negligible mass change). Nuclear reactions involve MeV-scale energies (measurable mass defect). · Conservation: Mass-energy is conserved, not mass and energy separately. In E = mc², mass converts to energy and vice versa."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "The Sun — fuses ~4 million tonnes of mass into radiation every second. · Why did it take a nuclear age to test E = mc²?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "Quote both the SI derivation and the 931.5 MeV/u shortcut. · \"Mass in u × 931.5 = energy in MeV.\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Atomic mass; isotopes",
+      "Read the core definition: Mass is a form of energy — the c² factor makes tiny masses enormous energies.",
+      "Study 1. Topic Introduction — Mass Is Frozen Energy",
+      "Study 2. Fundamental Concepts",
+      "Study Deep dive: mass defect is the binding energy",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Mass Is Frozen Energy",
+        "2. Fundamental Concepts",
+        "Deep dive: mass defect is the binding energy",
+        "3. Conceptual Relationships"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "R…",
+        "Nu…",
+        "Con…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "N…",
+        "Co…"
+      ],
+      "applications": [
+        "…",
+        "W…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "D…",
+        "Ex…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "**Einstein's mass-energy relation** E = mc² makes mass and energy two faces of one quantity, with c² = 9×10¹⁶ as the exchange rate. One atomic mass unit corresponds to **931.5 MeV**; an electron's rest energy is 0.51 MeV. Consequences: mass grows with speed (m = m₀/√(1 − v²/c²)), energy has inertia, and particle physics routinely converts mass ⇄ energy (pair creation, annihilation). Converting 1 kg entirely to energy yields 9×10¹⁶ J; a 100 W lamp converts only ~35 μg per year — everyday physics hides the equivalence, nuclear physics cashes it."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**Numerical (3m): Find the energy released when 0.5 g of matter is fully converted.** — E = mc² = 0.5×10⁻³ × 9×10¹⁶ = 4.5×10¹³ J.",
+      "***The Sun*** — fuses ~4 million tonnes of mass into radiation every second.",
+      "Explain: E = mc²; 1 u ↔ 931.5 MeV; electron rest energy 0.51 MeV."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Einstein's mass-energy relation\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Einstein's mass-energy relation — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "E = mc²; 1 u ↔ 931.5 MeV; electron rest energy 0.51 MeV.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- E = mc²\n- 1 u = 931.5 MeV/c² → E = 931.5 MeV\n- m = m₀/√(1 − v²/c²)",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Mass is a form of energy — the c² factor makes tiny masses enormous energies.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "1 u = 931.5 MeV",
+          "the nuclear conversion constant; c must be squared."
+        ],
+        [
+          "Everyday energy changes mass immeasurably",
+          "a year of a 100 W lamp converts 35 μg."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- E = mc²\n- 1 u = 931.5 MeV/c² → E = 931.5 MeV\n- m = m₀/√(1 − v²/c²)",
+          "State symbols and conditions"
+        ],
+        [
+          "Condition / bound",
+          "Rest Frame: E = mc² gives energy in the object's rest frame. For moving objects: E² = (pc)² + (m₀c²)² (energy-momentum relation).",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Nuclear vs Chemical: Chemical reactions involve eV-scale energies (negligible mass change). Nuclear reactions involve MeV-scale energies (measurable mass defect).",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Conservation: Mass-energy is conserved, not mass and energy separately. In E = mc², mass converts to energy and vice versa.",
+          "Check before applying"
+        ],
+        [
+          "Exam shortcut",
+          "\"Mass in u × 931.5 = energy in MeV.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "E = mc² means:",
+          "C",
+          "Mass and energy are two forms of the same thing — interchangeable via c²."
+        ],
+        [
+          "Q2",
+          "Rest energy of 1 kg mass is:",
+          "A",
+          "E = mc² = 1 × (3 × 10⁸)² = 9 × 10¹⁶ J."
+        ],
+        [
+          "Q3",
+          "1 u of mass is equivalent to:",
+          "B",
+          "1 u = 931.5 MeV/c² — mass-energy equivalence unit."
+        ],
+        [
+          "Q4",
+          "In nuclear fission, energy comes from:",
+          "B",
+          "Mass defect Δm is converted to energy ΔE = Δmc²."
+        ],
+        [
+          "Q5",
+          "Threshold energy for pair production is:",
+          "B",
+          "2 × mₑc² = 2 × 0.511 = 1.022 MeV to create electron-positron pair."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Einstein's mass-energy relation — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Einstein's mass-energy relation Nuclear Physics diagram",
+      "schematic": true,
+      "nodes": [
+        "Atomic mass; isotopes",
+        "Einstein's mass-energy relation",
+        "1. Topic Introduction — Mass Is Frozen Energy",
+        "2. Fundamental Concepts",
+        "Deep dive: mass defect is the binding energy",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Einstein's mass-energy relation — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Einstein's mass-energy relation labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "E = mc²; 1 u ↔ 931.5 MeV; electron rest energy 0.51 MeV.",
+        "- E = mc²\n- 1 u = 931.5 MeV/c² → E = 931.5 MeV\n- m = m₀/√(1 − v²/c²)"
+      ],
+      "source": "hd-enrichment"
+    }
   ]
 }

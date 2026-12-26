@@ -201,5 +201,455 @@
   "numericals": [
     "Problem: Explain why both fission and fusion release energy using the BE/nucleon curve.",
     "Problem: Estimate the energy from 1 g of U-235 fissioning (~2.6×10¹⁰ J) — outline the calculation."
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Creation and annihilation; nuclear fission and fusion — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Creation and annihilation; nuclear fission and fusion Nuclear Physics diagram",
+      "schematic": true,
+      "nodes": [
+        "Mass defect, packing fraction, binding energy per nucleon",
+        "Creation and annihilation; nuclear fission and fusion",
+        "Nuclear physics",
+        "Diagram: Creation and annihilation nuclear fission and fusion - figure 1",
+        "Diagram: Creation and annihilation nuclear fission and fusion - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Creation and annihilation; nuclear fission and fusion — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Creation and annihilation; nuclear fission and fusion labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Convert units before substituting: energies in MeV and masses in u ride together via 1 u c² = 931.5 MeV — the topic's unit system, not SI.",
+        "Quote the unit with the result: '1.022 MeV threshold' and '17.6 MeV per fusion' — MeV per event; converting to joules only when totals over macroscopic amounts are asked.",
+        "Electron rest energy mec²=0.511 MeV; pair threshold=1.022 MeV.",
+        "Pair-production energy balance: Eγ=2mec²+Kpair+Knucleus."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "nuclear-physics",
+    "syllabusIndex": 111,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Atomic mass; isotopes",
+      "Einstein's mass-energy relation",
+      "Mass defect, packing fraction, binding energy per nucleon"
+    ],
+    "leadsTo": [
+      "Nuclear fission and fusion"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Nuclear Physics",
+    "nebPriorityScore": 42,
+    "nebPriorityTier": "low",
+    "nebPriorityRank": 111,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Nuclear Physics), \"Creation and annihilation; nuclear fission and fusion\" is a quantitative concept topic. It builds on: Einstein's mass-energy relation; Mass defect, packing fraction, binding energy per nucleon. It prepares the learner for: Nuclear fission and fusion. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Creation and annihilation — pair production (γ → e⁻ + e⁺ near a nucleus, needs E > 1.022 MeV) and annihilation (e⁺ + e⁻ → 2γ): mass and energy convert both ways at the rate c². Example: a 1.5 MeV photon makes an electron-positron pair costing 1.022 MeV, with the remainder as kinetic energy — matter from light, measured in the lab.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Einstein's mass-energy relation and Mass defect, packing fraction, binding energy per nucleon before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Creation and annihilation — pair production (γ → e⁻ + e⁺ near a nucleus, needs E > 1.022 MeV) and annihilation (e⁺ + e⁻ → 2γ): mass and energy convert both ways at the rate c². Example: a 1.5 MeV photon makes an electron-positron pair costing 1.022 MeV, with the remainder as kinetic energy — matter from light, measured in the lab."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Convert units before substituting: energies in MeV and masses in u ride together via 1 u c² = 931.5 MeV — the topic's unit system, not SI. · Quote the unit with the result: '1.022 MeV threshold' and '17.6 MeV per fusion' — MeV per event; converting to joules only when totals over macroscopic amounts are asked. · Creation and annihilation — pair production (γ → e⁻ + e⁺ near a nucleus, needs E > 1.022 MeV) and annihilation (e⁺ + e⁻ → 2γ): mass and energy convert both ways at the rate c². Example: a 1.5 MeV photon makes an electron-positron pair costing 1.022 MeV, with the remainder as kinetic energy — matter from light, measured in the lab. · Fission vs fusion energetics — both move UP the binding-energy-per-nucleon curve: heavy splits (U-235 → ~200 MeV), light merges (D-T → 17.6 MeV). Example: per nucleon, fusion releases ~3.5 MeV vs fission's ~0.9 — the sun outpowers reactors per gram, which is why fusion research persists."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Electron rest energy mec²=0.511 MeV; pair threshold=1.022 MeV. · Pair-production energy balance: Eγ=2mec²+Kpair+Knucleus. · Particle-Antiparticle Annihilation: When a particle meets its antiparticle (e.g., $e^- + e^+$), they annihilate into pure energy (photons). Total mass-energy is conserved: $2m_e c^2 = 2 \\times 0.511$ MeV = 1.022 MeV of gamma rays. Charge, lepton number, and momentum are also conserved. · Pair Production (Creation): The reverse of annihilation: a high-energy photon ($E > 1.022$ MeV) creates an $e^- e^+$ pair near a nucleus (to conserve momentum). The photon must have $E \\ge 2m_e c^2$. Excess energy becomes kinetic energy of the pair."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Nuclear physics → Diagram: Creation and annihilation nuclear fission and fusion - figure 1 → Diagram: Creation and annihilation nuclear fission and fusion - figure 2 → Diagram: Creation and annihilation nuclear fission and fusion - figure 3"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Particle-Antiparticle Annihilation: When a particle meets its antiparticle (e.g., $e^- + e^+$), they annihilate into pure energy (photons). Total mass-energy is conserved: $2m_e c^2 = 2 \\times 0.511$ MeV = 1.022 MeV of gamma rays. Charge, lepton number, and momentum are also conserved. · Pair Production (Creation): The reverse of annihilation: a high-energy photon ($E > 1.022$ MeV) creates an $e^- e^+$ pair near a nucleus (to conserve momentum). The photon must have $E \\ge 2m_e c^2$. Excess energy becomes kinetic energy of the pair. · Fission vs Fusion in $BE/A$ Context: Both processes release energy by moving toward the iron peak ($^{56}$Fe, $BE/A \\approx 8.8$ MeV). Fission splits heavy nuclei ($A > 56$); fusion combines light nuclei ($A < 56$). Both increase the average binding energy per nucleon of the final products compared to initial reactants."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "At-rest e⁻e⁺ annihilation gives two opposite 0.511 MeV photons. · A 1.50 MeV photon leaves at most 0.478 MeV for pair kinetic energy and nuclear recoil. · Creation and annihilation convert rest mass into photons and photons into a pair, when energy and momentum can both be conserved. An electron and a positron at rest annihilate into at least two photons whose energies total 1.022 MeV. That is a different energy ledger from the 200 MeV of a fission."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Why are two photons normally produced in annihilation of a pair initially at rest? · Find the pair-production threshold in joules. · Why must pair production occur near another body?"
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Mass defect, packing fraction, binding energy per nucleon",
+      "Read the core definition: Creation and annihilation — pair production (γ → e⁻ + e⁺ near a nucleus, needs E > 1.022 MeV) and annihilation (e⁺ + e⁻ → 2γ): mass and ener…",
+      "Study Nuclear physics",
+      "Study Diagram: Creation and annihilation nuclear fission and fusion - figure 1",
+      "Study Diagram: Creation and annihilation nuclear fission and fusion - figure 2",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "C…",
+        "Fi…"
+      ],
+      "mechanism": [
+        "Nuclear physics",
+        "Diagram: Creation and annihilation nuclear fission and fusion - figure 1",
+        "Diagram: Creation and annihilation nuclear fission and fusion - figure 2",
+        "Diagram: Creation and annihilation nuclear fission and fusion - figure 3"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "P…",
+        "**…",
+        "**P…",
+        "**Fi…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "*…",
+        "**…"
+      ],
+      "applications": [
+        "…",
+        "A…",
+        "Cr…",
+        "The…"
+      ],
+      "commonErrors": [
+        "…",
+        "T…",
+        "A…",
+        "A p…"
+      ],
+      "workedPractice": [
+        "…",
+        "F…",
+        "Wh…",
+        "An…"
+      ],
+      "examFocus": [
+        "…",
+        "F…",
+        "Wh…",
+        "Ele…"
+      ]
+    },
+    "summary": "Pair creation and annihilation convert energy between photons and particle rest mass. Threshold energy and momentum conservation determine what processes are allowed."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "Why are two photons normally produced in annihilation of a pair initially at rest?",
+      "Find the pair-production threshold in joules.",
+      "Why must pair production occur near another body?",
+      "At-rest e⁻e⁺ annihilation gives two opposite 0.511 MeV photons.",
+      "A 1.50 MeV photon leaves at most 0.478 MeV for pair kinetic energy and nuclear recoil."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Creation and annihilation; nuclear fission and fusion\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Creation and annihilation; nuclear fission and fusion — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Convert units before substituting: energies in MeV and masses in u ride together via 1 u c² = 931.5 MeV — the topic's unit system, not SI.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Quote the unit with the result: '1.022 MeV threshold' and '17.6 MeV per fusion' — MeV per event; converting to joules only when totals over macroscopic amounts are asked.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Electron rest energy mec²=0.511 MeV; pair threshold=1.022 MeV.",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Pair-production energy balance: Eγ=2mec²+Kpair+Knucleus.",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Creation and annihilation — pair production (γ → e⁻ + e⁺ near a nucleus, needs E > 1.022 MeV) and annihilation (e⁺ + e⁻ → 2γ): mass and energy convert both ways at the rate c². Example: a 1.5 MeV photon makes an electron…",
+          "definition"
+        ],
+        [
+          "Core concept",
+          "Fission vs fusion energetics — both move UP the binding-energy-per-nucleon curve: heavy splits (U-235 → ~200 MeV), light merges (D-T → 17.6 MeV). Example: per nucleon, fusion releases ~3.5 MeV vs fission's ~0.9 — the sun…",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "A single photon cannot create a pair in free space while conserving momentum."
+        ],
+        [
+          "Common error",
+          "The 1.022 MeV threshold is specific to an electron–positron pair."
+        ],
+        [
+          "Common error",
+          "A symbol is not a number until the unit is named."
+        ],
+        [
+          "Common error",
+          "A proportional relation is not an equality until the constant is included."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Electron rest energy mec²=0.511 MeV; pair threshold=1.022 MeV.",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Pair-production energy balance: Eγ=2mec²+Kpair+Knucleus.",
+          "State symbols and conditions"
+        ],
+        [
+          "Condition / bound",
+          "Particle-Antiparticle Annihilation: When a particle meets its antiparticle (e.g., $e^- + e^+$), they annihilate into pure energy (photons). Total mass-energy is conserved: $2m_e c^2 = 2 \\times 0.511$ MeV = 1.022 MeV of g…",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Pair Production (Creation): The reverse of annihilation: a high-energy photon ($E > 1.022$ MeV) creates an $e^- e^+$ pair near a nucleus (to conserve momentum). The photon must have $E \\ge 2m_e c^2$. Excess energy become…",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Fission vs Fusion in $BE/A$ Context: Both processes release energy by moving toward the iron peak ($^{56}$Fe, $BE/A \\approx 8.8$ MeV). Fission splits heavy nuclei ($A > 56$); fusion combines light nuclei ($A < 56$). Both…",
+          "Check before applying"
+        ],
+        [
+          "Exam shortcut",
+          "Electron rest energy mec²=0.511 MeV; pair threshold=1.022 MeV.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The electron rest energy is",
+          "A"
+        ],
+        [
+          "Q2",
+          "A pair at rest annihilates into",
+          "B"
+        ],
+        [
+          "Q3",
+          "The total photon energy is",
+          "B"
+        ],
+        [
+          "Q4",
+          "Pair creation needs",
+          "A"
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Creation and annihilation; nuclear fission and fusion — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Creation and annihilation; nuclear fission and fusion Nuclear Physics diagram",
+      "schematic": true,
+      "nodes": [
+        "Mass defect, packing fraction, binding energy per nucleon",
+        "Creation and annihilation; nuclear fission and fusion",
+        "Nuclear physics",
+        "Diagram: Creation and annihilation nuclear fission and fusion - figure 1",
+        "Diagram: Creation and annihilation nuclear fission and fusion - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Creation and annihilation; nuclear fission and fusion — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Creation and annihilation; nuclear fission and fusion labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Convert units before substituting: energies in MeV and masses in u ride together via 1 u c² = 931.5 MeV — the topic's unit system, not SI.",
+        "Quote the unit with the result: '1.022 MeV threshold' and '17.6 MeV per fusion' — MeV per event; converting to joules only when totals over macroscopic amounts are asked.",
+        "Electron rest energy mec²=0.511 MeV; pair threshold=1.022 MeV.",
+        "Pair-production energy balance: Eγ=2mec²+Kpair+Knucleus."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Creation and annihilation; nuclear fission and fusion",
+    "classification": "NEB low priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Pair creation and annihilation convert energy between photons and particle rest mass. Threshold energy and momentum conservation determine what processes are allowed.",
+          "Creation and annihilation — pair production (γ → e⁻ + e⁺ near a nucleus, needs E > 1.022 MeV) and annihilation (e⁺ + e⁻ → 2γ): mass and energy convert both ways at the rate c². Example: a 1.5 MeV photon makes an electron-positron pair costing 1.022 MeV, with the remainder as kinetic energy — matter from light, measured in the lab.",
+          "Fission vs fusion energetics — both move UP the binding-energy-per-nucleon curve: heavy splits (U-235 → ~200 MeV), light merges (D-T → 17.6 MeV). Example: per nucleon, fusion releases ~3.5 MeV vs fission's ~0.9 — the sun outpowers reactors per gram, which is why fusion research persists.",
+          "Conservation bookkeeping — charge, nucleon number and energy-momentum balance in every nuclear equation. Example: U-235 + n → Ba-141 + Kr-92 + 3n balances A (236 = 236) and Z (92 = 92) — the equation is checked before any energy is computed.",
+          "Convert units before substituting: energies in MeV and masses in u ride together via 1 u c² = 931.5 MeV — the topic's unit system, not SI.",
+          "Quote the unit with the result: '1.022 MeV threshold' and '17.6 MeV per fusion' — MeV per event; converting to joules only when totals over macroscopic amounts are asked."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Nuclear physics",
+          "Diagram: Creation and annihilation nuclear fission and fusion - figure 1",
+          "Diagram: Creation and annihilation nuclear fission and fusion - figure 2",
+          "Diagram: Creation and annihilation nuclear fission and fusion - figure 3",
+          "Conserve momentum as well as energy.",
+          "Pair production has a threshold set by rest masses."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Electron rest energy mec²=0.511 MeV; pair threshold=1.022 MeV.",
+          "Pair-production energy balance: Eγ=2mec²+Kpair+Knucleus.",
+          "**Particle-Antiparticle Annihilation:** When a particle meets its antiparticle (e.g., $e^- + e^+$), they annihilate into pure energy (photons). Total mass-energy is conserved: $2m_e c^2 = 2 \\times 0.511$ MeV = 1.022 MeV of gamma rays. Charge, lepton number, and momentum are also conserved.",
+          "**Pair Production (Creation):** The reverse of annihilation: a high-energy photon ($E > 1.022$ MeV) creates an $e^- e^+$ pair near a nucleus (to conserve momentum). The photon must have $E \\ge 2m_e c^2$. Excess energy becomes kinetic energy of the pair.",
+          "**Fission vs Fusion in $BE/A$ Context:** Both processes release energy by moving toward the iron peak ($^{56}$Fe, $BE/A \\approx 8.8$ MeV). Fission splits heavy nuclei ($A > 56$); fusion combines light nuclei ($A < 56$). Both increase the average binding energy per nucleon of the final products compared to initial reactants."
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "At-rest e⁻e⁺ annihilation gives two opposite 0.511 MeV photons.",
+          "A 1.50 MeV photon leaves at most 0.478 MeV for pair kinetic energy and nuclear recoil.",
+          "Creation and annihilation convert rest mass into photons and photons into a pair, when energy and momentum can both be conserved. An electron and a positron at rest annihilate into at least two photons whose energies total 1.022 MeV. That is a different energy ledger from the 200 MeV of a fission.",
+          "The working relations are An electron and a positron annihilate into photons and The rest energy of an electron is 511 keV. Name each symbol, convert the data into SI units, and only then substitute."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "A single photon cannot create a pair in free space while conserving momentum.",
+          "The 1.022 MeV threshold is specific to an electron–positron pair.",
+          "A symbol is not a number until the unit is named.",
+          "A proportional relation is not an equality until the constant is included."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Electron rest energy mec²=0.511 MeV; pair threshold=1.022 MeV.",
+          "Pair-production energy balance: Eγ=2mec²+Kpair+Knucleus.",
+          "Why are two photons normally produced in annihilation of a pair initially at rest?",
+          "Find the pair-production threshold in joules."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "Why are two photons normally produced in annihilation of a pair initially at rest?",
+          "Find the pair-production threshold in joules."
+        ]
+      }
+    ]
+  }
 }

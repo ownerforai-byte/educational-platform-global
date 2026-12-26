@@ -300,5 +300,416 @@
   ],
   "importantTasks": [
     "Convert one apparent expansivity to absolute and explain the water anomaly."
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Dulong and Petit method of determining expansivity of liquid — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Dulong and Petit method of determining expansivity of liquid Thermal Expansion diagram",
+      "schematic": true,
+      "nodes": [
+        "Liquid expansion: absolute and apparent",
+        "Dulong and Petit method of determining expansivity of liquid",
+        "1. Topic Introduction — Weighing an Invisible Expansion",
+        "2. Fundamental Concepts",
+        "Deep dive: apparent vs real expansivity",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Dulong and Petit method of determining expansivity of liquid — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Dulong and Petit method of determining expansivity of liquid labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "γ_a = γ_r − γ_g; two vessels ⇒ γ₂ − γ₁ = γ_{a1} − γ_{a2}.",
+        "Apparatus: two bulbs (different materials) + U-tube, heated uniformly.",
+        "- γ_a = γ_r − γ_g\n- γ₂ − γ₁ = γ_{a1} − γ_{a2}\n- γ_g = 3α (vessel material)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "thermal-expansion",
+    "syllabusIndex": 107,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Linear expansion and its measurement",
+      "Cubical expansion, superficial expansion and their relation with linear expansion",
+      "Liquid expansion: absolute and apparent"
+    ],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Thermal Expansion",
+    "nebPriorityScore": 42,
+    "nebPriorityTier": "low",
+    "nebPriorityRank": 107,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Thermal Expansion), \"Dulong and Petit method of determining expansivity of liquid\" is a quantitative concept topic. It builds on: Cubical expansion, superficial expansion and their relation with linear expansion; Liquid expansion: absolute and apparent. It completes the unit's conceptual chain. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Measure differences, not absolutes: Dulong–Petit sidesteps the impossible direct measurement of a liquid's true expansion.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Cubical expansion, superficial expansion and their relation with linear expansion and Liquid expansion: absolute and apparent before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Measure differences, not absolutes: Dulong–Petit sidesteps the impossible direct measurement of a liquid's true expansion."
+      },
+      {
+        "stage": "Key principles",
+        "content": "γ_a = γ_r − γ_g; two vessels ⇒ γ₂ − γ₁ = γ_{a1} − γ_{a2}. · Apparatus: two bulbs (different materials) + U-tube, heated uniformly. · Measure differences, not absolutes: Dulong–Petit sidesteps the impossible direct measurement of a liquid's true expansion."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- γ_a = γ_r − γ_g\n- γ₂ − γ₁ = γ_{a1} − γ_{a2}\n- γ_g = 3α (vessel material) · Liquid Columns in Communication: Two limbs must contain same liquid connected at bottom — pressure equality at bottom. · Different Temperatures: One limb maintained at reference (e.g., 0°C), other at known higher temperature. · No Flow: Static equilibrium — liquid not flowing, columns stationary."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Weighing an Invisible Expansion → 2. Fundamental Concepts → Deep dive: apparent vs real expansivity → 3. Conceptual Relationships"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Liquid Columns in Communication: Two limbs must contain same liquid connected at bottom — pressure equality at bottom. · Different Temperatures: One limb maintained at reference (e.g., 0°C), other at known higher temperature. · No Flow: Static equilibrium — liquid not flowing, columns stationary."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Mercury example — γ_a(glass) = 1.8×10⁻⁴, γ_glass = 2.5×10⁻⁵ → γ_r(Hg) = 2.05×10⁻⁴ K⁻¹. · Why must both bulbs be heated uniformly?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "The two-vessel subtraction equation is the heart of any answer here. · \"Write γ_a = γ_r − γ_g for both vessels, then subtract.\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Liquid expansion: absolute and apparent",
+      "Read the core definition: Measure differences, not absolutes: Dulong–Petit sidesteps the impossible direct measurement of a liquid's true expansion.",
+      "Study 1. Topic Introduction — Weighing an Invisible Expansion",
+      "Study 2. Fundamental Concepts",
+      "Study Deep dive: apparent vs real expansivity",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Weighing an Invisible Expansion",
+        "2. Fundamental Concepts",
+        "Deep dive: apparent vs real expansivity",
+        "3. Conceptual Relationships"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "L…",
+        "Di…",
+        "No…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "D…",
+        "No…"
+      ],
+      "applications": [
+        "…",
+        "W…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "D…",
+        "De…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "Dulong and Petit's method measures a liquid's **real cubical expansivity** by cancelling the vessel effect. The apparent expansion in any vessel obeys $\\gamma_a = \\gamma_r - \\gamma_g$; using the same liquid in two vessels of coefficients γ₁ and γ₂ gives $\\gamma_2 - \\gamma_1 = \\gamma_{a1} - \\gamma_{a2}$ — a relation independent of the liquid. The apparatus is two bulbs of different materials (glass and metal) joined by a U-tube, heated uniformly through ΔT; the liquid columns shift by the difference of apparent expansions, the vessel coefficients follow from γ = 3α of their materials, and the liquid's real coefficient is then $\\gamma_r = \\gamma_a + \\gamma_g$. For mercury in glass (γ_g = 2.5×10⁻⁵, γ_a = 1.8×10⁻⁴), γ_r = 2.05×10⁻⁴ K⁻¹."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**Numerical (3m): In a Dulong–Petit experiment the liquid levels in glass (γ_g = 2.7×10⁻⁵) and iron (γ_Fe = 3.6×10⁻⁵) vessels differ such that γ_{a1} − γ_{a2} = 9×10⁻⁶ K⁻¹. If γ_a(glass) = 1.75×10⁻⁴, find γ_r.** — γ_r = γ_a + γ_g = 1.75×10⁻⁴ + 2.7×10⁻⁵ = 2.02×10⁻⁴ K⁻¹ (consistency: γ_a(Fe) = 2.02×10⁻⁴ − 3.6×10⁻⁵ = 1.66×10⁻⁴; difference 9×10⁻⁶ ✓).",
+      "***Mercury example*** — γ_a(glass) = 1.8×10⁻⁴, γ_glass = 2.5×10⁻⁵ → γ_r(Hg) = 2.05×10⁻⁴ K⁻¹.",
+      "Explain: γ_a = γ_r − γ_g; two vessels ⇒ γ₂ − γ₁ = γ_{a1} − γ_{a2}.",
+      "Explain: Apparatus: two bulbs (different materials) + U-tube, heated uniformly."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Dulong and Petit method of determining expansivity of liquid\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Dulong and Petit method of determining expansivity of liquid — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "γ_a = γ_r − γ_g; two vessels ⇒ γ₂ − γ₁ = γ_{a1} − γ_{a2}.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Apparatus: two bulbs (different materials) + U-tube, heated uniformly.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- γ_a = γ_r − γ_g\n- γ₂ − γ₁ = γ_{a1} − γ_{a2}\n- γ_g = 3α (vessel material)",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Measure differences, not absolutes: Dulong–Petit sidesteps the impossible direct measurement of a liquid's true expansion.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "The trick is cancellation",
+          "the liquid's expansion difference between two vessels equals the vessels' expansion difference — no direct measurement of tiny expansions needed."
+        ],
+        [
+          "Apparent = real − vessel",
+          "keep the signs straight."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- γ_a = γ_r − γ_g\n- γ₂ − γ₁ = γ_{a1} − γ_{a2}\n- γ_g = 3α (vessel material)",
+          "State symbols and conditions"
+        ],
+        [
+          "Condition / bound",
+          "Liquid Columns in Communication: Two limbs must contain same liquid connected at bottom — pressure equality at bottom.",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Different Temperatures: One limb maintained at reference (e.g., 0°C), other at known higher temperature.",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "No Flow: Static equilibrium — liquid not flowing, columns stationary.",
+          "Check before applying"
+        ],
+        [
+          "Exam shortcut",
+          "\"Write γ_a = γ_r − γ_g for both vessels, then subtract.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Dulong-Petit method determines:",
+          "B",
+          "Method gives absolute expansivity of liquid independent of container."
+        ],
+        [
+          "Q2",
+          "In Dulong-Petit formula γ = (h₁ - h₂)/(h₂t₂ - h₁t₁):",
+          "A",
+          "Cold liquid denser → taller column h₁ > h₂."
+        ],
+        [
+          "Q3",
+          "Dulong-Petit uses:",
+          "B",
+          "One limb at reference temp, other at higher temp."
+        ],
+        [
+          "Q4",
+          "Pressure balance in U-tube:",
+          "B",
+          "Equal pressure at same level in connected liquid: h₁ρ₁g = h₂ρ₂g."
+        ],
+        [
+          "Q5",
+          "Why absolute expansivity?:",
+          "B",
+          "Pressure balance method eliminates container expansion effect."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Dulong and Petit method of determining expansivity of liquid — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Dulong and Petit method of determining expansivity of liquid Thermal Expansion diagram",
+      "schematic": true,
+      "nodes": [
+        "Liquid expansion: absolute and apparent",
+        "Dulong and Petit method of determining expansivity of liquid",
+        "1. Topic Introduction — Weighing an Invisible Expansion",
+        "2. Fundamental Concepts",
+        "Deep dive: apparent vs real expansivity",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Dulong and Petit method of determining expansivity of liquid — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Dulong and Petit method of determining expansivity of liquid labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "γ_a = γ_r − γ_g; two vessels ⇒ γ₂ − γ₁ = γ_{a1} − γ_{a2}.",
+        "Apparatus: two bulbs (different materials) + U-tube, heated uniformly.",
+        "- γ_a = γ_r − γ_g\n- γ₂ − γ₁ = γ_{a1} − γ_{a2}\n- γ_g = 3α (vessel material)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Dulong and Petit method of determining expansivity of liquid",
+    "classification": "NEB low priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Dulong and Petit's method measures a liquid's **real cubical expansivity** by cancelling the vessel effect. The apparent expansion in any vessel obeys $\\gamma_a = \\gamma_r - \\gamma_g$; using the same liquid in two vessels of coefficients γ₁ and γ₂ gives $\\gamma_2 - \\gamma_1 = \\gamma_{a1} - \\gamma_{a2}$ — a relation independent of the liquid. The apparatus is two bulbs of different materials (glass and metal) joined by a U-tube, heated uniformly through ΔT; the liquid columns shift by the difference of apparent expansions, the vessel coefficients follow from γ = 3α of their materials, and the liquid's real coefficient is then $\\gamma_r = \\gamma_a + \\gamma_g$. For mercury in glass (γ_g = 2.5×10⁻⁵, γ_a = 1.8×10⁻⁴), γ_r = 2.05×10⁻⁴ K⁻¹.",
+          "**Measure differences, not absolutes:** Dulong–Petit sidesteps the impossible direct measurement of a liquid's true expansion.",
+          "γ_a = γ_r − γ_g; two vessels ⇒ γ₂ − γ₁ = γ_{a1} − γ_{a2}.",
+          "Apparatus: two bulbs (different materials) + U-tube, heated uniformly."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Weighing an Invisible Expansion",
+          "2. Fundamental Concepts",
+          "Deep dive: apparent vs real expansivity",
+          "3. Conceptual Relationships",
+          "\"The difference of the apparent expansivities in two vessels equals the difference of the cubical expansivities of the vessels.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- γ_a = γ_r − γ_g\n- γ₂ − γ₁ = γ_{a1} − γ_{a2}\n- γ_g = 3α (vessel material)",
+          "Liquid Columns in Communication: Two limbs must contain same liquid connected at bottom — pressure equality at bottom.",
+          "Different Temperatures: One limb maintained at reference (e.g., 0°C), other at known higher temperature.",
+          "No Flow: Static equilibrium — liquid not flowing, columns stationary."
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***Mercury example*** — γ_a(glass) = 1.8×10⁻⁴, γ_glass = 2.5×10⁻⁵ → γ_r(Hg) = 2.05×10⁻⁴ K⁻¹."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**The trick is cancellation:** the liquid's expansion difference between two vessels equals the vessels' expansion difference — no direct measurement of tiny expansions needed.",
+          "**Apparent = real − vessel:** keep the signs straight."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"Write γ_a = γ_r − γ_g for both vessels, then subtract.\"",
+          "The two-vessel subtraction equation is the heart of any answer here."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**Numerical (3m): In a Dulong–Petit experiment the liquid levels in glass (γ_g = 2.7×10⁻⁵) and iron (γ_Fe = 3.6×10⁻⁵) vessels differ such that γ_{a1} − γ_{a2} = 9×10⁻⁶ K⁻¹. If γ_a(glass) = 1.75×10⁻⁴, find γ_r.** — γ_r = γ_a + γ_g = 1.75×10⁻⁴ + 2.7×10⁻⁵ = 2.02×10⁻⁴ K⁻¹ (consistency: γ_a(Fe) = 2.02×10⁻⁴ − 3.6×10⁻⁵ = 1.66×10⁻⁴; difference 9×10⁻⁶ ✓)."
+        ]
+      }
+    ]
+  }
 }

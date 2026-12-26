@@ -250,5 +250,361 @@
   "numericals": [
     "Problem: A galaxy at 10 Mpc recedes at 700 km/s. Estimate H₀.",
     "Problem: Explain how redshift supports expansion."
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Universe and Big Bang — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Universe and Big Bang  diagram",
+      "schematic": true,
+      "nodes": [
+        "Universe and Big Bang",
+        "1. Topic Introduction — The Expanding Universe",
+        "2. Fundamental Concepts",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Universe and Big Bang — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Universe and Big Bang labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "v = H₀d (H₀ ≈ 70 km/s/Mpc); CMB 2.7 K; ~75% H, ~25% He.",
+        "- v = H₀d, H₀ ≈ 70 km s⁻¹/Mpc\n- z = Δλ/λ ≈ v/c\n- Age ≈ 13.8 billion years"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "recent-trends-in-physics",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (), \"Universe and Big Bang\" is a quantitative concept topic. It is an entry concept of this unit. It completes the unit's conceptual chain.",
+    "coreConcept": "Three evidence pillars — recession law, CMB, light-element abundances.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: ."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Three evidence pillars — recession law, CMB, light-element abundances."
+      },
+      {
+        "stage": "Key principles",
+        "content": "v = H₀d (H₀ ≈ 70 km/s/Mpc); CMB 2.7 K; ~75% H, ~25% He. · Three evidence pillars — recession law, CMB, light-element abundances."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- v = H₀d, H₀ ≈ 70 km s⁻¹/Mpc\n- z = Δλ/λ ≈ v/c\n- Age ≈ 13.8 billion years"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — The Expanding Universe → 2. Fundamental Concepts → 3. Conceptual Relationships → 4. Exam Orientation and Previous Year Questions (NEB)"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "A 100 Mpc galaxy — recedes at 7000 km/s. · Why do all observers see the same Hubble law?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "List all three evidence items — one mark each in a 3m answer. · v (km/s) = 70 × d (Mpc): a galaxy 10 Mpc away recedes at 700 km/s — quote H₀ ≈ 70 km/s/Mpc and the redshift distance follows in one multiplication; the reciprocal of 70 gives the ~14 Gyr age estimate."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite:",
+      "Read the core definition: Three evidence pillars — recession law, CMB, light-element abundances.",
+      "Study 1. Topic Introduction — The Expanding Universe",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Conceptual Relationships",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — The Expanding Universe",
+        "2. Fundamental Concepts",
+        "3. Conceptual Relationships",
+        "4. Exam Orientation and Previous Year Questions (NEB)"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "W…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "T…"
+      ],
+      "examFocus": [
+        "…",
+        "v…"
+      ]
+    },
+    "summary": "**Hubble's law**, v = H₀d with H₀ ≈ 70 km s⁻¹/Mpc, makes every galaxy recede with speed proportional to distance — evidence that **space itself expands** (measured via redshift, z ≈ v/c). Running expansion backwards gives the **Big Bang** ~13.8 billion years ago: quarks and leptons in the first microsecond, nucleosynthesis of H and He by 3 minutes, and at 380,000 years the release of radiation that cools into today's **cosmic microwave background** at 2.7 K. Three pillars support the model: Hubble's law, the CMB, and the ~75% H / ~25% He primordial abundances; current observations show the expansion accelerating."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB-style (2m): A galaxy 50 Mpc away recedes at what speed?** — v = 70 × 50 = 3500 km/s.",
+      "***A 100 Mpc galaxy*** — recedes at 7000 km/s.",
+      "Explain: v = H₀d (H₀ ≈ 70 km/s/Mpc); CMB 2.7 K; ~75% H, ~25% He."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Universe and Big Bang\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Universe and Big Bang — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "v = H₀d (H₀ ≈ 70 km/s/Mpc); CMB 2.7 K; ~75% H, ~25% He.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- v = H₀d, H₀ ≈ 70 km s⁻¹/Mpc\n- z = Δλ/λ ≈ v/c\n- Age ≈ 13.8 billion years",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Three evidence pillars — recession law, CMB, light-element abundances.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "The Big Bang is an expansion OF space, not an explosion INTO space",
+          "there is no centre."
+        ],
+        [
+          "Common error",
+          "The CMB is the Big Bang's afterglow, cooled to 2.7 K over 13.8 billion years."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- v = H₀d, H₀ ≈ 70 km s⁻¹/Mpc\n- z = Δλ/λ ≈ v/c\n- Age ≈ 13.8 billion years",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "v (km/s) = 70 × d (Mpc): a galaxy 10 Mpc away recedes at 700 km/s — quote H₀ ≈ 70 km/s/Mpc and the redshift distance follows in one multiplication; the reciprocal of 70 gives the ~14 Gyr age estimate.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Hubble's law relates recession velocity to:",
+          "B",
+          "v = H₀d."
+        ],
+        [
+          "Q2",
+          "The cosmic microwave background is evidence for:",
+          "B",
+          "Primordial radiation."
+        ],
+        [
+          "Q3",
+          "Which statement about Universe and Big Bang is FALSE?",
+          "C"
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Universe and Big Bang — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Universe and Big Bang  diagram",
+      "schematic": true,
+      "nodes": [
+        "Universe and Big Bang",
+        "1. Topic Introduction — The Expanding Universe",
+        "2. Fundamental Concepts",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Universe and Big Bang — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Universe and Big Bang labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "v = H₀d (H₀ ≈ 70 km/s/Mpc); CMB 2.7 K; ~75% H, ~25% He.",
+        "- v = H₀d, H₀ ≈ 70 km s⁻¹/Mpc\n- z = Δλ/λ ≈ v/c\n- Age ≈ 13.8 billion years"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Universe and Big Bang",
+    "classification": "Syllabus topic",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "**Hubble's law**, v = H₀d with H₀ ≈ 70 km s⁻¹/Mpc, makes every galaxy recede with speed proportional to distance — evidence that **space itself expands** (measured via redshift, z ≈ v/c). Running expansion backwards gives the **Big Bang** ~13.8 billion years ago: quarks and leptons in the first microsecond, nucleosynthesis of H and He by 3 minutes, and at 380,000 years the release of radiation that cools into today's **cosmic microwave background** at 2.7 K. Three pillars support the model: Hubble's law, the CMB, and the ~75% H / ~25% He primordial abundances; current observations show the expansion accelerating.",
+          "**Three evidence pillars** — recession law, CMB, light-element abundances.",
+          "v = H₀d (H₀ ≈ 70 km/s/Mpc); CMB 2.7 K; ~75% H, ~25% He."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — The Expanding Universe",
+          "2. Fundamental Concepts",
+          "3. Conceptual Relationships",
+          "4. Exam Orientation and Previous Year Questions (NEB)",
+          "\"The recession velocity of a galaxy is proportional to its distance from any observer.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- v = H₀d, H₀ ≈ 70 km s⁻¹/Mpc\n- z = Δλ/λ ≈ v/c\n- Age ≈ 13.8 billion years"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***A 100 Mpc galaxy*** — recedes at 7000 km/s."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**The Big Bang is an expansion OF space, not an explosion INTO space** — there is no centre.",
+          "**The CMB is the Big Bang's afterglow**, cooled to 2.7 K over 13.8 billion years."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "v (km/s) = 70 × d (Mpc): a galaxy 10 Mpc away recedes at 700 km/s — quote H₀ ≈ 70 km/s/Mpc and the redshift distance follows in one multiplication; the reciprocal of 70 gives the ~14 Gyr age estimate.",
+          "List all three evidence items — one mark each in a 3m answer."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "**NEB-style (2m): A galaxy 50 Mpc away recedes at what speed?** — v = 70 × 50 = 3500 km/s."
+        ]
+      }
+    ]
+  }
 }

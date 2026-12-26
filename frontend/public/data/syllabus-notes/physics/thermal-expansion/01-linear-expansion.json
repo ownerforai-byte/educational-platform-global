@@ -264,5 +264,371 @@
   "numericals": [
     "Problem: A 50 m steel bridge expands 3 cm in summer. Find α (ΔT = 30 K).",
     "Problem: A solid's α = 1.2×10⁻⁵ K⁻¹. Find β and γ."
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Linear Expansion — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Linear Expansion  diagram",
+      "schematic": true,
+      "nodes": [
+        "Linear Expansion",
+        "1. Topic Introduction — Solids Grow When Warm",
+        "2. Fundamental Concepts (NEB 2019, 2021, 2022, 2024)",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Linear Expansion — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Linear Expansion labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "$\\Delta L = \\alpha L \\Delta T$; α in K⁻¹; steel 12×10⁻⁶.",
+        "Clock: T = 2π√(L/g) grows with L — summer slow.",
+        "- ΔL = αLΔT; L_T = L₀(1 + αΔT)\n- α = ΔL/(LΔT)\n- T_pendulum = 2π√(L/g)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "thermal-expansion",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (), \"Linear Expansion\" is a quantitative concept topic. It is an entry concept of this unit. It completes the unit's conceptual chain.",
+    "coreConcept": "One coefficient, three expansions: α (linear), β = 2α (superficial), γ = 3α (cubical).",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: ."
+      },
+      {
+        "stage": "Core concept",
+        "content": "One coefficient, three expansions: α (linear), β = 2α (superficial), γ = 3α (cubical)."
+      },
+      {
+        "stage": "Key principles",
+        "content": "$\\Delta L = \\alpha L \\Delta T$; α in K⁻¹; steel 12×10⁻⁶. · Clock: T = 2π√(L/g) grows with L — summer slow. · One coefficient, three expansions: α (linear), β = 2α (superficial), γ = 3α (cubical)."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- ΔL = αLΔT; L_T = L₀(1 + αΔT)\n- α = ΔL/(LΔT)\n- T_pendulum = 2π√(L/g)"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Solids Grow When Warm → 2. Fundamental Concepts (NEB 2019, 2021, 2022, 2024) → 3. Conceptual Relationships → 4. Exam Orientation and Previous Year Questions (NEB)"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "NEB 2024 — 2 m steel rod, 100 °C rise: ΔL = 2.4 mm. · Why are railway rails welded in segments with gaps in hot climates?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "Five PYQs in five years — this is the most-tested heat topic so far. · \"ΔL = αLΔT — three multiplies, one answer.\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite:",
+      "Read the core definition: One coefficient, three expansions: α (linear), β = 2α (superficial), γ = 3α (cubical).",
+      "Study 1. Topic Introduction — Solids Grow When Warm",
+      "Study 2. Fundamental Concepts (NEB 2019, 2021, 2022, 2024)",
+      "Study 3. Conceptual Relationships",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Solids Grow When Warm",
+        "2. Fundamental Concepts (NEB 2019, 2021, 2022, 2024)",
+        "3. Conceptual Relationships",
+        "4. Exam Orientation and Previous Year Questions (NEB)"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "W…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "E…",
+        "De…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "Solids expand on heating according to $\\Delta L = \\alpha L \\Delta T$, where the **coefficient of linear expansion** α (K⁻¹) is the fractional length increase per degree (NEB 2019, 2022 definitions). It is measured by fixing one end of a rod and reading the tiny extension at the other with a micrometer screw or optical lever while the temperature rises by ΔT. NEB's numericals: α = 1.7×10⁻⁵ K⁻¹ from a 1 m rod growing 1.7 mm per 100 °C (2019); a 1 m rod over 80 °C gains 0.96 mm (2021); a 2 m steel rod over 100 °C gains 2.4 mm (2024). Consequences are everywhere — and a pendulum clock **loses time in summer** because $T = 2\\pi\\sqrt{L/g}$ lengthens with the rod (NEB 2024)."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**Numerical (3m): A brass rod 80 cm long at 15 °C is heated to 75 °C (α = 1.9×10⁻⁵ K⁻¹). Find ΔL.** — ΔL = 1.9×10⁻⁵ × 0.8 × 60 = 9.12×10⁻⁴ m ≈ 0.91 mm.",
+      "***NEB 2024*** — 2 m steel rod, 100 °C rise: ΔL = 2.4 mm.",
+      "Explain: $\\Delta L = \\alpha L \\Delta T$; α in K⁻¹; steel 12×10⁻⁶.",
+      "Explain: Clock: T = 2π√(L/g) grows with L — summer slow."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Linear Expansion\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Linear Expansion — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "$\\Delta L = \\alpha L \\Delta T$; α in K⁻¹; steel 12×10⁻⁶.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Clock: T = 2π√(L/g) grows with L — summer slow.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- ΔL = αLΔT; L_T = L₀(1 + αΔT)\n- α = ΔL/(LΔT)\n- T_pendulum = 2π√(L/g)",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "One coefficient, three expansions: α (linear), β = 2α (superficial), γ = 3α (cubical).",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "α's unit is K⁻¹, not K",
+          "it is per-degree fractional change."
+        ],
+        [
+          "Common error",
+          "Clocks lose time in summer because longer pendulum → longer period → slower ticking."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- ΔL = αLΔT; L_T = L₀(1 + αΔT)\n- α = ΔL/(LΔT)\n- T_pendulum = 2π√(L/g)",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "\"ΔL = αLΔT — three multiplies, one answer.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "If α = 2×10⁻⁵ K⁻¹, then γ =",
+          "C",
+          "γ = 3α."
+        ],
+        [
+          "Q2",
+          "A bimetallic strip bends because metals have different:",
+          "B",
+          "Differential expansion."
+        ],
+        [
+          "Q3",
+          "Which statement about Linear Expansion is FALSE?",
+          "C"
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Linear Expansion — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Linear Expansion  diagram",
+      "schematic": true,
+      "nodes": [
+        "Linear Expansion",
+        "1. Topic Introduction — Solids Grow When Warm",
+        "2. Fundamental Concepts (NEB 2019, 2021, 2022, 2024)",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Linear Expansion — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Linear Expansion labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "$\\Delta L = \\alpha L \\Delta T$; α in K⁻¹; steel 12×10⁻⁶.",
+        "Clock: T = 2π√(L/g) grows with L — summer slow.",
+        "- ΔL = αLΔT; L_T = L₀(1 + αΔT)\n- α = ΔL/(LΔT)\n- T_pendulum = 2π√(L/g)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Linear Expansion",
+    "classification": "Syllabus topic",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Solids expand on heating according to $\\Delta L = \\alpha L \\Delta T$, where the **coefficient of linear expansion** α (K⁻¹) is the fractional length increase per degree (NEB 2019, 2022 definitions). It is measured by fixing one end of a rod and reading the tiny extension at the other with a micrometer screw or optical lever while the temperature rises by ΔT. NEB's numericals: α = 1.7×10⁻⁵ K⁻¹ from a 1 m rod growing 1.7 mm per 100 °C (2019); a 1 m rod over 80 °C gains 0.96 mm (2021); a 2 m steel rod over 100 °C gains 2.4 mm (2024). Consequences are everywhere — and a pendulum clock **loses time in summer** because $T = 2\\pi\\sqrt{L/g}$ lengthens with the rod (NEB 2024).",
+          "**One coefficient, three expansions:** α (linear), β = 2α (superficial), γ = 3α (cubical).",
+          "$\\Delta L = \\alpha L \\Delta T$; α in K⁻¹; steel 12×10⁻⁶.",
+          "Clock: T = 2π√(L/g) grows with L — summer slow."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Solids Grow When Warm",
+          "2. Fundamental Concepts (NEB 2019, 2021, 2022, 2024)",
+          "3. Conceptual Relationships",
+          "4. Exam Orientation and Previous Year Questions (NEB)",
+          "\"The coefficient of linear expansion is the increase in length per unit original length per degree rise in temperature.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- ΔL = αLΔT; L_T = L₀(1 + αΔT)\n- α = ΔL/(LΔT)\n- T_pendulum = 2π√(L/g)"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***NEB 2024*** — 2 m steel rod, 100 °C rise: ΔL = 2.4 mm."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**α's unit is K⁻¹**, not K — it is per-degree fractional change.",
+          "**Clocks lose time in summer** because longer pendulum → longer period → slower ticking."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"ΔL = αLΔT — three multiplies, one answer.\"",
+          "Five PYQs in five years — this is the most-tested heat topic so far."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "**Numerical (3m): A brass rod 80 cm long at 15 °C is heated to 75 °C (α = 1.9×10⁻⁵ K⁻¹). Find ΔL.** — ΔL = 1.9×10⁻⁵ × 0.8 × 60 = 9.12×10⁻⁴ m ≈ 0.91 mm."
+        ]
+      }
+    ]
+  }
 }

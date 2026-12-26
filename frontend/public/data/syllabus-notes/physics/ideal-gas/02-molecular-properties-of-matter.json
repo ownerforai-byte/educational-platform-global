@@ -325,5 +325,418 @@
   ],
   "importantTasks": [
     "Compute one rms speed and one average translational KE."
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Molecular properties of matter — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Molecular properties of matter Ideal Gas diagram",
+      "schematic": true,
+      "nodes": [
+        "Ideal gas equation",
+        "Molecular properties of matter",
+        "1. Topic Introduction — Matter Made of Molecules",
+        "2. Fundamental Concepts",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Molecular properties of matter — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Molecular properties of matter labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Matter = many molecules + spacing + intermolecular forces + ceaseless motion.",
+        "Solids vibrate; liquids slide; gases fly freely.",
+        "- n = m/M; N = nN_A\n- N_A = 6.022×10²³ /mol\n- Loschmidt number ≈ 2.7×10¹⁹ /cm³ at STP"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "ideal-gas",
+    "syllabusIndex": 42,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Ideal gas equation"
+    ],
+    "leadsTo": [
+      "Kinetic-molecular model of an ideal gas",
+      "Derivation of pressure exerted by gas",
+      "Average translational kinetic energy of gas molecule"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Ideal Gas",
+    "nebPriorityScore": 69,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 42,
+    "nebQuestionNumbers": "Group B SAQ (5 marks)",
+    "askingPattern": "Group B SAQ (5 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Ideal Gas), \"Molecular properties of matter\" is a quantitative concept topic. It builds on: Ideal gas equation. It prepares the learner for: Kinetic-molecular model of an ideal gas; Derivation of pressure exerted by gas. NEB asks it through Group B SAQ (5 marks).",
+    "coreConcept": "One picture, three states: spacing and force strength explain every macroscopic difference.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Ideal gas equation before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "One picture, three states: spacing and force strength explain every macroscopic difference."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Matter = many molecules + spacing + intermolecular forces + ceaseless motion. · Solids vibrate; liquids slide; gases fly freely. · One picture, three states: spacing and force strength explain every macroscopic difference."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- n = m/M; N = nN_A\n- N_A = 6.022×10²³ /mol\n- Loschmidt number ≈ 2.7×10¹⁹ /cm³ at STP · State-Dependent Molecular Spacing: In gases, intermolecular spacing $\\gg$ molecular diameter ($\\sim 10\\times$); in liquids, spacing $\\approx$ molecular diameter; in solids, molecules are locked in a lattice. This spacing determines the dominant energy (KE in gases, PE in solids) and compressibility. · Intermolecular vs Intramolecular Forces: Intermolecular forces (van der Waals, H-bonding, dipole-dipole) are weak ($\\sim 1-100$ kJ/mol) and govern phase changes. Intramolecular (chemical) bonds are strong ($\\sim 100-1000$ kJ/mol) and govern molecular structure. Phase transitions break intermolecular bonds, not intramolecular ones. · Mean Free Path $\\lambda \\propto 1/(n\\sigma)$: The average distance between collisions $\\lambda = 1/(\\sqrt{2}n\\sigma)$ decreases with number density $n$ and collision cross-section $\\sigma$. At STP for air, $\\lambda \\approx 68$ nm; at low pressure (vacuum), $\\lambda$ can reach kilometers, enabling ballistic transport."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Matter Made of Molecules → 2. Fundamental Concepts → 3. Conceptual Relationships → 4. Exam Orientation and Previous Year Questions (NEB)"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "State-Dependent Molecular Spacing: In gases, intermolecular spacing $\\gg$ molecular diameter ($\\sim 10\\times$); in liquids, spacing $\\approx$ molecular diameter; in solids, molecules are locked in a lattice. This spacing determines the dominant energy (KE in gases, PE in solids) and compressibility. · Intermolecular vs Intramolecular Forces: Intermolecular forces (van der Waals, H-bonding, dipole-dipole) are weak ($\\sim 1-100$ kJ/mol) and govern phase changes. Intramolecular (chemical) bonds are strong ($\\sim 100-1000$ kJ/mol) and govern molecular structure. Phase transitions break intermolecular bonds, not intramolecular ones. · Mean Free Path $\\lambda \\propto 1/(n\\sigma)$: The average distance between collisions $\\lambda = 1/(\\sqrt{2}n\\sigma)$ decreases with number density $n$ and collision cross-section $\\sigma$. At STP for air, $\\lambda \\approx 68$ nm; at low pressure (vacuum), $\\lambda$ can reach kilometers, enabling ballistic transport."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "One drop of water — ~10²¹ molecules, each ~3×10⁻¹⁰ m across. · Why can gases be compressed but solids not?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "The state-comparison table is the likely 3m answer format. · N = (mass/M) × N_A: 4 g of helium (M = 4) is 1 mol = 6.022 × 10²³ atoms — molecule counting for gas-law problems runs through the mole, and the molar mass is the bridge."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Ideal gas equation",
+      "Read the core definition: One picture, three states: spacing and force strength explain every macroscopic difference.",
+      "Study 1. Topic Introduction — Matter Made of Molecules",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Conceptual Relationships",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Matter Made of Molecules",
+        "2. Fundamental Concepts",
+        "3. Conceptual Relationships",
+        "4. Exam Orientation and Previous Year Questions (NEB)"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "*…",
+        "**…",
+        "**M…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "*…",
+        "**…"
+      ],
+      "applications": [
+        "…",
+        "W…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "E…",
+        "Ex…"
+      ],
+      "examFocus": [
+        "…",
+        "N…"
+      ]
+    },
+    "summary": "Matter is a swarm of molecules: ~10²³ of them per mole ($N_A = 6.022\\times10^{23}$), each ~10⁻¹⁰ m across, attracting strongly at close range and repelling fiercely below that. The **state of matter** is set by spacing and force balance: solids vibrate about fixed lattice sites (fixed shape), liquids slide past neighbours (fixed volume, fluid shape), gases fly nearly freely through ~10× wider spaces (compressible, container-filling). A drop of water holds ~10²¹ molecules; a cubic centimetre of air at STP holds 2.7×10¹⁹. The kinetic theory of the next topics turns this picture into pressure and temperature."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**Numerical (2m): Find the number of molecules in 4 g of oxygen (O₂, M = 32 g/mol).** — n = 4/32 = 0.125 mol → N = 0.125 × 6.022×10²³ = 7.5×10²² molecules.",
+      "***One drop of water*** — ~10²¹ molecules, each ~3×10⁻¹⁰ m across.",
+      "Explain: Matter = many molecules + spacing + intermolecular forces + ceaseless motion.",
+      "Explain: Solids vibrate; liquids slide; gases fly freely."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Molecular properties of matter\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Molecular properties of matter — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Matter = many molecules + spacing + intermolecular forces + ceaseless motion.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Solids vibrate; liquids slide; gases fly freely.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- n = m/M; N = nN_A\n- N_A = 6.022×10²³ /mol\n- Loschmidt number ≈ 2.7×10¹⁹ /cm³ at STP",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "One picture, three states: spacing and force strength explain every macroscopic difference.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Moles vs molecules",
+          "divide mass by molar mass to get moles; multiply by N_A to get molecules."
+        ],
+        [
+          "Diatomic masses",
+          "H₂ is 2 g/mol, O₂ is 32 g/mol — count both atoms."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- n = m/M; N = nN_A\n- N_A = 6.022×10²³ /mol\n- Loschmidt number ≈ 2.7×10¹⁹ /cm³ at STP",
+          "State symbols and conditions"
+        ],
+        [
+          "Condition / bound",
+          "State-Dependent Molecular Spacing: In gases, intermolecular spacing $\\gg$ molecular diameter ($\\sim 10\\times$); in liquids, spacing $\\approx$ molecular diameter; in solids, molecules are locked in a lattice. This spacing…",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Intermolecular vs Intramolecular Forces: Intermolecular forces (van der Waals, H-bonding, dipole-dipole) are weak ($\\sim 1-100$ kJ/mol) and govern phase changes. Intramolecular (chemical) bonds are strong ($\\sim 100-1000…",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Mean Free Path $\\lambda \\propto 1/(n\\sigma)$: The average distance between collisions $\\lambda = 1/(\\sqrt{2}n\\sigma)$ decreases with number density $n$ and collision cross-section $\\sigma$. At STP for air, $\\lambda \\appr…",
+          "Check before applying"
+        ],
+        [
+          "Exam shortcut",
+          "N = (mass/M) × N_A: 4 g of helium (M = 4) is 1 mol = 6.022 × 10²³ atoms — molecule counting for gas-law problems runs through the mole, and the molar mass is the bridge.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Avogadro's number is:",
+          "A",
+          "Molecules per mole."
+        ],
+        [
+          "Q2",
+          "Gas molecules are separated by roughly how many molecular diameters?",
+          "B",
+          "~10× spacing — hence compressibility."
+        ],
+        [
+          "Q3",
+          "In solids, molecules mainly:",
+          "B",
+          "Lattice vibration."
+        ],
+        [
+          "Q4",
+          "Intermolecular forces in an ideal gas are:",
+          "B",
+          "Idealisation of the kinetic model."
+        ],
+        [
+          "Q5",
+          "Molecules in 2 g of H₂ (M = 2 g/mol):",
+          "B",
+          "1 mol × N_A."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Molecular properties of matter — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Molecular properties of matter Ideal Gas diagram",
+      "schematic": true,
+      "nodes": [
+        "Ideal gas equation",
+        "Molecular properties of matter",
+        "1. Topic Introduction — Matter Made of Molecules",
+        "2. Fundamental Concepts",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Molecular properties of matter — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Molecular properties of matter labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Matter = many molecules + spacing + intermolecular forces + ceaseless motion.",
+        "Solids vibrate; liquids slide; gases fly freely.",
+        "- n = m/M; N = nN_A\n- N_A = 6.022×10²³ /mol\n- Loschmidt number ≈ 2.7×10¹⁹ /cm³ at STP"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Molecular properties of matter",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Matter is a swarm of molecules: ~10²³ of them per mole ($N_A = 6.022\\times10^{23}$), each ~10⁻¹⁰ m across, attracting strongly at close range and repelling fiercely below that. The **state of matter** is set by spacing and force balance: solids vibrate about fixed lattice sites (fixed shape), liquids slide past neighbours (fixed volume, fluid shape), gases fly nearly freely through ~10× wider spaces (compressible, container-filling). A drop of water holds ~10²¹ molecules; a cubic centimetre of air at STP holds 2.7×10¹⁹. The kinetic theory of the next topics turns this picture into pressure and temperature.",
+          "**One picture, three states:** spacing and force strength explain every macroscopic difference.",
+          "Matter = many molecules + spacing + intermolecular forces + ceaseless motion.",
+          "Solids vibrate; liquids slide; gases fly freely."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Matter Made of Molecules",
+          "2. Fundamental Concepts",
+          "3. Conceptual Relationships",
+          "4. Exam Orientation and Previous Year Questions (NEB)",
+          "\"Matter is composed of a large number of molecules separated by spaces and held by intermolecular forces.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- n = m/M; N = nN_A\n- N_A = 6.022×10²³ /mol\n- Loschmidt number ≈ 2.7×10¹⁹ /cm³ at STP",
+          "**State-Dependent Molecular Spacing:** In gases, intermolecular spacing $\\gg$ molecular diameter ($\\sim 10\\times$); in liquids, spacing $\\approx$ molecular diameter; in solids, molecules are locked in a lattice. This spacing determines the dominant energy (KE in gases, PE in solids) and compressibility.",
+          "**Intermolecular vs Intramolecular Forces:** Intermolecular forces (van der Waals, H-bonding, dipole-dipole) are weak ($\\sim 1-100$ kJ/mol) and govern phase changes. Intramolecular (chemical) bonds are strong ($\\sim 100-1000$ kJ/mol) and govern molecular structure. Phase transitions break intermolecular bonds, not intramolecular ones.",
+          "**Mean Free Path $\\lambda \\propto 1/(n\\sigma)$:** The average distance between collisions $\\lambda = 1/(\\sqrt{2}n\\sigma)$ decreases with number density $n$ and collision cross-section $\\sigma$. At STP for air, $\\lambda \\approx 68$ nm; at low pressure (vacuum), $\\lambda$ can reach kilometers, enabling ballistic transport."
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***One drop of water*** — ~10²¹ molecules, each ~3×10⁻¹⁰ m across."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**Moles vs molecules:** divide mass by molar mass to get moles; multiply by N_A to get molecules.",
+          "**Diatomic masses:** H₂ is 2 g/mol, O₂ is 32 g/mol — count both atoms."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "N = (mass/M) × N_A: 4 g of helium (M = 4) is 1 mol = 6.022 × 10²³ atoms — molecule counting for gas-law problems runs through the mole, and the molar mass is the bridge.",
+          "The state-comparison table is the likely 3m answer format."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks)",
+          "**Numerical (2m): Find the number of molecules in 4 g of oxygen (O₂, M = 32 g/mol).** — n = 4/32 = 0.125 mol → N = 0.125 × 6.022×10²³ = 7.5×10²² molecules."
+        ]
+      }
+    ]
+  }
 }

@@ -277,5 +277,60 @@
     "provider": "nvidia",
     "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
     "createdAt": "2026-12-26T05:54:05Z"
+  },
+  {
+    "question": "Evaluate the definite integral $\\int_{0}^{\\pi/2} \\sin x \\cos x \\, dx$. A) 0 B) 1/4 C) 1/2 D) 1",
+    "answer": "C) 1/2",
+    "explanation": "First, use the identity sin x cos x = (1/2) sin 2x, so the integrand becomes (1/2) sin 2x. Second, the antiderivative is (1/2) * (-cos 2x / 2) = -cos 2x / 4. Third, evaluating from 0 to pi/2 gives [-cos(pi)/4] - [-cos(0)/4] = (1/4) - (-1/4) = 1/2.",
+    "kind": "cee",
+    "subject": "mathematics",
+    "classLevel": "class-12",
+    "provider": "sybil",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "createdAt": "2026-12-26T08:40:56Z"
+  },
+  {
+    "question": "A committee of 3 members is to be formed from 5 men and 4 women. In how many ways can the committee be formed so that it contains exactly 2 women?\nA) 30\nB) 40\nC) 60\nD) 20",
+    "answer": "A) 30",
+    "explanation": "First, count the ways to choose the 2 women from the 4 available: C(4,2) = 4!/(2!·2!) = 6. Second, since the committee has exactly 3 members and 2 of them are women, the remaining 1 member must be a man, chosen from 5 men in C(5,1) = 5 ways. Third, by the multiplication principle, the total number of committees is 6 × 5 = 30 (each pair of women can be combined with each of the 5 men). This matches option A.",
+    "kind": "cee",
+    "subject": "mathematics",
+    "classLevel": "class-11",
+    "provider": "subq",
+    "model": "subq-savant-1.4",
+    "createdAt": "2026-12-26T08:41:52Z"
+  },
+  {
+    "question": "If the quadratic equation x^2 - (k+1)x + k = 0 has equal roots, then the value of k is A) 0 B) 1 C) 2 D) -1",
+    "answer": "B) 1",
+    "explanation": "First, a quadratic has equal roots only when its discriminant is zero. Second, compute the discriminant for the given equation: D = (k+1)^2 - 4·1·k = (k+1)^2 - 4k. Third, set D = 0, expand and simplify to obtain (k-1)^2 = 0, giving k = 1, which corresponds to option B.",
+    "kind": "cee",
+    "subject": "mathematics",
+    "classLevel": "class-12",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T08:42:47Z"
+  },
+  {
+    "question": "Evaluate: $\\lim_{x \\to 0} \\dfrac{\\sin 3x}{\\sin 5x}$ A) $\\dfrac{3}{5}$ B) $\\dfrac{5}{3}$ C) $1$ D) $0$",
+    "answer": "A) $\\dfrac{3}{5}$",
+    "explanation": "First, recall the standard Class 11 limit $\\lim_{x \\to 0} \\dfrac{\\sin ax}{x} = a$, which is the key tool here. Second, rewrite the expression as $\\dfrac{\\sin 3x}{\\sin 5x} = \\dfrac{\\sin 3x}{3x} \\times \\dfrac{5x}{\\sin 5x} \\times \\dfrac{3x}{5x}$, so that each sine term matches its standard form. Third, as $x \\to 0$, both $\\dfrac{\\sin 3x}{3x} \\to 1$ and $\\dfrac{\\sin 5x}{5x} \\to 1$, leaving the limit equal to $\\dfrac{3x}{5x} = \\dfrac{3}{5}$, confirming option A.",
+    "kind": "cee",
+    "subject": "mathematics",
+    "classLevel": "class-11",
+    "provider": "sybil",
+    "model": "zai-org/GLM-5.3-Flash",
+    "createdAt": "2026-12-26T08:43:59Z"
+  },
+  {
+    "question": "If A = \\begin{pmatrix} 1 & 2 & 3 \\ 4 & 5 & 6 \\ 7 & 8 & 9 \\end{pmatrix}, then \\det(A) equals",
+    "answer": "A) 0",
+    "explanation": "First, observe the rows of matrix A. The sum of the first and third rows is (1+7, 2+8, 3+9) = (8,10,12), which is exactly twice the second row (2·(4,5,6) = (8,10,12)). This shows that the rows are linearly dependent, so the matrix is singular and its determinant must be zero. Hence the correct option is A) 0.",
+    "kind": "cee",
+    "subject": "mathematics",
+    "classLevel": "class-12",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T08:45:11Z"
   }
 ]

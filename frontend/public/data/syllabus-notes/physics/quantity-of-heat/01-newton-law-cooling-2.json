@@ -200,5 +200,409 @@
   ],
   "importantStatements": [
     "\"The rate of loss of heat is proportional to the excess temperature of the body over its surroundings.\""
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Newton's Law of Cooling — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Newton's Law of Cooling Quantity of Heat diagram",
+      "schematic": true,
+      "nodes": [
+        "Quantity of Heat",
+        "Newton's Law of Cooling",
+        "Quantity of heat",
+        "Diagram: Newton law cooling - figure 1",
+        "Diagram: Newton law cooling - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Newton's Law of Cooling — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Newton's Law of Cooling labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "−dQ/dt = k(T − T_s); T − T_s = (T₀ − T_s)e^(−kt/mc)."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "quantity-of-heat",
+    "syllabusIndex": 67,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [
+      "Measurement of specific heat capacity of solids and liquids",
+      "Change of phases: latent heat",
+      "Specific latent heat of fusion and vaporization"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Law & principle",
+    "bloomLevel": "Understand",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Quantity of Heat",
+    "nebPriorityScore": 58,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 67,
+    "nebQuestionNumbers": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group A MCQ (1 mark) / Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Quantity of Heat), \"Newton's Law of Cooling\" is a law & principle topic. It is an entry concept of this unit. It prepares the learner for: Measurement of specific heat capacity of solids and liquids; Change of phases: latent heat. NEB asks it through Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Newton's law linearises the fourth-power radiation law for small excess temperatures: (T⁴ − T_s⁴) ≈ 4T_s³(T − T_s) — proportionality to excess emerges from the binomial expansion.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: Quantity of Heat."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Newton's law linearises the fourth-power radiation law for small excess temperatures: (T⁴ − T_s⁴) ≈ 4T_s³(T − T_s) — proportionality to excess emerges from the binomial expansion."
+      },
+      {
+        "stage": "Key principles",
+        "content": "−dQ/dt = k(T − T_s); T − T_s = (T₀ − T_s)e^(−kt/mc). · Newton's law linearises the fourth-power radiation law for small excess temperatures: (T⁴ − T_s⁴) ≈ 4T_s³(T − T_s) — proportionality to excess emerges from the binomial expansion. · The excess temperature θ = T − T_s decays exponentially: θ = θ₀e^(−kt) — halving time t½ = 0.693/k is independent of the starting temperature."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Application formula for Newton's Law of Cooling · Derivation result for Newton's Law of Cooling"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Quantity of heat → Diagram: Newton law cooling - figure 1 → Diagram: Newton law cooling - figure 2 → Diagram: Newton law cooling - figure 3"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Real-world application of Newton's Law of Cooling · Practical demonstration of Newton's Law of Cooling concepts · Diagram-based question on Newton's Law of Cooling"
+      },
+      {
+        "stage": "Exam link",
+        "content": "State the law's validity conditions (small ΔT, still air or forced convection) — often asked. · Practice previous year questions on Newton's Law of Cooling · Learn the derivations for Newton's Law of Cooling thoroughly"
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Quantity of Heat",
+      "Read the core definition: Newton's law linearises the fourth-power radiation law for small excess temperatures: (T⁴ − T_s⁴) ≈ 4T_s³(T − T_s) — proportionality to exce…",
+      "Study Quantity of heat",
+      "Study Diagram: Newton law cooling - figure 1",
+      "Study Diagram: Newton law cooling - figure 2",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "N…",
+        "Th…"
+      ],
+      "mechanism": [
+        "Quantity of heat",
+        "Diagram: Newton law cooling - figure 1",
+        "Diagram: Newton law cooling - figure 2",
+        "Diagram: Newton law cooling - figure 3"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "D…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "P…",
+        "Di…",
+        "App…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…",
+        "❌ N…"
+      ],
+      "workedPractice": [
+        "…",
+        "Q…",
+        "Q4…",
+        "Q5.…"
+      ],
+      "examFocus": [
+        "…",
+        "P…",
+        "Le…",
+        "Rev…"
+      ]
+    },
+    "summary": "Newton's Law of Cooling is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics."
+  },
+  "comprehension": {
+    "bloomLevel": "Understand",
+    "conceptualQuestions": [
+      "Q2. Solve problems related to Newton's Law of Cooling.",
+      "Q3. Differentiate between various aspects of Newton's Law of Cooling.",
+      "Q4. Derive the key formula related to Newton's Law of Cooling.",
+      "Q5. What are the applications of Newton's Law of Cooling?",
+      "Real-world application of Newton's Law of Cooling"
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Newton's Law of Cooling\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Newton's Law of Cooling — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "−dQ/dt = k(T − T_s); T − T_s = (T₀ − T_s)e^(−kt/mc).",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Newton's law linearises the fourth-power radiation law for small excess temperatures: (T⁴ − T_s⁴) ≈ 4T_s³(T − T_s) — proportionality to excess emerges from the binomial expansion.",
+          "definition"
+        ],
+        [
+          "Core concept",
+          "The excess temperature θ = T − T_s decays exponentially: θ = θ₀e^(−kt) — halving time t½ = 0.693/k is independent of the starting temperature.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ Newton's law of cooling tells you the exact time of death. ✅ It gives an ESTIMATE. The model ignores many factors (clothing, body size, air movement, humidity) that affect real cooling rates."
+        ],
+        [
+          "Common error",
+          "❌ The law works equally well for very large temperature differences (e.g., a red-hot iron in air). ✅ For large $\\Delta T$, radiation ($\\propto T^4$) dominates over convection, and Newton's linear law becomes inaccurate."
+        ],
+        [
+          "Common error",
+          "❌ A larger object always cools faster. ✅ Larger objects have larger heat capacity ($mc$), which slows cooling. The cooling RATE depends on the ratio $k/(mc)$, not just on size."
+        ],
+        [
+          "Common error",
+          "❌ Newton's law of cooling is the same as the Stefan-Boltzmann law. ✅ Newton's law is linear ($d\\theta/dt \\propto \\theta - \\theta_0$). Stefan-Boltzmann is quartic ($\\propto T^4 - T_0^4$). Newton's law is an approximation valid for small $\\De…"
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Two-reading problems: measure the excess at two times, take the ratio, solve for k in one logarithm — θ₂/θ₁ = e^(−k(t₂−t₁)).",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "State the validity condition ('small excess') in every derivation — it is the mark separating Newton's law from Stefan's law.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Newton's cooling law states the rate of cooling is proportional to:",
+          "B",
+          "T − T_s."
+        ],
+        [
+          "Q2",
+          "Newton's law of cooling is valid for:",
+          "B",
+          "Linear approximation."
+        ],
+        [
+          "Q3",
+          "Which statement about Newton's Law of Cooling is FALSE?",
+          "C"
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Force–acceleration relation",
+      "type": "line-graph",
+      "xAxis": "Net force (N)",
+      "yAxis": "Acceleration (m/s²)",
+      "relation": "F = ma (linear through origin, slope = 1/m)",
+      "shapeDescription": "Straight line through origin; steeper for smaller mass",
+      "examUse": "Interpret slope and predict change when mass doubles",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Newton's Law of Cooling — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Newton's Law of Cooling Quantity of Heat diagram",
+      "schematic": true,
+      "nodes": [
+        "Quantity of Heat",
+        "Newton's Law of Cooling",
+        "Quantity of heat",
+        "Diagram: Newton law cooling - figure 1",
+        "Diagram: Newton law cooling - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Newton's Law of Cooling — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Newton's Law of Cooling labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "−dQ/dt = k(T − T_s); T − T_s = (T₀ − T_s)e^(−kt/mc)."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Newton's Law of Cooling",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Newton's Law of Cooling is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
+          "Newton's law linearises the fourth-power radiation law for small excess temperatures: (T⁴ − T_s⁴) ≈ 4T_s³(T − T_s) — proportionality to excess emerges from the binomial expansion.",
+          "The excess temperature θ = T − T_s decays exponentially: θ = θ₀e^(−kt) — halving time t½ = 0.693/k is independent of the starting temperature.",
+          "−dQ/dt = k(T − T_s); T − T_s = (T₀ − T_s)e^(−kt/mc)."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Quantity of heat",
+          "Diagram: Newton law cooling - figure 1",
+          "Diagram: Newton law cooling - figure 2",
+          "Diagram: Newton law cooling - figure 3",
+          "\"The rate of loss of heat is proportional to the excess temperature of the body over its surroundings.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": []
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Real-world application of Newton's Law of Cooling",
+          "Practical demonstration of Newton's Law of Cooling concepts",
+          "Diagram-based question on Newton's Law of Cooling",
+          "Application in daily life involving Newton's Law of Cooling"
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ Newton's law of cooling tells you the exact time of death. ✅ It gives an ESTIMATE. The model ignores many factors (clothing, body size, air movement, humidity) that affect real cooling rates.",
+          "❌ The law works equally well for very large temperature differences (e.g., a red-hot iron in air). ✅ For large $\\Delta T$, radiation ($\\propto T^4$) dominates over convection, and Newton's linear law becomes inaccurate.",
+          "❌ A larger object always cools faster. ✅ Larger objects have larger heat capacity ($mc$), which slows cooling. The cooling RATE depends on the ratio $k/(mc)$, not just on size.",
+          "❌ Newton's law of cooling is the same as the Stefan-Boltzmann law. ✅ Newton's law is linear ($d\\theta/dt \\propto \\theta - \\theta_0$). Stefan-Boltzmann is quartic ($\\propto T^4 - T_0^4$). Newton's law is an approximation valid for small $\\Delta T$."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Two-reading problems: measure the excess at two times, take the ratio, solve for k in one logarithm — θ₂/θ₁ = e^(−k(t₂−t₁)).",
+          "State the validity condition ('small excess') in every derivation — it is the mark separating Newton's law from Stefan's law.",
+          "State the law's validity conditions (small ΔT, still air or forced convection) — often asked.",
+          "Practice previous year questions on Newton's Law of Cooling"
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "Q2. Solve problems related to Newton's Law of Cooling.",
+          "Q3. Differentiate between various aspects of Newton's Law of Cooling."
+        ]
+      }
+    ]
+  }
 }

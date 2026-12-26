@@ -276,5 +276,384 @@
   "numericals": [
     "Problem: A liquid's apparent γ = 8×10⁻⁴ K⁻¹ in a glass vessel with γ_glass = 2.7×10⁻⁵ K⁻¹. Find the absolute γ.",
     "Problem: Anomalous expansion of water — explain why lakes freeze from the top at 4 °C."
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Liquid expansion: absolute and apparent — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Liquid expansion: absolute and apparent Thermal Expansion diagram",
+      "schematic": true,
+      "nodes": [
+        "Cubical expansion, superficial expansion and their relation with linear expansion",
+        "Liquid expansion: absolute and apparent",
+        "1. Topic Introduction — Liquids Take the Shape of the Question",
+        "2. Fundamental Concepts",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Liquid expansion: absolute and apparent — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Liquid expansion: absolute and apparent labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "γ_r = γ_a + γ_g; water's maximum density at 4 °C.",
+        "Anomaly → ice floats → lakes freeze top-down → aquatic life survives at ~4 °C.",
+        "- γ_r = γ_a + γ_g\n- ρ_T = ρ₀/(1 + γ_rΔT)\n- Water: max density at 4 °C"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "thermal-expansion",
+    "syllabusIndex": 66,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Linear expansion and its measurement",
+      "Cubical expansion, superficial expansion and their relation with linear expansion"
+    ],
+    "leadsTo": [
+      "Dulong and Petit method of determining expansivity of liquid"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Thermal Expansion",
+    "nebPriorityScore": 58,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 66,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Thermal Expansion), \"Liquid expansion: absolute and apparent\" is a quantitative concept topic. It builds on: Linear expansion and its measurement; Cubical expansion, superficial expansion and their relation with linear expansion. It prepares the learner for: Dulong and Petit method of determining expansivity of liquid. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "The 4 °C refuge: the anomaly stratifies winter lakes with dense 4 °C water at the bottom.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Linear expansion and its measurement and Cubical expansion, superficial expansion and their relation with linear expansion before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "The 4 °C refuge: the anomaly stratifies winter lakes with dense 4 °C water at the bottom."
+      },
+      {
+        "stage": "Key principles",
+        "content": "γ_r = γ_a + γ_g; water's maximum density at 4 °C. · Anomaly → ice floats → lakes freeze top-down → aquatic life survives at ~4 °C. · The 4 °C refuge: the anomaly stratifies winter lakes with dense 4 °C water at the bottom."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- γ_r = γ_a + γ_g\n- ρ_T = ρ₀/(1 + γ_rΔT)\n- Water: max density at 4 °C"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Liquids Take the Shape of the Question → 2. Fundamental Concepts → 3. Conceptual Relationships → 4. Exam Orientation and Previous Year Questions (NEB)"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "NEB 2024 — anomaly + aquatic life: ice insulates; fish live in the unfrozen 4 °C layer. · Why does a mercury thermometer's reading change if you warm the bulb after reading?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "The 2024 question is a 3m explanation — write the lake-stratification chain in order. · \"Anomaly answer: 0–4 °C contracts → max density 4 °C → ice floats → insulated lake → life survives.\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Cubical expansion, superficial expansion and their relation with linear expansion",
+      "Read the core definition: The 4 °C refuge: the anomaly stratifies winter lakes with dense 4 °C water at the bottom.",
+      "Study 1. Topic Introduction — Liquids Take the Shape of the Question",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Conceptual Relationships",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Liquids Take the Shape of the Question",
+        "2. Fundamental Concepts",
+        "3. Conceptual Relationships",
+        "4. Exam Orientation and Previous Year Questions (NEB)"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "W…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "D…",
+        "De…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "A heated liquid's true growth is its **absolute (real) expansion** $\\Delta V_r = \\gamma_r V_0 \\Delta T$, but a vessel observer sees only the **apparent expansion** $\\Delta V_a = \\gamma_a V_0 \\Delta T$, because the vessel's cavity expands too: $\\gamma_r = \\gamma_a + \\gamma_g$ (γ_g = 3α of the vessel material). Density falls as $\\rho_T = \\rho_0/(1+\\gamma_r\\Delta T)$. **Water is anomalous**: between 0 °C and 4 °C it *contracts* on heating, reaching maximum density at 4 °C — so winter lakes stratify with 4 °C water at the bottom, ice forms and floats on top as an insulating blanket, and aquatic life survives (NEB 2024, 3m)."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**Numerical (3m): A liquid shows apparent γ_a = 1.2×10⁻⁴ K⁻¹ in a copper vessel (α_Cu = 1.7×10⁻⁵ K⁻¹). Find γ_r.** — γ_g = 3α = 5.1×10⁻⁵; γ_r = 1.2×10⁻⁴ + 5.1×10⁻⁵ = 1.71×10⁻⁴ K⁻¹.",
+      "***NEB 2024*** — anomaly + aquatic life: ice insulates; fish live in the unfrozen 4 °C layer.",
+      "Explain: γ_r = γ_a + γ_g; water's maximum density at 4 °C.",
+      "Explain: Anomaly → ice floats → lakes freeze top-down → aquatic life survives at ~4 °C."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Liquid expansion: absolute and apparent\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Liquid expansion: absolute and apparent — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "γ_r = γ_a + γ_g; water's maximum density at 4 °C.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Anomaly → ice floats → lakes freeze top-down → aquatic life survives at ~4 °C.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- γ_r = γ_a + γ_g\n- ρ_T = ρ₀/(1 + γ_rΔT)\n- Water: max density at 4 °C",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "The 4 °C refuge: the anomaly stratifies winter lakes with dense 4 °C water at the bottom.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Real vs apparent",
+          "you see the apparent; the real includes the vessel's own expansion — γ_r = γ_a + γ_g."
+        ],
+        [
+          "Water's anomaly is 0–4 °C only",
+          "above 4 °C water behaves normally."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- γ_r = γ_a + γ_g\n- ρ_T = ρ₀/(1 + γ_rΔT)\n- Water: max density at 4 °C",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "\"Anomaly answer: 0–4 °C contracts → max density 4 °C → ice floats → insulated lake → life survives.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "γ_absolute = γ_apparent +",
+          "B",
+          "Vessel expands too."
+        ],
+        [
+          "Q2",
+          "Water's density is maximum at:",
+          "B",
+          "Anomalous expansion."
+        ],
+        [
+          "Q3",
+          "Which statement about Liquid expansion: absolute and apparent is FALSE?",
+          "C"
+        ],
+        [
+          "Q4",
+          "Which statement about Liquid Expansion is FALSE?",
+          "C"
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Liquid expansion: absolute and apparent — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Liquid expansion: absolute and apparent Thermal Expansion diagram",
+      "schematic": true,
+      "nodes": [
+        "Cubical expansion, superficial expansion and their relation with linear expansion",
+        "Liquid expansion: absolute and apparent",
+        "1. Topic Introduction — Liquids Take the Shape of the Question",
+        "2. Fundamental Concepts",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Liquid expansion: absolute and apparent — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Liquid expansion: absolute and apparent labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "γ_r = γ_a + γ_g; water's maximum density at 4 °C.",
+        "Anomaly → ice floats → lakes freeze top-down → aquatic life survives at ~4 °C.",
+        "- γ_r = γ_a + γ_g\n- ρ_T = ρ₀/(1 + γ_rΔT)\n- Water: max density at 4 °C"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Liquid expansion: absolute and apparent",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "A heated liquid's true growth is its **absolute (real) expansion** $\\Delta V_r = \\gamma_r V_0 \\Delta T$, but a vessel observer sees only the **apparent expansion** $\\Delta V_a = \\gamma_a V_0 \\Delta T$, because the vessel's cavity expands too: $\\gamma_r = \\gamma_a + \\gamma_g$ (γ_g = 3α of the vessel material). Density falls as $\\rho_T = \\rho_0/(1+\\gamma_r\\Delta T)$. **Water is anomalous**: between 0 °C and 4 °C it *contracts* on heating, reaching maximum density at 4 °C — so winter lakes stratify with 4 °C water at the bottom, ice forms and floats on top as an insulating blanket, and aquatic life survives (NEB 2024, 3m).",
+          "**The 4 °C refuge:** the anomaly stratifies winter lakes with dense 4 °C water at the bottom.",
+          "γ_r = γ_a + γ_g; water's maximum density at 4 °C.",
+          "Anomaly → ice floats → lakes freeze top-down → aquatic life survives at ~4 °C."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Liquids Take the Shape of the Question",
+          "2. Fundamental Concepts",
+          "3. Conceptual Relationships",
+          "4. Exam Orientation and Previous Year Questions (NEB)",
+          "\"Water has maximum density at 4 °C; between 0 °C and 4 °C it contracts on heating.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- γ_r = γ_a + γ_g\n- ρ_T = ρ₀/(1 + γ_rΔT)\n- Water: max density at 4 °C"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***NEB 2024*** — anomaly + aquatic life: ice insulates; fish live in the unfrozen 4 °C layer."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**Real vs apparent:** you see the apparent; the real includes the vessel's own expansion: γ_r = γ_a + γ_g.",
+          "**Water's anomaly is 0–4 °C only** — above 4 °C water behaves normally."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"Anomaly answer: 0–4 °C contracts → max density 4 °C → ice floats → insulated lake → life survives.\"",
+          "The 2024 question is a 3m explanation — write the lake-stratification chain in order."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**Numerical (3m): A liquid shows apparent γ_a = 1.2×10⁻⁴ K⁻¹ in a copper vessel (α_Cu = 1.7×10⁻⁵ K⁻¹). Find γ_r.** — γ_g = 3α = 5.1×10⁻⁵; γ_r = 1.2×10⁻⁴ + 5.1×10⁻⁵ = 1.71×10⁻⁴ K⁻¹."
+        ]
+      }
+    ]
+  }
 }

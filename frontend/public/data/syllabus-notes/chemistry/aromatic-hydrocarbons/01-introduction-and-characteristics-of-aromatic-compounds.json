@@ -251,5 +251,382 @@
   ],
   "numericals": [
     "Problem: Count the π electrons in naphthalene and verify Huckel's rule."
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Introduction and characteristics of aromatic compounds — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Introduction and characteristics of aromatic compounds Aromatic Hydrocarbons diagram",
+      "schematic": true,
+      "nodes": [
+        "Aromatic Hydrocarbons",
+        "Introduction and characteristics of aromatic compounds",
+        "1. Topic Introduction — What \"Aromatic\" Means Now",
+        "2. Theorem Mirror — The Five Characteristics",
+        "Deep dive — the aromatic family tree",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Introduction and characteristics of aromatic compounds — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Introduction and characteristics of aromatic compounds labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Aromatic = cyclic + planar + fully conjugated + 4n+2 pi electrons + substitution over addition. Historical origin: fragrant plant extracts; modern meaning: electronic. Resonance energy of benzene ~150 kJ/mol - the price addition pays and substitution never does. Hydrogenation ladder: cyclohexene 120, diene 232, benzene 208 (expected 360) - the gap is the evidence. Cyclooctatetraene escapes antiaromaticity by puckering; cyclobutadiene cannot and is antiaromatic.",
+        "- Hückel: π electrons = 4n + 2 (n = 0, 1, 2, ...)\n- Resonance energy of benzene ≈ 150 kJ/mol (from hydrogenation: 360 − 208)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "aromatic-hydrocarbons",
+    "syllabusIndex": 97,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [
+      "Huckel's rule of aromaticity",
+      "Kekule structure of benzene",
+      "Resonance and isomerism in benzene"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Aromatic Hydrocarbons",
+    "nebPriorityScore": 57,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 97,
+    "nebQuestionNumbers": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group A MCQ (1 mark) / Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (Aromatic Hydrocarbons), \"Introduction and characteristics of aromatic compounds\" is a quantitative concept topic. It is an entry concept of this unit. It prepares the learner for: Huckel's rule of aromaticity; Kekule structure of benzene. NEB asks it through Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "The five-characteristic checklist is a decision procedure - count, then classify.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: Aromatic Hydrocarbons."
+      },
+      {
+        "stage": "Core concept",
+        "content": "The five-characteristic checklist is a decision procedure - count, then classify."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Aromatic = cyclic + planar + fully conjugated + 4n+2 pi electrons + substitution over addition. Historical origin: fragrant plant extracts; modern meaning: electronic. Resonance energy of benzene ~150 kJ/mol - the price addition pays and substitution never does. Hydrogenation ladder: cyclohexene 120, diene 232, benzene 208 (expected 360) - the gap is the evidence. Cyclooctatetraene escapes antiaromaticity by puckering; cyclobutadiene cannot and is antiaromatic. · The five-characteristic checklist is a decision procedure - count, then classify."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- Hückel: π electrons = 4n + 2 (n = 0, 1, 2, ...)\n- Resonance energy of benzene ≈ 150 kJ/mol (from hydrogenation: 360 − 208)"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — What \"Aromatic\" Means Now → 2. Theorem Mirror — The Five Characteristics → Deep dive — the aromatic family tree → 3. Deep Conceptual — Why Substitution Beats Addition"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "The hydrogenation ladder - 120, 232, 208 against an expected 360: the missing 152 kJ/mol is the aromatic stabilisation measured, not asserted. · Classify benzene, cyclobutadiene and cyclooctatetraene by the five-point checklist. · Explain why benzene's heat of hydrogenation is less than three times cyclohexene's."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Quote the resonance-energy number (~150 kJ/mol) when arguing substitution over addition - the mark lives in the quantity. · Count pi electrons first, planarity second - most classification errors are counting errors."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Aromatic Hydrocarbons",
+      "Read the core definition: The five-characteristic checklist is a decision procedure - count, then classify.",
+      "Study 1. Topic Introduction — What \"Aromatic\" Means Now",
+      "Study 2. Theorem Mirror — The Five Characteristics",
+      "Study Deep dive — the aromatic family tree",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "T…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — What \"Aromatic\" Means Now",
+        "2. Theorem Mirror — The Five Characteristics",
+        "Deep dive — the aromatic family tree",
+        "3. Deep Conceptual — Why Substitution Beats Addition"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "C…",
+        "Ex…",
+        "Pre…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…",
+        "❌ M…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "**N…"
+      ],
+      "examFocus": [
+        "…",
+        "C…"
+      ]
+    },
+    "summary": "Aromatic is an electronic verdict, not a smell: cyclic, planar, fully conjugated, 4n + 2 π electrons, and chemistry that substitutes rather than adds. The hydrogenation ladder (120, 232, 208 against 360 expected) measures the 152 kJ/mol of stabilisation that addition must repay and substitution never does; the counterexamples — antiaromatic cyclobutadiene and puckered, non-aromatic cyclooctatetraene — give the definition its teeth. Count the electrons, check the geometry, and the classification follows."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB-style (5m): List the characteristics of aromatic compounds and use them to show that benzene is aromatic.** — **Checklist:** (1) cyclic — six carbons in a ring; (2) planar — all carbons sp², the ring is flat; (3) fully conjugated — every carbon contributes a p orbital with no sp³ interruption; (4) π-electron count 4n + 2 — six π electrons = 4(1) + 2 ✓; (5) substitution preferred over addition — nitration, sulphonation, halogenation all proceed with the ring intact. **Verdict:** benzene satisfies every criterion ⟹ aromatic. **Deep point:** the checklist is ordered — planarity can *fail* a molecule that counts correctly (cyclooctatetraene), so count and geometry must both be checked, never one alone.",
+      "**NEB-style (6m): The heats of hydrogenation of cyclohexene, cyclohexa-1,3-diene and benzene are 120, 232 and 208 kJ/mol respectively. Show how these numbers measure aromatic stabilisation.** — **Per-bond baseline:** cyclohexene releases 120 kJ/mol for one double bond. **Extrapolated cyclohexatriene:** three isolated bonds ⟹ 3 × 120 = 360 kJ/mol expected. **Actual benzene:** 208 kJ/mol. **Missing energy:** 360 − 208 = **152 kJ/mol** — the resonance (aromatic stabilisation) energy: the energy benzene does *not* release because its π electrons are already delocalised and lower in energy than three localised bonds. **Consequence:** any reaction that destroys the aromatic π system (addition) must repay this energy and is disfavoured; substitution preserves it. **Deep point:** the ladder is the cleanest *experimental* demonstration in the unit — the stabilisation is not a drawing convention but a measured deficit in a calorimeter.",
+      "**NEB-style (5m): Explain why benzene burns with a smoky flame while cyclohexane burns with a cleaner flame.** — **Carbon fraction:** benzene C₆H₆ is 92.3% carbon (72/78); cyclohexane C₆H₁₂ is 85.7% (72/84). **Mechanism:** the higher the C : H ratio, the more incomplete the combustion in the flame's interior — unburnt carbon particles glow luminous yellow and escape as soot. **Reaction:** 2C₆H₆ + 15O₂ → 12CO₂ + 6H₂O. **Deep point:** the same argument ranks the whole family — benzene smokier than cyclohexene, smokier than cyclohexane; the flame is a rough C% meter, and examiners award the reasoning chain (composition ⟹ incomplete combustion ⟹ soot), not the observation alone.",
+      "**NEB-style (6m): Classify cyclobutadiene, benzene and cyclooctatetraene as aromatic, antiaromatic or non-aromatic, with reasons.** — **Cyclobutadiene (C₄H₄):** cyclic, planar, fully conjugated, 4 π electrons = 4n (n = 1) ⟹ fails 4n + 2 ⟹ **antiaromatic** — it cannot escape planarity (four-membered ring is rigidly flat) and pays the antiaromatic destabilisation; it exists only transiently at very low temperature. **Benzene:** 6 π = 4(1) + 2, planar, conjugated ⟹ **aromatic**. **Cyclooctatetraene (C₈H₈):** 8 π = 4n — the count fails, *but* the eight-membered ring is flexible: it puckers into a tub shape, breaking p-orbital overlap, becoming a normal conjugated-free polyene ⟹ **non-aromatic** (not antiaromatic — it escaped). **Deep point:** the classification has three outcomes, not two — \"antiaromatic\" is reserved for molecules forced to stay planar with a 4n count; a 4n molecule that puckers is simply non-aromatic, and the geometry check is what separates the two verdicts.",
+      "***The hydrogenation ladder*** - 120, 232, 208 against an expected 360: the missing 152 kJ/mol is the aromatic stabilisation measured, not asserted."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Introduction and characteristics of aromatic compounds\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Introduction and characteristics of aromatic compounds — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Aromatic = cyclic + planar + fully conjugated + 4n+2 pi electrons + substitution over addition. Historical origin: fragrant plant extracts; modern meaning: electronic. Resonance energy of benzene ~150 kJ/mol - the price…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- Hückel: π electrons = 4n + 2 (n = 0, 1, 2, ...)\n- Resonance energy of benzene ≈ 150 kJ/mol (from hydrogenation: 360 − 208)",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "The five-characteristic checklist is a decision procedure - count, then classify.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ All cells look the same under a microscope. ✅ Prokaryotic cells lack membrane-bound organelles; eukaryotic cells have them."
+        ],
+        [
+          "Common error",
+          "❌ DNA and RNA are identical in structure. ✅ DNA is double-stranded with deoxyribose and thymine; RNA is single-stranded with ribose and uracil."
+        ],
+        [
+          "Common error",
+          "❌ Mitosis produces genetically different cells. ✅ Mitosis produces genetically identical diploid daughter cells."
+        ],
+        [
+          "Common error",
+          "❌ Meiosis produces identical cells. ✅ Meiosis produces 4 genetically diverse haploid gametes."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- Hückel: π electrons = 4n + 2 (n = 0, 1, 2, ...)\n- Resonance energy of benzene ≈ 150 kJ/mol (from hydrogenation: 360 − 208)",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Count pi electrons first, planarity second - most classification errors are counting errors.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Aromatic compounds contain:",
+          "B",
+          "Benzene ring core."
+        ],
+        [
+          "Q2",
+          "Aromatic character is confirmed by:",
+          "B",
+          "Preference for substitution."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Introduction and characteristics of aromatic compounds — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Introduction and characteristics of aromatic compounds Aromatic Hydrocarbons diagram",
+      "schematic": true,
+      "nodes": [
+        "Aromatic Hydrocarbons",
+        "Introduction and characteristics of aromatic compounds",
+        "1. Topic Introduction — What \"Aromatic\" Means Now",
+        "2. Theorem Mirror — The Five Characteristics",
+        "Deep dive — the aromatic family tree",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Introduction and characteristics of aromatic compounds — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Introduction and characteristics of aromatic compounds labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Aromatic = cyclic + planar + fully conjugated + 4n+2 pi electrons + substitution over addition. Historical origin: fragrant plant extracts; modern meaning: electronic. Resonance energy of benzene ~150 kJ/mol - the price addition pays and substitution never does. Hydrogenation ladder: cyclohexene 120, diene 232, benzene 208 (expected 360) - the gap is the evidence. Cyclooctatetraene escapes antiaromaticity by puckering; cyclobutadiene cannot and is antiaromatic.",
+        "- Hückel: π electrons = 4n + 2 (n = 0, 1, 2, ...)\n- Resonance energy of benzene ≈ 150 kJ/mol (from hydrogenation: 360 − 208)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Introduction and characteristics of aromatic compounds",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Aromatic is an electronic verdict, not a smell: cyclic, planar, fully conjugated, 4n + 2 π electrons, and chemistry that substitutes rather than adds. The hydrogenation ladder (120, 232, 208 against 360 expected) measures the 152 kJ/mol of stabilisation that addition must repay and substitution never does; the counterexamples — antiaromatic cyclobutadiene and puckered, non-aromatic cyclooctatetraene — give the definition its teeth. Count the electrons, check the geometry, and the classification follows.",
+          "The five-characteristic checklist is a decision procedure - count, then classify.",
+          "Aromatic = cyclic + planar + fully conjugated + 4n+2 pi electrons + substitution over addition. Historical origin: fragrant plant extracts; modern meaning: electronic. Resonance energy of benzene ~150 kJ/mol - the price addition pays and substitution never does. Hydrogenation ladder: cyclohexene 120, diene 232, benzene 208 (expected 360) - the gap is the evidence. Cyclooctatetraene escapes antiaromaticity by puckering; cyclobutadiene cannot and is antiaromatic."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — What \"Aromatic\" Means Now",
+          "2. Theorem Mirror — The Five Characteristics",
+          "Deep dive — the aromatic family tree",
+          "3. Deep Conceptual — Why Substitution Beats Addition",
+          "Substitution preserves the aromatic sextet; addition destroys it - thermodynamics chooses substitution."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- Hückel: π electrons = 4n + 2 (n = 0, 1, 2, ...)\n- Resonance energy of benzene ≈ 150 kJ/mol (from hydrogenation: 360 − 208)"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***The hydrogenation ladder*** - 120, 232, 208 against an expected 360: the missing 152 kJ/mol is the aromatic stabilisation measured, not asserted."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ All cells look the same under a microscope. ✅ Prokaryotic cells lack membrane-bound organelles; eukaryotic cells have them.",
+          "❌ DNA and RNA are identical in structure. ✅ DNA is double-stranded with deoxyribose and thymine; RNA is single-stranded with ribose and uracil.",
+          "❌ Mitosis produces genetically different cells. ✅ Mitosis produces genetically identical diploid daughter cells.",
+          "❌ Meiosis produces identical cells. ✅ Meiosis produces 4 genetically diverse haploid gametes."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Count pi electrons first, planarity second - most classification errors are counting errors.",
+          "Quote the resonance-energy number (~150 kJ/mol) when arguing substitution over addition - the mark lives in the quantity."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**NEB-style (5m): List the characteristics of aromatic compounds and use them to show that benzene is aromatic.** — **Checklist:** (1) cyclic — six carbons in a ring; (2) planar — all carbons sp², the ring is flat; (3) fully conjugated — every carbon contributes a p orbital with no sp³ interruption; (4) π-electron count 4n + 2 — six π electrons = 4(1) + 2 ✓; (5) substitution preferred over addition — nitration, sulphonation, halogenation all proceed with the ring intact. **Verdict:** benzene satisfies every criterion ⟹ aromatic. **Deep point:** the checklist is ordered — planarity can *fail* a molecule that counts correctly (cyclooctatetraene), so count and geometry must both be checked, never one alone.",
+          "**NEB-style (6m): The heats of hydrogenation of cyclohexene, cyclohexa-1,3-diene and benzene are 120, 232 and 208 kJ/mol respectively. Show how these numbers measure aromatic stabilisation.** — **Per-bond baseline:** cyclohexene releases 120 kJ/mol for one double bond. **Extrapolated cyclohexatriene:** three isolated bonds ⟹ 3 × 120 = 360 kJ/mol expected. **Actual benzene:** 208 kJ/mol. **Missing energy:** 360 − 208 = **152 kJ/mol** — the resonance (aromatic stabilisation) energy: the energy benzene does *not* release because its π electrons are already delocalised and lower in energy than three localised bonds. **Consequence:** any reaction that destroys the aromatic π system (addition) must repay this energy and is disfavoured; substitution preserves it. **Deep point:** the ladder is the cleanest *experimental* demonstration in the unit — the stabilisation is not a drawing convention but a measured deficit in a calorimeter."
+        ]
+      }
+    ]
+  }
 }

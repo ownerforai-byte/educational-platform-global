@@ -221,6 +221,437 @@
       "caption": "Millikan oil drop experiment",
       "imageUrl": null,
       "searchQuery": "Millikan oil drop experiment diagram charge electron"
+    },
+    {
+      "title": "Electric charges; charging by induction — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Electric charges; charging by induction Electric Charges diagram",
+      "schematic": true,
+      "nodes": [
+        "Electric Charges",
+        "Electric charges; charging by induction",
+        "Electric charges",
+        "Diagram: Electric charges and charging by induction - figure 2",
+        "Diagram: Electric charges and charging by induction - figure 3",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Electric charges; charging by induction — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Electric charges; charging by induction labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Electric charge is quantized in integral multiples of $e = 1.602 \\times 10^{-19}\\,\\text{C}$.",
+        "Charge is an isolated invariant scalar conserved across all nuclear and electromagnetic interactions.",
+        "Induction charges a conductor with the sign opposite to that of the inducing charged body without contact loss.",
+        "Quantization of electric charge: $q = \\pm n e \\quad (n \\in \\mathbb{Z}^+)$",
+        "Conservation of electric charge: $\\sum q_{\\text{initial}} = \\sum q_{\\text{final}}$"
+      ],
+      "source": "hd-enrichment"
     }
-  ]
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "electric-charges",
+    "syllabusIndex": 103,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [
+      "Charging by induction",
+      "Coulomb's law: force between two point charges",
+      "Force between multiple electric charges"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Electric Charges",
+    "nebPriorityScore": 46,
+    "nebPriorityTier": "low",
+    "nebPriorityRank": 103,
+    "nebQuestionNumbers": "Group B SAQ (5 marks)",
+    "askingPattern": "Group B SAQ (5 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Electric Charges), \"Electric charges; charging by induction\" is a quantitative concept topic. It is an entry concept of this unit. It prepares the learner for: Charging by induction; Coulomb's law: force between two point charges. NEB asks it through Group B SAQ (5 marks).",
+    "coreConcept": "Quantization and conservation of electric charge.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: Electric Charges."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Quantization and conservation of electric charge."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Electric charge is quantized in integral multiples of $e = 1.602 \\times 10^{-19}\\,\\text{C}$. · Charge is an isolated invariant scalar conserved across all nuclear and electromagnetic interactions. · Induction charges a conductor with the sign opposite to that of the inducing charged body without contact loss. · Grounding neutralizes electrostatic potential by allowing electron exchange with Earth's infinite charge reservoir."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Quantization of electric charge: $q = \\pm n e \\quad (n \\in \\mathbb{Z}^+)$ · Conservation of electric charge: $\\sum q_{\\text{initial}} = \\sum q_{\\text{final}}$ · Charge sharing between identical conducting spheres in contact: $q' = \\frac{q_1 + q_2}{2}$ · Fractional quark composition of nucleon: $p = uud \\; (+1e), \\quad n = udd \\; (0)$"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Electric charges → Diagram: Electric charges and charging by induction - figure 2 → Diagram: Electric charges and charging by induction - figure 3 → Diagram: Electric charges and charging by induction - figure 4"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Electrostatic precipitators: Industrial smoke stacks ionize airborne fly ash and soot particles, which are attracted to grounded collecting plates, purifying factory exhaust by over 99%. · Photocopier (Xerography): An aluminum drum coated with photoconductive selenium is charged by corona wire in the dark; light from the document discharges illuminated areas, leaving an electrostatic latent image that attracts toner powder. · Electrostatic spray painting: Paint droplets are given a uniform negative charge as they leave the nozzle, while the metal car frame is grounded/positive. Mutual repulsion atomizes the spray into a fine mist that wraps uniformly around the car."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Explaining the four steps of charging a sphere by induction with neatly labeled diagrams is a frequent 3-mark NEB Board question. · Quantization check: divide given charge Q by 1.6 × 10⁻¹⁹ C; if n is not an integer, the charge is physically impossible. · Induction charge sign: Induced net charge on conductor is ALWAYS opposite to the sign of the inducing rod."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Electric Charges",
+      "Read the core definition: Quantization and conservation of electric charge.",
+      "Study Electric charges",
+      "Study Diagram: Electric charges and charging by induction - figure 2",
+      "Study Diagram: Electric charges and charging by induction - figure 3",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "Q…",
+        "St…"
+      ],
+      "mechanism": [
+        "Electric charges",
+        "Diagram: Electric charges and charging by induction - figure 2",
+        "Diagram: Electric charges and charging by induction - figure 3",
+        "Diagram: Electric charges and charging by induction - figure 4"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "C…",
+        "Ch…",
+        "Fra…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "P…",
+        "El…",
+        "A n…"
+      ],
+      "commonErrors": [
+        "…",
+        "B…",
+        "As…"
+      ],
+      "workedPractice": [
+        "…",
+        "Q…",
+        "Q3…",
+        "Q4.…"
+      ],
+      "examFocus": [
+        "…",
+        "Q…",
+        "In…",
+        "Ide…"
+      ]
+    },
+    "summary": "Electric charge is a fundamental, quantized ($q = ne$), and conserved property of matter. Objects can be charged by triboelectric friction, conduction, or electrostatic induction. Charging by induction polarizes mobile electrons in an insulated conductor; momentary grounding allows electron exchange with Earth, permanently trapping an opposite net charge on the conductor without losing inducing charge."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "Q1. State the fundamental law of electrostatics and discuss the three fundamental properties of electric charges.",
+      "Q2. Explain the principle and step-by-step procedural sequence for charging an insulated metallic sphere negatively by induction.",
+      "Q3. Can a body possess a net static charge of $4.0 \\times 10^{-19}\\,\\text{C}$? Justify your answer using the principle of charge quantization.",
+      "Q4. A glass rod rubbed with silk attracts tiny bits of paper. Why does a piece of paper jump to the rod, touch it, and then vigorously fly away?",
+      "Electrostatic precipitators: Industrial smoke stacks ionize airborne fly ash and soot particles, which are attracted to grounded collecting plates, purifying factory exhaust by over 99%."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Electric charges; charging by induction\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Electric charges; charging by induction — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Electric charge is quantized in integral multiples of $e = 1.602 \\times 10^{-19}\\,\\text{C}$.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Charge is an isolated invariant scalar conserved across all nuclear and electromagnetic interactions.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "Induction charges a conductor with the sign opposite to that of the inducing charged body without contact loss.",
+          "concept"
+        ],
+        [
+          "Key point 4",
+          "Grounding neutralizes electrostatic potential by allowing electron exchange with Earth's infinite charge reservoir.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Quantization of electric charge: $q = \\pm n e \\quad (n \\in \\mathbb{Z}^+)$",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Conservation of electric charge: $\\sum q_{\\text{initial}} = \\sum q_{\\text{final}}$",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Thinking induction creates new charge",
+          "Induction does not generate charge from nothing; it redistributes existing mobile valence electrons within the conductor while preserving net charge conservation of the combined system."
+        ],
+        [
+          "Believing grounding always pulls electrons down to Earth",
+          "If a positively charged rod is inducing negative charge near it, grounding pulls electrons UP from the Earth into the conductor. If a negative rod is near, electrons flow DOWN into the Earth."
+        ],
+        [
+          "Assuming insulators can be charged permanently by induction",
+          "Only materials with delocalized mobile charges (conductors) can be charged by induction and grounding. Insulators experience only molecular dielectric polarization."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Quantization of electric charge: $q = \\pm n e \\quad (n \\in \\mathbb{Z}^+)$",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Conservation of electric charge: $\\sum q_{\\text{initial}} = \\sum q_{\\text{final}}$",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Charge sharing between identical conducting spheres in contact: $q' = \\frac{q_1 + q_2}{2}$",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Quantization check: divide given charge Q by 1.6 × 10⁻¹⁹ C; if n is not an integer, the charge is physically impossible.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Induction charge sign: Induced net charge on conductor is ALWAYS opposite to the sign of the inducing rod.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Identical spheres contact trick: Touching identical spheres of charges q₁ and q₂ redistributes charge equally to (q₁ + q₂)/2 each.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Which of the following charges cannot exist on an isolated physical body?",
+          "C",
+          "From quantization q = ne, n = (2.4 × 10⁻¹⁹) / (1.6 × 10⁻¹⁹) = 1.5, which is not an integer. Therefore, this charge cannot exist."
+        ],
+        [
+          "Q2",
+          "Charging a metallic sphere by induction using a positively charged glass rod leaves the sphere:",
+          "B",
+          "A positively charged rod attracts electrons from ground during the earthing phase, leaving the sphere with an excess of electrons (negatively charged)."
+        ],
+        [
+          "Q3",
+          "The surest test to confirm whether a body is electrified is:",
+          "B",
+          "Repulsion occurs exclusively between two bodies carrying like charges. Attraction can also occur between a charged body and a neutral body via polarization."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Electric charges; charging by induction — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Electric charges; charging by induction Electric Charges diagram",
+      "schematic": true,
+      "nodes": [
+        "Electric Charges",
+        "Electric charges; charging by induction",
+        "Electric charges",
+        "Diagram: Electric charges and charging by induction - figure 2",
+        "Diagram: Electric charges and charging by induction - figure 3",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Electric charges; charging by induction — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Electric charges; charging by induction labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Electric charge is quantized in integral multiples of $e = 1.602 \\times 10^{-19}\\,\\text{C}$.",
+        "Charge is an isolated invariant scalar conserved across all nuclear and electromagnetic interactions.",
+        "Induction charges a conductor with the sign opposite to that of the inducing charged body without contact loss.",
+        "Quantization of electric charge: $q = \\pm n e \\quad (n \\in \\mathbb{Z}^+)$",
+        "Conservation of electric charge: $\\sum q_{\\text{initial}} = \\sum q_{\\text{final}}$"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Electric charges; charging by induction",
+    "classification": "NEB low priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Electric charge is a fundamental, quantized ($q = ne$), and conserved property of matter. Objects can be charged by triboelectric friction, conduction, or electrostatic induction. Charging by induction polarizes mobile electrons in an insulated conductor; momentary grounding allows electron exchange with Earth, permanently trapping an opposite net charge on the conductor without losing inducing charge.",
+          "Quantization and conservation of electric charge.",
+          "Step-by-step mechanism of electrostatic induction and earthing.",
+          "Origin of triboelectric series and conduction charge sharing.",
+          "Electric charge is quantized in integral multiples of $e = 1.602 \\times 10^{-19}\\,\\text{C}$.",
+          "Charge is an isolated invariant scalar conserved across all nuclear and electromagnetic interactions."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Electric charges",
+          "Diagram: Electric charges and charging by induction - figure 2",
+          "Diagram: Electric charges and charging by induction - figure 3",
+          "Diagram: Electric charges and charging by induction - figure 4"
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Quantization of electric charge: $q = \\pm n e \\quad (n \\in \\mathbb{Z}^+)$",
+          "Conservation of electric charge: $\\sum q_{\\text{initial}} = \\sum q_{\\text{final}}$",
+          "Charge sharing between identical conducting spheres in contact: $q' = \\frac{q_1 + q_2}{2}$",
+          "Fractional quark composition of nucleon: $p = uud \\; (+1e), \\quad n = udd \\; (0)$"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Electrostatic precipitators: Industrial smoke stacks ionize airborne fly ash and soot particles, which are attracted to grounded collecting plates, purifying factory exhaust by over 99%.",
+          "Photocopier (Xerography): An aluminum drum coated with photoconductive selenium is charged by corona wire in the dark; light from the document discharges illuminated areas, leaving an electrostatic latent image that attracts toner powder.",
+          "Electrostatic spray painting: Paint droplets are given a uniform negative charge as they leave the nozzle, while the metal car frame is grounded/positive. Mutual repulsion atomizes the spray into a fine mist that wraps uniformly around the car."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "Thinking induction creates new charge: Induction does not generate charge from nothing; it redistributes existing mobile valence electrons within the conductor while preserving net charge conservation of the combined system.",
+          "Believing grounding always pulls electrons down to Earth: If a positively charged rod is inducing negative charge near it, grounding pulls electrons UP from the Earth into the conductor. If a negative rod is near, electrons flow DOWN into the Earth.",
+          "Assuming insulators can be charged permanently by induction: Only materials with delocalized mobile charges (conductors) can be charged by induction and grounding. Insulators experience only molecular dielectric polarization."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Quantization check: divide given charge Q by 1.6 × 10⁻¹⁹ C; if n is not an integer, the charge is physically impossible.",
+          "Induction charge sign: Induced net charge on conductor is ALWAYS opposite to the sign of the inducing rod.",
+          "Identical spheres contact trick: Touching identical spheres of charges q₁ and q₂ redistributes charge equally to (q₁ + q₂)/2 each.",
+          "Explaining the four steps of charging a sphere by induction with neatly labeled diagrams is a frequent 3-mark NEB Board question."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks)",
+          "Q1. State the fundamental law of electrostatics and discuss the three fundamental properties of electric charges.",
+          "Q2. Explain the principle and step-by-step procedural sequence for charging an insulated metallic sphere negatively by induction."
+        ]
+      }
+    ]
+  }
 }

@@ -199,5 +199,384 @@
   ],
   "numericals": [
     "Problem: Explain why cathode copper is 99.99% pure after electro-refinement."
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Refining of metals (poling and electro-refinement) — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Refining of metals (poling and electro-refinement) Chemistry of Metals diagram",
+      "schematic": true,
+      "nodes": [
+        "General principles of extraction of metals: concentration, calcination and roasting, smelting, carbon reduction, thermite and electrochemical reduction",
+        "Refining of metals (poling and electro-refinement)",
+        "1. Topic Introduction — The Last 0.1 %",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Refining of metals (poling and electro-refinement) — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Refining of metals (poling and electro-refinement) labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Crude metal carries C, S, P, Si, other metals, slag. Methods: distillation (volatile Zn 907 C, Hg, Cd), liquation (low-melting Sn 232 C, Pb on inclined hearth), poling (green wood poles reduce Cu2O in molten Cu; steam stirs + shields; hydrocarbons reduce), electrorefining (impure anode, pure cathode, acidified CuSO4). Cu electrorefining: anode Cu -> Cu2+ + 2e; cathode Cu2+ + 2e -> Cu (99.99%); Zn/Fe/Ni ions stay in solution (harder to reduce); noble Ag/Au/Pt do not ionise -> anode mud (pays for refining). Selectivity = electrode potentials.",
+        "- Anode: Cu → Cu²⁺ + 2e⁻\n- Cathode: Cu²⁺ + 2e⁻ → Cu\n- Poling: 2Cu₂O + C → 4Cu + CO₂ (reduction by wood gases)\n- Zn bp 907 °C (distillation); Sn mp 232 °C (liquation)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "chemistry-of-metals",
+    "syllabusIndex": 31,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Metals and metallurgical principles: definition of metallurgy and its types (hydrometallurgy, pyrometallurgy, electrometallurgy)",
+      "Introduction of ores; gangue or matrix, flux and slag, alloy and amalgam",
+      "General principles of extraction of metals: concentration, calcination and roasting, smelting, carbon reduction, thermite and electrochemical reduction"
+    ],
+    "leadsTo": [
+      "Alkali metals: general characteristics of alkali metals",
+      "Sodium: extraction from Down's process, properties (action with oxygen, water, acids, nonmetals and ammonia) and uses",
+      "Sodium hydroxide: properties (precipitation reaction and action with carbon monoxide) and uses"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Chemistry of Metals",
+    "nebPriorityScore": 71,
+    "nebPriorityTier": "high",
+    "nebPriorityRank": 31,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (Chemistry of Metals), \"Refining of metals (poling and electro-refinement)\" is a quantitative concept topic. It builds on: Introduction of ores; gangue or matrix, flux and slag, alloy and amalgam; General principles of extraction of metals: concentration, calcination and roasting, smelting, carbon reduction, thermite and electrochemical reduction. It prepares the learner for: Alkali metals: general characteristics of alkali metals; Sodium: extraction from Down's process, properties (action with oxygen, water, acids, nonmetals and ammonia) and uses. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Electrorefining is electrode-potential sorting: copper is the only metal that both leaves the anode and accepts electrons at the cathode; everyone baser stays dissolved, everyone nobler stays solid — one tank, three-way separation.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Introduction of ores; gangue or matrix, flux and slag, alloy and amalgam and General principles of extraction of metals: concentration, calcination and roasting, smelting, carbon reduction, thermite and electrochemical reduction before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Electrorefining is electrode-potential sorting: copper is the only metal that both leaves the anode and accepts electrons at the cathode; everyone baser stays dissolved, everyone nobler stays solid — one tank, three-way separation."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Crude metal carries C, S, P, Si, other metals, slag. Methods: distillation (volatile Zn 907 C, Hg, Cd), liquation (low-melting Sn 232 C, Pb on inclined hearth), poling (green wood poles reduce Cu2O in molten Cu; steam stirs + shields; hydrocarbons reduce), electrorefining (impure anode, pure cathode, acidified CuSO4). Cu electrorefining: anode Cu -> Cu2+ + 2e; cathode Cu2+ + 2e -> Cu (99.99%); Zn/Fe/Ni ions stay in solution (harder to reduce); noble Ag/Au/Pt do not ionise -> anode mud (pays for refining). Selectivity = electrode potentials. · Electrorefining is electrode-potential sorting: copper is the only metal that both leaves the anode and accepts electrons at the cathode; everyone baser stays dissolved, everyone nobler stays solid — one tank, three-way separation."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- Anode: Cu → Cu²⁺ + 2e⁻\n- Cathode: Cu²⁺ + 2e⁻ → Cu\n- Poling: 2Cu₂O + C → 4Cu + CO₂ (reduction by wood gases)\n- Zn bp 907 °C (distillation); Sn mp 232 °C (liquation)"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — The Last 0.1 % → 2. Fundamental Concepts → 3. Scientific Definitions → 4. Detailed Explanation"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Covers only: refining of metals, poling, electro-refinement (within Chemistry of Metals). · Out of scope here: topics of neighbouring units in Chemistry — don't mix them. · State the limit / condition where a formula or rule stops being valid before applying it."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "The mud that pays — a copper refinery processing 200,000 t of anodes a year recovers tonnes of silver and hundreds of kilograms of gold from anode mud; the \"impurity\" funds the purification. · Write the electrode reactions of copper electrorefining and explain the fate of Zn, Ni, Ag and Au. · Explain the chemistry happening when a green pole is stirred into molten crude copper."
+      },
+      {
+        "stage": "Exam link",
+        "content": "In the copper electrorefining answer, three marks live in three places: the electrode reactions, why baser ions stay in solution, and anode mud composition — write all three. · Method by property: volatile -> distil (Zn/Hg); low mp -> liquate (Sn/Pb); oxide in melt -> pole (Cu); high purity -> electrolyse (Cu/Ag/Au). Anode mud = nobler than Cu; solution residues = baser."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: General principles of extraction of metals: concentration, calcination and roasting, smelting, carbon reduction, thermite and electrochemical reduction",
+      "Read the core definition: Electrorefining is electrode-potential sorting: copper is the only metal that both leaves the anode and accepts electrons at the cathode; ev…",
+      "Study 1. Topic Introduction — The Last 0.1 %",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Scientific Definitions",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "E…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — The Last 0.1 %",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "4. Detailed Explanation"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "O…",
+        "St…"
+      ],
+      "applications": [
+        "…",
+        "W…",
+        "Ex…",
+        "Mat…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "Des…"
+      ],
+      "examFocus": [
+        "…",
+        "M…"
+      ]
+    },
+    "summary": "Refining turns extracted metal into usable metal. **Distillation** exploits volatility (zinc bp 907 °C, mercury); **liquation** exploits low melting point (tin flows off an inclined hearth at 232 °C leaving Fe and C behind); **poling** stirs molten crude copper with green wood whose hydrocarbons reduce dissolved Cu₂O and whose steam stirs and shields; and **electrolytic refinement** — the precision method — dissolves an impure anode (Cu → Cu²⁺ + 2e⁻) in acidified CuSO₄ and plates 99.99 % copper on a pure cathode (Cu²⁺ + 2e⁻ → Cu), while baser ions (Zn²⁺, Fe²⁺, Ni²⁺) linger in solution and the **noble impurities Ag, Au, Pt never ionise**, falling as anode mud — the by-product that pays for the whole plant."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**Verified PYQ NEB 2024 (3m): Describe the electrolytic refining of copper.** — The refining tank is filled with **acidified copper sulphate solution**. A thick block of **impure copper serves as the anode** and a thin sheet of **pure copper as the cathode**. When direct current flows, copper dissolves from the anode: Cu → Cu²⁺ + 2e⁻, together with the baser impurities (Zn, Fe, Ni) which also pass into solution as ions. At the cathode **only copper is deposited**, Cu²⁺ + 2e⁻ → Cu, because the baser metal ions require a lower (more negative) reduction potential than Cu²⁺ and therefore stay dissolved in the electrolyte. The **noble impurities — silver, gold and platinum — do not dissolve at all**; they fall to the bottom beneath the anode as **anode mud**, from which they are later recovered (and they pay for the refining). The cathode copper is 99.99 % pure — the \"electrolytic copper\" used for electrical wiring.",
+      "**NEB-style (2m): What is poling? Why must the poles be of green wood?** — **Poling** is a refining step for molten crude metal — chiefly copper — in which the melt is stirred with poles of green wood while it is covered with an inert material. The purpose is to remove dissolved cuprous oxide: the hydrocarbon gases given off by the charring wood **reduce Cu₂O back to metallic copper**, and the water vapour released stirs the bath and blankets its surface against further oxidation, while the stirring collects dross. **Green wood** is essential because dry wood supplies neither the reducing hydrocarbons nor the steam — it would only stir.",
+      "**NEB-style (2m): By which method are (i) zinc, (ii) tin and (iii) crude copper containing Cu₂O refined, and why?** — **(i) Zinc — distillation:** zinc is volatile (bp 907 °C), far below the boiling points of its impurities (iron, lead), so retort distillation leaves them behind and the vapour condenses as pure zinc. **(ii) Tin — liquation:** tin melts at only 232 °C; the impure block is heated on the sloping hearth of a liquation furnace just above this temperature, the pure tin flows down and away, and the high-melting impurities (iron, carbon) remain on the hearth. **(iii) Crude copper — poling:** the molten metal is stirred with green wood poles whose hydrocarbon gases reduce the dissolved Cu₂O to copper while the steam stirs and shields the melt.",
+      "***The mud that pays*** — a copper refinery processing 200,000 t of anodes a year recovers tonnes of silver and hundreds of kilograms of gold from anode mud; the \"impurity\" funds the purification.",
+      "Explain: Crude metal carries C, S, P, Si, other metals, slag. Methods: distillation (volatile Zn 907 C, Hg, Cd), liquation (low-melting Sn 232 C, Pb on inclined hearth), poling (green wood poles reduce Cu2O in molten Cu; steam stirs + shields; hydrocarbons reduce), electrorefining (impure anode, pure cathode, acidified CuSO4). Cu electrorefining: anode Cu -> Cu2+ + 2e; cathode Cu2+ + 2e -> Cu (99.99%); Zn/Fe/Ni ions stay in solution (harder to reduce); noble Ag/Au/Pt do not ionise -> anode mud (pays for refining). Selectivity = electrode potentials."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Refining of metals (poling and electro-refinement)\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Refining of metals (poling and electro-refinement) — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Crude metal carries C, S, P, Si, other metals, slag. Methods: distillation (volatile Zn 907 C, Hg, Cd), liquation (low-melting Sn 232 C, Pb on inclined hearth), poling (green wood poles reduce Cu2O in molten Cu; steam st…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- Anode: Cu → Cu²⁺ + 2e⁻\n- Cathode: Cu²⁺ + 2e⁻ → Cu\n- Poling: 2Cu₂O + C → 4Cu + CO₂ (reduction by wood gases)\n- Zn bp 907 °C (distillation); Sn mp 232 °C (liquation)",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Electrorefining is electrode-potential sorting: copper is the only metal that both leaves the anode and accepts electrons at the cathode; everyone baser stays dissolved, everyone nobler stays solid — one tank, three-way…",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "❌ Poling and electro-refining are the same kind of purification. ✅ Poling is a chemical reduction of Cu₂O with wood gases; electro-refining is electrolytic",
+          "they act on different impurities."
+        ],
+        [
+          "Common error",
+          "❌ The anode mud is impurity thrown away. ✅ It is enriched in Au, Ag and platinum metals and is processed for them."
+        ],
+        [
+          "Common error",
+          "❌ Electro-refining works for every metal. ✅ It needs a soluble anode and a suitable electrolyte; volatile metals (Zn, Hg) are better distilled."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- Anode: Cu → Cu²⁺ + 2e⁻\n- Cathode: Cu²⁺ + 2e⁻ → Cu\n- Poling: 2Cu₂O + C → 4Cu + CO₂ (reduction by wood gases)\n- Zn bp 907 °C (distillation); Sn mp 232 °C (liquation)",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Method by property: volatile -> distil (Zn/Hg); low mp -> liquate (Sn/Pb); oxide in melt -> pole (Cu); high purity -> electrolyse (Cu/Ag/Au). Anode mud = nobler than Cu; solution residues = baser.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Electro-refinement of copper uses anode of:",
+          "B",
+          "Dissolves into electrolyte."
+        ],
+        [
+          "Q2",
+          "Zone refining is used for:",
+          "B",
+          "Ultra-purity need."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Refining of metals (poling and electro-refinement) — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Refining of metals (poling and electro-refinement) Chemistry of Metals diagram",
+      "schematic": true,
+      "nodes": [
+        "General principles of extraction of metals: concentration, calcination and roasting, smelting, carbon reduction, thermite and electrochemical reduction",
+        "Refining of metals (poling and electro-refinement)",
+        "1. Topic Introduction — The Last 0.1 %",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Refining of metals (poling and electro-refinement) — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Refining of metals (poling and electro-refinement) labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Crude metal carries C, S, P, Si, other metals, slag. Methods: distillation (volatile Zn 907 C, Hg, Cd), liquation (low-melting Sn 232 C, Pb on inclined hearth), poling (green wood poles reduce Cu2O in molten Cu; steam stirs + shields; hydrocarbons reduce), electrorefining (impure anode, pure cathode, acidified CuSO4). Cu electrorefining: anode Cu -> Cu2+ + 2e; cathode Cu2+ + 2e -> Cu (99.99%); Zn/Fe/Ni ions stay in solution (harder to reduce); noble Ag/Au/Pt do not ionise -> anode mud (pays for refining). Selectivity = electrode potentials.",
+        "- Anode: Cu → Cu²⁺ + 2e⁻\n- Cathode: Cu²⁺ + 2e⁻ → Cu\n- Poling: 2Cu₂O + C → 4Cu + CO₂ (reduction by wood gases)\n- Zn bp 907 °C (distillation); Sn mp 232 °C (liquation)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Refining of metals (poling and electro-refinement)",
+    "classification": "NEB high priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Refining turns extracted metal into usable metal. **Distillation** exploits volatility (zinc bp 907 °C, mercury); **liquation** exploits low melting point (tin flows off an inclined hearth at 232 °C leaving Fe and C behind); **poling** stirs molten crude copper with green wood whose hydrocarbons reduce dissolved Cu₂O and whose steam stirs and shields; and **electrolytic refinement** — the precision method — dissolves an impure anode (Cu → Cu²⁺ + 2e⁻) in acidified CuSO₄ and plates 99.99 % copper on a pure cathode (Cu²⁺ + 2e⁻ → Cu), while baser ions (Zn²⁺, Fe²⁺, Ni²⁺) linger in solution and the **noble impurities Ag, Au, Pt never ionise**, falling as anode mud — the by-product that pays for the whole plant.",
+          "Electrorefining is electrode-potential sorting: copper is the only metal that both leaves the anode and accepts electrons at the cathode; everyone baser stays dissolved, everyone nobler stays solid — one tank, three-way separation.",
+          "Crude metal carries C, S, P, Si, other metals, slag. Methods: distillation (volatile Zn 907 C, Hg, Cd), liquation (low-melting Sn 232 C, Pb on inclined hearth), poling (green wood poles reduce Cu2O in molten Cu; steam stirs + shields; hydrocarbons reduce), electrorefining (impure anode, pure cathode, acidified CuSO4). Cu electrorefining: anode Cu -> Cu2+ + 2e; cathode Cu2+ + 2e -> Cu (99.99%); Zn/Fe/Ni ions stay in solution (harder to reduce); noble Ag/Au/Pt do not ionise -> anode mud (pays for refining). Selectivity = electrode potentials."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — The Last 0.1 %",
+          "2. Fundamental Concepts",
+          "3. Scientific Definitions",
+          "4. Detailed Explanation",
+          "\"In the electrolytic refining of copper the impure metal is the anode, pure copper is deposited on the cathode, and the noble metals collect as anode mud.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- Anode: Cu → Cu²⁺ + 2e⁻\n- Cathode: Cu²⁺ + 2e⁻ → Cu\n- Poling: 2Cu₂O + C → 4Cu + CO₂ (reduction by wood gases)\n- Zn bp 907 °C (distillation); Sn mp 232 °C (liquation)"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***The mud that pays*** — a copper refinery processing 200,000 t of anodes a year recovers tonnes of silver and hundreds of kilograms of gold from anode mud; the \"impurity\" funds the purification."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ Poling and electro-refining are the same kind of purification. ✅ Poling is a chemical reduction of Cu₂O with wood gases; electro-refining is electrolytic — they act on different impurities.",
+          "❌ The anode mud is impurity thrown away. ✅ It is enriched in Au, Ag and platinum metals and is processed for them.",
+          "❌ Electro-refining works for every metal. ✅ It needs a soluble anode and a suitable electrolyte; volatile metals (Zn, Hg) are better distilled."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Method by property: volatile -> distil (Zn/Hg); low mp -> liquate (Sn/Pb); oxide in melt -> pole (Cu); high purity -> electrolyse (Cu/Ag/Au). Anode mud = nobler than Cu; solution residues = baser.",
+          "In the copper electrorefining answer, three marks live in three places: the electrode reactions, why baser ions stay in solution, and anode mud composition — write all three."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**Verified PYQ NEB 2024 (3m): Describe the electrolytic refining of copper.** — The refining tank is filled with **acidified copper sulphate solution**. A thick block of **impure copper serves as the anode** and a thin sheet of **pure copper as the cathode**. When direct current flows, copper dissolves from the anode: Cu → Cu²⁺ + 2e⁻, together with the baser impurities (Zn, Fe, Ni) which also pass into solution as ions. At the cathode **only copper is deposited**, Cu²⁺ + 2e⁻ → Cu, because the baser metal ions require a lower (more negative) reduction potential than Cu²⁺ and therefore stay dissolved in the electrolyte. The **noble impurities — silver, gold and platinum — do not dissolve at all**; they fall to the bottom beneath the anode as **anode mud**, from which they are later recovered (and they pay for the refining). The cathode copper is 99.99 % pure — the \"electrolytic copper\" used for electrical wiring.",
+          "**NEB-style (2m): What is poling? Why must the poles be of green wood?** — **Poling** is a refining step for molten crude metal — chiefly copper — in which the melt is stirred with poles of green wood while it is covered with an inert material. The purpose is to remove dissolved cuprous oxide: the hydrocarbon gases given off by the charring wood **reduce Cu₂O back to metallic copper**, and the water vapour released stirs the bath and blankets its surface against further oxidation, while the stirring collects dross. **Green wood** is essential because dry wood supplies neither the reducing hydrocarbons nor the steam — it would only stir."
+        ]
+      }
+    ]
+  }
 }

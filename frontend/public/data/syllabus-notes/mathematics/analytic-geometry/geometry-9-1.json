@@ -219,5 +219,393 @@
   "universalFacts": [
     "The shortest distance from a point to a line is along the perpendicular — the formula's modulus and normalisation encode this.",
     "Three points are collinear exactly when the area of the triangle they form is zero: ½|x₁(y₂−y₃) + x₂(y₃−y₁) + x₃(y₁−y₂)| = 0."
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Geometry 9-1 — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Geometry 9-1  diagram",
+      "schematic": true,
+      "nodes": [
+        "Geometry 9-1",
+        "Analytic geometry",
+        "Diagram: Geometry 9 1 - figure 1",
+        "Diagram: Geometry 9 1 - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Geometry 9-1 — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Geometry 9-1 labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Distance: d = √((x₂−x₁)² + (y₂−y₁)²); midpoint M = ((x₁+x₂)/2, (y₁+y₂)/2)",
+        "Slope: m = (y₂−y₁)/(x₂−x₁); parallel m₁ = m₂; perpendicular m₁·m₂ = −1"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "mathematics",
+    "unitId": "analytic-geometry",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "mathematics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Mathematics (), \"Geometry 9-1\" is a quantitative concept topic. It is an entry concept of this unit. It completes the unit's conceptual chain.",
+    "coreConcept": "Definition and significance of Geometry 9-1.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: ."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Definition and significance of Geometry 9-1."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Application of Geometry 9-1 · Connection of Geometry 9-1 to other topics · Definition and significance of Geometry 9-1."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Distance: d = √((x₂−x₁)² + (y₂−y₁)²); midpoint M = ((x₁+x₂)/2, (y₁+y₂)/2) · Slope: m = (y₂−y₁)/(x₂−x₁); parallel m₁ = m₂; perpendicular m₁·m₂ = −1 · Section formula (m:n internal): ((mx₂+nx₁)/(m+n), (my₂+ny₁)/(m+n)); centroid = mean of vertices · Line forms: y − y₁ = m(x − x₁); ax + by + c = 0; distance from point = |ax₁+by₁+c|/√(a²+b²)"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Analytic geometry → Diagram: Geometry 9 1 - figure 1 → Diagram: Geometry 9 1 - figure 2 → Diagram: Geometry 9 1 - figure 3"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Application of Geometry 9-1 · Compute perpendicular distances from three points to one line and interpret the signs. · Find both bisectors of a line pair and verify one by equidistance."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Distance-from-point-to-line: write the formula with absolute value and the √(a²+b²) denominator — both parts carry marks. · Bisector selection: flip signs so c₁c₂ > 0, then + gives the origin-side bisector — show the sign work. · Recall the formula for Geometry 9-1."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite:",
+      "Read the core definition: Definition and significance of Geometry 9-1.",
+      "Study Analytic geometry",
+      "Study Diagram: Geometry 9 1 - figure 1",
+      "Study Diagram: Geometry 9 1 - figure 2",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "D…"
+      ],
+      "mechanism": [
+        "Analytic geometry",
+        "Diagram: Geometry 9 1 - figure 1",
+        "Diagram: Geometry 9 1 - figure 2",
+        "Diagram: Geometry 9 1 - figure 3"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "S…",
+        "Se…",
+        "Lin…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "C…",
+        "Fi…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…"
+      ],
+      "workedPractice": [
+        "…",
+        "Q…",
+        "Q3…",
+        "Q4.…"
+      ],
+      "examFocus": [
+        "…",
+        "B…",
+        "Re…"
+      ]
+    },
+    "summary": "Angle bisectors of pairs of straight lines: the equal-distance locus made algebraic. Normalise each line into a signed distance, equate up to plus/minus, and the two perpendicular bisector equations fall out. The constants-positive convention plus the a1a2 + b1b2 dot-product rule classify acute versus obtuse and select the origin's wedge; the tangent test (compare with 1) certifies the label geometrically. Perpendicularity of the bisector pair is an identity - the built-in falsification test for every computation."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "Q1. **NEB-style (5m):** Find the equations of the bisectors of the angles between the coordinate axes x = 0 and y = 0. **Solution.** Standardised forms: $x=0$ (i.e. $1\\cdot x+0\\cdot y+0=0$) and $y=0$; normalisers both 1. Bisectors: $x=\\pm y$ ⟹ $y=x$ and $y=-x$ - the two 45-degree lines through the origin, perpendicular as required. Deep point: the coordinate axes are the bisector machinery's simplest input - equal normalisers, zero constants, and the answer's symmetry is visible before any algebra.",
+      "Q2. **NEB-style (6m):** Find the bisector of the angle between 4x + 3y - 12 = 0 and 3x + 4y - 6 = 0 that contains the origin. **Solution.** Standardise: L$_1$ as $-4x-3y+12=0$, L$_2$ as $-3x-4y+6=0$ (both constants positive). Normalisers both 5. (+) bisector: $-4x-3y+12=-3x-4y+6$ ⟹ $-x+y+6=0$, i.e. $y=x-6$. Origin's wedge: (0,0) gives $+\\frac{12}5$ and $+\\frac65$ - both positive, the same-signed region ⟹ the (+) bisector $y=x-6$ bisects the origin's angle. Deep point: with constants positive the origin is automatically on the (+) side of both lines - the selection is the convention's corollary, not a new computation.",
+      "Q3. **NEB-style (6m):** Verify that the point (3, -3) on the bisector y = -x is equidistant from the axes x = 0 and y = 0. **Solution.** Distance to x = 0 (the y-axis): $|3|=3$. Distance to y = 0 (the x-axis): $|-3|=3$ ✓ equal. The point lies on $y=-x$: $-3=-3$ ✓. Deep point: equidistance from the axes is exactly $|x|=|y|$ - the bisector equations $y=\\pm x$ are that condition written as lines; the definition and the equations are the same statement.",
+      "Q4. **NEB-style (5m):** Show that the bisectors y = x and y = -x of the coordinate axes are perpendicular. **Solution.** Slopes 1 and $-1$ ⟹ product $-1$ ⟹ perpendicular ✓. In general: the two bisectors of any pair of intersecting lines are perpendicular - algebraically the normalised coefficients' cross terms cancel in the dot product; geometrically the two half-angles (acute and obtuse sides) are complementary. Deep point: the perpendicularity is the bisector system's invariant - it holds for every pair, which is what makes it a falsification test for computed bisectors.",
+      "Q5. **NEB-style (6m):** For the lines x + 2y - 5 = 0 and 4x + 2y + 9 = 0, determine which bisector is acute without computing the bisectors, then verify with the tangent test on 6x + 6y - 1 = 0. **Solution.** Standardise L$_1$ as $-x-2y+5=0$; rule: $a_1a_2+b_1b_2=(-1)(4)+(-2)(2)=-8<0$ ⟹ the (+) bisector is acute. Compute (+): $\\frac{-x-2y+5}{\\sqrt5}=\\frac{4x+2y+9}{2\\sqrt5}$ ⟹ $2(-x-2y+5)=4x+2y+9$ ⟹ $6x+6y-1=0$. Tangent test: bisector slope $-1$, L$_1$ slope $-\\frac12$: $\\tan\\theta=\\frac{|-1+\\frac12|}{1+\\frac12}=\\frac13<1$ ⟹ acute ✓ - algebra and geometry agree. Deep point: the rule classifies cheaply, the tangent test certifies independently - dual-channel agreement is the standard of proof."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Geometry 9-1\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Geometry 9-1 — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Distance: d = √((x₂−x₁)² + (y₂−y₁)²); midpoint M = ((x₁+x₂)/2, (y₁+y₂)/2)",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Slope: m = (y₂−y₁)/(x₂−x₁); parallel m₁ = m₂; perpendicular m₁·m₂ = −1",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Section formula (m:n internal): ((mx₂+nx₁)/(m+n), (my₂+ny₁)/(m+n)); centroid = mean of vertices",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "❌ The distance formula works without the absolute value. ✅ Distance is non-negative",
+          "the absolute value guards the sign of ax₁+by₁+c."
+        ],
+        [
+          "❌ The two angle bisectors are the same line written twice. ✅ The ± in the formula gives two distinct, mutually perpendicular lines",
+          "internal and external bisectors."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Distance: d = √((x₂−x₁)² + (y₂−y₁)²); midpoint M = ((x₁+x₂)/2, (y₁+y₂)/2)",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Slope: m = (y₂−y₁)/(x₂−x₁); parallel m₁ = m₂; perpendicular m₁·m₂ = −1",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Section formula (m:n internal): ((mx₂+nx₁)/(m+n), (my₂+ny₁)/(m+n)); centroid = mean of vertices",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Distance of (x₁,y₁) from ax+by+c=0 is:",
+          "B",
+          "Absolute value makes the distance non-negative."
+        ],
+        [
+          "Q2",
+          "The two angle bisectors are:",
+          "B",
+          "Internal and external bisectors meet at 90°."
+        ],
+        [
+          "Q3",
+          "Lines a₁x+b₁y+c₁=0 and a₂x+b₂y+c₂=0 are perpendicular when:",
+          "A",
+          "m₁m₂ = −1 translates to a₁a₂ + b₁b₂ = 0."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Function and tangent slope",
+      "type": "line-graph",
+      "xAxis": "x",
+      "yAxis": "f(x) and f'(x)",
+      "relation": "Derivative at a point equals slope of tangent to f(x)",
+      "shapeDescription": "Tangent line touches curve at one point; slope changes with x",
+      "examUse": "Interpret max/min and monotonicity in 8-mark LAQ",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Geometry 9-1 — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Geometry 9-1  diagram",
+      "schematic": true,
+      "nodes": [
+        "Geometry 9-1",
+        "Analytic geometry",
+        "Diagram: Geometry 9 1 - figure 1",
+        "Diagram: Geometry 9 1 - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Geometry 9-1 — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Geometry 9-1 labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Distance: d = √((x₂−x₁)² + (y₂−y₁)²); midpoint M = ((x₁+x₂)/2, (y₁+y₂)/2)",
+        "Slope: m = (y₂−y₁)/(x₂−x₁); parallel m₁ = m₂; perpendicular m₁·m₂ = −1"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Geometry 9-1",
+    "classification": "Syllabus topic",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Angle bisectors of pairs of straight lines: the equal-distance locus made algebraic. Normalise each line into a signed distance, equate up to plus/minus, and the two perpendicular bisector equations fall out. The constants-positive convention plus the a1a2 + b1b2 dot-product rule classify acute versus obtuse and select the origin's wedge; the tangent test (compare with 1) certifies the label geometrically. Perpendicularity of the bisector pair is an identity - the built-in falsification test for every computation."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Analytic geometry",
+          "Diagram: Geometry 9 1 - figure 1",
+          "Diagram: Geometry 9 1 - figure 2",
+          "Diagram: Geometry 9 1 - figure 3",
+          "Two lines are perpendicular exactly when the product of their slopes is −1, provided neither is vertical.",
+          "The section formula divides a segment internally in a given ratio, and the centroid of a triangle is its special case with ratio 2:1 from each vertex to the opposite side's midpoint."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Distance: d = √((x₂−x₁)² + (y₂−y₁)²); midpoint M = ((x₁+x₂)/2, (y₁+y₂)/2)",
+          "Slope: m = (y₂−y₁)/(x₂−x₁); parallel m₁ = m₂; perpendicular m₁·m₂ = −1",
+          "Section formula (m:n internal): ((mx₂+nx₁)/(m+n), (my₂+ny₁)/(m+n)); centroid = mean of vertices",
+          "Line forms: y − y₁ = m(x − x₁); ax + by + c = 0; distance from point = |ax₁+by₁+c|/√(a²+b²)"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": []
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ The distance formula works without the absolute value. ✅ Distance is non-negative — the absolute value guards the sign of ax₁+by₁+c.",
+          "❌ The two angle bisectors are the same line written twice. ✅ The ± in the formula gives two distinct, mutually perpendicular lines — internal and external bisectors."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Distance-from-point-to-line: write the formula with absolute value and the √(a²+b²) denominator — both parts carry marks.",
+          "Bisector selection: flip signs so c₁c₂ > 0, then + gives the origin-side bisector — show the sign work."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Q1. **NEB-style (5m):** Find the equations of the bisectors of the angles between the coordinate axes x = 0 and y = 0. **Solution.** Standardised forms: $x=0$ (i.e. $1\\cdot x+0\\cdot y+0=0$) and $y=0$; normalisers both 1. Bisectors: $x=\\pm y$ ⟹ $y=x$ and $y=-x$ - the two 45-degree lines through the origin, perpendicular as required. Deep point: the coordinate axes are the bisector machinery's simplest input - equal normalisers, zero constants, and the answer's symmetry is visible before any algebra.",
+          "Q2. **NEB-style (6m):** Find the bisector of the angle between 4x + 3y - 12 = 0 and 3x + 4y - 6 = 0 that contains the origin. **Solution.** Standardise: L$_1$ as $-4x-3y+12=0$, L$_2$ as $-3x-4y+6=0$ (both constants positive). Normalisers both 5. (+) bisector: $-4x-3y+12=-3x-4y+6$ ⟹ $-x+y+6=0$, i.e. $y=x-6$. Origin's wedge: (0,0) gives $+\\frac{12}5$ and $+\\frac65$ - both positive, the same-signed region ⟹ the (+) bisector $y=x-6$ bisects the origin's angle. Deep point: with constants positive the origin is automatically on the (+) side of both lines - the selection is the convention's corollary, not a new computation."
+        ]
+      }
+    ]
+  }
 }

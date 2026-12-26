@@ -235,6 +235,424 @@
       "caption": "Ionic crystal lattice structure (NaCl)",
       "imageUrl": null,
       "searchQuery": "sodium chloride ionic crystal lattice structure diagram"
+    },
+    {
+      "title": "Gaseous state: Kinetic theory of gas and its postulates — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Gaseous state: Kinetic theory of gas and its postulates  diagram",
+      "schematic": true,
+      "nodes": [
+        "Gaseous state: Kinetic theory of gas and its postulates",
+        "1. Meaning and purpose",
+        "2. Postulates (state them in order)",
+        "Deep dive — from postulates to pV = ½Nmv̄² in four moves",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Gaseous state: Kinetic theory of gas and its postulates — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Gaseous state: Kinetic theory of gas and its postulates labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Kinetic theory postulates: gas molecules are point masses in constant random motion, colliding elastically; pressure is molecular bombardment, and average KE ∝ T — temperature is a measure of molecular motion, nothing else.",
+        "Postulates to consequences: equal KE for equal T explains Graham's law (lighter molecules move faster at the same T), and elastic collisions explain why gases expand to fill containers without cooling.",
+        "The model's failures define real gases: molecules DO attract (van der Waals 'a') and DO occupy volume ('b') — corrections that matter most at high pressure and low temperature, exactly where ideal behaviour breaks.",
+        "$$PV=\\frac{1}{3}mn\\bar{c}^{2},\\qquad KE=\\frac{3}{2}kT\\ (\\text{molecule})=\\frac{3}{2}RT\\ (\\text{mole})$$",
+        "$$v_{rms}=\\sqrt{\\frac{3RT}{M}},\\quad \\bar{c}=\\sqrt{\\frac{8RT}{\\pi M}},\\quad v_{mp}=\\sqrt{\\frac{2RT}{M}}$$"
+      ],
+      "source": "hd-enrichment"
     }
-  ]
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "states-of-matter",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [
+      "Gas laws: Boyle's law, Charles' law, Avogadro's law, combined gas equation, Dalton's law of partial pressure, Graham's law of diffusion",
+      "Ideal gas and ideal gas equation; universal gas constant and its significance",
+      "Deviation of real gas from ideality (solving related numerical problems based on gas laws)"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (), \"Gaseous state: Kinetic theory of gas and its postulates\" is a quantitative concept topic. It is an entry concept of this unit. It prepares the learner for: Gas laws: Boyle's law, Charles' law, Avogadro's law, combined gas equation, Dalton's law of partial pressure, Graham's law of diffusion; Ideal gas and ideal gas equation; universal gas constant and its significance.",
+    "coreConcept": "The kinetic model is the bridge between the gas laws (topics 44–45) and real-gas deviation (topic 46): every deviation is one of the five idealisations failing.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: ."
+      },
+      {
+        "stage": "Core concept",
+        "content": "The kinetic model is the bridge between the gas laws (topics 44–45) and real-gas deviation (topic 46): every deviation is one of the five idealisations failing."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Kinetic theory postulates: gas molecules are point masses in constant random motion, colliding elastically; pressure is molecular bombardment, and average KE ∝ T — temperature is a measure of molecular motion, nothing else. · Postulates to consequences: equal KE for equal T explains Graham's law (lighter molecules move faster at the same T), and elastic collisions explain why gases expand to fill containers without cooling. · The model's failures define real gases: molecules DO attract (van der Waals 'a') and DO occupy volume ('b') — corrections that matter most at high pressure and low temperature, exactly where ideal behaviour breaks. · The kinetic model is the bridge between the gas laws (topics 44–45) and real-gas deviation (topic 46): every deviation is one of the five idealisations failing."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "$$PV=\\frac{1}{3}mn\\bar{c}^{2},\\qquad KE=\\frac{3}{2}kT\\ (\\text{molecule})=\\frac{3}{2}RT\\ (\\text{mole})$$ · $$v_{rms}=\\sqrt{\\frac{3RT}{M}},\\quad \\bar{c}=\\sqrt{\\frac{8RT}{\\pi M}},\\quad v_{mp}=\\sqrt{\\frac{2RT}{M}}$$ · Molar mass from speed: M = 3RT/v²rms — measuring how fast a gas streams (effusion) gives its molecular mass; the maths behind the porous-pot experiment. · Ideal gas equation: PV = nRT with R = 8.314 J/K·mol — at STP it predicts 22.4 L per mole for any ideal gas, the number the whole mole concept leans on."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Meaning and purpose → 2. Postulates (state them in order) → Deep dive — from postulates to pV = ½Nmv̄² in four moves → 3. Results derived from the postulates"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Covers only: gaseous state, kinetic theory of gas, its postulates (within States of Matter). · Out of scope here: topics of neighbouring units in Chemistry — don't mix them. · State the limit / condition where a formula or rule stops being valid before applying it."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Problem: rms speed of O₂ at 300 K. Solution: M = 0.032 kg mol⁻¹; v_rms = √(3 × 8.314 × 300/0.032) ≈ 483 m s⁻¹. · Problem: Ratio of rms speeds of H₂ and O₂ at the same temperature. Solution: v ∝ 1/√M → v(H₂)/v(O₂) = √(32/2) = 4; hydrogen molecules are four times faster, hence its escape from the atmosphere. · State the postulates of the kinetic theory and identify the idealisations among them."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Link each postulate to a gas law it explains — postulate–law pairing. · Postulate mnemonic: \"Tiny, Random, Free, Elastic, KE–T\". Speed ladder: \"most probable < average < RMS\". Ratio u(rms) gases = √(M₂/M₁)."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite:",
+      "Read the core definition: The kinetic model is the bridge between the gas laws (topics 44–45) and real-gas deviation (topic 46): every deviation is one of the five id…",
+      "Study 1. Meaning and purpose",
+      "Study 2. Postulates (state them in order)",
+      "Study Deep dive — from postulates to pV = ½Nmv̄² in four moves",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "T…"
+      ],
+      "mechanism": [
+        "1. Meaning and purpose",
+        "2. Postulates (state them in order)",
+        "Deep dive — from postulates to pV = ½Nmv̄² in four moves",
+        "3. Results derived from the postulates"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "$…",
+        "Mo…",
+        "Ide…",
+        "Root…",
+        "Molar…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "O…",
+        "St…",
+        "Lim…"
+      ],
+      "applications": [
+        "…",
+        "*…",
+        "St…",
+        "Der…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…",
+        "❌ P…"
+      ],
+      "workedPractice": [
+        "…",
+        "S…",
+        "Re…",
+        "Sta…"
+      ],
+      "examFocus": [
+        "…",
+        "P…"
+      ]
+    },
+    "summary": "Gaseous state: Kinetic theory of gas and its postulates (States of Matter, Chemistry, class-11-notes) covers Gaseous state, Kinetic theory of gas, its postulates. Master the standard form, the sub-ideas and one worked example; most exam questions on this topic are built from exactly these."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "State three postulates of the kinetic theory and derive qualitatively why pressure rises with temperature.",
+      "Show why real gases deviate from kinetic-theory predictions at high pressure and low temperature.",
+      "Relate average kinetic energy (3/2 kT) to why all gases at the same T share the same average energy.",
+      "**Problem:** rms speed of O₂ at 300 K. **Solution:** M = 0.032 kg mol⁻¹; v_rms = √(3 × 8.314 × 300/0.032) ≈ 483 m s⁻¹.",
+      "**Problem:** Ratio of rms speeds of H₂ and O₂ at the same temperature. **Solution:** v ∝ 1/√M → v(H₂)/v(O₂) = √(32/2) = 4; hydrogen molecules are four times faster, hence its escape from the atmosphere."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Gaseous state: Kinetic theory of gas and its postulates\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Gaseous state: Kinetic theory of gas and its postulates — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Kinetic theory postulates: gas molecules are point masses in constant random motion, colliding elastically; pressure is molecular bombardment, and average KE ∝ T — temperature is a measure of molecular motion, nothing el…",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Postulates to consequences: equal KE for equal T explains Graham's law (lighter molecules move faster at the same T), and elastic collisions explain why gases expand to fill containers without cooling.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "The model's failures define real gases: molecules DO attract (van der Waals 'a') and DO occupy volume ('b') — corrections that matter most at high pressure and low temperature, exactly where ideal behaviour breaks.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "$$PV=\\frac{1}{3}mn\\bar{c}^{2},\\qquad KE=\\frac{3}{2}kT\\ (\\text{molecule})=\\frac{3}{2}RT\\ (\\text{mole})$$",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "$$v_{rms}=\\sqrt{\\frac{3RT}{M}},\\quad \\bar{c}=\\sqrt{\\frac{8RT}{\\pi M}},\\quad v_{mp}=\\sqrt{\\frac{2RT}{M}}$$",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Molar mass from speed: M = 3RT/v²rms — measuring how fast a gas streams (effusion) gives its molecular mass; the maths behind the porous-pot experiment.",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ Molecules keep moving at the rms speed. ✅ Speeds obey a Maxwell–Boltzmann distribution; the rms value is only an average measure."
+        ],
+        [
+          "❌ Kinetic theory says molecules never interact. ✅ Interaction is neglected except during collisions",
+          "this idealisation is exactly what limits the model."
+        ],
+        [
+          "Common error",
+          "❌ Collisions destroy kinetic energy. ✅ Collisions are elastic; energy is redistributed, not lost."
+        ],
+        [
+          "Common error",
+          "❌ Pressure is a continuous push by molecules. ✅ Pressure is the average rate of momentum transfer during wall collisions."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "$$PV=\\frac{1}{3}mn\\bar{c}^{2},\\qquad KE=\\frac{3}{2}kT\\ (\\text{molecule})=\\frac{3}{2}RT\\ (\\text{mole})$$",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "$$v_{rms}=\\sqrt{\\frac{3RT}{M}},\\quad \\bar{c}=\\sqrt{\\frac{8RT}{\\pi M}},\\quad v_{mp}=\\sqrt{\\frac{2RT}{M}}$$",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Molar mass from speed: M = 3RT/v²rms — measuring how fast a gas streams (effusion) gives its molecular mass; the maths behind the porous-pot experiment.",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Postulate mnemonic: \"Tiny, Random, Free, Elastic, KE–T\". Speed ladder: \"most probable < average < RMS\". Ratio u(rms) gases = √(M₂/M₁).",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Average kinetic energy of gas molecules is proportional to:",
+          "B",
+          "KE = (3/2)kT."
+        ],
+        [
+          "Q2",
+          "Collisions of ideal gas molecules are:",
+          "B",
+          "No energy loss."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Gaseous state: Kinetic theory of gas and its postulates — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Gaseous state: Kinetic theory of gas and its postulates  diagram",
+      "schematic": true,
+      "nodes": [
+        "Gaseous state: Kinetic theory of gas and its postulates",
+        "1. Meaning and purpose",
+        "2. Postulates (state them in order)",
+        "Deep dive — from postulates to pV = ½Nmv̄² in four moves",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Gaseous state: Kinetic theory of gas and its postulates — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Gaseous state: Kinetic theory of gas and its postulates labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Kinetic theory postulates: gas molecules are point masses in constant random motion, colliding elastically; pressure is molecular bombardment, and average KE ∝ T — temperature is a measure of molecular motion, nothing else.",
+        "Postulates to consequences: equal KE for equal T explains Graham's law (lighter molecules move faster at the same T), and elastic collisions explain why gases expand to fill containers without cooling.",
+        "The model's failures define real gases: molecules DO attract (van der Waals 'a') and DO occupy volume ('b') — corrections that matter most at high pressure and low temperature, exactly where ideal behaviour breaks.",
+        "$$PV=\\frac{1}{3}mn\\bar{c}^{2},\\qquad KE=\\frac{3}{2}kT\\ (\\text{molecule})=\\frac{3}{2}RT\\ (\\text{mole})$$",
+        "$$v_{rms}=\\sqrt{\\frac{3RT}{M}},\\quad \\bar{c}=\\sqrt{\\frac{8RT}{\\pi M}},\\quad v_{mp}=\\sqrt{\\frac{2RT}{M}}$$"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Gaseous state: Kinetic theory of gas and its postulates",
+    "classification": "Syllabus topic",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "The kinetic model is the bridge between the gas laws (topics 44–45) and real-gas deviation (topic 46): every deviation is one of the five idealisations failing.",
+          "Kinetic theory postulates: gas molecules are point masses in constant random motion, colliding elastically; pressure is molecular bombardment, and average KE ∝ T — temperature is a measure of molecular motion, nothing else.",
+          "Postulates to consequences: equal KE for equal T explains Graham's law (lighter molecules move faster at the same T), and elastic collisions explain why gases expand to fill containers without cooling."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Meaning and purpose",
+          "2. Postulates (state them in order)",
+          "Deep dive — from postulates to pV = ½Nmv̄² in four moves",
+          "3. Results derived from the postulates",
+          "\"The average kinetic energy of gas molecules is directly proportional to the absolute temperature and is independent of the nature of the gas.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "$$PV=\\frac{1}{3}mn\\bar{c}^{2},\\qquad KE=\\frac{3}{2}kT\\ (\\text{molecule})=\\frac{3}{2}RT\\ (\\text{mole})$$",
+          "$$v_{rms}=\\sqrt{\\frac{3RT}{M}},\\quad \\bar{c}=\\sqrt{\\frac{8RT}{\\pi M}},\\quad v_{mp}=\\sqrt{\\frac{2RT}{M}}$$",
+          "Molar mass from speed: M = 3RT/v²rms — measuring how fast a gas streams (effusion) gives its molecular mass; the maths behind the porous-pot experiment.",
+          "Ideal gas equation: PV = nRT with R = 8.314 J/K·mol — at STP it predicts 22.4 L per mole for any ideal gas, the number the whole mole concept leans on.",
+          "Root-mean-square speed: c_rms = √(3RT/M) — O₂ at 25 °C moves at ~482 m/s; halve the molar mass (N₂) and the speed rises only √2×, not 2×."
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "**Problem:** rms speed of O₂ at 300 K. **Solution:** M = 0.032 kg mol⁻¹; v_rms = √(3 × 8.314 × 300/0.032) ≈ 483 m s⁻¹.",
+          "**Problem:** Ratio of rms speeds of H₂ and O₂ at the same temperature. **Solution:** v ∝ 1/√M → v(H₂)/v(O₂) = √(32/2) = 4; hydrogen molecules are four times faster, hence its escape from the atmosphere."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ Molecules keep moving at the rms speed. ✅ Speeds obey a Maxwell–Boltzmann distribution; the rms value is only an average measure.",
+          "❌ Kinetic theory says molecules never interact. ✅ Interaction is neglected *except during collisions* — this idealisation is exactly what limits the model.",
+          "❌ Collisions destroy kinetic energy. ✅ Collisions are elastic; energy is redistributed, not lost.",
+          "❌ Pressure is a continuous push by molecules. ✅ Pressure is the average rate of momentum transfer during wall collisions."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Postulate mnemonic: \"Tiny, Random, Free, Elastic, KE–T\". Speed ladder: \"most probable < average < RMS\". Ratio u(rms) gases = √(M₂/M₁).",
+          "Link each postulate to a gas law it explains — postulate–law pairing."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "State three postulates of the kinetic theory and derive qualitatively why pressure rises with temperature.",
+          "Show why real gases deviate from kinetic-theory predictions at high pressure and low temperature."
+        ]
+      }
+    ]
+  }
 }

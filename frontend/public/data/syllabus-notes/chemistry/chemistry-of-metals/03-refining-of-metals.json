@@ -237,5 +237,380 @@
   "importantConcepts": [
     "Electro-refinement of copper: impure Cu anode dissolves (Cu → Cu²⁺ + 2e⁻), 99.99% pure Cu plates the cathode, and the 'anode mud' below the anode yields gold and silver — the by-product that pays for the process.",
     "Method-to-metal matching: distillation for volatile Zn/Hg; liquation for low-m.p. Sn/Pb; poling for oxide-impure Cu (green wood releases reducing gases); zone refining for semiconductor Si/Ge (impurities prefer the melt)."
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Refining of metals (poling and electro-refinement) — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Refining of metals (poling and electro-refinement)  diagram",
+      "schematic": true,
+      "nodes": [
+        "General principles of extraction of metals: concentration, calcination and roasting, smelting, carbon reduction, thermite and electrochemical reduction",
+        "Refining of metals (poling and electro-refinement)",
+        "Deep dive — the four refining routes and when each is chosen",
+        "Chemistry of metals",
+        "Diagram: Refining of metals - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Refining of metals (poling and electro-refinement) — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Refining of metals (poling and electro-refinement) labelled diagram",
+      "schematic": true,
+      "nodes": [],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "chemistry-of-metals",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Metals and metallurgical principles: definition of metallurgy and its types (hydrometallurgy, pyrometallurgy, electrometallurgy)",
+      "Introduction of ores; gangue or matrix, flux and slag, alloy and amalgam",
+      "General principles of extraction of metals: concentration, calcination and roasting, smelting, carbon reduction, thermite and electrochemical reduction"
+    ],
+    "leadsTo": [
+      "Alkali metals: general characteristics of alkali metals",
+      "Sodium: extraction from Down's process, properties (action with oxygen, water, acids, nonmetals and ammonia) and uses",
+      "Sodium hydroxide: properties (precipitation reaction and action with carbon monoxide) and uses"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (), \"Refining of metals (poling and electro-refinement)\" is a quantitative concept topic. It builds on: Introduction of ores; gangue or matrix, flux and slag, alloy and amalgam; General principles of extraction of metals: concentration, calcination and roasting, smelting, carbon reduction, thermite and electrochemical reduction. It prepares the learner for: Alkali metals: general characteristics of alkali metals; Sodium: extraction from Down's process, properties (action with oxygen, water, acids, nonmetals and ammonia) and uses.",
+    "coreConcept": "Electro-refinement of copper: impure Cu anode dissolves (Cu → Cu²⁺ + 2e⁻), 99.99% pure Cu plates the cathode, and the 'anode mud' below the anode yields gold and silver — the by-product that pays for the process.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Introduction of ores; gangue or matrix, flux and slag, alloy and amalgam and General principles of extraction of metals: concentration, calcination and roasting, smelting, carbon reduction, thermite and electrochemical reduction before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Electro-refinement of copper: impure Cu anode dissolves (Cu → Cu²⁺ + 2e⁻), 99.99% pure Cu plates the cathode, and the 'anode mud' below the anode yields gold and silver — the by-product that pays for the process."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Core point for 03 refining of metals. · Electro-refinement of copper: impure Cu anode dissolves (Cu → Cu²⁺ + 2e⁻), 99.99% pure Cu plates the cathode, and the 'anode mud' below the anode yields gold and silver — the by-product that pays for the process. · Method-to-metal matching: distillation for volatile Zn/Hg; liquation for low-m.p. Sn/Pb; poling for oxide-impure Cu (green wood releases reducing gases); zone refining for semiconductor Si/Ge (impurities prefer the melt)."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "$F = m \\cdot a$ (relevant formula for 03 refining of metals)"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Deep dive — the four refining routes and when each is chosen → Chemistry of metals → Diagram: Refining of metals - figure 2 → Diagram: Refining of metals - figure 3"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Iron from hematite: Fe₂O₃ + 3CO → 2Fe + 3CO₂ · Refining by electrolysis: blister copper is cast as the anode and pure copper deposits on the cathode in CuSO₄ solution, while silver and gold collect as anode mud — one tank turns 98 % crude into 99.99 % conductor grade. · Practice drawing Lewis structures for ionic and covalent compounds."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Distinguish poling (chemical reduction with wood gases) from electro-refining (electrolysis) — both purify Cu but by different mechanisms. · Anode mud is not waste: it holds Au, Ag, Pt, Se — quote it as a by-product worth recovering. · Recall the formula for Refining of Metals."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: General principles of extraction of metals: concentration, calcination and roasting, smelting, carbon reduction, thermite and electrochemical reduction",
+      "Read the core definition: Electro-refinement of copper: impure Cu anode dissolves (Cu → Cu²⁺ + 2e⁻), 99.99% pure Cu plates the cathode, and the 'anode mud' below the…",
+      "Study Deep dive — the four refining routes and when each is chosen",
+      "Study Chemistry of metals",
+      "Study Diagram: Refining of metals - figure 2",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "E…",
+        "Me…"
+      ],
+      "mechanism": [
+        "Deep dive — the four refining routes and when each is chosen",
+        "Chemistry of metals",
+        "Diagram: Refining of metals - figure 2",
+        "Diagram: Refining of metals - figure 3"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "R…",
+        "Pr…",
+        "Pra…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…",
+        "❌ H…"
+      ],
+      "workedPractice": [
+        "…",
+        "P…",
+        "De…",
+        "Pra…"
+      ],
+      "examFocus": [
+        "…",
+        "A…",
+        "Re…"
+      ]
+    },
+    "summary": "Atomic structure: From Rutherford's nuclear model through Bohr's quantized orbits to the modern quantum mechanical model, understanding electron configuration using four quantum numbers is fundamental.\n\nStoichiometry: The mole concept bridges atomic and macroscopic scales; limiting reagent determines theoretical yield; concentration expressed as molarity or molality.\n\nChemical equilibrium: Dynamic equilibrium has equal forward and backward rates; Kc/Kp are temperature-dependent; Le Chatelier's principle predicts response to stress.\n\nThermodynamics: First law (energy conservation); enthalpy changes in reactions; Gibbs free energy determines spontaneity; entropy of universe always increases.\n\nOxidation-reduction: Redox involves electron transfer; oxidation numbers track electron flow; electrochemical cells convert chemical to electrical energy; Faraday's laws quantify electrolysis.\n\nStates of matter: Gas laws relate P, V, T, n; kinetic theory explains gas behavior; real gases deviate due to intermolecular forces and molecular volume.\n\nSolutions: Molarity and molality express concentration; colligative properties depend on particle number; Raoult's law describes vapor pressure of ideal solutions.\n\nChemical bonding: Ionic bonds form from electron transfer; covalent bonds from sharing; VSEPR predicts molecular geometry; hybridization explains bonding orbitals.\n\nOrganic chemistry basics: Carbon's tetravalency and catenation enable millions of compounds; functional groups determine reactivity; IUPAC nomenclature provides systematic naming.\n\nHydrocarbons: Alkanes (CnH2n+2) are saturated; alkenes (CnH2n) have C=C; alkynes (CnH2n-2) have C≡C; aromatic compounds based on benzene ring.\n\nPeriodic table: Elements arranged by atomic number; periodic trends in radius, ionization energy, electronegativity; s, p, d, f blocks based on orbital type.\n\nApplied chemistry: Petrochemical industry, polymer science, green chemistry principles; importance of sustainable chemical manufacturing for environmental protection."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "Practice drawing Lewis structures for ionic and covalent compounds.",
+      "Practice using the mole concept to convert between mass, moles, and particles.",
+      "Describe electro-refining with a labelled diagram.",
+      "Practice calculating percent yield from experimental data.",
+      "Practice converting between molarity and molality."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Refining of metals (poling and electro-refinement)\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Refining of metals (poling and electro-refinement) — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Electro-refinement of copper: impure Cu anode dissolves (Cu → Cu²⁺ + 2e⁻), 99.99% pure Cu plates the cathode, and the 'anode mud' below the anode yields gold and silver — the by-product that pays for the process.",
+          "definition"
+        ],
+        [
+          "Core concept",
+          "Method-to-metal matching: distillation for volatile Zn/Hg; liquation for low-m.p. Sn/Pb; poling for oxide-impure Cu (green wood releases reducing gases); zone refining for semiconductor Si/Ge (impurities prefer the melt)…",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ All atoms are identical in an element. ✅ Isotopes have same protons but different neutrons."
+        ],
+        [
+          "Common error",
+          "❌ Atoms are indivisible. ✅ Atoms consist of protons, neutrons, and electrons."
+        ],
+        [
+          "Common error",
+          "❌ Electrons orbit in fixed paths like planets. ✅ Electrons exist in probability clouds (orbitals)."
+        ],
+        [
+          "❌ Heisenberg uncertainty means we cannot measure position and momentum precisely simultaneously",
+          "not that we lack good instruments."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Poling uses green wood poles because they release:",
+          "B",
+          "Reduces Cu₂O."
+        ],
+        [
+          "Q2",
+          "Volatile impure metals are refined by:",
+          "A",
+          "Zn, Hg."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Refining of metals (poling and electro-refinement) — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Refining of metals (poling and electro-refinement)  diagram",
+      "schematic": true,
+      "nodes": [
+        "General principles of extraction of metals: concentration, calcination and roasting, smelting, carbon reduction, thermite and electrochemical reduction",
+        "Refining of metals (poling and electro-refinement)",
+        "Deep dive — the four refining routes and when each is chosen",
+        "Chemistry of metals",
+        "Diagram: Refining of metals - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Refining of metals (poling and electro-refinement) — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Refining of metals (poling and electro-refinement) labelled diagram",
+      "schematic": true,
+      "nodes": [],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Refining of metals (poling and electro-refinement)",
+    "classification": "Syllabus topic",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Atomic structure: From Rutherford's nuclear model through Bohr's quantized orbits to the modern quantum mechanical model, understanding electron configuration using four quantum numbers is fundamental.\n\nStoichiometry: The mole concept bridges atomic and macroscopic scales; limiting reagent determines theoretical yield; concentration expressed as molarity or molality.\n\nChemical equilibrium: Dynamic equilibrium has equal forward and backward rates; Kc/Kp are temperature-dependent; Le Chatelier's principle predicts response to stress.\n\nThermodynamics: First law (energy conservation); enthalpy changes in reactions; Gibbs free energy determines spontaneity; entropy of universe always increases.\n\nOxidation-reduction: Redox involves electron transfer; oxidation numbers track electron flow; electrochemical cells convert chemical to electrical energy; Faraday's laws quantify electrolysis.\n\nStates of matter: Gas laws relate P, V, T, n; kinetic theory explains gas behavior; real gases deviate due to intermolecular forces and molecular volume.\n\nSolutions: Molarity and molality express concentration; colligative properties depend on particle number; Raoult's law describes vapor pressure of ideal solutions.\n\nChemical bonding: Ionic bonds form from electron transfer; covalent bonds from sharing; VSEPR predicts molecular geometry; hybridization explains bonding orbitals.\n\nOrganic chemistry basics: Carbon's tetravalency and catenation enable millions of compounds; functional groups determine reactivity; IUPAC nomenclature provides systematic naming.\n\nHydrocarbons: Alkanes (CnH2n+2) are saturated; alkenes (CnH2n) have C=C; alkynes (CnH2n-2) have C≡C; aromatic compounds based on benzene ring.\n\nPeriodic table: Elements arranged by atomic number; periodic trends in radius, ionization energy, electronegativity; s, p, d, f blocks based on orbital type.\n\nApplied chemistry: Petrochemical industry, polymer science, green chemistry principles; importance of sustainable chemical manufacturing for environmental protection.",
+          "Electro-refinement of copper: impure Cu anode dissolves (Cu → Cu²⁺ + 2e⁻), 99.99% pure Cu plates the cathode, and the 'anode mud' below the anode yields gold and silver — the by-product that pays for the process.",
+          "Method-to-metal matching: distillation for volatile Zn/Hg; liquation for low-m.p. Sn/Pb; poling for oxide-impure Cu (green wood releases reducing gases); zone refining for semiconductor Si/Ge (impurities prefer the melt)."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Deep dive — the four refining routes and when each is chosen",
+          "Chemistry of metals",
+          "Diagram: Refining of metals - figure 2",
+          "Diagram: Refining of metals - figure 3"
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": []
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Iron from hematite: Fe₂O₃ + 3CO → 2Fe + 3CO₂",
+          "Refining by electrolysis: blister copper is cast as the anode and pure copper deposits on the cathode in CuSO₄ solution, while silver and gold collect as anode mud — one tank turns 98 % crude into 99.99 % conductor grade."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ All atoms are identical in an element. ✅ Isotopes have same protons but different neutrons.",
+          "❌ Atoms are indivisible. ✅ Atoms consist of protons, neutrons, and electrons.",
+          "❌ Electrons orbit in fixed paths like planets. ✅ Electrons exist in probability clouds (orbitals).",
+          "❌ Heisenberg uncertainty means we cannot measure position and momentum precisely simultaneously — not that we lack good instruments."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Distinguish poling (chemical reduction with wood gases) from electro-refining (electrolysis) — both purify Cu but by different mechanisms.",
+          "Anode mud is not waste: it holds Au, Ag, Pt, Se — quote it as a by-product worth recovering."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Practice drawing Lewis structures for ionic and covalent compounds.",
+          "Practice using the mole concept to convert between mass, moles, and particles."
+        ]
+      }
+    ]
+  }
 }
