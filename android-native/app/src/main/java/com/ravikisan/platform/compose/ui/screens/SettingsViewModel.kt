@@ -13,7 +13,6 @@ import com.ravikisan.platform.compose.data.fcm.FcmRegistrar
 import com.ravikisan.platform.compose.data.notifications.NotificationPrefs
 import com.ravikisan.platform.compose.data.notifications.StudyReminderScheduler
 import com.ravikisan.platform.compose.data.session.SessionStore
-import com.ravikisan.platform.compose.data.repository.ClusterECreditsRepository
 import com.ravikisan.platform.compose.ui.components.shell.SensoryPreferences
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -70,12 +69,8 @@ class SettingsViewModel @Inject constructor(
     private val session: SessionStore,
     private val authRepository: AuthRepository,
     private val fcmRegistrar: FcmRegistrar,
-    private val creditsRepository: ClusterECreditsRepository,
     @ApplicationContext private val context: Context,
 ) : ViewModel() {
-
-    /** Credit one wallet spark for a watched rewarded ad (1 ad = 1 spark). */
-    suspend fun grantAdReward(): Int = creditsRepository.grantAdReward()
 
     private val _state = MutableStateFlow(SettingsUiState())
     val state: StateFlow<SettingsUiState> = _state.asStateFlow()

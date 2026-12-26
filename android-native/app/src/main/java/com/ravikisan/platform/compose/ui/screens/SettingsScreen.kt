@@ -856,7 +856,7 @@ fun SettingsScreen(
                     }
                 }
                 item(key = "get_sparks") {
-                    com.ravikisan.platform.compose.ui.screens.GetSparksBanner(onClick = { onNavigatePath("/credits") }, onGranted = { viewModel.grantAdReward() })
+                    com.ravikisan.platform.compose.ui.screens.GetSparksBanner(onClick = { onNavigatePath("/credits") })
                 }
             }
 
