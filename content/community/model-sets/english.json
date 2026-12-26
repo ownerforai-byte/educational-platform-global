@@ -100,5 +100,49 @@
     "provider": "sybil",
     "model": "Qwen/Qwen3.6-35B-A3B-FP8",
     "createdAt": "2026-12-26T01:44:50Z"
+  },
+  {
+    "question": "You are Ram Sharma, a Class 11 student. Recently, you purchased a set of entrance preparation books from 'City Book House', Putalisadak, Kathmandu. However, three books have defective pages, and one notebook is torn. Write a letter of complaint to the manager of the shop, requesting a replacement and a refund. (5 marks)",
+    "answer": "Ram Sharma\n45, New Baneshwor\nKathmandu\n24th May, 2024\n\nThe Manager\nCity Book House\nPutalisadak, Kathmandu\n\nSubject: Complaint regarding defective books and torn notebook\n\nDear Sir/Madam,\n\nI am writing to express my dissatisfaction with the quality of the items I purchased from your shop on 15th May 2024. I bought a set of entrance preparation books and a notebook, paying a total of NPR 2,500. However, upon examining the items, I found that three books have missing pages, and one notebook is severely torn.\n\nThis is highly disappointing, as I had chosen your shop for its reputation of selling quality stationery and books. I kindly request you to replace the defective books with brand new copies and provide a refund for the torn notebook. I have attached the receipt and photographs of the damaged items for your reference.\n\nI hope for a prompt resolution to this matter. You may contact me at 9800000000 or ramsharma@email.com.\n\nYours faithfully,\nRam Sharma",
+    "explanation": "First, establish the correct formal letter format expected by NEB examiners: sender's address, date, receiver's designation and address, a clear subject line, formal salutation, and complimentary close. This structural accuracy secures foundational marks. Second, open the first body paragraph by stating the purpose immediately, specifying exactly what was bought, when, the amount paid, and listing the defects factually without emotional language, which fulfills the 'Content' criterion. Third, propose a precise solution (replacement and refund), mention supporting evidence (receipt/photos), and provide contact details for follow-up while maintaining a polite, firm, and professional tone throughout, which satisfies the 'Language and Organization' criteria and guarantees full 5/5 marks.",
+    "kind": "neb",
+    "subject": "english",
+    "classLevel": "class-11",
+    "provider": "sybil",
+    "model": "Qwen/Qwen3.6-35B-A3B-FP8",
+    "createdAt": "2026-12-26T03:52:12Z"
+  },
+  {
+    "question": "NEB (+2) English – Grammar: Reported Speech (Direct to Indirect Transformation) (5 marks). Rewrite the following sentences in indirect (reported) speech: \n(a) He said, 'I am reading a novel now.' \n(b) She said to me, 'Will you help me tomorrow?' \n(c) The teacher said, 'The earth moves round the sun.' \n(d) Ram said, 'What a beautiful scene it is!' \n(e) Mother said to me, 'Do not touch the hot pan.'",
+    "answer": "(a) He said that he was reading a novel then. \n(b) She asked me if I would help her the next day. (Also correct: whether I would help her the next day.) \n(c) The teacher said that the earth moves round the sun. \n(d) Ram exclaimed that it was a very beautiful scene. \n(e) Mother told me not to touch the hot pan. (Also correct: Mother ordered/warned me not to touch the hot pan.) \nEach correct transformation carries 1 mark. Total: 5 marks.",
+    "explanation": "First, identify the sentence type of each direct speech: (a) statement, (b) yes/no question, (c) statement of universal truth, (d) exclamation, (e) negative command. Second, since the reporting verbs ('said', 'asked', 'told') are in the past tense, shift the tense of the quoted verb one step back into the past: 'am reading' becomes 'was reading' in (a), and 'will' becomes 'would' in (b); however, in (c) the present simple 'moves' is retained because a universal/scientific truth never takes tense backshift. Third, change the pronouns according to the speaker and listener: 'I' becomes 'he' in (a); 'you' becomes 'I' and 'me' becomes 'her' in (b); and in (e) the listener 'me' becomes the object of 'told'. Fourth, shift time and place expressions one step back: 'now' becomes 'then' in (a), and 'tomorrow' becomes 'the next day' in (b). Fifth, apply the special transformation rules: for a yes/no question, use the reporting verb 'asked' plus 'if/whether' and change the interrogative word order to assertive order (subject before verb), as in (b); for an exclamation, replace 'said' with 'exclaimed' and turn 'What a beautiful scene it is!' into 'a very beautiful scene', as in (d); for a negative command, use 'told/ordered/warned' plus the infinitive with 'not to' + base verb ('not to touch'), as in (e). Following these five rules faithfully produces all the answers given above.",
+    "kind": "neb",
+    "subject": "english",
+    "classLevel": "class-11",
+    "provider": "sybil",
+    "model": "zai-org/GLM-5.3-Flash",
+    "createdAt": "2026-12-26T03:56:10Z"
+  },
+  {
+    "question": "Write a formal invitation letter to the Principal of your school inviting him/her to the Annual Day Celebration. (6 marks)",
+    "answer": "[Your Name]\nClass 11, Section — [Your School Name]\n[City], 3 November 2025\n\nThe Principal\n[School Name]\n[School Address]\n\nSubject: Invitation to the Annual Day Celebration\n\nRespected Sir/Madam,\n\nI am writing to cordially invite you to the Annual Day Celebration of [School Name] which will be held on 15 December 2025 at the school playground. The programme will commence at 4:00 p.m. and will include cultural performances, competitions and a prize distribution ceremony. It would be a great honor if you could grace the event as the chief guest. Kindly confirm your participation by 10 December 2025.\n\nThank you for your kind consideration.\n\nYours faithfully,\n[Signature]\n[Your Name]\nClass 11, Section",
+    "explanation": "First, the sender’s address and date are placed at the top left, establishing the origin of the letter. Second, the recipient’s address and the subject line follow, ensuring the letter is properly addressed and its purpose clear. Third, the salutation ‘Respected Sir/Madam,’ is used to show respect. Fourth, the body paragraph provides the invitation details – date, venue, time, programme highlights – and requests the principal’s presence as chief guest, meeting the content requirement. Fifth, a polite request for confirmation by a specific date fulfills the formal etiquette. Sixth, the complimentary close ‘Yours faithfully,’ and signature block complete the letter in the appropriate format.",
+    "kind": "neb",
+    "subject": "english",
+    "classLevel": "class-11",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T03:58:08Z"
+  },
+  {
+    "question": "Change the following six sentences from Active Voice to Passive Voice. Ensure you maintain the correct tense and subject-verb agreement. (6 marks)\n1. The teacher explained the grammar rules clearly.\n2. They are constructing a new library in our school.\n3. A famous poet wrote this beautiful poem.\n4. The manager has approved your leave application.\n5. Someone stole my bicycle yesterday.\n6. You must submit the project report by Friday.",
+    "answer": "1. Simple Past: The grammar rules were explained clearly by the teacher.\n2. Present Continuous: A new library is being constructed in our school by them.\n3. Simple Past: This beautiful poem was written by a famous poet.\n4. Present Perfect: Your leave application has been approved by the manager.\n5. Simple Past (indefinite subject omitted): My bicycle was stolen yesterday.\n6. Modal: The project report must be submitted by you by Friday.",
+    "explanation": "First, identify the direct object in each active sentence and shift it to the subject position in the passive structure. Second, transform the main verb into the correct form of 'be' + past participle (V3) that matches the original tense, noting that simple past uses was/were + V3, present continuous uses am/is/are being + V3, present perfect uses has/have been + V3, and modals use modal + be + V3. Third, attach the original subject to the end using 'by' if it is specific and necessary, or omit it entirely if it is indefinite (like 'someone' or 'they'), while preserving adverbs and time expressions in their logical positions to maintain accuracy and secure full marks.",
+    "kind": "neb",
+    "subject": "english",
+    "classLevel": "class-11",
+    "provider": "sybil",
+    "model": "Qwen/Qwen3.6-35B-A3B-FP8",
+    "createdAt": "2026-12-26T04:00:26Z"
   }
 ]

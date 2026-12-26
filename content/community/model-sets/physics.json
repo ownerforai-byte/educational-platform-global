@@ -102,5 +102,60 @@
     "provider": "nvidia",
     "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
     "createdAt": "2026-12-26T01:45:51Z"
+  },
+  {
+    "question": "A satellite is moving in a circular orbit around Earth at a distance of 7.0 x 10^6 m from the centre of the Earth. The mass of Earth is 6.0 x 10^24 kg. Find the orbital speed of the satellite. (Take G = 6.67 x 10^-11 N m^2 kg^-2.)",
+    "answer": "For a satellite in a circular orbit, the gravitational force provides the centripetal force: Fg = Fc. Thus G M m / r^2 = m v^2 / r. Cancel m: G M / r^2 = v^2 / r. So v^2 = G M / r. Substitute: v^2 = (6.67e-11)(6.0e24)/(7.0e6) = 4.002e14 / 7.0e6 = 5.717e7 m^2/s^2. v = sqrt(5.717e7) = 7.56e3 m/s. Final result: the orbital speed is 7.6 x 10^3 m/s, directed tangent to the orbit.",
+    "explanation": "First, identify the forces: gravity acts toward the centre of Earth, and the satellite's centripetal acceleration is v^2/r toward the centre. Second, equate the gravitational force and the centripetal force: G M m / r^2 = m v^2 / r. Third, cancel m, rearrange to v^2 = G M / r, substitute the given values, and take the square root. The satellite's mass cancels, so the orbital speed depends only on G, M, and r. The final speed is 7.6 x 10^3 m/s.",
+    "kind": "neb",
+    "subject": "physics",
+    "classLevel": "class-11",
+    "provider": "sybil",
+    "model": "RecursiveSI/flint-v1.1",
+    "createdAt": "2026-12-26T03:50:53Z"
+  },
+  {
+    "question": "A parallel‑plate capacitor has plates of area 0.02 m² separated by 0.5 mm. The gap is filled with a dielectric material of dielectric constant κ = 4. (i) Determine the capacitance of the capacitor. (ii) If the capacitor is connected to a 12 V battery, find the magnitude of the charge on each plate.",
+    "answer": "Capacitance C = κ ε₀ A ⁄ d = 4 × (8.85 × 10⁻¹² F·m⁻¹) × 0.02 m² ⁄ (5 × 10⁻⁴ m) = 1.42 × 10⁻⁹ F (1.42 nF). Charge Q = C V = 1.42 × 10⁻⁹ F × 12 V = 1.70 × 10⁻⁸ C.",
+    "explanation": "First, list the given data: area A = 0.02 m², separation d = 0.5 mm = 5 × 10⁻⁴ m, dielectric constant κ = 4, and voltage V = 12 V. Second, use the parallel‑plate capacitance formula C = κ ε₀ A ⁄ d, substitute the numbers, and compute C = 1.42 × 10⁻⁹ F. Third, apply Q = C V to obtain the charge, which is 1.70 × 10⁻⁸ C, giving the final results with proper units.",
+    "kind": "neb",
+    "subject": "physics",
+    "classLevel": "class-11",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T03:53:15Z"
+  },
+  {
+    "question": "A simple pendulum of length 1.0 m makes 50 oscillations in 100 s. It is then taken to the top of a mountain where the acceleration due to gravity is 0.4% less than at the foot. Calculate (i) the acceleration due to gravity at the foot of the mountain, (ii) the period of the pendulum at the top of the mountain, and (iii) the number of oscillations it will make in 100 s at the top. (4+1+1 = 6 marks)",
+    "answer": "(i) At the foot: Time for 50 oscillations = 100 s, so period T = 100/50 = 2.0 s.\nFor a simple pendulum, T = 2π√(L/g), so g = 4π²L/T².\nTaking π² = 9.87, L = 1.0 m, T = 2.0 s:\ng = 4 × 9.87 × 1.0 / (2.0)² = 39.48/4 = 9.87 m s⁻².\n\n(ii) At the top of the mountain, g' = g − 0.4% of g = g(1 − 0.004) = 0.996 g = 0.996 × 9.87 = 9.83 m s⁻².\nT' = 2π√(L/g') = 2 × 3.1416 × √(1.0/9.83) = 6.2832 × 0.3190 = 2.004 s ≈ 2.00 s.\n(Equivalently T' = T/√0.996 = 2.0/0.9980 = 2.004 s.)\n\n(iii) Number of oscillations in 100 s at the top: n' = 100/T' = 100/2.004 = 49.9 ≈ 50 oscillations (more precisely 49.9, i.e. it loses about 0.1 oscillation).\n\nFinal results: (i) g = 9.87 m s⁻²; (ii) T' = 2.004 s ≈ 2.00 s; (iii) n' ≈ 49.9 ≈ 50 oscillations.",
+    "explanation": "First, the period is found from the oscillation count: T = total time/number of oscillations = 100/50 = 2.0 s, and then T = 2π√(L/g) is rearranged to g = 4π²L/T², giving g = 4π²(1.0)/(2.0)² = 9.87 m s⁻². Second, the mountain top gravity is 0.4% less, so g' = 0.996g = 9.83 m s⁻²; using T' = 2π√(L/g') (or the ratio T'/T = √(g/g') = 1/√0.996) gives T' = 2.004 s, only slightly longer because period varies as g^(−1/2) and a small change in g produces half as large a fractional change in T. Third, the number of oscillations in the same 100 s is n' = 100/T' = 49.9 ≈ 50, confirming that a 0.4% drop in g lengthens the period by about 0.2% and reduces the count by about 0.1 oscillation — the pendulum keeps nearly the same period but runs slightly slow on the mountain.",
+    "kind": "neb",
+    "subject": "physics",
+    "classLevel": "class-11",
+    "provider": "sybil",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "createdAt": "2026-12-26T03:57:14Z"
+  },
+  {
+    "question": "Water flows through a horizontal pipe of varying cross-sectional area. The diameter of the pipe at section 1 is 20 cm and at section 2 is 10 cm. The speed of water at section 1 is 2 m/s. The pressure at section 1 is 5 × 10^5 Pa. Calculate the speed at section 2 and the pressure at section 2. (Density of water = 1000 kg/m³)",
+    "answer": "Given: Diameter 1 (d1) = 20 cm = 0.2 m => radius (r1) = 0.1 m. Diameter 2 (d2) = 10 cm = 0.1 m => radius (r2) = 0.05 m. Speed at 1 (v1) = 2 m/s. Pressure at 1 (P1) = 5 × 10^5 Pa. Density (ρ) = 1000 kg/m³. From the continuity equation, A1v1 = A2v2. Assuming the pipe is circular, A = πr². Therefore, πr1²v1 = πr2²v2 => v2 = v1(r1/r2)² = 2(0.1/0.05)² = 2(4) = 8 m/s. Applying Bernoulli's equation for a horizontal pipe (h1 = h2): P1 + ½ρv1² = P2 + ½ρv2². Solving for P2: P2 = P1 + ½ρ(v1² - v2²) = 5 × 10^5 + ½(1000)(2² - 8²) = 5 × 10^5 + 500(4 - 64) = 5 × 10^5 - 30000 = 4.7 × 10^5 Pa. Final Result: Speed at section 2 is 8 m/s and Pressure at section 2 is 4.7 × 10^5 Pa.",
+    "explanation": "First, we utilize the continuity equation for an incompressible fluid, which dictates that the volume flow rate is constant. This allows us to determine the velocity at the wider section (section 2) by comparing the cross-sectional areas. Second, we apply Bernoulli's equation, which describes the conservation of energy for a flowing fluid. Since the pipe is horizontal, the potential energy term (ρgh) remains constant and cancels out. Finally, we substitute the known pressure and calculated velocity into the equation to find the pressure at the narrower section, noting that velocity increases and pressure decreases.",
+    "kind": "neb",
+    "subject": "physics",
+    "classLevel": "class-11",
+    "provider": "zai",
+    "model": "glm-4.7-flash",
+    "createdAt": "2026-12-26T03:58:42Z"
+  },
+  {
+    "question": "A projectile is launched from the ground with an initial speed of 30 m/s at an angle of 45 deg to the horizontal. (i) Determine the time of flight. (ii) Determine the maximum height attained. (iii) Determine the horizontal range. (Take g = 9.8 m/s^2.)",
+    "answer": "(i) Time of flight = 2·u·sinθ / g = 2·30·sin45 / 9.8 = 2·30·0.7071 / 9.8 = 4.33 s.\n(ii) Maximum height = (u·sinθ)^2 / (2g) = (30·0.7071)^2 / (2·9.8) = (21.21)^2 / 19.6 = 450 / 19.6 = 22.96 m.\n(iii) Horizontal range = u^2·sin2θ / g = 30^2·sin90 / 9.8 = 900 / 9.8 = 91.84 m.",
+    "explanation": "First, resolve the initial velocity into its vertical component u_y = u·sinθ = 30·sin45 = 21.21 m/s. (i) The time to reach the highest point is u_y/g, and the total time of flight is twice this value, giving 2·21.21/9.8 = 4.33 s. (ii) At the top the vertical velocity is zero, so using v_y^2 = u_y^2 – 2g·h gives h = u_y^2/(2g) = (21.21)^2/(2·9.8) = 450/19.6 = 22.96 m. (iii) The horizontal component is u_x = u·cosθ = 30·cos45 = 21.21 m/s; the range is u_x multiplied by the total time, which equals 21.21·4.33 ≈ 91.8 m, or directly from R = u^2·sin2θ/g = 900/9.8 = 91.84 m.",
+    "kind": "neb",
+    "subject": "physics",
+    "classLevel": "class-11",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T04:01:39Z"
   }
 ]

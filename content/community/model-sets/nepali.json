@@ -110,5 +110,49 @@
     "provider": "sybil",
     "model": "openai/gpt-oss-20b",
     "createdAt": "2026-12-26T01:44:53Z"
+  },
+  {
+    "question": "एक 2.0 mol आइसोलेटिक आइडियल ग्यासलाई 300 K तापमानमा, प्रारम्भिक आयतन 3 L बाट 5 L सम्म अघातपूर्ण (adiabatic) विस्तार गराउँदा कुनै कार्य (work) गरिन्छ? मान्नुहोस् Cv = 5/2 R, R = 8.314 J mol⁻¹ K⁻¹।",
+    "answer": "कार्य W = n Cv (T1 – T2).   γ = Cp/Cv = (Cv+R)/Cv = (5/2 R + R)/(5/2 R) = 7/5 = 1.4 → γ‑1 = 0.4.  T2 = T1 (V1/V2)^{γ‑1} = 300 K × (3/5)^{0.4} ≈ 300 K × 0.815 ≈ 244.5 K.  ΔT = T1 – T2 = 300 K – 244.5 K = 55.5 K.  Cv = 5/2 R = 2.5 × 8.314 = 20.785 J mol⁻¹ K⁻¹.  n = 2.0 mol → W = 2.0 × 20.785 × 55.5 ≈ 2.31 × 10³ J.  फल: 2.31 × 10³ J",
+    "explanation": "पहिलो: प्रश्नले आइसोलेटिक (adiabatic) विस्तारको कार्य ज्ञात गर्न आवश्यक पर्छ, जसको मतलब Q = 0 हुनुपर्छ। दिइएको मानहरू—n, T1, V1, V2, Cv, R—लाई पहिचान गर्छौं। दोस्रो: γ = Cp/Cv = (Cv+R)/Cv = 7/5 = 1.4, त्यसबाट γ‑1 = 0.4। तिस्रो: TV^{γ‑1}=constant भन्ने adiabatic सम्बन्ध प्रयोग गरेर अन्तिम तापमान T2 गणना गरौं: T2 = 300 K × (3/5)^{0.4} ≈ 244.5 K। चौथो: ΔT = T1 – T2 = 55.5 K। पञ्चो: Cv = 5/2 R = 20.785 J mol⁻¹ K⁻¹, n = 2.0 mol भएमा W = n Cv ΔT = 2.0 × 20.785 × 55.5 ≈ 2.31 × 10³ J। अन्तमा, कार्यलाई 2.31 × 10³ J (लगभग) भनेर लेखेको छ।",
+    "kind": "neb",
+    "subject": "nepali",
+    "classLevel": "class-12",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T03:52:54Z"
+  },
+  {
+    "question": "यंगको दोहरो स्लिट प्रयोग (Young's double slit experiment) मा स्लिटहरू बीचको दूरी d = 0.2 mm छ र स्लिटहरूबाट पर्दाको दूरी D = 1 m छ। 600 nm तरंगदैर्घ्यको एकवर्णीय प्रकाश प्रयोग गरिएको छ। (क) फ्रिन्ज चौडाइ (fringe width) निकाल्नुहोस्। (ख) केन्द्रीय दीप्त फ्रिन्जबाट तेस्रो अन्धकार फ्रिन्ज कति दूरीमा पर्छ? (ग) यो पूरै यन्त्रलाई पानीमा डुबाइयो भने (पानीको अपवर्तनाङ्क n = 4/3) फ्रिन्ज चौडाइमा कति परिवर्तन आउँछ? [1+2+2+1]",
+    "answer": "दिइएको छ: d = 0.2 mm = 0.2 × 10⁻³ m, D = 1 m, λ = 600 nm = 600 × 10⁻⁹ m, पानीको अपवर्तनाङ्क n = 4/3\n\n(क) फ्रिन्ज चौडाइ:\nβ = λD/d = (600 × 10⁻⁹ × 1)/(0.2 × 10⁻³) = 3 × 10⁻³ m = 3 mm\n\n(ख) n-औं अन्धकार फ्रिन्जको केन्द्रबाट दूरी:\nxₙ = (2n − 1)λD/2d = (2n − 1)β/2\nतेस्रो (n = 3) अन्धकार फ्रिन्जको लागि:\nx₃ = (2×3 − 1)β/2 = 5β/2 = 2.5 × 3 mm = 7.5 mm\n\n(ग) पानीमा डुबाउँदा प्रकाशको वेग घट्नाले तरंगदैर्घ्य घट्छ:\nλ′ = λ/n = 600/(4/3) = 450 nm\nनयाँ फ्रिन्ज चौडाइ:\nβ′ = λ′D/d = (450 × 10⁻⁹ × 1)/(0.2 × 10⁻³) = 2.25 × 10⁻³ m = 2.25 mm\n\nअन्तिम उत्तर: (क) β = 3 mm, (ख) x₃ = 7.5 mm, (ग) फ्रिन्ज चौडाइ 3 mm बाट घटेर 2.25 mm हुन्छ (3/4 गुणले घट्छ)।",
+    "explanation": "पहिलो, फ्रिन्ज चौडाइको सूत्र β = λD/d हो, जहाँ सबै राशि एकै (SI) एकाइमा लैजानुपर्छ: d = 0.2 × 10⁻³ m र λ = 600 × 10⁻⁹ m राख्दा β = 3 × 10⁻³ m = 3 mm आउँछ, किनभने फ्रिन्ज चौडाइ तरंगदैर्घ्य र स्लिट-पर्दा दूरीसँग समानुपाती र स्लिट-दूरीसँग व्युत्क्रमानुपाती हुन्छ।\n\nदोस्रो, अन्धकार फ्रिन्ज विनाशक व्यतिकरण (path difference = (2n−1)λ/2) बाट बन्छ, त्यसैले n-औं अन्धकार फ्रिन्जको स्थिति xₙ = (2n−1)λD/2d = (2n−1)β/2 हुन्छ; n = 3 राख्दा x₃ = 5β/2 = 2.5 × 3 mm = 7.5 mm आउँछ, अर्थात् तेस्रो अन्धकार फ्रिन्ज तेस्रो दीप्त फ्रिन्ज (9 mm) भन्दा नजिक पर्छ किनकि यो दोस्रो र तेस्रो दीप्त फ्रिन्जको बीचमा हुन्छ।\n\nतेस्रो, पानीमा डुबाउँदा प्रकाशको आवृत्ति नबदलिने तर वेग v = c/n भएर घट्ने हुँदा तरंगदैर्घ्य λ′ = λ/n = 600/(4/3) = 450 nm हुन्छ; β ∝ λ भएकोले फ्रिन्ज चौडाइ पनि त्यही अनुपातमा घटी β′ = 2.25 mm हुन्छ, जसले पैटर्न साँघुरिन्छ तर दीप्त/अन्धकार फ्रिन्जको सङ्ख्या संरचना उस्तै रहन्छ।",
+    "kind": "neb",
+    "subject": "nepali",
+    "classLevel": "class-12",
+    "provider": "sybil",
+    "model": "zai-org/GLM-5.3-Flash",
+    "createdAt": "2026-12-26T03:57:12Z"
+  },
+  {
+    "question": "एक द्विपद वितरणमा माध्य (mean) = 4 र प्रसरण (variance) = 3 छ। (a) n, p र q का मान पत्ता लगाउनुहोस्। (b) P(X ≥ 1) गणना गर्नुहोस्।",
+    "answer": "(a) द्विपद वितरणका लागि:\nमाध्य = np = 4 … (i)\nप्रसरण = npq = 3 … (ii)\n(ii) लाई (i) ले भाग गर्दा: (npq)/(np) = 3/4 ⟹ q = 3/4 = 0.75\nत्यसैले p = 1 − q = 1 − 3/4 = 1/4 = 0.25\n(i) बाट: n(1/4) = 4 ⟹ n = 16\n\n(b) P(X ≥ 1) = 1 − P(X = 0)\nP(X = 0) = C(16,0) (1/4)^0 (3/4)^16 = (3/4)^16 = (0.75)^16 ≈ 0.01002\n∴ P(X ≥ 1) ≈ 1 − 0.01002 = 0.98998 ≈ 0.990\n\nउत्तर: n = 16, p = 1/4, q = 3/4 र P(X ≥ 1) ≈ 0.990",
+    "explanation": "पहिलो, द्विपद वितरण B(n, p) मा माध्य np हुन्छ, त्यसैले np = 4 लेखियो। दोस्रो, प्रसरण npq हुन्छ, त्यसैले npq = 3 लेखियो; दुवै समीकरण भाग गर्दा npq/np = q = 3/4 प्राप्त हुन्छ। तेस्रो, q = 3/4 बाट p = 1 − q = 1/4, अनि np = 4 बाट n = 16 पाइन्छ (n = 4 ÷ 1/4 = 16)। चौथो, P(X ≥ 1) लाई पूरक नियमले 1 − P(X = 0) लेखियो, र P(X = 0) = (3/4)^16 ≈ 0.01002 भएकोले अन्तिम उत्तर ≈ 0.990 हुन्छ।",
+    "kind": "neb",
+    "subject": "nepali",
+    "classLevel": "class-12",
+    "provider": "subq",
+    "model": "subq-savant-1.4",
+    "createdAt": "2026-12-26T03:58:17Z"
+  },
+  {
+    "question": "A convex lens has a focal length of 20 cm. It forms a real image of a candle on a screen placed 30 cm from the lens. If the candle is 5 cm tall, find (a) the object distance from the lens and (b) the size of the image.",
+    "answer": "Using the lens formula \\( \\frac{1}{f} = \\frac{1}{v} + \\frac{1}{u}\\):\n\\[ \\frac{1}{20} = \\frac{1}{30} + \\frac{1}{u} \\]\n\\[ \\frac{1}{u} = \\frac{1}{20} - \\frac{1}{30} = \\frac{3-2}{60} = \\frac{1}{60} \\]\n\\[ u = 60\\,\\text{cm} \\]\n\\text{Thus the object distance is }60\\,\\text{cm}.\n\\\\\n\\text{Magnification } m = \\frac{v}{u} = \\frac{30}{60} = 0.5.\n\\\\\n\\text{Image size} = \\text{object height} \\times |m| = 5\\,\\text{cm} \\times 0.5 = 2.5\\,\\text{cm}.\n\\text{The image is inverted and }2.5\\,\\text{cm tall.}",
+    "explanation": "First, list the known quantities: focal length f = 20 cm, image distance v = 30 cm (real image), object height = 5 cm. Second, apply the lens formula 1/f = 1/v + 1/u to solve for the object distance u; substituting gives 1/u = 1/20 – 1/30 = 1/60, so u = 60 cm. Third, calculate magnification m = v/u = 30/60 = 0.5. Fourth, find the image size by multiplying the object height by the magnitude of m: 5 cm × 0.5 = 2.5 cm, which is the height of the inverted real image. Finally, state both results with appropriate units.",
+    "kind": "neb",
+    "subject": "nepali",
+    "classLevel": "class-12",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T04:00:52Z"
   }
 ]

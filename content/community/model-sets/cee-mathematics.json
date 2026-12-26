@@ -112,5 +112,60 @@
     "provider": "sybil",
     "model": "openai/gpt-oss-20b",
     "createdAt": "2026-12-26T01:50:09Z"
+  },
+  {
+    "question": "The differential equation dy/dx = (x² + y²)/(xy) is homogeneous. Its general solution is: A) x² + y² = Cx B) y² = x²(2 ln x + C) C) x² + y² = C D) y² = Cx² + x",
+    "answer": "B) y² = x²(2 ln x + C)",
+    "explanation": "First, put y = vx, so dy/dx = v + x dv/dx. Second, the right-hand side becomes (x² + v²x²)/(v x²) = (1 + v²)/v, so v + x dv/dx = (1 + v²)/v gives x dv/dx = 1/v. Third, separating variables: v dv = dx/x, so v²/2 = ln x + C₁, i.e. v² = 2 ln x + C; replacing v = y/x gives y² = x²(2 ln x + C), which is option B.",
+    "kind": "cee",
+    "subject": "mathematics",
+    "classLevel": "class-12",
+    "provider": "sybil",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "createdAt": "2026-12-26T04:02:28Z"
+  },
+  {
+    "question": "If z = (1 + i)/(1 − i), where i² = −1, then z⁴ equals:\nA) 1\nB) −1\nC) i\nD) −i",
+    "answer": "A) 1",
+    "explanation": "First, rationalise z by multiplying numerator and denominator by the conjugate (1 + i): z = (1 + i)²/[(1 − i)(1 + i)] = (1 + 2i + i²)/(1 − i²) = (2i)/2 = i. Second, raise to the fourth power: z⁴ = i⁴. Third, since i² = −1, i⁴ = (i²)² = (−1)² = 1, so the correct option is A.",
+    "kind": "cee",
+    "subject": "mathematics",
+    "classLevel": "class-11",
+    "provider": "subq",
+    "model": "subq-savant-1.4",
+    "createdAt": "2026-12-26T04:04:00Z"
+  },
+  {
+    "question": "If $\\sin^{-1} x + \\sin^{-1} y + \\sin^{-1} z = \\frac{3\\pi}{2}$, then the value of $x^{2024} + y^{2024} + z^{2024}$ is: A) 0 B) 1 C) 3 D) 9",
+    "answer": "C) 3",
+    "explanation": "First, recall the principal range of the inverse sine function, which is $[-\\frac{\\pi}{2}, \\frac{\\pi}{2}]$. Second, observe that the maximum value any term like $\\sin^{-1} x$ can attain is $\\frac{\\pi}{2}$, meaning the maximum possible sum of three such terms is $\\frac{\\pi}{2} + \\frac{\\pi}{2} + \\frac{\\pi}{2} = \\frac{3\\pi}{2}$. Third, since the given equation achieves this exact upper bound, each individual term must independently equal $\\frac{\\pi}{2}$. This implies $\\sin^{-1} x = \\frac{\\pi}{2} \\Rightarrow x = 1$, and similarly $y = 1$ and $z = 1$. Substituting these values gives $1^{2024} + 1^{2024} + 1^{2024} = 3$.",
+    "kind": "cee",
+    "subject": "mathematics",
+    "classLevel": "class-12",
+    "provider": "sybil",
+    "model": "Qwen/Qwen3.6-35B-A3B-FP8",
+    "createdAt": "2026-12-26T04:04:57Z"
+  },
+  {
+    "question": "In the expansion of (x² − 2/x)⁶, the term independent of x is: A) 240 B) −240 C) 160 D) 480",
+    "answer": "A) 240",
+    "explanation": "First, write the general term of the binomial expansion (a + b)⁶: T(r+1) = ⁶C_r (x²)^(6−r) (−2/x)^r = ⁶C_r (−2)^r x^(12−3r). Second, the term is independent of x when the power of x is zero, so set 12 − 3r = 0, which gives r = 4. Third, substitute r = 4: T₅ = ⁶C₄ × (−2)⁴ = 15 × 16 = 240, and the sign is positive because (−2)⁴ = +16. Hence the correct option is A.",
+    "kind": "cee",
+    "subject": "mathematics",
+    "classLevel": "class-11",
+    "provider": "sybil",
+    "model": "zai-org/GLM-5.3-Flash",
+    "createdAt": "2026-12-26T04:05:55Z"
+  },
+  {
+    "question": "Let vectors \\(\\mathbf a = \\langle 3,\\,-4\\rangle\\) and \\(\\mathbf b = \\langle 1,\\,2\\rangle\\). The vector projection of \\(\\mathbf a\\) onto \\(\\mathbf b\\) is:",
+    "answer": "B) \\langle-1,\\,-2\\rangle",
+    "explanation": "1. Compute the dot product: \\(\\mathbf a\\cdot\\mathbf b = 3(1) + (-4)(2) = 3 - 8 = -5\\). 2. Find \\(|\\mathbf b|^2 = 1^2 + 2^2 = 5\\). 3. Use the projection formula: \\(\\text{proj}_{\\mathbf b}\\mathbf a = (\\mathbf a\\cdot\\mathbf b / |\\mathbf b|^2)\\,\\mathbf b = (-5/5)\\,\\mathbf b = -1\\,\\langle 1,2\\rangle = \\langle -1,\\,-2\\rangle\\).",
+    "kind": "cee",
+    "subject": "mathematics",
+    "classLevel": "class-12",
+    "provider": "sybil",
+    "model": "openai/gpt-oss-20b",
+    "createdAt": "2026-12-26T04:06:43Z"
   }
 ]

@@ -82,5 +82,49 @@
     "provider": "sybil",
     "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
     "createdAt": "2026-12-26T01:44:39Z"
+  },
+  {
+    "question": "A differential equation is given by dy/dx = (x + y + 1)/(x + y - 1). (a) Solve this differential equation. (b) Find the particular solution satisfying y(0) = 1.",
+    "answer": "Let x + y = v. Then 1 + dy/dx = dv/dx, so dy/dx = dv/dx - 1.\n\nSubstituting: dv/dx - 1 = (v + 1)/(v - 1)\n=> dv/dx = (v + 1)/(v - 1) + 1 = (v + 1 + v - 1)/(v - 1) = 2v/(v - 1).\n\nSeparating variables: (v - 1)/(2v) dv = dx\n=> (1/2)(1 - 1/v) dv = dx.\n\nIntegrating: (1/2)(v - ln|v|) = x + C\n=> v - ln|v| = 2x + 2C = 2x + C₁.\n\nReplacing v = x + y: x + y - ln|x + y| = 2x + C₁\n=> y - x - ln|x + y| = C₁.\n\nSo the general solution is y - x - ln|x + y| = C₁.\n\n(b) Using y(0) = 1: 1 - 0 - ln|0 + 1| = C₁ => 1 - 0 = C₁ => C₁ = 1.\n\nHence the particular solution is y - x - ln|x + y| = 1, i.e. y = x + 1 + ln|x + y|.\n\nCheck: at x = 0, y = 1 + ln 1 = 1 ✓.",
+    "explanation": "First, recognise that the RHS depends only on x + y, so substitute v = x + y; differentiating gives dv/dx = 1 + dy/dx, hence dy/dx = dv/dx - 1. Second, substitute into the ODE to get dv/dx = 2v/(v - 1), separate variables to (v - 1)/(2v) dv = dx, i.e. (1/2)(1 - 1/v)dv = dx, and integrate to obtain (1/2)(v - ln|v|) = x + C, giving v - ln|v| = 2x + C₁. Third, back-substitute v = x + y to get the general solution y - x - ln|x + y| = C₁, then apply the initial condition y(0) = 1 to find C₁ = 1, yielding the particular solution y - x - ln|x + y| = 1.",
+    "kind": "neb",
+    "subject": "mathematics",
+    "classLevel": "class-12",
+    "provider": "sybil",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "createdAt": "2026-12-26T03:51:43Z"
+  },
+  {
+    "question": "A company produces two products A and B. The profit (in Rs.) from each unit of A and B is given by Z = 5x + 3y, where x and y are the numbers of units of A and B produced per day. The production is limited by the constraints: x + y \\le 4, 2x + y \\le 5, x \\ge 0, y \\ge 0. (4 marks) Find the maximum profit and the values of x and y at which it occurs.",
+    "answer": "Maximum profit = Rs. 20, attained at x = 4 units of A and y = 0 units of B.",
+    "explanation": "1) The feasible region is defined by the inequalities x + y ≤ 4, 2x + y ≤ 5, x ≥ 0, y ≥ 0. 2) The vertices of this region are found by solving the equations of the lines pairwise: (i) x + y = 4 with 2x + y = 5 gives (1, 3). (ii) x + y = 4 with y = 0 gives (4, 0). (iii) 2x + y = 5 with y = 0 gives (2.5, 0). (iv) x = 0 with y = 4 (from x + y ≤ 4) gives (0, 4). (v) the origin (0, 0) is also a vertex. 3) Evaluate the profit Z = 5x + 3y at each vertex: (0,0) → 0, (4,0) → 20, (2.5,0) → 12.5, (1,3) → 14, (0,4) → 12. 4) The largest value is 20 at (4,0). Hence the maximum profit is Rs. 20, occurring when 4 units of product A are produced and no units of product B.",
+    "kind": "neb",
+    "subject": "mathematics",
+    "classLevel": "class-12",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T03:55:48Z"
+  },
+  {
+    "question": "If the production level of a factory is modelled by the function \\(P(x, y)=5x^{2}y+3xy^{2}\\) where \\(x\\) (in hundred units of raw material) and \\(y\\) (in hundred hours of labor) represent the respective inputs, find the partial derivatives \\(\\frac{\\partial P}{\\partial x}\\) and \\(\\frac{\\partial P}{\\partial y}\\), write the total differential \\(dP\\), and use it to estimate the change in production when \\(x\\) increases by 0.1 and \\(y\\) increases by 0.05 at the point \\((x, y)=(2, 3)\\). Include units in your final answer.",
+    "answer": "∂P/∂x = 10xy + 3y²,\n∂P/∂y = 5x² + 6xy,\nTotal differential: dP = (10xy + 3y²)dx + (5x² + 6xy)dy,\nAt (2,3) with dx = 0.1, dy = 0.05:\ndP = (10·2·3 + 3·3²)·0.1 + (5·2² + 6·2·3)·0.05 = (60 + 27)·0.1 + (20 + 36)·0.05 = 87·0.1 + 56·0.05 = 8.7 + 2.8 = 11.5.\nThe approximate increase in production is 11.5 (hundred units).",
+    "explanation": "First, differentiate P with respect to x while treating y as constant: ∂P/∂x = 5·2x·y + 3·y² = 10xy + 3y². Second, differentiate P with respect to y while treating x as constant: ∂P/∂y = 5x² + 3x·2y = 5x² + 6xy. Third, the total differential combines these partials: dP = (∂P/∂x)dx + (∂P/∂y)dy = (10xy + 3y²)dx + (5x² + 6xy)dy. Fourth, substitute the given point (x=2, y=3) and the increments dx=0.1, dy=0.05: compute each term, 10·2·3+3·3² = 60+27 = 87, and 5·2²+6·2·3 = 20+36 = 56, then dP = 87·0.1 + 56·0.05 = 8.7 + 2.8 = 11.5. Finally, because x and y are measured in hundreds, the change in production is 11.5 hundred units, i.e., 11.5 (hundred units).",
+    "kind": "neb",
+    "subject": "mathematics",
+    "classLevel": "class-12",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T03:57:40Z"
+  },
+  {
+    "question": "...",
+    "answer": "...",
+    "explanation": "...",
+    "kind": "neb",
+    "subject": "mathematics",
+    "classLevel": "class-12",
+    "provider": "sybil",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "createdAt": "2026-12-26T03:59:38Z"
   }
 ]
