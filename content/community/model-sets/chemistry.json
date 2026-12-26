@@ -47,5 +47,49 @@
     "provider": "nvidia",
     "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
     "createdAt": "2026-12-25T17:05:25Z"
+  },
+  {
+    "question": "Coordination Compounds. A coordination compound has the molecular formula [Co(NH3)5Cl]Cl2. (a) How many ionizable chloride ions are present? (b) What is the coordination number of Co? (c) What is the oxidation state of Co? (d) Write the formula of the complex ion formed.",
+    "answer": "Step 1: The two Cl atoms outside the coordination sphere are ionizable. So number of ionizable chloride ions = 2. Step 2: In [Co(NH3)5Cl]Cl2, the coordination sphere is [Co(NH3)5Cl]. Co is directly bonded to 5 NH3 molecules and 1 Cl atom, so coordination number = 5 + 1 = 6. Step 3: NH3 is neutral. The two Cl atoms outside the sphere are chloride ions, giving -2 charge overall. Since the compound is neutral, the complex ion must have +2 charge. Let oxidation state of Co be x. Inside the complex, Cl is -1 and NH3 is 0, so x + 0 + (-1) = +2. Thus x - 1 = +2, x = +3. Oxidation state of Co = +3. Final result: ionizable Cl- = 2; coordination number = 6; oxidation state of Co = +3; complex ion = [Co(NH3)5Cl]^2+.",
+    "explanation": "First, the formula [Co(NH3)5Cl]Cl2 has two chloride ions outside the coordination sphere, so those two Cl- are ionizable; the Cl inside the sphere is not ionizable. Second, the coordination number is the number of atoms directly attached to Co; in [Co(NH3)5Cl] the Co is attached to five NH3 ligands and one Cl ligand, so coordination number = 6. Third, for oxidation state, NH3 is neutral and the inner Cl is -1. The two outer Cl- give -2, so the complex ion charge must be +2; hence x + (-1) = +2, giving x = +3 for Co.",
+    "kind": "neb",
+    "subject": "chemistry",
+    "classLevel": "class-12",
+    "provider": "sybil",
+    "model": "RecursiveSI/flint-v1.1",
+    "createdAt": "2026-12-26T01:37:11Z"
+  },
+  {
+    "question": "A crystal of a metal adopts a face‑centred cubic (fcc) structure. If the atomic radius of the metal is 1.28 Å, calculate the packing efficiency of the lattice. (5 marks)",
+    "answer": "Edge length a = 2√2 r = 2√2 × 1.28 Å = 3.620 Å\nUnit‑cell volume V_cell = a³ = (3.620 Å)³ ≈ 47.5 Å³\nNumber of atoms per fcc cell = 4\nVolume of one atom = (4/3)πr³ = (4/3)π × (1.28 Å)³ ≈ 8.785 Å³\nTotal atomic volume = 4 × 8.785 Å³ ≈ 35.14 Å³\nPacking efficiency = (35.14 Å³ / 47.5 Å³) × 100 % ≈ 74.0 % (dimensionless)",
+    "explanation": "First, use the geometric relation for an fcc lattice: the face diagonal equals 4r, giving a = 2√2 r, so the edge length is calculated.\nSecond, compute the volume of the cubic unit cell by cubing the edge length (a³).\nThird, determine how many atoms are contained in one fcc unit cell (4 atoms) and calculate the volume occupied by those atoms using (4/3)πr³ for a single atom, then multiply by 4.\nFourth, divide the total atomic volume by the unit‑cell volume and multiply by 100 to obtain the packing efficiency as a percentage.\nFinally, the result is 74.0 %, which matches the known packing efficiency for a face‑centred cubic lattice.",
+    "kind": "neb",
+    "subject": "chemistry",
+    "classLevel": "class-12",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T01:38:51Z"
+  },
+  {
+    "question": "In an acid-catalysed esterification, 5.00 g of ethanol reacts with excess acetic acid under reflux at 60 °C to give ethyl acetate. Write the balanced equation for the reaction and calculate the mass of ethyl acetate obtained. Show all calculations with units. Also briefly explain the mechanism of the esterification showing the key intermediates.",
+    "answer": "Balanced equation:\nCH₃CH₂OH + CH₃COOH  ⟶  CH₃COOCH₂CH₃ + H₂O\n\nMoles of ethanol = mass / molar mass = 5.00 g ÷ 46.07 g mol⁻¹ = 0.1087 mol (ethanol is the limiting reagent). 1 mol of ethanol gives 1 mol of ethyl acetate.\n\nMoles of ethyl acetate produced = 0.1087 mol.\n\nMolar mass of ethyl acetate (CH₃COOCH₂CH₃) = 60.05 g mol⁻¹.\n\nMass of ethyl acetate = moles × molar mass = 0.1087 mol × 60.05 g mol⁻¹ = 6.53 g.\n\nThus, 6.53 g of ethyl acetate is obtained (theoretical yield).",
+    "explanation": "1. Write the balanced equation: the alcohol and acid combine to form the ester and water.\n2. Determine the limiting reagent – calculate moles of ethanol: 5.00 g ÷ 46.07 g mol⁻¹ = 0.1087 mol. The acid is in excess.\n3. The stoichiometry is 1 mol alcohol : 1 mol ester, so the moles of product equals the moles of ethanol.\n4. Convert moles of product to mass using its molar mass (CH₃COOCH₂CH₃ = 60.05 g mol⁻¹). 0.1087 mol × 60.05 g mol⁻¹ = 6.53 g.\n5. Mechanism: (i) Protonation of the carbonyl oxygen of acetic acid increases electrophilicity. (ii) Ethanol donates its lone pair, attacking the carbonyl carbon, forming a tetrahedral intermediate. (iii) Proton transfer from the alkoxy group to the oxygen of the alkoxy group gives a protonated ester. (iv) Loss of a proton from water and elimination of water yields the ester and regenerates the acid catalyst. This acid‑catalysed mechanism explains the formation of ethyl acetate.",
+    "kind": "neb",
+    "subject": "chemistry",
+    "classLevel": "class-12",
+    "provider": "sybil",
+    "model": "openai/gpt-oss-20b",
+    "createdAt": "2026-12-26T01:42:17Z"
+  },
+  {
+    "question": "For the Daniell cell Zn(s) + Cu2+(aq) -> Zn2+(aq) + Cu(s), E0cell = 1.15 V. If [Cu2+] = 0.010 M and [Zn2+] = 0.10 M at 298 K, calculate the cell potential Ecell and state whether the cell is spontaneous under these conditions.",
+    "answer": "Reaction: Zn(s) + Cu2+(aq) -> Zn2+(aq) + Cu(s). n = 2. Q = [Zn2+]/[Cu2+] = 0.10/0.010 = 10. Ecell = E0cell - (0.0591/n) log10 Q = 1.15 - (0.0591/2) log10(10) = 1.15 - 0.02955 = 1.12045 V ≈ 1.12 V. Since Ecell > 0, ΔG = -nFEcell < 0, the cell is spontaneous in the written direction.",
+    "explanation": "First, identify the electron transfer: Zn is oxidised to Zn2+ and Cu2+ is reduced to Cu, so n = 2. Second, apply the Nernst equation at 298 K using Q = [Zn2+]/[Cu2+] because solids are ignored; Q = 10 and log10 Q = 1. Third, substitute into Ecell = E0cell - (0.0591/n) log10 Q, giving Ecell ≈ 1.12 V; a positive Ecell means the cell is spontaneous in the written direction.",
+    "kind": "neb",
+    "subject": "chemistry",
+    "classLevel": "class-12",
+    "provider": "sybil",
+    "model": "RecursiveSI/flint-v1.1",
+    "createdAt": "2026-12-26T01:44:17Z"
   }
 ]

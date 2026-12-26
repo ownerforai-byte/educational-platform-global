@@ -75,5 +75,60 @@
     "provider": "sybil",
     "model": "zai-org/GLM-5.3-Flash",
     "createdAt": "2026-12-25T17:10:13Z"
+  },
+  {
+    "question": "Choose the option that best completes the sentence: After the prolonged power outage, the engineers finally managed to ______ the backup generators, restoring electricity to the entire district within hours.\nA) pull up\nB) kick off\nC) fire up\nD) bring about",
+    "answer": "C) fire up",
+    "explanation": "First, analyze the context of the sentence, which describes engineers starting mechanical equipment (backup generators) to restore power. Second, evaluate each phrasal verb's meaning: 'pull up' means to stop or lift, 'kick off' refers to starting an event or meeting, 'bring about' means to cause a situation to happen, and 'fire up' specifically means to start a machine, engine, or mechanical system. Third, match the context with the correct meaning; since the sentence involves activating mechanical generators, 'fire up' is the only phrasal verb that accurately fits the technical context and completes the sentence logically.",
+    "kind": "cee",
+    "subject": "english",
+    "classLevel": "class-11",
+    "provider": "sybil",
+    "model": "Qwen/Qwen3.6-35B-A3B-FP8",
+    "createdAt": "2026-12-26T01:46:25Z"
+  },
+  {
+    "question": "Choose the correct option to complete the sentence: 'If I had known about the strike, ______ I would have joined the protest.'",
+    "answer": "A) I would have joined",
+    "explanation": "First, the sentence uses a third conditional structure because the if-clause refers to an unreal past condition with 'had known'. Second, in a third conditional, the main clause uses 'would have + past participle'. Third, 'I would have joined' correctly follows from the past unreal condition, while the other options do not match the required form.",
+    "kind": "cee",
+    "subject": "english",
+    "classLevel": "class-12",
+    "provider": "sybil",
+    "model": "RecursiveSI/flint-v1.1",
+    "createdAt": "2026-12-26T01:47:08Z"
+  },
+  {
+    "question": "Which sentence correctly expresses a wish about a present circumstance using the subjunctive mood?",
+    "answer": "B) I wish I had a new phone.",
+    "explanation": "1. A wish about a present situation uses the past tense form of the verb after wish. 2. Subjunctive mood requires the past form to indicate unreal condition. 3. Option B uses \"had\" correctly; the others use \"have\", \"was having\", or are incorrect. Therefore option B is correct.",
+    "kind": "cee",
+    "subject": "english",
+    "classLevel": "class-11",
+    "provider": "sybil",
+    "model": "openai/gpt-oss-20b",
+    "createdAt": "2026-12-26T01:47:39Z"
+  },
+  {
+    "question": "Choose the correct option to complete the sentence: 'I avoid ___ every Sunday.' A) to wake up B) waking up C) wake up D) have woken up",
+    "answer": "B: waking up",
+    "explanation": "First, the verb 'avoid' is followed by a gerund (the -ing form of a verb) when it means to prevent or be careful about something. Second, option B gives 'waking up', which is the gerund of 'wake up', so it correctly completes the sentence: 'I avoid waking up every Sunday.' Third, options A and C are infinitives/base forms and do not fit after 'avoid', while option D is a past participle form, which is not used here.",
+    "kind": "cee",
+    "subject": "english",
+    "classLevel": "class-12",
+    "provider": "sybil",
+    "model": "RecursiveSI/flint-v1.1",
+    "createdAt": "2026-12-26T01:49:48Z"
+  },
+  {
+    "question": "Which of the following sentences is correctly punctuated? A) The teacher said, \"Let's begin the lesson\" she replied \"Sure\" B) The teacher said, \"Let's begin the lesson,\" she replied, \"Sure.\" C) The teacher said, \"Let's begin the lesson\" she replied, \"Sure.\" D) The teacher said \"Let's begin the lesson,\" she replied \"Sure\"",
+    "answer": "B) The teacher said, \"Let's begin the lesson,\" she replied, \"Sure.\"",
+    "explanation": "First, examine each option for proper comma placement and period placement. Second, the correct punctuation requires a comma after \"said,\" a comma after the first quoted clause, a comma after \"replied,\" and the period inside the final quotation mark. Third, only option B satisfies all these requirements, making it the correctly punctuated sentence.",
+    "kind": "cee",
+    "subject": "english",
+    "classLevel": "class-11",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T01:50:57Z"
   }
 ]

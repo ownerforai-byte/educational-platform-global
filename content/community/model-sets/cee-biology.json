@@ -57,5 +57,60 @@
     "provider": "sybil",
     "model": "openai/gpt-oss-20b",
     "createdAt": "2026-12-25T17:10:25Z"
+  },
+  {
+    "question": "A man with blood group A marries a woman with blood group B. Both of them had mothers with blood group O. Which of the following sets of blood groups is possible among their children? A. Blood groups A and B only B. Blood groups A, B, AB and O C. Blood groups AB and O only D. Blood groups A, B and AB only",
+    "answer": "B. Blood groups A, B, AB and O",
+    "explanation": "First, determine the genotypes: a group O mother can only pass on the recessive allele i, so the man must be heterozygous I^A i and the woman must be heterozygous I^B i. Second, cross I^A i × I^B i in a Punnett square, which yields four genotypes in equal 1:1:1:1 ratios: I^A I^B, I^A i, I^B i and i i. Third, translate each genotype into its phenotype: I^A I^B gives group AB (the alleles are codominant), I^A i gives group A, I^B i gives group B, and i i gives group O. Therefore all four blood groups — A, B, AB and O — can appear among the children, illustrating multiple allelism and codominance at the ABO locus.",
+    "kind": "cee",
+    "subject": "biology",
+    "classLevel": "class-11",
+    "provider": "sybil",
+    "model": "zai-org/GLM-5.3-Flash",
+    "createdAt": "2026-12-26T01:46:16Z"
+  },
+  {
+    "question": "In a typical animal cell, which of the following best describes the primary function of the Na+/K+ ATPase pump?",
+    "answer": "B. Maintains the electrochemical gradient essential for nerve impulse transmission",
+    "explanation": "first, the Na+/K+ ATPase actively transports three sodium ions out of the cell and two potassium ions in, creating concentration gradients; second, these gradients generate the resting membrane potential and are required for the initiation and propagation of action potentials in excitable cells; third, therefore option B correctly states that the pump maintains the electrochemical gradient essential for nerve impulse transmission.",
+    "kind": "cee",
+    "subject": "biology",
+    "classLevel": "class-12",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T01:46:58Z"
+  },
+  {
+    "question": "Which of the following is the correct sequence of events in the sliding filament theory of muscle contraction? A. Binding of Ca2+ to troponin → binding of myosin head to actin → power stroke → detachment of myosin head by ATP → reuptake of Ca2+ by sarcoplasmic reticulum B. Binding of Ca2+ to tropomyosin → binding of myosin head to actin → detachment of myosin head by ATP → power stroke → reuptake of Ca2+ by sarcoplasmic reticulum C. Binding of myosin head to actin → binding of Ca2+ to troponin → power stroke → reuptake of Ca2+ by sarcoplasmic reticulum → detachment of myosin head by ATP D. Reuptake of Ca2+ by sarcoplasmic reticulum → binding of Ca2+ to troponin → power stroke → binding of myosin head to actin → detachment of myosin head by ATP",
+    "answer": "A",
+    "explanation": "First, the arrival of a nerve impulse at the neuromuscular junction releases acetylcholine, which depolarises the sarcolemma and triggers the release of Ca2+ from the sarcoplasmic reticulum into the sarcoplasm. Second, Ca2+ binds to troponin, causing a conformational change that moves tropomyosin away from the myosin-binding sites on actin, exposing them so that the myosin head can bind to actin and form a cross-bridge. Third, the cross-bridge undergoes a power stroke that pulls the thin filament towards the centre of the sarcomere, shortening the muscle; ATP then binds to the myosin head and causes its detachment, and Ca2+ is pumped back into the sarcoplasmic reticulum to allow relaxation. Hence the correct order is Ca2+ binding to troponin → myosin head binding to actin → power stroke → ATP-dependent detachment → Ca2+ reuptake, which is option A.",
+    "kind": "cee",
+    "subject": "biology",
+    "classLevel": "class-11",
+    "provider": "sybil",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "createdAt": "2026-12-26T01:47:26Z"
+  },
+  {
+    "question": "In a population that is in Hardy-Weinberg equilibrium, the frequency of the recessive allele (q) is 0.2. What percentage of the individuals in the population is expected to be heterozygous?\nA. 4%\nB. 16%\nC. 32%\nD. 64%",
+    "answer": "C. 32%",
+    "explanation": "First, if the recessive allele frequency is q = 0.2, then the dominant allele frequency is p = 1 - q = 1 - 0.2 = 0.8. Second, in a Hardy-Weinberg population the genotype frequencies are p² (homozygous dominant), 2pq (heterozygous) and q² (homozygous recessive), so the heterozygous frequency = 2pq = 2 × 0.8 × 0.2 = 0.32. Third, converting this frequency into a percentage gives 0.32 × 100 = 32%, i.e. option C; the other options are the homozygous classes (q² = 4%, p² = 64%) or a mistaken single-allele product (16%), not the heterozygote frequency.",
+    "kind": "cee",
+    "subject": "biology",
+    "classLevel": "class-12",
+    "provider": "subq",
+    "model": "subq-savant-1.4",
+    "createdAt": "2026-12-26T01:48:32Z"
+  },
+  {
+    "question": "During the light-dependent reactions of photosynthesis, which of the following correctly represents the sequential flow of electrons from water to NADP+ in the non-cyclic Z-scheme?\nA. Photosystem I → Plastoquinone → Cytochrome b6f complex → Plastocyanin → Photosystem II\nB. Photosystem II → Plastocyanin → Cytochrome b6f complex → Plastoquinone → Photosystem I\nC. Photosystem II → Plastoquinone → Cytochrome b6f complex → Plastocyanin → Photosystem I\nD. Photosystem I → Cytochrome b6f complex → Plastoquinone → Plastocyanin → Photosystem II",
+    "answer": "C. Photosystem II → Plastoquinone → Cytochrome b6f complex → Plastocyanin → Photosystem I",
+    "explanation": "First, light energy excites electrons in Photosystem II (PSII), which are immediately transferred to Plastoquinone (PQ) after passing through the primary electron acceptor. Second, reduced PQ carries the electrons to the Cytochrome b6f complex, which oxidizes PQ, pumps protons into the thylakoid lumen to create a gradient, and passes the electrons to the mobile carrier Plastocyanin (PC). Third, plastocyanin delivers the electrons to Photosystem I (PSI), where they are re-energized by light and ultimately transferred via ferredoxin to NADP+ reductase, reducing NADP+ to NADPH and completing the non-cyclic electron flow.",
+    "kind": "cee",
+    "subject": "biology",
+    "classLevel": "class-11",
+    "provider": "sybil",
+    "model": "Qwen/Qwen3.6-35B-A3B-FP8",
+    "createdAt": "2026-12-26T01:50:07Z"
   }
 ]

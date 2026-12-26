@@ -57,5 +57,60 @@
     "provider": "sybil",
     "model": "Qwen/Qwen3.6-35B-A3B-FP8",
     "createdAt": "2026-12-25T17:10:24Z"
+  },
+  {
+    "question": "For the endothermic reaction N2(g) + O2(g) ⇌ 2NO(g) (ΔH = +180 kJ), what happens to the equilibrium constant Kp when the temperature is increased? A. Kp decreases. B. Kp remains constant. C. Kp increases. D. Kp becomes zero.",
+    "answer": "C. Kp increases.",
+    "explanation": "First, since ΔH is positive, the reaction is endothermic and absorbs heat. Second, according to Le Chatelier's principle, increasing the temperature favors the endothermic direction, so the equilibrium shifts toward products. Third, for an endothermic reaction, the equilibrium constant Kp increases with temperature.",
+    "kind": "cee",
+    "subject": "chemistry",
+    "classLevel": "class-12",
+    "provider": "sybil",
+    "model": "RecursiveSI/flint-v1.1",
+    "createdAt": "2026-12-26T01:46:07Z"
+  },
+  {
+    "question": "Which of the following statements correctly describes the relationship between pKa and pH for a weak acid HA at 25 °C?\nA) If pH = pKa, then [HA] = [A⁻]\nB) If pH > pKa, then [HA] > [A⁻]\nC) The pKa value is independent of temperature.\nD) A solution with pH = 7 always has pKa = 7.",
+    "answer": "A) If pH = pKa, then [HA] = [A⁻]",
+    "explanation": "First, recall the Henderson‑Hasselbalch equation for a weak acid: pH = pKa + log([A⁻]/[HA]). Second, set pH equal to pKa; then log([A⁻]/[HA]) = 0, which implies [A⁻]/[HA] = 1 and therefore [HA] = [A⁻]. Third, evaluate each option: A matches the derived condition, B states the opposite concentration relationship, C is false because pKa varies with temperature, and D is incorrect as pH 7 does not guarantee pKa 7. Hence, only option A is correct.",
+    "kind": "cee",
+    "subject": "chemistry",
+    "classLevel": "class-11",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T01:46:46Z"
+  },
+  {
+    "question": "A reaction is first order with a rate constant k = 2.31 × 10⁻³ s⁻¹. What is the half-life (t₁/₂) of the reaction? A) 150 s B) 300 s C) 600 s D) 0.693 s",
+    "answer": "B) 300 s",
+    "explanation": "First, recall that for a first-order reaction, the integrated rate equation ln([A]₀/[A]) = kt leads to the half-life expression t₁/₂ = 0.693/k, where 0.693 is ln 2; note that for a first-order process the half-life is independent of the initial concentration. Second, substitute the given rate constant: t₁/₂ = 0.693 / (2.31 × 10⁻³ s⁻¹) = 0.693 / 0.00231. Third, carry out the division: 0.693 / 0.00231 = 300, so t₁/₂ = 300 s, which matches option B; the other options are wrong because 150 s and 600 s result from using k or 2k incorrectly, and 0.693 s confuses the constant ln 2 with the half-life itself.",
+    "kind": "cee",
+    "subject": "chemistry",
+    "classLevel": "class-12",
+    "provider": "sybil",
+    "model": "zai-org/GLM-5.3-Flash",
+    "createdAt": "2026-12-26T01:47:25Z"
+  },
+  {
+    "question": "In a constant-volume calorimeter, 1.00 mol of a substance reacts, raising the temperature of 2.00 kg of water by 4.00 °C. The specific heat capacity of water is 4.18 J·g⁻¹·K⁻¹ and the calorimeter heat capacity is 15.0 kJ·°C⁻¹. What is the enthalpy change (ΔH) per mole of the substance (assume ΔH ≈ q_v)?",
+    "answer": "A) -93.4 kJ mol⁻¹",
+    "explanation": "First, calculate the heat absorbed by the water: q_water = m·c·ΔT = (2000 g)·(4.18 J·g⁻¹·K⁻¹)·(4.00 K) = 33.44 kJ. Second, calculate the heat released to the calorimeter: q_cal = C_cal·ΔT = (15.0 kJ·°C⁻¹)·(4.00 °C) = 60.0 kJ. Third, add the two contributions (33.44 kJ + 60.0 kJ = 93.44 kJ) and note that the reaction is exothermic, so ΔH = –93.44 kJ per mole, which corresponds to option A.",
+    "kind": "cee",
+    "subject": "chemistry",
+    "classLevel": "class-11",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T01:48:26Z"
+  },
+  {
+    "question": "The standard enthalpy of formation of liquid water is −286 kJ mol⁻¹ and the standard enthalpy of combustion of methane is −890 kJ mol⁻¹. Using these data, what is the standard enthalpy of combustion of hydrogen gas, H₂(g) + ½O₂(g) → H₂O(l)?",
+    "answer": "A. −286 kJ mol⁻¹",
+    "explanation": "...",
+    "kind": "cee",
+    "subject": "chemistry",
+    "classLevel": "class-12",
+    "provider": "sybil",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "createdAt": "2026-12-26T01:49:56Z"
   }
 ]
