@@ -395,6 +395,393 @@
       "caption": "Ionic crystal lattice structure (NaCl)",
       "imageUrl": null,
       "searchQuery": "sodium chloride ionic crystal lattice structure diagram"
+    },
+    {
+      "title": "Gas laws: Boyle's law, Charles' law, Avogadro's law, combined gas equation, Dalton's law of partial pressure, Graham's law of diffusion — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Gas laws: Boyle's law, Charles' law, Avogadro's law, combined gas equation, Dalton's law of partial pressure, Graham's law of diffusion  diagram",
+      "schematic": true,
+      "nodes": [
+        "Gaseous state: Kinetic theory of gas and its postulates",
+        "Gas laws: Boyle's law, Charles' law, Avogadro's law, combined gas equation, Dalton's law of partial pressure, Graham's law of diffusion",
+        "1. Topic Introduction — Four Laws, One Gas",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Gas laws: Boyle's law, Charles' law, Avogadro's law, combined gas equation, Dalton's law of partial pressure, Graham's law of diffusion — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Gas laws: Boyle's law, Charles' law, Avogadro's law, combined gas equation, Dalton's law of partial pressure, Graham's law of diffusion labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Boyle: P₁V₁ = P₂V₂ (T, n fixed; hyperbola). Charles: V₁/T₁ = V₂/T₂ (Kelvin!; extrapolates to −273.15 °C). Avogadro: V ∝ n; 22.4 L/mol at STP. Combined: P₁V₁/T₁ = P₂V₂/T₂. Dalton: P = p₁ + p₂ + …; aqueous tension subtracted for gas over water. Graham: r₁/r₂ = √(M₂/M₁); H₂ 4× faster than M = 32 gas. Worked: 2 L/3 atm → 6 L; 500 cm³ 300 K → 400 K = 666.7 cm³.",
+        "- P₁V₁ = P₂V₂; V₁/T₁ = V₂/T₂; P₁V₁/T₁ = P₂V₂/T₂\n- P(total) = p₁ + p₂ + …; P(dry) = P(wet) − aqueous tension\n- r₁/r₂ = √(M₂/M₁); t₁/t₂ = √(M₁/M₂)\n- Molar volume at STP = 22.4 L"
+      ],
+      "source": "hd-enrichment"
     }
-  ]
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "states-of-matter",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Gaseous state: Kinetic theory of gas and its postulates"
+    ],
+    "leadsTo": [
+      "Ideal gas and ideal gas equation; universal gas constant and its significance",
+      "Deviation of real gas from ideality (solving related numerical problems based on gas laws)",
+      "Liquid state: physical properties of liquids — evaporation and condensation, vapour pressure and boiling point, surface tension and viscosity (qualitative idea only)"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Law & principle",
+    "bloomLevel": "Understand",
+    "difficulty": "Intermediate",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (), \"Gas laws: Boyle's law, Charles' law, Avogadro's law, combined gas equation, Dalton's law of partial pressure, Graham's law of diffusion\" is a law & principle topic. It builds on: Gaseous state: Kinetic theory of gas and its postulates. It prepares the learner for: Ideal gas and ideal gas equation; universal gas constant and its significance; Deviation of real gas from ideality (solving related numerical problems based on gas laws).",
+    "coreConcept": "All four partial laws are special cases of PV = nRT (topic 45); recognising which variables are constant in a problem selects the right law instantly.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Gaseous state: Kinetic theory of gas and its postulates before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "All four partial laws are special cases of PV = nRT (topic 45); recognising which variables are constant in a problem selects the right law instantly."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Boyle: P₁V₁ = P₂V₂ (T, n fixed; hyperbola). Charles: V₁/T₁ = V₂/T₂ (Kelvin!; extrapolates to −273.15 °C). Avogadro: V ∝ n; 22.4 L/mol at STP. Combined: P₁V₁/T₁ = P₂V₂/T₂. Dalton: P = p₁ + p₂ + …; aqueous tension subtracted for gas over water. Graham: r₁/r₂ = √(M₂/M₁); H₂ 4× faster than M = 32 gas. Worked: 2 L/3 atm → 6 L; 500 cm³ 300 K → 400 K = 666.7 cm³. · All four partial laws are special cases of PV = nRT (topic 45); recognising which variables are constant in a problem selects the right law instantly."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- P₁V₁ = P₂V₂; V₁/T₁ = V₂/T₂; P₁V₁/T₁ = P₂V₂/T₂\n- P(total) = p₁ + p₂ + …; P(dry) = P(wet) − aqueous tension\n- r₁/r₂ = √(M₂/M₁); t₁/t₂ = √(M₁/M₂)\n- Molar volume at STP = 22.4 L"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Four Laws, One Gas → 2. Fundamental Concepts → 3. Scientific Definitions → 4. Detailed Explanation"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Covers only: gas laws, boyle's law, charles' law, avogadro's law (within States of Matter). · Out of scope here: topics of neighbouring units in Chemistry — don't mix them. · State the limit / condition where a formula or rule stops being valid before applying it."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "The rising dough of bread — CO₂ from yeast obeys Charles's law: oven heat expands each bubble in exact T proportion, doubling the dough's gas volume from 30 °C to 180 °C... wait — from 303 K to 453 K, a 1.5× lift. · A gas occupies 600 cm³ at 750 mmHg; find the volume at 1.5 atm (T constant). · Oxygen effuses through a pinhole in 200 s; how long does SO₂ take for the same volume?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "State the law in words before the equation — both carry marks. For Graham's numericals, show the squaring step; for aqueous tension, name the temperature at which the tension applies. · \"Kelvin before anything\". Boyle: multiply, divide (P₁V₁ = P₂V₂). Graham: heavier is slower; square both sides. Over water: subtract aqueous tension. STP = 0 °C, 1 atm, 22.4 L."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Gaseous state: Kinetic theory of gas and its postulates",
+      "Read the core definition: All four partial laws are special cases of PV = nRT (topic 45); recognising which variables are constant in a problem selects the right law…",
+      "Study 1. Topic Introduction — Four Laws, One Gas",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Scientific Definitions",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "A…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Four Laws, One Gas",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "4. Detailed Explanation"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "O…",
+        "St…",
+        "Lim…"
+      ],
+      "applications": [
+        "…",
+        "A…",
+        "Ox…",
+        "A g…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "**N…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "Five laws, one toolkit. **Boyle** (P₁V₁ = P₂V₂) compresses isothermally — 3 atm on 2 L relaxes to 6 L at 1 atm. **Charles** (V₁/T₁ = V₂/T₂) demands Kelvin: 500 cm³ at 300 K swells to 666.7 cm³ at 400 K, and every gas extrapolates to nothing at −273.15 °C. **Avogadro** equalises molecules per litre (22.4 L at STP). **Dalton** adds partial pressures — and its immediate corollary, the aqueous-tension correction, is why every gas-over-water reading loses its water-vapour share. **Graham** runs diffusion on mass: rates ∝ 1/√M, so hydrogen's 4× head start over an unknown unmasks M = 32. The combined equation P₁V₁/T₁ = P₂V₂/T₂ chains the state-change problems, and all of it collapses into PV = nRT in the next topic. Kelvin first, constraints identified, square roots squared — the laws are generous to the careful."
+  },
+  "comprehension": {
+    "bloomLevel": "Understand",
+    "conceptualQuestions": [
+      "**NEB 2024 (2m): 2 L of a gas at 3 atm pressure expands isothermally. What volume will it occupy at 1 atm?** — Isothermal means temperature is constant, so **Boyle's law** applies: P₁V₁ = P₂V₂. Substituting: 3 atm × 2 L = 1 atm × V₂, giving V₂ = 6/1 = **6 L**. When pressure falls to one-third, volume triples — the inverse proportionality of Boyle's law.",
+      "**NEB 2021 (2m): A sample of gas occupies 500 cm³ at 27 °C and 1 atm. Calculate the volume at 127 °C at the same pressure.** — Convert temperatures to Kelvin first: T₁ = 27 + 273 = 300 K; T₂ = 127 + 273 = 400 K. Pressure is constant, so **Charles's law** applies: V₁/T₁ = V₂/T₂. Therefore V₂ = V₁ × T₂/T₁ = 500 × 400/300 = **666.7 cm³** (approximately 667 cm³). The volume grows in direct proportion to absolute temperature.",
+      "**NEB 2024 (2m): State Graham's law of diffusion. Hydrogen diffuses 4 times faster than an unknown gas under identical conditions; find the molar mass of the unknown gas.** — **Graham's law:** at constant temperature and pressure, the rate of diffusion (or effusion) of a gas is inversely proportional to the square root of its density or molar mass: r₁/r₂ = √(M₂/M₁). Given r(H₂)/r(x) = 4 and M(H₂) = 2: 4 = √(M(x)/2). Squaring: 16 = M(x)/2, so **M(x) = 32 g/mol** — the unknown gas is oxygen (or another species of molar mass 32).",
+      "**NEB 2024 (3m): State Dalton's law of partial pressures. Why is aqueous tension subtracted when a gas is collected over water?** — **Dalton's law:** the total pressure exerted by a mixture of non-reacting gases is the sum of the partial pressures each gas would exert if it alone occupied the container at the same temperature: P(total) = p₁ + p₂ + p₃ + … **Aqueous tension:** a gas collected over water becomes saturated with water vapour, so the measured pressure is a mixture pressure — the dry gas plus the water vapour. By Dalton's law each component contributes its own partial pressure, and the water vapour's contribution at the collection temperature is the **aqueous tension**. The dry gas's true pressure is therefore P(dry) = P(wet) − aqueous tension; omitting the correction would credit the water vapour's pressure to the gas and inflate all calculations (e.g. molar masses from vapour-density data).",
+      "***The rising dough of bread*** — CO₂ from yeast obeys Charles's law: oven heat expands each bubble in exact T proportion, doubling the dough's gas volume from 30 °C to 180 °C... wait — from 303 K to 453 K, a 1.5× lift."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Gas laws: Boyle's law, Charles' law, Avogadro's law, combined gas equation, Dalton's law of partial pressure, Graham's law of diffusion\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Gas laws: Boyle's law, Charles' law, Avogadro's law, combined gas equation, Dalton's law of partial pressure, Graham's law of diffusion — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Boyle: P₁V₁ = P₂V₂ (T, n fixed; hyperbola). Charles: V₁/T₁ = V₂/T₂ (Kelvin!; extrapolates to −273.15 °C). Avogadro: V ∝ n; 22.4 L/mol at STP. Combined: P₁V₁/T₁ = P₂V₂/T₂. Dalton: P = p₁ + p₂ + …; aqueous tension subtract…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- P₁V₁ = P₂V₂; V₁/T₁ = V₂/T₂; P₁V₁/T₁ = P₂V₂/T₂\n- P(total) = p₁ + p₂ + …; P(dry) = P(wet) − aqueous tension\n- r₁/r₂ = √(M₂/M₁); t₁/t₂ = √(M₁/M₂)\n- Molar volume at STP = 22.4 L",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "All four partial laws are special cases of PV = nRT (topic 45); recognising which variables are constant in a problem selects the right law instantly.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "STP means 0 °C and 1 atm (molar volume 22.4 L)",
+          "not room temperature; quoting 24 L at \"STP\" confuses NTP/room conditions."
+        ],
+        [
+          "Boyle's law needs constant temperature, Charles's needs constant pressure",
+          "mixing the constraints (or forgetting which variable is held) derails the choice of equation."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- P₁V₁ = P₂V₂; V₁/T₁ = V₂/T₂; P₁V₁/T₁ = P₂V₂/T₂\n- P(total) = p₁ + p₂ + …; P(dry) = P(wet) − aqueous tension\n- r₁/r₂ = √(M₂/M₁); t₁/t₂ = √(M₁/M₂)\n- Molar volume at STP = 22.4 L",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "\"Kelvin before anything\". Boyle: multiply, divide (P₁V₁ = P₂V₂). Graham: heavier is slower; square both sides. Over water: subtract aqueous tension. STP = 0 °C, 1 atm, 22.4 L.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Boyle's law holds when which are constant?",
+          "B",
+          "Temperature and moles fixed - V inversely proportional to P."
+        ],
+        [
+          "Q2",
+          "A gas at 27 C is heated to 327 C at constant P; its volume:",
+          "A",
+          "300 K to 600 K - Charles's law doubles V."
+        ],
+        [
+          "Q3",
+          "Molar volume of an ideal gas at STP is:",
+          "A",
+          "STP = 0 C, 1 atm."
+        ],
+        [
+          "Q4",
+          "A gas collected over water at total pressure P has dry-gas pressure:",
+          "C",
+          "Water vapour contributes its own partial pressure."
+        ],
+        [
+          "Q5",
+          "Hydrogen diffuses 4 times faster than gas X; M(X) =",
+          "D",
+          "4 = sqrt(M/2) gives M = 32."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Pressure–volume relation",
+      "type": "curve-graph",
+      "xAxis": "Volume (V)",
+      "yAxis": "Pressure (P)",
+      "relation": "PV = constant at fixed temperature (Boyle's law)",
+      "shapeDescription": "Rectangular hyperbola; shifts outward at higher temperature",
+      "examUse": "Explain gas-law numericals and graph-based MCQs",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Gas laws: Boyle's law, Charles' law, Avogadro's law, combined gas equation, Dalton's law of partial pressure, Graham's law of diffusion — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Gas laws: Boyle's law, Charles' law, Avogadro's law, combined gas equation, Dalton's law of partial pressure, Graham's law of diffusion  diagram",
+      "schematic": true,
+      "nodes": [
+        "Gaseous state: Kinetic theory of gas and its postulates",
+        "Gas laws: Boyle's law, Charles' law, Avogadro's law, combined gas equation, Dalton's law of partial pressure, Graham's law of diffusion",
+        "1. Topic Introduction — Four Laws, One Gas",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Gas laws: Boyle's law, Charles' law, Avogadro's law, combined gas equation, Dalton's law of partial pressure, Graham's law of diffusion — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Gas laws: Boyle's law, Charles' law, Avogadro's law, combined gas equation, Dalton's law of partial pressure, Graham's law of diffusion labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Boyle: P₁V₁ = P₂V₂ (T, n fixed; hyperbola). Charles: V₁/T₁ = V₂/T₂ (Kelvin!; extrapolates to −273.15 °C). Avogadro: V ∝ n; 22.4 L/mol at STP. Combined: P₁V₁/T₁ = P₂V₂/T₂. Dalton: P = p₁ + p₂ + …; aqueous tension subtracted for gas over water. Graham: r₁/r₂ = √(M₂/M₁); H₂ 4× faster than M = 32 gas. Worked: 2 L/3 atm → 6 L; 500 cm³ 300 K → 400 K = 666.7 cm³.",
+        "- P₁V₁ = P₂V₂; V₁/T₁ = V₂/T₂; P₁V₁/T₁ = P₂V₂/T₂\n- P(total) = p₁ + p₂ + …; P(dry) = P(wet) − aqueous tension\n- r₁/r₂ = √(M₂/M₁); t₁/t₂ = √(M₁/M₂)\n- Molar volume at STP = 22.4 L"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Gas laws: Boyle's law, Charles' law, Avogadro's law, combined gas equation, Dalton's law of partial pressure, Graham's law of diffusion",
+    "classification": "Syllabus topic",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Five laws, one toolkit. **Boyle** (P₁V₁ = P₂V₂) compresses isothermally — 3 atm on 2 L relaxes to 6 L at 1 atm. **Charles** (V₁/T₁ = V₂/T₂) demands Kelvin: 500 cm³ at 300 K swells to 666.7 cm³ at 400 K, and every gas extrapolates to nothing at −273.15 °C. **Avogadro** equalises molecules per litre (22.4 L at STP). **Dalton** adds partial pressures — and its immediate corollary, the aqueous-tension correction, is why every gas-over-water reading loses its water-vapour share. **Graham** runs diffusion on mass: rates ∝ 1/√M, so hydrogen's 4× head start over an unknown unmasks M = 32. The combined equation P₁V₁/T₁ = P₂V₂/T₂ chains the state-change problems, and all of it collapses into PV = nRT in the next topic. Kelvin first, constraints identified, square roots squared — the laws are generous to the careful.",
+          "All four partial laws are special cases of PV = nRT (topic 45); recognising which variables are constant in a problem selects the right law instantly.",
+          "Boyle: P₁V₁ = P₂V₂ (T, n fixed; hyperbola). Charles: V₁/T₁ = V₂/T₂ (Kelvin!; extrapolates to −273.15 °C). Avogadro: V ∝ n; 22.4 L/mol at STP. Combined: P₁V₁/T₁ = P₂V₂/T₂. Dalton: P = p₁ + p₂ + …; aqueous tension subtracted for gas over water. Graham: r₁/r₂ = √(M₂/M₁); H₂ 4× faster than M = 32 gas. Worked: 2 L/3 atm → 6 L; 500 cm³ 300 K → 400 K = 666.7 cm³."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Four Laws, One Gas",
+          "2. Fundamental Concepts",
+          "3. Scientific Definitions",
+          "4. Detailed Explanation",
+          "\"The total pressure exerted by a mixture of non-reacting gases is equal to the sum of the partial pressures which each gas would exert if it alone occupied the whole volume.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- P₁V₁ = P₂V₂; V₁/T₁ = V₂/T₂; P₁V₁/T₁ = P₂V₂/T₂\n- P(total) = p₁ + p₂ + …; P(dry) = P(wet) − aqueous tension\n- r₁/r₂ = √(M₂/M₁); t₁/t₂ = √(M₁/M₂)\n- Molar volume at STP = 22.4 L"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***The rising dough of bread*** — CO₂ from yeast obeys Charles's law: oven heat expands each bubble in exact T proportion, doubling the dough's gas volume from 30 °C to 180 °C... wait — from 303 K to 453 K, a 1.5× lift."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**STP means 0 °C and 1 atm** (molar volume 22.4 L) — not room temperature; quoting 24 L at \"STP\" confuses NTP/room conditions.",
+          "**Boyle's law needs constant temperature, Charles's needs constant pressure:** mixing the constraints (or forgetting which variable is held) derails the choice of equation."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"Kelvin before anything\". Boyle: multiply, divide (P₁V₁ = P₂V₂). Graham: heavier is slower; square both sides. Over water: subtract aqueous tension. STP = 0 °C, 1 atm, 22.4 L.",
+          "State the law in words before the equation — both carry marks. For Graham's numericals, show the squaring step; for aqueous tension, name the temperature at which the tension applies."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "**NEB 2024 (2m): 2 L of a gas at 3 atm pressure expands isothermally. What volume will it occupy at 1 atm?** — Isothermal means temperature is constant, so **Boyle's law** applies: P₁V₁ = P₂V₂. Substituting: 3 atm × 2 L = 1 atm × V₂, giving V₂ = 6/1 = **6 L**. When pressure falls to one-third, volume triples — the inverse proportionality of Boyle's law.",
+          "**NEB 2021 (2m): A sample of gas occupies 500 cm³ at 27 °C and 1 atm. Calculate the volume at 127 °C at the same pressure.** — Convert temperatures to Kelvin first: T₁ = 27 + 273 = 300 K; T₂ = 127 + 273 = 400 K. Pressure is constant, so **Charles's law** applies: V₁/T₁ = V₂/T₂. Therefore V₂ = V₁ × T₂/T₁ = 500 × 400/300 = **666.7 cm³** (approximately 667 cm³). The volume grows in direct proportion to absolute temperature."
+        ]
+      }
+    ]
+  }
 }

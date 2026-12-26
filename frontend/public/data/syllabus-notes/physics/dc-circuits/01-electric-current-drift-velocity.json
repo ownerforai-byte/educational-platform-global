@@ -182,69 +182,64 @@
     }
   ],
   "mindmap": {
-    "centralConcept": "Electric current and drift velocity",
+    "centralConcept": "Electric Current and Drift Velocity",
+    "classification": "Syllabus topic",
     "branches": [
       {
-        "topic": "Level 1 — Foundation",
-        "subtopics": [
-          {
-            "name": "Current",
-            "points": [
-              "Current is the rate of flow of charge: I = Q/t",
-              "Conventional current flows opposite to electron flow",
-              "Unit ampere; 1 A = 1 C/s"
-            ]
-          },
-          {
-            "name": "Drift velocity",
-            "points": [
-              "Electrons drift slowly in the direction opposite the field, superimposed on random thermal motion",
-              "Typical drift speed is about 10^-4 m/s, far slower than the signal speed",
-              "The electric field propagates at nearly the speed of light, which is why a lamp lights instantly"
-            ]
-          }
+        "topic": "Core definition",
+        "details": [
+          "Electric Current and Drift Velocity is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
+          "Drift velocity v_d = eEτ/m arises from repeated acceleration and collision — the average velocity superimposed on random thermal motion (~10⁶ m/s) is only ~10⁻⁴ m/s.",
+          "I = neAv_d links the macroscopic current to carrier density n — semiconductors have small n but adequate I because v_d can be large.",
+          "I = neAv_d: current from carrier density, charge, area and drift speed — copper (n = 8.5 × 10²⁸ /m³) carrying 1 A in 1 mm² has v_d ≈ 7 × 10⁻⁵ m/s, slower than a snail.",
+          "J = I/A = ne v_d: current density as the local statement — the vector form J = σE is Ohm's law's microscopic face."
         ]
       },
       {
-        "topic": "Level 2 — Core: the relation",
-        "subtopics": [
-          {
-            "name": "I = nAev_d",
-            "points": [
-              "n is free electron density, A cross-sectional area, e electronic charge, v_d drift velocity",
-              "Current depends on drift velocity, not on the random thermal speed",
-              "Larger area or higher electron density gives more current for the same drift speed"
-            ]
-          },
-          {
-            "name": "Why drift is slow",
-            "points": [
-              "Electrons collide constantly with the lattice and lose directed momentum",
-              "The drift velocity is the small average velocity superimposed on thermal motion",
-              "Increasing temperature increases collisions and reduces drift velocity, raising resistivity"
-            ]
-          }
+        "topic": "Principles & structure",
+        "details": [
+          "DC circuits",
+          "Diagram: Electric current drift velocity - figure 2",
+          "Diagram: Electric current drift velocity - figure 3",
+          "Diagram: Electric current drift velocity - figure 4",
+          "A current of one ampere in a typical metal wire needs only a tiny drift speed, often a fraction of a millimetre per second. The lamp still lights at once because the electric field, not the drifting electron, carries the signal along the wire.",
+          "The working relations are I = n e A v_d and J = I/A = n e v_d. Name each symbol, convert the data into SI units, and only then substitute."
         ]
       },
       {
-        "topic": "Level 3 — Upgraded",
-        "subtopics": [
-          {
-            "name": "Current density and mobility",
-            "points": [
-              "J = I/A = n e v_d, a vector quantity",
-              "Mobility mu = v_d/E measures how easily carriers move",
-              "Conductivity sigma = n e mu"
-            ]
-          },
-          {
-            "name": "Numerical anchors",
-            "points": [
-              "For copper, n is about 8.5 x 10^28 per cubic metre",
-              "A 1 A current in a 1 mm^2 wire gives drift velocity of order 10^-4 m/s",
-              "Electron thermal speed at room temperature is about 10^5 m/s"
-            ]
-          }
+        "topic": "Formulas & rules",
+        "details": []
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Practical demonstration of Electric Current and Drift Velocity concepts",
+          "Diagram-based question on Electric Current and Drift Velocity",
+          "Application in daily life involving Electric Current and Drift Velocity"
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "Carefully distinguish between similar-looking concepts in electric current and drift velocity.",
+          "Pay attention to the conditions under which formulas and theorems apply.",
+          "Practice with multiple examples to solidify your understanding.",
+          "A symbol is not a number until the unit is named."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Numericals: compute v_d from I/(neA) with n ≈ 8.5×10²⁸ m⁻³ for copper — the tiny answer (~mm/s) is the discussion point.",
+          "Distinguish three speeds: thermal (~10⁶ m/s), drift (~10⁻⁴ m/s), signal (~10⁸ m/s) — one line each.",
+          "Drift speed is surprisingly small (~mm/s) though lights turn on instantly — explain the field-propagation distinction.",
+          "Practice previous year questions on Electric Current and Drift Velocity"
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Q2. Solve problems related to Electric Current and Drift Velocity."
         ]
       }
     ]
@@ -252,5 +247,347 @@
   "numericals": [
     "Problem: A copper wire (n = 8.5×10²⁸ /m³, A = 1 mm²) carries 5 A. Find the drift velocity.",
     "Problem: A wire of resistance 4 Ω is stretched to double its length. Find the new resistance."
+  ],
+  "diagrams": [
+    {
+      "title": "Electric Current and Drift Velocity — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Electric Current and Drift Velocity  diagram",
+      "schematic": true,
+      "nodes": [
+        "Electric Current and Drift Velocity",
+        "DC circuits",
+        "Diagram: Electric current drift velocity - figure 2",
+        "Diagram: Electric current drift velocity - figure 3",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Electric Current and Drift Velocity — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Electric Current and Drift Velocity labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "I = neAv_d: current from carrier density, charge, area and drift speed — copper (n = 8.5 × 10²⁸ /m³) carrying 1 A in 1 mm² has v_d ≈ 7 × 10⁻⁵ m/s, slower than a snail.",
+        "J = I/A = ne v_d: current density as the local statement — the vector form J = σE is Ohm's law's microscopic face.",
+        "Convert units before substituting: mm² to m² (×10⁻⁶) and minutes to seconds before I = neAv_d — the drift-velocity answer lives or dies on the area conversion."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "dc-circuits",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (), \"Electric Current and Drift Velocity\" is a quantitative concept topic. It is an entry concept of this unit. It completes the unit's conceptual chain.",
+    "coreConcept": "Drift velocity v_d = eEτ/m arises from repeated acceleration and collision — the average velocity superimposed on random thermal motion (~10⁶ m/s) is only ~10⁻⁴ m/s.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: ."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Drift velocity v_d = eEτ/m arises from repeated acceleration and collision — the average velocity superimposed on random thermal motion (~10⁶ m/s) is only ~10⁻⁴ m/s."
+      },
+      {
+        "stage": "Key principles",
+        "content": "I = neAv_d: current from carrier density, charge, area and drift speed — copper (n = 8.5 × 10²⁸ /m³) carrying 1 A in 1 mm² has v_d ≈ 7 × 10⁻⁵ m/s, slower than a snail. · J = I/A = ne v_d: current density as the local statement — the vector form J = σE is Ohm's law's microscopic face. · Convert units before substituting: mm² to m² (×10⁻⁶) and minutes to seconds before I = neAv_d — the drift-velocity answer lives or dies on the area conversion. · Quote the unit with the result: 'v_d = 7 × 10⁻⁵ m/s' — drift speeds are small; quoting '0.07 mm/s' without context invites the mark-loss that it is the ELECTRONS, not the signal, that drift."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Application formula for Electric Current and Drift Velocity · Derivation result for Electric Current and Drift Velocity"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "DC circuits → Diagram: Electric current drift velocity - figure 2 → Diagram: Electric current drift velocity - figure 3 → Diagram: Electric current drift velocity - figure 4"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Practical demonstration of Electric Current and Drift Velocity concepts · Diagram-based question on Electric Current and Drift Velocity · Application in daily life involving Electric Current and Drift Velocity"
+      },
+      {
+        "stage": "Exam link",
+        "content": "Drift speed is surprisingly small (~mm/s) though lights turn on instantly — explain the field-propagation distinction. · Practice previous year questions on Electric Current and Drift Velocity · Learn the derivations for Electric Current and Drift Velocity thoroughly"
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite:",
+      "Read the core definition: Drift velocity v_d = eEτ/m arises from repeated acceleration and collision — the average velocity superimposed on random thermal motion (~10…",
+      "Study DC circuits",
+      "Study Diagram: Electric current drift velocity - figure 2",
+      "Study Diagram: Electric current drift velocity - figure 3",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "D…",
+        "I…"
+      ],
+      "mechanism": [
+        "DC circuits",
+        "Diagram: Electric current drift velocity - figure 2",
+        "Diagram: Electric current drift velocity - figure 3",
+        "Diagram: Electric current drift velocity - figure 4"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "D…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "D…",
+        "Ap…",
+        "Sol…"
+      ],
+      "commonErrors": [
+        "…",
+        "P…",
+        "Pr…",
+        "A s…"
+      ],
+      "workedPractice": [
+        "…",
+        "Q…",
+        "Q3…",
+        "Q4.…"
+      ],
+      "examFocus": [
+        "…",
+        "P…",
+        "Le…",
+        "Rev…"
+      ]
+    },
+    "summary": "Electric Current and Drift Velocity is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "Q2. Solve problems related to Electric Current and Drift Velocity.",
+      "Q3. Differentiate between various aspects of Electric Current and Drift Velocity.",
+      "Q4. Derive the key formula related to Electric Current and Drift Velocity.",
+      "Q5. What are the applications of Electric Current and Drift Velocity?"
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Electric Current and Drift Velocity\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Electric Current and Drift Velocity — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "I = neAv_d: current from carrier density, charge, area and drift speed — copper (n = 8.5 × 10²⁸ /m³) carrying 1 A in 1 mm² has v_d ≈ 7 × 10⁻⁵ m/s, slower than a snail.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "J = I/A = ne v_d: current density as the local statement — the vector form J = σE is Ohm's law's microscopic face.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "Convert units before substituting: mm² to m² (×10⁻⁶) and minutes to seconds before I = neAv_d — the drift-velocity answer lives or dies on the area conversion.",
+          "concept"
+        ],
+        [
+          "Key point 4",
+          "Quote the unit with the result: 'v_d = 7 × 10⁻⁵ m/s' — drift speeds are small; quoting '0.07 mm/s' without context invites the mark-loss that it is the ELECTRONS, not the signal, that drift.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "Carefully distinguish between similar-looking concepts in electric current and drift velocity."
+        ],
+        [
+          "Common error",
+          "Pay attention to the conditions under which formulas and theorems apply."
+        ],
+        [
+          "Common error",
+          "Practice with multiple examples to solidify your understanding."
+        ],
+        [
+          "Common error",
+          "A symbol is not a number until the unit is named."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Numericals: compute v_d from I/(neA) with n ≈ 8.5×10²⁸ m⁻³ for copper — the tiny answer (~mm/s) is the discussion point.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Distinguish three speeds: thermal (~10⁶ m/s), drift (~10⁻⁴ m/s), signal (~10⁸ m/s) — one line each.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Drift velocity is proportional to:",
+          "B",
+          "v_d = eEτ/m."
+        ],
+        [
+          "Q2",
+          "Stretching a wire to double length makes its resistance:",
+          "C",
+          "R ∝ l² (volume fixed)."
+        ],
+        [
+          "Q3",
+          "Which statement about Electric Current and Drift Velocity is FALSE?",
+          "C"
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Electric Current and Drift Velocity — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Electric Current and Drift Velocity  diagram",
+      "schematic": true,
+      "nodes": [
+        "Electric Current and Drift Velocity",
+        "DC circuits",
+        "Diagram: Electric current drift velocity - figure 2",
+        "Diagram: Electric current drift velocity - figure 3",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Electric Current and Drift Velocity — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Electric Current and Drift Velocity labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "I = neAv_d: current from carrier density, charge, area and drift speed — copper (n = 8.5 × 10²⁸ /m³) carrying 1 A in 1 mm² has v_d ≈ 7 × 10⁻⁵ m/s, slower than a snail.",
+        "J = I/A = ne v_d: current density as the local statement — the vector form J = σE is Ohm's law's microscopic face.",
+        "Convert units before substituting: mm² to m² (×10⁻⁶) and minutes to seconds before I = neAv_d — the drift-velocity answer lives or dies on the area conversion."
+      ],
+      "source": "hd-enrichment"
+    }
   ]
 }

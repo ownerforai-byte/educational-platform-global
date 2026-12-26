@@ -388,6 +388,390 @@
       "caption": "Thomson plum pudding model vs Rutherford",
       "imageUrl": null,
       "searchQuery": "Thomson plum pudding Rutherford model comparison"
+    },
+    {
+      "title": "Quantum numbers — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Quantum numbers Atomic Structure diagram",
+      "schematic": true,
+      "nodes": [
+        "Heisenberg's Uncertainty Principle and concept of probability",
+        "Quantum numbers",
+        "1. Topic Introduction — The Four-Number Address of Every Electron",
+        "2. Fundamental Concepts — The Four Quantum Numbers",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Quantum numbers — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Quantum numbers labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "n = shell (1, 2, 3…; 2n² electrons); l = subshell shape (0 to n−1: s, p, d, f); mₗ = orientation (−l to +l, 2l+1 orbitals); mₛ = spin (±1/2). Na valence electron (NEB 2024): n = 3, l = 0, mₗ = 0, mₛ = +1/2. Impossible-set test (NEB 2023): check l ≤ n−1 first, then |mₗ| ≤ l, then mₛ = ±1/2.",
+        "- l = 0, 1, 2, …, (n − 1)\n- mₗ = −l, …, 0, …, +l → orbitals per subshell = 2l + 1\n- Max electrons: shell 2n²; subshell 2(2l + 1); orbital 2\n- Angular momentum = √(l(l+1))·h/2π"
+      ],
+      "source": "hd-enrichment"
     }
-  ]
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "atomic-structure",
+    "syllabusIndex": 56,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Defects of Bohr's theory",
+      "Elementary idea of quantum mechanical model: de Broglie's wave equation",
+      "Heisenberg's Uncertainty Principle and concept of probability"
+    ],
+    "leadsTo": [
+      "Orbitals and shape of s and p orbitals only",
+      "Aufbau principle, Pauli's exclusion principle, Hund's rule and electronic configurations of atoms and ions (up to atomic no. 30)"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Atomic Structure",
+    "nebPriorityScore": 66,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 56,
+    "nebQuestionNumbers": "Group B SAQ (5 marks)",
+    "askingPattern": "Group B SAQ (5 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (Atomic Structure), \"Quantum numbers\" is a quantitative concept topic. It builds on: Elementary idea of quantum mechanical model: de Broglie's wave equation; Heisenberg's Uncertainty Principle and concept of probability. It prepares the learner for: Orbitals and shape of s and p orbitals only; Aufbau principle, Pauli's exclusion principle, Hund's rule and electronic configurations of atoms and ions (up to atomic no. 30). NEB asks it through Group B SAQ (5 marks).",
+    "coreConcept": "Validity checking order: l against n−1 → mₗ against ±l → mₛ against ±1/2. Run the checks in this order and every \"which set is impossible\" question resolves mechanically.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Elementary idea of quantum mechanical model: de Broglie's wave equation and Heisenberg's Uncertainty Principle and concept of probability before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Validity checking order: l against n−1 → mₗ against ±l → mₛ against ±1/2. Run the checks in this order and every \"which set is impossible\" question resolves mechanically."
+      },
+      {
+        "stage": "Key principles",
+        "content": "n = shell (1, 2, 3…; 2n² electrons); l = subshell shape (0 to n−1: s, p, d, f); mₗ = orientation (−l to +l, 2l+1 orbitals); mₛ = spin (±1/2). Na valence electron (NEB 2024): n = 3, l = 0, mₗ = 0, mₛ = +1/2. Impossible-set test (NEB 2023): check l ≤ n−1 first, then |mₗ| ≤ l, then mₛ = ±1/2. · Validity checking order: l against n−1 → mₗ against ±l → mₛ against ±1/2. Run the checks in this order and every \"which set is impossible\" question resolves mechanically."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- l = 0, 1, 2, …, (n − 1)\n- mₗ = −l, …, 0, …, +l → orbitals per subshell = 2l + 1\n- Max electrons: shell 2n²; subshell 2(2l + 1); orbital 2\n- Angular momentum = √(l(l+1))·h/2π"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — The Four-Number Address of Every Electron → 2. Fundamental Concepts — The Four Quantum Numbers → 3. Scientific Definitions → 4. Detailed Explanation"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Fe's last electron: 3, 2, −2, +1/2 — a 3d electron (n = 3, l = 2); filling starts at mₗ = −2 with spin-up, per Hund's rule and the conventional mₗ ordering. · Why can no subshell hold more than 2(2l + 1) electrons? · Write all four quantum numbers for every electron of helium."
+      },
+      {
+        "stage": "Exam link",
+        "content": "For \"write the quantum numbers\" questions, first write the electron configuration — the address follows mechanically. For \"which is impossible\", test l against n−1 before anything else; that catches most traps instantly. · \"n owns the shell, l owns the shape, mₗ owns the direction, mₛ owns the spin.\" Values chant: \"0 to n−1, minus-l to plus-l, plus or minus a half.\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Heisenberg's Uncertainty Principle and concept of probability",
+      "Read the core definition: Validity checking order: l against n−1 → mₗ against ±l → mₛ against ±1/2. Run the checks in this order and every \"which set is impossible\" q…",
+      "Study 1. Topic Introduction — The Four-Number Address of Every Electron",
+      "Study 2. Fundamental Concepts — The Four Quantum Numbers",
+      "Study 3. Scientific Definitions",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — The Four-Number Address of Every Electron",
+        "2. Fundamental Concepts — The Four Quantum Numbers",
+        "3. Scientific Definitions",
+        "4. Detailed Explanation"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "W…",
+        "Wr…",
+        "Why…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "**N…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "Every electron in an atom carries a four-number address: **n** (principal — shell, size, energy, 2n² capacity), **l** (azimuthal — subshell shape, 0 to n−1: s, p, d, f), **mₗ** (magnetic — orientation, −l to +l, 2l + 1 orbitals per subshell) and **mₛ** (spin — ±1/2, the basis of Pauli's exclusion principle). Sodium's valence electron (NEB 2024) is 3, 0, 0, +1/2; the impossible-set test (NEB 2023) runs three checks — l ≤ n−1, |mₗ| ≤ l, mₛ = ±1/2 — and catches mₗ = +2 with l = 1 instantly. The numbers are not bookkeeping: n, l, mₗ, mₛ are exactly the coordinates the Schrödinger equation needs, and each one repairs a defect of Bohr's model."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB 2024 (3m): Write the four quantum numbers for the valence electron of sodium (Z = 11).** — Na = 1s² 2s² 2p⁶ 3s¹; the valence electron sits in 3s: **n = 3, l = 0, mₗ = 0, mₛ = +1/2**.",
+      "**NEB 2023 (2m): Which set of quantum numbers is not possible: (a) 3, 1, +1, +1/2 (b) 3, 1, +2, −1/2 (c) 3, 1, −1, −1/2 (d) 3, 0, 0, +1/2?** — **(b)**: with l = 1, mₗ may only be −1, 0 or +1; mₗ = +2 violates |mₗ| ≤ l. Sets (a), (c) are legal 3p electrons and (d) is a legal 3s electron.",
+      "**NEB-style (3m): Define the four quantum numbers and state the values each can take.** — **n (principal):** shell, size, energy; 1, 2, 3, … (capacity 2n²). **l (azimuthal):** subshell shape; 0 to n−1, named s, p, d, f. **mₗ (magnetic):** orientation; −l to +l, giving 2l + 1 orbitals. **mₛ (spin):** spin direction; +1/2 or −1/2 only.",
+      "**NEB-style (2m): An electron has n = 3, l = 2. Give the subshell, the number of orbitals, and all possible mₗ values.** — Subshell **3d**; orbitals = 2l + 1 = **5**; mₗ = **−2, −1, 0, +1, +2**; the subshell holds 10 electrons.",
+      "***Fe's last electron: 3, 2, −2, +1/2*** — a 3d electron (n = 3, l = 2); filling starts at mₗ = −2 with spin-up, per Hund's rule and the conventional mₗ ordering."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Quantum numbers\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Quantum numbers — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "n = shell (1, 2, 3…; 2n² electrons); l = subshell shape (0 to n−1: s, p, d, f); mₗ = orientation (−l to +l, 2l+1 orbitals); mₛ = spin (±1/2). Na valence electron (NEB 2024): n = 3, l = 0, mₗ = 0, mₛ = +1/2. Impossible-se…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- l = 0, 1, 2, …, (n − 1)\n- mₗ = −l, …, 0, …, +l → orbitals per subshell = 2l + 1\n- Max electrons: shell 2n²; subshell 2(2l + 1); orbital 2\n- Angular momentum = √(l(l+1))·h/2π",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Validity checking order: l against n−1 → mₗ against ±l → mₛ against ±1/2. Run the checks in this order and every \"which set is impossible\" question resolves mechanically.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "l ≤ n − 1, always",
+          "\"3f\" (n = 3, l = 3) and \"2d\" (n = 2, l = 2) are impossible — the shape cannot outrun its shell."
+        ],
+        [
+          "mₗ range depends on l, not n",
+          "mₗ = ±2 is legal only when l ≥ 2 (d or f), whatever n is."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- l = 0, 1, 2, …, (n − 1)\n- mₗ = −l, …, 0, …, +l → orbitals per subshell = 2l + 1\n- Max electrons: shell 2n²; subshell 2(2l + 1); orbital 2\n- Angular momentum = √(l(l+1))·h/2π",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "\"n owns the shell, l owns the shape, mₗ owns the direction, mₛ owns the spin.\" Values chant: \"0 to n−1, minus-l to plus-l, plus or minus a half.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The principal quantum number determines:",
+          "B",
+          "n fixes shell, size and energy."
+        ],
+        [
+          "Q2",
+          "For n = 3, the possible values of l are:",
+          "C",
+          "l = 0 to n−1 → 3s, 3p, 3d."
+        ],
+        [
+          "Q3",
+          "The number of orbitals in a d subshell is:",
+          "C",
+          "2l + 1 = 5 for l = 2."
+        ],
+        [
+          "Q4",
+          "The maximum number of electrons in the M shell is:",
+          "B",
+          "2n² = 18 for n = 3."
+        ],
+        [
+          "Q5",
+          "The spin quantum number can take the values:",
+          "C",
+          "Only two spin states exist."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Quantum numbers — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Quantum numbers Atomic Structure diagram",
+      "schematic": true,
+      "nodes": [
+        "Heisenberg's Uncertainty Principle and concept of probability",
+        "Quantum numbers",
+        "1. Topic Introduction — The Four-Number Address of Every Electron",
+        "2. Fundamental Concepts — The Four Quantum Numbers",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Quantum numbers — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Quantum numbers labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "n = shell (1, 2, 3…; 2n² electrons); l = subshell shape (0 to n−1: s, p, d, f); mₗ = orientation (−l to +l, 2l+1 orbitals); mₛ = spin (±1/2). Na valence electron (NEB 2024): n = 3, l = 0, mₗ = 0, mₛ = +1/2. Impossible-set test (NEB 2023): check l ≤ n−1 first, then |mₗ| ≤ l, then mₛ = ±1/2.",
+        "- l = 0, 1, 2, …, (n − 1)\n- mₗ = −l, …, 0, …, +l → orbitals per subshell = 2l + 1\n- Max electrons: shell 2n²; subshell 2(2l + 1); orbital 2\n- Angular momentum = √(l(l+1))·h/2π"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Quantum numbers",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Every electron in an atom carries a four-number address: **n** (principal — shell, size, energy, 2n² capacity), **l** (azimuthal — subshell shape, 0 to n−1: s, p, d, f), **mₗ** (magnetic — orientation, −l to +l, 2l + 1 orbitals per subshell) and **mₛ** (spin — ±1/2, the basis of Pauli's exclusion principle). Sodium's valence electron (NEB 2024) is 3, 0, 0, +1/2; the impossible-set test (NEB 2023) runs three checks — l ≤ n−1, |mₗ| ≤ l, mₛ = ±1/2 — and catches mₗ = +2 with l = 1 instantly. The numbers are not bookkeeping: n, l, mₗ, mₛ are exactly the coordinates the Schrödinger equation needs, and each one repairs a defect of Bohr's model.",
+          "**Validity checking order:** l against n−1 → mₗ against ±l → mₛ against ±1/2. Run the checks in this order and every \"which set is impossible\" question resolves mechanically.",
+          "n = shell (1, 2, 3…; 2n² electrons); l = subshell shape (0 to n−1: s, p, d, f); mₗ = orientation (−l to +l, 2l+1 orbitals); mₛ = spin (±1/2). Na valence electron (NEB 2024): n = 3, l = 0, mₗ = 0, mₛ = +1/2. Impossible-set test (NEB 2023): check l ≤ n−1 first, then |mₗ| ≤ l, then mₛ = ±1/2."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — The Four-Number Address of Every Electron",
+          "2. Fundamental Concepts — The Four Quantum Numbers",
+          "3. Scientific Definitions",
+          "4. Detailed Explanation",
+          "\"No two electrons in an atom can have the same set of all four quantum numbers.\" — Pauli's exclusion principle."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- l = 0, 1, 2, …, (n − 1)\n- mₗ = −l, …, 0, …, +l → orbitals per subshell = 2l + 1\n- Max electrons: shell 2n²; subshell 2(2l + 1); orbital 2\n- Angular momentum = √(l(l+1))·h/2π"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***Fe's last electron: 3, 2, −2, +1/2*** — a 3d electron (n = 3, l = 2); filling starts at mₗ = −2 with spin-up, per Hund's rule and the conventional mₗ ordering."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**l ≤ n − 1, always:** \"3f\" (n = 3, l = 3) and \"2d\" (n = 2, l = 2) are impossible — the shape cannot outrun its shell.",
+          "**mₗ range depends on l, not n:** mₗ = ±2 is legal only when l ≥ 2 (d or f), whatever n is."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"n owns the shell, l owns the shape, mₗ owns the direction, mₛ owns the spin.\" Values chant: \"0 to n−1, minus-l to plus-l, plus or minus a half.\"",
+          "For \"write the quantum numbers\" questions, first write the electron configuration — the address follows mechanically. For \"which is impossible\", test l against n−1 before anything else; that catches most traps instantly."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks)",
+          "**NEB 2024 (3m): Write the four quantum numbers for the valence electron of sodium (Z = 11).** — Na = 1s² 2s² 2p⁶ 3s¹; the valence electron sits in 3s: **n = 3, l = 0, mₗ = 0, mₛ = +1/2**.",
+          "**NEB 2023 (2m): Which set of quantum numbers is not possible: (a) 3, 1, +1, +1/2 (b) 3, 1, +2, −1/2 (c) 3, 1, −1, −1/2 (d) 3, 0, 0, +1/2?** — **(b)**: with l = 1, mₗ may only be −1, 0 or +1; mₗ = +2 violates |mₗ| ≤ l. Sets (a), (c) are legal 3p electrons and (d) is a legal 3s electron."
+        ]
+      }
+    ]
+  }
 }

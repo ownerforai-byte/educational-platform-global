@@ -263,5 +263,369 @@
   "numericals": [
     "Problem: An object stands 20 cm from a concave mirror of focal length 15 cm. Find the image position and magnification.",
     "Problem: A convex mirror of f = 20 cm views an object at 30 cm — find v and describe the image."
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Mirror formula — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Mirror formula Reflection at Curved Mirror diagram",
+      "schematic": true,
+      "nodes": [
+        "Real and virtual images",
+        "Mirror formula",
+        "1. Topic Introduction — One Equation for Every Mirror Image",
+        "2. Fundamental Concepts (NEB 2021, 2022, 2024)",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Mirror formula — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Mirror formula labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "1/v + 1/u = 1/f; m = h'/h = −v/u; f = R/2.",
+        "- 1/v + 1/u = 1/f = 2/R\n- m = h'/h = −v/u\n- f = R/2 (paraxial rays)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "reflection-at-curved-mirror",
+    "syllabusIndex": 102,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Real and virtual images"
+    ],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Reflection at Curved Mirror",
+    "nebPriorityScore": 46,
+    "nebPriorityTier": "low",
+    "nebPriorityRank": 102,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Reflection at Curved Mirror), \"Mirror formula\" is a quantitative concept topic. It builds on: Real and virtual images. It completes the unit's conceptual chain. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Sign convention first, algebra second — the formula is universal, the signs carry the physics.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Real and virtual images before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Sign convention first, algebra second — the formula is universal, the signs carry the physics."
+      },
+      {
+        "stage": "Key principles",
+        "content": "1/v + 1/u = 1/f; m = h'/h = −v/u; f = R/2. · Sign convention first, algebra second — the formula is universal, the signs carry the physics."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- 1/v + 1/u = 1/f = 2/R\n- m = h'/h = −v/u\n- f = R/2 (paraxial rays)"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — One Equation for Every Mirror Image → 2. Fundamental Concepts (NEB 2021, 2022, 2024) → 3. Conceptual Relationships → 4. Exam Orientation and Previous Year Questions (NEB)"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "NEB 2024 — u = −10 cm, f = −15 cm → v = +30 cm, m = +3 (virtual, erect, magnified). · Why does the mirror formula fail for wide-angle rays?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "State the sign convention explicitly before any derivation — the 2024 5m asks for it. · \"Solve every numerical with 1/v = 1/f − 1/u, then m = −v/u.\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Real and virtual images",
+      "Read the core definition: Sign convention first, algebra second — the formula is universal, the signs carry the physics.",
+      "Study 1. Topic Introduction — One Equation for Every Mirror Image",
+      "Study 2. Fundamental Concepts (NEB 2021, 2022, 2024)",
+      "Study 3. Conceptual Relationships",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — One Equation for Every Mirror Image",
+        "2. Fundamental Concepts (NEB 2021, 2022, 2024)",
+        "3. Conceptual Relationships",
+        "4. Exam Orientation and Previous Year Questions (NEB)"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "W…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "A…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "The **new Cartesian sign convention** measures all distances from the pole, against incident light as negative, and gives f < 0 for concave, f > 0 for convex mirrors (NEB 2021, 3m). For paraxial rays a mirror of radius R focuses at $f = R/2$ (NEB 2024, 4m), and similar-triangle geometry yields the **mirror formula** $\\frac{1}{v} + \\frac{1}{u} = \\frac{1}{f}$ (NEB 2024, 5m). Magnification is $m = h'/h = -v/u$. NEB 2022's 30 cm/10 cm case gives v = −15 cm, m = −0.5 (real, inverted, half-size, 4m); NEB 2024's 10 cm/15 cm case gives v = +30 cm, m = +3 (virtual, erect, magnified, 3m); the m = −3, u = 30 cm problem yields f = −22.5 cm (2022, 3m)."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**Numerical (3m): A concave mirror of f = 20 cm forms a real image twice the object size. Find u.** — m = −2 = −v/u → v = 2u. With u negative and v negative: 1/(2u) + 1/u = 1/f → 3/(2u) = 1/(−20) → u = −30 cm; object 30 cm in front, image 60 cm in front.",
+      "***NEB 2024*** — u = −10 cm, f = −15 cm → v = +30 cm, m = +3 (virtual, erect, magnified).",
+      "Explain: 1/v + 1/u = 1/f; m = h'/h = −v/u; f = R/2."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Mirror formula\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Mirror formula — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "1/v + 1/u = 1/f; m = h'/h = −v/u; f = R/2.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- 1/v + 1/u = 1/f = 2/R\n- m = h'/h = −v/u\n- f = R/2 (paraxial rays)",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Sign convention first, algebra second — the formula is universal, the signs carry the physics.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Sign errors kill mirror-formula marks",
+          "in the Cartesian convention u is negative for a real object and f is negative for concave mirrors."
+        ],
+        [
+          "Common error",
+          "Negative magnification = inverted (real) image, not a \"negative-size\" image."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- 1/v + 1/u = 1/f = 2/R\n- m = h'/h = −v/u\n- f = R/2 (paraxial rays)",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "\"Solve every numerical with 1/v = 1/f − 1/u, then m = −v/u.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Inside the focus, a concave mirror gives",
+          "B"
+        ],
+        [
+          "Q2",
+          "A positive v for a mirror means",
+          "B"
+        ],
+        [
+          "Q3",
+          "The formula used is still",
+          "A"
+        ],
+        [
+          "Q4",
+          "The magnification here is",
+          "B"
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Mirror formula — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Mirror formula Reflection at Curved Mirror diagram",
+      "schematic": true,
+      "nodes": [
+        "Real and virtual images",
+        "Mirror formula",
+        "1. Topic Introduction — One Equation for Every Mirror Image",
+        "2. Fundamental Concepts (NEB 2021, 2022, 2024)",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Mirror formula — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Mirror formula labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "1/v + 1/u = 1/f; m = h'/h = −v/u; f = R/2.",
+        "- 1/v + 1/u = 1/f = 2/R\n- m = h'/h = −v/u\n- f = R/2 (paraxial rays)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Mirror formula",
+    "classification": "NEB low priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "The **new Cartesian sign convention** measures all distances from the pole, against incident light as negative, and gives f < 0 for concave, f > 0 for convex mirrors (NEB 2021, 3m). For paraxial rays a mirror of radius R focuses at $f = R/2$ (NEB 2024, 4m), and similar-triangle geometry yields the **mirror formula** $\\frac{1}{v} + \\frac{1}{u} = \\frac{1}{f}$ (NEB 2024, 5m). Magnification is $m = h'/h = -v/u$. NEB 2022's 30 cm/10 cm case gives v = −15 cm, m = −0.5 (real, inverted, half-size, 4m); NEB 2024's 10 cm/15 cm case gives v = +30 cm, m = +3 (virtual, erect, magnified, 3m); the m = −3, u = 30 cm problem yields f = −22.5 cm (2022, 3m).",
+          "**Sign convention first, algebra second** — the formula is universal, the signs carry the physics.",
+          "1/v + 1/u = 1/f; m = h'/h = −v/u; f = R/2."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — One Equation for Every Mirror Image",
+          "2. Fundamental Concepts (NEB 2021, 2022, 2024)",
+          "3. Conceptual Relationships",
+          "4. Exam Orientation and Previous Year Questions (NEB)",
+          "\"For paraxial rays the quantities 1/v, 1/u and 1/f satisfy 1/v + 1/u = 1/f.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- 1/v + 1/u = 1/f = 2/R\n- m = h'/h = −v/u\n- f = R/2 (paraxial rays)"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***NEB 2024*** — u = −10 cm, f = −15 cm → v = +30 cm, m = +3 (virtual, erect, magnified)."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**Sign errors kill mirror-formula marks:** in the Cartesian convention u is negative for a real object and f is negative for concave mirrors.",
+          "**Negative magnification = inverted (real) image**, not a \"negative-size\" image."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"Solve every numerical with 1/v = 1/f − 1/u, then m = −v/u.\"",
+          "State the sign convention explicitly before any derivation — the 2024 5m asks for it."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**Numerical (3m): A concave mirror of f = 20 cm forms a real image twice the object size. Find u.** — m = −2 = −v/u → v = 2u. With u negative and v negative: 1/(2u) + 1/u = 1/f → 3/(2u) = 1/(−20) → u = −30 cm; object 30 cm in front, image 60 cm in front."
+        ]
+      }
+    ]
+  }
 }

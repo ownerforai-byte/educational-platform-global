@@ -573,87 +573,414 @@
   ],
   "source": "authored-v2",
   "mindmap": {
-    "centralConcept": "Biology — the science of life, from molecule to biosphere",
+    "centralConcept": "Introduction to Biology: scope and fields of biology",
+    "classification": "NEB medium priority",
     "branches": [
       {
-        "topic": "Level 1 — Foundation: what biology is",
-        "subtopics": [
-          {
-            "name": "Etymology and definition",
-            "points": [
-              "From Greek bios (life) + logos (study): the study of living organisms and their interactions",
-              "A living thing is defined by a set of properties, not by one feature alone",
-              "Biology is a natural science built on observation, hypothesis, experiment and theory"
-            ]
-          },
-          {
-            "name": "Defining properties of life",
-            "points": [
-              "Growth, reproduction, metabolism, response to stimuli, homeostasis, cellular organisation",
-              "Viruses sit outside the definition: they reproduce only inside a host cell",
-              "Organisation is hierarchical: molecule -> organelle -> cell -> tissue -> organ -> organism -> population -> community -> ecosystem -> biosphere"
-            ]
-          }
+        "topic": "Core definition",
+        "details": [
+          "Biology spans molecules to the biosphere and splits into branches by organism (botany, zoology, microbiology), by level (cytology, histology, physiology, ecology) and by purpose (medicine, agriculture, biotechnology). Its work runs from pure curiosity — how DNA replicates, how the lac operon switches — to urgent application — insulin in E. coli, Bt cotton, malaria vaccines; basic research builds the principles that applied research spends. Asked in 2021 and 2024, the branch list is the syllabus's map of itself: every later unit — taxonomy in Unit 2, ecology in Unit 4, evolution in Unit 7 — is one of these branches deepened.",
+          "**Biology is layered:** each level (molecule → biosphere) has its own questions and emergent properties — no single branch sees the whole organism.",
+          "Scope: molecules → biosphere; fields split by organism (botany/zoology/microbiology), by level (molecular to ecosystem), by purpose (medicine/agriculture/environment).",
+          "Branches: botany, zoology, microbiology, morphology, anatomy, cytology, histology, physiology, ecology, genetics, evolution, taxonomy, embryology, paleontology, molecular biology, biotechnology, parasitology."
         ]
       },
       {
-        "topic": "Level 2 — Core: the branches of biology",
-        "subtopics": [
-          {
-            "name": "Structural and functional branches",
-            "points": [
-              "Morphology (external form), anatomy (internal structure), histology (tissues), cytology (cells)",
-              "Physiology (functions), biochemistry (chemical basis), genetics (heredity), embryology (development)",
-              "Taxonomy (classification), ecology (organism-environment relations), evolution (descent with modification)"
-            ]
-          },
-          {
-            "name": "Applied and interdisciplinary branches",
-            "points": [
-              "Biotechnology, microbiology, immunology, pathology, pharmacology, agriculture, horticulture",
-              "Bioinformatics, biophysics, biomathematics, bioethics as modern interfaces",
-              "Nepal context: forestry, fisheries, apiculture and sericulture are applied branches of direct economic value"
-            ]
-          }
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — What Biology Studies and How Far It Reaches",
+          "2. Fundamental Concepts — Scope of Biology",
+          "3. Major Branches of Biology (NEB 2021 — five with problems studied; NEB 2024 — any four)",
+          "4. Conceptual Relationships",
+          "\"Biology is the study of the only things in the universe known to study anything.\""
         ]
       },
       {
-        "topic": "Level 3 — Upgraded: how biology is actually done",
-        "subtopics": [
-          {
-            "name": "Scientific method as a loop",
-            "points": [
-              "Observation -> question -> hypothesis -> prediction -> controlled experiment -> analysis -> revision",
-              "A hypothesis must be falsifiable; a theory is a well-tested explanatory framework, not a guess",
-              "Controls and variables: independent (manipulated), dependent (measured), controlled (held constant)"
-            ]
-          },
-          {
-            "name": "Modern scale of the field",
-            "points": [
-              "About 8.7 million eukaryotic species estimated; roughly 1.5-2 million described so far",
-              "Genomics, CRISPR and single-cell sequencing moved biology from description to engineering",
-              "Model organisms (E. coli, yeast, Drosophila, Arabidopsis, zebrafish, mouse) carry most mechanistic work"
-            ]
-          }
+        "topic": "Formulas & rules",
+        "details": [
+          "Biology = Bios (life) + Logos (study) = the study of living organisms",
+          "Scope: molecule → cell → tissue → organ → organism → population → community → ecosystem → biosphere",
+          "Scientific method: Observation → Question → Hypothesis → Experiment → Data → Conclusion"
         ]
       },
       {
-        "topic": "Exam traps and distinctions",
-        "subtopics": [
-          {
-            "name": "Common confusions",
-            "points": [
-              "Botany/zoology are kingdom-scoped; microbiology cuts across kingdoms (bacteria, viruses, protozoa, fungi)",
-              "Anatomy is structure, physiology is function — do not swap them in a definition question",
-              "A theory is not weaker than a law: laws describe, theories explain"
-            ]
-          }
+        "topic": "Worked examples",
+        "details": [
+          "***Gene therapy*** — applied branch product built on decades of basic molecular genetics."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**Morphology vs anatomy:** morphology = external form; anatomy = internal organisation of tissues.",
+          "**Basic vs applied:** basic asks \"how does it work?\"; applied asks \"how can we use it?\""
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"Bio = life; -ology = study; the prefix names the slice of life.\"",
+          "Most-tested: five branches with problems (2021), four branches (2024), basic vs applied (2023)."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**Q.** Define taxonomy and ecology.\n\n**Answer.** **Taxonomy** — the science of naming, describing and classifying organisms into hierarchical groups (kingdom → species) using rules such as binomial nomenclature.\n\n**Ecology** — the study of interactions between organisms and with their biotic and abiotic environment, from individuals to the biosphere."
         ]
       }
     ]
   },
   "numericals": [
     "Classification drill: place ten organisms into their biological fields of study."
+  ],
+  "diagrams": [
+    {
+      "title": "Introduction to Biology: scope and fields of biology — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Introduction to Biology: scope and fields of biology Introduction to Biology diagram",
+      "schematic": true,
+      "nodes": [
+        "Introduction to Biology",
+        "Introduction to Biology: scope and fields of biology",
+        "1. Topic Introduction — What Biology Studies and How Far It Reaches",
+        "2. Fundamental Concepts — Scope of Biology",
+        "3. Major Branches of Biology (NEB 2021 — five with problems studied; NEB 2024 — any four)",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Introduction to Biology: scope and fields of biology — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Introduction to Biology: scope and fields of biology labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Scope: molecules → biosphere; fields split by organism (botany/zoology/microbiology), by level (molecular to ecosystem), by purpose (medicine/agriculture/environment).",
+        "Branches: botany, zoology, microbiology, morphology, anatomy, cytology, histology, physiology, ecology, genetics, evolution, taxonomy, embryology, paleontology, molecular biology, biotechnology, parasitology.",
+        "Basic research = knowledge for its own sake (DNA replication); applied = problem-solving (insulin in E. coli).",
+        "Biology = Bios (life) + Logos (study) = the study of living organisms",
+        "Scope: molecule → cell → tissue → organ → organism → population → community → ecosystem → biosphere"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "biology",
+    "unitId": "introduction-to-biology",
+    "syllabusIndex": 46,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [
+      "Relation of biology with other sciences"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "biology",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Introduction to Biology",
+    "nebPriorityScore": 51,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 46,
+    "nebQuestionNumbers": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group A MCQ (1 mark) / Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Biology (Introduction to Biology), \"Introduction to Biology: scope and fields of biology\" is a quantitative concept topic. It is an entry concept of this unit. It prepares the learner for: Relation of biology with other sciences. NEB asks it through Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Biology is layered: each level (molecule → biosphere) has its own questions and emergent properties — no single branch sees the whole organism.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: Introduction to Biology."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Biology is layered: each level (molecule → biosphere) has its own questions and emergent properties — no single branch sees the whole organism."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Scope: molecules → biosphere; fields split by organism (botany/zoology/microbiology), by level (molecular to ecosystem), by purpose (medicine/agriculture/environment). · Branches: botany, zoology, microbiology, morphology, anatomy, cytology, histology, physiology, ecology, genetics, evolution, taxonomy, embryology, paleontology, molecular biology, biotechnology, parasitology. · Basic research = knowledge for its own sake (DNA replication); applied = problem-solving (insulin in E. coli). · Biology is layered: each level (molecule → biosphere) has its own questions and emergent properties — no single branch sees the whole organism."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Biology = Bios (life) + Logos (study) = the study of living organisms · Scope: molecule → cell → tissue → organ → organism → population → community → ecosystem → biosphere · Scientific method: Observation → Question → Hypothesis → Experiment → Data → Conclusion"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — What Biology Studies and How Far It Reaches → 2. Fundamental Concepts — Scope of Biology → 3. Major Branches of Biology (NEB 2021 — five with problems studied; NEB 2024 — any four) → 4. Conceptual Relationships"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Gene therapy — applied branch product built on decades of basic molecular genetics. · Which branch would you choose to study Nepal's yarsagumba trade, and why?\n\nAnswer. Ecology (supported by economic botany and conservation biology). Yarsagumba (Ophiocordyceps sinensis, a fungus parasitic on alpine caterpillars) is harvested from alpine meadows above ~3,500 m, so the question is really an organism–environment–human interaction problem: how harvest pressure affects wild populations, what sustainable yield is, and how livelihoods depend on it. Ecology supplies the population and habitat tools; conservation biology supplies the sustainability framework."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Most-tested: five branches with problems (2021), four branches (2024), basic vs applied (2023). · \"Bio = life; -ology = study; the prefix names the slice of life.\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Introduction to Biology",
+      "Read the core definition: Biology is layered: each level (molecule → biosphere) has its own questions and emergent properties — no single branch sees the whole organi…",
+      "Study 1. Topic Introduction — What Biology Studies and How Far It Reaches",
+      "Study 2. Fundamental Concepts — Scope of Biology",
+      "Study 3. Major Branches of Biology (NEB 2021 — five with problems studied; NEB 2024 — any four)",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — What Biology Studies and How Far It Reaches",
+        "2. Fundamental Concepts — Scope of Biology",
+        "3. Major Branches of Biology (NEB 2021 — five with problems studied; NEB 2024 — any four)",
+        "4. Conceptual Relationships"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "S…",
+        "Sc…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "W…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "A…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "Biology spans molecules to the biosphere and splits into branches by organism (botany, zoology, microbiology), by level (cytology, histology, physiology, ecology) and by purpose (medicine, agriculture, biotechnology). Its work runs from pure curiosity — how DNA replicates, how the lac operon switches — to urgent application — insulin in E. coli, Bt cotton, malaria vaccines; basic research builds the principles that applied research spends. Asked in 2021 and 2024, the branch list is the syllabus's map of itself: every later unit — taxonomy in Unit 2, ecology in Unit 4, evolution in Unit 7 — is one of these branches deepened."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**Q.** Define taxonomy and ecology.\n\n**Answer.** **Taxonomy** — the science of naming, describing and classifying organisms into hierarchical groups (kingdom → species) using rules such as binomial nomenclature.\n\n**Ecology** — the study of interactions between organisms and with their biotic and abiotic environment, from individuals to the biosphere.",
+      "***Gene therapy*** — applied branch product built on decades of basic molecular genetics.",
+      "Explain: Scope: molecules → biosphere; fields split by organism (botany/zoology/microbiology), by level (molecular to ecosystem), by purpose (medicine/agriculture/environment).",
+      "Explain: Branches: botany, zoology, microbiology, morphology, anatomy, cytology, histology, physiology, ecology, genetics, evolution, taxonomy, embryology, paleontology, molecular biology, biotechnology, parasitology.",
+      "Explain: Basic research = knowledge for its own sake (DNA replication); applied = problem-solving (insulin in E. coli)."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Introduction to Biology: scope and fields of biology\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Introduction to Biology: scope and fields of biology — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Scope: molecules → biosphere; fields split by organism (botany/zoology/microbiology), by level (molecular to ecosystem), by purpose (medicine/agriculture/environment).",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Branches: botany, zoology, microbiology, morphology, anatomy, cytology, histology, physiology, ecology, genetics, evolution, taxonomy, embryology, paleontology, molecular biology, biotechnology, parasitology.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "Basic research = knowledge for its own sake (DNA replication); applied = problem-solving (insulin in E. coli).",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Biology = Bios (life) + Logos (study) = the study of living organisms",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Scope: molecule → cell → tissue → organ → organism → population → community → ecosystem → biosphere",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Scientific method: Observation → Question → Hypothesis → Experiment → Data → Conclusion",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Morphology vs anatomy",
+          "morphology = external form; anatomy = internal organisation of tissues."
+        ],
+        [
+          "Basic vs applied",
+          "basic asks \"how does it work?\"; applied asks \"how can we use it?\""
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Biology = Bios (life) + Logos (study) = the study of living organisms",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Scope: molecule → cell → tissue → organ → organism → population → community → ecosystem → biosphere",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Scientific method: Observation → Question → Hypothesis → Experiment → Data → Conclusion",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "\"Bio = life; -ology = study; the prefix names the slice of life.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Biology is the study of:",
+          "B"
+        ],
+        [
+          "Q2",
+          "The branch of biology that studies plants is:",
+          "B"
+        ],
+        [
+          "Q3",
+          "Which of the following is NOT a characteristic of life?",
+          "C"
+        ],
+        [
+          "Q4",
+          "The scientific method begins with:",
+          "B"
+        ],
+        [
+          "Q5",
+          "The term 'biology' is derived from Greek words meaning",
+          "A",
+          "Bios = life, logos = study or discourse."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Population growth curve",
+      "type": "curve-graph",
+      "xAxis": "Time",
+      "yAxis": "Population size (N)",
+      "relation": "Exponential (J-shaped) vs logistic (S-shaped) growth",
+      "shapeDescription": "J-curve under unlimited resources; S-curve approaching carrying capacity K",
+      "examUse": "Compare exponential and logistic growth in Biology LAQ",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Introduction to Biology: scope and fields of biology — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Introduction to Biology: scope and fields of biology Introduction to Biology diagram",
+      "schematic": true,
+      "nodes": [
+        "Introduction to Biology",
+        "Introduction to Biology: scope and fields of biology",
+        "1. Topic Introduction — What Biology Studies and How Far It Reaches",
+        "2. Fundamental Concepts — Scope of Biology",
+        "3. Major Branches of Biology (NEB 2021 — five with problems studied; NEB 2024 — any four)",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Introduction to Biology: scope and fields of biology — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Introduction to Biology: scope and fields of biology labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Scope: molecules → biosphere; fields split by organism (botany/zoology/microbiology), by level (molecular to ecosystem), by purpose (medicine/agriculture/environment).",
+        "Branches: botany, zoology, microbiology, morphology, anatomy, cytology, histology, physiology, ecology, genetics, evolution, taxonomy, embryology, paleontology, molecular biology, biotechnology, parasitology.",
+        "Basic research = knowledge for its own sake (DNA replication); applied = problem-solving (insulin in E. coli).",
+        "Biology = Bios (life) + Logos (study) = the study of living organisms",
+        "Scope: molecule → cell → tissue → organ → organism → population → community → ecosystem → biosphere"
+      ],
+      "source": "hd-enrichment"
+    }
   ]
 }

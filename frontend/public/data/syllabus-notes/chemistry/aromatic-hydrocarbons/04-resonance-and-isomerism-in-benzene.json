@@ -184,5 +184,385 @@
   ],
   "importantTasks": [
     "Draw both Kekulé structures and the resonance hybrid representation."
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Resonance and isomerism in benzene — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Resonance and isomerism in benzene Aromatic Hydrocarbons diagram",
+      "schematic": true,
+      "nodes": [
+        "Kekule structure of benzene",
+        "Resonance and isomerism in benzene",
+        "1. Topic Introduction — Resonance: The Real Structure of Benzene",
+        "2. Theorem Mirror",
+        "3. Deep Conceptual — Resonance Is Bookkeeping, Not Flickering",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Resonance and isomerism in benzene — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Resonance and isomerism in benzene labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Resonance: one real hybrid superposed from valid contributing structures - not oscillation. Benzene: two equal Kekule forms (major) + charge-separated minor forms; all C-C bonds bond order ~1.5. Resonance energy ~150 kJ/mol = hydrogenation deficit 360 - 208. Contributors differ only in electron placement, never atom positions. Disubstitution isomerism: ortho (1,2), meta (1,3), para (1,4) - three patterns fixed by the sigma skeleton even as the pi cloud delocalises.",
+        "- Resonance energy = E(best contributor) − E(hybrid) ≈ 150 kJ/mol (benzene)\n- Bond order of each C–C in benzene ≈ 1.5"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "aromatic-hydrocarbons",
+    "syllabusIndex": 81,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Introduction and characteristics of aromatic compounds",
+      "Huckel's rule of aromaticity",
+      "Kekule structure of benzene"
+    ],
+    "leadsTo": [
+      "Preparation of benzene from decarboxylation of sodium benzoate, phenol, and ethyne only",
+      "Physical properties of benzene",
+      "Chemical properties of benzene: addition reactions (hydrogen, halogen); electrophilic substitution reactions: orientation of benzene derivatives (o, m and p), nitration, sulphonation, halogenation, Friedel-Crafts reaction (alkylation and acylation)"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Aromatic Hydrocarbons",
+    "nebPriorityScore": 61,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 81,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (Aromatic Hydrocarbons), \"Resonance and isomerism in benzene\" is a quantitative concept topic. It builds on: Huckel's rule of aromaticity; Kekule structure of benzene. It prepares the learner for: Preparation of benzene from decarboxylation of sodium benzoate, phenol, and ethyne only; Physical properties of benzene. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Equal-energy contributors maximise stabilisation - benzene's two identical Kekule forms are why its resonance energy is so large.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Huckel's rule of aromaticity and Kekule structure of benzene before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Equal-energy contributors maximise stabilisation - benzene's two identical Kekule forms are why its resonance energy is so large."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Resonance: one real hybrid superposed from valid contributing structures - not oscillation. Benzene: two equal Kekule forms (major) + charge-separated minor forms; all C-C bonds bond order ~1.5. Resonance energy ~150 kJ/mol = hydrogenation deficit 360 - 208. Contributors differ only in electron placement, never atom positions. Disubstitution isomerism: ortho (1,2), meta (1,3), para (1,4) - three patterns fixed by the sigma skeleton even as the pi cloud delocalises. · Equal-energy contributors maximise stabilisation - benzene's two identical Kekule forms are why its resonance energy is so large."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- Resonance energy = E(best contributor) − E(hybrid) ≈ 150 kJ/mol (benzene)\n- Bond order of each C–C in benzene ≈ 1.5"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Resonance: The Real Structure of Benzene → 2. Theorem Mirror → 3. Deep Conceptual — Resonance Is Bookkeeping, Not Flickering → 4. Deep Conceptual — Isomerism as the Hybrid's Geometric Shadow"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Covers only: resonance, isomerism in benzene (within Aromatic Hydrocarbons). · Out of scope here: topics of neighbouring units in Chemistry — don't mix them. · State the limit / condition where a formula or rule stops being valid before applying it."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "The circle icon - the honest picture of the hybrid; the two Kekule forms are its algebra, drawn whenever a mechanism needs electron bookkeeping. · Define resonance and draw benzene's contributing structures. · Compute benzene's resonance energy from hydrogenation data."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Draw both Kekule forms AND the hybrid (circle) - the three-picture answer is the complete one. · For resonance-energy numbers, anchor on 360 - 208 = 152 kJ/mol - one subtraction carries the whole argument."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Kekule structure of benzene",
+      "Read the core definition: Equal-energy contributors maximise stabilisation - benzene's two identical Kekule forms are why its resonance energy is so large.",
+      "Study 1. Topic Introduction — Resonance: The Real Structure of Benzene",
+      "Study 2. Theorem Mirror",
+      "Study 3. Deep Conceptual — Resonance Is Bookkeeping, Not Flickering",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "E…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Resonance: The Real Structure of Benzene",
+        "2. Theorem Mirror",
+        "3. Deep Conceptual — Resonance Is Bookkeeping, Not Flickering",
+        "4. Deep Conceptual — Isomerism as the Hybrid's Geometric Shadow"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "O…",
+        "St…",
+        "Lim…"
+      ],
+      "applications": [
+        "…",
+        "D…",
+        "Co…",
+        "Lis…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "**N…"
+      ],
+      "examFocus": [
+        "…",
+        "F…"
+      ]
+    },
+    "summary": "Resonance replaces Kekulé's alternation with a single stabilised hybrid: two equal Kekulé contributors, bond order 1.5 everywhere, and 152 kJ/mol of measured resonance energy — the stabilisation that redirects benzene's chemistry from addition to substitution. Contributors differ only in electron placement; the hybrid never oscillates. And the o/m/p isomerism — three disubstitution patterns fixed by the σ skeleton — shows what survives delocalisation: the positions, if not the bonds."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB 2021 (3m): What is resonance? Explain resonance in benzene by writing its contributing structures and state any related fact.** — **Definition:** when a single Lewis structure cannot account for a molecule's properties, the actual structure is a resonance hybrid — a weighted superposition of several valid contributing structures that differ only in the placement of π electrons and lone pairs (never in atomic positions). **Benzene:** the two Kekulé structures — the hexagon with alternating double bonds in either of the two possible arrangements — are the major contributing structures; the real molecule is their equal-weight hybrid, conventionally drawn as a hexagon with an inscribed circle, with every C–C bond of bond order ≈ 1.5 and length 139 pm. **Related facts:** the hybrid is ~150 kJ/mol more stable than either contributor (resonance energy, measured via the hydrogenation deficit 360 − 208 kJ/mol); this stabilisation is why benzene undergoes electrophilic substitution rather than addition. **Deep point:** the definition's load-bearing phrase is \"differ only in electron placement\" — structures that move atoms are different compounds, not contributors; the restriction is what makes resonance well-defined.",
+      "**NEB-style (6m): Cyclohexene hydrogenates at 120 kJ/mol and benzene at 208 kJ/mol. A student claims benzene's resonance energy is 208 - 120 = 88 kJ/mol. Correct the reasoning and compute properly.** — **The error:** resonance energy compares benzene with the *hypothetical cyclohexatriene having three isolated double bonds*, not with cyclohexene's one bond. **Correct baseline:** 3 × 120 = 360 kJ/mol for three isolated C=C. **Correct computation:** resonance energy = 360 − 208 = **152 kJ/mol**. **Why the baseline matters:** the 88 kJ/mol figure mixes one bond against the whole ring — an incommensurate comparison; the stabilisation is defined against the *same π-electron count* in localised form. (If conjugation in cyclohexa-1,3-diene is accounted for — 232 for two bonds, i.e. 8 kJ/mol of conjugation per junction — the triene baseline refines to ~352 and the resonance energy to ~144; the textbook value ≈ 150 kJ/mol.) **Deep point:** every \"compare with the hypothetical\" calculation lives or dies on choosing the right hypothetical — the unconjugated, non-aromatic reference with identical composition; state the reference explicitly and the arithmetic defends itself.",
+      "**NEB-style (5m): How many disubstituted products exist for benzene with two different substituents X and Y? Name and draw their arrangement.** — **Three:** **ortho (1,2)** — X and Y on adjacent carbons; **meta (1,3)** — one carbon between them; **para (1,4)** — directly opposite. **Why exactly three:** fix X at position 1; the ring's symmetry makes positions 2 and 6 equivalent (both ortho), 3 and 5 equivalent (both meta), and 4 unique (para) — five remaining sites collapse into three distinct compounds. **Extension:** if X = Y (same substituent), the count is unchanged — ortho, meta, para still, since the equivalence argument does not depend on the substituents differing. **Deep point:** the collapse of six sites into three patterns is the ring symmetry doing the counting — the same sixfold symmetry that made monosubstitution unique; isomer enumeration is applied symmetry, not trial and error.",
+      "**NEB-style (6m): State the rules that decide whether a proposed contributing structure is valid, and apply them to reject two incorrect \"resonance structures\" of benzene.** — **Rules:** (1) atomic positions — including hydrogens — are identical in all contributors; only π electrons and lone pairs move; (2) each contributor must obey normal valence rules (octets where possible, valid bond counts); (3) contributors of lower energy (more bonds, less charge separation, octet-complete) contribute more. **Rejection 1 — a structure with one carbon bearing both a double bond and two hydrogens (CH₂ in the ring):** violates carbon's tetravalence and moves a hydrogen's position ⟹ invalid. **Rejection 2 — a structure with all six bonds drawn single and the six electrons shown as a negative charge on one carbon:** leaves four carbons electron-deficient and places charge without a corresponding σ framework change ⟹ not a valid contributor of neutral benzene. **Deep point:** the rules are the difference between resonance and imagination — any electron-pushing that respects them generates contributors; anything else generates fiction, and examiners test the boundary deliberately.",
+      "***The circle icon*** - the honest picture of the hybrid; the two Kekule forms are its algebra, drawn whenever a mechanism needs electron bookkeeping."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Resonance and isomerism in benzene\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Resonance and isomerism in benzene — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Resonance: one real hybrid superposed from valid contributing structures - not oscillation. Benzene: two equal Kekule forms (major) + charge-separated minor forms; all C-C bonds bond order ~1.5. Resonance energy ~150 kJ/…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- Resonance energy = E(best contributor) − E(hybrid) ≈ 150 kJ/mol (benzene)\n- Bond order of each C–C in benzene ≈ 1.5",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Equal-energy contributors maximise stabilisation - benzene's two identical Kekule forms are why its resonance energy is so large.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ Benzene alternately flips between two Kekulé forms. ✅ The hybrid is one structure all the time; canonical forms are bookkeeping devices, not a real oscillation."
+        ],
+        [
+          "❌ Resonance makes benzene less reactive than cyclohexene because it 'has no double bonds'. ✅ Benzene is less reactive because addition would destroy 150 kJ/mol…",
+          "the π electrons are still there."
+        ],
+        [
+          "❌ The three disubstitution patterns arise from different Kekulé forms. ✅ o/m/p products arise from which ring positions carry the second substituent",
+          "the ring's symmetry, not the resonance form drawn."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- Resonance energy = E(best contributor) − E(hybrid) ≈ 150 kJ/mol (benzene)\n- Bond order of each C–C in benzene ≈ 1.5",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "For resonance-energy numbers, anchor on 360 - 208 = 152 kJ/mol - one subtraction carries the whole argument.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "All C–C bonds in benzene measure:",
+          "B",
+          "Hybrid value."
+        ],
+        [
+          "Q2",
+          "Resonance energy of benzene is about:",
+          "B",
+          "Stabilisation."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Resonance and isomerism in benzene — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Resonance and isomerism in benzene Aromatic Hydrocarbons diagram",
+      "schematic": true,
+      "nodes": [
+        "Kekule structure of benzene",
+        "Resonance and isomerism in benzene",
+        "1. Topic Introduction — Resonance: The Real Structure of Benzene",
+        "2. Theorem Mirror",
+        "3. Deep Conceptual — Resonance Is Bookkeeping, Not Flickering",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Resonance and isomerism in benzene — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Resonance and isomerism in benzene labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Resonance: one real hybrid superposed from valid contributing structures - not oscillation. Benzene: two equal Kekule forms (major) + charge-separated minor forms; all C-C bonds bond order ~1.5. Resonance energy ~150 kJ/mol = hydrogenation deficit 360 - 208. Contributors differ only in electron placement, never atom positions. Disubstitution isomerism: ortho (1,2), meta (1,3), para (1,4) - three patterns fixed by the sigma skeleton even as the pi cloud delocalises.",
+        "- Resonance energy = E(best contributor) − E(hybrid) ≈ 150 kJ/mol (benzene)\n- Bond order of each C–C in benzene ≈ 1.5"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Resonance and isomerism in benzene",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Resonance replaces Kekulé's alternation with a single stabilised hybrid: two equal Kekulé contributors, bond order 1.5 everywhere, and 152 kJ/mol of measured resonance energy — the stabilisation that redirects benzene's chemistry from addition to substitution. Contributors differ only in electron placement; the hybrid never oscillates. And the o/m/p isomerism — three disubstitution patterns fixed by the σ skeleton — shows what survives delocalisation: the positions, if not the bonds.",
+          "Equal-energy contributors maximise stabilisation - benzene's two identical Kekule forms are why its resonance energy is so large.",
+          "Resonance: one real hybrid superposed from valid contributing structures - not oscillation. Benzene: two equal Kekule forms (major) + charge-separated minor forms; all C-C bonds bond order ~1.5. Resonance energy ~150 kJ/mol = hydrogenation deficit 360 - 208. Contributors differ only in electron placement, never atom positions. Disubstitution isomerism: ortho (1,2), meta (1,3), para (1,4) - three patterns fixed by the sigma skeleton even as the pi cloud delocalises."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Resonance: The Real Structure of Benzene",
+          "2. Theorem Mirror",
+          "3. Deep Conceptual — Resonance Is Bookkeeping, Not Flickering",
+          "4. Deep Conceptual — Isomerism as the Hybrid's Geometric Shadow",
+          "The isomerism lives in the sigma skeleton - delocalisation changed the bonds, not the positions."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- Resonance energy = E(best contributor) − E(hybrid) ≈ 150 kJ/mol (benzene)\n- Bond order of each C–C in benzene ≈ 1.5"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***The circle icon*** - the honest picture of the hybrid; the two Kekule forms are its algebra, drawn whenever a mechanism needs electron bookkeeping."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ Benzene alternately flips between two Kekulé forms. ✅ The hybrid is one structure all the time; canonical forms are bookkeeping devices, not a real oscillation.",
+          "❌ Resonance makes benzene less reactive than cyclohexene because it 'has no double bonds'. ✅ Benzene is less reactive because addition would destroy 150 kJ/mol of resonance stabilisation — the π electrons are still there.",
+          "❌ The three disubstitution patterns arise from different Kekulé forms. ✅ o/m/p products arise from which ring positions carry the second substituent — the ring's symmetry, not the resonance form drawn."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "For resonance-energy numbers, anchor on 360 - 208 = 152 kJ/mol - one subtraction carries the whole argument.",
+          "Draw both Kekule forms AND the hybrid (circle) - the three-picture answer is the complete one."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**NEB 2021 (3m): What is resonance? Explain resonance in benzene by writing its contributing structures and state any related fact.** — **Definition:** when a single Lewis structure cannot account for a molecule's properties, the actual structure is a resonance hybrid — a weighted superposition of several valid contributing structures that differ only in the placement of π electrons and lone pairs (never in atomic positions). **Benzene:** the two Kekulé structures — the hexagon with alternating double bonds in either of the two possible arrangements — are the major contributing structures; the real molecule is their equal-weight hybrid, conventionally drawn as a hexagon with an inscribed circle, with every C–C bond of bond order ≈ 1.5 and length 139 pm. **Related facts:** the hybrid is ~150 kJ/mol more stable than either contributor (resonance energy, measured via the hydrogenation deficit 360 − 208 kJ/mol); this stabilisation is why benzene undergoes electrophilic substitution rather than addition. **Deep point:** the definition's load-bearing phrase is \"differ only in electron placement\" — structures that move atoms are different compounds, not contributors; the restriction is what makes resonance well-defined.",
+          "**NEB-style (6m): Cyclohexene hydrogenates at 120 kJ/mol and benzene at 208 kJ/mol. A student claims benzene's resonance energy is 208 - 120 = 88 kJ/mol. Correct the reasoning and compute properly.** — **The error:** resonance energy compares benzene with the *hypothetical cyclohexatriene having three isolated double bonds*, not with cyclohexene's one bond. **Correct baseline:** 3 × 120 = 360 kJ/mol for three isolated C=C. **Correct computation:** resonance energy = 360 − 208 = **152 kJ/mol**. **Why the baseline matters:** the 88 kJ/mol figure mixes one bond against the whole ring — an incommensurate comparison; the stabilisation is defined against the *same π-electron count* in localised form. (If conjugation in cyclohexa-1,3-diene is accounted for — 232 for two bonds, i.e. 8 kJ/mol of conjugation per junction — the triene baseline refines to ~352 and the resonance energy to ~144; the textbook value ≈ 150 kJ/mol.) **Deep point:** every \"compare with the hypothetical\" calculation lives or dies on choosing the right hypothetical — the unconjugated, non-aromatic reference with identical composition; state the reference explicitly and the arithmetic defends itself."
+        ]
+      }
+    ]
+  }
 }

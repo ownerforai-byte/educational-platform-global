@@ -205,5 +205,448 @@
   "numericals": [
     "Problem: A prism of A = 60° shows minimum deviation of 40°. Find n.",
     "Problem: A crown glass prism of 4° is combined with flint glass — find the flint angle for achromatism (given dispersive powers)."
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Achromatism — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Achromatism  diagram",
+      "schematic": true,
+      "nodes": [
+        "Achromatism",
+        "Dispersion",
+        "Diagram: Achromatism - figure 2",
+        "Diagram: Achromatism - figure 3",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Achromatism — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Achromatism labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Contact rule: ω₁/f₁ + ω₂/f₂ = 0 — the dispersion-to-power ratio equalised; choose the flint's focal length from the crown's once both ω values are known.",
+        "Convert units before substituting: focal lengths in the same unit (cm) inside the contact rule; ω values are dimensionless material constants.",
+        "Quote the unit with the result: 'f₂ = −11.8 cm (flint, inverted)' — the negative sign IS the concave partner; achromatism lives in that minus.",
+        "Contact thin doublet: ω1/f1+ω2/f2=0.",
+        "Net power of the doublet: 1/F = 1/f₁ + 1/f₂ — crown f₁ = +20 cm and flint f₂ = −11.8 cm give F = +28 cm: less power than the crown alone, but one colour focus instead of three."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "dispersion",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (), \"Achromatism\" is a quantitative concept topic. It is an entry concept of this unit. It completes the unit's conceptual chain.",
+    "coreConcept": "Achromatic condition — ω₁δ₁ + ω₂δ₂ = 0: the two prisms' dispersions must cancel exactly while their deviations need not. Example: crown (ω = 0.017, A = 6°) with inverted flint (ω = 0.030, A = 3.4°) zeroes the colour spread and keeps ~2.9° of net deviation.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: ."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Achromatic condition — ω₁δ₁ + ω₂δ₂ = 0: the two prisms' dispersions must cancel exactly while their deviations need not. Example: crown (ω = 0.017, A = 6°) with inverted flint (ω = 0.030, A = 3.4°) zeroes the colour spread and keeps ~2.9° of net deviation."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Contact rule: ω₁/f₁ + ω₂/f₂ = 0 — the dispersion-to-power ratio equalised; choose the flint's focal length from the crown's once both ω values are known. · Convert units before substituting: focal lengths in the same unit (cm) inside the contact rule; ω values are dimensionless material constants. · Quote the unit with the result: 'f₂ = −11.8 cm (flint, inverted)' — the negative sign IS the concave partner; achromatism lives in that minus. · Achromatic condition — ω₁δ₁ + ω₂δ₂ = 0: the two prisms' dispersions must cancel exactly while their deviations need not. Example: crown (ω = 0.017, A = 6°) with inverted flint (ω = 0.030, A = 3.4°) zeroes the colour spread and keeps ~2.9° of net deviation."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Contact thin doublet: ω1/f1+ω2/f2=0. · Net power of the doublet: 1/F = 1/f₁ + 1/f₂ — crown f₁ = +20 cm and flint f₂ = −11.8 cm give F = +28 cm: less power than the crown alone, but one colour focus instead of three. · Dispersion Definition: Dispersion is the separation of white light into its constituent colors (spectrum) due to the dependence of the refractive index $n$ on the wavelength $\\lambda$ of light ($n(\\lambda)$). · Cauchy's Equation: For many transparent materials, the refractive index follows Cauchy's equation $n(\\lambda) = A + B/\\lambda^2 + C/\\lambda^4$. This explains why blue light ($\\lambda$ smaller) is refracted more than red light ($\\lambda$ larger)."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Dispersion → Diagram: Achromatism - figure 2 → Diagram: Achromatism - figure 3 → Diagram: Achromatism - figure 4"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Dispersion Definition: Dispersion is the separation of white light into its constituent colors (spectrum) due to the dependence of the refractive index $n$ on the wavelength $\\lambda$ of light ($n(\\lambda)$). · Cauchy's Equation: For many transparent materials, the refractive index follows Cauchy's equation $n(\\lambda) = A + B/\\lambda^2 + C/\\lambda^4$. This explains why blue light ($\\lambda$ smaller) is refracted more than red light ($\\lambda$ larger). · Prism Validity: The formula for dispersive power $\\omega = (n_v - n_r)/(n_y - 1)$ assumes small angle of deviation and that the prism is in air. For non-thin prisms or different mediums, angular dispersion depends on the geometry."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "f1=+20 cm, ω1=0.02 and ω2=0.04 require f2=−40 cm. · A pair with powers +5 D and −2 D has net +3 D and F≈+0.333 m. · The contact condition uses powers, so the dispersive powers are divided by the focal lengths. If the two lenses are separated by a distance, the condition changes and a Huygens eyepiece uses that separated arrangement. Quoting the contact rule for a separated pair gives the wrong flint lens."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Find f2 for f1=+30 cm, ω1=0.02, ω2=0.05. · Why can an achromatic doublet still converge? · Does primary achromatism correct every visible wavelength?"
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite:",
+      "Read the core definition: Achromatic condition — ω₁δ₁ + ω₂δ₂ = 0: the two prisms' dispersions must cancel exactly while their deviations need not. Example: crown (ω =…",
+      "Study Dispersion",
+      "Study Diagram: Achromatism - figure 2",
+      "Study Diagram: Achromatism - figure 3",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "A…",
+        "Ac…"
+      ],
+      "mechanism": [
+        "Dispersion",
+        "Diagram: Achromatism - figure 2",
+        "Diagram: Achromatism - figure 3",
+        "Diagram: Achromatism - figure 4"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "N…",
+        "**…",
+        "**C…",
+        "**Pr…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "*…",
+        "**…"
+      ],
+      "applications": [
+        "…",
+        "A…",
+        "Th…",
+        "The…"
+      ],
+      "commonErrors": [
+        "…",
+        "T…",
+        "A…",
+        "A p…"
+      ],
+      "workedPractice": [
+        "…",
+        "W…",
+        "Do…",
+        "Two…"
+      ],
+      "examFocus": [
+        "…",
+        "W…",
+        "Do…",
+        "Con…"
+      ]
+    },
+    "summary": "An achromatic doublet balances wavelength dispersion with signed lens powers: ω1/f1+ω2/f2=0. It reduces but does not eliminate every colour error."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "Find f2 for f1=+30 cm, ω1=0.02, ω2=0.05.",
+      "Why can an achromatic doublet still converge?",
+      "Does primary achromatism correct every visible wavelength?",
+      "f1=+20 cm, ω1=0.02 and ω2=0.04 require f2=−40 cm.",
+      "A pair with powers +5 D and −2 D has net +3 D and F≈+0.333 m."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Achromatism\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Achromatism — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Contact rule: ω₁/f₁ + ω₂/f₂ = 0 — the dispersion-to-power ratio equalised; choose the flint's focal length from the crown's once both ω values are known.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Convert units before substituting: focal lengths in the same unit (cm) inside the contact rule; ω values are dimensionless material constants.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "Quote the unit with the result: 'f₂ = −11.8 cm (flint, inverted)' — the negative sign IS the concave partner; achromatism lives in that minus.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Contact thin doublet: ω1/f1+ω2/f2=0.",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Net power of the doublet: 1/F = 1/f₁ + 1/f₂ — crown f₁ = +20 cm and flint f₂ = −11.8 cm give F = +28 cm: less power than the crown alone, but one colour focus instead of three.",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Achromatic condition — ω₁δ₁ + ω₂δ₂ = 0: the two prisms' dispersions must cancel exactly while their deviations need not. Example: crown (ω = 0.017, A = 6°) with inverted flint (ω = 0.030, A = 3.4°) zeroes the colour spre…",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "Do not omit the negative focal length of the diverging lens."
+        ],
+        [
+          "Common error",
+          "The simple condition assumes thin lenses in contact."
+        ],
+        [
+          "Common error",
+          "A symbol is not a number until the unit is named."
+        ],
+        [
+          "Common error",
+          "A proportional relation is not an equality until the constant is included."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Contact thin doublet: ω1/f1+ω2/f2=0.",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Net power of the doublet: 1/F = 1/f₁ + 1/f₂ — crown f₁ = +20 cm and flint f₂ = −11.8 cm give F = +28 cm: less power than the crown alone, but one colour focus instead of three.",
+          "State symbols and conditions"
+        ],
+        [
+          "Condition / bound",
+          "Dispersion Definition: Dispersion is the separation of white light into its constituent colors (spectrum) due to the dependence of the refractive index $n$ on the wavelength $\\lambda$ of light ($n(\\lambda)$).",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Cauchy's Equation: For many transparent materials, the refractive index follows Cauchy's equation $n(\\lambda) = A + B/\\lambda^2 + C/\\lambda^4$. This explains why blue light ($\\lambda$ smaller) is refracted more than red…",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Prism Validity: The formula for dispersive power $\\omega = (n_v - n_r)/(n_y - 1)$ assumes small angle of deviation and that the prism is in air. For non-thin prisms or different mediums, angular dispersion depends on the…",
+          "Check before applying"
+        ],
+        [
+          "Exam shortcut",
+          "Contact thin doublet: ω1/f1+ω2/f2=0.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Lenses in contact use",
+          "A"
+        ],
+        [
+          "Q2",
+          "The second lens in this pair is",
+          "B"
+        ],
+        [
+          "Q3",
+          "A separated pair",
+          "B"
+        ],
+        [
+          "Q4",
+          "The net power here is",
+          "B"
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Achromatism — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Achromatism  diagram",
+      "schematic": true,
+      "nodes": [
+        "Achromatism",
+        "Dispersion",
+        "Diagram: Achromatism - figure 2",
+        "Diagram: Achromatism - figure 3",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Achromatism — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Achromatism labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Contact rule: ω₁/f₁ + ω₂/f₂ = 0 — the dispersion-to-power ratio equalised; choose the flint's focal length from the crown's once both ω values are known.",
+        "Convert units before substituting: focal lengths in the same unit (cm) inside the contact rule; ω values are dimensionless material constants.",
+        "Quote the unit with the result: 'f₂ = −11.8 cm (flint, inverted)' — the negative sign IS the concave partner; achromatism lives in that minus.",
+        "Contact thin doublet: ω1/f1+ω2/f2=0.",
+        "Net power of the doublet: 1/F = 1/f₁ + 1/f₂ — crown f₁ = +20 cm and flint f₂ = −11.8 cm give F = +28 cm: less power than the crown alone, but one colour focus instead of three."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Achromatism",
+    "classification": "Syllabus topic",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "An achromatic doublet balances wavelength dispersion with signed lens powers: ω1/f1+ω2/f2=0. It reduces but does not eliminate every colour error.",
+          "Achromatic condition — ω₁δ₁ + ω₂δ₂ = 0: the two prisms' dispersions must cancel exactly while their deviations need not. Example: crown (ω = 0.017, A = 6°) with inverted flint (ω = 0.030, A = 3.4°) zeroes the colour spread and keeps ~2.9° of net deviation.",
+          "Achromatic lens pair — convex crown + concave flint in contact: 1/F = 1/f₁ + 1/f₂ with ω₁/f₁ + ω₂/f₂ = 0. Example: f₁ = 20 cm crown (ω = 0.017) needs f₂ = −11.8 cm flint (ω = 0.030) — the combination's net power stays positive while its colour error vanishes.",
+          "Residual limitation — achromats fix two wavelengths; secondary spectrum remains for others, cured only by apochromats (three glasses). Example: a cheap doublet still shows faint purple fringes off-axis — the third wavelength's leftover, the reason premium lenses carry three-element groups.",
+          "Contact rule: ω₁/f₁ + ω₂/f₂ = 0 — the dispersion-to-power ratio equalised; choose the flint's focal length from the crown's once both ω values are known.",
+          "Convert units before substituting: focal lengths in the same unit (cm) inside the contact rule; ω values are dimensionless material constants."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Dispersion",
+          "Diagram: Achromatism - figure 2",
+          "Diagram: Achromatism - figure 3",
+          "Diagram: Achromatism - figure 4",
+          "Opposite-signed powers let dispersion cancel while net power remains nonzero.",
+          "Keep focal-length signs in the achromatism equation."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Contact thin doublet: ω1/f1+ω2/f2=0.",
+          "Net power of the doublet: 1/F = 1/f₁ + 1/f₂ — crown f₁ = +20 cm and flint f₂ = −11.8 cm give F = +28 cm: less power than the crown alone, but one colour focus instead of three.",
+          "**Dispersion Definition:** Dispersion is the separation of white light into its constituent colors (spectrum) due to the dependence of the refractive index $n$ on the wavelength $\\lambda$ of light ($n(\\lambda)$).",
+          "**Cauchy's Equation:** For many transparent materials, the refractive index follows Cauchy's equation $n(\\lambda) = A + B/\\lambda^2 + C/\\lambda^4$. This explains why blue light ($\\lambda$ smaller) is refracted more than red light ($\\lambda$ larger).",
+          "**Prism Validity:** The formula for dispersive power $\\omega = (n_v - n_r)/(n_y - 1)$ assumes small angle of deviation and that the prism is in air. For non-thin prisms or different mediums, angular dispersion depends on the geometry."
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "f1=+20 cm, ω1=0.02 and ω2=0.04 require f2=−40 cm.",
+          "A pair with powers +5 D and −2 D has net +3 D and F≈+0.333 m.",
+          "The contact condition uses powers, so the dispersive powers are divided by the focal lengths. If the two lenses are separated by a distance, the condition changes and a Huygens eyepiece uses that separated arrangement. Quoting the contact rule for a separated pair gives the wrong flint lens.",
+          "The working relations are Separated lenses: ω1 f1 + ω2 f2 = 0 is not the contact rule and Contact rule: ω1/f1 + ω2/f2 = 0. Name each symbol, convert the data into SI units, and only then substitute."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "Do not omit the negative focal length of the diverging lens.",
+          "The simple condition assumes thin lenses in contact.",
+          "A symbol is not a number until the unit is named.",
+          "A proportional relation is not an equality until the constant is included."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Contact thin doublet: ω1/f1+ω2/f2=0.",
+          "Two equations run achromatism: dispersion kill ω₁/f₁ + ω₂/f₂ = 0, then net power 1/F = 1/f₁ + 1/f₂ — solve the first for f₂, substitute in the second; the residual F is always longer than f₁.",
+          "Find f2 for f1=+30 cm, ω1=0.02, ω2=0.05.",
+          "Why can an achromatic doublet still converge?"
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Find f2 for f1=+30 cm, ω1=0.02, ω2=0.05.",
+          "Why can an achromatic doublet still converge?"
+        ]
+      }
+    ]
+  }
 }

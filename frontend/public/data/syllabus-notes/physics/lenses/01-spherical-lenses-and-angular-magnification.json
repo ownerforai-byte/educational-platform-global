@@ -204,5 +204,454 @@
   "numericals": [
     "Problem: A convex lens of f = 20 cm forms an image of an object at 30 cm — find v and m.",
     "Problem: A biconvex lens (n = 1.5, R = 20 cm each) — find f and power."
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Spherical lenses, angular magnification — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Spherical lenses, angular magnification Lenses diagram",
+      "schematic": true,
+      "nodes": [
+        "Lenses",
+        "Spherical lenses, angular magnification",
+        "Deep dive: two refractions in one glass",
+        "Lenses",
+        "Diagram: Spherical lens and angular magnification - figure 3",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Spherical lenses, angular magnification — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Spherical lenses, angular magnification labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Use consistent units for D and f: f in metres when D = 1/f is in play — 5 cm is 0.05 m is 20 D; mixing units inflates angular magnification by 100.",
+        "D ≈ 25 cm: the near point where simple-microscope magnification M = 1 + D/f peaks; beyond it strain grows without adding magnification.",
+        "Convert units before substituting: cm to m for every focal length in magnification formulas — the conversion is one line and saves the whole answer.",
+        "Thin-lens equation: 1/f=1/v−1/u; linear magnification m=v/u.",
+        "Simple magnifier: M≈1+D/f at near point; M≈D/f for relaxed eye."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "lenses",
+    "syllabusIndex": 80,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [
+      "Lens maker's formula",
+      "Power of a lens"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Lenses",
+    "nebPriorityScore": 54,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 80,
+    "nebQuestionNumbers": "Group B SAQ (5 marks)",
+    "askingPattern": "Group B SAQ (5 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Lenses), \"Spherical lenses, angular magnification\" is a quantitative concept topic. It is an entry concept of this unit. It prepares the learner for: Lens maker's formula; Power of a lens. NEB asks it through Group B SAQ (5 marks).",
+    "coreConcept": "Angular magnification — the ratio of angle subtended WITH the instrument to the angle WITHOUT: M = θ/θ₀; the eye judges size by angle, which is why a small lens can 'magnify'. Example: a simple microscope holding an object at the near point gives M = 1 + D/f — a 5 D lens gives M = 6, the object six times larger in ANGLE.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: Lenses."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Angular magnification — the ratio of angle subtended WITH the instrument to the angle WITHOUT: M = θ/θ₀; the eye judges size by angle, which is why a small lens can 'magnify'. Example: a simple microscope holding an object at the near point gives M = 1 + D/f — a 5 D lens gives M = 6, the object six times larger in ANGLE."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Use consistent units for D and f: f in metres when D = 1/f is in play — 5 cm is 0.05 m is 20 D; mixing units inflates angular magnification by 100. · D ≈ 25 cm: the near point where simple-microscope magnification M = 1 + D/f peaks; beyond it strain grows without adding magnification. · Convert units before substituting: cm to m for every focal length in magnification formulas — the conversion is one line and saves the whole answer. · Quote the unit with the result: 'M = 6' is dimensionless — state relaxed-eye or near-point use alongside it, since the same lens gives both values."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Thin-lens equation: 1/f=1/v−1/u; linear magnification m=v/u. · Simple magnifier: M≈1+D/f at near point; M≈D/f for relaxed eye. · Thin Lens Approximation: The lens maker's formula $\\frac{1}{f} = (n-1)\\left(\\frac{1}{R_1} - \\frac{1}{R_2}\\right)$ assumes a thin lens (thickness $\\ll$ radii of curvature). For thick lenses, the full Gullstrand formula with principal planes must be used. · Sign Convention for Radii: Using the Cartesian sign convention (light travels left to right): $R$ is positive if the center of curvature is to the right of the surface (convex toward incident light), negative if to the left (concave). This is opposite to some older conventions."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Deep dive: two refractions in one glass → Lenses → Diagram: Spherical lens and angular magnification - figure 3 → Diagram: Spherical lens and angular magnification - figure 4"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Thin Lens Approximation: The lens maker's formula $\\frac{1}{f} = (n-1)\\left(\\frac{1}{R_1} - \\frac{1}{R_2}\\right)$ assumes a thin lens (thickness $\\ll$ radii of curvature). For thick lenses, the full Gullstrand formula with principal planes must be used. · Sign Convention for Radii: Using the Cartesian sign convention (light travels left to right): $R$ is positive if the center of curvature is to the right of the surface (convex toward incident light), negative if to the left (concave). This is opposite to some older conventions. · Material and Medium Dependence: The formula uses relative refractive index $n = n_{lens}/n_{medium}$. For a lens in air, $n_{medium} \\approx 1$. If immersed in water ($n \\approx 1.33$), the focal length increases by factor $n_{lens}/n_{water}$ relative to air."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "f=5 cm, D=25 cm gives near-point M≈6. · Image height 8 mm from an object 2 mm high gives |m|=4. · Angular magnification compares the angle subtended by the image with the angle subtended by the object at the near point. For a relaxed eye the object sits at the focus of the magnifier and the magnification is about D/f. A shorter focal length is a stronger magnifier."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Estimate relaxed-eye magnification for f=4 cm and D=25 cm. · How does angular magnification differ from linear magnification? · What does negative linear magnification indicate?"
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Lenses",
+      "Read the core definition: Angular magnification — the ratio of angle subtended WITH the instrument to the angle WITHOUT: M = θ/θ₀; the eye judges size by angle, which…",
+      "Study Deep dive: two refractions in one glass",
+      "Study Lenses",
+      "Study Diagram: Spherical lens and angular magnification - figure 3",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "A…",
+        "Ne…"
+      ],
+      "mechanism": [
+        "Deep dive: two refractions in one glass",
+        "Lenses",
+        "Diagram: Spherical lens and angular magnification - figure 3",
+        "Diagram: Spherical lens and angular magnification - figure 4"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "S…",
+        "**…",
+        "**S…",
+        "**Ma…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "*…",
+        "**…"
+      ],
+      "applications": [
+        "…",
+        "I…",
+        "An…",
+        "The…"
+      ],
+      "commonErrors": [
+        "…",
+        "D…",
+        "A…",
+        "A p…"
+      ],
+      "workedPractice": [
+        "…",
+        "H…",
+        "Wh…",
+        "A m…"
+      ],
+      "examFocus": [
+        "…",
+        "H…",
+        "Wh…",
+        "Thi…"
+      ]
+    },
+    "summary": "A lens magnifier increases the visual angle of a nearby object. Distinguish angular magnification from image-size magnification, and state the viewing convention used."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "Estimate relaxed-eye magnification for f=4 cm and D=25 cm.",
+      "How does angular magnification differ from linear magnification?",
+      "What does negative linear magnification indicate?",
+      "f=5 cm, D=25 cm gives near-point M≈6.",
+      "Image height 8 mm from an object 2 mm high gives |m|=4."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Spherical lenses, angular magnification\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Spherical lenses, angular magnification — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Use consistent units for D and f: f in metres when D = 1/f is in play — 5 cm is 0.05 m is 20 D; mixing units inflates angular magnification by 100.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "D ≈ 25 cm: the near point where simple-microscope magnification M = 1 + D/f peaks; beyond it strain grows without adding magnification.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "Convert units before substituting: cm to m for every focal length in magnification formulas — the conversion is one line and saves the whole answer.",
+          "concept"
+        ],
+        [
+          "Key point 4",
+          "Quote the unit with the result: 'M = 6' is dimensionless — state relaxed-eye or near-point use alongside it, since the same lens gives both values.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Thin-lens equation: 1/f=1/v−1/u; linear magnification m=v/u.",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Simple magnifier: M≈1+D/f at near point; M≈D/f for relaxed eye.",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "Near-point formulas assume an ideal thin magnifier and paraxial rays."
+        ],
+        [
+          "Common error",
+          "Do not use centimetres for one distance and metres for the other."
+        ],
+        [
+          "Common error",
+          "A symbol is not a number until the unit is named."
+        ],
+        [
+          "Common error",
+          "A proportional relation is not an equality until the constant is included."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Thin-lens equation: 1/f=1/v−1/u; linear magnification m=v/u.",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Simple magnifier: M≈1+D/f at near point; M≈D/f for relaxed eye.",
+          "State symbols and conditions"
+        ],
+        [
+          "Condition / bound",
+          "Thin Lens Approximation: The lens maker's formula $\\frac{1}{f} = (n-1)\\left(\\frac{1}{R_1} - \\frac{1}{R_2}\\right)$ assumes a thin lens (thickness $\\ll$ radii of curvature). For thick lenses, the full Gullstrand formula wi…",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Sign Convention for Radii: Using the Cartesian sign convention (light travels left to right): $R$ is positive if the center of curvature is to the right of the surface (convex toward incident light), negative if to the l…",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Material and Medium Dependence: The formula uses relative refractive index $n = n_{lens}/n_{medium}$. For a lens in air, $n_{medium} \\approx 1$. If immersed in water ($n \\approx 1.33$), the focal length increases by fact…",
+          "Check before applying"
+        ],
+        [
+          "Exam shortcut",
+          "Thin-lens equation: 1/f=1/v−1/u; linear magnification m=v/u.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "A relaxed magnifier has m about",
+          "A"
+        ],
+        [
+          "Q2",
+          "D is about",
+          "A"
+        ],
+        [
+          "Q3",
+          "A shorter f gives",
+          "B"
+        ],
+        [
+          "Q4",
+          "The near-point formula is about",
+          "A"
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Spherical lenses, angular magnification — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Spherical lenses, angular magnification Lenses diagram",
+      "schematic": true,
+      "nodes": [
+        "Lenses",
+        "Spherical lenses, angular magnification",
+        "Deep dive: two refractions in one glass",
+        "Lenses",
+        "Diagram: Spherical lens and angular magnification - figure 3",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Spherical lenses, angular magnification — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Spherical lenses, angular magnification labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Use consistent units for D and f: f in metres when D = 1/f is in play — 5 cm is 0.05 m is 20 D; mixing units inflates angular magnification by 100.",
+        "D ≈ 25 cm: the near point where simple-microscope magnification M = 1 + D/f peaks; beyond it strain grows without adding magnification.",
+        "Convert units before substituting: cm to m for every focal length in magnification formulas — the conversion is one line and saves the whole answer.",
+        "Thin-lens equation: 1/f=1/v−1/u; linear magnification m=v/u.",
+        "Simple magnifier: M≈1+D/f at near point; M≈D/f for relaxed eye."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Spherical lenses, angular magnification",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "A lens magnifier increases the visual angle of a nearby object. Distinguish angular magnification from image-size magnification, and state the viewing convention used.",
+          "Angular magnification — the ratio of angle subtended WITH the instrument to the angle WITHOUT: M = θ/θ₀; the eye judges size by angle, which is why a small lens can 'magnify'. Example: a simple microscope holding an object at the near point gives M = 1 + D/f — a 5 D lens gives M = 6, the object six times larger in ANGLE.",
+          "Near point and relaxed eye — D ≈ 25 cm is the closest comfortable focus; the relaxed eye focuses at infinity, where the image forms with least strain. Example: simple microscope in relaxed-eye use gives M = D/f = 5 for the same 5 D lens — one dioptre less magnification for infinite less strain.",
+          "Unit consistency for D and f — M = 1 + D/f requires f in metres matching D in dioptres. Example: f = 5 cm must enter as 0.05 m: M = 1 + 1/0.05 = 21... for a +20 D lens — mixing cm into the formula inflates M by 100.",
+          "Use consistent units for D and f: f in metres when D = 1/f is in play — 5 cm is 0.05 m is 20 D; mixing units inflates angular magnification by 100.",
+          "D ≈ 25 cm: the near point where simple-microscope magnification M = 1 + D/f peaks; beyond it strain grows without adding magnification."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Deep dive: two refractions in one glass",
+          "Lenses",
+          "Diagram: Spherical lens and angular magnification - figure 3",
+          "Diagram: Spherical lens and angular magnification - figure 4",
+          "Linear magnification compares sizes; angular magnification compares visual angles.",
+          "Angular magnification formulas are unit-sensitive: D (dioptres) and f (metres) must agree before M = 1 + D/f is evaluated — the near-point magnification of a +5 D lens is 6 only when the conversion is done."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Thin-lens equation: 1/f=1/v−1/u; linear magnification m=v/u.",
+          "Simple magnifier: M≈1+D/f at near point; M≈D/f for relaxed eye.",
+          "**Thin Lens Approximation:** The lens maker's formula $\\frac{1}{f} = (n-1)\\left(\\frac{1}{R_1} - \\frac{1}{R_2}\\right)$ assumes a *thin* lens (thickness $\\ll$ radii of curvature). For thick lenses, the full Gullstrand formula with principal planes must be used.",
+          "**Sign Convention for Radii:** Using the Cartesian sign convention (light travels left to right): $R$ is positive if the center of curvature is to the *right* of the surface (convex toward incident light), negative if to the *left* (concave). This is opposite to some older conventions.",
+          "**Material and Medium Dependence:** The formula uses relative refractive index $n = n_{lens}/n_{medium}$. For a lens in air, $n_{medium} \\approx 1$. If immersed in water ($n \\approx 1.33$), the focal length increases by factor $n_{lens}/n_{water}$ relative to air."
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "f=5 cm, D=25 cm gives near-point M≈6.",
+          "Image height 8 mm from an object 2 mm high gives |m|=4.",
+          "Angular magnification compares the angle subtended by the image with the angle subtended by the object at the near point. For a relaxed eye the object sits at the focus of the magnifier and the magnification is about D/f. A shorter focal length is a stronger magnifier.",
+          "The working relations are Angular magnification of a simple magnifier ≈ D/f for a relaxed eye and D ≈ 25 cm. Name each symbol, convert the data into SI units, and only then substitute."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "Near-point formulas assume an ideal thin magnifier and paraxial rays.",
+          "Do not use centimetres for one distance and metres for the other.",
+          "A symbol is not a number until the unit is named.",
+          "A proportional relation is not an equality until the constant is included."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Thin-lens equation: 1/f=1/v−1/u; linear magnification m=v/u.",
+          "Simple magnifier: M≈1+D/f at near point; M≈D/f for relaxed eye.",
+          "Estimate relaxed-eye magnification for f=4 cm and D=25 cm.",
+          "How does angular magnification differ from linear magnification?"
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks)",
+          "Estimate relaxed-eye magnification for f=4 cm and D=25 cm.",
+          "How does angular magnification differ from linear magnification?"
+        ]
+      }
+    ]
+  }
 }

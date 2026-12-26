@@ -279,6 +279,388 @@
     {
       "caption": "Fundamental theorem of calculus area",
       "searchQuery": "fundamental theorem calculus area under curve integral"
+    },
+    {
+      "title": "Algebraic properties of limits — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Algebraic properties of limits  diagram",
+      "schematic": true,
+      "nodes": [
+        "Algebraic properties of limits",
+        "1. Topic Introduction — Drill Gallery: Assembling Limits by the Laws",
+        "2. Theorem Mirror — The Assembly Kit",
+        "3. Deep Conceptual — Naming Hypotheses Is the Drill",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Algebraic properties of limits — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Algebraic properties of limits labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Assembly kit: sum/product/constant multiple need existing limits; quotient needs nonzero denominator; power/root need converged base (even roots: nonnegative); composition needs outer continuity at the inner limit. Polynomials: substitution = all laws at once. Stalled assembly means wrong decomposition - regroup or squeeze. Naming hypotheses is the drill.",
+        "lim f/g = lim f / lim g, provided lim g ≠ 0",
+        "lim f(g(x)) = f(lim g(x)) if f continuous at lim g(x)"
+      ],
+      "source": "hd-enrichment"
     }
-  ]
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "mathematics",
+    "unitId": "calculus",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "mathematics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Mathematics (), \"Algebraic properties of limits\" is a quantitative concept topic. It is an entry concept of this unit. It completes the unit's conceptual chain.",
+    "coreConcept": "The laws are implications; the working is the proof that each implication's hypothesis holds.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: ."
+      },
+      {
+        "stage": "Core concept",
+        "content": "The laws are implications; the working is the proof that each implication's hypothesis holds."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Assembly kit: sum/product/constant multiple need existing limits; quotient needs nonzero denominator; power/root need converged base (even roots: nonnegative); composition needs outer continuity at the inner limit. Polynomials: substitution = all laws at once. Stalled assembly means wrong decomposition - regroup or squeeze. Naming hypotheses is the drill. · The laws are implications; the working is the proof that each implication's hypothesis holds."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "lim f/g = lim f / lim g, provided lim g ≠ 0 · lim f(g(x)) = f(lim g(x)) if f continuous at lim g(x)"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Drill Gallery: Assembling Limits by the Laws → 2. Theorem Mirror — The Assembly Kit → 3. Deep Conceptual — Naming Hypotheses Is the Drill → 4. Deep Conceptual — Substitution as the Assembly Shortcut"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "The licensed push - lim sqrt((x^2+8)) at x=1: inner limit 9, sqrt continuous at 9, answer 3 - two licence checks, one substitution. · Evaluate lim_{x→2} (x³ − 1)/(x² + 2) by the laws. · Evaluate lim_{x→4} √(x)·(x² − 3) citing each licence."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Name the theorem at each assembly step; unlabelled steps read as guesswork. · Check the denominator's limit before dividing - one line, one mark, one avoided error."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite:",
+      "Read the core definition: The laws are implications; the working is the proof that each implication's hypothesis holds.",
+      "Study 1. Topic Introduction — Drill Gallery: Assembling Limits by the Laws",
+      "Study 2. Theorem Mirror — The Assembly Kit",
+      "Study 3. Deep Conceptual — Naming Hypotheses Is the Drill",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "T…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Drill Gallery: Assembling Limits by the Laws",
+        "2. Theorem Mirror — The Assembly Kit",
+        "3. Deep Conceptual — Naming Hypotheses Is the Drill",
+        "4. Deep Conceptual — Substitution as the Assembly Shortcut"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "l…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "E…",
+        "Ev…",
+        "Eva…"
+      ],
+      "commonErrors": [
+        "…",
+        "T…",
+        "Ap…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "**N…"
+      ],
+      "examFocus": [
+        "…",
+        "C…"
+      ]
+    },
+    "summary": "Assembly drills train the limit laws' hypotheses: existing pieces for sums and products, a nonzero denominator for quotients, a converged base for powers and roots, outer continuity for compositions. When a decomposition stalls, regroup or squeeze — and when the amplitude of an oscillation does not vanish, the honest verdict is non-existence, certified by subsequences. Substitution is the closure theorem's compression of all the licences at once; the drill's discipline is knowing when that compression is earned."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB-style (5m): Evaluate lim_{x→2} (x³ − 1)/(x² + 2), naming each law.** — **Numerator (power + difference laws):** 8 − 1 = **7**. **Denominator (sum of power and constant):** 4 + 2 = **6 ≠ 0** — quotient hypothesis ✓. **Quotient law: 7/6.** **Deep point:** the entire computation is three named laws; the check \"6 ≠ 0\" is the one that could have failed — at any root of x² + 2 (none real) the problem would have changed species, which is why the check is written even when it passes trivially.",
+      "**NEB-style (5m): Evaluate lim_{x→4} √x·(x² − 3), citing each licence.** — **First factor:** lim √x = **2** — root law with inner limit 4 ≥ 0 ✓ (continuity of √t at 4). **Second factor (power + difference):** 16 − 3 = **13**. **Product law:** 2 × 13 = **26**. **Deep point:** the root's licence (inner limit 4, inside the domain's interior) is the nontrivial hypothesis — at x → 0 the same product would need one-sided care because √x's domain edge truncates the two-sided theorem.",
+      "**NEB-style (6m): Evaluate lim_{x→0} (x² + 1)·cos(1/x), and justify the verdict rigorously.** — **The obstruction:** lim_{x→0} cos(1/x) does not exist, so the product law cannot assemble from the obvious decomposition. **Amplitude analysis:** the factor (x² + 1) → **1 ≠ 0** — the oscillation's amplitude does **not** vanish, so no damping occurs and the squeeze theorem cannot rescue a limit (its rails −(x²+1) and (x²+1) converge to *different* values −1 and 1, pinning nothing). **Rigorous non-existence certificate:** along xₙ = 1/(2nπ), cos(1/xₙ) = cos(2nπ) = 1 ⟹ f(xₙ) = xₙ² + 1 → **1**; along yₙ = 1/((2n+1)π), cos(1/yₙ) = cos((2n+1)π) = −1 ⟹ f(yₙ) = −(yₙ² + 1) → **−1**. Two approaches-to-zero sequences with different limits ⟹ **the limit does not exist**. **Deep point:** damping requires the amplitude to *vanish* — x²·cos(1/x) → 0 because x² → 0, but (x²+1)·cos(1/x) keeps swinging between ±(x²+1) → ±1; the subsequence argument is the standard certificate when the squeeze rails fail to meet.",
+      "**NEB-style (6m): Evaluate lim_{x→3} (2x + 1)² + √(x + 6), assembling by the laws with licences named.** — **Inner piece (sum + constant multiple):** lim (2x + 1) = 7. **Power law:** 7² = **49** — the square is continuous everywhere, licence trivial. **Root piece:** lim (x + 6) = 9 ≥ 0 ✓; √t continuous at 9 ⟹ **3**. **Sum law: 49 + 3 = 52.** **One-line shortcut check:** both pieces are continuous at 3 ⟹ substitution gives (7)² + 3 = 52 ✓. **Deep point:** the long route names the licences; the shortcut is the closure theorem compressing them — both routes are the same mathematics, and the drill's value is seeing the compression as earned, not automatic.",
+      "***The licensed push*** - lim sqrt((x^2+8)) at x=1: inner limit 9, sqrt continuous at 9, answer 3 - two licence checks, one substitution."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Algebraic properties of limits\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Algebraic properties of limits — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Assembly kit: sum/product/constant multiple need existing limits; quotient needs nonzero denominator; power/root need converged base (even roots: nonnegative); composition needs outer continuity at the inner limit. Polyn…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "lim f/g = lim f / lim g, provided lim g ≠ 0",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "lim f(g(x)) = f(lim g(x)) if f continuous at lim g(x)",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "The laws are implications; the working is the proof that each implication's hypothesis holds.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Using the quotient law when the denominator's limit is 0",
+          "the law does not apply and the form is indeterminate."
+        ],
+        [
+          "Common error",
+          "Taking $\\lim\\sqrt{f(x)}=\\sqrt{\\lim f}$ without checking the sign; an even root needs a non-negative limit."
+        ],
+        [
+          "Common error",
+          "Applying the composition rule through a discontinuous outer function such as $\\tan$."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "lim f/g = lim f / lim g, provided lim g ≠ 0",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "lim f(g(x)) = f(lim g(x)) if f continuous at lim g(x)",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Check the denominator's limit before dividing - one line, one mark, one avoided error.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The quotient limit law requires:",
+          "B",
+          "The law needs the DENOMINATOR's limit $M$ to be non-zero; the numerator may tend to 0."
+        ],
+        [
+          "Q2",
+          "$\\lim_{x\\to0}x\\sin\\frac1x$ is best evaluated using:",
+          "B",
+          "$\\sin\\frac1x$ has no limit, so the product law cannot apply. Bounding by $\\pm|x|\\to0$ settles it."
+        ],
+        [
+          "Q3",
+          "$\\lim_{x\\to0}\\cos(\\sin x)$ is found with the:",
+          "C",
+          "$\\cos$ is continuous at $0$, so the composition law gives $\\cos(\\lim\\sin x)=\\cos0=1$."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Function and tangent slope",
+      "type": "line-graph",
+      "xAxis": "x",
+      "yAxis": "f(x) and f'(x)",
+      "relation": "Derivative at a point equals slope of tangent to f(x)",
+      "shapeDescription": "Tangent line touches curve at one point; slope changes with x",
+      "examUse": "Interpret max/min and monotonicity in 8-mark LAQ",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Algebraic properties of limits — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Algebraic properties of limits  diagram",
+      "schematic": true,
+      "nodes": [
+        "Algebraic properties of limits",
+        "1. Topic Introduction — Drill Gallery: Assembling Limits by the Laws",
+        "2. Theorem Mirror — The Assembly Kit",
+        "3. Deep Conceptual — Naming Hypotheses Is the Drill",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Algebraic properties of limits — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Algebraic properties of limits labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Assembly kit: sum/product/constant multiple need existing limits; quotient needs nonzero denominator; power/root need converged base (even roots: nonnegative); composition needs outer continuity at the inner limit. Polynomials: substitution = all laws at once. Stalled assembly means wrong decomposition - regroup or squeeze. Naming hypotheses is the drill.",
+        "lim f/g = lim f / lim g, provided lim g ≠ 0",
+        "lim f(g(x)) = f(lim g(x)) if f continuous at lim g(x)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Algebraic properties of limits",
+    "classification": "Syllabus topic",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Assembly drills train the limit laws' hypotheses: existing pieces for sums and products, a nonzero denominator for quotients, a converged base for powers and roots, outer continuity for compositions. When a decomposition stalls, regroup or squeeze — and when the amplitude of an oscillation does not vanish, the honest verdict is non-existence, certified by subsequences. Substitution is the closure theorem's compression of all the licences at once; the drill's discipline is knowing when that compression is earned.",
+          "The laws are implications; the working is the proof that each implication's hypothesis holds.",
+          "Assembly kit: sum/product/constant multiple need existing limits; quotient needs nonzero denominator; power/root need converged base (even roots: nonnegative); composition needs outer continuity at the inner limit. Polynomials: substitution = all laws at once. Stalled assembly means wrong decomposition - regroup or squeeze. Naming hypotheses is the drill."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Drill Gallery: Assembling Limits by the Laws",
+          "2. Theorem Mirror — The Assembly Kit",
+          "3. Deep Conceptual — Naming Hypotheses Is the Drill",
+          "4. Deep Conceptual — Substitution as the Assembly Shortcut",
+          "Regroup before you split: every piece must converge."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "lim f/g = lim f / lim g, provided lim g ≠ 0",
+          "lim f(g(x)) = f(lim g(x)) if f continuous at lim g(x)"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***The licensed push*** - lim sqrt((x^2+8)) at x=1: inner limit 9, sqrt continuous at 9, answer 3 - two licence checks, one substitution."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "Using the quotient law when the denominator's limit is 0 — the law does not apply and the form is indeterminate.",
+          "Taking $\\lim\\sqrt{f(x)}=\\sqrt{\\lim f}$ without checking the sign; an even root needs a non-negative limit.",
+          "Applying the composition rule through a discontinuous outer function such as $\\tan$."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Check the denominator's limit before dividing - one line, one mark, one avoided error.",
+          "Name the theorem at each assembly step; unlabelled steps read as guesswork."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "**NEB-style (5m): Evaluate lim_{x→2} (x³ − 1)/(x² + 2), naming each law.** — **Numerator (power + difference laws):** 8 − 1 = **7**. **Denominator (sum of power and constant):** 4 + 2 = **6 ≠ 0** — quotient hypothesis ✓. **Quotient law: 7/6.** **Deep point:** the entire computation is three named laws; the check \"6 ≠ 0\" is the one that could have failed — at any root of x² + 2 (none real) the problem would have changed species, which is why the check is written even when it passes trivially.",
+          "**NEB-style (5m): Evaluate lim_{x→4} √x·(x² − 3), citing each licence.** — **First factor:** lim √x = **2** — root law with inner limit 4 ≥ 0 ✓ (continuity of √t at 4). **Second factor (power + difference):** 16 − 3 = **13**. **Product law:** 2 × 13 = **26**. **Deep point:** the root's licence (inner limit 4, inside the domain's interior) is the nontrivial hypothesis — at x → 0 the same product would need one-sided care because √x's domain edge truncates the two-sided theorem."
+        ]
+      }
+    ]
+  }
 }

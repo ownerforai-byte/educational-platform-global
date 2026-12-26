@@ -120,61 +120,60 @@
     "**6. [Idea: logarithmic differentiation for a variable exponent]** Differentiate $y = x^x$ and hence find the stationary point of $y=\\dfrac{x^x}{e^x}$ for $x>0$.\n\n**Solution:** Differentiate $y=x^x$ by taking logs:$^{\\bullet}$ $\\ln y = x\\ln x$, so $\\dfrac{1}{y}\\dfrac{dy}{dx} = \\ln x + 1$.$^{\\bullet}$ Hence $\\dfrac{dy}{dx} = x^x(\\ln x + 1)$.\n\n**Now** $g(x)=\\dfrac{x^x}{e^x} = x^x e^{-x}$, so $\\dfrac{d}{dx}\\ln g = (\\ln x + 1) - 1 = \\ln x$.\n\nSo $g'(x) = g(x)\\ln x$, which vanishes when $\\ln x = 0$, i.e. $x=1$.\n\n**Answer:** $\\frac{dy}{dx}=x^x(\\ln x+1)$; the stationary point of $g$ is $x=1$. **Verification:** $g(1)=1\\cdot e^{-1}=e^{-1}$, and $g' = g\\ln x$ changes from negative ($x<1$) to positive ($x>1$), confirming a minimum."
   ],
   "mindmap": {
-    "centralConcept": "Differentiating parametric and implicit functions",
+    "centralConcept": "Parametric and implicit derivatives",
+    "classification": "Syllabus topic",
     "branches": [
       {
-        "topic": "Level 1 — Foundation",
-        "subtopics": [
-          {
-            "name": "Parametric form",
-            "points": [
-              "x and y are both given in terms of a parameter t",
-              "dy/dx = (dy/dt) / (dx/dt)",
-              "Requires dx/dt to be non-zero"
-            ]
-          },
-          {
-            "name": "Implicit form",
-            "points": [
-              "The relation between x and y is not solved for y",
-              "Differentiate both sides with respect to x, treating y as a function of x",
-              "Collect dy/dx terms and solve"
-            ]
-          }
+        "topic": "Core definition",
+        "details": [
+          "Parametric differentiation divides the rates — dy/dx = (dy/dt)/(dx/dt) — and its second derivative is a two-step recipe: differentiate dy/dx in t, then divide by dx/dt, never a quotient of second derivatives. Implicit differentiation is the chain rule wearing y(x): differentiate every y-term with the inner derivative y′, then solve one linear equation, obtaining a slope field that serves every branch at once. The cycloid's cusp and the circle's radius-normal are the pattern's two permanent witnesses.",
+          "dy/dx is a function of t first; the second derivative needs its own chain-rule pass.",
+          "Parametric: dy/dx = (dy/dt)/(dx/dt), dx/dt != 0. Second derivative: d(dy/dx)/dt divided by dx/dt - NOT the quotient of second derivatives (the cycloid trap). Implicit: chain rule on every y-term (d/dx y^2 = 2y y'), then solve linearly for y'. The implicit answer is a slope field - a function of position (x, y)."
         ]
       },
       {
-        "topic": "Level 2 — Core",
-        "subtopics": [
-          {
-            "name": "Worked patterns",
-            "points": [
-              "x = a cos t, y = a sin t gives dy/dx = -cot t",
-              "x^2 + y^2 = a^2 gives dy/dx = -x/y",
-              "Always apply the chain rule to y terms when differentiating implicitly"
-            ]
-          },
-          {
-            "name": "Second derivatives",
-            "points": [
-              "For parametric, d2y/dx2 = (d/dt of dy/dx) / (dx/dt)",
-              "For implicit, differentiate dy/dx again and substitute",
-              "Second derivatives are where most marks are lost"
-            ]
-          }
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — The Companion Doorway to Parametric and Implicit Derivatives",
+          "2. Theorem Mirror",
+          "3. Deep Conceptual — The Parametric Trap",
+          "4. Deep Conceptual — Implicit Differentiation Is the Chain Rule Wearing y(x)",
+          "The parametric second derivative differentiates the first derivative, then divides by dx/dt - never the other fractions."
         ]
       },
       {
-        "topic": "Level 3 — Upgraded",
-        "subtopics": [
-          {
-            "name": "Choosing the method",
-            "points": [
-              "Parametric when both coordinates come from a parameter — circles, ellipses, cycloids",
-              "Implicit when solving for y is awkward or impossible",
-              "Logarithmic when the function is a variable power"
-            ]
-          }
+        "topic": "Formulas & rules",
+        "details": [
+          "dy/dx = (dy/dt)/(dx/dt); d²y/dx² = [d(dy/dx)/dt]/(dx/dt)",
+          "d/dx(yⁿ) = n·yⁿ⁻¹·y′"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***The cycloid cusp*** - d2y/dx2 = 1/(4a) at t = 2pi: concave up beside a vertical tangent - the naive quotient of second derivatives gives a different (wrong) story."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "Inverting the ratio in the parametric rule, giving $\\frac{dx}{dt}/\\frac{dy}{dt}$ instead.",
+          "Treating $y$ as a constant in implicit differentiation.",
+          "Forgetting the second division by $\\frac{dx}{dt}$ when computing a parametric second derivative."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Parametric second derivative: differentiate dy/dx in t, divide by dx/dt - write the two-step recipe before computing.",
+          "For implicit answers, leave y' in terms of x and y - that IS the slope field."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "**NEB-style (5m): For x = t², y = 2t, find dy/dx and describe the curve.** — **Rates:** dy/dt = 2; dx/dt = 2t ⟹ dy/dx = 2/(2t) = **1/t**. **Eliminate t:** t = y/2 ⟹ x = y²/4 ⟹ y² = 4x — a right-opening parabola. **Slope behaviour:** at t = 1 (point (1, 2)) the slope is 1; as t → 0⁺ the slope → ∞ (vertical tangent at the vertex). **Deep point:** the parametric form hides the curve's identity until elimination — but the slope formula works even where elimination is impossible, which is the method's real power.",
+          "**NEB-style (6m): For the cycloid x = a(t − sin t), y = a(1 − cos t), find d²y/dx² and evaluate it at t = 2π.** — **First derivative:** dy/dt = a sin t; dx/dt = a(1 − cos t) ⟹ dy/dx = sin t/(1 − cos t). **Simplify:** multiply by (1 + cos t)/(same): numerator sin t(1 + cos t) = sin t + sin t cos t; denominator 1 − cos²t = sin²t ⟹ dy/dx = (1 + cos t)/sin t = cot(t/2). **Second derivative:** d/dt[cot(t/2)] = −cosec²(t/2)·(1/2) ⟹ d²y/dx² = [−½cosec²(t/2)]/[a(1 − cos t)] = [−½cosec²(t/2)]/[2a sin²(t/2)] = **−1/(4a sin⁴(t/2))**. **Behaviour:** negative for all 0 < t < 2π ⟹ the arch is concave down throughout; as t → 2π, sin⁴(t/2) → 0⁺ ⟹ d²y/dx² → **−∞** — the curvature's magnitude blows up at the cusp, where the tangent turns vertical. **Trap exhibited:** the naive quotient (d²y/dt²)/(d²x/dt²) = (−a cos t)/(a sin t) = −cot t gives a completely different (and wrong) curve — the two-step recipe is not optional. **Deep point:** the second derivative is a rate of change of a rate, so it needs its own chain-rule pass — differentiate dy/dx in t, then divide by dx/dt; the cycloid's concave-down arch (the brachistochrone's descent always flattening) is the standard witness."
         ]
       }
     ]
@@ -346,6 +345,329 @@
     {
       "caption": "Fundamental theorem of calculus area",
       "searchQuery": "fundamental theorem calculus area under curve integral"
+    },
+    {
+      "title": "Parametric and implicit derivatives — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Parametric and implicit derivatives  diagram",
+      "schematic": true,
+      "nodes": [
+        "Parametric and implicit derivatives",
+        "1. Topic Introduction — The Companion Doorway to Parametric and Implicit Derivatives",
+        "2. Theorem Mirror",
+        "3. Deep Conceptual — The Parametric Trap",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Parametric and implicit derivatives — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Parametric and implicit derivatives labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Parametric: dy/dx = (dy/dt)/(dx/dt), dx/dt != 0. Second derivative: d(dy/dx)/dt divided by dx/dt - NOT the quotient of second derivatives (the cycloid trap). Implicit: chain rule on every y-term (d/dx y^2 = 2y y'), then solve linearly for y'. The implicit answer is a slope field - a function of position (x, y).",
+        "dy/dx = (dy/dt)/(dx/dt); d²y/dx² = [d(dy/dx)/dt]/(dx/dt)",
+        "d/dx(yⁿ) = n·yⁿ⁻¹·y′"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "mathematics",
+    "unitId": "calculus",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "mathematics",
+    "category": "Derivation & proof",
+    "bloomLevel": "Apply",
+    "difficulty": "Advanced",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Mathematics (), \"Parametric and implicit derivatives\" is a derivation & proof topic. It is an entry concept of this unit. It completes the unit's conceptual chain.",
+    "coreConcept": "dy/dx is a function of t first; the second derivative needs its own chain-rule pass.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: ."
+      },
+      {
+        "stage": "Core concept",
+        "content": "dy/dx is a function of t first; the second derivative needs its own chain-rule pass."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Parametric: dy/dx = (dy/dt)/(dx/dt), dx/dt != 0. Second derivative: d(dy/dx)/dt divided by dx/dt - NOT the quotient of second derivatives (the cycloid trap). Implicit: chain rule on every y-term (d/dx y^2 = 2y y'), then solve linearly for y'. The implicit answer is a slope field - a function of position (x, y). · dy/dx is a function of t first; the second derivative needs its own chain-rule pass."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "dy/dx = (dy/dt)/(dx/dt); d²y/dx² = [d(dy/dx)/dt]/(dx/dt) · d/dx(yⁿ) = n·yⁿ⁻¹·y′"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — The Companion Doorway to Parametric and Implicit Derivatives → 2. Theorem Mirror → 3. Deep Conceptual — The Parametric Trap → 4. Deep Conceptual — Implicit Differentiation Is the Chain Rule Wearing y(x)"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "The cycloid cusp - d2y/dx2 = 1/(4a) at t = 2pi: concave up beside a vertical tangent - the naive quotient of second derivatives gives a different (wrong) story. · For x = t², y = 2t, find dy/dx. · For x = a(t − sin t), y = a(1 − cos t), find d²y/dx²."
+      },
+      {
+        "stage": "Exam link",
+        "content": "For implicit answers, leave y' in terms of x and y - that IS the slope field. · Parametric second derivative: differentiate dy/dx in t, divide by dx/dt - write the two-step recipe before computing."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite:",
+      "Read the core definition: dy/dx is a function of t first; the second derivative needs its own chain-rule pass.",
+      "Study 1. Topic Introduction — The Companion Doorway to Parametric and Implicit Derivatives",
+      "Study 2. Theorem Mirror",
+      "Study 3. Deep Conceptual — The Parametric Trap",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "d…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — The Companion Doorway to Parametric and Implicit Derivatives",
+        "2. Theorem Mirror",
+        "3. Deep Conceptual — The Parametric Trap",
+        "4. Deep Conceptual — Implicit Differentiation Is the Chain Rule Wearing y(x)"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "d…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "F…",
+        "Fo…",
+        "Fin…"
+      ],
+      "commonErrors": [
+        "…",
+        "T…",
+        "Fo…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "**N…"
+      ],
+      "examFocus": [
+        "…",
+        "P…"
+      ]
+    },
+    "summary": "Parametric differentiation divides the rates — dy/dx = (dy/dt)/(dx/dt) — and its second derivative is a two-step recipe: differentiate dy/dx in t, then divide by dx/dt, never a quotient of second derivatives. Implicit differentiation is the chain rule wearing y(x): differentiate every y-term with the inner derivative y′, then solve one linear equation, obtaining a slope field that serves every branch at once. The cycloid's cusp and the circle's radius-normal are the pattern's two permanent witnesses."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB-style (5m): For x = t², y = 2t, find dy/dx and describe the curve.** — **Rates:** dy/dt = 2; dx/dt = 2t ⟹ dy/dx = 2/(2t) = **1/t**. **Eliminate t:** t = y/2 ⟹ x = y²/4 ⟹ y² = 4x — a right-opening parabola. **Slope behaviour:** at t = 1 (point (1, 2)) the slope is 1; as t → 0⁺ the slope → ∞ (vertical tangent at the vertex). **Deep point:** the parametric form hides the curve's identity until elimination — but the slope formula works even where elimination is impossible, which is the method's real power.",
+      "**NEB-style (6m): For the cycloid x = a(t − sin t), y = a(1 − cos t), find d²y/dx² and evaluate it at t = 2π.** — **First derivative:** dy/dt = a sin t; dx/dt = a(1 − cos t) ⟹ dy/dx = sin t/(1 − cos t). **Simplify:** multiply by (1 + cos t)/(same): numerator sin t(1 + cos t) = sin t + sin t cos t; denominator 1 − cos²t = sin²t ⟹ dy/dx = (1 + cos t)/sin t = cot(t/2). **Second derivative:** d/dt[cot(t/2)] = −cosec²(t/2)·(1/2) ⟹ d²y/dx² = [−½cosec²(t/2)]/[a(1 − cos t)] = [−½cosec²(t/2)]/[2a sin²(t/2)] = **−1/(4a sin⁴(t/2))**. **Behaviour:** negative for all 0 < t < 2π ⟹ the arch is concave down throughout; as t → 2π, sin⁴(t/2) → 0⁺ ⟹ d²y/dx² → **−∞** — the curvature's magnitude blows up at the cusp, where the tangent turns vertical. **Trap exhibited:** the naive quotient (d²y/dt²)/(d²x/dt²) = (−a cos t)/(a sin t) = −cot t gives a completely different (and wrong) curve — the two-step recipe is not optional. **Deep point:** the second derivative is a rate of change of a rate, so it needs its own chain-rule pass — differentiate dy/dx in t, then divide by dx/dt; the cycloid's concave-down arch (the brachistochrone's descent always flattening) is the standard witness.",
+      "**NEB-style (6m): Find dy/dx for x² + y² = 25 at (3, 4) and write the tangent and normal lines.** — **Implicit differentiation:** 2x + 2y·y′ = 0 ⟹ y′ = **−x/y** — the slope field of every circle centred at the origin. **At (3, 4):** y′ = −3/4. **Tangent:** y − 4 = (−3/4)(x − 3) ⟹ 3x + 4y = 25. **Normal (slope = −1/m = 4/3):** y − 4 = (4/3)(x − 3) ⟹ 4x − 3y = 0 — the normal passes through the origin, as it must for a circle (the radius is the normal). **Deep point:** the slope field −x/y encodes the whole circle's geometry: radius direction (x, y) and tangent slope (−y, x) are perpendicular dot products — implicit differentiation rediscovered the circle's classical tangent theorem.",
+      "**NEB-style (6m): Find dy/dx for the curve x³ + y³ = 3xy (the folium) at the point where x = y (first quadrant).** — **Find the point:** x = y ⟹ 2x³ = 3x² ⟹ x = 3/2 ⟹ point (3/2, 3/2). **Implicit differentiation:** 3x² + 3y²·y′ = 3y + 3x·y′ ⟹ divide 3: x² + y²y′ = y + xy′ ⟹ y′(y² − x) = y − x² ⟹ y′ = (y − x²)/(y² − x). **At (3/2, 3/2):** numerator = 3/2 − 9/4 = −3/4; denominator = 9/4 − 3/2 = 3/4 ⟹ y′ = **−1**. **Geometry check:** by symmetry about y = x, the curve crosses its symmetry line perpendicularly ⟹ slope −1 ✓. **Deep point:** the implicit answer (y − x²)/(y² − x) is a slope field — it works at every non-singular point of the folium, including the loop's far side where y is a *different* function of x; that multi-valued power is exactly what solving for y first could never deliver.",
+      "***The cycloid cusp*** - d2y/dx2 = 1/(4a) at t = 2pi: concave up beside a vertical tangent - the naive quotient of second derivatives gives a different (wrong) story."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Parametric and implicit derivatives\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Parametric and implicit derivatives — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Parametric: dy/dx = (dy/dt)/(dx/dt), dx/dt != 0. Second derivative: d(dy/dx)/dt divided by dx/dt - NOT the quotient of second derivatives (the cycloid trap). Implicit: chain rule on every y-term (d/dx y^2 = 2y y'), then…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "dy/dx = (dy/dt)/(dx/dt); d²y/dx² = [d(dy/dx)/dt]/(dx/dt)",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "d/dx(yⁿ) = n·yⁿ⁻¹·y′",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "dy/dx is a function of t first; the second derivative needs its own chain-rule pass.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "Inverting the ratio in the parametric rule, giving $\\frac{dx}{dt}/\\frac{dy}{dt}$ instead."
+        ],
+        [
+          "Common error",
+          "Treating $y$ as a constant in implicit differentiation."
+        ],
+        [
+          "Common error",
+          "Forgetting the second division by $\\frac{dx}{dt}$ when computing a parametric second derivative."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "dy/dx = (dy/dt)/(dx/dt); d²y/dx² = [d(dy/dx)/dt]/(dx/dt)",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "d/dx(yⁿ) = n·yⁿ⁻¹·y′",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Parametric second derivative: differentiate dy/dx in t, divide by dx/dt - write the two-step recipe before computing.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "For $x=t^2$, $y=2t$, $\\frac{dy}{dx}$ is:",
+          "A",
+          "$\\frac{dy}{dt}=2$ and $\\frac{dx}{dt}=2t$, so the ratio is $\\frac1t$."
+        ],
+        [
+          "Q2",
+          "For $x^2+y^2=25$, $\\frac{dy}{dx}$ is:",
+          "B",
+          "$2x+2y\\frac{dy}{dx}=0$ gives $\\frac{dy}{dx}=-\\frac{x}{y}$, zero at the top of the circle and vertical at the sides."
+        ],
+        [
+          "Q3",
+          "$\\frac{dx}{dt}=0$ at some $t$ means:",
+          "B",
+          "$\\frac{dy}{dx}$ becomes infinite, which is the signature of a vertical tangent."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Function and tangent slope",
+      "type": "line-graph",
+      "xAxis": "x",
+      "yAxis": "f(x) and f'(x)",
+      "relation": "Derivative at a point equals slope of tangent to f(x)",
+      "shapeDescription": "Tangent line touches curve at one point; slope changes with x",
+      "examUse": "Interpret max/min and monotonicity in 8-mark LAQ",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Parametric and implicit derivatives — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Parametric and implicit derivatives  diagram",
+      "schematic": true,
+      "nodes": [
+        "Parametric and implicit derivatives",
+        "1. Topic Introduction — The Companion Doorway to Parametric and Implicit Derivatives",
+        "2. Theorem Mirror",
+        "3. Deep Conceptual — The Parametric Trap",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Parametric and implicit derivatives — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Parametric and implicit derivatives labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Parametric: dy/dx = (dy/dt)/(dx/dt), dx/dt != 0. Second derivative: d(dy/dx)/dt divided by dx/dt - NOT the quotient of second derivatives (the cycloid trap). Implicit: chain rule on every y-term (d/dx y^2 = 2y y'), then solve linearly for y'. The implicit answer is a slope field - a function of position (x, y).",
+        "dy/dx = (dy/dt)/(dx/dt); d²y/dx² = [d(dy/dx)/dt]/(dx/dt)",
+        "d/dx(yⁿ) = n·yⁿ⁻¹·y′"
+      ],
+      "source": "hd-enrichment"
     }
   ]
 }

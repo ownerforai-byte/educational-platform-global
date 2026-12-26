@@ -208,6 +208,406 @@
       "caption": "Ionic crystal lattice structure (NaCl)",
       "imageUrl": null,
       "searchQuery": "sodium chloride ionic crystal lattice structure diagram"
+    },
+    {
+      "title": "Solid state: types of solids, amorphous and crystalline solids — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Solid state: types of solids, amorphous and crystalline solids States of Matter diagram",
+      "schematic": true,
+      "nodes": [
+        "Liquid crystals and their applications",
+        "Solid state: types of solids, amorphous and crystalline solids",
+        "Solid state: types of solids, amorphous and crystalline solids",
+        "3. Reaction and equation block",
+        "4. Mechanism, IUPAC and structures",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Solid state: types of solids, amorphous and crystalline solids — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Solid state: types of solids, amorphous and crystalline solids labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Crystalline solids have a regular long-range arrangement and sharp melting points.",
+        "Amorphous solids (glass) lack long-range order and melt over a range.",
+        "Crystals are anisotropic; amorphous solids are isotropic.",
+        "Unit-cell geometry: simple cubic has 1 atom/cell (8 × ⅛), bcc 2 (8 × ⅛ + 1), fcc 4 (8 × ⅛ + 6 × ½ + 1) — count shares, not appearances."
+      ],
+      "source": "hd-enrichment"
     }
-  ]
+  ],
+  "summary": "Solid state: types of solids, amorphous and crystalline solids\n\n## 1. Introduction\nChemical picture of Solid state — what the substance or principle is, an everyday or Nepal hook (cement, urea, fermentation where fitting), the map of what follows, and the learning outcomes (chemistry-plan.md §3, block I). Prose depth i…",
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "states-of-matter",
+    "syllabusIndex": 140,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Deviation of real gas from ideality (solving related numerical problems based on gas laws)",
+      "Liquid state: physical properties of liquids — evaporation and condensation, vapour pressure and boiling point, surface tension and viscosity (qualitative idea only)",
+      "Liquid crystals and their applications"
+    ],
+    "leadsTo": [
+      "Efflorescent, deliquescent and hygroscopic solids; crystallization and crystal growth; water of crystallization",
+      "Introduction to unit crystal lattice and unit cell"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Classification & comparison",
+    "bloomLevel": "Analyze",
+    "difficulty": "Foundation",
+    "nebContentArea": "States of Matter",
+    "nebPriorityScore": 35,
+    "nebPriorityTier": "low",
+    "nebPriorityRank": 140,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (States of Matter), \"Solid state: types of solids, amorphous and crystalline solids\" is a classification & comparison topic. It builds on: Liquid state: physical properties of liquids — evaporation and condensation, vapour pressure and boiling point, surface tension and viscosity (qualitative idea only); Liquid crystals and their applications. It prepares the learner for: Efflorescent, deliquescent and hygroscopic solids; crystallization and crystal growth; water of crystallization; Introduction to unit crystal lattice and unit cell. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Crystalline vs amorphous: order long-range (sharp melting point, anisotropy) versus order short-range only (softening over a range, isotropy) — glass vs quartz, same composition, different order. Example: glass breaks into curved shards (no cleavage planes); NaCl cleaves along flat cubes.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Liquid state: physical properties of liquids — evaporation and condensation, vapour pressure and boiling point, surface tension and viscosity (qualitative idea only) and Liquid crystals and their applications before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Crystalline vs amorphous: order long-range (sharp melting point, anisotropy) versus order short-range only (softening over a range, isotropy) — glass vs quartz, same composition, different order. Example: glass breaks into curved shards (no cleavage planes); NaCl cleaves along flat cubes."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Crystalline solids have a regular long-range arrangement and sharp melting points. · Amorphous solids (glass) lack long-range order and melt over a range. · Crystals are anisotropic; amorphous solids are isotropic. · Four types by bonding force: ionic, molecular, covalent-network, metallic."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Unit-cell geometry: simple cubic has 1 atom/cell (8 × ⅛), bcc 2 (8 × ⅛ + 1), fcc 4 (8 × ⅛ + 6 × ½ + 1) — count shares, not appearances."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Solid state: types of solids, amorphous and crystalline solids → 3. Reaction and equation block → 4. Mechanism, IUPAC and structures → 5. Diagrams and figures"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Example: NaCl's fcc lattice of ions with coordination number 6 — each Na⁺ touches six Cl⁻; the rock-salt structure's geometry. · Example: amorphous silicon in solar panels — disorder tuned for photovoltaics, an industrial use of non-crystallinity. · Distinguish between crystalline and amorphous solids on any six points."
+      },
+      {
+        "stage": "Exam link",
+        "content": "The three moisture terms are a classic table question — define + example each. · Trick 1: Distinguish in one table line — crystalline: sharp m.p., anisotropic, long-range order; amorphous: range of m.p., isotropic, short-range only (glass, plastic). · Trick 2: Anisotropy is the property-based test: rotate a crystal and properties change; rotate glass and they do not."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Liquid crystals and their applications",
+      "Read the core definition: Crystalline vs amorphous: order long-range (sharp melting point, anisotropy) versus order short-range only (softening over a range, isotropy…",
+      "Study Solid state: types of solids, amorphous and crystalline solids",
+      "Study 3. Reaction and equation block",
+      "Study 4. Mechanism, IUPAC and structures",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "C…",
+        "Fo…"
+      ],
+      "mechanism": [
+        "Solid state: types of solids, amorphous and crystalline solids",
+        "3. Reaction and equation block",
+        "4. Mechanism, IUPAC and structures",
+        "5. Diagrams and figures"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "E…",
+        "Di…",
+        "Cla…"
+      ],
+      "commonErrors": [
+        "…"
+      ],
+      "workedPractice": [
+        "…",
+        "Q…",
+        "Cl…",
+        "Exp…"
+      ],
+      "examFocus": [
+        "…",
+        "T…",
+        "Tr…",
+        "Tri…"
+      ]
+    },
+    "summary": "Solid state: types of solids, amorphous and crystalline solids\n\n## 1. Introduction\nChemical picture of Solid state — what the substance or principle is, an everyday or Nepal hook (cement, urea, fermentation where fitting), the map of what follows, and the learning outcomes (chemistry-plan.md §3, block I). Prose depth i…"
+  },
+  "comprehension": {
+    "bloomLevel": "Analyze",
+    "conceptualQuestions": [
+      "Q. Differentiate crystalline and amorphous solids (two points). (2 marks) — order/sharp m.p. vs disorder/melting range.",
+      "Q. Why is diamond extremely hard? (1 mark) — 3-D covalent network of sp3 carbon; every atom is bonded to four others.",
+      "Example: NaCl's fcc lattice of ions with coordination number 6 — each Na⁺ touches six Cl⁻; the rock-salt structure's geometry.",
+      "Example: amorphous silicon in solar panels — disorder tuned for photovoltaics, an industrial use of non-crystallinity.",
+      "Explain: Crystalline solids have a regular long-range arrangement and sharp melting points."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Solid state: types of solids, amorphous and crystalline solids\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Solid state: types of solids, amorphous and crystalline solids — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Crystalline solids have a regular long-range arrangement and sharp melting points.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Amorphous solids (glass) lack long-range order and melt over a range.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "Crystals are anisotropic; amorphous solids are isotropic.",
+          "concept"
+        ],
+        [
+          "Key point 4",
+          "Four types by bonding force: ionic, molecular, covalent-network, metallic.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Unit-cell geometry: simple cubic has 1 atom/cell (8 × ⅛), bcc 2 (8 × ⅛ + 1), fcc 4 (8 × ⅛ + 6 × ½ + 1) — count shares, not appearances.",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Crystalline vs amorphous: order long-range (sharp melting point, anisotropy) versus order short-range only (softening over a range, isotropy) — glass vs quartz, same composition, different order. Example: glass breaks in…",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "❌ All solids are crystalline. ✅ Glass, rubber and plastics are amorphous",
+          "no repeating lattice."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Unit-cell geometry: simple cubic has 1 atom/cell (8 × ⅛), bcc 2 (8 × ⅛ + 1), fcc 4 (8 × ⅛ + 6 × ½ + 1) — count shares, not appearances.",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Trick 1: Distinguish in one table line — crystalline: sharp m.p., anisotropic, long-range order; amorphous: range of m.p., isotropic, short-range only (glass, plastic).",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Trick 2: Anisotropy is the property-based test: rotate a crystal and properties change; rotate glass and they do not.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Trick 3: Classify solids by bonding: ionic (NaCl, hard, high m.p.), molecular (ice, soft, low m.p.), covalent (diamond, hardest), metallic (Cu, conductive).",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Glass is:",
+          "B",
+          "No long-range order."
+        ],
+        [
+          "Q2",
+          "Deliquescent substances:",
+          "B",
+          "Full dissolution."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Solid state: types of solids, amorphous and crystalline solids — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Solid state: types of solids, amorphous and crystalline solids States of Matter diagram",
+      "schematic": true,
+      "nodes": [
+        "Liquid crystals and their applications",
+        "Solid state: types of solids, amorphous and crystalline solids",
+        "Solid state: types of solids, amorphous and crystalline solids",
+        "3. Reaction and equation block",
+        "4. Mechanism, IUPAC and structures",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Solid state: types of solids, amorphous and crystalline solids — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Solid state: types of solids, amorphous and crystalline solids labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Crystalline solids have a regular long-range arrangement and sharp melting points.",
+        "Amorphous solids (glass) lack long-range order and melt over a range.",
+        "Crystals are anisotropic; amorphous solids are isotropic.",
+        "Unit-cell geometry: simple cubic has 1 atom/cell (8 × ⅛), bcc 2 (8 × ⅛ + 1), fcc 4 (8 × ⅛ + 6 × ½ + 1) — count shares, not appearances."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Solid state: types of solids, amorphous and crystalline solids",
+    "classification": "NEB low priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Solid state: types of solids, amorphous and crystalline solids\n\n## 1. Introduction\nChemical picture of Solid state — what the substance or principle is, an everyday or Nepal hook (cement, urea, fermentation where fitting), the map of what follows, and the learning outcomes (chemistry-plan.md §3, block I). Prose depth i…",
+          "Crystalline vs amorphous: order long-range (sharp melting point, anisotropy) versus order short-range only (softening over a range, isotropy) — glass vs quartz, same composition, different order. Example: glass breaks into curved shards (no cleavage planes); NaCl cleaves along flat cubes.",
+          "Four bonding families of crystals: ionic (NaCl — high m.p., brittle), covalent network (diamond, SiO₂ — hardest, nonconducting), molecular (ice, I₂ — soft, low m.p.), metallic (Cu — conducting, malleable). Example: diamond and graphite, both pure carbon, differ in bonding geometry — 3D network vs 2D layers.",
+          "Isotropy test: amorphous solids give identical properties in all directions; crystals differ along different axes — the X-ray or optical test for order.",
+          "Crystalline solids have a regular long-range arrangement and sharp melting points.",
+          "Amorphous solids (glass) lack long-range order and melt over a range."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Solid state: types of solids, amorphous and crystalline solids",
+          "3. Reaction and equation block",
+          "4. Mechanism, IUPAC and structures",
+          "5. Diagrams and figures",
+          "Crystalline solids possess long-range periodic order and sharp melting points; amorphous solids lack long-range order and soften over a temperature range.",
+          "Solids are classified by bonding type — ionic, covalent, molecular and metallic — each with characteristic properties."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Unit-cell geometry: simple cubic has 1 atom/cell (8 × ⅛), bcc 2 (8 × ⅛ + 1), fcc 4 (8 × ⅛ + 6 × ½ + 1) — count shares, not appearances."
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Example: NaCl's fcc lattice of ions with coordination number 6 — each Na⁺ touches six Cl⁻; the rock-salt structure's geometry.",
+          "Example: amorphous silicon in solar panels — disorder tuned for photovoltaics, an industrial use of non-crystallinity."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ All solids are crystalline. ✅ Glass, rubber and plastics are amorphous — no repeating lattice."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Trick 1: Distinguish in one table line — crystalline: sharp m.p., anisotropic, long-range order; amorphous: range of m.p., isotropic, short-range only (glass, plastic).",
+          "Trick 2: Anisotropy is the property-based test: rotate a crystal and properties change; rotate glass and they do not.",
+          "Trick 3: Classify solids by bonding: ionic (NaCl, hard, high m.p.), molecular (ice, soft, low m.p.), covalent (diamond, hardest), metallic (Cu, conductive).",
+          "The three moisture terms are a classic table question — define + example each."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "Q. Differentiate crystalline and amorphous solids (two points). (2 marks) — order/sharp m.p. vs disorder/melting range.",
+          "Q. Why is diamond extremely hard? (1 mark) — 3-D covalent network of sp3 carbon; every atom is bonded to four others."
+        ]
+      }
+    ]
+  }
 }

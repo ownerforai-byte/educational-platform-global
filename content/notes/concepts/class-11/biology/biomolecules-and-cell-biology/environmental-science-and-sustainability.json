@@ -5,13 +5,14 @@
   "topicTitle": "Environmental Science and Sustainability",
   "relevance": 87,
   "notes": [
-    "A sustainable use takes no more of a resource, and dumps no more waste, than the system can replace or absorb.",
-    "Climate pressure, polluted air and water, loss of habitat and the using-up of freshwater and fertile soil are the four pressures named in this note.",
-    "Renewable resources renew if the harvest stays below the renewal. A forest cut faster than it grows is being used as if it were a mine.",
-    "Non-renewable resources, such as coal and oil, are not replaced on a human timescale. Sustainability then means using less and wasting less.",
-    "Reduce, reuse and recycle cut the demand and the rubbish. Community forestry in Nepal is a worked case of a renewable resource brought back under local rules.",
-    "A practice fails the test if it solves today's need by destroying the stock the next harvest depends on. That is the whole standard.",
-    "**Sustainability tools — classified**\n\n| Tool | Aim | Example |\n|---|---|---|\n| Conservation | Save resources | Protected areas |\n| Substitution | Replace depleting inputs | Solar for fossil fuel |\n| Efficiency | More output per input | Drip irrigation |"
+    "Sustainable use of a resource means exploiting it at a rate that does not exceed the system’s capacity to regenerate or assimilate the resource, ensuring that future generations can meet their needs.",
+    "The primary anthropogenic pressures identified in the Nepal CDC curriculum are (i) climate change driven by greenhouse gas emissions, (ii) air and water pollution from industrial and domestic waste, (iii) loss of natural habitats due to land‑use change and deforestation, and (iv) over‑exploitation of freshwater and fertile soils.",
+    "Renewable resources such as forests, fish stocks, and solar energy can be sustained if the annual harvest or utilization remains below the intrinsic renewal rate; exceeding this rate leads to depletion akin to mining a non‑renewable stock.",
+    "Non‑renewable resources like coal, oil, and minerals are formed over geological timescales and cannot be replenished on a human timescale; their continued extraction compromises long‑term energy security and ecosystem stability.",
+    "The ecological footprint quantifies the biologically productive area required to supply the resources a population consumes and to assimilate its wastes; when the footprint exceeds the Earth’s biocapacity (the total area of productive land and water), the system is overshooting its carrying capacity (K).",
+    "Key sustainability indicators include the carbon footprint, water footprint, waste generation per capita, and the ratio of renewable to non‑renewable energy consumption, which together assess progress toward the United Nations Sustainable Development Goals (SDGs).",
+    "The preferred waste management sequence—reduce, reuse, recycle, recover, and dispose—helps minimize environmental impact by extending material life cycles and reducing the volume of waste that enters landfills or incinerators.",
+    "Effective environmental sustainability relies on integrated policies (e.g., pollution control, protected area designation, renewable energy incentives) and public education that fosters responsible consumption and stewardship of natural resources."
   ],
   "importantConcepts": [
     "Carbon cycle: exchange of carbon between atmosphere, oceans, and living organisms",
@@ -25,10 +26,12 @@
     "Renewable energy sources (solar, wind, hydro) reduce reliance on fossil fuels."
   ],
   "keyPoints": [
-    "Sustainability means using resources no faster than they renew — groundwater pumped faster than recharge is mining, not use.",
-    "Forests, water, soil and fuel are the four resources every community depends on; each degrades on a different timescale and needs a different check.",
-    "Reduce, reuse, recycle: the hierarchy ranks avoiding waste above reprocessing it, because reduction costs no energy at all.",
-    "Community forestry in Nepal is the working case: user-group ownership over 2.3 million hectares reversed national deforestation."
+    "Sustainable use balances resource exploitation with ecological regeneration.",
+    "Four major environmental pressures: climate change, pollution, habitat loss, resource depletion.",
+    "Renewable resources are sustainable when harvest ≤ renewal rate; non‑renewable resources are finite.",
+    "Ecological footprint must stay within biocapacity to avoid overshooting carrying capacity.",
+    "Waste hierarchy (reduce‑reuse‑recycle) reduces environmental impact.",
+    "Policy, education, and technology are essential for achieving sustainability."
   ],
   "specialNotes": [
     "The Paris Agreement (2015) sets targets to limit global warming to well below 2°C.",
@@ -41,9 +44,11 @@
     "Ecosystem services = benefits humans derive from nature."
   ],
   "examNotes": [
-    "Connect environmental science with policy (e.g., carbon taxes, renewable energy mandates).",
-    "Understand the difference between renewable and non-renewable resources.",
-    "Consider the socio-economic dimensions of sustainability (equity, justice)."
+    "Emphasize the definition of sustainable use and differentiate renewable from non‑renewable resources when answering.",
+    "Show the correct formula and units for ecological or carbon footprint calculations; loss of units results in mark deductions.",
+    "Use the logistic growth equation to discuss carrying capacity and note that maximum sustainable yield occurs at \\(N = K/2\\).",
+    "Relate the four pressures to real‑world Nepalese examples such as monsoon variability, air pollution in Kathmandu, and deforestation in the Terai.",
+    "Mention the waste hierarchy steps and give at least one concrete example of applying ‘reduce’ in daily life."
   ],
   "practiceQuestions": [
     "What is the primary driver of climate change?",
@@ -94,23 +99,27 @@
     }
   ],
   "confusion": [
-    "Renewable does not mean infinite. A forest can be overcut.",
-    "Recycling is not a licence to waste more.",
-    "Community forestry is management, not a new species.",
-    "Pollution is a waste problem, not a separate planet from resource use."
+    "Treating renewable resources as infinite; remember they are sustainable only if harvest ≤ renewal rate.",
+    "Confusing carrying capacity (K) with current population size (N); K is the maximum sustainable population, not the present size.",
+    "Mixing incompatible units in footprint calculations (e.g., hectares with kilograms); keep units consistent and convert when needed.",
+    "Assuming any waste reduction automatically improves sustainability; apply the full waste hierarchy (reduce, reuse, recycle) for true impact."
   ],
   "examples": [
-    "A sustainable use takes no more of a resource, and dumps no more waste, than the system can replace or absorb.",
-    "Climate pressure, polluted air and water, loss of habitat and the using-up of freshwater and fertile soil are the four pressures named in this note.",
-    "Renewable resources renew if the harvest stays below the renewal. A forest cut faster than it grows is being used as if it were a mine."
+    "If a forest has an annual growth rate of 2% (r=0.02) and a carrying capacity of 10,000 trees, the population that maximizes sustainable yield is at half the carrying capacity, i.e., 5,000 trees, yielding a sustainable harvest of \\(SY = rK/4 = 0.02 \\times 10,000 /4 = 50\\) trees per year.",
+    "A household uses 600 kWh of electricity per year, with an emission factor of 0.45 kg CO₂/kWh. The carbon footprint is \\(CF = 600 \\times 0.45 = 270\\) kg CO₂ per year.",
+    "The ecological footprint of a city of 1 million people is calculated as 1.2 global ha per person, giving a total footprint of \\(1.2 \\times 1,000,000 = 1,200,000\\) global ha, which exceeds the city’s biocapacity of 0.9 global ha per person, indicating overshoot.",
+    "If a river can naturally dilute 5 tonnes of organic waste per day, and the town discharges 7 tonnes daily, the system will accumulate waste, leading to eutrophication; reducing discharge to 4 tonnes brings the waste within the dilution capacity."
   ],
   "universalFacts": [
     "A sustainable use takes no more of a resource, and dumps no more waste, than the system can replace or absorb.",
     "Climate pressure, polluted air and water, loss of habitat and the using-up of freshwater and fertile soil are the four pressures named in this note."
   ],
   "formulas": [
-    "A sustainable use takes no more of a resource, and dumps no more waste, than the system can replace or absorb.",
-    "Climate pressure, polluted air and water, loss of habitat and the using-up of freshwater and fertile soil are the four pressures named in this note."
+    "Logistic growth model: \\(\\displaystyle \\frac{dN}{dt}=rN\\left(1-\\frac{N}{K}\\right)\\) where \\(N\\) is population size, \\(r\\) is intrinsic growth rate, and \\(K\\) is carrying capacity.",
+    "Ecological footprint per capita: \\(EF = \\frac{\\sum (resource\\ use_i \\times impact\\ factor_i)}{population}\\).",
+    "Carbon footprint: \\(CF = \\sum (energy\\ use_i \\times emission\\ factor_i)\\).",
+    "Sustainable yield (maximum) for logistic growth: \\(SY = \\frac{rK}{4}\\) occurring at \\(N = K/2\\).",
+    "Waste generation rate: \\(W = \\frac{Total\\ waste\\ mass}{population\\ per\\ year}\\)."
   ],
   "practice": [
     "Give the character and one example.",

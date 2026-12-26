@@ -237,6 +237,425 @@
       "caption": "Vector polygon law",
       "imageUrl": null,
       "searchQuery": "polygon law vector addition closed figure diagram"
+    },
+    {
+      "title": "Linear Combination of Vectors — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Linear Combination of Vectors Vectors diagram",
+      "schematic": true,
+      "nodes": [
+        "Collinear and non-collinear vectors, coplanar and non-coplanar vectors",
+        "Linear Combination of Vectors",
+        "Vectors in mathematics",
+        "Diagram: Linear combination vectors - figure 1",
+        "Diagram: Linear combination vectors - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Linear Combination of Vectors — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Linear Combination of Vectors labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Linear combination",
+        "Span",
+        "Linear independence",
+        "r = x₁v₁ + x₂v₂ + … + xₙvₙ",
+        "span{v₁, …, vₙ} = { Σ xᵢvᵢ : xᵢ ∈ ℝ }"
+      ],
+      "source": "hd-enrichment"
     }
-  ]
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "mathematics",
+    "unitId": "vectors",
+    "syllabusIndex": 28,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Collinear and non-collinear vectors, coplanar and non-coplanar vectors"
+    ],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "mathematics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Vectors",
+    "nebPriorityScore": 35,
+    "nebPriorityTier": "low",
+    "nebPriorityRank": 28,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Mathematics (Vectors), \"Linear Combination of Vectors\" is a quantitative concept topic. It builds on: Collinear and non-collinear vectors, coplanar and non-coplanar vectors. It completes the unit's conceptual chain. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Linear combination",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Collinear and non-collinear vectors, coplanar and non-coplanar vectors before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Linear combination"
+      },
+      {
+        "stage": "Key principles",
+        "content": "Linear combination · Span · Linear independence · Basis"
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "r = x₁v₁ + x₂v₂ + … + xₙvₙ · span{v₁, …, vₙ} = { Σ xᵢvᵢ : xᵢ ∈ ℝ } · independence ⇔ Σ xᵢvᵢ = 0 ⇒ xᵢ = 0 for all i · det[v₁ v₂ v₃] ≠ 0 ⇔ {v₁, v₂, v₃} is a basis of ℝ³"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Vectors in mathematics → Diagram: Linear combination vectors - figure 1 → Diagram: Linear combination vectors - figure 2 → Diagram: Linear combination vectors - figure 3"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Express (4, 5, 6) as a combination of i, j, k: (4, 5, 6) = 4i + 5j + 6k, with coefficients unique because the standard basis is independent. · Check whether (1, 0, 0), (0, 1, 0) and (1, 1, 0) are independent. The determinant of [[1,0,0],[0,1,0],[1,1,0]] is 0, so they are coplanar and dependent: the third equals the sum of the first two. · Solve three coefficient systems by row reduction and check each answer by re-substitution."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Write the coefficient equations explicitly before solving; method marks attach to that step. · State whether the representation is unique, and justify it with independence. · Put the vectors as COLUMNS of a matrix and row-reduce the augmented system [v₁ … vₙ | r]."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Collinear and non-collinear vectors, coplanar and non-coplanar vectors",
+      "Read the core definition: Linear combination",
+      "Study Vectors in mathematics",
+      "Study Diagram: Linear combination vectors - figure 1",
+      "Study Diagram: Linear combination vectors - figure 2",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "L…",
+        "Sp…"
+      ],
+      "mechanism": [
+        "Vectors in mathematics",
+        "Diagram: Linear combination vectors - figure 1",
+        "Diagram: Linear combination vectors - figure 2",
+        "Diagram: Linear combination vectors - figure 3"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "s…",
+        "in…",
+        "det…",
+        "p =…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "C…",
+        "So…",
+        "Fin…"
+      ],
+      "commonErrors": [
+        "…",
+        "A…"
+      ],
+      "workedPractice": [
+        "…",
+        "D…",
+        "Fi…",
+        "Exp…"
+      ],
+      "examFocus": [
+        "…",
+        "S…",
+        "Pu…",
+        "For…"
+      ]
+    },
+    "summary": "A linear combination of vectors v₁, …, vₙ is any sum x₁v₁ + … + xₙvₙ with real coefficients. Two non-collinear vectors span a plane, three non-coplanar vectors span space; solving for the coefficients is solving a linear system, and uniqueness is exactly linear independence."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "Write (5, 3) as a linear combination of (1, 1) and (3, 1).",
+      "Determine whether (1, 2, 3), (0, 1, 2) and (0, 0, 1) form a basis of ℝ³.",
+      "Find t so that the point (1 − t)(2, 1) + t(6, 5) is the midpoint of the segment.",
+      "Express (4, 5, 6) as a combination of i, j, k: (4, 5, 6) = 4i + 5j + 6k, with coefficients unique because the standard basis is independent.",
+      "Check whether (1, 0, 0), (0, 1, 0) and (1, 1, 0) are independent. The determinant of [[1,0,0],[0,1,0],[1,1,0]] is 0, so they are coplanar and dependent: the third equals the sum of the first two."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Linear Combination of Vectors\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Linear Combination of Vectors — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Linear combination",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Span",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "Linear independence",
+          "concept"
+        ],
+        [
+          "Key point 4",
+          "Basis",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "r = x₁v₁ + x₂v₂ + … + xₙvₙ",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "span{v₁, …, vₙ} = { Σ xᵢvᵢ : xᵢ ∈ ℝ }",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "Thinking any two vectors span ℝ²; parallel vectors span only a line."
+        ],
+        [
+          "Common error",
+          "Assuming a representation is unique without first proving the vectors are independent."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "r = x₁v₁ + x₂v₂ + … + xₙvₙ",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "span{v₁, …, vₙ} = { Σ xᵢvᵢ : xᵢ ∈ ℝ }",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "independence ⇔ Σ xᵢvᵢ = 0 ⇒ xᵢ = 0 for all i",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Put the vectors as COLUMNS of a matrix and row-reduce the augmented system [v₁ … vₙ | r].",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "For two 2-D vectors, a non-zero determinant x₁y₂ − x₂y₁ immediately proves they span the plane.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "If coefficients must sum to 1, add that equation to the system before solving.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The vectors (1, 2) and (2, 4) span",
+          "B",
+          "The second is twice the first, so they are dependent and span only one direction."
+        ],
+        [
+          "Q2",
+          "Coefficients in the representation r = x₁v₁ + … + xₙvₙ are unique when",
+          "B",
+          "Independence makes the only representation of zero trivial, which forces uniqueness for every r in the span."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Linear Combination of Vectors — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Linear Combination of Vectors Vectors diagram",
+      "schematic": true,
+      "nodes": [
+        "Collinear and non-collinear vectors, coplanar and non-coplanar vectors",
+        "Linear Combination of Vectors",
+        "Vectors in mathematics",
+        "Diagram: Linear combination vectors - figure 1",
+        "Diagram: Linear combination vectors - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Linear Combination of Vectors — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Linear Combination of Vectors labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Linear combination",
+        "Span",
+        "Linear independence",
+        "r = x₁v₁ + x₂v₂ + … + xₙvₙ",
+        "span{v₁, …, vₙ} = { Σ xᵢvᵢ : xᵢ ∈ ℝ }"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Linear Combination of Vectors",
+    "classification": "NEB low priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "A linear combination of vectors v₁, …, vₙ is any sum x₁v₁ + … + xₙvₙ with real coefficients. Two non-collinear vectors span a plane, three non-coplanar vectors span space; solving for the coefficients is solving a linear system, and uniqueness is exactly linear independence.",
+          "Linear combination",
+          "Span",
+          "Linear dependence"
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Vectors in mathematics",
+          "Diagram: Linear combination vectors - figure 1",
+          "Diagram: Linear combination vectors - figure 2",
+          "Diagram: Linear combination vectors - figure 3",
+          "A vector lies in the span of v₁, …, vₙ exactly when the coefficient system is consistent.",
+          "Coefficients in a basis are unique."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "r = x₁v₁ + x₂v₂ + … + xₙvₙ",
+          "span{v₁, …, vₙ} = { Σ xᵢvᵢ : xᵢ ∈ ℝ }",
+          "independence ⇔ Σ xᵢvᵢ = 0 ⇒ xᵢ = 0 for all i",
+          "det[v₁ v₂ v₃] ≠ 0 ⇔ {v₁, v₂, v₃} is a basis of ℝ³",
+          "p = (1 − t)a + t b,  0 ≤ t ≤ 1  (segment AB)"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Express (4, 5, 6) as a combination of i, j, k: (4, 5, 6) = 4i + 5j + 6k, with coefficients unique because the standard basis is independent.",
+          "Check whether (1, 0, 0), (0, 1, 0) and (1, 1, 0) are independent. The determinant of [[1,0,0],[0,1,0],[1,1,0]] is 0, so they are coplanar and dependent: the third equals the sum of the first two."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "Thinking any two vectors span ℝ²; parallel vectors span only a line.",
+          "Assuming a representation is unique without first proving the vectors are independent."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Put the vectors as COLUMNS of a matrix and row-reduce the augmented system [v₁ … vₙ | r].",
+          "For two 2-D vectors, a non-zero determinant x₁y₂ − x₂y₁ immediately proves they span the plane.",
+          "If coefficients must sum to 1, add that equation to the system before solving.",
+          "Write the coefficient equations explicitly before solving; method marks attach to that step.",
+          "State whether the representation is unique, and justify it with independence."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "Write (5, 3) as a linear combination of (1, 1) and (3, 1).",
+          "Determine whether (1, 2, 3), (0, 1, 2) and (0, 0, 1) form a basis of ℝ³."
+        ]
+      }
+    ]
+  }
 }

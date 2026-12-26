@@ -536,5 +536,386 @@
   "numericals": [
     "Problem: A 2 kg load stretches a wire 1 mm. Find k and the energy stored.",
     "Problem: A wire of length 2 m, area 1 mm² stretches 0.5 mm under 100 N. Find Young's modulus."
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Hooke's law: force constant — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Hooke's law: force constant Elasticity diagram",
+      "schematic": true,
+      "nodes": [
+        "Elasticity",
+        "Hooke's law: force constant",
+        "1. Topic Introduction — The Spring's Straight Line",
+        "2. Fundamental Concepts (NEB 2024)",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Hooke's law: force constant — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Hooke's law: force constant labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "$F = kx$ within the elastic limit; k in N/m.",
+        "NEB 2024: 50 N over 2 mm → k = 2.5×10⁴ N/m.",
+        "- F = kx\n- k = YA/L (wire of length L, area A)\n- Series: 1/k = 1/k₁ + 1/k₂; Parallel: k = k₁ + k₂"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "elasticity",
+    "syllabusIndex": 48,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [
+      "Stress; strain; elasticity and plasticity",
+      "Elastic modulus: Young modulus, bulk modulus, shear modulus",
+      "Poisson's ratio"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Law & principle",
+    "bloomLevel": "Understand",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Elasticity",
+    "nebPriorityScore": 67,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 48,
+    "nebQuestionNumbers": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group A MCQ (1 mark) / Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Elasticity), \"Hooke's law: force constant\" is a law & principle topic. It is an entry concept of this unit. It prepares the learner for: Stress; strain; elasticity and plasticity; Elastic modulus: Young modulus, bulk modulus, shear modulus. NEB asks it through Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Hooke's law is the linear approximation of interatomic restoring forces — valid only for small deformations.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: Elasticity."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Hooke's law is the linear approximation of interatomic restoring forces — valid only for small deformations."
+      },
+      {
+        "stage": "Key principles",
+        "content": "$F = kx$ within the elastic limit; k in N/m. · NEB 2024: 50 N over 2 mm → k = 2.5×10⁴ N/m. · Hooke's law is the linear approximation of interatomic restoring forces — valid only for small deformations."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- F = kx\n- k = YA/L (wire of length L, area A)\n- Series: 1/k = 1/k₁ + 1/k₂; Parallel: k = k₁ + k₂"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — The Spring's Straight Line → 2. Fundamental Concepts (NEB 2024) → 3. Conceptual Relationships → 4. Exam Orientation and Previous Year Questions (NEB)"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "NEB 2024 wire — 50 N, 2 mm: k = 25 000 N/m. · Why does a wire become harder to stretch as it approaches its elastic limit?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "The 2024 question pairs the statement with a one-step calculation. · \"k = F/x — always convert mm to m.\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Elasticity",
+      "Read the core definition: Hooke's law is the linear approximation of interatomic restoring forces — valid only for small deformations.",
+      "Study 1. Topic Introduction — The Spring's Straight Line",
+      "Study 2. Fundamental Concepts (NEB 2024)",
+      "Study 3. Conceptual Relationships",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — The Spring's Straight Line",
+        "2. Fundamental Concepts (NEB 2024)",
+        "3. Conceptual Relationships",
+        "4. Exam Orientation and Previous Year Questions (NEB)"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "W…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "S…",
+        "De…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "**Hooke's law** states that within the elastic limit the extension of a body is directly proportional to the applied force: $F = kx$, where the **force constant** $k$ (N/m) measures stiffness. The law is the macroscopic echo of linear interatomic restoring forces and fails beyond the elastic limit, where deformation becomes plastic. For a wire $k = YA/L$, tying it to Young's modulus; for springs in series and parallel the rules mirror resistors. NEB 2024's wire extending 2 mm under 50 N gives $k = 2.5 \\times 10^4$ N/m, and the energy stored in stretching it — the integral of force over extension — is $\\frac{1}{2}kx^2$."
+  },
+  "comprehension": {
+    "bloomLevel": "Understand",
+    "conceptualQuestions": [
+      "**Numerical (3m): A spring of k = 300 N/m is stretched 8 cm. Find the force and the stored energy.** — F = kx = 24 N; U = ½kx² = ½×300×0.064 = 9.6 J.",
+      "***NEB 2024 wire*** — 50 N, 2 mm: k = 25 000 N/m.",
+      "Explain: $F = kx$ within the elastic limit; k in N/m.",
+      "Explain: NEB 2024: 50 N over 2 mm → k = 2.5×10⁴ N/m."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Hooke's law: force constant\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Hooke's law: force constant — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "$F = kx$ within the elastic limit; k in N/m.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "NEB 2024: 50 N over 2 mm → k = 2.5×10⁴ N/m.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- F = kx\n- k = YA/L (wire of length L, area A)\n- Series: 1/k = 1/k₁ + 1/k₂; Parallel: k = k₁ + k₂",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Hooke's law is the linear approximation of interatomic restoring forces — valid only for small deformations.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "k (N/m) vs Y (Pa)",
+          "k belongs to a specific object; Y belongs to the material — k = YA/L connects them."
+        ],
+        [
+          "Elastic limit ≠ breaking point",
+          "plastic deformation starts at the elastic limit; fracture comes later."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- F = kx\n- k = YA/L (wire of length L, area A)\n- Series: 1/k = 1/k₁ + 1/k₂; Parallel: k = k₁ + k₂",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "\"k = F/x — always convert mm to m.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "A spring stretches 4 cm under a 20 N load. Its spring constant is:",
+          "C"
+        ],
+        [
+          "Q2",
+          "Two identical springs (k each) in series have an effective constant of:",
+          "A"
+        ],
+        [
+          "Q3",
+          "Two springs k₁ = 200 N/m and k₂ = 300 N/m in parallel have:",
+          "B"
+        ],
+        [
+          "Q4",
+          "The energy stored in a spring (k) stretched by x is:",
+          "C"
+        ],
+        [
+          "Q5",
+          "If a spring is cut into two equal halves, the spring constant of each half:",
+          "B"
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Force–acceleration relation",
+      "type": "line-graph",
+      "xAxis": "Net force (N)",
+      "yAxis": "Acceleration (m/s²)",
+      "relation": "F = ma (linear through origin, slope = 1/m)",
+      "shapeDescription": "Straight line through origin; steeper for smaller mass",
+      "examUse": "Interpret slope and predict change when mass doubles",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Hooke's law: force constant — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Hooke's law: force constant Elasticity diagram",
+      "schematic": true,
+      "nodes": [
+        "Elasticity",
+        "Hooke's law: force constant",
+        "1. Topic Introduction — The Spring's Straight Line",
+        "2. Fundamental Concepts (NEB 2024)",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Hooke's law: force constant — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Hooke's law: force constant labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "$F = kx$ within the elastic limit; k in N/m.",
+        "NEB 2024: 50 N over 2 mm → k = 2.5×10⁴ N/m.",
+        "- F = kx\n- k = YA/L (wire of length L, area A)\n- Series: 1/k = 1/k₁ + 1/k₂; Parallel: k = k₁ + k₂"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Hooke's law: force constant",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "**Hooke's law** states that within the elastic limit the extension of a body is directly proportional to the applied force: $F = kx$, where the **force constant** $k$ (N/m) measures stiffness. The law is the macroscopic echo of linear interatomic restoring forces and fails beyond the elastic limit, where deformation becomes plastic. For a wire $k = YA/L$, tying it to Young's modulus; for springs in series and parallel the rules mirror resistors. NEB 2024's wire extending 2 mm under 50 N gives $k = 2.5 \\times 10^4$ N/m, and the energy stored in stretching it — the integral of force over extension — is $\\frac{1}{2}kx^2$.",
+          "**Hooke's law is the linear approximation** of interatomic restoring forces — valid only for small deformations.",
+          "$F = kx$ within the elastic limit; k in N/m.",
+          "NEB 2024: 50 N over 2 mm → k = 2.5×10⁴ N/m."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — The Spring's Straight Line",
+          "2. Fundamental Concepts (NEB 2024)",
+          "3. Conceptual Relationships",
+          "4. Exam Orientation and Previous Year Questions (NEB)",
+          "\"Within the elastic limit, extension is directly proportional to the applied force.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- F = kx\n- k = YA/L (wire of length L, area A)\n- Series: 1/k = 1/k₁ + 1/k₂; Parallel: k = k₁ + k₂"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***NEB 2024 wire*** — 50 N, 2 mm: k = 25 000 N/m."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**k (N/m) vs Y (Pa):** k belongs to a specific object; Y belongs to the material — k = YA/L connects them.",
+          "**Elastic limit ≠ breaking point:** plastic deformation starts at the elastic limit; fracture comes later."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"k = F/x — always convert mm to m.\"",
+          "The 2024 question pairs the statement with a one-step calculation."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**Numerical (3m): A spring of k = 300 N/m is stretched 8 cm. Find the force and the stored energy.** — F = kx = 24 N; U = ½kx² = ½×300×0.064 = 9.6 J."
+        ]
+      }
+    ]
+  }
 }

@@ -175,5 +175,432 @@
   ],
   "importantStatements": [
     "\"Balanced chemical equations give mole ratios, not mass ratios.\""
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Mole and its relation with mass, volume and number of particles — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Mole and its relation with mass, volume and number of particles Stoichiometry diagram",
+      "schematic": true,
+      "nodes": [
+        "Mole and its relation with mass, volume and number of particles",
+        "Mole and its relation with mass, volume and number of particles",
+        "1. Meaning of the mole",
+        "2. Relation with mass",
+        "3. Relation with number of particles",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Mole and its relation with mass, volume and number of particles — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Mole and its relation with mass, volume and number of particles labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "One mole = 6.022 × 10²³ particles = 22.4 L of gas at STP = the molar mass in grams — three faces of the same counting unit; 1 mol of H₂O is 18 g, 18 mL of liquid, and 3 × 10²³ molecules' worth of O atoms plus 6 × 10²³ of H.",
+        "Mole conversions run through n = m/M, n = V/22.4 (STP gases) and n = N/Nₐ — pick the bridge the question gives you; 9 g H₂O → 0.5 mol → 3 × 10²³ molecules → 1 g H atoms, all in two lines.",
+        "Stoichiometry is mole algebra: balance the equation, convert everything to moles, use the coefficient ratio, convert back — CH₄ + 2O₂ → CO₂ + 2H₂O means 16 g CH₄ needs exactly 64 g O₂, not 'some amount'.",
+        "$$n=\\frac{m}{M}=\\frac{N}{N_{A}}=\\frac{V\\ (\\text{STP})}{22.4\\ \\text{L}}=\\frac{PV}{RT}=M_{\\text{conc}}\\times V_{\\text{L}}$$",
+        "$$N_{A}=6.022\\times10^{23}\\ \\text{mol}^{-1};\\qquad 1\\ \\text{u}=1.66\\times10^{-27}\\ \\text{kg}$$"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "stoichiometry",
+    "syllabusIndex": 51,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Laws of stoichiometry",
+      "Avogadro's law and some deductions: molecular mass and vapour density, molecular mass and volume of gas, molecular mass and number of particles",
+      "Mole and its relation with mass, volume and number of particles"
+    ],
+    "leadsTo": [
+      "Limiting reactant and excess reactant",
+      "Theoretical yield, experimental yield and % yield",
+      "Calculation of empirical and molecular formula from % composition (solving related numerical problems)"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Stoichiometry",
+    "nebPriorityScore": 66,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 51,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (Stoichiometry), \"Mole and its relation with mass, volume and number of particles\" is a quantitative concept topic. It builds on: Avogadro's law and some deductions: molecular mass and vapour density, molecular mass and volume of gas, molecular mass and number of particles; Mole and its relation with mass, volume and number of particles. It prepares the learner for: Limiting reactant and excess reactant; Theoretical yield, experimental yield and % yield. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Mole ratio from coefficients — the only legitimate bridge between substances in a numerical.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Avogadro's law and some deductions: molecular mass and vapour density, molecular mass and volume of gas, molecular mass and number of particles and Mole and its relation with mass, volume and number of particles before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Mole ratio from coefficients — the only legitimate bridge between substances in a numerical."
+      },
+      {
+        "stage": "Key principles",
+        "content": "One mole = 6.022 × 10²³ particles = 22.4 L of gas at STP = the molar mass in grams — three faces of the same counting unit; 1 mol of H₂O is 18 g, 18 mL of liquid, and 3 × 10²³ molecules' worth of O atoms plus 6 × 10²³ of H. · Mole conversions run through n = m/M, n = V/22.4 (STP gases) and n = N/Nₐ — pick the bridge the question gives you; 9 g H₂O → 0.5 mol → 3 × 10²³ molecules → 1 g H atoms, all in two lines. · Stoichiometry is mole algebra: balance the equation, convert everything to moles, use the coefficient ratio, convert back — CH₄ + 2O₂ → CO₂ + 2H₂O means 16 g CH₄ needs exactly 64 g O₂, not 'some amount'. · Limiting reagent: the reactant that runs out first caps the product — 2 g H₂ (1 mol) with 71 g Cl₂ (1 mol) makes 2 mol HCl and leaves... nothing? No: H₂ + Cl₂ is 1:1, so both finish together; change to 4 g H₂ and H₂ becomes limiting, capping HCl at 4 mol."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "$$n=\\frac{m}{M}=\\frac{N}{N_{A}}=\\frac{V\\ (\\text{STP})}{22.4\\ \\text{L}}=\\frac{PV}{RT}=M_{\\text{conc}}\\times V_{\\text{L}}$$ · $$N_{A}=6.022\\times10^{23}\\ \\text{mol}^{-1};\\qquad 1\\ \\text{u}=1.66\\times10^{-27}\\ \\text{kg}$$ · $$\\text{mass of one molecule}=\\frac{M}{N_{A}}$$ · n = m/M: 8 g of O₂ (M = 32) is 0.25 mol — the most-used line in stoichiometry; get M right (O₂ = 32, not 16) or every downstream number doubles."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Meaning of the mole → 2. Relation with mass → 3. Relation with number of particles → Deep dive — the mole as a counting unit, with the three bridges"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Covers only: mole, its relation with mass, volume, number of particles (within Stoichiometry). · Out of scope here: topics of neighbouring units in Chemistry — don't mix them. · State the limit / condition where a formula or rule stops being valid before applying it."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Problem: Number of moles and molecules in 4.9 g of H₂SO₄ (M = 98 g mol⁻¹). Solution: n = 4.9/98 = 0.05 mol; molecules = 0.05 × 6.022 × 10²³ = 3.011 × 10²²; total atoms = 7 × 3.011 × 10²² ≈ 2.1 × 10²³. · Problem: Volume at STP and number of molecules in 8 g of oxygen. Solution: n = 8/32 = 0.25 mol; V = 0.25 × 22.4 = 5.6 L; molecules = 0.25 × 6.022 × 10²³ = 1.506 × 10²³. · Derive the relations n = m/M, n = N/N_A and n = V/22.4."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Write units at every step — the conversion chain earns method marks. · \"Balance → moles → ratio → unit. Write the four steps and NEB gives method marks even if arithmetic slips.\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Mole and its relation with mass, volume and number of particles",
+      "Read the core definition: Mole ratio from coefficients — the only legitimate bridge between substances in a numerical.",
+      "Study 1. Meaning of the mole",
+      "Study 2. Relation with mass",
+      "Study 3. Relation with number of particles",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Meaning of the mole",
+        "2. Relation with mass",
+        "3. Relation with number of particles",
+        "Deep dive — the mole as a counting unit, with the three bridges"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "$…",
+        "$$…",
+        "n =…",
+        "n =…",
+        "% yie…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "O…",
+        "St…",
+        "Lim…"
+      ],
+      "applications": [
+        "…",
+        "*…",
+        "De…",
+        "Cal…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…",
+        "❌ T…"
+      ],
+      "workedPractice": [
+        "…",
+        "W…",
+        "Co…",
+        "App…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "Mole and its relation with mass, volume and number of par… (Stoichiometry, Chemistry, class-11-notes) covers Mole, its relation with mass, volume. Master the standard form, the sub-ideas and one worked example; most exam questions on this topic are built from exactly these."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "How many moles are 4.4 g of CO₂, and how many molecules does that represent?",
+      "What volume at STP is occupied by 0.75 mol of oxygen gas?",
+      "Compare the number of atoms in 1 g of H₂ and 1 g of O₂ — which holds more, and why?",
+      "**Problem:** Number of moles and molecules in 4.9 g of H₂SO₄ (M = 98 g mol⁻¹). **Solution:** n = 4.9/98 = 0.05 mol; molecules = 0.05 × 6.022 × 10²³ = 3.011 × 10²²; total atoms = 7 × 3.011 × 10²² ≈ 2.1 × 10²³.",
+      "**Problem:** Volume at STP and number of molecules in 8 g of oxygen. **Solution:** n = 8/32 = 0.25 mol; V = 0.25 × 22.4 = 5.6 L; molecules = 0.25 × 6.022 × 10²³ = 1.506 × 10²³."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Mole and its relation with mass, volume and number of particles\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Mole and its relation with mass, volume and number of particles — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "One mole = 6.022 × 10²³ particles = 22.4 L of gas at STP = the molar mass in grams — three faces of the same counting unit; 1 mol of H₂O is 18 g, 18 mL of liquid, and 3 × 10²³ molecules' worth of O atoms plus 6 × 10²³ of…",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Mole conversions run through n = m/M, n = V/22.4 (STP gases) and n = N/Nₐ — pick the bridge the question gives you; 9 g H₂O → 0.5 mol → 3 × 10²³ molecules → 1 g H atoms, all in two lines.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "Stoichiometry is mole algebra: balance the equation, convert everything to moles, use the coefficient ratio, convert back — CH₄ + 2O₂ → CO₂ + 2H₂O means 16 g CH₄ needs exactly 64 g O₂, not 'some amount'.",
+          "concept"
+        ],
+        [
+          "Key point 4",
+          "Limiting reagent: the reactant that runs out first caps the product — 2 g H₂ (1 mol) with 71 g Cl₂ (1 mol) makes 2 mol HCl and leaves... nothing? No: H₂ + Cl₂ is 1:1, so both finish together; change to 4 g H₂ and H₂ beco…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "$$n=\\frac{m}{M}=\\frac{N}{N_{A}}=\\frac{V\\ (\\text{STP})}{22.4\\ \\text{L}}=\\frac{PV}{RT}=M_{\\text{conc}}\\times V_{\\text{L}}$$",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "$$N_{A}=6.022\\times10^{23}\\ \\text{mol}^{-1};\\qquad 1\\ \\text{u}=1.66\\times10^{-27}\\ \\text{kg}$$",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "❌ One mole of oxygen means 6.022 × 10²³ oxygen atoms always. ✅ It depends on the entity",
+          "1 mol O atoms = 16 g, but 1 mol O₂ molecules = 32 g and contains 2 × 6.022 × 10²³ atoms."
+        ],
+        [
+          "Common error",
+          "❌ Molar mass and molecular mass are the same thing. ✅ Molecular mass is a relative number in u; molar mass is the mass of one mole in g mol⁻¹ (numerically equal for most purposes)."
+        ],
+        [
+          "Common error",
+          "❌ One mole of a gas always occupies 22.4 L. ✅ Only at STP and only for an ideal gas."
+        ],
+        [
+          "Common error",
+          "❌ The mole is a mass unit. ✅ It is the SI unit of amount of substance; it is converted to mass through the molar mass."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "$$n=\\frac{m}{M}=\\frac{N}{N_{A}}=\\frac{V\\ (\\text{STP})}{22.4\\ \\text{L}}=\\frac{PV}{RT}=M_{\\text{conc}}\\times V_{\\text{L}}$$",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "$$N_{A}=6.022\\times10^{23}\\ \\text{mol}^{-1};\\qquad 1\\ \\text{u}=1.66\\times10^{-27}\\ \\text{kg}$$",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "$$\\text{mass of one molecule}=\\frac{M}{N_{A}}$$",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "\"Balance → moles → ratio → unit. Write the four steps and NEB gives method marks even if arithmetic slips.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The number of molecules in 2 moles is:",
+          "B",
+          "2 × Avogadro."
+        ],
+        [
+          "Q2",
+          "Mass of 0.5 mole CaCO₃ (M=100) is:",
+          "B",
+          "n×M."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Pressure–volume relation",
+      "type": "curve-graph",
+      "xAxis": "Volume (V)",
+      "yAxis": "Pressure (P)",
+      "relation": "PV = constant at fixed temperature (Boyle's law)",
+      "shapeDescription": "Rectangular hyperbola; shifts outward at higher temperature",
+      "examUse": "Explain gas-law numericals and graph-based MCQs",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Mole and its relation with mass, volume and number of particles — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Mole and its relation with mass, volume and number of particles Stoichiometry diagram",
+      "schematic": true,
+      "nodes": [
+        "Mole and its relation with mass, volume and number of particles",
+        "Mole and its relation with mass, volume and number of particles",
+        "1. Meaning of the mole",
+        "2. Relation with mass",
+        "3. Relation with number of particles",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Mole and its relation with mass, volume and number of particles — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Mole and its relation with mass, volume and number of particles labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "One mole = 6.022 × 10²³ particles = 22.4 L of gas at STP = the molar mass in grams — three faces of the same counting unit; 1 mol of H₂O is 18 g, 18 mL of liquid, and 3 × 10²³ molecules' worth of O atoms plus 6 × 10²³ of H.",
+        "Mole conversions run through n = m/M, n = V/22.4 (STP gases) and n = N/Nₐ — pick the bridge the question gives you; 9 g H₂O → 0.5 mol → 3 × 10²³ molecules → 1 g H atoms, all in two lines.",
+        "Stoichiometry is mole algebra: balance the equation, convert everything to moles, use the coefficient ratio, convert back — CH₄ + 2O₂ → CO₂ + 2H₂O means 16 g CH₄ needs exactly 64 g O₂, not 'some amount'.",
+        "$$n=\\frac{m}{M}=\\frac{N}{N_{A}}=\\frac{V\\ (\\text{STP})}{22.4\\ \\text{L}}=\\frac{PV}{RT}=M_{\\text{conc}}\\times V_{\\text{L}}$$",
+        "$$N_{A}=6.022\\times10^{23}\\ \\text{mol}^{-1};\\qquad 1\\ \\text{u}=1.66\\times10^{-27}\\ \\text{kg}$$"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Mole and its relation with mass, volume and number of particles",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "**Mole ratio from coefficients** — the only legitimate bridge between substances in a numerical.",
+          "One mole = 6.022 × 10²³ particles = 22.4 L of gas at STP = the molar mass in grams — three faces of the same counting unit; 1 mol of H₂O is 18 g, 18 mL of liquid, and 3 × 10²³ molecules' worth of O atoms plus 6 × 10²³ of H.",
+          "Mole conversions run through n = m/M, n = V/22.4 (STP gases) and n = N/Nₐ — pick the bridge the question gives you; 9 g H₂O → 0.5 mol → 3 × 10²³ molecules → 1 g H atoms, all in two lines."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Meaning of the mole",
+          "2. Relation with mass",
+          "3. Relation with number of particles",
+          "Deep dive — the mole as a counting unit, with the three bridges",
+          "\"Balanced chemical equations give mole ratios, not mass ratios.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "$$n=\\frac{m}{M}=\\frac{N}{N_{A}}=\\frac{V\\ (\\text{STP})}{22.4\\ \\text{L}}=\\frac{PV}{RT}=M_{\\text{conc}}\\times V_{\\text{L}}$$",
+          "$$N_{A}=6.022\\times10^{23}\\ \\text{mol}^{-1};\\qquad 1\\ \\text{u}=1.66\\times10^{-27}\\ \\text{kg}$$",
+          "$$\\text{mass of one molecule}=\\frac{M}{N_{A}}$$",
+          "n = m/M: 8 g of O₂ (M = 32) is 0.25 mol — the most-used line in stoichiometry; get M right (O₂ = 32, not 16) or every downstream number doubles.",
+          "n = V/22.4 L at STP: 5.6 L of CO₂ is 0.25 mol — and at room temperature use 24 L instead; the 22.4 belongs to 273 K only."
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "**Problem:** Number of moles and molecules in 4.9 g of H₂SO₄ (M = 98 g mol⁻¹). **Solution:** n = 4.9/98 = 0.05 mol; molecules = 0.05 × 6.022 × 10²³ = 3.011 × 10²²; total atoms = 7 × 3.011 × 10²² ≈ 2.1 × 10²³.",
+          "**Problem:** Volume at STP and number of molecules in 8 g of oxygen. **Solution:** n = 8/32 = 0.25 mol; V = 0.25 × 22.4 = 5.6 L; molecules = 0.25 × 6.022 × 10²³ = 1.506 × 10²³."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ One mole of oxygen means 6.022 × 10²³ oxygen atoms always. ✅ It depends on the entity: 1 mol O atoms = 16 g, but 1 mol O₂ molecules = 32 g and contains 2 × 6.022 × 10²³ atoms.",
+          "❌ Molar mass and molecular mass are the same thing. ✅ Molecular mass is a relative number in u; molar mass is the mass of one mole in g mol⁻¹ (numerically equal for most purposes).",
+          "❌ One mole of a gas always occupies 22.4 L. ✅ Only at STP and only for an ideal gas.",
+          "❌ The mole is a mass unit. ✅ It is the SI unit of *amount of substance*; it is converted to mass through the molar mass."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"Balance → moles → ratio → unit. Write the four steps and NEB gives method marks even if arithmetic slips.\"",
+          "Write units at every step — the conversion chain earns method marks."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "How many moles are 4.4 g of CO₂, and how many molecules does that represent?",
+          "What volume at STP is occupied by 0.75 mol of oxygen gas?"
+        ]
+      }
+    ]
+  }
 }

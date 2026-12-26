@@ -568,5 +568,459 @@
   "numericals": [
     "Problem: A wire stretches 2 mm under load; its diameter decreases by 0.4 mm. Find Poisson's ratio.",
     "Problem: Find the energy stored in a spring with k = 200 N/m stretched 5 cm."
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Poisson's Ratio — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Poisson's Ratio Elasticity diagram",
+      "schematic": true,
+      "nodes": [
+        "Elastic modulus: Young modulus, bulk modulus, shear modulus",
+        "Poisson's Ratio",
+        "Elasticity",
+        "Diagrams",
+        "Diagram: Stress-strain curve (Wikimedia Commons)",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Poisson's Ratio — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Poisson's Ratio labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Poisson's ratio is the (negative) ratio of lateral strain to longitudinal strain — always dimensionless.",
+        "σ typically lies between 0 and 0.5 for isotropic materials.",
+        "σ links E, B and G: E = 2G(1+σ) = 3B(1−2σ).",
+        "Poisson's ratio: σ = −(lateral strain)/(longitudinal strain)",
+        "Relation with moduli: E = 2G(1 + σ); E = 3B(1 − 2σ)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "elasticity",
+    "syllabusIndex": 59,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Hooke's law: force constant",
+      "Stress; strain; elasticity and plasticity",
+      "Elastic modulus: Young modulus, bulk modulus, shear modulus"
+    ],
+    "leadsTo": [
+      "Elastic potential energy"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Elasticity",
+    "nebPriorityScore": 62,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 59,
+    "nebQuestionNumbers": "Group B SAQ (5 marks)",
+    "askingPattern": "Group B SAQ (5 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Elasticity), \"Poisson's Ratio\" is a quantitative concept topic. It builds on: Stress; strain; elasticity and plasticity; Elastic modulus: Young modulus, bulk modulus, shear modulus. It prepares the learner for: Elastic potential energy. NEB asks it through Group B SAQ (5 marks).",
+    "coreConcept": "Poisson's ratio σ = −(lateral strain)/(longitudinal strain) is dimensionless.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Stress; strain; elasticity and plasticity and Elastic modulus: Young modulus, bulk modulus, shear modulus before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Poisson's ratio σ = −(lateral strain)/(longitudinal strain) is dimensionless."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Poisson's ratio is the (negative) ratio of lateral strain to longitudinal strain — always dimensionless. · σ typically lies between 0 and 0.5 for isotropic materials. · σ links E, B and G: E = 2G(1+σ) = 3B(1−2σ). · σ = 0.5 means incompressible (volume is conserved); σ = 0 means no lateral change (cork)."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Poisson's ratio: σ = −(lateral strain)/(longitudinal strain) · Relation with moduli: E = 2G(1 + σ); E = 3B(1 − 2σ) · Poisson ratio from E and B: σ = (3B − E)/(6B) — steel's E ≈ 2 × 10¹¹ and B ≈ 1.6 × 10¹¹ give σ ≈ 0.28, matching measured values; the moduli are not independent. · Poisson ratio from E and G: σ = E/(2G) − 1 — E = 3G for σ = 1/6 (the incompressible ideal is σ = 0.5, where E = 3G/2); knowing any two moduli gives the third."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Elasticity → Diagrams → Diagram: Stress-strain curve (Wikimedia Commons) → Diagram: Poisson ratio - figure 3"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Wire: L = 2 m, d = 1 mm, ΔL = 2 mm, σ = 0.3 → diameter change = σ × ε × d = 0.3×10⁻³×1 = 3×10⁻⁴ mm. · From moduli: E = 2×10¹¹, G = 8×10¹⁰ → σ = E/(2G) − 1 = 1.25 − 1 = 0.25. · Lateral strain: ε_long = 2×10⁻³, σ = 0.25 → ε_lat = −5×10⁻⁴."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Definitions and limits of Poisson's ratio are a standard short-answer. · Computing σ from E and G (or E and B) is a common numerical. · Conceptual: why cork for bottle stoppers → σ ≈ 0."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Elastic modulus: Young modulus, bulk modulus, shear modulus",
+      "Read the core definition: Poisson's ratio σ = −(lateral strain)/(longitudinal strain) is dimensionless.",
+      "Study Elasticity",
+      "Study Diagrams",
+      "Study Diagram: Stress-strain curve (Wikimedia Commons)",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "P…",
+        "Ty…"
+      ],
+      "mechanism": [
+        "Elasticity",
+        "Diagrams",
+        "Diagram: Stress-strain curve (Wikimedia Commons)",
+        "Diagram: Poisson ratio - figure 3"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "R…",
+        "Po…",
+        "Poi…",
+        "Frac…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "F…",
+        "La…",
+        "Vol…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…",
+        "❌ '…"
+      ],
+      "workedPractice": [
+        "…",
+        "S…",
+        "A…",
+        "Fin…"
+      ],
+      "examFocus": [
+        "…",
+        "C…",
+        "Co…",
+        "Vol…"
+      ]
+    },
+    "summary": "Poisson's ratio σ = −(lateral strain)/(longitudinal strain) is a dimensionless material constant between 0 and 0.5 describing how a body thins when stretched. It links the elastic moduli through E = 2G(1+σ) = 3B(1−2σ). σ = 0.5 corresponds to an incompressible material, while cork (σ ≈ 0) barely changes width."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "A wire of diameter 1 mm is stretched so its length increases by 0.5%. The diameter reduces by 0.15%. Find Poisson's ratio.",
+      "Steel has E = 2×10¹¹ N/m² and B = 1.6×10¹¹ N/m². Find σ from E = 3B(1−2σ).",
+      "A rubber cord (σ = 0.5) is stretched. Show that its volume stays constant.",
+      "Find the lateral strain on a 2 mm square bar stretched with longitudinal strain 10⁻³ (σ = 0.3).",
+      "A concrete block (σ = 0.2) is compressed by 0.1%. Find the lateral expansion."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Poisson's Ratio\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Poisson's Ratio — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Poisson's ratio is the (negative) ratio of lateral strain to longitudinal strain — always dimensionless.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "σ typically lies between 0 and 0.5 for isotropic materials.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "σ links E, B and G: E = 2G(1+σ) = 3B(1−2σ).",
+          "concept"
+        ],
+        [
+          "Key point 4",
+          "σ = 0.5 means incompressible (volume is conserved); σ = 0 means no lateral change (cork).",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Poisson's ratio: σ = −(lateral strain)/(longitudinal strain)",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Relation with moduli: E = 2G(1 + σ); E = 3B(1 − 2σ)",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "❌ 'Poisson's ratio has units of strain.' ✅ It is a RATIO of two strains",
+          "dimensionless."
+        ],
+        [
+          "❌ 'Poisson's ratio can be greater than 1.' ✅ No",
+          "the thermodynamic limit is 0.5 for isotropic materials (a few exotic anisotropic materials exceed 0.5 but never 1)."
+        ],
+        [
+          "Common error",
+          "❌ 'Lateral strain equals longitudinal strain.' ✅ Lateral strain = −σ × longitudinal strain, with σ typically between 0 and 0.5."
+        ],
+        [
+          "Common error",
+          "❌ 'When stretched, volume always increases.' ✅ If σ = 0.5 the volume is constant; for σ < 0.5 the volume increases slightly (ΔV/V = ε(1−2σ))."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Poisson's ratio: σ = −(lateral strain)/(longitudinal strain)",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Relation with moduli: E = 2G(1 + σ); E = 3B(1 − 2σ)",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Poisson ratio from E and B: σ = (3B − E)/(6B) — steel's E ≈ 2 × 10¹¹ and B ≈ 1.6 × 10¹¹ give σ ≈ 0.28, matching measured values; the moduli are not independent.",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "σ is dimensionless — any answer with units is automatically wrong.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "From E and G: σ = E/(2G) − 1 — do this division first, then subtract 1.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "From E and B: σ = (3B − E)/(6B) — sanity range 0 ≤ σ ≤ 0.5; an answer outside it means one of the moduli was misread, since no material stretches while thinning outward.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Poisson's ratio is the ratio of lateral strain to:",
+          "B"
+        ],
+        [
+          "Q2",
+          "Poisson's ratio for an incompressible material is:",
+          "C"
+        ],
+        [
+          "Q3",
+          "Poisson's ratio is dimensionless because it is:",
+          "B"
+        ],
+        [
+          "Q4",
+          "If E = 2×10¹¹ and G = 8×10¹⁰, Poisson's ratio is:",
+          "B"
+        ],
+        [
+          "Q5",
+          "The lateral strain on a bar (σ = 0.3) with longitudinal strain 10⁻³ is:",
+          "A"
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Stress–strain curve",
+      "type": "curve-graph",
+      "xAxis": "Strain",
+      "yAxis": "Stress",
+      "relation": "Linear elastic region → yield point → plastic region → fracture",
+      "shapeDescription": "Initial straight line (Hooke's law), then yield plateau and necking",
+      "examUse": "Identify proportional limit, yield point and ultimate tensile strength",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Poisson's Ratio — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Poisson's Ratio Elasticity diagram",
+      "schematic": true,
+      "nodes": [
+        "Elastic modulus: Young modulus, bulk modulus, shear modulus",
+        "Poisson's Ratio",
+        "Elasticity",
+        "Diagrams",
+        "Diagram: Stress-strain curve (Wikimedia Commons)",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Poisson's Ratio — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Poisson's Ratio labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Poisson's ratio is the (negative) ratio of lateral strain to longitudinal strain — always dimensionless.",
+        "σ typically lies between 0 and 0.5 for isotropic materials.",
+        "σ links E, B and G: E = 2G(1+σ) = 3B(1−2σ).",
+        "Poisson's ratio: σ = −(lateral strain)/(longitudinal strain)",
+        "Relation with moduli: E = 2G(1 + σ); E = 3B(1 − 2σ)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Poisson's Ratio",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Poisson's ratio σ = −(lateral strain)/(longitudinal strain) is a dimensionless material constant between 0 and 0.5 describing how a body thins when stretched. It links the elastic moduli through E = 2G(1+σ) = 3B(1−2σ). σ = 0.5 corresponds to an incompressible material, while cork (σ ≈ 0) barely changes width.",
+          "Poisson's ratio σ = −(lateral strain)/(longitudinal strain) is dimensionless.",
+          "Typical range for isotropic materials: 0 < σ < 0.5.",
+          "σ connects the elastic moduli: E = 2G(1+σ) = 3B(1−2σ).",
+          "Poisson's ratio is the (negative) ratio of lateral strain to longitudinal strain — always dimensionless.",
+          "σ typically lies between 0 and 0.5 for isotropic materials."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Elasticity",
+          "Diagrams",
+          "Diagram: Stress-strain curve (Wikimedia Commons)",
+          "Diagram: Poisson ratio - figure 3",
+          "Poisson's ratio is the ratio of lateral strain to longitudinal strain, taken with a negative sign.",
+          "Poisson's ratio is dimensionless and ranges between 0 and 0.5 for ordinary isotropic materials."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Poisson's ratio: σ = −(lateral strain)/(longitudinal strain)",
+          "Relation with moduli: E = 2G(1 + σ); E = 3B(1 − 2σ)",
+          "Poisson ratio from E and B: σ = (3B − E)/(6B) — steel's E ≈ 2 × 10¹¹ and B ≈ 1.6 × 10¹¹ give σ ≈ 0.28, matching measured values; the moduli are not independent.",
+          "Poisson ratio from E and G: σ = E/(2G) − 1 — E = 3G for σ = 1/6 (the incompressible ideal is σ = 0.5, where E = 3G/2); knowing any two moduli gives the third.",
+          "Fractional volume change: ΔV/V = ε(1 − 2σ)"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Wire: L = 2 m, d = 1 mm, ΔL = 2 mm, σ = 0.3 → diameter change = σ × ε × d = 0.3×10⁻³×1 = 3×10⁻⁴ mm.",
+          "From moduli: E = 2×10¹¹, G = 8×10¹⁰ → σ = E/(2G) − 1 = 1.25 − 1 = 0.25.",
+          "Lateral strain: ε_long = 2×10⁻³, σ = 0.25 → ε_lat = −5×10⁻⁴.",
+          "Volume: ε = 10⁻³, σ = 0.3 → ΔV/V = 10⁻³(1−0.6) = 4×10⁻⁴."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ 'Poisson's ratio has units of strain.' ✅ It is a RATIO of two strains — dimensionless.",
+          "❌ 'Poisson's ratio can be greater than 1.' ✅ No — the thermodynamic limit is 0.5 for isotropic materials (a few exotic anisotropic materials exceed 0.5 but never 1).",
+          "❌ 'Lateral strain equals longitudinal strain.' ✅ Lateral strain = −σ × longitudinal strain, with σ typically between 0 and 0.5.",
+          "❌ 'When stretched, volume always increases.' ✅ If σ = 0.5 the volume is constant; for σ < 0.5 the volume increases slightly (ΔV/V = ε(1−2σ))."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "σ is dimensionless — any answer with units is automatically wrong.",
+          "From E and G: σ = E/(2G) − 1 — do this division first, then subtract 1.",
+          "From E and B: σ = (3B − E)/(6B) — sanity range 0 ≤ σ ≤ 0.5; an answer outside it means one of the moduli was misread, since no material stretches while thinning outward.",
+          "Definitions and limits of Poisson's ratio are a standard short-answer.",
+          "Computing σ from E and G (or E and B) is a common numerical."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks)",
+          "A wire of diameter 1 mm is stretched so its length increases by 0.5%. The diameter reduces by 0.15%. Find Poisson's ratio.",
+          "Steel has E = 2×10¹¹ N/m² and B = 1.6×10¹¹ N/m². Find σ from E = 3B(1−2σ)."
+        ]
+      }
+    ]
+  }
 }

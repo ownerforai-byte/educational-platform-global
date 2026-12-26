@@ -289,5 +289,437 @@
   ],
   "importantStatements": [
     "\"The empirical formula gives the simplest whole-number ratio of atoms; the molecular formula gives the actual number of atoms in a molecule.\""
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Basic concepts of chemistry: atoms, molecules, relative masses of atoms and molecules, atomic mass unit (amu), radicals, molecular formula, empirical formula — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Basic concepts of chemistry: atoms, molecules, relative masses of atoms and molecules, atomic mass unit (amu), radicals, molecular formula, empirical formula Foundation and Fundamentals diagram",
+      "schematic": true,
+      "nodes": [
+        "Importance and scope of chemistry",
+        "Basic concepts of chemistry: atoms, molecules, relative masses of atoms and molecules, atomic mass unit (amu), radicals, molecular formula, empirical formula",
+        "Basic concepts of chemistry: atoms, molecules, relative masses of atoms and molecules, atomic mass unit (amu), radicals, molecular formula, empirical formula",
+        "2. Fundamental Conceptual Understanding",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Basic concepts of chemistry: atoms, molecules, relative masses of atoms and molecules, atomic mass unit (amu), radicals, molecular formula, empirical formula — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Basic concepts of chemistry: atoms, molecules, relative masses of atoms and molecules, atomic mass unit (amu), radicals, molecular formula, empirical formula labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "amu = ¹²C/12; A_r weighted (Cl 35.5); M_r summed (H₂SO₄ 98).",
+        "Mole exact N_A; triangle: n = m/M = V/22.4 = N/Nₐ.",
+        "Empirical simplest ratio; molecular = n × empirical, n = M_r/E_r.",
+        "Mole from mass: n = m/M — e.g. 9 g of water (M = 18 g/mol) is 0.5 mol, containing 3 × 10²³ molecules.",
+        "Mole from gas volume: n = V/22.4 L at STP — e.g. 11.2 L of any ideal gas at STP is 0.5 mol, whatever the gas is (Avogadro's law at work)."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "foundation-and-fundamentals",
+    "syllabusIndex": 123,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "General introduction of chemistry",
+      "Importance and scope of chemistry"
+    ],
+    "leadsTo": [
+      "Percentage composition from molecular formula"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Foundation and Fundamentals",
+    "nebPriorityScore": 50,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 123,
+    "nebQuestionNumbers": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group A MCQ (1 mark) / Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (Foundation and Fundamentals), \"Basic concepts of chemistry: atoms, molecules, relative masses of atoms and molecules, atomic mass unit (amu), radicals, molecular formula, empirical formula\" is a quantitative concept topic. It builds on: General introduction of chemistry; Importance and scope of chemistry. It prepares the learner for: Percentage composition from molecular formula. NEB asks it through Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Significant figures carry through multiplication — the answer keeps the least precise factor's count.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall General introduction of chemistry and Importance and scope of chemistry before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Significant figures carry through multiplication — the answer keeps the least precise factor's count."
+      },
+      {
+        "stage": "Key principles",
+        "content": "amu = ¹²C/12; A_r weighted (Cl 35.5); M_r summed (H₂SO₄ 98). · Mole exact N_A; triangle: n = m/M = V/22.4 = N/Nₐ. · Empirical simplest ratio; molecular = n × empirical, n = M_r/E_r. · Combustion analysis: C from CO₂ (×12/44), H from H₂O (×2/18), O by difference."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Mole from mass: n = m/M — e.g. 9 g of water (M = 18 g/mol) is 0.5 mol, containing 3 × 10²³ molecules. · Mole from gas volume: n = V/22.4 L at STP — e.g. 11.2 L of any ideal gas at STP is 0.5 mol, whatever the gas is (Avogadro's law at work). · Mole from particle count: n = N/Nₐ with Nₐ = 6.022 × 10²³ — 12.044 × 10²³ CO₂ molecules are exactly 2 mol. · Molecular mass = sum of atomic masses: H₂SO₄ = 2(1) + 32 + 4(16) = 98 u — the arithmetic behind every molarity calculation."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Basic concepts of chemistry: atoms, molecules, relative masses of atoms and molecules, atomic mass unit (amu), radicals, molecular formula, empirical formula → 2. Fundamental Conceptual Understanding → 3. Scientific Definitions → 4. Detailed Explanation"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Covers only: basic concepts of chemistry: atoms, molecules, relative masses of atoms, molecules (within Foundation and Fundamentals). · Out of scope here: topics of neighbouring units in Chemistry — don't mix them. · State the limit / condition where a formula or rule stops being valid before applying it."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "50 kg urea sack holds countable moles only via N_A. · '46-0-0' bag label is percentage composition compressed. · CaCO₃ kiln: 100 g → 56 g + 44 g as mole recipe."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Empirical→molecular conversion (n = M/E) is the expected worked step. · \"atoms = (mass/A_r) × 6.022×10²³; round only at the end.\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Importance and scope of chemistry",
+      "Read the core definition: Significant figures carry through multiplication — the answer keeps the least precise factor's count.",
+      "Study Basic concepts of chemistry: atoms, molecules, relative masses of atoms and molecules, atomic mass unit (amu), radicals, molecular formula, empirical formula",
+      "Study 2. Fundamental Conceptual Understanding",
+      "Study 3. Scientific Definitions",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "Basic concepts of chemistry: atoms, molecules, relative masses of atoms and molecules, atomic mass unit (amu), radicals, molecular formula, empirical formula",
+        "2. Fundamental Conceptual Understanding",
+        "3. Scientific Definitions",
+        "4. Detailed Explanation"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "M…",
+        "Mo…",
+        "Mol…",
+        "Vapo…",
+        "% yie…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "O…",
+        "St…"
+      ],
+      "applications": [
+        "…",
+        "'…",
+        "Ca…",
+        "Glu…"
+      ],
+      "commonErrors": [
+        "…",
+        "2…",
+        "am…",
+        "Emp…"
+      ],
+      "workedPractice": [
+        "…",
+        "S…",
+        "SH…",
+        "SHO…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "Atoms, molecules, ions and radicals (valencies crossing into formulae) are counted by the mole (exact N_A = 6.02214076×10²³ since SI 2019) and weighed by amu (¹²C/12 ≈ 1.66×10⁻²⁷ kg). A_r is abundance-weighted (Cl 35.5); M_r is summed (H₂SO₄ 98, urea 60, CaCO₃ 100). The triangle n = m/M = V/22.4 = N/N_A (22.4 L at NEB STP: 0°C, 1 atm) interconverts everything. Empirical (CH₂O) ×n = molecular (C₆H₁₂O₆), n = M_r/E_r; salts have empirical formulae only. Figures: Dalton-sphere builds, mole triangle, Dalton's 1808 plate, bent H₂O."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "SHORT (2 marks): Define amu and mole with their SI-2019 values.",
+      "SHORT (2 marks): Compute M_r of urea and calcium carbonate.",
+      "SHORT (3 marks): 49 g H₂SO₄ → moles and molecules (show steps).",
+      "SHORT (3 marks): Derive the empirical formula from 40% C, 6.7% H, 53.3% O data.",
+      "SHORT (2 marks): Distinguish empirical from molecular formula with two examples."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Basic concepts of chemistry: atoms, molecules, relative masses of atoms and molecules, atomic mass unit (amu), radicals, molecular formula, empirical formula\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Basic concepts of chemistry: atoms, molecules, relative masses of atoms and molecules, atomic mass unit (amu), radicals, molecular formula, empirical formula — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "amu = ¹²C/12; A_r weighted (Cl 35.5); M_r summed (H₂SO₄ 98).",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Mole exact N_A; triangle: n = m/M = V/22.4 = N/Nₐ.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "Empirical simplest ratio; molecular = n × empirical, n = M_r/E_r.",
+          "concept"
+        ],
+        [
+          "Key point 4",
+          "Combustion analysis: C from CO₂ (×12/44), H from H₂O (×2/18), O by difference.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Mole from mass: n = m/M — e.g. 9 g of water (M = 18 g/mol) is 0.5 mol, containing 3 × 10²³ molecules.",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Mole from gas volume: n = V/22.4 L at STP — e.g. 11.2 L of any ideal gas at STP is 0.5 mol, whatever the gas is (Avogadro's law at work).",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "M_r is a pure number; molar mass carries g/mol",
+          "same digits, different quantities."
+        ],
+        [
+          "22.4 L/mol needs all three",
+          "gas, 0°C, 1 atm (NEB STP)."
+        ],
+        [
+          "amu is a mass (kg), mole is a count",
+          "never interchange."
+        ],
+        [
+          "Common error",
+          "Empirical gives ratio, never identity (CH₂O ×n family)."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Mole from mass: n = m/M — e.g. 9 g of water (M = 18 g/mol) is 0.5 mol, containing 3 × 10²³ molecules.",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Mole from gas volume: n = V/22.4 L at STP — e.g. 11.2 L of any ideal gas at STP is 0.5 mol, whatever the gas is (Avogadro's law at work).",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Mole from particle count: n = N/Nₐ with Nₐ = 6.022 × 10²³ — 12.044 × 10²³ CO₂ molecules are exactly 2 mol.",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "\"atoms = (mass/A_r) × 6.022×10²³; round only at the end.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The molecular formula is always:",
+          "B",
+          "Molecular = (empirical)ₙ with n a whole number."
+        ],
+        [
+          "Q2",
+          "Relative atomic mass is measured against:",
+          "C",
+          "The unified scale is 1/12 of C-12."
+        ],
+        [
+          "Q3",
+          "Which is NOT a radical?",
+          "D",
+          "CH₄ is a neutral covalent molecule, not a charged group."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Pressure–volume relation",
+      "type": "curve-graph",
+      "xAxis": "Volume (V)",
+      "yAxis": "Pressure (P)",
+      "relation": "PV = constant at fixed temperature (Boyle's law)",
+      "shapeDescription": "Rectangular hyperbola; shifts outward at higher temperature",
+      "examUse": "Explain gas-law numericals and graph-based MCQs",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Basic concepts of chemistry: atoms, molecules, relative masses of atoms and molecules, atomic mass unit (amu), radicals, molecular formula, empirical formula — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Basic concepts of chemistry: atoms, molecules, relative masses of atoms and molecules, atomic mass unit (amu), radicals, molecular formula, empirical formula Foundation and Fundamentals diagram",
+      "schematic": true,
+      "nodes": [
+        "Importance and scope of chemistry",
+        "Basic concepts of chemistry: atoms, molecules, relative masses of atoms and molecules, atomic mass unit (amu), radicals, molecular formula, empirical formula",
+        "Basic concepts of chemistry: atoms, molecules, relative masses of atoms and molecules, atomic mass unit (amu), radicals, molecular formula, empirical formula",
+        "2. Fundamental Conceptual Understanding",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Basic concepts of chemistry: atoms, molecules, relative masses of atoms and molecules, atomic mass unit (amu), radicals, molecular formula, empirical formula — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Basic concepts of chemistry: atoms, molecules, relative masses of atoms and molecules, atomic mass unit (amu), radicals, molecular formula, empirical formula labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "amu = ¹²C/12; A_r weighted (Cl 35.5); M_r summed (H₂SO₄ 98).",
+        "Mole exact N_A; triangle: n = m/M = V/22.4 = N/Nₐ.",
+        "Empirical simplest ratio; molecular = n × empirical, n = M_r/E_r.",
+        "Mole from mass: n = m/M — e.g. 9 g of water (M = 18 g/mol) is 0.5 mol, containing 3 × 10²³ molecules.",
+        "Mole from gas volume: n = V/22.4 L at STP — e.g. 11.2 L of any ideal gas at STP is 0.5 mol, whatever the gas is (Avogadro's law at work)."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Basic concepts of chemistry: atoms, molecules, relative masses of atoms and molecules, atomic mass unit (amu), radicals, molecular formula, empirical formula",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Atoms, molecules, ions and radicals (valencies crossing into formulae) are counted by the mole (exact N_A = 6.02214076×10²³ since SI 2019) and weighed by amu (¹²C/12 ≈ 1.66×10⁻²⁷ kg). A_r is abundance-weighted (Cl 35.5); M_r is summed (H₂SO₄ 98, urea 60, CaCO₃ 100). The triangle n = m/M = V/22.4 = N/N_A (22.4 L at NEB STP: 0°C, 1 atm) interconverts everything. Empirical (CH₂O) ×n = molecular (C₆H₁₂O₆), n = M_r/E_r; salts have empirical formulae only. Figures: Dalton-sphere builds, mole triangle, Dalton's 1808 plate, bent H₂O.",
+          "**Significant figures carry through multiplication** — the answer keeps the least precise factor's count.",
+          "amu = ¹²C/12; A_r weighted (Cl 35.5); M_r summed (H₂SO₄ 98).",
+          "Mole exact N_A; triangle: n = m/M = V/22.4 = N/Nₐ."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Basic concepts of chemistry: atoms, molecules, relative masses of atoms and molecules, atomic mass unit (amu), radicals, molecular formula, empirical formula",
+          "2. Fundamental Conceptual Understanding",
+          "3. Scientific Definitions",
+          "4. Detailed Explanation",
+          "\"The empirical formula gives the simplest whole-number ratio of atoms; the molecular formula gives the actual number of atoms in a molecule.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Mole from mass: n = m/M — e.g. 9 g of water (M = 18 g/mol) is 0.5 mol, containing 3 × 10²³ molecules.",
+          "Mole from gas volume: n = V/22.4 L at STP — e.g. 11.2 L of any ideal gas at STP is 0.5 mol, whatever the gas is (Avogadro's law at work).",
+          "Mole from particle count: n = N/Nₐ with Nₐ = 6.022 × 10²³ — 12.044 × 10²³ CO₂ molecules are exactly 2 mol.",
+          "Molecular mass = sum of atomic masses: H₂SO₄ = 2(1) + 32 + 4(16) = 98 u — the arithmetic behind every molarity calculation.",
+          "Vapour density relation: molecular mass = 2 × VD (relative to H₂) — a gas with VD 22 has M = 44, identifying it as CO₂ or C₃H₈ before any test."
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "50 kg urea sack holds countable moles only via N_A.",
+          "'46-0-0' bag label is percentage composition compressed.",
+          "CaCO₃ kiln: 100 g → 56 g + 44 g as mole recipe.",
+          "Glucose: CH₂O ×6 = C₆H₁₂O₆; lactic acid: CH₂O ×3 = C₃H₆O₃ (same ratio, different molecule)."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "M_r is a pure number; molar mass carries g/mol — same digits, different quantities.",
+          "22.4 L/mol needs all three: gas, 0°C, 1 atm (NEB STP).",
+          "amu is a mass (kg), mole is a count — never interchange.",
+          "Empirical gives ratio, never identity (CH₂O ×n family)."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"atoms = (mass/A_r) × 6.022×10²³; round only at the end.\"",
+          "Empirical→molecular conversion (n = M/E) is the expected worked step."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "SHORT (2 marks): Define amu and mole with their SI-2019 values.",
+          "SHORT (2 marks): Compute M_r of urea and calcium carbonate."
+        ]
+      }
+    ]
+  }
 }

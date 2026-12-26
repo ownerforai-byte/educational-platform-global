@@ -232,5 +232,439 @@
   ],
   "importantStatements": [
     "\"The limiting reactant is completely consumed and determines the maximum amount of product.\""
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Limiting reactant and excess reactant — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Limiting reactant and excess reactant Stoichiometry diagram",
+      "schematic": true,
+      "nodes": [
+        "Calculations based on mole concept",
+        "Limiting reactant and excess reactant",
+        "Limiting reactant and excess reactant",
+        "2. Fundamental Conceptual Understanding",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Limiting reactant and excess reactant — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Limiting reactant and excess reactant labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Limiting reactant = smallest (moles ÷ coefficient); controls all product amounts.",
+        "Excess reactant = larger quotient; remains after reaction stops.",
+        "Theoretical yield from limiting reactant only; % yield = (actual/theoretical)×100.",
+        "Mole bridge: n = m/M — convert every reactant to moles before comparing; 28 g N₂ is 1 mol and 6 g H₂ is 3 mol, the numbers the ratio test needs.",
+        "Gas mole bridge: n = V/22.4 L at STP — 5.6 L of H₂ is 0.25 mol; gases enter stoichiometry through volume, not mass."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "stoichiometry",
+    "syllabusIndex": 52,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Avogadro's law and some deductions: molecular mass and vapour density, molecular mass and volume of gas, molecular mass and number of particles",
+      "Mole and its relation with mass, volume and number of particles",
+      "Calculations based on mole concept"
+    ],
+    "leadsTo": [
+      "Theoretical yield, experimental yield and % yield",
+      "Calculation of empirical and molecular formula from % composition (solving related numerical problems)"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Stoichiometry",
+    "nebPriorityScore": 66,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 52,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (Stoichiometry), \"Limiting reactant and excess reactant\" is a quantitative concept topic. It builds on: Mole and its relation with mass, volume and number of particles; Calculations based on mole concept. It prepares the learner for: Theoretical yield, experimental yield and % yield; Calculation of empirical and molecular formula from % composition (solving related numerical problems). NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "mol ÷ coefficient — the only valid comparison; raw mole counts mislead.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Mole and its relation with mass, volume and number of particles and Calculations based on mole concept before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "mol ÷ coefficient — the only valid comparison; raw mole counts mislead."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Limiting reactant = smallest (moles ÷ coefficient); controls all product amounts. · Excess reactant = larger quotient; remains after reaction stops. · Theoretical yield from limiting reactant only; % yield = (actual/theoretical)×100. · Purity correction: pure mass = impure mass × (%/100) BEFORE mole calculation."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Mole bridge: n = m/M — convert every reactant to moles before comparing; 28 g N₂ is 1 mol and 6 g H₂ is 3 mol, the numbers the ratio test needs. · Gas mole bridge: n = V/22.4 L at STP — 5.6 L of H₂ is 0.25 mol; gases enter stoichiometry through volume, not mass. · Solution mole bridge: n = M × V(L) — 250 mL of 0.2 M HCl carries 0.05 mol; titration stoichiometry starts here. · Limiting test: compute n_i ÷ coefficient for each reactant — the SMALLEST quotient marks the limiting reagent; e.g. 1 mol N₂ (÷1 = 1) vs 1.5 mol H₂ (÷3 = 0.5) makes hydrogen limiting, capping NH₃ at 1 mol."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Limiting reactant and excess reactant → 2. Fundamental Conceptual Understanding → 3. Scientific Definitions → 4. Detailed Explanation"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Covers only: limiting reactant, excess reactant, theoretical/experimental/% yield (within Stoichiometry). · Out of scope: detailed equilibrium calculations, kinetics — later units. · State the limit/condition where a rule stops being valid before applying it."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "N₂ + 3H₂ → 2NH₃: 3 mol N₂, 6 mol H₂ → H₂ limiting (quotient 2 vs 3); NH₃ = 4 mol; N₂ excess 1 mol. · 2H₂ + O₂ → 2H₂O: 2 mol H₂, 1 mol O₂ → stoichiometric (both quotient = 1); no limiting. · CaCO₃ → CaO + CO₂: 100 g (1 mol) → 56 g CaO theoretical; 47.6 g actual → 85% yield."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Name the limiting reactant explicitly before computing — the method mark depends on it. · \"Divide each mole by its coefficient — smallest quotient = limiting.\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Calculations based on mole concept",
+      "Read the core definition: mol ÷ coefficient — the only valid comparison; raw mole counts mislead.",
+      "Study Limiting reactant and excess reactant",
+      "Study 2. Fundamental Conceptual Understanding",
+      "Study 3. Scientific Definitions",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "Limiting reactant and excess reactant",
+        "2. Fundamental Conceptual Understanding",
+        "3. Scientific Definitions",
+        "4. Detailed Explanation"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "G…",
+        "So…",
+        "Lim…",
+        "n_pr…",
+        "exces…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "O…",
+        "St…"
+      ],
+      "applications": [
+        "…",
+        "2…",
+        "Ca…",
+        "Com…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…",
+        "❌ %…"
+      ],
+      "workedPractice": [
+        "…",
+        "S…",
+        "SH…",
+        "SHO…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "The limiting reactant (smallest mole/coefficient) controls theoretical yield; excess reactant remains. Theoretical yield from limiting reactant; % yield = (actual/theoretical)×100. Purity correction (impure mass × %/100) must precede mole calc. Industrial excess optimisation: air in combustion (λ=1.1–1.3), recycle in Haber/Contact processes. Figures: decision tree, ammonia synthesis, recycle loop, air-fuel ratio."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "SHORT (2 marks): Define limiting reactant and excess reactant.",
+      "SHORT (2 marks): State the mole/coefficient method for identifying limiting reactant.",
+      "SHORT (3 marks): N₂ + 3H₂ → 2NH₃: 3 mol N₂, 6 mol H₂. Find limiting, NH₃ mass, excess left.",
+      "SHORT (3 marks): Calculate water mass from 4 g H₂ + 32 g O₂; identify excess.",
+      "SHORT (3 marks): Why is excess air supplied in combustion? Disadvantages of too much?"
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Limiting reactant and excess reactant\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Limiting reactant and excess reactant — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Limiting reactant = smallest (moles ÷ coefficient); controls all product amounts.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Excess reactant = larger quotient; remains after reaction stops.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "Theoretical yield from limiting reactant only; % yield = (actual/theoretical)×100.",
+          "concept"
+        ],
+        [
+          "Key point 4",
+          "Purity correction: pure mass = impure mass × (%/100) BEFORE mole calculation.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Mole bridge: n = m/M — convert every reactant to moles before comparing; 28 g N₂ is 1 mol and 6 g H₂ is 3 mol, the numbers the ratio test needs.",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Gas mole bridge: n = V/22.4 L at STP — 5.6 L of H₂ is 0.25 mol; gases enter stoichiometry through volume, not mass.",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ Compare masses directly to find limiting reactant. ✅ Must convert to moles and divide by coefficient."
+        ],
+        [
+          "Common error",
+          "❌ Calculate product from excess reactant. ✅ Product always from limiting reactant."
+        ],
+        [
+          "Common error",
+          "❌ Forget purity correction for impure samples. ✅ Pure mass = impure mass × (%/100) first."
+        ],
+        [
+          "Common error",
+          "❌ % yield > 100% is possible for efficient reactions. ✅ Means product impure/wet; true yield ≤ 100%."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Mole bridge: n = m/M — convert every reactant to moles before comparing; 28 g N₂ is 1 mol and 6 g H₂ is 3 mol, the numbers the ratio test needs.",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Gas mole bridge: n = V/22.4 L at STP — 5.6 L of H₂ is 0.25 mol; gases enter stoichiometry through volume, not mass.",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Solution mole bridge: n = M × V(L) — 250 mL of 0.2 M HCl carries 0.05 mol; titration stoichiometry starts here.",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "\"Divide each mole by its coefficient — smallest quotient = limiting.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "In 2H₂ + O₂ → 2H₂O, 3 mol H₂ and 2 mol O₂ are mixed. The limiting reagent is:",
+          "A",
+          "3 mol H₂ needs only 1.5 mol O₂; H₂ runs out first."
+        ],
+        [
+          "Q2",
+          "The theoretical yield is always calculated from:",
+          "B",
+          "Only the limiting reagent is fully consumed; it fixes the product amount."
+        ],
+        [
+          "Q3",
+          "2 mol Al reacts with 2 mol Cl₂: 2Al + 3Cl₂ → 2AlCl₃. Limiting reagent:",
+          "B",
+          "2 mol Al need 3 mol Cl₂; only 2 mol Cl₂ available, so Cl₂ limits."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Pressure–volume relation",
+      "type": "curve-graph",
+      "xAxis": "Volume (V)",
+      "yAxis": "Pressure (P)",
+      "relation": "PV = constant at fixed temperature (Boyle's law)",
+      "shapeDescription": "Rectangular hyperbola; shifts outward at higher temperature",
+      "examUse": "Explain gas-law numericals and graph-based MCQs",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Limiting reactant and excess reactant — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Limiting reactant and excess reactant Stoichiometry diagram",
+      "schematic": true,
+      "nodes": [
+        "Calculations based on mole concept",
+        "Limiting reactant and excess reactant",
+        "Limiting reactant and excess reactant",
+        "2. Fundamental Conceptual Understanding",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Limiting reactant and excess reactant — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Limiting reactant and excess reactant labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Limiting reactant = smallest (moles ÷ coefficient); controls all product amounts.",
+        "Excess reactant = larger quotient; remains after reaction stops.",
+        "Theoretical yield from limiting reactant only; % yield = (actual/theoretical)×100.",
+        "Mole bridge: n = m/M — convert every reactant to moles before comparing; 28 g N₂ is 1 mol and 6 g H₂ is 3 mol, the numbers the ratio test needs.",
+        "Gas mole bridge: n = V/22.4 L at STP — 5.6 L of H₂ is 0.25 mol; gases enter stoichiometry through volume, not mass."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Limiting reactant and excess reactant",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "The limiting reactant (smallest mole/coefficient) controls theoretical yield; excess reactant remains. Theoretical yield from limiting reactant; % yield = (actual/theoretical)×100. Purity correction (impure mass × %/100) must precede mole calc. Industrial excess optimisation: air in combustion (λ=1.1–1.3), recycle in Haber/Contact processes. Figures: decision tree, ammonia synthesis, recycle loop, air-fuel ratio.",
+          "**mol ÷ coefficient** — the only valid comparison; raw mole counts mislead.",
+          "Limiting reactant = smallest (moles ÷ coefficient); controls all product amounts.",
+          "Excess reactant = larger quotient; remains after reaction stops."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Limiting reactant and excess reactant",
+          "2. Fundamental Conceptual Understanding",
+          "3. Scientific Definitions",
+          "4. Detailed Explanation",
+          "\"The limiting reactant is completely consumed and determines the maximum amount of product.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Mole bridge: n = m/M — convert every reactant to moles before comparing; 28 g N₂ is 1 mol and 6 g H₂ is 3 mol, the numbers the ratio test needs.",
+          "Gas mole bridge: n = V/22.4 L at STP — 5.6 L of H₂ is 0.25 mol; gases enter stoichiometry through volume, not mass.",
+          "Solution mole bridge: n = M × V(L) — 250 mL of 0.2 M HCl carries 0.05 mol; titration stoichiometry starts here.",
+          "Limiting test: compute n_i ÷ coefficient for each reactant — the SMALLEST quotient marks the limiting reagent; e.g. 1 mol N₂ (÷1 = 1) vs 1.5 mol H₂ (÷3 = 0.5) makes hydrogen limiting, capping NH₃ at 1 mol.",
+          "n_product = n_limiting × (coeff_product / coeff_limiting)"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "N₂ + 3H₂ → 2NH₃: 3 mol N₂, 6 mol H₂ → H₂ limiting (quotient 2 vs 3); NH₃ = 4 mol; N₂ excess 1 mol.",
+          "2H₂ + O₂ → 2H₂O: 2 mol H₂, 1 mol O₂ → stoichiometric (both quotient = 1); no limiting.",
+          "CaCO₃ → CaO + CO₂: 100 g (1 mol) → 56 g CaO theoretical; 47.6 g actual → 85% yield.",
+          "Combustion: fuel limiting, air excess (λ = 1.1–1.3) prevents CO."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ Compare masses directly to find limiting reactant. ✅ Must convert to moles and divide by coefficient.",
+          "❌ Calculate product from excess reactant. ✅ Product always from limiting reactant.",
+          "❌ Forget purity correction for impure samples. ✅ Pure mass = impure mass × (%/100) first.",
+          "❌ % yield > 100% is possible for efficient reactions. ✅ Means product impure/wet; true yield ≤ 100%."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"Divide each mole by its coefficient — smallest quotient = limiting.\"",
+          "Name the limiting reactant explicitly before computing — the method mark depends on it."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "SHORT (2 marks): Define limiting reactant and excess reactant.",
+          "SHORT (2 marks): State the mole/coefficient method for identifying limiting reactant."
+        ]
+      }
+    ]
+  }
 }

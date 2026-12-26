@@ -348,6 +348,425 @@
       "caption": "Archaebacteria habitat types",
       "imageUrl": null,
       "searchQuery": "archaebacteria types thermophile halophile diagram"
+    },
+    {
+      "title": "Monera: General introduction, structure of bacterial cell, mode of nutrition, bacterial growth; cyanobacteria (blue green algae) — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Monera: General introduction, structure of bacterial cell, mode of nutrition, bacterial growth; cyanobacteria (blue green algae) Introductory Microbiology diagram",
+      "schematic": true,
+      "nodes": [
+        "Introductory Microbiology",
+        "Monera: General introduction, structure of bacterial cell, mode of nutrition, bacterial growth; cyanobacteria (blue green algae)",
+        "1. Topic Introduction — Life at Its Simplest and Most Successful",
+        "2. General Characteristics of Monera and Bacteria",
+        "3. Mode of Nutrition in Bacteria",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Monera: General introduction, structure of bacterial cell, mode of nutrition, bacterial growth; cyanobacteria (blue green algae) — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Monera: General introduction, structure of bacterial cell, mode of nutrition, bacterial growth; cyanobacteria (blue green algae) labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Monera: prokaryotes — no nuclear envelope, 70S ribosomes, peptidoglycan wall, circular DNA + plasmids, binary fission in 20–30 min.",
+        "Shapes: coccus (diplo/strepto/staphylo), bacillus, spirillum, vibrio. Gram-positive violet/thick peptidoglycan; Gram-negative pink/thin + LPS.",
+        "Nutrition: photoautotrophic (cyanobacteria), chemoautotrophic (Nitrosomonas, Nitrobacter), saprophytic, parasitic, symbiotic (Rhizobium, E. coli).",
+        "Shapes: coccus, bacillus, spirillum, vibrio.",
+        "Growth: lag, log, stationary, death."
+      ],
+      "source": "hd-enrichment"
     }
-  ]
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "biology",
+    "unitId": "introductory-microbiology",
+    "syllabusIndex": 34,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [
+      "Virus: General introduction, structure and importance of virus, bacteriophage",
+      "Impacts of biotechnology in the field of microbiology"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "biology",
+    "category": "Structure & morphology",
+    "bloomLevel": "Understand",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Introductory Microbiology",
+    "nebPriorityScore": 56,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 34,
+    "nebQuestionNumbers": "Group B SAQ (5 marks)",
+    "askingPattern": "Group B SAQ (5 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Biology (Introductory Microbiology), \"Monera: General introduction, structure of bacterial cell, mode of nutrition, bacterial growth; cyanobacteria (blue green algae)\" is a structure & morphology topic. It is an entry concept of this unit. It prepares the learner for: Virus: General introduction, structure and importance of virus, bacteriophage; Impacts of biotechnology in the field of microbiology. NEB asks it through Group B SAQ (5 marks).",
+    "coreConcept": "Prokaryote = pre-nucleus: all defining Monera features (size, ribosomes, wall, replication speed) follow from lacking a nuclear envelope and organelles.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: Introductory Microbiology."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Prokaryote = pre-nucleus: all defining Monera features (size, ribosomes, wall, replication speed) follow from lacking a nuclear envelope and organelles."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Monera: prokaryotes — no nuclear envelope, 70S ribosomes, peptidoglycan wall, circular DNA + plasmids, binary fission in 20–30 min. · Shapes: coccus (diplo/strepto/staphylo), bacillus, spirillum, vibrio. Gram-positive violet/thick peptidoglycan; Gram-negative pink/thin + LPS. · Nutrition: photoautotrophic (cyanobacteria), chemoautotrophic (Nitrosomonas, Nitrobacter), saprophytic, parasitic, symbiotic (Rhizobium, E. coli). · Growth curve: lag → log → stationary → decline."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Shapes: coccus, bacillus, spirillum, vibrio. · Growth: lag, log, stationary, death."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Life at Its Simplest and Most Successful → 2. General Characteristics of Monera and Bacteria → 3. Mode of Nutrition in Bacteria → 4. Bacterial Growth"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Covers only: monera, structure of bacterial cell, mode of nutrition, bacterial growth (within Introductory Microbiology). · Out of scope here: topics of neighbouring units in Biology — don't mix them. · State the limit / condition where a formula or rule stops being valid before applying it."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Lactobacillus converts milk to curd: its lactic acid denatures casein proteins into the curd mesh — the same bacterium that sours milk also makes it a preserved food. · Rhizobium — legume nodule nitrogen fixation. · Nitrosomonas/Nitrobacter — nitrification steps of the nitrogen cycle."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Most-tested: characteristics + examples (2023, 2024), Gram staining (2024), cyanobacteria/N-fixation (2024), microbial economics (2024). · Diagram-worthy: labelled bacterial cell (capsule → wall → membrane → nucleoid → plasmid → flagellum), four-phase growth curve, Nostoc filament with heterocyst. · \"Gram+ = violet = thick wall; Gram− = pink = LPS shield.\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Introductory Microbiology",
+      "Read the core definition: Prokaryote = pre-nucleus: all defining Monera features (size, ribosomes, wall, replication speed) follow from lacking a nuclear envelope and…",
+      "Study 1. Topic Introduction — Life at Its Simplest and Most Successful",
+      "Study 2. General Characteristics of Monera and Bacteria",
+      "Study 3. Mode of Nutrition in Bacteria",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Life at Its Simplest and Most Successful",
+        "2. General Characteristics of Monera and Bacteria",
+        "3. Mode of Nutrition in Bacteria",
+        "4. Bacterial Growth"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "G…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "O…",
+        "St…"
+      ],
+      "applications": [
+        "…",
+        "*…",
+        "**…",
+        "***…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…",
+        "**…",
+        "**M…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "A…"
+      ],
+      "examFocus": [
+        "…",
+        "D…",
+        "\"G…"
+      ]
+    },
+    "summary": "Monera holds the prokaryotes: bacteria are unicellular cells of 0.5–5 µm with a peptidoglycan wall, 70S ribosomes, a naked circular nucleoid plus plasmids, and no membrane-bound organelles; they take coccus, bacillus, spirillum and vibrio shapes, divide by binary fission in about twenty minutes, and grow through lag, log, stationary and decline phases. They feed as photoautotrophs (cyanobacteria), chemoautotrophs (Nitrosomonas), saprophytes, parasites or symbionts (Rhizobium, E. coli). Cyanobacteria add chlorophyll a, phycocyanin and heterocysts — nitrogenase chambers that fix N2 for rice paddies via Anabaena in Azolla. Economically bacteria give curd, antibiotics, compost, sewage treatment and insulin, but also cholera, typhoid, TB and food spoilage — the twin faces of the most successful cells on Earth."
+  },
+  "comprehension": {
+    "bloomLevel": "Understand",
+    "conceptualQuestions": [
+      "**Q.** What are plasmids?\n\n**Answer.** Small, **circular, self-replicating accessory DNA molecules** in bacteria, separate from the nucleoid chromosome. They carry non-essential but useful genes — antibiotic resistance, fertility factors, toxin genes — and copy independently, which is exactly why engineered plasmids serve as the **vectors of genetic engineering**.",
+      "**Q.** What is an endospore?\n\n**Answer.** A highly resistant, **dehydrated resting structure** formed inside certain bacteria (*Bacillus*, *Clostridium*). It survives boiling, drying, disinfectants and even years of waiting, and **germinates** back into a vegetative cell when conditions improve — the reason autoclaving, not mere boiling, sterilises instruments.",
+      "Lactobacillus converts milk to curd: its lactic acid denatures casein proteins into the curd mesh — the same bacterium that sours milk also makes it a preserved food.",
+      "***Rhizobium*** — legume nodule nitrogen fixation.",
+      "***Nitrosomonas/Nitrobacter*** — nitrification steps of the nitrogen cycle."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Monera: General introduction, structure of bacterial cell, mode of nutrition, bacterial growth; cyanobacteria (blue green algae)\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Monera: General introduction, structure of bacterial cell, mode of nutrition, bacterial growth; cyanobacteria (blue green algae) — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Monera: prokaryotes — no nuclear envelope, 70S ribosomes, peptidoglycan wall, circular DNA + plasmids, binary fission in 20–30 min.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Shapes: coccus (diplo/strepto/staphylo), bacillus, spirillum, vibrio. Gram-positive violet/thick peptidoglycan; Gram-negative pink/thin + LPS.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "Nutrition: photoautotrophic (cyanobacteria), chemoautotrophic (Nitrosomonas, Nitrobacter), saprophytic, parasitic, symbiotic (Rhizobium, E. coli).",
+          "concept"
+        ],
+        [
+          "Key point 4",
+          "Growth curve: lag → log → stationary → decline.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Shapes: coccus, bacillus, spirillum, vibrio.",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Growth: lag, log, stationary, death.",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Nucleoid vs nucleus",
+          "the nucleoid is an unenclosed DNA region; a nucleus has a double membrane — bacteria have the former only."
+        ],
+        [
+          "Heterocyst vs vegetative cell",
+          "heterocyst = thick-walled nitrogen-fixing cell without oxygenic photosynthesis; vegetative cells photosynthesise."
+        ],
+        [
+          "Pili vs flagella",
+          "pili are attachment/conjugation hairs; flagella are rotary motility organelles."
+        ],
+        [
+          "Mesosome vs mitochondrion",
+          "mesosome = plasma-membrane infolding in bacteria; mitochondrion = eukaryotic organelle absent in prokaryotes."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Shapes: coccus, bacillus, spirillum, vibrio.",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Growth: lag, log, stationary, death.",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "\"Gram+ = violet = thick wall; Gram− = pink = LPS shield.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Bacterial ribosomes are",
+          "B"
+        ],
+        [
+          "Q2",
+          "A heterocyst is used for",
+          "B"
+        ],
+        [
+          "Q3",
+          "The log phase of a culture is",
+          "B"
+        ],
+        [
+          "Q4",
+          "Cyanobacteria are placed in Monera because they",
+          "B"
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Population growth curve",
+      "type": "curve-graph",
+      "xAxis": "Time",
+      "yAxis": "Population size (N)",
+      "relation": "Exponential (J-shaped) vs logistic (S-shaped) growth",
+      "shapeDescription": "J-curve under unlimited resources; S-curve approaching carrying capacity K",
+      "examUse": "Compare exponential and logistic growth in Biology LAQ",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Monera: General introduction, structure of bacterial cell, mode of nutrition, bacterial growth; cyanobacteria (blue green algae) — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Monera: General introduction, structure of bacterial cell, mode of nutrition, bacterial growth; cyanobacteria (blue green algae) Introductory Microbiology diagram",
+      "schematic": true,
+      "nodes": [
+        "Introductory Microbiology",
+        "Monera: General introduction, structure of bacterial cell, mode of nutrition, bacterial growth; cyanobacteria (blue green algae)",
+        "1. Topic Introduction — Life at Its Simplest and Most Successful",
+        "2. General Characteristics of Monera and Bacteria",
+        "3. Mode of Nutrition in Bacteria",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Monera: General introduction, structure of bacterial cell, mode of nutrition, bacterial growth; cyanobacteria (blue green algae) — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Monera: General introduction, structure of bacterial cell, mode of nutrition, bacterial growth; cyanobacteria (blue green algae) labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Monera: prokaryotes — no nuclear envelope, 70S ribosomes, peptidoglycan wall, circular DNA + plasmids, binary fission in 20–30 min.",
+        "Shapes: coccus (diplo/strepto/staphylo), bacillus, spirillum, vibrio. Gram-positive violet/thick peptidoglycan; Gram-negative pink/thin + LPS.",
+        "Nutrition: photoautotrophic (cyanobacteria), chemoautotrophic (Nitrosomonas, Nitrobacter), saprophytic, parasitic, symbiotic (Rhizobium, E. coli).",
+        "Shapes: coccus, bacillus, spirillum, vibrio.",
+        "Growth: lag, log, stationary, death."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Monera: General introduction, structure of bacterial cell, mode of nutrition, bacterial growth; cyanobacteria (blue green algae)",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Monera holds the prokaryotes: bacteria are unicellular cells of 0.5–5 µm with a peptidoglycan wall, 70S ribosomes, a naked circular nucleoid plus plasmids, and no membrane-bound organelles; they take coccus, bacillus, spirillum and vibrio shapes, divide by binary fission in about twenty minutes, and grow through lag, log, stationary and decline phases. They feed as photoautotrophs (cyanobacteria), chemoautotrophs (Nitrosomonas), saprophytes, parasites or symbionts (Rhizobium, E. coli). Cyanobacteria add chlorophyll a, phycocyanin and heterocysts — nitrogenase chambers that fix N2 for rice paddies via Anabaena in Azolla. Economically bacteria give curd, antibiotics, compost, sewage treatment and insulin, but also cholera, typhoid, TB and food spoilage — the twin faces of the most successful cells on Earth.",
+          "**Prokaryote = pre-nucleus:** all defining Monera features (size, ribosomes, wall, replication speed) follow from lacking a nuclear envelope and organelles.",
+          "Monera: prokaryotes — no nuclear envelope, 70S ribosomes, peptidoglycan wall, circular DNA + plasmids, binary fission in 20–30 min.",
+          "Shapes: coccus (diplo/strepto/staphylo), bacillus, spirillum, vibrio. Gram-positive violet/thick peptidoglycan; Gram-negative pink/thin + LPS."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Life at Its Simplest and Most Successful",
+          "2. General Characteristics of Monera and Bacteria",
+          "3. Mode of Nutrition in Bacteria",
+          "4. Bacterial Growth",
+          "\"In the twentieth minute, one bacterium becomes two — and the exponential world begins.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Shapes: coccus, bacillus, spirillum, vibrio.",
+          "Growth: lag, log, stationary, death."
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Lactobacillus converts milk to curd: its lactic acid denatures casein proteins into the curd mesh — the same bacterium that sours milk also makes it a preserved food.",
+          "***Rhizobium*** — legume nodule nitrogen fixation.",
+          "***Nitrosomonas/Nitrobacter*** — nitrification steps of the nitrogen cycle.",
+          "***Anabaena azollae*** — symbiont of Azolla; rice biofertiliser."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**Nucleoid vs nucleus:** the nucleoid is an unenclosed DNA region; a nucleus has a double membrane — bacteria have the former only.",
+          "**Heterocyst vs vegetative cell:** heterocyst = thick-walled nitrogen-fixing cell without oxygenic photosynthesis; vegetative cells photosynthesise.",
+          "**Pili vs flagella:** pili are attachment/conjugation hairs; flagella are rotary motility organelles.",
+          "**Mesosome vs mitochondrion:** mesosome = plasma-membrane infolding in bacteria; mitochondrion = eukaryotic organelle absent in prokaryotes."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"Gram+ = violet = thick wall; Gram− = pink = LPS shield.\"",
+          "Most-tested: characteristics + examples (2023, 2024), Gram staining (2024), cyanobacteria/N-fixation (2024), microbial economics (2024).",
+          "Diagram-worthy: labelled bacterial cell (capsule → wall → membrane → nucleoid → plasmid → flagellum), four-phase growth curve, Nostoc filament with heterocyst."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks)",
+          "**Q.** What are plasmids?\n\n**Answer.** Small, **circular, self-replicating accessory DNA molecules** in bacteria, separate from the nucleoid chromosome. They carry non-essential but useful genes — antibiotic resistance, fertility factors, toxin genes — and copy independently, which is exactly why engineered plasmids serve as the **vectors of genetic engineering**.",
+          "**Q.** What is an endospore?\n\n**Answer.** A highly resistant, **dehydrated resting structure** formed inside certain bacteria (*Bacillus*, *Clostridium*). It survives boiling, drying, disinfectants and even years of waiting, and **germinates** back into a vegetative cell when conditions improve — the reason autoclaving, not mere boiling, sterilises instruments."
+        ]
+      }
+    ]
+  }
 }

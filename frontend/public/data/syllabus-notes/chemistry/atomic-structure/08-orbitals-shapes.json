@@ -305,6 +305,438 @@
       "caption": "Thomson plum pudding model vs Rutherford",
       "imageUrl": null,
       "searchQuery": "Thomson plum pudding Rutherford model comparison"
+    },
+    {
+      "title": "Orbitals and shape of s and p orbitals only — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Orbitals and shape of s and p orbitals only Atomic Structure diagram",
+      "schematic": true,
+      "nodes": [
+        "Quantum numbers",
+        "Orbitals and shape of s and p orbitals only",
+        "1. Meaning of an orbital",
+        "2. Orbital vs orbit",
+        "Deep dive — reading the shapes: nodes, lobes and orientation",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Orbitals and shape of s and p orbitals only — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Orbitals and shape of s and p orbitals only labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Orbitals are |ψ|² probability maps: the region where the electron is likely to be found — not fixed paths; each orbital holds up to two electrons of opposite spin.",
+        "Shape of s orbitals: spherical at every n (1s, 2s, 3s…) with n−1 radial nodes inside — a 3s orbital carries two internal spherical surfaces where probability is zero.",
+        "p orbitals: dumbbell-shaped along one axis, three of them (pₓ, p_y, p_z) mutually perpendicular, each with one nodal plane through the nucleus — the geometry that hybridisation later uses to build sp³, sp² and sp bonds.",
+        "$$\\text{radial nodes}=n-l-1,\\quad \\text{angular nodes}=l,\\quad \\text{total}=n-1$$",
+        "$$\\text{orbitals in a subshell}=2l+1;\\qquad \\text{capacity}=2(2l+1)$$"
+      ],
+      "source": "hd-enrichment"
     }
-  ]
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "atomic-structure",
+    "syllabusIndex": 131,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Elementary idea of quantum mechanical model: de Broglie's wave equation",
+      "Heisenberg's Uncertainty Principle and concept of probability",
+      "Quantum numbers"
+    ],
+    "leadsTo": [
+      "Aufbau principle, Pauli's exclusion principle, Hund's rule and electronic configurations of atoms and ions (up to atomic no. 30)"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Structure & morphology",
+    "bloomLevel": "Understand",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Atomic Structure",
+    "nebPriorityScore": 47,
+    "nebPriorityTier": "low",
+    "nebPriorityRank": 131,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (Atomic Structure), \"Orbitals and shape of s and p orbitals only\" is a structure & morphology topic. It builds on: Heisenberg's Uncertainty Principle and concept of probability; Quantum numbers. It prepares the learner for: Aufbau principle, Pauli's exclusion principle, Hund's rule and electronic configurations of atoms and ions (up to atomic no. 30). NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "s orbitals are spherical: probability density depends only on distance from the nucleus — the same in every direction. Example: 1s is a simple sphere; 2s adds an inner node (a zero-probability shell).",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Heisenberg's Uncertainty Principle and concept of probability and Quantum numbers before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "s orbitals are spherical: probability density depends only on distance from the nucleus — the same in every direction. Example: 1s is a simple sphere; 2s adds an inner node (a zero-probability shell)."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Orbitals are |ψ|² probability maps: the region where the electron is likely to be found — not fixed paths; each orbital holds up to two electrons of opposite spin. · Shape of s orbitals: spherical at every n (1s, 2s, 3s…) with n−1 radial nodes inside — a 3s orbital carries two internal spherical surfaces where probability is zero. · p orbitals: dumbbell-shaped along one axis, three of them (pₓ, p_y, p_z) mutually perpendicular, each with one nodal plane through the nucleus — the geometry that hybridisation later uses to build sp³, sp² and sp bonds. · s orbitals are spherical: probability density depends only on distance from the nucleus — the same in every direction. Example: 1s is a simple sphere; 2s adds an inner node (a zero-probability shell)."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "$$\\text{radial nodes}=n-l-1,\\quad \\text{angular nodes}=l,\\quad \\text{total}=n-1$$ · $$\\text{orbitals in a subshell}=2l+1;\\qquad \\text{capacity}=2(2l+1)$$ · $$\\mu=\\sqrt{u(u+2)}\\ \\text{BM};\\qquad \\text{shell capacities }2,\\ 8,\\ 18,\\ 32$$ · $$\\text{radial nodes}=n-1\\ (s);\\qquad P(r)=4\\pi r^{2}|\\psi|^{2}\\ (\\text{radial probability})$$"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Meaning of an orbital → 2. Orbital vs orbit → Deep dive — reading the shapes: nodes, lobes and orientation → 3. Shape of s orbitals"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Covers only: orbitals, shape of s, p orbitals only (within Atomic Structure). · Out of scope here: topics of neighbouring units in Chemistry — don't mix them. · State the limit / condition where a formula or rule stops being valid before applying it."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Problem: Total nodes in a 3p orbital? Solution: radial = n − l − 1 = 1; angular = l = 1; total = n − 1 = 2. · Problem: How many electrons fill all p orbitals of the n = 3 shell? Solution: 2l + 1 = 3 orbitals × 2 = 6 electrons. · Problem: Draw the box diagram for V (Z = 23). Solution: [Ar] 4s ↑↓, 3d ↑ ↑ ↑ → three unpaired d electrons, μ ≈ √15 ≈ 3.87 BM."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Shape + orientation + quantum-number link for s and p orbitals — three marks. · Shape-memory set: s = sphere, p = dumbbell (3 orientations), d = cloverleaf (5 orientations) — quote the count and the shape in one line each. · Nodal arithmetic: total nodes = n − 1, angular = l, radial = n − l − 1 — verify any orbital's picture in one line."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Quantum numbers",
+      "Read the core definition: s orbitals are spherical: probability density depends only on distance from the nucleus — the same in every direction. Example: 1s is a simp…",
+      "Study 1. Meaning of an orbital",
+      "Study 2. Orbital vs orbit",
+      "Study Deep dive — reading the shapes: nodes, lobes and orientation",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "s…",
+        "p…"
+      ],
+      "mechanism": [
+        "1. Meaning of an orbital",
+        "2. Orbital vs orbit",
+        "Deep dive — reading the shapes: nodes, lobes and orientation",
+        "3. Shape of s orbitals"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "$…",
+        "$$…",
+        "$$\\…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "O…",
+        "St…"
+      ],
+      "applications": [
+        "…",
+        "*…",
+        "**…",
+        "**P…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…",
+        "❌ p…"
+      ],
+      "workedPractice": [
+        "…",
+        "F…",
+        "Wh…",
+        "Ske…"
+      ],
+      "examFocus": [
+        "…",
+        "S…",
+        "No…"
+      ]
+    },
+    "summary": "Orbitals and shape of s and p orbitals only (Atomic Structure, Chemistry, class-11-notes) covers Orbitals, shape of s, p orbitals only. Master the standard form, the sub-ideas and one worked example; most exam questions on this topic are built from exactly these."
+  },
+  "comprehension": {
+    "bloomLevel": "Understand",
+    "conceptualQuestions": [
+      "How do the shapes of s and p orbitals explain directional versus non-directional bonding?",
+      "For n = 2, list all orbitals with their l and m values and draw their shapes.",
+      "Why is a nodal plane essential to the shape of a p orbital?",
+      "**Problem:** Total nodes in a 3p orbital? **Solution:** radial = n − l − 1 = 1; angular = l = 1; total = n − 1 = 2.",
+      "**Problem:** How many electrons fill all p orbitals of the n = 3 shell? **Solution:** 2l + 1 = 3 orbitals × 2 = 6 electrons."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Orbitals and shape of s and p orbitals only\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Orbitals and shape of s and p orbitals only — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Orbitals are |ψ|² probability maps: the region where the electron is likely to be found — not fixed paths; each orbital holds up to two electrons of opposite spin.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Shape of s orbitals: spherical at every n (1s, 2s, 3s…) with n−1 radial nodes inside — a 3s orbital carries two internal spherical surfaces where probability is zero.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "p orbitals: dumbbell-shaped along one axis, three of them (pₓ, p_y, p_z) mutually perpendicular, each with one nodal plane through the nucleus — the geometry that hybridisation later uses to build sp³, sp² and sp bonds.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "$$\\text{radial nodes}=n-l-1,\\quad \\text{angular nodes}=l,\\quad \\text{total}=n-1$$",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "$$\\text{orbitals in a subshell}=2l+1;\\qquad \\text{capacity}=2(2l+1)$$",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "$$\\mu=\\sqrt{u(u+2)}\\ \\text{BM};\\qquad \\text{shell capacities }2,\\ 8,\\ 18,\\ 32$$",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ Orbit and orbital mean the same thing. ✅ Orbit = fixed 2D path; orbital = 3D probability region."
+        ],
+        [
+          "Common error",
+          "❌ A p orbital has two lobes, so it holds two electrons in each lobe. ✅ The lobes together form one orbital, which holds a pair of electrons of opposite spin."
+        ],
+        [
+          "Common error",
+          "❌ s orbitals become dumbbell-shaped in higher shells. ✅ All s orbitals stay spherical; only size and nodes change with n."
+        ],
+        [
+          "Common error",
+          "❌ px, py and pz have different energies in an isolated atom. ✅ They are degenerate; a magnetic or ligand field is needed to split them."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "$$\\text{radial nodes}=n-l-1,\\quad \\text{angular nodes}=l,\\quad \\text{total}=n-1$$",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "$$\\text{orbitals in a subshell}=2l+1;\\qquad \\text{capacity}=2(2l+1)$$",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "$$\\mu=\\sqrt{u(u+2)}\\ \\text{BM};\\qquad \\text{shell capacities }2,\\ 8,\\ 18,\\ 32$$",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Shape-memory set: s = sphere, p = dumbbell (3 orientations), d = cloverleaf (5 orientations) — quote the count and the shape in one line each.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Nodal arithmetic: total nodes = n − 1, angular = l, radial = n − l − 1 — verify any orbital's picture in one line.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The number of p orbitals in a shell is:",
+          "B",
+          "m = −1, 0, +1."
+        ],
+        [
+          "Q2",
+          "An orbital is a region of:",
+          "B",
+          "|ψ|²."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Orbitals and shape of s and p orbitals only — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Orbitals and shape of s and p orbitals only Atomic Structure diagram",
+      "schematic": true,
+      "nodes": [
+        "Quantum numbers",
+        "Orbitals and shape of s and p orbitals only",
+        "1. Meaning of an orbital",
+        "2. Orbital vs orbit",
+        "Deep dive — reading the shapes: nodes, lobes and orientation",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Orbitals and shape of s and p orbitals only — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Orbitals and shape of s and p orbitals only labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Orbitals are |ψ|² probability maps: the region where the electron is likely to be found — not fixed paths; each orbital holds up to two electrons of opposite spin.",
+        "Shape of s orbitals: spherical at every n (1s, 2s, 3s…) with n−1 radial nodes inside — a 3s orbital carries two internal spherical surfaces where probability is zero.",
+        "p orbitals: dumbbell-shaped along one axis, three of them (pₓ, p_y, p_z) mutually perpendicular, each with one nodal plane through the nucleus — the geometry that hybridisation later uses to build sp³, sp² and sp bonds.",
+        "$$\\text{radial nodes}=n-l-1,\\quad \\text{angular nodes}=l,\\quad \\text{total}=n-1$$",
+        "$$\\text{orbitals in a subshell}=2l+1;\\qquad \\text{capacity}=2(2l+1)$$"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Orbitals and shape of s and p orbitals only",
+    "classification": "NEB low priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "s orbitals are spherical: probability density depends only on distance from the nucleus — the same in every direction. Example: 1s is a simple sphere; 2s adds an inner node (a zero-probability shell).",
+          "p orbitals are dumbbell-shaped along the axes: three of them (pₓ, p_y, p_z) at right angles, each with a nodal plane through the nucleus. Example: p_z has zero probability in the xy-plane — the node is the shape's boundary.",
+          "d orbitals begin with n = 3: five shapes — four cloverleafs and one (d_z²) with a doughnut ring — the beginning of transition-metal chemistry. Example: the d_xy lobes lie between the axes, the geometry behind ligand-field splitting.",
+          "Orbitals are |ψ|² probability maps: the region where the electron is likely to be found — not fixed paths; each orbital holds up to two electrons of opposite spin.",
+          "Shape of s orbitals: spherical at every n (1s, 2s, 3s…) with n−1 radial nodes inside — a 3s orbital carries two internal spherical surfaces where probability is zero."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Meaning of an orbital",
+          "2. Orbital vs orbit",
+          "Deep dive — reading the shapes: nodes, lobes and orientation",
+          "3. Shape of s orbitals",
+          "Orbital shapes represent surfaces of constant probability density, not paths of the electron.",
+          "The number and orientation of orbitals increase with shell: one s, three p, five d, seven f."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "$$\\text{radial nodes}=n-l-1,\\quad \\text{angular nodes}=l,\\quad \\text{total}=n-1$$",
+          "$$\\text{orbitals in a subshell}=2l+1;\\qquad \\text{capacity}=2(2l+1)$$",
+          "$$\\mu=\\sqrt{u(u+2)}\\ \\text{BM};\\qquad \\text{shell capacities }2,\\ 8,\\ 18,\\ 32$$",
+          "$$\\text{radial nodes}=n-1\\ (s);\\qquad P(r)=4\\pi r^{2}|\\psi|^{2}\\ (\\text{radial probability})$$"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "**Problem:** Total nodes in a 3p orbital? **Solution:** radial = n − l − 1 = 1; angular = l = 1; total = n − 1 = 2.",
+          "**Problem:** How many electrons fill all p orbitals of the n = 3 shell? **Solution:** 2l + 1 = 3 orbitals × 2 = 6 electrons.",
+          "**Problem:** Draw the box diagram for V (Z = 23). **Solution:** [Ar] 4s ↑↓, 3d ↑ ↑ ↑ → three unpaired d electrons, μ ≈ √15 ≈ 3.87 BM.",
+          "**Problem:** Compare the probability of finding the 1s electron at r = a₀ and r = 0. **Solution:** the *radial probability* 4πr²|ψ|² vanishes at r = 0 (the r² factor) and peaks at a₀ — even though |ψ|² itself is largest at the nucleus; the two curves answer different questions."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ Orbit and orbital mean the same thing. ✅ Orbit = fixed 2D path; orbital = 3D probability region.",
+          "❌ A p orbital has two lobes, so it holds two electrons in each lobe. ✅ The lobes together form one orbital, which holds a pair of electrons of opposite spin.",
+          "❌ s orbitals become dumbbell-shaped in higher shells. ✅ All s orbitals stay spherical; only size and nodes change with n.",
+          "❌ px, py and pz have different energies in an isolated atom. ✅ They are degenerate; a magnetic or ligand field is needed to split them."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Shape-memory set: s = sphere, p = dumbbell (3 orientations), d = cloverleaf (5 orientations) — quote the count and the shape in one line each.",
+          "Nodal arithmetic: total nodes = n − 1, angular = l, radial = n − l − 1 — verify any orbital's picture in one line.",
+          "Shape + orientation + quantum-number link for s and p orbitals — three marks."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "How do the shapes of s and p orbitals explain directional versus non-directional bonding?",
+          "For n = 2, list all orbitals with their l and m values and draw their shapes."
+        ]
+      }
+    ]
+  }
 }

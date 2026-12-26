@@ -139,5 +139,388 @@
   "importantStatements": [
     "When two elements combine to form more than one compound, the masses of one that combine with a fixed mass of the other are in simple whole-number ratios.",
     "The law follows from atoms combining as indivisible whole units."
-  ]
+  ],
+  "summary": "Dalton's own law: the full statement, the standard data sets (CO/CO₂, H₂O/H₂O₂, nitrogen oxides) and the method of showing whole-number ratios — the NEB calculation pattern.",
+  "diagrams": [
+    {
+      "title": "Laws of stoichiometry — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Laws of stoichiometry  diagram",
+      "schematic": true,
+      "nodes": [
+        "Dalton's atomic theory and its postulates",
+        "Laws of stoichiometry",
+        "Focus of this tab",
+        "Statement and history",
+        "Standard data sets",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Laws of stoichiometry — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Laws of stoichiometry labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Two elements forming several compounds use masses in simple whole-number ratios: carbon with oxygen gives CO (C:O = 12:16) and CO₂ (12:32) — oxygen ratio 1:2.",
+        "$$\\frac{m_{O}\\ (\\text{in oxide 2})}{m_{O}\\ (\\text{in oxide 1})}=\\frac{\\text{simple integer}}{1}\\ (\\text{fixed mass of the other element})$$"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "stoichiometry",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Dalton's atomic theory and its postulates"
+    ],
+    "leadsTo": [
+      "Avogadro's law and some deductions: molecular mass and vapour density, molecular mass and volume of gas, molecular mass and number of particles",
+      "Mole and its relation with mass, volume and number of particles",
+      "Calculations based on mole concept"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Law & principle",
+    "bloomLevel": "Understand",
+    "difficulty": "Intermediate",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (), \"Laws of stoichiometry\" is a law & principle topic. It builds on: Dalton's atomic theory and its postulates. It prepares the learner for: Avogadro's law and some deductions: molecular mass and vapour density, molecular mass and volume of gas, molecular mass and number of particles; Mole and its relation with mass, volume and number of particles.",
+    "coreConcept": "Multiple proportions is Dalton's theory made data: fixed atoms combine as units, so extra atoms arrive in whole numbers. Example: N₂O, NO, N₂O₃, NO₂, N₂O₅ — five nitrogen oxides, oxygen masses 1:2:3:4:5 for fixed nitrogen — the law's textbook exhibit.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Dalton's atomic theory and its postulates before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Multiple proportions is Dalton's theory made data: fixed atoms combine as units, so extra atoms arrive in whole numbers. Example: N₂O, NO, N₂O₃, NO₂, N₂O₅ — five nitrogen oxides, oxygen masses 1:2:3:4:5 for fixed nitrogen — the law's textbook exhibit."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Two elements forming several compounds use masses in simple whole-number ratios: carbon with oxygen gives CO (C:O = 12:16) and CO₂ (12:32) — oxygen ratio 1:2. · Multiple proportions is Dalton's theory made data: fixed atoms combine as units, so extra atoms arrive in whole numbers. Example: N₂O, NO, N₂O₃, NO₂, N₂O₅ — five nitrogen oxides, oxygen masses 1:2:3:4:5 for fixed nitrogen — the law's textbook exhibit. · The law presupposes definite proportions: each compound must first be definite before multiples can be compared — the two laws form a sequence."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "$$\\frac{m_{O}\\ (\\text{in oxide 2})}{m_{O}\\ (\\text{in oxide 1})}=\\frac{\\text{simple integer}}{1}\\ (\\text{fixed mass of the other element})$$"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Focus of this tab → Statement and history → Standard data sets → Deep dive — the data sets that made Dalton famous"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Problem: Two oxides of metal M contain 50% and 40% oxygen respectively. Show multiple proportions. Solution: per 100 g: oxide 1 has 50 g M : 50 g O → per 1 g M, 1 g O; oxide 2 has 60 g M : 40 g O → per 1 g M, 0.667 g O. Ratio of oxygen masses = 1 : 0.667 = 3 : 2 — a simple whole-number ratio. · State the law of multiple proportions and verify it with CO and CO₂ data. · Two oxides of a metal contain 50% and 40% oxygen. Show that the data obey the law."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Each law needs a statement + a named example — the pair is the answer. · Compute the ratio table: fix one element's mass, divide the other's masses across compounds, reduce to small integers — the numerical proof. · Name the compound pair (CO/CO₂ or N₂O/NO) and quote the ratio — one concrete pair carries the answer."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Dalton's atomic theory and its postulates",
+      "Read the core definition: Multiple proportions is Dalton's theory made data: fixed atoms combine as units, so extra atoms arrive in whole numbers. Example: N₂O, NO, N…",
+      "Study Focus of this tab",
+      "Study Statement and history",
+      "Study Standard data sets",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "M…",
+        "Th…"
+      ],
+      "mechanism": [
+        "Focus of this tab",
+        "Statement and history",
+        "Standard data sets",
+        "Deep dive — the data sets that made Dalton famous"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "S…",
+        "Tw…",
+        "Exp…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…"
+      ],
+      "workedPractice": [
+        "…",
+        "S…"
+      ],
+      "examFocus": [
+        "…",
+        "C…",
+        "Na…"
+      ]
+    },
+    "summary": "Dalton's own law: the full statement, the standard data sets (CO/CO₂, H₂O/H₂O₂, nitrogen oxides) and the method of showing whole-number ratios — the NEB calculation pattern."
+  },
+  "comprehension": {
+    "bloomLevel": "Understand",
+    "conceptualQuestions": [
+      "Question bank: four laws + examples.",
+      "**Problem:** Two oxides of metal M contain 50% and 40% oxygen respectively. Show multiple proportions. **Solution:** per 100 g: oxide 1 has 50 g M : 50 g O → per 1 g M, 1 g O; oxide 2 has 60 g M : 40 g O → per 1 g M, 0.667 g O. Ratio of oxygen masses = 1 : 0.667 = 3 : 2 — a simple whole-number ratio.",
+      "Explain: Two elements forming several compounds use masses in simple whole-number ratios: carbon with oxygen gives CO (C:O = 12:16) and CO₂ (12:32) — oxygen ratio 1:2."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Laws of stoichiometry\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Laws of stoichiometry — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Two elements forming several compounds use masses in simple whole-number ratios: carbon with oxygen gives CO (C:O = 12:16) and CO₂ (12:32) — oxygen ratio 1:2.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "$$\\frac{m_{O}\\ (\\text{in oxide 2})}{m_{O}\\ (\\text{in oxide 1})}=\\frac{\\text{simple integer}}{1}\\ (\\text{fixed mass of the other element})$$",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Multiple proportions is Dalton's theory made data: fixed atoms combine as units, so extra atoms arrive in whole numbers. Example: N₂O, NO, N₂O₃, NO₂, N₂O₅ — five nitrogen oxides, oxygen masses 1:2:3:4:5 for fixed nitroge…",
+          "definition"
+        ],
+        [
+          "Core concept",
+          "The law presupposes definite proportions: each compound must first be definite before multiples can be compared — the two laws form a sequence.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ The law compares masses of both elements. ✅ One element's mass is held fixed; the other's varies in whole-number ratios."
+        ],
+        [
+          "Common error",
+          "❌ CO and CO₂ show definite proportions. ✅ Each compound separately follows definite proportions; the pair demonstrates multiple proportions."
+        ],
+        [
+          "❌ Any ratio qualifies as 'small whole number'. ✅ It must be genuinely integral (1",
+          "2, 2 — 3); 1 — 1.49 signals analytical error."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "$$\\frac{m_{O}\\ (\\text{in oxide 2})}{m_{O}\\ (\\text{in oxide 1})}=\\frac{\\text{simple integer}}{1}\\ (\\text{fixed mass of the other element})$$",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Compute the ratio table: fix one element's mass, divide the other's masses across compounds, reduce to small integers — the numerical proof.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Name the compound pair (CO/CO₂ or N₂O/NO) and quote the ratio — one concrete pair carries the answer.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "CO and CO₂ demonstrate:",
+          "B",
+          "Fixed oxygen ratio 1:2."
+        ],
+        [
+          "Q2",
+          "The law of definite proportions was given by:",
+          "B",
+          "Constant composition."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Laws of stoichiometry — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Laws of stoichiometry  diagram",
+      "schematic": true,
+      "nodes": [
+        "Dalton's atomic theory and its postulates",
+        "Laws of stoichiometry",
+        "Focus of this tab",
+        "Statement and history",
+        "Standard data sets",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Laws of stoichiometry — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Laws of stoichiometry labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Two elements forming several compounds use masses in simple whole-number ratios: carbon with oxygen gives CO (C:O = 12:16) and CO₂ (12:32) — oxygen ratio 1:2.",
+        "$$\\frac{m_{O}\\ (\\text{in oxide 2})}{m_{O}\\ (\\text{in oxide 1})}=\\frac{\\text{simple integer}}{1}\\ (\\text{fixed mass of the other element})$$"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Laws of stoichiometry",
+    "classification": "Syllabus topic",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Dalton's own law: the full statement, the standard data sets (CO/CO₂, H₂O/H₂O₂, nitrogen oxides) and the method of showing whole-number ratios — the NEB calculation pattern.",
+          "Multiple proportions is Dalton's theory made data: fixed atoms combine as units, so extra atoms arrive in whole numbers. Example: N₂O, NO, N₂O₃, NO₂, N₂O₅ — five nitrogen oxides, oxygen masses 1:2:3:4:5 for fixed nitrogen — the law's textbook exhibit.",
+          "The law presupposes definite proportions: each compound must first be definite before multiples can be compared — the two laws form a sequence.",
+          "Two elements forming several compounds use masses in simple whole-number ratios: carbon with oxygen gives CO (C:O = 12:16) and CO₂ (12:32) — oxygen ratio 1:2."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Focus of this tab",
+          "Statement and history",
+          "Standard data sets",
+          "Deep dive — the data sets that made Dalton famous",
+          "When two elements combine to form more than one compound, the masses of one that combine with a fixed mass of the other are in simple whole-number ratios.",
+          "The law follows from atoms combining as indivisible whole units."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "$$\\frac{m_{O}\\ (\\text{in oxide 2})}{m_{O}\\ (\\text{in oxide 1})}=\\frac{\\text{simple integer}}{1}\\ (\\text{fixed mass of the other element})$$"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "**Problem:** Two oxides of metal M contain 50% and 40% oxygen respectively. Show multiple proportions. **Solution:** per 100 g: oxide 1 has 50 g M : 50 g O → per 1 g M, 1 g O; oxide 2 has 60 g M : 40 g O → per 1 g M, 0.667 g O. Ratio of oxygen masses = 1 : 0.667 = 3 : 2 — a simple whole-number ratio."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ The law compares masses of both elements. ✅ One element's mass is held fixed; the other's varies in whole-number ratios.",
+          "❌ CO and CO₂ show definite proportions. ✅ Each compound separately follows definite proportions; the *pair* demonstrates multiple proportions.",
+          "❌ Any ratio qualifies as 'small whole number'. ✅ It must be genuinely integral (1 : 2, 2 : 3); 1 : 1.49 signals analytical error."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Compute the ratio table: fix one element's mass, divide the other's masses across compounds, reduce to small integers — the numerical proof.",
+          "Name the compound pair (CO/CO₂ or N₂O/NO) and quote the ratio — one concrete pair carries the answer.",
+          "Each law needs a statement + a named example — the pair is the answer."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Question bank: four laws + examples."
+        ]
+      }
+    ]
+  }
 }

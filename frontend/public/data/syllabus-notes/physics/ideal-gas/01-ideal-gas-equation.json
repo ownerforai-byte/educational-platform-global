@@ -269,5 +269,405 @@
   "numericals": [
     "Problem: Find the volume of 2 moles of gas at 300 K and 1.5×10⁵ Pa.",
     "Problem: A gas at 300 K, 1 L is heated to 450 K at constant pressure — find the new volume."
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Ideal gas equation — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Ideal gas equation Ideal Gas diagram",
+      "schematic": true,
+      "nodes": [
+        "Ideal Gas",
+        "Ideal gas equation",
+        "1. Topic Introduction — The Gas Laws Combined",
+        "2. Fundamental Concepts (NEB 2022, 2024)",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Ideal gas equation — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Ideal gas equation labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "PV = nRT; R = 8.31 J mol⁻¹K⁻¹; PV = Nk_BT.",
+        "Boyle (T): PV const; Charles (P): V/T const; pressure law (V): P/T const.",
+        "- PV = nRT; PV = Nk_BT\n- P₁V₁/T₁ = P₂V₂/T₂\n- R = 8.31 J mol⁻¹K⁻¹; k_B = R/N_A = 1.38×10⁻²³ J/K"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "ideal-gas",
+    "syllabusIndex": 11,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [
+      "Molecular properties of matter",
+      "Kinetic-molecular model of an ideal gas",
+      "Derivation of pressure exerted by gas"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Ideal Gas",
+    "nebPriorityScore": 87,
+    "nebPriorityTier": "high",
+    "nebPriorityRank": 11,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Ideal Gas), \"Ideal gas equation\" is a quantitative concept topic. It is an entry concept of this unit. It prepares the learner for: Molecular properties of matter; Kinetic-molecular model of an ideal gas. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "The combined-gas shortcut: P₁V₁/T₁ = P₂V₂/T₂ solves most numericals without finding n.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: Ideal Gas."
+      },
+      {
+        "stage": "Core concept",
+        "content": "The combined-gas shortcut: P₁V₁/T₁ = P₂V₂/T₂ solves most numericals without finding n."
+      },
+      {
+        "stage": "Key principles",
+        "content": "PV = nRT; R = 8.31 J mol⁻¹K⁻¹; PV = Nk_BT. · Boyle (T): PV const; Charles (P): V/T const; pressure law (V): P/T const. · The combined-gas shortcut: P₁V₁/T₁ = P₂V₂/T₂ solves most numericals without finding n."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- PV = nRT; PV = Nk_BT\n- P₁V₁/T₁ = P₂V₂/T₂\n- R = 8.31 J mol⁻¹K⁻¹; k_B = R/N_A = 1.38×10⁻²³ J/K · Ideal Gas Assumptions: The equation $PV = nRT$ assumes (1) molecules are point particles with zero volume, (2) no intermolecular forces except during elastic collisions, (3) motion is random and obeys Newton's laws. These hold best at high temperature and low pressure; real gases deviate near condensation. · Universal Gas Constant: $R = 8.314 \\text{ J/mol·K}$ is the same for all ideal gases. It connects macroscopic ($P, V, n, T$) to microscopic ($k_B, N_A$) via $R = N_A k_B$. The value depends on units: $R = 0.0821 \\text{ L·atm/mol·K}$ in common chemistry units. · Temperature Must Be Absolute: $T$ must be in Kelvin for $PV = nRT$ to hold. Using Celsius gives incorrect results because $T=0^\\circ\\text{C} \neq 0$ kinetic energy. The linear proportionality $P \\propto T$ and $V \\propto T$ only works with absolute temperature."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — The Gas Laws Combined → 2. Fundamental Concepts (NEB 2022, 2024) → 3. Conceptual Relationships → 4. Exam Orientation and Previous Year Questions (NEB)"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Ideal Gas Assumptions: The equation $PV = nRT$ assumes (1) molecules are point particles with zero volume, (2) no intermolecular forces except during elastic collisions, (3) motion is random and obeys Newton's laws. These hold best at high temperature and low pressure; real gases deviate near condensation. · Universal Gas Constant: $R = 8.314 \\text{ J/mol·K}$ is the same for all ideal gases. It connects macroscopic ($P, V, n, T$) to microscopic ($k_B, N_A$) via $R = N_A k_B$. The value depends on units: $R = 0.0821 \\text{ L·atm/mol·K}$ in common chemistry units. · Temperature Must Be Absolute: $T$ must be in Kelvin for $PV = nRT$ to hold. Using Celsius gives incorrect results because $T=0^\\circ\\text{C} \neq 0$ kinetic energy. The linear proportionality $P \\propto T$ and $V \\propto T$ only works with absolute temperature."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "NEB 2022 — 0.5 m³ at 27 °C → 100 °C (P const): V₂ = 0.62 m³. · Why does a sealed bottle left in the sun bulge?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "The 2024 3m asks for all three laws plus the combination — write each formula first. · \"P₁V₁/T₁ = P₂V₂/T₂ — cancel what stays constant.\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Ideal Gas",
+      "Read the core definition: The combined-gas shortcut: P₁V₁/T₁ = P₂V₂/T₂ solves most numericals without finding n.",
+      "Study 1. Topic Introduction — The Gas Laws Combined",
+      "Study 2. Fundamental Concepts (NEB 2022, 2024)",
+      "Study 3. Conceptual Relationships",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — The Gas Laws Combined",
+        "2. Fundamental Concepts (NEB 2022, 2024)",
+        "3. Conceptual Relationships",
+        "4. Exam Orientation and Previous Year Questions (NEB)"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "*…",
+        "**…",
+        "**T…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "*…",
+        "**…"
+      ],
+      "applications": [
+        "…",
+        "W…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "0…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "Three empirical laws anchor gas behaviour: **Boyle** ($PV$ = const at fixed T), **Charles** ($V/T$ = const at fixed P) and the **pressure law** ($P/T$ = const at fixed V). Combined for a fixed amount of gas they give $P_1V_1/T_1 = P_2V_2/T_2$, and with amount included the **ideal gas equation** $PV = nRT$ (R = 8.31 J mol⁻¹K⁻¹) or, per molecule, $PV = Nk_BT$. NEB 2024 asked for exactly this combination (3m) plus the numerical $P = nRT/V = 2\\times8.31\\times300/0.05 ≈ 1.0\\times10^5$ Pa (2m); NEB 2022's Charles-law problem heats 0.5 m³ from 27 °C to 100 °C to 0.62 m³ (4m). Temperatures must always be kelvin."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**Numerical (3m): A tyre is inflated to 2 atm at 17 °C. What is its pressure at 47 °C (volume constant)?** — P₂ = P₁T₂/T₁ = 2 × 320/290 = 2.21 atm.",
+      "***NEB 2022*** — 0.5 m³ at 27 °C → 100 °C (P const): V₂ = 0.62 m³.",
+      "Explain: PV = nRT; R = 8.31 J mol⁻¹K⁻¹; PV = Nk_BT.",
+      "Explain: Boyle (T): PV const; Charles (P): V/T const; pressure law (V): P/T const."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Ideal gas equation\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Ideal gas equation — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "PV = nRT; R = 8.31 J mol⁻¹K⁻¹; PV = Nk_BT.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Boyle (T): PV const; Charles (P): V/T const; pressure law (V): P/T const.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- PV = nRT; PV = Nk_BT\n- P₁V₁/T₁ = P₂V₂/T₂\n- R = 8.31 J mol⁻¹K⁻¹; k_B = R/N_A = 1.38×10⁻²³ J/K",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "The combined-gas shortcut: P₁V₁/T₁ = P₂V₂/T₂ solves most numericals without finding n.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Kelvin, always",
+          "gas laws die at 0 °C input — convert T + 273 first."
+        ],
+        [
+          "n vs N",
+          "n = moles (use R); N = molecules (use k_B)."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- PV = nRT; PV = Nk_BT\n- P₁V₁/T₁ = P₂V₂/T₂\n- R = 8.31 J mol⁻¹K⁻¹; k_B = R/N_A = 1.38×10⁻²³ J/K",
+          "State symbols and conditions"
+        ],
+        [
+          "Condition / bound",
+          "Ideal Gas Assumptions: The equation $PV = nRT$ assumes (1) molecules are point particles with zero volume, (2) no intermolecular forces except during elastic collisions, (3) motion is random and obeys Newton's laws. Thes…",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Universal Gas Constant: $R = 8.314 \\text{ J/mol·K}$ is the same for all ideal gases. It connects macroscopic ($P, V, n, T$) to microscopic ($k_B, N_A$) via $R = N_A k_B$. The value depends on units: $R = 0.0821 \\text{ L·…",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Temperature Must Be Absolute: $T$ must be in Kelvin for $PV = nRT$ to hold. Using Celsius gives incorrect results because $T=0^\\circ\\text{C} \neq 0$ kinetic energy. The linear proportionality $P \\propto T$ and $V \\propto…",
+          "Check before applying"
+        ],
+        [
+          "Exam shortcut",
+          "\"P₁V₁/T₁ = P₂V₂/T₂ — cancel what stays constant.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "In P V = n R T, T is",
+          "B"
+        ],
+        [
+          "Q2",
+          "Boyle's law, at fixed T and n, says",
+          "A"
+        ],
+        [
+          "Q3",
+          "Charles's law needs",
+          "A"
+        ],
+        [
+          "Q4",
+          "0°C is",
+          "B"
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Pressure–volume relation",
+      "type": "curve-graph",
+      "xAxis": "Volume (V)",
+      "yAxis": "Pressure (P)",
+      "relation": "PV = constant at fixed temperature (Boyle's law)",
+      "shapeDescription": "Rectangular hyperbola; shifts outward at higher temperature",
+      "examUse": "Explain gas-law numericals and graph-based MCQs",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Ideal gas equation — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Ideal gas equation Ideal Gas diagram",
+      "schematic": true,
+      "nodes": [
+        "Ideal Gas",
+        "Ideal gas equation",
+        "1. Topic Introduction — The Gas Laws Combined",
+        "2. Fundamental Concepts (NEB 2022, 2024)",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Ideal gas equation — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Ideal gas equation labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "PV = nRT; R = 8.31 J mol⁻¹K⁻¹; PV = Nk_BT.",
+        "Boyle (T): PV const; Charles (P): V/T const; pressure law (V): P/T const.",
+        "- PV = nRT; PV = Nk_BT\n- P₁V₁/T₁ = P₂V₂/T₂\n- R = 8.31 J mol⁻¹K⁻¹; k_B = R/N_A = 1.38×10⁻²³ J/K"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Ideal gas equation",
+    "classification": "NEB high priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Three empirical laws anchor gas behaviour: **Boyle** ($PV$ = const at fixed T), **Charles** ($V/T$ = const at fixed P) and the **pressure law** ($P/T$ = const at fixed V). Combined for a fixed amount of gas they give $P_1V_1/T_1 = P_2V_2/T_2$, and with amount included the **ideal gas equation** $PV = nRT$ (R = 8.31 J mol⁻¹K⁻¹) or, per molecule, $PV = Nk_BT$. NEB 2024 asked for exactly this combination (3m) plus the numerical $P = nRT/V = 2\\times8.31\\times300/0.05 ≈ 1.0\\times10^5$ Pa (2m); NEB 2022's Charles-law problem heats 0.5 m³ from 27 °C to 100 °C to 0.62 m³ (4m). Temperatures must always be kelvin.",
+          "**The combined-gas shortcut:** P₁V₁/T₁ = P₂V₂/T₂ solves most numericals without finding n.",
+          "PV = nRT; R = 8.31 J mol⁻¹K⁻¹; PV = Nk_BT.",
+          "Boyle (T): PV const; Charles (P): V/T const; pressure law (V): P/T const."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — The Gas Laws Combined",
+          "2. Fundamental Concepts (NEB 2022, 2024)",
+          "3. Conceptual Relationships",
+          "4. Exam Orientation and Previous Year Questions (NEB)",
+          "\"The ideal gas equation combines Boyle's, Charles's and the pressure law: PV = nRT.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- PV = nRT; PV = Nk_BT\n- P₁V₁/T₁ = P₂V₂/T₂\n- R = 8.31 J mol⁻¹K⁻¹; k_B = R/N_A = 1.38×10⁻²³ J/K",
+          "**Ideal Gas Assumptions:** The equation $PV = nRT$ assumes (1) molecules are point particles with zero volume, (2) no intermolecular forces except during elastic collisions, (3) motion is random and obeys Newton's laws. These hold best at high temperature and low pressure; real gases deviate near condensation.",
+          "**Universal Gas Constant:** $R = 8.314 \\text{ J/mol·K}$ is the same for all ideal gases. It connects macroscopic ($P, V, n, T$) to microscopic ($k_B, N_A$) via $R = N_A k_B$. The value depends on units: $R = 0.0821 \\text{ L·atm/mol·K}$ in common chemistry units.",
+          "**Temperature Must Be Absolute:** $T$ must be in Kelvin for $PV = nRT$ to hold. Using Celsius gives incorrect results because $T=0^\\circ\\text{C} \neq 0$ kinetic energy. The linear proportionality $P \\propto T$ and $V \\propto T$ only works with absolute temperature."
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***NEB 2022*** — 0.5 m³ at 27 °C → 100 °C (P const): V₂ = 0.62 m³."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**Kelvin, always:** gas laws die at 0 °C input — convert T + 273 first.",
+          "**n vs N:** n = moles (use R); N = molecules (use k_B)."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"P₁V₁/T₁ = P₂V₂/T₂ — cancel what stays constant.\"",
+          "The 2024 3m asks for all three laws plus the combination — write each formula first."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**Numerical (3m): A tyre is inflated to 2 atm at 17 °C. What is its pressure at 47 °C (volume constant)?** — P₂ = P₁T₂/T₁ = 2 × 320/290 = 2.21 atm."
+        ]
+      }
+    ]
+  }
 }

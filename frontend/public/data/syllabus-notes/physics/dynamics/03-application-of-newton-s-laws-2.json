@@ -638,6 +638,398 @@
       "caption": "Atwood machine (pulley system)",
       "imageUrl": null,
       "searchQuery": "Atwood machine pulley two masses diagram"
+    },
+    {
+      "title": "Application of Newton's laws — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Application of Newton's laws Dynamics diagram",
+      "schematic": true,
+      "nodes": [
+        "Conservation of linear momentum",
+        "1. Topic Introduction — Newton's Laws at Work",
+        "2. Newton's Three Laws (NEB 2021, 2022, 2024)",
+        "3. Worked Numericals",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Application of Newton's laws — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Application of Newton's laws labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "First law: no net force → no change in velocity (inertia). Second: F = dp/dt = ma; defines the newton. Third: action = −reaction on different bodies.",
+        "Mass (kg, invariant) vs weight (W = mg, N, varies with g).",
+        "Lift: R = m(g + a) up, m(g − a) down; weightless when a = g downward.",
+        "- F = ma = dp/dt; 1 N = 1 kg·m/s²\n- W = mg\n- Lift: R = m(g ± a)\n- Smooth incline: a = g sin θ; rough incline: a = g(sin θ − μ cos θ)\n- Pulley: a = (m₁−m₂)g/(m₁+m₂); T = 2m₁m₂g/(m₁+m₂)"
+      ],
+      "source": "hd-enrichment"
     }
-  ]
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "dynamics",
+    "syllabusIndex": 25,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Linear momentum, impulse",
+      "Conservation of linear momentum"
+    ],
+    "leadsTo": [
+      "Moment, torque and equilibrium",
+      "Solid friction: laws of solid friction and their verifications"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Law & principle",
+    "bloomLevel": "Understand",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Dynamics",
+    "nebPriorityScore": 75,
+    "nebPriorityTier": "high",
+    "nebPriorityRank": 25,
+    "nebQuestionNumbers": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group A MCQ (1 mark) / Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Dynamics), \"Application of Newton's laws\" is a law & principle topic. It builds on: Linear momentum, impulse; Conservation of linear momentum. It prepares the learner for: Moment, torque and equilibrium; Solid friction: laws of solid friction and their verifications. NEB asks it through Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "The third law pairs never cancel: they act on different bodies — the ground pushes you forward only because you push it backward.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Linear momentum, impulse and Conservation of linear momentum before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "The third law pairs never cancel: they act on different bodies — the ground pushes you forward only because you push it backward."
+      },
+      {
+        "stage": "Key principles",
+        "content": "First law: no net force → no change in velocity (inertia). Second: F = dp/dt = ma; defines the newton. Third: action = −reaction on different bodies. · Mass (kg, invariant) vs weight (W = mg, N, varies with g). · Lift: R = m(g + a) up, m(g − a) down; weightless when a = g downward. · Terminal velocity: drag + upthrust = weight; depends on viscosity, size, density difference."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- F = ma = dp/dt; 1 N = 1 kg·m/s²\n- W = mg\n- Lift: R = m(g ± a)\n- Smooth incline: a = g sin θ; rough incline: a = g(sin θ − μ cos θ)\n- Pulley: a = (m₁−m₂)g/(m₁+m₂); T = 2m₁m₂g/(m₁+m₂)"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Newton's Laws at Work → 2. Newton's Three Laws (NEB 2021, 2022, 2024) → 3. Worked Numericals → 4. Conceptual Relationships"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Rocket — third law at scale: exhaust backward, rocket forward. · Why do you feel heavier in a lift starting upward?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "Most-repeated: state the three laws with examples. Learn the lift and incline formulas — they feed numericals. · \"Inertia stays, F = ma changes, pairs answer.\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Conservation of linear momentum",
+      "Read the core definition: The third law pairs never cancel: they act on different bodies — the ground pushes you forward only because you push it backward.",
+      "Study 1. Topic Introduction — Newton's Laws at Work",
+      "Study 2. Newton's Three Laws (NEB 2021, 2022, 2024)",
+      "Study 3. Worked Numericals",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Newton's Laws at Work",
+        "2. Newton's Three Laws (NEB 2021, 2022, 2024)",
+        "3. Worked Numericals",
+        "4. Conceptual Relationships"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "W…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "S…",
+        "Ex…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "Newton's three laws run mechanics. **Inertia:** without net external force a body keeps its state — the lurching bus passenger. **Second law:** force is the rate of change of momentum, $\\vec F = d\\vec p/dt$, defining the newton (1 kg·m/s²) and, at constant mass, $F = ma$. **Third law:** action and reaction are equal, opposite and on different bodies — rocket recoil, walking, gun kick. Applications follow mechanically: mass (kg, invariant) versus weight ($W = mg$, varies with g); lifts changing apparent weight by $m(g \\pm a)$; smooth and rough inclines ($g\\sin\\theta$, $g(\\sin\\theta - \\mu\\cos\\theta)$); pulley systems; and terminal velocity when drag balances weight. NEB has asked the three laws in 2021, 2022 and 2024 — a guaranteed three marks for precise statements with examples."
+  },
+  "comprehension": {
+    "bloomLevel": "Understand",
+    "conceptualQuestions": [
+      "**Numerical (3m): A 2 kg block on a smooth 30° incline — find its acceleration.** — a = g sin θ = 9.8 × 0.5 = 4.9 m/s² down the plane; the component of weight along the plane drives it.",
+      "***Rocket*** — third law at scale: exhaust backward, rocket forward.",
+      "Explain: First law: no net force → no change in velocity (inertia). Second: F = dp/dt = ma; defines the newton. Third: action = −reaction on different bodies.",
+      "Explain: Mass (kg, invariant) vs weight (W = mg, N, varies with g).",
+      "Explain: Lift: R = m(g + a) up, m(g − a) down; weightless when a = g downward."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Application of Newton's laws\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Application of Newton's laws — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "First law: no net force → no change in velocity (inertia). Second: F = dp/dt = ma; defines the newton. Third: action = −reaction on different bodies.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Mass (kg, invariant) vs weight (W = mg, N, varies with g).",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "Lift: R = m(g + a) up, m(g − a) down; weightless when a = g downward.",
+          "concept"
+        ],
+        [
+          "Key point 4",
+          "Terminal velocity: drag + upthrust = weight; depends on viscosity, size, density difference.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- F = ma = dp/dt; 1 N = 1 kg·m/s²\n- W = mg\n- Lift: R = m(g ± a)\n- Smooth incline: a = g sin θ; rough incline: a = g(sin θ − μ cos θ)\n- Pulley: a = (m₁−m₂)g/(m₁+m₂); T = 2m₁m₂g/(m₁+m₂)",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "The third law pairs never cancel: they act on different bodies — the ground pushes you forward only because you push it backward.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Action–reaction pairs vs equilibrium",
+          "action and reaction act on different bodies (never cancel); balanced forces act on the same body (do cancel)."
+        ],
+        [
+          "Mass vs weight",
+          "mass is intrinsic (kg); weight is a force (N) that changes with g — 60 kg weighs 589 N on Earth but ~98 N on the Moon."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- F = ma = dp/dt; 1 N = 1 kg·m/s²\n- W = mg\n- Lift: R = m(g ± a)\n- Smooth incline: a = g sin θ; rough incline: a = g(sin θ − μ cos θ)\n- Pulley: a = (m₁−m₂)g/(m₁+m₂); T = 2m₁m₂g/(m₁+m₂)",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "\"Inertia stays, F = ma changes, pairs answer.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "A block of mass 5 kg rests on a smooth inclined plane at 30°. Its acceleration down the plane is: (g = 10 m/s²)",
+          "A"
+        ],
+        [
+          "Q2",
+          "A 60 kg person stands on a scale in an elevator moving downward at constant speed. The scale reads:",
+          "B"
+        ],
+        [
+          "Q3",
+          "Two masses 4 kg and 6 kg are connected by a string over a frictionless pulley. The acceleration is: (g = 10 m/s²)",
+          "A"
+        ],
+        [
+          "Q4",
+          "A 10 N force acts on a 2 kg body at rest on a smooth horizontal surface. After 3 s, the velocity is:",
+          "C"
+        ],
+        [
+          "Q5",
+          "A body slides down a rough inclined plane at constant speed. Which statement is true?",
+          "B"
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Force–acceleration relation",
+      "type": "line-graph",
+      "xAxis": "Net force (N)",
+      "yAxis": "Acceleration (m/s²)",
+      "relation": "F = ma (linear through origin, slope = 1/m)",
+      "shapeDescription": "Straight line through origin; steeper for smaller mass",
+      "examUse": "Interpret slope and predict change when mass doubles",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Application of Newton's laws — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Application of Newton's laws Dynamics diagram",
+      "schematic": true,
+      "nodes": [
+        "Conservation of linear momentum",
+        "1. Topic Introduction — Newton's Laws at Work",
+        "2. Newton's Three Laws (NEB 2021, 2022, 2024)",
+        "3. Worked Numericals",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Application of Newton's laws — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Application of Newton's laws labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "First law: no net force → no change in velocity (inertia). Second: F = dp/dt = ma; defines the newton. Third: action = −reaction on different bodies.",
+        "Mass (kg, invariant) vs weight (W = mg, N, varies with g).",
+        "Lift: R = m(g + a) up, m(g − a) down; weightless when a = g downward.",
+        "- F = ma = dp/dt; 1 N = 1 kg·m/s²\n- W = mg\n- Lift: R = m(g ± a)\n- Smooth incline: a = g sin θ; rough incline: a = g(sin θ − μ cos θ)\n- Pulley: a = (m₁−m₂)g/(m₁+m₂); T = 2m₁m₂g/(m₁+m₂)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Application of Newton's laws",
+    "classification": "NEB high priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Newton's three laws run mechanics. **Inertia:** without net external force a body keeps its state — the lurching bus passenger. **Second law:** force is the rate of change of momentum, $\\vec F = d\\vec p/dt$, defining the newton (1 kg·m/s²) and, at constant mass, $F = ma$. **Third law:** action and reaction are equal, opposite and on different bodies — rocket recoil, walking, gun kick. Applications follow mechanically: mass (kg, invariant) versus weight ($W = mg$, varies with g); lifts changing apparent weight by $m(g \\pm a)$; smooth and rough inclines ($g\\sin\\theta$, $g(\\sin\\theta - \\mu\\cos\\theta)$); pulley systems; and terminal velocity when drag balances weight. NEB has asked the three laws in 2021, 2022 and 2024 — a guaranteed three marks for precise statements with examples.",
+          "**The third law pairs never cancel:** they act on different bodies — the ground pushes you forward only because you push it backward.",
+          "First law: no net force → no change in velocity (inertia). Second: F = dp/dt = ma; defines the newton. Third: action = −reaction on different bodies.",
+          "Mass (kg, invariant) vs weight (W = mg, N, varies with g)."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Newton's Laws at Work",
+          "2. Newton's Three Laws (NEB 2021, 2022, 2024)",
+          "3. Worked Numericals",
+          "4. Conceptual Relationships",
+          "\"Forces come in pairs; single forces are bookkeeping errors.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- F = ma = dp/dt; 1 N = 1 kg·m/s²\n- W = mg\n- Lift: R = m(g ± a)\n- Smooth incline: a = g sin θ; rough incline: a = g(sin θ − μ cos θ)\n- Pulley: a = (m₁−m₂)g/(m₁+m₂); T = 2m₁m₂g/(m₁+m₂)"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***Rocket*** — third law at scale: exhaust backward, rocket forward."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**Action–reaction pairs vs equilibrium:** action and reaction act on different bodies (never cancel); balanced forces act on the same body (do cancel).",
+          "**Mass vs weight:** mass is intrinsic (kg); weight is a force (N) that changes with g — 60 kg weighs 589 N on Earth but ~98 N on the Moon."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"Inertia stays, F = ma changes, pairs answer.\"",
+          "Most-repeated: state the three laws with examples. Learn the lift and incline formulas — they feed numericals."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**Numerical (3m): A 2 kg block on a smooth 30° incline — find its acceleration.** — a = g sin θ = 9.8 × 0.5 = 4.9 m/s² down the plane; the component of weight along the plane drives it."
+        ]
+      }
+    ]
+  }
 }

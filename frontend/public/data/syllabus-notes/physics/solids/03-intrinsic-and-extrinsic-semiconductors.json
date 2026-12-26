@@ -316,5 +316,381 @@
   ],
   "importantTasks": [
     "Draw three band diagrams and explain n/p doping."
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Intrinsic and extrinsic semiconductors — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Intrinsic and extrinsic semiconductors Solids diagram",
+      "schematic": true,
+      "nodes": [
+        "Difference between metals, insulators and semiconductors using band theory",
+        "Intrinsic and extrinsic semiconductors",
+        "1. Topic Introduction — Engineering Conductivity Atom by Atom",
+        "2. Fundamental Concepts (NEB 2022, 2024)",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Intrinsic and extrinsic semiconductors — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Intrinsic and extrinsic semiconductors labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Intrinsic: pure, n = p = n_i. n-type: P/As donors. p-type: B/Al acceptors.",
+        "- Intrinsic: n = p = n_i\n- Mass-action law: n·p = n_i²\n- Donor level just below CB; acceptor level just above VB"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "solids",
+    "syllabusIndex": 90,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Energy bands in solids (qualitative ideas)",
+      "Difference between metals, insulators and semiconductors using band theory"
+    ],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Solids",
+    "nebPriorityScore": 54,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 90,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Solids), \"Intrinsic and extrinsic semiconductors\" is a quantitative concept topic. It builds on: Energy bands in solids (qualitative ideas); Difference between metals, insulators and semiconductors using band theory. It completes the unit's conceptual chain. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "A hole is a mobile positive vacancy — it drifts with the field as electrons hop into it.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Energy bands in solids (qualitative ideas) and Difference between metals, insulators and semiconductors using band theory before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "A hole is a mobile positive vacancy — it drifts with the field as electrons hop into it."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Intrinsic: pure, n = p = n_i. n-type: P/As donors. p-type: B/Al acceptors. · A hole is a mobile positive vacancy — it drifts with the field as electrons hop into it."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- Intrinsic: n = p = n_i\n- Mass-action law: n·p = n_i²\n- Donor level just below CB; acceptor level just above VB"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Engineering Conductivity Atom by Atom → 2. Fundamental Concepts (NEB 2022, 2024) → 3. Conceptual Relationships → 4. Exam Orientation and Previous Year Questions (NEB)"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Si + P — n-type; Si + B — p-type: one atom per million transforms conductivity. · Why is hole mobility lower than electron mobility?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "State neutrality and majority/minority carriers explicitly. · \"Pentavalent → n (Negative); Trivalent → p (Positive holes).\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Difference between metals, insulators and semiconductors using band theory",
+      "Read the core definition: A hole is a mobile positive vacancy — it drifts with the field as electrons hop into it.",
+      "Study 1. Topic Introduction — Engineering Conductivity Atom by Atom",
+      "Study 2. Fundamental Concepts (NEB 2022, 2024)",
+      "Study 3. Conceptual Relationships",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Engineering Conductivity Atom by Atom",
+        "2. Fundamental Concepts (NEB 2022, 2024)",
+        "3. Conceptual Relationships",
+        "4. Exam Orientation and Previous Year Questions (NEB)"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "W…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "E…",
+        "Di…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "An **intrinsic semiconductor** is a pure crystal (Si, Ge) whose carriers come only from thermal bond-breaking: promoted **electrons** (negative carriers) and the **holes** they leave — positive vacancies that drift with the field (NEB 2022/2024, 2m); n = p = n_i. **Doping** adds trace impurities: **n-type** uses pentavalent donors (P, As) whose fifth electron becomes a conduction electron (electrons majority); **p-type** uses trivalent acceptors (B, Al) that create extra holes (holes majority) (NEB 2024, 3m). One atom per million multiplies conductivity a thousandfold, the mass-action law n·p = n_i² keeps the product fixed, and every doped crystal remains electrically neutral."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB 2024 (3m): Define doping; distinguish n-type and p-type.** — Doping adds trace impurities to boost conductivity. n-type: pentavalent (P, As) donates extra electrons; electrons majority. p-type: trivalent (B, Al) creates extra holes; holes majority. Both crystals remain neutral.",
+      "***Si + P*** — n-type; ***Si + B*** — p-type: one atom per million transforms conductivity.",
+      "Explain: Intrinsic: pure, n = p = n_i. n-type: P/As donors. p-type: B/Al acceptors."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Intrinsic and extrinsic semiconductors\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Intrinsic and extrinsic semiconductors — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Intrinsic: pure, n = p = n_i. n-type: P/As donors. p-type: B/Al acceptors.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- Intrinsic: n = p = n_i\n- Mass-action law: n·p = n_i²\n- Donor level just below CB; acceptor level just above VB",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "A hole is a mobile positive vacancy — it drifts with the field as electrons hop into it.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Doped crystals stay neutral",
+          "impurity atoms are neutral; only the carrier balance changes."
+        ],
+        [
+          "n-type",
+          "pentavalent donor, electrons majority. p-type — trivalent acceptor, holes majority."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- Intrinsic: n = p = n_i\n- Mass-action law: n·p = n_i²\n- Donor level just below CB; acceptor level just above VB",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "\"Pentavalent → n (Negative); Trivalent → p (Positive holes).\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "An intrinsic semiconductor is:",
+          "B",
+          "Pure Si or Ge."
+        ],
+        [
+          "Q2",
+          "A hole is:",
+          "B",
+          "Effective +e carrier."
+        ],
+        [
+          "Q3",
+          "NEB 2024: n-type uses:",
+          "B",
+          "P, As donors."
+        ],
+        [
+          "Q4",
+          "NEB 2024: p-type majority carriers are:",
+          "B",
+          "Trivalent doping."
+        ],
+        [
+          "Q5",
+          "In an intrinsic semiconductor:",
+          "C",
+          "Pairs."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Intrinsic and extrinsic semiconductors — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Intrinsic and extrinsic semiconductors Solids diagram",
+      "schematic": true,
+      "nodes": [
+        "Difference between metals, insulators and semiconductors using band theory",
+        "Intrinsic and extrinsic semiconductors",
+        "1. Topic Introduction — Engineering Conductivity Atom by Atom",
+        "2. Fundamental Concepts (NEB 2022, 2024)",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Intrinsic and extrinsic semiconductors — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Intrinsic and extrinsic semiconductors labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Intrinsic: pure, n = p = n_i. n-type: P/As donors. p-type: B/Al acceptors.",
+        "- Intrinsic: n = p = n_i\n- Mass-action law: n·p = n_i²\n- Donor level just below CB; acceptor level just above VB"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Intrinsic and extrinsic semiconductors",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "An **intrinsic semiconductor** is a pure crystal (Si, Ge) whose carriers come only from thermal bond-breaking: promoted **electrons** (negative carriers) and the **holes** they leave — positive vacancies that drift with the field (NEB 2022/2024, 2m); n = p = n_i. **Doping** adds trace impurities: **n-type** uses pentavalent donors (P, As) whose fifth electron becomes a conduction electron (electrons majority); **p-type** uses trivalent acceptors (B, Al) that create extra holes (holes majority) (NEB 2024, 3m). One atom per million multiplies conductivity a thousandfold, the mass-action law n·p = n_i² keeps the product fixed, and every doped crystal remains electrically neutral.",
+          "**A hole is a mobile positive vacancy** — it drifts with the field as electrons hop into it.",
+          "Intrinsic: pure, n = p = n_i. n-type: P/As donors. p-type: B/Al acceptors."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Engineering Conductivity Atom by Atom",
+          "2. Fundamental Concepts (NEB 2022, 2024)",
+          "3. Conceptual Relationships",
+          "4. Exam Orientation and Previous Year Questions (NEB)",
+          "\"Doping is the deliberate addition of impurities to increase a semiconductor's conductivity.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- Intrinsic: n = p = n_i\n- Mass-action law: n·p = n_i²\n- Donor level just below CB; acceptor level just above VB"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***Si + P*** — n-type; ***Si + B*** — p-type: one atom per million transforms conductivity."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**Doped crystals stay neutral** — impurity atoms are neutral; only the carrier balance changes.",
+          "**n-type: pentavalent donor, electrons majority. p-type: trivalent acceptor, holes majority.**"
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"Pentavalent → n (Negative); Trivalent → p (Positive holes).\"",
+          "State neutrality and majority/minority carriers explicitly."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**NEB 2024 (3m): Define doping; distinguish n-type and p-type.** — Doping adds trace impurities to boost conductivity. n-type: pentavalent (P, As) donates extra electrons; electrons majority. p-type: trivalent (B, Al) creates extra holes; holes majority. Both crystals remain neutral."
+        ]
+      }
+    ]
+  }
 }

@@ -211,5 +211,383 @@
   ],
   "importantTasks": [
     "Write the three detection schemes (N, S, X) with reagents and colours."
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Qualitative analysis of organic compounds (detection of N, S and halogens by Lassaigne's test) — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Qualitative analysis of organic compounds (detection of N, S and halogens by Lassaigne's test) Fundamental Principles of Organic Chemistry diagram",
+      "schematic": true,
+      "nodes": [
+        "IUPAC Nomenclature of Organic Compounds (up to chain having 6-carbon atoms)",
+        "Qualitative analysis of organic compounds (detection of N, S and halogens by Lassaigne's test)",
+        "1. Topic Introduction — Making the Invisible Detectable",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Qualitative analysis of organic compounds (detection of N, S and halogens by Lassaigne's test) — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Qualitative analysis of organic compounds (detection of N, S and halogens by Lassaigne's test) labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Lassaigne's test: fuse organic compound with Na metal red-hot -> drop in water, boil, filter = Lassaigne's extract (NaCN, Na2S, NaX). Nitrogen: extract + FeSO4 + NaOH, boil (Na4[Fe(CN)6]), acidify H2SO4 + Fe3+ -> Prussian blue Fe4[Fe(CN)6]3. Sulphur: (a) sodium nitroprusside -> violet; (b) acetic acid + lead acetate -> black PbS. Halogens: boil with dilute HNO3 (expel HCN/H2S), add AgNO3: AgCl white soluble in NH4OH; AgBr pale yellow partly soluble in conc NH4OH; AgI yellow insoluble. N+S together -> NaSCN -> blood red Fe(SCN)3 with Fe3+ (no Prussian blue). C and H need no fusion (CO2 limewater, H2O condensation).",
+        "- Fusion: Na + C, N, S, X → NaCN, Na₂S, NaX\n- N: Fe²⁺ + CN⁻ → Na₄[Fe(CN)₆]; 4Fe³⁺ + 3[Fe(CN)₆]⁴⁻ → Fe₄[Fe(CN)₆]₃ (Prussian blue)\n- S: Na₂S + Pb(C₂H₃O₂)₂ → PbS↓ (black)\n- N+S: NaSCN + Fe³⁺ → Fe(SCN)₃ (blood red)\n- X: AgNO₃ → AgCl (white), AgBr (pale yellow), AgI (yellow)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "fundamental-principles-of-organic-chemistry",
+    "syllabusIndex": 68,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "IUPAC Nomenclature of Organic Compounds (up to chain having 6-carbon atoms)"
+    ],
+    "leadsTo": [
+      "Isomerism in organic compounds: definition and classification of isomerism",
+      "Structural isomerism and its types: chain isomerism, position isomerism, functional isomerism, metamerism and tautomerism",
+      "Concept of geometrical isomerism (cis and trans) and optical isomerism (d and l form)"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Structure & morphology",
+    "bloomLevel": "Understand",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Fundamental Principles of Organic Chemistry",
+    "nebPriorityScore": 65,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 68,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (Fundamental Principles of Organic Chemistry), \"Qualitative analysis of organic compounds (detection of N, S and halogens by Lassaigne's test)\" is a structure & morphology topic. It builds on: IUPAC Nomenclature of Organic Compounds (up to chain having 6-carbon atoms). It prepares the learner for: Isomerism in organic compounds: definition and classification of isomerism; Structural isomerism and its types: chain isomerism, position isomerism, functional isomerism, metamerism and tautomerism. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "The whole test is one idea: convert covalent to ionic, then let textbook inorganic chemistry do the rest — sodium fusion is the bridge between the two chemistries.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall IUPAC Nomenclature of Organic Compounds (up to chain having 6-carbon atoms) before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "The whole test is one idea: convert covalent to ionic, then let textbook inorganic chemistry do the rest — sodium fusion is the bridge between the two chemistries."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Lassaigne's test: fuse organic compound with Na metal red-hot -> drop in water, boil, filter = Lassaigne's extract (NaCN, Na2S, NaX). Nitrogen: extract + FeSO4 + NaOH, boil (Na4[Fe(CN)6]), acidify H2SO4 + Fe3+ -> Prussian blue Fe4[Fe(CN)6]3. Sulphur: (a) sodium nitroprusside -> violet; (b) acetic acid + lead acetate -> black PbS. Halogens: boil with dilute HNO3 (expel HCN/H2S), add AgNO3: AgCl white soluble in NH4OH; AgBr pale yellow partly soluble in conc NH4OH; AgI yellow insoluble. N+S together -> NaSCN -> blood red Fe(SCN)3 with Fe3+ (no Prussian blue). C and H need no fusion (CO2 limewater, H2O condensation). · The whole test is one idea: convert covalent to ionic, then let textbook inorganic chemistry do the rest — sodium fusion is the bridge between the two chemistries."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- Fusion: Na + C, N, S, X → NaCN, Na₂S, NaX\n- N: Fe²⁺ + CN⁻ → Na₄[Fe(CN)₆]; 4Fe³⁺ + 3[Fe(CN)₆]⁴⁻ → Fe₄[Fe(CN)₆]₃ (Prussian blue)\n- S: Na₂S + Pb(C₂H₃O₂)₂ → PbS↓ (black)\n- N+S: NaSCN + Fe³⁺ → Fe(SCN)₃ (blood red)\n- X: AgNO₃ → AgCl (white), AgBr (pale yellow), AgI (yellow)"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Making the Invisible Detectable → 2. Fundamental Concepts → 3. Scientific Definitions → 4. Detailed Explanation"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Covers only: qualitative analysis of organic compounds, detection of n, halogens by lassaigne's test (within Fundamental Principles of Organic Chemistry). · Out of scope here: topics of neighbouring units in Chemistry — don't mix them. · State the limit / condition where a formula or rule stops being valid before applying it."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "The blood-red that is not a mistake — a compound containing both N and S gives NaSCN on fusion; with Fe3+ it turns blood red instead of Prussian blue — and that red colour is the positive proof of both elements at once. · Describe the preparation of Lassaigne's extract and its purpose. · Give the tests and observations for nitrogen, sulphur and halogens with equations."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Write the chemical equations (NaCN formation, Na4[Fe(CN)6], Fe4[Fe(CN)6]3, PbS, AgX) — observations alone score half. · Extract recipe: Na fusion red-hot -> water -> boil -> filter. N = Prussian blue; S = violet (nitroprusside) or black PbS; X = AgNO3 colours white/pale-yellow/yellow with NH4OH solubility test; N+S = blood red NaSCN."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: IUPAC Nomenclature of Organic Compounds (up to chain having 6-carbon atoms)",
+      "Read the core definition: The whole test is one idea: convert covalent to ionic, then let textbook inorganic chemistry do the rest — sodium fusion is the bridge betwe…",
+      "Study 1. Topic Introduction — Making the Invisible Detectable",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Scientific Definitions",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "T…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Making the Invisible Detectable",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "4. Detailed Explanation"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "O…",
+        "St…",
+        "Lim…"
+      ],
+      "applications": [
+        "…",
+        "D…",
+        "Gi…",
+        "Exp…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "Des…"
+      ],
+      "examFocus": [
+        "…",
+        "E…"
+      ]
+    },
+    "summary": "**Lassaigne's test** makes covalently bound N, S and halogens detectable by one stroke: fuse the compound with **sodium metal** red-hot, drop the mass into water, boil and filter — the **extract** now holds **NaCN, Na₂S and NaX**. **Nitrogen:** FeSO₄ + NaOH builds sodium ferrocyanide; acidification with Fe³⁺ throws **Prussian blue Fe₄[Fe(CN)₆]₃** — unless sulphur is also present, in which case **NaSCN** forms and Fe³⁺ gives the **blood-red Fe(SCN)₃**, proving both elements. **Sulphur:** violet with **sodium nitroprusside** or **black PbS** with lead acetate. **Halogens:** after boiling with dilute HNO₃, AgNO₃ gives **white AgCl** (NH₄OH-soluble), **pale-yellow AgBr** (partly soluble in conc. NH₄OH) or **yellow AgI** (insoluble). Carbon and hydrogen need no fusion — CO₂ turns lime water milky and H₂O condenses on cold glass."
+  },
+  "comprehension": {
+    "bloomLevel": "Understand",
+    "conceptualQuestions": [
+      "**NEB-style (3m): Describe Lassaigne's test for the detection of nitrogen in an organic compound.** — A small piece of **sodium metal** is heated with a little of the organic compound in a fusion tube until **red hot**, then plunged into distilled water, boiled and filtered. The filtrate — **Lassaigne's extract** — contains **NaCN** if nitrogen was present. To a portion, freshly prepared **FeSO₄ solution and NaOH** are added and the mixture **boiled**: Fe²⁺ + CN⁻ form **sodium ferrocyanide, Na₄[Fe(CN)₆]**. The mixture is acidified with **dilute H₂SO₄** (providing Fe³⁺ by aerial oxidation), when a **Prussian blue precipitate of Fe₄[Fe(CN)₆]₃** confirms nitrogen. **Note:** if the compound also contains sulphur, fusion produces **NaSCN**, which with Fe³⁺ gives a **blood-red colour of Fe(SCN)₃** instead of the blue — itself proof that both N and S are present.",
+      "**NEB-style (3m): How are sulphur and halogens detected using Lassaigne's extract?** — **Sulphur:** (i) extract + **sodium nitroprusside** → **violet colour** (Na₄[Fe(CN)₅NOS]) confirms sulphur; (ii) extract + **acetic acid, then lead acetate** → **black precipitate of PbS** confirms sulphur. **Halogens:** the extract is first boiled with **dilute HNO₃** to expel any HCN or H₂S that would interfere, then **AgNO₃** is added: **white precipitate soluble in NH₄OH** → **chlorine** (AgCl); **pale-yellow precipitate partly soluble in concentrated NH₄OH** → **bromine** (AgBr); **yellow precipitate insoluble in NH₄OH** → **iodine** (AgI).",
+      "**NEB-style (2m): Why is sodium fusion necessary before testing for nitrogen, sulphur and halogens?** — In organic molecules, N, S and the halogens are held in **covalent bonds**, so the usual ionic tests — ferrocyanide formation, PbS precipitation, AgX precipitation — cannot operate on them. Fusion with **molten sodium** breaks these bonds and converts the elements into **ionic sodium salts (NaCN, Na₂S, NaX)** in Lassaigne's extract; after that, standard **inorganic precipitation and colour tests** identify each element directly.",
+      "***The blood-red that is not a mistake*** — a compound containing both N and S gives NaSCN on fusion; with Fe3+ it turns blood red instead of Prussian blue — and that red colour is the positive proof of both elements at once.",
+      "Explain: Lassaigne's test: fuse organic compound with Na metal red-hot -> drop in water, boil, filter = Lassaigne's extract (NaCN, Na2S, NaX). Nitrogen: extract + FeSO4 + NaOH, boil (Na4[Fe(CN)6]), acidify H2SO4 + Fe3+ -> Prussian blue Fe4[Fe(CN)6]3. Sulphur: (a) sodium nitroprusside -> violet; (b) acetic acid + lead acetate -> black PbS. Halogens: boil with dilute HNO3 (expel HCN/H2S), add AgNO3: AgCl white soluble in NH4OH; AgBr pale yellow partly soluble in conc NH4OH; AgI yellow insoluble. N+S together -> NaSCN -> blood red Fe(SCN)3 with Fe3+ (no Prussian blue). C and H need no fusion (CO2 limewater, H2O condensation)."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Qualitative analysis of organic compounds (detection of N, S and halogens by Lassaigne's test)\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Qualitative analysis of organic compounds (detection of N, S and halogens by Lassaigne's test) — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Lassaigne's test: fuse organic compound with Na metal red-hot -> drop in water, boil, filter = Lassaigne's extract (NaCN, Na2S, NaX). Nitrogen: extract + FeSO4 + NaOH, boil (Na4[Fe(CN)6]), acidify H2SO4 + Fe3+ -> Prussia…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- Fusion: Na + C, N, S, X → NaCN, Na₂S, NaX\n- N: Fe²⁺ + CN⁻ → Na₄[Fe(CN)₆]; 4Fe³⁺ + 3[Fe(CN)₆]⁴⁻ → Fe₄[Fe(CN)₆]₃ (Prussian blue)\n- S: Na₂S + Pb(C₂H₃O₂)₂ → PbS↓ (black)\n- N+S: NaSCN + Fe³⁺ → Fe(SCN)₃ (blood red)\n- X: AgNO…",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "The whole test is one idea: convert covalent to ionic, then let textbook inorganic chemistry do the rest — sodium fusion is the bridge between the two chemistries.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ Lassaigne's extract can be tested directly for N without fusion. ✅ Organic N is covalent and undetectable; fusion with Na converts it to ionic NaCN first."
+        ],
+        [
+          "Common error",
+          "❌ Prussian blue confirms sulphur. ✅ Prussian blue Fe₄[Fe(CN)₆]₃ confirms nitrogen; sulphur gives violet sodium-nitroprusside or black PbS."
+        ],
+        [
+          "❌ If N and S are both present, the N test still works normally. ✅ They form NaSCN together, giving blood-red Fe(SCN)₃ instead of Prussian blue",
+          "a classic trap."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- Fusion: Na + C, N, S, X → NaCN, Na₂S, NaX\n- N: Fe²⁺ + CN⁻ → Na₄[Fe(CN)₆]; 4Fe³⁺ + 3[Fe(CN)₆]⁴⁻ → Fe₄[Fe(CN)₆]₃ (Prussian blue)\n- S: Na₂S + Pb(C₂H₃O₂)₂ → PbS↓ (black)\n- N+S: NaSCN + Fe³⁺ → Fe(SCN)₃ (blood red)\n- X: AgNO…",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Extract recipe: Na fusion red-hot -> water -> boil -> filter. N = Prussian blue; S = violet (nitroprusside) or black PbS; X = AgNO3 colours white/pale-yellow/yellow with NH4OH solubility test; N+S = blood red NaSCN.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "In Lassaigne's test, N is detected as:",
+          "B",
+          "Nitrogen → CN⁻ → blue."
+        ],
+        [
+          "Q2",
+          "Lassaigne's extract is prepared by fusing the compound with:",
+          "A",
+          "Forms NaCN/Na₂S/NaX."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Qualitative analysis of organic compounds (detection of N, S and halogens by Lassaigne's test) — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Qualitative analysis of organic compounds (detection of N, S and halogens by Lassaigne's test) Fundamental Principles of Organic Chemistry diagram",
+      "schematic": true,
+      "nodes": [
+        "IUPAC Nomenclature of Organic Compounds (up to chain having 6-carbon atoms)",
+        "Qualitative analysis of organic compounds (detection of N, S and halogens by Lassaigne's test)",
+        "1. Topic Introduction — Making the Invisible Detectable",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Qualitative analysis of organic compounds (detection of N, S and halogens by Lassaigne's test) — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Qualitative analysis of organic compounds (detection of N, S and halogens by Lassaigne's test) labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Lassaigne's test: fuse organic compound with Na metal red-hot -> drop in water, boil, filter = Lassaigne's extract (NaCN, Na2S, NaX). Nitrogen: extract + FeSO4 + NaOH, boil (Na4[Fe(CN)6]), acidify H2SO4 + Fe3+ -> Prussian blue Fe4[Fe(CN)6]3. Sulphur: (a) sodium nitroprusside -> violet; (b) acetic acid + lead acetate -> black PbS. Halogens: boil with dilute HNO3 (expel HCN/H2S), add AgNO3: AgCl white soluble in NH4OH; AgBr pale yellow partly soluble in conc NH4OH; AgI yellow insoluble. N+S together -> NaSCN -> blood red Fe(SCN)3 with Fe3+ (no Prussian blue). C and H need no fusion (CO2 limewater, H2O condensation).",
+        "- Fusion: Na + C, N, S, X → NaCN, Na₂S, NaX\n- N: Fe²⁺ + CN⁻ → Na₄[Fe(CN)₆]; 4Fe³⁺ + 3[Fe(CN)₆]⁴⁻ → Fe₄[Fe(CN)₆]₃ (Prussian blue)\n- S: Na₂S + Pb(C₂H₃O₂)₂ → PbS↓ (black)\n- N+S: NaSCN + Fe³⁺ → Fe(SCN)₃ (blood red)\n- X: AgNO₃ → AgCl (white), AgBr (pale yellow), AgI (yellow)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Qualitative analysis of organic compounds (detection of N, S and halogens by Lassaigne's test)",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "**Lassaigne's test** makes covalently bound N, S and halogens detectable by one stroke: fuse the compound with **sodium metal** red-hot, drop the mass into water, boil and filter — the **extract** now holds **NaCN, Na₂S and NaX**. **Nitrogen:** FeSO₄ + NaOH builds sodium ferrocyanide; acidification with Fe³⁺ throws **Prussian blue Fe₄[Fe(CN)₆]₃** — unless sulphur is also present, in which case **NaSCN** forms and Fe³⁺ gives the **blood-red Fe(SCN)₃**, proving both elements. **Sulphur:** violet with **sodium nitroprusside** or **black PbS** with lead acetate. **Halogens:** after boiling with dilute HNO₃, AgNO₃ gives **white AgCl** (NH₄OH-soluble), **pale-yellow AgBr** (partly soluble in conc. NH₄OH) or **yellow AgI** (insoluble). Carbon and hydrogen need no fusion — CO₂ turns lime water milky and H₂O condenses on cold glass.",
+          "The whole test is one idea: convert covalent to ionic, then let textbook inorganic chemistry do the rest — sodium fusion is the bridge between the two chemistries.",
+          "Lassaigne's test: fuse organic compound with Na metal red-hot -> drop in water, boil, filter = Lassaigne's extract (NaCN, Na2S, NaX). Nitrogen: extract + FeSO4 + NaOH, boil (Na4[Fe(CN)6]), acidify H2SO4 + Fe3+ -> Prussian blue Fe4[Fe(CN)6]3. Sulphur: (a) sodium nitroprusside -> violet; (b) acetic acid + lead acetate -> black PbS. Halogens: boil with dilute HNO3 (expel HCN/H2S), add AgNO3: AgCl white soluble in NH4OH; AgBr pale yellow partly soluble in conc NH4OH; AgI yellow insoluble. N+S together -> NaSCN -> blood red Fe(SCN)3 with Fe3+ (no Prussian blue). C and H need no fusion (CO2 limewater, H2O condensation)."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Making the Invisible Detectable",
+          "2. Fundamental Concepts",
+          "3. Scientific Definitions",
+          "4. Detailed Explanation",
+          "\"Lassaigne's test detects nitrogen, sulphur and halogens in organic compounds by converting them into ionic sodium salts during fusion with sodium metal.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- Fusion: Na + C, N, S, X → NaCN, Na₂S, NaX\n- N: Fe²⁺ + CN⁻ → Na₄[Fe(CN)₆]; 4Fe³⁺ + 3[Fe(CN)₆]⁴⁻ → Fe₄[Fe(CN)₆]₃ (Prussian blue)\n- S: Na₂S + Pb(C₂H₃O₂)₂ → PbS↓ (black)\n- N+S: NaSCN + Fe³⁺ → Fe(SCN)₃ (blood red)\n- X: AgNO₃ → AgCl (white), AgBr (pale yellow), AgI (yellow)"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***The blood-red that is not a mistake*** — a compound containing both N and S gives NaSCN on fusion; with Fe3+ it turns blood red instead of Prussian blue — and that red colour is the positive proof of both elements at once."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ Lassaigne's extract can be tested directly for N without fusion. ✅ Organic N is covalent and undetectable; fusion with Na converts it to ionic NaCN first.",
+          "❌ Prussian blue confirms sulphur. ✅ Prussian blue Fe₄[Fe(CN)₆]₃ confirms nitrogen; sulphur gives violet sodium-nitroprusside or black PbS.",
+          "❌ If N and S are both present, the N test still works normally. ✅ They form NaSCN together, giving blood-red Fe(SCN)₃ instead of Prussian blue — a classic trap."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Extract recipe: Na fusion red-hot -> water -> boil -> filter. N = Prussian blue; S = violet (nitroprusside) or black PbS; X = AgNO3 colours white/pale-yellow/yellow with NH4OH solubility test; N+S = blood red NaSCN.",
+          "Write the chemical equations (NaCN formation, Na4[Fe(CN)6], Fe4[Fe(CN)6]3, PbS, AgX) — observations alone score half."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**NEB-style (3m): Describe Lassaigne's test for the detection of nitrogen in an organic compound.** — A small piece of **sodium metal** is heated with a little of the organic compound in a fusion tube until **red hot**, then plunged into distilled water, boiled and filtered. The filtrate — **Lassaigne's extract** — contains **NaCN** if nitrogen was present. To a portion, freshly prepared **FeSO₄ solution and NaOH** are added and the mixture **boiled**: Fe²⁺ + CN⁻ form **sodium ferrocyanide, Na₄[Fe(CN)₆]**. The mixture is acidified with **dilute H₂SO₄** (providing Fe³⁺ by aerial oxidation), when a **Prussian blue precipitate of Fe₄[Fe(CN)₆]₃** confirms nitrogen. **Note:** if the compound also contains sulphur, fusion produces **NaSCN**, which with Fe³⁺ gives a **blood-red colour of Fe(SCN)₃** instead of the blue — itself proof that both N and S are present.",
+          "**NEB-style (3m): How are sulphur and halogens detected using Lassaigne's extract?** — **Sulphur:** (i) extract + **sodium nitroprusside** → **violet colour** (Na₄[Fe(CN)₅NOS]) confirms sulphur; (ii) extract + **acetic acid, then lead acetate** → **black precipitate of PbS** confirms sulphur. **Halogens:** the extract is first boiled with **dilute HNO₃** to expel any HCN or H₂S that would interfere, then **AgNO₃** is added: **white precipitate soluble in NH₄OH** → **chlorine** (AgCl); **pale-yellow precipitate partly soluble in concentrated NH₄OH** → **bromine** (AgBr); **yellow precipitate insoluble in NH₄OH** → **iodine** (AgI)."
+        ]
+      }
+    ]
+  }
 }

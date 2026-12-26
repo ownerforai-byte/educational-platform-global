@@ -159,7 +159,7 @@
   "specialNotes": [
     "Brine concentration and low temperature favour NaHCO₃ precipitation — the condition detail."
   ],
-  "summary": "",
+  "summary": "Solvay process — recycle loops classified\n\n| Stream | Role | Recycled? |\n|---|---|---|\n| Ammonia | Provisional base for bicarbonate | Yes — recovered from lime |\n| CO2 | Carbonating tower | Yes — from kiln and calciner |\n| Brine | Na source | Consumed |\n| By-product | CaCl2 | Sold or disposed |",
   "universalFacts": [],
   "animation3D": "chemistry",
   "motionGraphics": "chemistry",
@@ -240,5 +240,383 @@
   "examShortTricks": [
     "State the precipitation reason: NaHCO₃'s low solubility in cold brine drives it out of solution — that single line is the concept mark of the Solvay question.",
     "By-product accounting: CaCl₂ (from ammonia recovery) and the CO₂ loop — questions reward naming BOTH recycle streams."
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "03 solvay process — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "03 solvay process  diagram",
+      "schematic": true,
+      "nodes": [
+        "03 solvay process",
+        "Chemical manufactures",
+        "Diagram: Solvay process - figure 1",
+        "Diagram: Solvay process - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "03 solvay process — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "03 solvay process labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "The Solvay process makes Na₂CO₃ from brine and limestone: NH₃ + CO₂ + H₂O + NaCl → NaHCO₃ precipitate → heated to Na₂CO₃, with NH₃ recovered from the mother liquor — the ammonia is a catalyst-like recycler, not a raw material."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "modern-chemical-manufactures",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Process & mechanism",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (), \"03 solvay process\" is a process & mechanism topic. It is an entry concept of this unit. It completes the unit's conceptual chain.",
+    "coreConcept": "Solvay core reaction: NH₃ + CO₂ + H₂O → NH₄HCO₃; NH₄HCO₃ + NaCl → NaHCO₃↓ + NH₄Cl (NaHCO₃ precipitates because it is the least soluble); 2NaHCO₃ →(heat) Na₂CO₃ + CO₂ + H₂O.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: ."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Solvay core reaction: NH₃ + CO₂ + H₂O → NH₄HCO₃; NH₄HCO₃ + NaCl → NaHCO₃↓ + NH₄Cl (NaHCO₃ precipitates because it is the least soluble); 2NaHCO₃ →(heat) Na₂CO₃ + CO₂ + H₂O."
+      },
+      {
+        "stage": "Key principles",
+        "content": "The Solvay process makes Na₂CO₃ from brine and limestone: NH₃ + CO₂ + H₂O + NaCl → NaHCO₃ precipitate → heated to Na₂CO₃, with NH₃ recovered from the mother liquor — the ammonia is a catalyst-like recycler, not a raw material. · Solvay core reaction: NH₃ + CO₂ + H₂O → NH₄HCO₃; NH₄HCO₃ + NaCl → NaHCO₃↓ + NH₄Cl (NaHCO₃ precipitates because it is the least soluble); 2NaHCO₃ →(heat) Na₂CO₃ + CO₂ + H₂O. · The recycling genius: NH₃ is recovered from NH₄Cl + Ca(OH)₂ → 2NH₃ + CaCl₂ + 2H₂O and CO₂ comes from limestone calcination — ammonia is an assistant, not a raw material, which makes the process economical."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "$F = m \\cdot a$ (relevant formula for 03 solvay process)"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Chemical manufactures → Diagram: Solvay process - figure 1 → Diagram: Solvay process - figure 2 → Diagram: Solvay process - figure 3"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Solvay economics: the only inputs consumed are NaCl and CaCO₃ (CaCO₃ → CaO + CO₂ feeds the carbonation tower); every NH₃ loop closes, which is why the process displaced all earlier soda routes. · Soda ash outlets: Na₂CO₃ from Solvay feeds glass-making (with SiO₂ and CaO), soap, paper and water softening — one process, four industries. · Practice distinguishing prokaryotic from eukaryotic cells."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Flow-sheet + recycling of NH₃ and CO₂ + by-product NH₄Cl handling — three elements. · State the precipitation reason: NaHCO₃'s low solubility in cold brine drives it out of solution — that single line is the concept mark of the Solvay question. · By-product accounting: CaCl₂ (from ammonia recovery) and the CO₂ loop — questions reward naming BOTH recycle streams."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite:",
+      "Read the core definition: Solvay core reaction: NH₃ + CO₂ + H₂O → NH₄HCO₃; NH₄HCO₃ + NaCl → NaHCO₃↓ + NH₄Cl (NaHCO₃ precipitates because it is the least soluble); 2Na…",
+      "Study Chemical manufactures",
+      "Study Diagram: Solvay process - figure 1",
+      "Study Diagram: Solvay process - figure 2",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "S…",
+        "Th…"
+      ],
+      "mechanism": [
+        "Chemical manufactures",
+        "Diagram: Solvay process - figure 1",
+        "Diagram: Solvay process - figure 2",
+        "Diagram: Solvay process - figure 3"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "S…",
+        "Pr…",
+        "Pra…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…",
+        "❌ M…"
+      ],
+      "workedPractice": [
+        "…",
+        "P…",
+        "Pr…",
+        "Pra…"
+      ],
+      "examFocus": [
+        "…",
+        "S…",
+        "By…"
+      ]
+    },
+    "summary": "Solvay process — recycle loops classified\n\n| Stream | Role | Recycled? |\n|---|---|---|\n| Ammonia | Provisional base for bicarbonate | Yes — recovered from lime |\n| CO2 | Carbonating tower | Yes — from kiln and calciner |\n| Brine | Na source | Consumed |\n| By-product | CaCl2 | Sold or disposed |"
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "Why does NaHCO₃ precipitate while NH₄Cl stays in solution?",
+      "Practice distinguishing prokaryotic from eukaryotic cells.",
+      "Practice drawing and labeling the fluid mosaic model of the cell membrane.",
+      "Practice explaining the steps of mitosis with diagrams.",
+      "Practice explaining the stages of meiosis and comparing with mitosis."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"03 solvay process\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "03 solvay process — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "The Solvay process makes Na₂CO₃ from brine and limestone: NH₃ + CO₂ + H₂O + NaCl → NaHCO₃ precipitate → heated to Na₂CO₃, with NH₃ recovered from the mother liquor — the ammonia is a catalyst-like recycler, not a raw mat…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Solvay core reaction: NH₃ + CO₂ + H₂O → NH₄HCO₃; NH₄HCO₃ + NaCl → NaHCO₃↓ + NH₄Cl (NaHCO₃ precipitates because it is the least soluble); 2NaHCO₃ →(heat) Na₂CO₃ + CO₂ + H₂O.",
+          "definition"
+        ],
+        [
+          "Core concept",
+          "The recycling genius: NH₃ is recovered from NH₄Cl + Ca(OH)₂ → 2NH₃ + CaCl₂ + 2H₂O and CO₂ comes from limestone calcination — ammonia is an assistant, not a raw material, which makes the process economical.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ All cells look the same under a microscope. ✅ Prokaryotic cells lack membrane-bound organelles; eukaryotic cells have them."
+        ],
+        [
+          "Common error",
+          "❌ DNA and RNA are identical in structure. ✅ DNA is double-stranded with deoxyribose and thymine; RNA is single-stranded with ribose and uracil."
+        ],
+        [
+          "Common error",
+          "❌ Mitosis produces genetically different cells. ✅ Mitosis produces genetically identical diploid daughter cells."
+        ],
+        [
+          "Common error",
+          "❌ Meiosis produces identical cells. ✅ Meiosis produces 4 genetically diverse haploid gametes."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "State the precipitation reason: NaHCO₃'s low solubility in cold brine drives it out of solution — that single line is the concept mark of the Solvay question.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "By-product accounting: CaCl₂ (from ammonia recovery) and the CO₂ loop — questions reward naming BOTH recycle streams.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "By-product of the Solvay process is:",
+          "B",
+          "From brine + NH₄HCO₃."
+        ],
+        [
+          "Q2",
+          "CO₂ for the Solvay process comes from:",
+          "B",
+          "CaCO₃ → CaO + CO₂."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "03 solvay process — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "03 solvay process  diagram",
+      "schematic": true,
+      "nodes": [
+        "03 solvay process",
+        "Chemical manufactures",
+        "Diagram: Solvay process - figure 1",
+        "Diagram: Solvay process - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "03 solvay process — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "03 solvay process labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "The Solvay process makes Na₂CO₃ from brine and limestone: NH₃ + CO₂ + H₂O + NaCl → NaHCO₃ precipitate → heated to Na₂CO₃, with NH₃ recovered from the mother liquor — the ammonia is a catalyst-like recycler, not a raw material."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "03 solvay process",
+    "classification": "Syllabus topic",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Solvay process — recycle loops classified\n\n| Stream | Role | Recycled? |\n|---|---|---|\n| Ammonia | Provisional base for bicarbonate | Yes — recovered from lime |\n| CO2 | Carbonating tower | Yes — from kiln and calciner |\n| Brine | Na source | Consumed |\n| By-product | CaCl2 | Sold or disposed |",
+          "Solvay core reaction: NH₃ + CO₂ + H₂O → NH₄HCO₃; NH₄HCO₃ + NaCl → NaHCO₃↓ + NH₄Cl (NaHCO₃ precipitates because it is the least soluble); 2NaHCO₃ →(heat) Na₂CO₃ + CO₂ + H₂O.",
+          "The recycling genius: NH₃ is recovered from NH₄Cl + Ca(OH)₂ → 2NH₃ + CaCl₂ + 2H₂O and CO₂ comes from limestone calcination — ammonia is an assistant, not a raw material, which makes the process economical.",
+          "The Solvay process makes Na₂CO₃ from brine and limestone: NH₃ + CO₂ + H₂O + NaCl → NaHCO₃ precipitate → heated to Na₂CO₃, with NH₃ recovered from the mother liquor — the ammonia is a catalyst-like recycler, not a raw material."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Chemical manufactures",
+          "Diagram: Solvay process - figure 1",
+          "Diagram: Solvay process - figure 2",
+          "Diagram: Solvay process - figure 3"
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": []
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Solvay economics: the only inputs consumed are NaCl and CaCO₃ (CaCO₃ → CaO + CO₂ feeds the carbonation tower); every NH₃ loop closes, which is why the process displaced all earlier soda routes.",
+          "Soda ash outlets: Na₂CO₃ from Solvay feeds glass-making (with SiO₂ and CaO), soap, paper and water softening — one process, four industries."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ All cells look the same under a microscope. ✅ Prokaryotic cells lack membrane-bound organelles; eukaryotic cells have them.",
+          "❌ DNA and RNA are identical in structure. ✅ DNA is double-stranded with deoxyribose and thymine; RNA is single-stranded with ribose and uracil.",
+          "❌ Mitosis produces genetically different cells. ✅ Mitosis produces genetically identical diploid daughter cells.",
+          "❌ Meiosis produces identical cells. ✅ Meiosis produces 4 genetically diverse haploid gametes."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "State the precipitation reason: NaHCO₃'s low solubility in cold brine drives it out of solution — that single line is the concept mark of the Solvay question.",
+          "By-product accounting: CaCl₂ (from ammonia recovery) and the CO₂ loop — questions reward naming BOTH recycle streams.",
+          "Flow-sheet + recycling of NH₃ and CO₂ + by-product NH₄Cl handling — three elements."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Why does NaHCO₃ precipitate while NH₄Cl stays in solution?",
+          "Practice distinguishing prokaryotic from eukaryotic cells."
+        ]
+      }
+    ]
+  }
 }

@@ -5,13 +5,14 @@
   "topicTitle": "Human Physiology and Homeostasis",
   "relevance": 88,
   "notes": [
-    "Homeostasis is the keeping of a steady internal state while the outside changes: temperature, blood glucose, pH, water and salts.",
-    "Negative feedback detects a change and starts a response that pushes the value back toward the set point. The response switches off as the set point is approached.",
-    "If body temperature rises, skin vessels widen and sweat increases heat loss. If it falls, vessels narrow and shivering produces heat.",
-    "If blood glucose rises after a meal, insulin promotes uptake and storage. If glucose falls, glucagon promotes release from liver glycogen. The two hormones pull in opposite directions.",
-    "The kidneys keep water and salts by varying how much is reabsorbed. Antidiuretic hormone saves water when the body is short of it.",
-    "Positive feedback, as in the intensification of labour contractions, drives a change further. It is the exception. Homeostasis of temperature and glucose is negative feedback.",
-    "**Homeostasis — the control loop classified**\n\n| Part | Role | Body example |\n|---|---|---|\n| Sensor | Detects deviation | Thermoreceptors |\n| Control centre | Compares to set point | Hypothalamus |\n| Effector | Corrects deviation | Sweat glands, shivering |"
+    "Homeostasis is the maintenance of a relatively stable internal environment despite fluctuations in the external environment. It keeps temperature, blood glucose, pH, water and salt balance, and blood pressure within narrow limits so that enzymes and cells can function optimally.",
+    "The body uses control systems built from receptors, a control centre (usually the hypothalamus or brain stem), and effectors such as muscles and glands. Negative feedback detects a deviation from the set point and triggers a response that reverses the deviation; positive feedback amplifies a change and is short-lived, as in oxytocin-driven uterine contractions during childbirth and the blood-clotting cascade.",
+    "Thermoregulation in humans depends on the hypothalamus acting as a thermostat. When core temperature rises, skin arterioles dilate (vasodilation), sweat glands secrete more sweat, and evaporative cooling lowers temperature. When temperature falls, skin arterioles constrict (vasoconstriction), skeletal muscles shiver to generate heat, and metabolic rate and thyroxine secretion may increase. Sweating and shivering are antagonistic effectors coordinated by the same control centre.",
+    "Blood glucose homeostasis is controlled mainly by the pancreatic islets of Langerhans. Beta cells secrete insulin when blood glucose is high; insulin promotes glucose uptake by liver and muscle cells, glycogenesis, and lipogenesis, lowering blood glucose. Alpha cells secrete glucagon when blood glucose is low; glucagon stimulates glycogenolysis and gluconeogenesis in the liver, raising blood glucose. Adrenaline, cortisol and growth hormone also raise blood glucose, while insulin is the only hormone that lowers it.",
+    "Osmoregulation is the control of water and solute balance. Osmoreceptors in the hypothalamus detect changes in plasma osmotic pressure. When water is lost, ADH (vasopressin) is released from the posterior pituitary and increases water reabsorption in the collecting ducts of the kidneys, producing concentrated urine. When water is in excess, ADH secretion falls and dilute urine is produced. The kidneys also regulate sodium, potassium and acid-base balance, working with aldosterone and the renin-angiotensin system.",
+    "The respiratory system contributes to homeostasis by regulating blood pH through the carbonic acid-bicarbonate buffer system. Carbon dioxide combines with water to form carbonic acid, which dissociates into hydrogen and bicarbonate ions. If blood pH falls (acidosis), breathing rate and depth increase to blow off carbon dioxide; if pH rises (alkalosis), ventilation slows. The kidneys compensate more slowly by excreting or reabsorbing hydrogen and bicarbonate ions.",
+    "The circulatory and nervous systems coordinate rapid homeostatic responses. Baroreceptors in the carotid sinus and aortic arch detect blood pressure changes and signal the medulla oblongata, which adjusts heart rate and vessel diameter through the autonomic nervous system. Chemoreceptors in the carotid and aortic bodies detect changes in oxygen, carbon dioxide and pH and adjust breathing. Hormonal and nervous controls together keep blood pressure, gas concentrations and pH stable.",
+    "Failure of homeostasis leads to disease. Diabetes mellitus results from insufficient insulin or reduced insulin sensitivity, causing hyperglycaemia, glucose in urine and osmotic diuresis. Dehydration, heat stroke, hypothermia, acidosis and alkalosis all reflect breakdowns in homeostatic control. Homeostatic mechanisms have limits, and prolonged stress or extreme environments can overwhelm them, which is why organisms must maintain internal stability within a range rather than at a single fixed value."
   ],
   "importantConcepts": [
     "Negative feedback: deviation triggers response that reverses the change",
@@ -25,10 +26,12 @@
     "The kidneys regulate fluid balance and electrolyte concentrations."
   ],
   "keyPoints": [
-    "Homeostasis is the steady internal state — near-constant temperature, pH and blood glucose despite a changing outside world.",
-    "Negative feedback reverses a deviation: the thermostat logic that holds body temperature near 37 °C and glucose near 90 mg/dL.",
-    "Insulin and glucagon pull blood glucose in opposite directions — insulin lowers it after a meal, glucagon raises it during fasting.",
-    "ADH makes the kidney's collecting ducts reabsorb water, concentrating urine when the body is dry — the saving-water hormone."
+    "Homeostasis maintains a stable internal environment within narrow limits despite external changes.",
+    "Negative feedback reverses a deviation from the set point; positive feedback amplifies a change and is short-lived.",
+    "Thermoregulation involves vasodilation, sweating, vasoconstriction and shivering controlled by the hypothalamus.",
+    "Insulin lowers blood glucose; glucagon raises it, maintaining blood glucose homeostasis.",
+    "ADH regulates water reabsorption in the kidneys to control plasma osmotic pressure.",
+    "Breathing rate adjusts to regulate blood pH through the carbonic acid-bicarbonate buffer system."
   ],
   "specialNotes": [
     "Body temperature is maintained by shivering (heat production) and sweating (cooling).",
@@ -41,8 +44,11 @@
     "Sensors detect changes, control centers respond, effectors implement changes."
   ],
   "examNotes": [
-    "Differentiate between acute (rapid) and chronic (long-term) responses.",
-    "Understand the roles of the hypothalamus (temperature, hunger, thirst), pituitary, and adrenal glands."
+    "Always name the receptor, control centre and effector when explaining a feedback loop; marks are awarded for each component.",
+    "Distinguish clearly between negative and positive feedback with one example each; do not describe positive feedback as 'bad'.",
+    "For thermoregulation, list at least two responses to heat and two to cold, and mention the hypothalamus as the control centre.",
+    "State that insulin is the only hormone that lowers blood glucose, while several hormones raise it.",
+    "Write the carbonic acid-bicarbonate equation correctly and link it to breathing rate when explaining pH regulation."
   ],
   "practiceQuestions": [
     "Explain how negative feedback maintains body temperature.",
@@ -52,64 +58,82 @@
   ],
   "mcs": [
     {
-      "question": "Insulin",
+      "question": "Which hormone lowers blood glucose concentration?",
       "options": [
-        "Lowers blood glucose",
-        "Raises it as its main effect",
-        "Is a digestive enzyme in the mouth",
-        "Widens only the pupil"
+        "Glucagon",
+        "Insulin",
+        "Adrenaline",
+        "Cortisol"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Insulin, secreted by beta cells of the islets of Langerhans, promotes glucose uptake and glycogenesis, lowering blood glucose."
     },
     {
-      "question": "Sweating is a response to",
+      "question": "The main control centre for thermoregulation in humans is the:",
       "options": [
-        "A rise in temperature",
-        "Low glucose only",
-        "A lack of DNA",
-        "A vaccine"
+        "Medulla oblongata",
+        "Cerebellum",
+        "Hypothalamus",
+        "Pituitary gland"
       ],
-      "answer": "A"
+      "answer": "C",
+      "explanation": "The hypothalamus contains thermoreceptors and acts as the body's thermostat, coordinating vasodilation, sweating, vasoconstriction and shivering."
     },
     {
-      "question": "Negative feedback",
+      "question": "Increased ADH secretion results in:",
       "options": [
-        "Opposes a departure from the set point",
-        "Always increases the departure",
-        "Occurs only in plants",
-        "Is the same as a fever pathogen"
+        "Increased urine volume",
+        "Decreased water reabsorption",
+        "Increased water reabsorption in collecting ducts",
+        "Increased sweating"
       ],
-      "answer": "A"
+      "answer": "C",
+      "explanation": "ADH increases the permeability of the collecting ducts to water, increasing water reabsorption and producing concentrated urine."
     },
     {
-      "question": "ADH mainly",
+      "question": "Which of the following is an example of positive feedback?",
       "options": [
-        "Saves water",
-        "Digests starch",
-        "Cuts DNA",
-        "Makes bile"
+        "Regulation of blood glucose by insulin",
+        "Shivering in cold weather",
+        "Oxytocin-driven uterine contractions during childbirth",
+        "Vasodilation during exercise"
       ],
-      "answer": "A"
+      "answer": "C",
+      "explanation": "Positive feedback amplifies a change; oxytocin release during labour causes stronger contractions, which cause more oxytocin release until delivery."
+    },
+    {
+      "question": "When blood pH falls, breathing rate usually:",
+      "options": [
+        "Decreases to retain carbon dioxide",
+        "Increases to expel carbon dioxide",
+        "Remains unchanged",
+        "Stops temporarily"
+      ],
+      "answer": "B",
+      "explanation": "Increased ventilation removes carbon dioxide, shifting the carbonic acid-bicarbonate equilibrium to reduce hydrogen ion concentration and raise pH."
     }
   ],
   "confusion": [
-    "Negative feedback opposes the change. It is not a bad outcome.",
-    "Insulin lowers blood glucose. Glucagon raises it.",
-    "Sweating cools by evaporative heat loss; shivering warms by muscle-contraction heat generation — both are negative-feedback responses that return body temperature to the set point.",
-    "The set point is a range, not a single frozen number."
+    "Students often say negative feedback 'stops' a change; the correct idea is that it reverses or opposes the deviation and restores the set point.",
+    "Vasodilation and vasoconstriction are frequently swapped. Remember: dilation widens vessels and loses heat; constriction narrows vessels and conserves heat.",
+    "Insulin and glucagon are sometimes confused. Insulin is secreted when glucose is high and lowers it; glucagon is secreted when glucose is low and raises it.",
+    "ADH is often said to 'produce urine'. It actually increases water reabsorption, so more ADH means less urine and more concentrated urine."
   ],
   "examples": [
-    "Homeostasis is the keeping of a steady internal state while the outside changes: temperature, blood glucose, pH, water and salts.",
-    "Negative feedback detects a change and starts a response that pushes the value back toward the set point. The response switches off as the set point is approached.",
-    "If body temperature rises, skin vessels widen and sweat increases heat loss. If it falls, vessels narrow and shivering produces heat."
+    "After a carbohydrate-rich meal, blood glucose rises above the set point. Beta cells of the pancreas secrete insulin, which increases glucose uptake by muscle and liver cells and promotes glycogenesis. Blood glucose falls back toward normal, and insulin secretion decreases — a classic negative feedback loop.",
+    "During strenuous exercise, core body temperature rises. The hypothalamus stimulates vasodilation of skin arterioles and sweating. Evaporative cooling lowers blood temperature toward the set point, and the response switches off as the set point is approached.",
+    "In hot, dry weather a person sweats heavily and loses water. Plasma osmotic pressure rises, hypothalamic osmoreceptors trigger ADH release, and the collecting ducts reabsorb more water, producing small volumes of concentrated urine.",
+    "During hyperventilation, excess carbon dioxide is exhaled, shifting the carbonic acid-bicarbonate equilibrium to the left and lowering hydrogen ion concentration. Blood pH rises (respiratory alkalosis), which slows ventilation until pH returns to normal."
   ],
   "universalFacts": [
     "Homeostasis is the keeping of a steady internal state while the outside changes: temperature, blood glucose, pH, water and salts.",
     "Negative feedback detects a change and starts a response that pushes the value back toward the set point. The response switches off as the set point is approached."
   ],
   "formulas": [
-    "Homeostasis is the keeping of a steady internal state while the outside changes: temperature, blood glucose, pH, water and salts.",
-    "Negative feedback detects a change and starts a response that pushes the value back toward the set point. The response switches off as the set point is approached."
+    "$\\text{CO}_2 + \\text{H}_2\\text{O} \\rightleftharpoons \\text{H}_2\\text{CO}_3 \\rightleftharpoons \\text{H}^+ + \\text{HCO}_3^-$",
+    "$\\text{pH} = -\\log[\\text{H}^+]$",
+    "$\\text{Blood glucose} \\xrightarrow{\\text{insulin}} \\text{glycogen (liver and muscle)}$",
+    "$\\text{Glycogen} \\xrightarrow{\\text{glucagon}} \\text{glucose}$"
   ],
   "practice": [
     "Give the character and one example.",

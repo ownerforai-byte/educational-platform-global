@@ -275,6 +275,390 @@
     {
       "caption": "Fundamental theorem of calculus area",
       "searchQuery": "fundamental theorem calculus area under curve integral"
+    },
+    {
+      "title": "Continuity of a function, types of discontinuity, graphs of discontinuous function — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Continuity of a function, types of discontinuity, graphs of discontinuous function  diagram",
+      "schematic": true,
+      "nodes": [
+        "Limits and continuity: limits of a function, indeterminate forms, algebraic properties of limits (without proof), basic theorems on limits of algebraic, trigonometric, exponential and logarithmic functions",
+        "Continuity of a function, types of discontinuity, graphs of discontinuous function",
+        "1. Topic Introduction — The Companion Doorway to Continuity of a Function",
+        "2. Theorem Mirror",
+        "3. Deep Conceptual — Continuity as Cost Accounting",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Continuity of a function, types of discontinuity, graphs of discontinuous function — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Continuity of a function, types of discontinuity, graphs of discontinuous function labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Three-part test: f(a) exists, limit exists, they are equal. Intervals: interior points two-sided, included endpoints one-sided. Closure: sums/products/quotients/compositions of continuous functions; polynomials everywhere; rationals off zeros; sin, cos, exp everywhere; ln on (0, inf); roots on domains. Workflow: domain, suspects, closure-certify, triage. Continuity buys IVT (intermediate values) and EVT (attained extrema).",
+        "Continuous at a ⟺ f(a) = lim_{x→a} f(x), both existing",
+        "Rational f = P/Q continuous wherever Q ≠ 0"
+      ],
+      "source": "hd-enrichment"
     }
-  ]
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "mathematics",
+    "unitId": "calculus",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Limits and continuity: limits of a function, indeterminate forms, algebraic properties of limits (without proof), basic theorems on limits of algebraic, trigonometric, exponential and logarithmic functions"
+    ],
+    "leadsTo": [
+      "Derivatives: derivative of a function, derivatives of algebraic, trigonometric, inverse trigonometric, exponential and logarithmic functions by definition (simple forms)",
+      "Rules of differentiation; derivatives of parametric and implicit functions; higher order derivatives",
+      "Geometric interpretation of derivative; monotonicity of a function, interval of monotonicity, extreme values of a function, concavity, points of inflection"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "mathematics",
+    "category": "Classification & comparison",
+    "bloomLevel": "Analyze",
+    "difficulty": "Foundation",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Mathematics (), \"Continuity of a function, types of discontinuity, graphs of discontinuous function\" is a classification & comparison topic. It builds on: Limits and continuity: limits of a function, indeterminate forms, algebraic properties of limits (without proof), basic theorems on limits of algebraic, trigonometric, exponential and logarithmic functions. It prepares the learner for: Derivatives: derivative of a function, derivatives of algebraic, trigonometric, inverse trigonometric, exponential and logarithmic functions by definition (simple forms); Rules of differentiation; derivatives of parametric and implicit functions; higher order derivatives.",
+    "coreConcept": "Closure theorems make continuity cheap: certify intervals by family membership, spend tests only on suspects.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Limits and continuity: limits of a function, indeterminate forms, algebraic properties of limits (without proof), basic theorems on limits of algebraic, trigonometric, exponential and logarithmic functions before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Closure theorems make continuity cheap: certify intervals by family membership, spend tests only on suspects."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Three-part test: f(a) exists, limit exists, they are equal. Intervals: interior points two-sided, included endpoints one-sided. Closure: sums/products/quotients/compositions of continuous functions; polynomials everywhere; rationals off zeros; sin, cos, exp everywhere; ln on (0, inf); roots on domains. Workflow: domain, suspects, closure-certify, triage. Continuity buys IVT (intermediate values) and EVT (attained extrema). · Closure theorems make continuity cheap: certify intervals by family membership, spend tests only on suspects."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Continuous at a ⟺ f(a) = lim_{x→a} f(x), both existing · Rational f = P/Q continuous wherever Q ≠ 0"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — The Companion Doorway to Continuity of a Function → 2. Theorem Mirror → 3. Deep Conceptual — Continuity as Cost Accounting → 4. Deep Conceptual — What Continuity Buys"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "The complete suspect list - for (x^2-9)/(x^2-2x-3), factoring the denominator names {1, -3} at once - the audit's whole suspect list from one factorisation. · State where f(x) = √(x − 2)/(x − 3) is continuous. · Find k making f(x) = (e^{3x} − 1)/x (x ≠ 0), f(0) = k continuous at 0."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Full-mark continuity answers report the continuity set AND each break's type AND the repair verdict. · Name the families first; the suspects are only the zeros, edges and joints."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Limits and continuity: limits of a function, indeterminate forms, algebraic properties of limits (without proof), basic theorems on limits of algebraic, trigonometric, exponential and logarithmic functions",
+      "Read the core definition: Closure theorems make continuity cheap: certify intervals by family membership, spend tests only on suspects.",
+      "Study 1. Topic Introduction — The Companion Doorway to Continuity of a Function",
+      "Study 2. Theorem Mirror",
+      "Study 3. Deep Conceptual — Continuity as Cost Accounting",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "C…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — The Companion Doorway to Continuity of a Function",
+        "2. Theorem Mirror",
+        "3. Deep Conceptual — Continuity as Cost Accounting",
+        "4. Deep Conceptual — What Continuity Buys"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "R…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "S…",
+        "Fi…",
+        "Sho…"
+      ],
+      "commonErrors": [
+        "…",
+        "A…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "**N…"
+      ],
+      "examFocus": [
+        "…",
+        "N…"
+      ]
+    },
+    "summary": "Continuity at a point is the three-part coincidence — value exists, limit exists, they match — and continuity on an interval is that test at every interior point plus one-sided tests at included endpoints. Closure theorems make the test cheap: certify whole intervals by family membership and spend effort only on the finite suspect list of zeros, edges and joints. The prize is substantial: the IVT's existence certificates and the EVT's attained extrema are continuity's dividends, and every substitution in limit work is its composition licence."
+  },
+  "comprehension": {
+    "bloomLevel": "Analyze",
+    "conceptualQuestions": [
+      "**NEB-style (6m): State where f(x) = √(x − 2)/(x − 3) is continuous, with reasons.** — **Domain:** radicand x − 2 ≥ 0 ⟹ x ≥ 2; denominator x ≠ 3 ⟹ domain [2, 3) ∪ (3, ∞). **Closure:** the numerator √(x−2) is continuous on [2, ∞) (root family, one-sided at the edge 2); the denominator is continuous and nonzero on the domain ⟹ the quotient is continuous wherever defined — **on [2, 3) ∪ (3, ∞)**, with right-continuity at the edge x = 2. **Suspects:** x = 3 is an exclusion (not in the domain — no continuity claim, and a wall: numerator → 1 ≠ 0). **Deep point:** the domain's edge converts the continuity claim at 2 to one-sided automatically — interval continuity's fine print in action.",
+      "**NEB-style (5m): Find k so that f(x) = (e^{3x} − 1)/x for x ≠ 0, f(0) = k is continuous at 0.** — **Limit (star (eᵘ−1)/u → 1, u = 3x → 0):** (e^{3x} − 1)/x = 3·(e^{3x} − 1)/(3x) → **3**. **Repair value:** continuity needs f(0) = limit ⟹ **k = 3**. **Elsewhere:** e^{3x} and x continuous, x ≠ 0 ⟹ quotient continuous on ℝ \\ {0} by closure. **Verdict:** with k = 3, f is continuous on all of ℝ. **Deep point:** the repair value is the exponential star's slope — defining f(0) = 3 is exactly defining (e^{3x})′(0) = 3; continuity repairs and derivative definitions are the same computation.",
+      "**NEB-style (6m): For f(x) = x² for x < 1, f(x) = mx + 2 for x ≥ 1: find m for continuity at 1 and verify the three parts.** — **LHL:** lim x² = **1**. **RHL:** lim (mx + 2) = **m + 2**. **Value:** f(1) = m + 2 (≥ owns the point). **Continuity:** m + 2 = 1 ⟹ **m = −1**. **Verify:** Part 1 — f(1) = 1 exists ✓; Part 2 — LHL = RHL = 1 ⟹ limit 1 ✓; Part 3 — 1 = 1 ✓ ⟹ continuous at 1. **Deep point:** one seam ⟹ one linear equation ⟹ one unknown resolved; continuity conditions are always linear in the parameters, which is why welding questions are algebra systems in disguise.",
+      "**NEB-style (6m): Use the IVT to show that x³ + x − 5 = 0 has a root in (1, 2), and explain continuity's role.** — **Setup:** f(x) = x³ + x − 5, continuous everywhere (polynomial — closure theorem). **Endpoints:** f(1) = 1 + 1 − 5 = **−3** < 0; f(2) = 8 + 2 − 5 = **5** > 0. **IVT:** 0 lies between −3 and 5 ⟹ ∃c ∈ (1, 2) with f(c) = 0. **Continuity's role:** without it the conclusion fails — a discontinuous function can step over 0 between its endpoint values; continuity forces the graph to pass through every intermediate height. **Deep point:** the certificate cost two evaluations; continuity (certified free by closure) supplied the guarantee — the audit economy applies to existence theorems too.",
+      "***The complete suspect list*** - for (x^2-9)/(x^2-2x-3), factoring the denominator names {1, -3} at once - the audit's whole suspect list from one factorisation."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Continuity of a function, types of discontinuity, graphs of discontinuous function\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Continuity of a function, types of discontinuity, graphs of discontinuous function — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Three-part test: f(a) exists, limit exists, they are equal. Intervals: interior points two-sided, included endpoints one-sided. Closure: sums/products/quotients/compositions of continuous functions; polynomials everywher…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Continuous at a ⟺ f(a) = lim_{x→a} f(x), both existing",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Rational f = P/Q continuous wherever Q ≠ 0",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Closure theorems make continuity cheap: certify intervals by family membership, spend tests only on suspects.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "A function can be continuous at a point but not differentiable there (e.g., $f(x) = |x|$ at $x = 0$). Continuity is a weaker condition than differentiability."
+        ],
+        [
+          "A function can have a limit at a point without being continuous there",
+          "the function might be undefined at that point, or its value might differ from the limit."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Continuous at a ⟺ f(a) = lim_{x→a} f(x), both existing",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Rational f = P/Q continuous wherever Q ≠ 0",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Name the families first; the suspects are only the zeros, edges and joints.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Continuity at a point requires:",
+          "D",
+          "Three-part definition."
+        ],
+        [
+          "Q2",
+          "A jump discontinuity has:",
+          "B",
+          "The one-sided limits disagree."
+        ],
+        [
+          "Q3",
+          "Every polynomial is:",
+          "B",
+          "Polynomials are continuous on all of ℝ."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Function and tangent slope",
+      "type": "line-graph",
+      "xAxis": "x",
+      "yAxis": "f(x) and f'(x)",
+      "relation": "Derivative at a point equals slope of tangent to f(x)",
+      "shapeDescription": "Tangent line touches curve at one point; slope changes with x",
+      "examUse": "Interpret max/min and monotonicity in 8-mark LAQ",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Continuity of a function, types of discontinuity, graphs of discontinuous function — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Continuity of a function, types of discontinuity, graphs of discontinuous function  diagram",
+      "schematic": true,
+      "nodes": [
+        "Limits and continuity: limits of a function, indeterminate forms, algebraic properties of limits (without proof), basic theorems on limits of algebraic, trigonometric, exponential and logarithmic functions",
+        "Continuity of a function, types of discontinuity, graphs of discontinuous function",
+        "1. Topic Introduction — The Companion Doorway to Continuity of a Function",
+        "2. Theorem Mirror",
+        "3. Deep Conceptual — Continuity as Cost Accounting",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Continuity of a function, types of discontinuity, graphs of discontinuous function — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Continuity of a function, types of discontinuity, graphs of discontinuous function labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Three-part test: f(a) exists, limit exists, they are equal. Intervals: interior points two-sided, included endpoints one-sided. Closure: sums/products/quotients/compositions of continuous functions; polynomials everywhere; rationals off zeros; sin, cos, exp everywhere; ln on (0, inf); roots on domains. Workflow: domain, suspects, closure-certify, triage. Continuity buys IVT (intermediate values) and EVT (attained extrema).",
+        "Continuous at a ⟺ f(a) = lim_{x→a} f(x), both existing",
+        "Rational f = P/Q continuous wherever Q ≠ 0"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Continuity of a function, types of discontinuity, graphs of discontinuous function",
+    "classification": "Syllabus topic",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Continuity at a point is the three-part coincidence — value exists, limit exists, they match — and continuity on an interval is that test at every interior point plus one-sided tests at included endpoints. Closure theorems make the test cheap: certify whole intervals by family membership and spend effort only on the finite suspect list of zeros, edges and joints. The prize is substantial: the IVT's existence certificates and the EVT's attained extrema are continuity's dividends, and every substitution in limit work is its composition licence.",
+          "Closure theorems make continuity cheap: certify intervals by family membership, spend tests only on suspects.",
+          "Three-part test: f(a) exists, limit exists, they are equal. Intervals: interior points two-sided, included endpoints one-sided. Closure: sums/products/quotients/compositions of continuous functions; polynomials everywhere; rationals off zeros; sin, cos, exp everywhere; ln on (0, inf); roots on domains. Workflow: domain, suspects, closure-certify, triage. Continuity buys IVT (intermediate values) and EVT (attained extrema)."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — The Companion Doorway to Continuity of a Function",
+          "2. Theorem Mirror",
+          "3. Deep Conceptual — Continuity as Cost Accounting",
+          "4. Deep Conceptual — What Continuity Buys",
+          "Continuous on an interval means continuous at every point of it - a universal statement earned by closure theorems."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Continuous at a ⟺ f(a) = lim_{x→a} f(x), both existing",
+          "Rational f = P/Q continuous wherever Q ≠ 0"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***The complete suspect list*** - for (x^2-9)/(x^2-2x-3), factoring the denominator names {1, -3} at once - the audit's whole suspect list from one factorisation."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "A function can be continuous at a point but not differentiable there (e.g., $f(x) = |x|$ at $x = 0$). Continuity is a weaker condition than differentiability.",
+          "A function can have a limit at a point without being continuous there — the function might be undefined at that point, or its value might differ from the limit."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Name the families first; the suspects are only the zeros, edges and joints.",
+          "Full-mark continuity answers report the continuity set AND each break's type AND the repair verdict."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "**NEB-style (6m): State where f(x) = √(x − 2)/(x − 3) is continuous, with reasons.** — **Domain:** radicand x − 2 ≥ 0 ⟹ x ≥ 2; denominator x ≠ 3 ⟹ domain [2, 3) ∪ (3, ∞). **Closure:** the numerator √(x−2) is continuous on [2, ∞) (root family, one-sided at the edge 2); the denominator is continuous and nonzero on the domain ⟹ the quotient is continuous wherever defined — **on [2, 3) ∪ (3, ∞)**, with right-continuity at the edge x = 2. **Suspects:** x = 3 is an exclusion (not in the domain — no continuity claim, and a wall: numerator → 1 ≠ 0). **Deep point:** the domain's edge converts the continuity claim at 2 to one-sided automatically — interval continuity's fine print in action.",
+          "**NEB-style (5m): Find k so that f(x) = (e^{3x} − 1)/x for x ≠ 0, f(0) = k is continuous at 0.** — **Limit (star (eᵘ−1)/u → 1, u = 3x → 0):** (e^{3x} − 1)/x = 3·(e^{3x} − 1)/(3x) → **3**. **Repair value:** continuity needs f(0) = limit ⟹ **k = 3**. **Elsewhere:** e^{3x} and x continuous, x ≠ 0 ⟹ quotient continuous on ℝ \\ {0} by closure. **Verdict:** with k = 3, f is continuous on all of ℝ. **Deep point:** the repair value is the exponential star's slope — defining f(0) = 3 is exactly defining (e^{3x})′(0) = 3; continuity repairs and derivative definitions are the same computation."
+        ]
+      }
+    ]
+  }
 }

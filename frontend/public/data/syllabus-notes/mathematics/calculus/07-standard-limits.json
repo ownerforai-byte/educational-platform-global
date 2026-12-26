@@ -301,6 +301,390 @@
       "caption": "L'Hôpital's rule application",
       "imageUrl": null,
       "searchQuery": "L Hopital rule 0/0 infinity form graph diagram"
+    },
+    {
+      "title": "Standard Limits — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Standard Limits  diagram",
+      "schematic": true,
+      "nodes": [
+        "Standard Limits",
+        "1. Topic Introduction — The Limit Hall of Fame",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Standard Limits — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Standard Limits labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Standard limits (x in radians): sin x/x -> 1; tan x/x -> 1; (1 - cos x)/x^2 -> 1/2; (e^x - 1)/x -> 1; (a^x - 1)/x -> ln a; ln(1+x)/x -> 1; (x^n - a^n)/(x - a) -> n a^(n-1) as x -> a; (1 + x)^(1/x) -> e as x -> 0; (1 + 1/x)^x -> e as x -> inf; ((1+x)^n - 1)/x -> n. Reduction discipline: substitute u -> 0, factor, multiply by 1 to reach a standard form. Radians are mandatory for the trig star. The algebraic star is the derivative of x^n at a in disguise.",
+        "lim_{x→0} sin x/x = 1; tan x/x = 1; (1 − cos x)/x² = 1/2",
+        "lim_{x→0} (eˣ−1)/x = 1; (aˣ−1)/x = ln a; ln(1+x)/x = 1"
+      ],
+      "source": "hd-enrichment"
     }
-  ]
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "mathematics",
+    "unitId": "calculus",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "mathematics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Mathematics (), \"Standard Limits\" is a quantitative concept topic. It is an entry concept of this unit. It completes the unit's conceptual chain.",
+    "coreConcept": "Standard limits are the targets of every transformation: reduce the unknown 0/0 to a known star by substitution, factoring, or multiplying by 1.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: ."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Standard limits are the targets of every transformation: reduce the unknown 0/0 to a known star by substitution, factoring, or multiplying by 1."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Standard limits (x in radians): sin x/x -> 1; tan x/x -> 1; (1 - cos x)/x^2 -> 1/2; (e^x - 1)/x -> 1; (a^x - 1)/x -> ln a; ln(1+x)/x -> 1; (x^n - a^n)/(x - a) -> n a^(n-1) as x -> a; (1 + x)^(1/x) -> e as x -> 0; (1 + 1/x)^x -> e as x -> inf; ((1+x)^n - 1)/x -> n. Reduction discipline: substitute u -> 0, factor, multiply by 1 to reach a standard form. Radians are mandatory for the trig star. The algebraic star is the derivative of x^n at a in disguise. · Standard limits are the targets of every transformation: reduce the unknown 0/0 to a known star by substitution, factoring, or multiplying by 1."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "lim_{x→0} sin x/x = 1; tan x/x = 1; (1 − cos x)/x² = 1/2 · lim_{x→0} (eˣ−1)/x = 1; (aˣ−1)/x = ln a; ln(1+x)/x = 1 · lim_{x→a} (xⁿ−aⁿ)/(x−a) = naⁿ⁻¹; lim_{x→0} (1+x)^{1/x} = e · x − sin x ~ x³/6; sin x − x cos x ~ x³/3 (small x)"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — The Limit Hall of Fame → 2. Fundamental Concepts → 3. Scientific Definitions → 4. Detailed Explanation"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "The radian contract - sin x/x -> 1 is arc-versus-chord geometry, valid only in radians; degrees smuggle a pi/180 factor into every trig limit. · State lim_{x→0} (eˣ − 1)/x and identify it as a standard limit. · Evaluate lim_{x→0} (sin x − x cos x)/x³ and lim_{x→0} (x − sin x)/x³."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Quote the standard limit by name when using it - the citation is the method mark; keep radians explicit in trig limits. · 0/0: hunt for a standard form. Roots: conjugate. Trig: force sin u/u. Exponentials: force (e^u - 1)/u. Series fallback: x - sin x ~ x^3/6, sin x - x cos x ~ x^3/3."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite:",
+      "Read the core definition: Standard limits are the targets of every transformation: reduce the unknown 0/0 to a known star by substitution, factoring, or multiplying b…",
+      "Study 1. Topic Introduction — The Limit Hall of Fame",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Scientific Definitions",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "S…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — The Limit Hall of Fame",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "4. Detailed Explanation"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "l…",
+        "li…",
+        "x −…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "S…",
+        "Ev…",
+        "Eva…"
+      ],
+      "commonErrors": [
+        "…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "**N…"
+      ],
+      "examFocus": [
+        "…",
+        "0…"
+      ]
+    },
+    "summary": "**Standard limits** are the pre-proved stars every 0/0 reduces to. The **trigonometric shelf** (radians mandatory): sin x/x → 1, tan x/x → 1, (1 − cos x)/x² → 1/2. The **exponential shelf**: (eˣ − 1)/x → 1 (NEB 2022's MCQ — the seed of (eˣ)′ = eˣ), (aˣ − 1)/x → ln a, ln(1+x)/x → 1, and the double definition of **e**: (1+x)^{1/x} → 0⁺... → e as x → 0 and (1 + 1/x)^x → e as x → ∞. The **algebraic star**: (xⁿ − aⁿ)/(x − a) → naⁿ⁻¹ — factoring for integers, a derivative in disguise for fractional powers (√(7+x) − 3 over x − 2 rationalises to 1/6, NEB 2021). Reduction discipline: substitute, factor, multiply by 1 — steer the unknown into a star. When cancellations run deep, series finish the job: x − sin x ~ x³/6 and sin x − x cos x ~ x³/3 (NEB 2024's paired 1/6 and 1/3). Memorise the shelf; master the steering."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB 2022 (verified PYQ): lim_{x→0} (eˣ − 1)/x equals: (a) 0 (b) 1 (c) e (d) ∞ (1m)** — **Recognition:** this is the exponential standard limit: **lim_{x→0} (eˣ − 1)/x = 1 — option (b)**. **Why it is true:** eˣ = 1 + x + x²/2 + ⋯, so eˣ − 1 = x + x²/2 + ⋯ = x(1 + x/2 + ⋯), and dividing by x leaves 1 + x/2 + ⋯ → 1. **Significance:** this limit *is* the statement that eˣ has instantaneous rate 1 at x = 0 — the seed of (eˣ)′ = eˣ, the defining perk of the natural base. (For general base a, (aˣ − 1)/x → ln a; a = e gives ln e = 1.)",
+      "**NEB 2024 (verified PYQ): Evaluate (i) lim_{x→0} (sin x − x cos x)/x³ and (ii) lim_{x→0} (x − sin x)/x³. (4m)** — **Series route (small-x expansions, radians):** sin x = x − x³/6 + O(x⁵) and cos x = 1 − x²/2 + O(x⁴). **(i):** sin x − x cos x = (x − x³/6) − x(1 − x²/2) = x − x³/6 − x + x³/2 = x³(1/2 − 1/6) = **x³/3** ⟹ the limit is **1/3**. **(ii):** x − sin x = x − (x − x³/6) = **x³/6** ⟹ the limit is **1/6**. **Standard-limit cross-check for (ii):** x − sin x = x(1 − sin x/x); with sin x/x = 1 − x²/6 + ⋯ (from the half-angle identity 1 − sin x/x... equivalently the cubic term), 1 − sin x/x ~ x²/6, so x(1 − sin x/x)/x³ → 1/6 ✓. Both are higher-order refinements of sin x/x → 1: the leading x-terms cancel, exposing the cubic layer.",
+      "**NEB 2021 (verified PYQ): Evaluate lim_{x→2} (√(7+x) − 3)/(x − 2). (3m)** — **Substitution:** (√9 − 3)/0 = **0/0** ⟹ transform. **Rationalise:** multiply by the conjugate (√(7+x) + 3)/(√(7+x) + 3): numerator = (7 + x) − 9 = **x − 2**, which cancels the denominator (licensed for x ≠ 2): the expression becomes **1/(√(7+x) + 3)**. **Substitute:** 1/(√9 + 3) = **1/6**. **Connection:** this is the (xⁿ − aⁿ)/(x − a) standard limit with a fractional power — equivalently the derivative of √(7+x) at x = 2, which the chain rule will later confirm as 1/(2√9) = 1/6 ✓. The conjugate is the honest algebraic route before calculus tools are available.",
+      "**NEB-style (6m): Evaluate lim_{x→0} (sin 5x − tan 3x)/(2x) using standard limits, annotating each star used.** — **Split the quotient** (both pieces' limits exist — licensed): = lim (sin 5x)/(2x) − lim (tan 3x)/(2x). **First piece (star: sin u/u → 1, u = 5x → 0):** (sin 5x)/(2x) = (5/2)·(sin 5x)/(5x) → (5/2)·1 = **5/2** — the steering factor 5x was manufactured in the denominator, paid for by the outside 5/2. **Second piece (star: tan u/u → 1, u = 3x → 0):** (tan 3x)/(2x) = (3/2)·(tan 3x)/(3x) → (3/2)·1 = **3/2**. **Combine: 5/2 − 3/2 = 1.** **Deep point:** every term was steered to its star's exact denominator and the constant carried outside — the annotation (which star, which u) is the working; the arithmetic is bookkeeping. Note the answer is a clean difference of first-order coefficients, which is the general pattern for same-order contestants.",
+      "**NEB-style (6m): Evaluate lim_{x→0} (1 − cos 4x)/(x²) using the standard limit (1 − cos u)/u² → 1/2.** — **Match the star's form:** the star wants u² under (1 − cos u); here u = 4x, so u² = 16x². **Steer:** (1 − cos 4x)/(x²) = 16·(1 − cos 4x)/(16x²) = 16·(1 − cos 4x)/(4x)². **Apply the star** (u = 4x → 0): (1 − cos u)/u² → 1/2 ⟹ the limit = 16·(1/2) = **8**. **Cross-check via the first-order star:** (1 − cos 4x)/(4x) → 0 shows the numerator vanishes faster than x — consistent with the contest being decided at second order, where the u²/2 star operates ✓. **Deep point:** the steering factor is the *square* of the argument's coefficient (16 = 4²) because the star's denominator is quadratic — matching orders of vanishing means matching powers of the steering factor."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Standard Limits\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Standard Limits — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Standard limits (x in radians): sin x/x -> 1; tan x/x -> 1; (1 - cos x)/x^2 -> 1/2; (e^x - 1)/x -> 1; (a^x - 1)/x -> ln a; ln(1+x)/x -> 1; (x^n - a^n)/(x - a) -> n a^(n-1) as x -> a; (1 + x)^(1/x) -> e as x -> 0; (1 + 1/…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "lim_{x→0} sin x/x = 1; tan x/x = 1; (1 − cos x)/x² = 1/2",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "lim_{x→0} (eˣ−1)/x = 1; (aˣ−1)/x = ln a; ln(1+x)/x = 1",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "lim_{x→a} (xⁿ−aⁿ)/(x−a) = naⁿ⁻¹; lim_{x→0} (1+x)^{1/x} = e",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Standard limits are the targets of every transformation: reduce the unknown 0/0 to a known star by substitution, factoring, or multiplying by 1.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "❌ (sin x)/x → 1 for x in degrees. ✅ The standard limit holds only in radian measure",
+          "degrees give π/180 factors."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "lim_{x→0} sin x/x = 1; tan x/x = 1; (1 − cos x)/x² = 1/2",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "lim_{x→0} (eˣ−1)/x = 1; (aˣ−1)/x = ln a; ln(1+x)/x = 1",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "lim_{x→a} (xⁿ−aⁿ)/(x−a) = naⁿ⁻¹; lim_{x→0} (1+x)^{1/x} = e",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "0/0: hunt for a standard form. Roots: conjugate. Trig: force sin u/u. Exponentials: force (e^u - 1)/u. Series fallback: x - sin x ~ x^3/6, sin x - x cos x ~ x^3/3.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "lim(x→0) (1 − cos x)/x² =",
+          "B",
+          "From 1 − cos x = 2sin²(x/2)."
+        ],
+        [
+          "Q2",
+          "lim(x→∞) (1 + 1/x)ˣ =",
+          "B",
+          "The definition of e."
+        ],
+        [
+          "Q3",
+          "lim(x→0) (eˣ − 1)/x =",
+          "B",
+          "Derivative of eˣ at 0."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Function and tangent slope",
+      "type": "line-graph",
+      "xAxis": "x",
+      "yAxis": "f(x) and f'(x)",
+      "relation": "Derivative at a point equals slope of tangent to f(x)",
+      "shapeDescription": "Tangent line touches curve at one point; slope changes with x",
+      "examUse": "Interpret max/min and monotonicity in 8-mark LAQ",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Standard Limits — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Standard Limits  diagram",
+      "schematic": true,
+      "nodes": [
+        "Standard Limits",
+        "1. Topic Introduction — The Limit Hall of Fame",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Standard Limits — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Standard Limits labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Standard limits (x in radians): sin x/x -> 1; tan x/x -> 1; (1 - cos x)/x^2 -> 1/2; (e^x - 1)/x -> 1; (a^x - 1)/x -> ln a; ln(1+x)/x -> 1; (x^n - a^n)/(x - a) -> n a^(n-1) as x -> a; (1 + x)^(1/x) -> e as x -> 0; (1 + 1/x)^x -> e as x -> inf; ((1+x)^n - 1)/x -> n. Reduction discipline: substitute u -> 0, factor, multiply by 1 to reach a standard form. Radians are mandatory for the trig star. The algebraic star is the derivative of x^n at a in disguise.",
+        "lim_{x→0} sin x/x = 1; tan x/x = 1; (1 − cos x)/x² = 1/2",
+        "lim_{x→0} (eˣ−1)/x = 1; (aˣ−1)/x = ln a; ln(1+x)/x = 1"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Standard Limits",
+    "classification": "Syllabus topic",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "**Standard limits** are the pre-proved stars every 0/0 reduces to. The **trigonometric shelf** (radians mandatory): sin x/x → 1, tan x/x → 1, (1 − cos x)/x² → 1/2. The **exponential shelf**: (eˣ − 1)/x → 1 (NEB 2022's MCQ — the seed of (eˣ)′ = eˣ), (aˣ − 1)/x → ln a, ln(1+x)/x → 1, and the double definition of **e**: (1+x)^{1/x} → 0⁺... → e as x → 0 and (1 + 1/x)^x → e as x → ∞. The **algebraic star**: (xⁿ − aⁿ)/(x − a) → naⁿ⁻¹ — factoring for integers, a derivative in disguise for fractional powers (√(7+x) − 3 over x − 2 rationalises to 1/6, NEB 2021). Reduction discipline: substitute, factor, multiply by 1 — steer the unknown into a star. When cancellations run deep, series finish the job: x − sin x ~ x³/6 and sin x − x cos x ~ x³/3 (NEB 2024's paired 1/6 and 1/3). Memorise the shelf; master the steering.",
+          "Standard limits are the targets of every transformation: reduce the unknown 0/0 to a known star by substitution, factoring, or multiplying by 1.",
+          "Standard limits (x in radians): sin x/x -> 1; tan x/x -> 1; (1 - cos x)/x^2 -> 1/2; (e^x - 1)/x -> 1; (a^x - 1)/x -> ln a; ln(1+x)/x -> 1; (x^n - a^n)/(x - a) -> n a^(n-1) as x -> a; (1 + x)^(1/x) -> e as x -> 0; (1 + 1/x)^x -> e as x -> inf; ((1+x)^n - 1)/x -> n. Reduction discipline: substitute u -> 0, factor, multiply by 1 to reach a standard form. Radians are mandatory for the trig star. The algebraic star is the derivative of x^n at a in disguise."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — The Limit Hall of Fame",
+          "2. Fundamental Concepts",
+          "3. Scientific Definitions",
+          "4. Detailed Explanation",
+          "\"sin x/x -> 1; (e^x - 1)/x -> 1; (x^n - a^n)/(x - a) -> n a^(n-1); (1 + x)^(1/x) -> e.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "lim_{x→0} sin x/x = 1; tan x/x = 1; (1 − cos x)/x² = 1/2",
+          "lim_{x→0} (eˣ−1)/x = 1; (aˣ−1)/x = ln a; ln(1+x)/x = 1",
+          "lim_{x→a} (xⁿ−aⁿ)/(x−a) = naⁿ⁻¹; lim_{x→0} (1+x)^{1/x} = e",
+          "x − sin x ~ x³/6; sin x − x cos x ~ x³/3 (small x)"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***The radian contract*** - sin x/x -> 1 is arc-versus-chord geometry, valid only in radians; degrees smuggle a pi/180 factor into every trig limit."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ (sin x)/x → 1 for x in degrees. ✅ The standard limit holds only in radian measure — degrees give π/180 factors."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "0/0: hunt for a standard form. Roots: conjugate. Trig: force sin u/u. Exponentials: force (e^u - 1)/u. Series fallback: x - sin x ~ x^3/6, sin x - x cos x ~ x^3/3.",
+          "Quote the standard limit by name when using it - the citation is the method mark; keep radians explicit in trig limits."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "**NEB 2022 (verified PYQ): lim_{x→0} (eˣ − 1)/x equals: (a) 0 (b) 1 (c) e (d) ∞ (1m)** — **Recognition:** this is the exponential standard limit: **lim_{x→0} (eˣ − 1)/x = 1 — option (b)**. **Why it is true:** eˣ = 1 + x + x²/2 + ⋯, so eˣ − 1 = x + x²/2 + ⋯ = x(1 + x/2 + ⋯), and dividing by x leaves 1 + x/2 + ⋯ → 1. **Significance:** this limit *is* the statement that eˣ has instantaneous rate 1 at x = 0 — the seed of (eˣ)′ = eˣ, the defining perk of the natural base. (For general base a, (aˣ − 1)/x → ln a; a = e gives ln e = 1.)",
+          "**NEB 2024 (verified PYQ): Evaluate (i) lim_{x→0} (sin x − x cos x)/x³ and (ii) lim_{x→0} (x − sin x)/x³. (4m)** — **Series route (small-x expansions, radians):** sin x = x − x³/6 + O(x⁵) and cos x = 1 − x²/2 + O(x⁴). **(i):** sin x − x cos x = (x − x³/6) − x(1 − x²/2) = x − x³/6 − x + x³/2 = x³(1/2 − 1/6) = **x³/3** ⟹ the limit is **1/3**. **(ii):** x − sin x = x − (x − x³/6) = **x³/6** ⟹ the limit is **1/6**. **Standard-limit cross-check for (ii):** x − sin x = x(1 − sin x/x); with sin x/x = 1 − x²/6 + ⋯ (from the half-angle identity 1 − sin x/x... equivalently the cubic term), 1 − sin x/x ~ x²/6, so x(1 − sin x/x)/x³ → 1/6 ✓. Both are higher-order refinements of sin x/x → 1: the leading x-terms cancel, exposing the cubic layer."
+        ]
+      }
+    ]
+  }
 }

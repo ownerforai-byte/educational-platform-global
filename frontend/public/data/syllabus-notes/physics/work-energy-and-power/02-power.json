@@ -260,6 +260,436 @@
       "caption": "Collisions in 2D (conservation)",
       "imageUrl": null,
       "searchQuery": "2D collision conservation momentum vector diagram"
+    },
+    {
+      "title": "Power — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Power Work, Energy and Power diagram",
+      "schematic": true,
+      "nodes": [
+        "Work done by a constant force and a variable force",
+        "Power",
+        "Power",
+        "3. Derivation block",
+        "4. Formula and units table",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Power — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Power labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "P = W/t: power is work per unit time — a 100 W motor delivers 100 J each second, whatever the mechanism.",
+        "Convert units before substituting: horsepower to watts (1 hp = 746 W) and minutes to seconds before P = W/t — the kWh confusion starts here.",
+        "Quote the unit with the result: 'P = 3,000 W = 3 kW' — watts for physics, kilowatt-hours for bills, and never the two confused.",
+        "Average P=ΔW/Δt; instantaneous P=dW/dt.",
+        "Translation P=F⃗·v⃗; rotation P=τ⃗·ω⃗; efficiency η=Pout/Pin."
+      ],
+      "source": "hd-enrichment"
     }
-  ]
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "work-energy-and-power",
+    "syllabusIndex": 28,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Work done by a constant force and a variable force"
+    ],
+    "leadsTo": [
+      "Work-energy theorem; kinetic and potential energy",
+      "Conservation of energy",
+      "Conservative and non-conservative forces"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Work, Energy and Power",
+    "nebPriorityScore": 75,
+    "nebPriorityTier": "high",
+    "nebPriorityRank": 28,
+    "nebQuestionNumbers": "Group B SAQ (5 marks)",
+    "askingPattern": "Group B SAQ (5 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Work, Energy and Power), \"Power\" is a quantitative concept topic. It builds on: Work done by a constant force and a variable force. It prepares the learner for: Work-energy theorem; kinetic and potential energy; Conservation of energy. NEB asks it through Group B SAQ (5 marks).",
+    "coreConcept": "Power is the time rate of doing work: P = W/t (average) or P = dW/dt = F·v (instantaneous). Example: a 60 W bulb consumes 60 J every second; a 1,000 W kettle boils a litre in minutes because P × t is the energy delivered.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Work done by a constant force and a variable force before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Power is the time rate of doing work: P = W/t (average) or P = dW/dt = F·v (instantaneous). Example: a 60 W bulb consumes 60 J every second; a 1,000 W kettle boils a litre in minutes because P × t is the energy delivered."
+      },
+      {
+        "stage": "Key principles",
+        "content": "P = W/t: power is work per unit time — a 100 W motor delivers 100 J each second, whatever the mechanism. · Convert units before substituting: horsepower to watts (1 hp = 746 W) and minutes to seconds before P = W/t — the kWh confusion starts here. · Quote the unit with the result: 'P = 3,000 W = 3 kW' — watts for physics, kilowatt-hours for bills, and never the two confused. · Power is the time rate of doing work: P = W/t (average) or P = dW/dt = F·v (instantaneous). Example: a 60 W bulb consumes 60 J every second; a 1,000 W kettle boils a litre in minutes because P × t is the energy delivered."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Average P=ΔW/Δt; instantaneous P=dW/dt. · Translation P=F⃗·v⃗; rotation P=τ⃗·ω⃗; efficiency η=Pout/Pin."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Power → 3. Derivation block → 4. Formula and units table → 5. Diagrams and figures"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Raising 200 kg at 0.50 m s⁻¹ requires 980 W of useful power. · A 50 N force at 60° while moving at 3 m s⁻¹ gives 75 W. · Power is the rate of doing work. When a force stays along the velocity, power is the force times the speed. A larger engine can do the same work in less time, which is a larger power, not a larger store of energy."
+      },
+      {
+        "stage": "Exam link",
+        "content": "A 1200 kg car moves at 20 m s⁻¹ against 600 N drag. Find power to maintain speed. · Why does centripetal force do zero work in uniform circular motion? · An 80% efficient motor takes 2 kW. Find useful output."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Work done by a constant force and a variable force",
+      "Read the core definition: Power is the time rate of doing work: P = W/t (average) or P = dW/dt = F·v (instantaneous). Example: a 60 W bulb consumes 60 J every second;…",
+      "Study Power",
+      "Study 3. Derivation block",
+      "Study 4. Formula and units table",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "P…",
+        "Un…"
+      ],
+      "mechanism": [
+        "Power",
+        "3. Derivation block",
+        "4. Formula and units table",
+        "5. Diagrams and figures"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "T…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "A…",
+        "Po…",
+        "The…"
+      ],
+      "commonErrors": [
+        "…",
+        "M…",
+        "A…",
+        "A p…"
+      ],
+      "workedPractice": [
+        "…",
+        "W…",
+        "An…",
+        "A f…"
+      ],
+      "examFocus": [
+        "…",
+        "W…",
+        "An…",
+        "Ave…"
+      ]
+    },
+    "summary": "Power measures energy-transfer rate. For translation it is the force–velocity dot product; practical machines distinguish useful output from losses."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "A 1200 kg car moves at 20 m s⁻¹ against 600 N drag. Find power to maintain speed.",
+      "Why does centripetal force do zero work in uniform circular motion?",
+      "An 80% efficient motor takes 2 kW. Find useful output.",
+      "Raising 200 kg at 0.50 m s⁻¹ requires 980 W of useful power.",
+      "A 50 N force at 60° while moving at 3 m s⁻¹ gives 75 W."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Power\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Power — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "P = W/t: power is work per unit time — a 100 W motor delivers 100 J each second, whatever the mechanism.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Convert units before substituting: horsepower to watts (1 hp = 746 W) and minutes to seconds before P = W/t — the kWh confusion starts here.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "Quote the unit with the result: 'P = 3,000 W = 3 kW' — watts for physics, kilowatt-hours for bills, and never the two confused.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Average P=ΔW/Δt; instantaneous P=dW/dt.",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Translation P=F⃗·v⃗; rotation P=τ⃗·ω⃗; efficiency η=Pout/Pin.",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Power is the time rate of doing work: P = W/t (average) or P = dW/dt = F·v (instantaneous). Example: a 60 W bulb consumes 60 J every second; a 1,000 W kettle boils a litre in minutes because P × t is the energy delivered…",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "Do not use P=Fv unless force and velocity are parallel or include cosθ."
+        ],
+        [
+          "Common error",
+          "Motor output is not the net power on a constant-speed vehicle."
+        ],
+        [
+          "Common error",
+          "A symbol is not a number until the unit is named."
+        ],
+        [
+          "Common error",
+          "A proportional relation is not an equality until the constant is included."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Average P=ΔW/Δt; instantaneous P=dW/dt.",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Translation P=F⃗·v⃗; rotation P=τ⃗·ω⃗; efficiency η=Pout/Pin.",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Average P=ΔW/Δt; instantaneous P=dW/dt.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Translation P=F⃗·v⃗; rotation P=τ⃗·ω⃗; efficiency η=Pout/Pin.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Power is",
+          "A"
+        ],
+        [
+          "Q2",
+          "For a force along the velocity, P is",
+          "A"
+        ],
+        [
+          "Q3",
+          "200 N at 3.0 m/s is",
+          "A"
+        ],
+        [
+          "Q4",
+          "A perpendicular force does",
+          "B"
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Power — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Power Work, Energy and Power diagram",
+      "schematic": true,
+      "nodes": [
+        "Work done by a constant force and a variable force",
+        "Power",
+        "Power",
+        "3. Derivation block",
+        "4. Formula and units table",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Power — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Power labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "P = W/t: power is work per unit time — a 100 W motor delivers 100 J each second, whatever the mechanism.",
+        "Convert units before substituting: horsepower to watts (1 hp = 746 W) and minutes to seconds before P = W/t — the kWh confusion starts here.",
+        "Quote the unit with the result: 'P = 3,000 W = 3 kW' — watts for physics, kilowatt-hours for bills, and never the two confused.",
+        "Average P=ΔW/Δt; instantaneous P=dW/dt.",
+        "Translation P=F⃗·v⃗; rotation P=τ⃗·ω⃗; efficiency η=Pout/Pin."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Power",
+    "classification": "NEB high priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Power measures energy-transfer rate. For translation it is the force–velocity dot product; practical machines distinguish useful output from losses.",
+          "Power is the time rate of doing work: P = W/t (average) or P = dW/dt = F·v (instantaneous). Example: a 60 W bulb consumes 60 J every second; a 1,000 W kettle boils a litre in minutes because P × t is the energy delivered.",
+          "Units and the commercial unit — watt = J/s; the kilowatt-hour is the electricity board's unit: 1 kWh = 3.6 × 10⁶ J. Example: a 2 kW heater for 3 hours uses 6 kWh — the 'units' on a Nepali electricity bill are literally kilowatt-hours.",
+          "Power in machines — P = Fv: a 600 N climbing force at 5 m/s needs 3,000 W. Example: the same engine climbing a hill at low speed delivers the same force with less power demand — gears trade speed for force at constant power.",
+          "P = W/t: power is work per unit time — a 100 W motor delivers 100 J each second, whatever the mechanism.",
+          "Convert units before substituting: horsepower to watts (1 hp = 746 W) and minutes to seconds before P = W/t — the kWh confusion starts here."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Power",
+          "3. Derivation block",
+          "4. Formula and units table",
+          "5. Diagrams and figures",
+          "Use the force component parallel to velocity.",
+          "At constant speed net power is zero though a motor may deliver positive power."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Average P=ΔW/Δt; instantaneous P=dW/dt.",
+          "Translation P=F⃗·v⃗; rotation P=τ⃗·ω⃗; efficiency η=Pout/Pin."
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Raising 200 kg at 0.50 m s⁻¹ requires 980 W of useful power.",
+          "A 50 N force at 60° while moving at 3 m s⁻¹ gives 75 W.",
+          "Power is the rate of doing work. When a force stays along the velocity, power is the force times the speed. A larger engine can do the same work in less time, which is a larger power, not a larger store of energy.",
+          "The working relations are P = W/t and P = F v when force and velocity are parallel. Name each symbol, convert the data into SI units, and only then substitute."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "Do not use P=Fv unless force and velocity are parallel or include cosθ.",
+          "Motor output is not the net power on a constant-speed vehicle.",
+          "A symbol is not a number until the unit is named.",
+          "A proportional relation is not an equality until the constant is included."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Average P=ΔW/Δt; instantaneous P=dW/dt.",
+          "Translation P=F⃗·v⃗; rotation P=τ⃗·ω⃗; efficiency η=Pout/Pin.",
+          "A 1200 kg car moves at 20 m s⁻¹ against 600 N drag. Find power to maintain speed.",
+          "Why does centripetal force do zero work in uniform circular motion?"
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks)",
+          "A 1200 kg car moves at 20 m s⁻¹ against 600 N drag. Find power to maintain speed.",
+          "Why does centripetal force do zero work in uniform circular motion?"
+        ]
+      }
+    ]
+  }
 }

@@ -232,5 +232,388 @@
   ],
   "numericals": [
     "Problem: Map one Nepali product (e.g. noodles seasoning) through the production stages."
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Stages in producing a new product — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Stages in producing a new product Fundamentals of Applied Chemistry diagram",
+      "schematic": true,
+      "nodes": [
+        "Fundamentals of Applied Chemistry: chemical industry and its importance",
+        "Stages in producing a new product",
+        "1. Topic Introduction — From Idea to Product: The Stages of a New Chemical Product",
+        "2. Theorem Mirror",
+        "3. Deep Conceptual — Why the Pilot Plant Exists: Scale-Up Is Not Arithmetic",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Stages in producing a new product — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Stages in producing a new product labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Stages: idea -> research (grams) -> feasibility (technical x economic) -> development/process design -> pilot plant -> full production -> marketing + feedback loop. Each stage costs ~10x the previous - the sequence is option-buying, and feasibility exists to kill bad projects cheaply. Scale-up is not arithmetic: volume ~ L^3, surface ~ L^2 - heat removal falls behind generation; mixing and materials change too. The pilot plant's product is design data, not chemical.",
+        "- Volume ∝ L³; surface ∝ L² ⟹ heat generation/removal ratio grows ∝ L on scale-up\n- Cost ladder: idea < research < development < pilot plant < full plant (each ~10×)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "fundamentals-of-applied-chemistry",
+    "syllabusIndex": 118,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Fundamentals of Applied Chemistry: chemical industry and its importance"
+    ],
+    "leadsTo": [
+      "Economics of production; cash flow in the production cycle",
+      "Running a chemical plant; designing a chemical plant",
+      "Continuous and batch processing"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Fundamentals of Applied Chemistry",
+    "nebPriorityScore": 51,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 118,
+    "nebQuestionNumbers": "Group B SAQ (5 marks)",
+    "askingPattern": "Group B SAQ (5 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (Fundamentals of Applied Chemistry), \"Stages in producing a new product\" is a quantitative concept topic. It builds on: Fundamentals of Applied Chemistry: chemical industry and its importance. It prepares the learner for: Economics of production; cash flow in the production cycle; Running a chemical plant; designing a chemical plant. NEB asks it through Group B SAQ (5 marks).",
+    "coreConcept": "The pilot plant buys the full-scale plant's surprises at pilot-plant prices.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Fundamentals of Applied Chemistry: chemical industry and its importance before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "The pilot plant buys the full-scale plant's surprises at pilot-plant prices."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Stages: idea -> research (grams) -> feasibility (technical x economic) -> development/process design -> pilot plant -> full production -> marketing + feedback loop. Each stage costs ~10x the previous - the sequence is option-buying, and feasibility exists to kill bad projects cheaply. Scale-up is not arithmetic: volume ~ L^3, surface ~ L^2 - heat removal falls behind generation; mixing and materials change too. The pilot plant's product is design data, not chemical. · The pilot plant buys the full-scale plant's surprises at pilot-plant prices."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- Volume ∝ L³; surface ∝ L² ⟹ heat generation/removal ratio grows ∝ L on scale-up\n- Cost ladder: idea < research < development < pilot plant < full plant (each ~10×)"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — From Idea to Product: The Stages of a New Chemical Product → 2. Theorem Mirror → 3. Deep Conceptual — Why the Pilot Plant Exists: Scale-Up Is Not Arithmetic → 4. Deep Conceptual — The Cost Ladder and the Kill Points"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Covers only: stages in producing a new product (within Fundamentals of Applied Chemistry). · Out of scope here: topics of neighbouring units in Chemistry — don't mix them. · State the limit / condition where a formula or rule stops being valid before applying it."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "The L^3/L^2 trap - a doubling of linear size gives 8x the heat generation but only 4x the cooling surface - the reason flask-safe reactions can run away in plant vessels. · List the stages of producing a new product in order with one purpose each. · Explain why a reaction that is safe in the laboratory may be dangerous at plant scale."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Include the feedback loop in the diagram - a straight-line answer misses the iteration mark. · Name the six stages in order first, then elaborate - the ordered list is the skeleton of the full answer."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Fundamentals of Applied Chemistry: chemical industry and its importance",
+      "Read the core definition: The pilot plant buys the full-scale plant's surprises at pilot-plant prices.",
+      "Study 1. Topic Introduction — From Idea to Product: The Stages of a New Chemical Product",
+      "Study 2. Theorem Mirror",
+      "Study 3. Deep Conceptual — Why the Pilot Plant Exists: Scale-Up Is Not Arithmetic",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "T…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — From Idea to Product: The Stages of a New Chemical Product",
+        "2. Theorem Mirror",
+        "3. Deep Conceptual — Why the Pilot Plant Exists: Scale-Up Is Not Arithmetic",
+        "4. Deep Conceptual — The Cost Ladder and the Kill Points"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "O…",
+        "St…"
+      ],
+      "applications": [
+        "…",
+        "L…",
+        "Ex…",
+        "Sta…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…",
+        "❌ M…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "**N…"
+      ],
+      "examFocus": [
+        "…",
+        "N…"
+      ]
+    },
+    "summary": "A new chemical product climbs a fixed ladder — idea, research, feasibility, development, pilot plant, full production, marketing — with feedback closing the loop. The ladder's economics is option-buying: each stage costs ~10× the last, and the feasibility study exists to kill weak projects while they are still cheap. The pilot plant is the hinge: scale-up is not arithmetic (volume ∝ L³, cooling ∝ L²), and the pilot's product is the design data that makes the full plant calculable — bought at pilot prices instead of plant prices."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB-style (6m): Describe the stages involved in producing a new chemical product, from idea to market.** — **1. Idea:** a market need or laboratory observation is identified. **2. Research (lab scale):** the chemistry is proven at gram scale — reaction route, yield, purity; patents filed. **3. Feasibility study:** both technical (are raw materials, energy, equipment available?) and economic (does expected price × volume exceed cost?) feasibility are assessed — this stage is designed to *kill* weak projects cheaply. **4. Development/process design:** the process flowsheet, mass and energy balances, choice of route, conditions and materials are fixed; scale moves to kilograms. **5. Pilot plant:** an intermediate-scale plant tests the real dynamics — heat transfer, mixing, materials — and produces the design data for the full plant. **6. Full-scale production and marketing:** the plant is built, quality control runs, and the product reaches the market. **Feedback:** customer and quality data loop back into research and improvement. **Deep point:** the stages are cost-ordered — each is an option on the next; naming the order *and* the purpose of each is what separates a list from an answer.",
+      "**NEB-style (6m): A reaction that proceeds safely in a 1-litre laboratory flask shows a runaway risk in a 10,000-litre plant reactor. Explain why using scaling arguments.** — **The geometric mismatch:** linear dimensions scale by factor k; **volume (and hence heat-generating reactant mass) grows as k³** while **vessel surface area (the heat-removal path through the jacket) grows only as k²**. For k = 21.5 (1 L → 10,000 L): volume ×10,000 but surface ×~460 — the heat generated per unit of cooling surface rises ~21-fold. **Consequences:** the same exothermic reaction that the flask's surface kept at temperature overwhelms the reactor's jacket; temperature rises, the reaction rate rises exponentially with temperature (Arrhenius), and the runaway cascade begins. **Contributing factors:** mixing time lengthens (local hot spots), and heat-transfer coefficients degrade with fouling. **Remedy:** the pilot plant measures the real heat-removal data; plant designs add external heat exchangers, semi-batch addition (dose the reactant in slowly), or dilution. **Deep point:** the L³/L² argument is the single most examinable fact of scale-up — it converts \"bigger is different\" from a slogan into arithmetic, and every control measure (semi-batch, external cooling) is a direct answer to it.",
+      "**NEB-style (5m): What is a pilot plant? Explain why it is built even though it produces too little product to be profitable.** — **Definition:** a small-scale version of the proposed production plant — typically producing kilograms to a few tonnes — built after process development and before the full-scale plant. **Its real product is information:** the pilot plant measures what the laboratory cannot — heat-transfer coefficients at plant geometry, mixing and residence-time behaviour, corrosion and materials performance, catalyst life under real cycling, and the yield actually achievable at scale. **Why not skip it:** the full plant costs tens of millions; a design error discovered at full scale is unfixable, while the same error discovered at pilot scale costs a fraction and is fixable. **Profitability is the wrong metric:** the pilot plant is capital spent on *risk reduction* — it converts unknowns into design data, which is exactly what the full-scale investment needs. **Deep point:** the pilot plant is the stage where the project's questions change from \"does the chemistry work?\" to \"does the *plant* work?\" — the shift from chemistry to engineering is the stage's whole purpose.",
+      "**NEB-style (6m): Arrange the stages of new-product production in order of increasing cost, and explain why the feasibility study is placed where it is.** — **Cost order:** idea (nearly free) → laboratory research (thousands — glassware, chemists' time) → feasibility study (thousands to tens of thousands — analysis, market survey) → development/process design (hundreds of thousands — engineers, pilot equipment design) → pilot plant (millions — construction, operation) → full-scale plant (tens to hundreds of millions). **Why feasibility sits third:** it is the last cheap stage — positioned immediately before the expensive engineering stages, its function is to evaluate technical × economic viability and *stop* the project if either fails. **The option logic:** each stage buys the right to proceed to the next; feasibility is the checkpoint where the option is exercised or abandoned — after it, every further stage is committed capital. **Deep point:** the placement is the economics: a \"no\" at feasibility costs weeks; the same \"no\" discovered after the pilot plant costs the pilot plant. The stage order is risk management expressed as a timeline.",
+      "***The L^3/L^2 trap*** - a doubling of linear size gives 8x the heat generation but only 4x the cooling surface - the reason flask-safe reactions can run away in plant vessels."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Stages in producing a new product\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Stages in producing a new product — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Stages: idea -> research (grams) -> feasibility (technical x economic) -> development/process design -> pilot plant -> full production -> marketing + feedback loop. Each stage costs ~10x the previous - the sequence is op…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- Volume ∝ L³; surface ∝ L² ⟹ heat generation/removal ratio grows ∝ L on scale-up\n- Cost ladder: idea < research < development < pilot plant < full plant (each ~10×)",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "The pilot plant buys the full-scale plant's surprises at pilot-plant prices.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ All cells look the same under a microscope. ✅ Prokaryotic cells lack membrane-bound organelles; eukaryotic cells have them."
+        ],
+        [
+          "Common error",
+          "❌ DNA and RNA are identical in structure. ✅ DNA is double-stranded with deoxyribose and thymine; RNA is single-stranded with ribose and uracil."
+        ],
+        [
+          "Common error",
+          "❌ Mitosis produces genetically different cells. ✅ Mitosis produces genetically identical diploid daughter cells."
+        ],
+        [
+          "Common error",
+          "❌ Meiosis produces identical cells. ✅ Meiosis produces 4 genetically diverse haploid gametes."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- Volume ∝ L³; surface ∝ L² ⟹ heat generation/removal ratio grows ∝ L on scale-up\n- Cost ladder: idea < research < development < pilot plant < full plant (each ~10×)",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Name the six stages in order first, then elaborate - the ordered list is the skeleton of the full answer.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The first stage in producing a new product is:",
+          "B",
+          "Feasibility first."
+        ],
+        [
+          "Q2",
+          "A feasibility study checks:",
+          "B",
+          "Both dimensions."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Pressure–volume relation",
+      "type": "curve-graph",
+      "xAxis": "Volume (V)",
+      "yAxis": "Pressure (P)",
+      "relation": "PV = constant at fixed temperature (Boyle's law)",
+      "shapeDescription": "Rectangular hyperbola; shifts outward at higher temperature",
+      "examUse": "Explain gas-law numericals and graph-based MCQs",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Stages in producing a new product — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Stages in producing a new product Fundamentals of Applied Chemistry diagram",
+      "schematic": true,
+      "nodes": [
+        "Fundamentals of Applied Chemistry: chemical industry and its importance",
+        "Stages in producing a new product",
+        "1. Topic Introduction — From Idea to Product: The Stages of a New Chemical Product",
+        "2. Theorem Mirror",
+        "3. Deep Conceptual — Why the Pilot Plant Exists: Scale-Up Is Not Arithmetic",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Stages in producing a new product — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Stages in producing a new product labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Stages: idea -> research (grams) -> feasibility (technical x economic) -> development/process design -> pilot plant -> full production -> marketing + feedback loop. Each stage costs ~10x the previous - the sequence is option-buying, and feasibility exists to kill bad projects cheaply. Scale-up is not arithmetic: volume ~ L^3, surface ~ L^2 - heat removal falls behind generation; mixing and materials change too. The pilot plant's product is design data, not chemical.",
+        "- Volume ∝ L³; surface ∝ L² ⟹ heat generation/removal ratio grows ∝ L on scale-up\n- Cost ladder: idea < research < development < pilot plant < full plant (each ~10×)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Stages in producing a new product",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "A new chemical product climbs a fixed ladder — idea, research, feasibility, development, pilot plant, full production, marketing — with feedback closing the loop. The ladder's economics is option-buying: each stage costs ~10× the last, and the feasibility study exists to kill weak projects while they are still cheap. The pilot plant is the hinge: scale-up is not arithmetic (volume ∝ L³, cooling ∝ L²), and the pilot's product is the design data that makes the full plant calculable — bought at pilot prices instead of plant prices.",
+          "The pilot plant buys the full-scale plant's surprises at pilot-plant prices.",
+          "Stages: idea -> research (grams) -> feasibility (technical x economic) -> development/process design -> pilot plant -> full production -> marketing + feedback loop. Each stage costs ~10x the previous - the sequence is option-buying, and feasibility exists to kill bad projects cheaply. Scale-up is not arithmetic: volume ~ L^3, surface ~ L^2 - heat removal falls behind generation; mixing and materials change too. The pilot plant's product is design data, not chemical."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — From Idea to Product: The Stages of a New Chemical Product",
+          "2. Theorem Mirror",
+          "3. Deep Conceptual — Why the Pilot Plant Exists: Scale-Up Is Not Arithmetic",
+          "4. Deep Conceptual — The Cost Ladder and the Kill Points",
+          "A feasibility study that never kills a project is not doing its job."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- Volume ∝ L³; surface ∝ L² ⟹ heat generation/removal ratio grows ∝ L on scale-up\n- Cost ladder: idea < research < development < pilot plant < full plant (each ~10×)"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***The L^3/L^2 trap*** - a doubling of linear size gives 8x the heat generation but only 4x the cooling surface - the reason flask-safe reactions can run away in plant vessels."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ All cells look the same under a microscope. ✅ Prokaryotic cells lack membrane-bound organelles; eukaryotic cells have them.",
+          "❌ DNA and RNA are identical in structure. ✅ DNA is double-stranded with deoxyribose and thymine; RNA is single-stranded with ribose and uracil.",
+          "❌ Mitosis produces genetically different cells. ✅ Mitosis produces genetically identical diploid daughter cells.",
+          "❌ Meiosis produces identical cells. ✅ Meiosis produces 4 genetically diverse haploid gametes."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Name the six stages in order first, then elaborate - the ordered list is the skeleton of the full answer.",
+          "Include the feedback loop in the diagram - a straight-line answer misses the iteration mark."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks)",
+          "**NEB-style (6m): Describe the stages involved in producing a new chemical product, from idea to market.** — **1. Idea:** a market need or laboratory observation is identified. **2. Research (lab scale):** the chemistry is proven at gram scale — reaction route, yield, purity; patents filed. **3. Feasibility study:** both technical (are raw materials, energy, equipment available?) and economic (does expected price × volume exceed cost?) feasibility are assessed — this stage is designed to *kill* weak projects cheaply. **4. Development/process design:** the process flowsheet, mass and energy balances, choice of route, conditions and materials are fixed; scale moves to kilograms. **5. Pilot plant:** an intermediate-scale plant tests the real dynamics — heat transfer, mixing, materials — and produces the design data for the full plant. **6. Full-scale production and marketing:** the plant is built, quality control runs, and the product reaches the market. **Feedback:** customer and quality data loop back into research and improvement. **Deep point:** the stages are cost-ordered — each is an option on the next; naming the order *and* the purpose of each is what separates a list from an answer.",
+          "**NEB-style (6m): A reaction that proceeds safely in a 1-litre laboratory flask shows a runaway risk in a 10,000-litre plant reactor. Explain why using scaling arguments.** — **The geometric mismatch:** linear dimensions scale by factor k; **volume (and hence heat-generating reactant mass) grows as k³** while **vessel surface area (the heat-removal path through the jacket) grows only as k²**. For k = 21.5 (1 L → 10,000 L): volume ×10,000 but surface ×~460 — the heat generated per unit of cooling surface rises ~21-fold. **Consequences:** the same exothermic reaction that the flask's surface kept at temperature overwhelms the reactor's jacket; temperature rises, the reaction rate rises exponentially with temperature (Arrhenius), and the runaway cascade begins. **Contributing factors:** mixing time lengthens (local hot spots), and heat-transfer coefficients degrade with fouling. **Remedy:** the pilot plant measures the real heat-removal data; plant designs add external heat exchangers, semi-batch addition (dose the reactant in slowly), or dilution. **Deep point:** the L³/L² argument is the single most examinable fact of scale-up — it converts \"bigger is different\" from a slogan into arithmetic, and every control measure (semi-batch, external cooling) is a direct answer to it."
+        ]
+      }
+    ]
+  }
 }

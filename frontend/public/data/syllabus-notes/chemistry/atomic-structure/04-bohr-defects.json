@@ -403,6 +403,396 @@
       "caption": "Thomson plum pudding model vs Rutherford",
       "imageUrl": null,
       "searchQuery": "Thomson plum pudding Rutherford model comparison"
+    },
+    {
+      "title": "Defects of Bohr's theory — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Defects of Bohr's theory Atomic Structure diagram",
+      "schematic": true,
+      "nodes": [
+        "Spectrum of hydrogen atom",
+        "Defects of Bohr's theory",
+        "1. Topic Introduction — Where the Quantum Model Still Breaks",
+        "2. Fundamental Concepts — The Defects (state any five for 3m)",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Defects of Bohr's theory — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Defects of Bohr's theory labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Defects: fails for multi-electron atoms; no fine structure; no Zeeman (magnetic) or Stark (electric) splitting; orbits violate the uncertainty principle; cannot explain dual nature; no line-intensity rule; circular orbits only. Bohr's surviving truths: quantised levels, hν = ΔE, 13.6 eV ionisation, Rydberg constant.",
+        "- Bohr (works only for 1 electron): Eₙ = −13.6 Z²/n² eV\n- Uncertainty limit: Δx·Δp ≥ h/4π\n- Photon rule kept: hν = E₂ − E₁"
+      ],
+      "source": "hd-enrichment"
     }
-  ]
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "atomic-structure",
+    "syllabusIndex": 55,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Rutherford's atomic model and its limitations",
+      "Postulates of Bohr's atomic model and its application",
+      "Spectrum of hydrogen atom"
+    ],
+    "leadsTo": [
+      "Elementary idea of quantum mechanical model: de Broglie's wave equation",
+      "Heisenberg's Uncertainty Principle and concept of probability",
+      "Quantum numbers"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Atomic Structure",
+    "nebPriorityScore": 66,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 55,
+    "nebQuestionNumbers": "Group B SAQ (5 marks)",
+    "askingPattern": "Group B SAQ (5 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (Atomic Structure), \"Defects of Bohr's theory\" is a quantitative concept topic. It builds on: Postulates of Bohr's atomic model and its application; Spectrum of hydrogen atom. It prepares the learner for: Elementary idea of quantum mechanical model: de Broglie's wave equation; Heisenberg's Uncertainty Principle and concept of probability. NEB asks it through Group B SAQ (5 marks).",
+    "coreConcept": "Each defect points to a missing quantum number: fine structure → l; Zeeman/Stark → mₗ; spin splitting → mₛ; multi-electron failure → shielding. The quantum model adds exactly these.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Postulates of Bohr's atomic model and its application and Spectrum of hydrogen atom before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Each defect points to a missing quantum number: fine structure → l; Zeeman/Stark → mₗ; spin splitting → mₛ; multi-electron failure → shielding. The quantum model adds exactly these."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Defects: fails for multi-electron atoms; no fine structure; no Zeeman (magnetic) or Stark (electric) splitting; orbits violate the uncertainty principle; cannot explain dual nature; no line-intensity rule; circular orbits only. Bohr's surviving truths: quantised levels, hν = ΔE, 13.6 eV ionisation, Rydberg constant. · Each defect points to a missing quantum number: fine structure → l; Zeeman/Stark → mₗ; spin splitting → mₛ; multi-electron failure → shielding. The quantum model adds exactly these."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- Bohr (works only for 1 electron): Eₙ = −13.6 Z²/n² eV\n- Uncertainty limit: Δx·Δp ≥ h/4π\n- Photon rule kept: hν = E₂ − E₁"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Where the Quantum Model Still Breaks → 2. Fundamental Concepts — The Defects (state any five for 3m) → 3. Scientific Definitions → 4. Detailed Explanation"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Covers only: defects of bohr's theory (within Atomic Structure). · Out of scope here: topics of neighbouring units in Chemistry — don't mix them. · State the limit / condition where a formula or rule stops being valid before applying it."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Hα doublet — under a high-resolution spectrograph the single Balmer Hα line (656.3 nm) resolves into a close pair: fine structure, invisible to Bohr's model. · Why does electron–electron repulsion break Bohr's energy formula? · How does de Broglie's hypothesis turn Bohr's arbitrary quantisation into a natural result?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "State defects as a numbered list with one clause of reason each — NEB awards per-point, not for prose. Always add one \"what Bohr got right\" line if space allows: it shows balance and earns presentation marks. · \"M-Z-S-U-D: Multi-electron, Zeeman, Stark, Uncertainty, Dual nature — the five stock defects; Zeeman = Magnetic, Stark = Electric.\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Spectrum of hydrogen atom",
+      "Read the core definition: Each defect points to a missing quantum number: fine structure → l; Zeeman/Stark → mₗ; spin splitting → mₛ; multi-electron failure → shieldi…",
+      "Study 1. Topic Introduction — Where the Quantum Model Still Breaks",
+      "Study 2. Fundamental Concepts — The Defects (state any five for 3m)",
+      "Study 3. Scientific Definitions",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Where the Quantum Model Still Breaks",
+        "2. Fundamental Concepts — The Defects (state any five for 3m)",
+        "3. Scientific Definitions",
+        "4. Detailed Explanation"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "O…",
+        "St…",
+        "Lim…"
+      ],
+      "applications": [
+        "…",
+        "W…",
+        "Ho…",
+        "Whi…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "**N…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "Bohr's model is a classical–quantum hybrid, and its defects are the seams: it works only for one-electron species because it ignores electron–electron repulsion and shielding; it cannot explain fine structure (no l or s), the Zeeman and Stark line splittings (no mₗ), or line intensities; and its exact orbits violate the uncertainty principle, which replaces the electron track with a probability orbital. de Broglie's wave mechanics later derived Bohr's quantisation naturally — a whole number of wavelengths must fit the orbit. What survives is Bohr's real legacy: quantised levels, hν = E₂ − E₁, the 13.6 eV ionisation energy and the Rydberg constant. Each defect is a signpost to the quantum mechanical model — that is why NEB asks this question every cycle."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB-style (3m): State any three defects of Bohr's atomic model.** — (1) Works only for one-electron species; multi-electron atoms' spectra (repulsion + shielding) are not predicted. (2) Cannot explain the fine structure of spectral lines (no l, s quantum numbers). (3) Cannot explain the Zeeman (magnetic) and Stark (electric) splitting of lines (no mₗ). Also acceptable: orbits violate the uncertainty principle; cannot explain the dual nature of matter; gives no line intensities.",
+      "**NEB-style (2m): What is the Zeeman effect and why can Bohr's model not explain it?** — Splitting of spectral lines in a **magnetic field**. Bohr's circular orbits carry no magnetic quantum number, so the model offers no sub-levels for the lines to split into.",
+      "**NEB-style (2m): \"Bohr's orbit contradicts the uncertainty principle.\" Explain.** — A Bohr orbit assigns the electron an exact radius (position) and exact velocity (momentum) at once. The uncertainty principle, Δx·Δp ≥ h/4π, forbids simultaneous exactness, so the electron must be described by an orbital — a probability cloud — not a track.",
+      "**NEB-style (3m): Contrast the Bohr model with the quantum mechanical model on four points.** — Orbit (fixed path) vs orbital (probability); one quantum number vs four; fails for multi-electron atoms vs works; quantisation postulated vs derived from the wave equation. Both share quantised levels and hν = ΔE.",
+      "***Hα doublet*** — under a high-resolution spectrograph the single Balmer Hα line (656.3 nm) resolves into a close pair: fine structure, invisible to Bohr's model."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Defects of Bohr's theory\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Defects of Bohr's theory — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Defects: fails for multi-electron atoms; no fine structure; no Zeeman (magnetic) or Stark (electric) splitting; orbits violate the uncertainty principle; cannot explain dual nature; no line-intensity rule; circular orbit…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- Bohr (works only for 1 electron): Eₙ = −13.6 Z²/n² eV\n- Uncertainty limit: Δx·Δp ≥ h/4π\n- Photon rule kept: hν = E₂ − E₁",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Each defect points to a missing quantum number: fine structure → l; Zeeman/Stark → mₗ; spin splitting → mₛ; multi-electron failure → shielding. The quantum model adds exactly these.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Field pairings",
+          "Zeeman → magnetic field; Stark → electric field. Mixing them loses the 2m mark."
+        ],
+        [
+          "Fine structure is field-free",
+          "it is intrinsic (spin + relativistic) splitting, not a Zeeman effect."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- Bohr (works only for 1 electron): Eₙ = −13.6 Z²/n² eV\n- Uncertainty limit: Δx·Δp ≥ h/4π\n- Photon rule kept: hν = E₂ − E₁",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "\"M-Z-S-U-D: Multi-electron, Zeeman, Stark, Uncertainty, Dual nature — the five stock defects; Zeeman = Magnetic, Stark = Electric.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Bohr's model successfully explains the spectrum of:",
+          "B",
+          "H, He⁺, Li²⁺ — single electron."
+        ],
+        [
+          "Q2",
+          "Splitting of spectral lines in a magnetic field is the:",
+          "B",
+          "Magnetic → Zeeman."
+        ],
+        [
+          "Q3",
+          "Splitting of spectral lines in an electric field is the:",
+          "B",
+          "Electric → Stark."
+        ],
+        [
+          "Q4",
+          "The close splitting of a single spectral line with no external field is:",
+          "B",
+          "Spin/relativistic splitting — fine structure."
+        ],
+        [
+          "Q5",
+          "Bohr's fixed orbits violate:",
+          "B",
+          "Exact position + momentum is forbidden."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Function and tangent slope",
+      "type": "line-graph",
+      "xAxis": "x",
+      "yAxis": "f(x) and f'(x)",
+      "relation": "Derivative at a point equals slope of tangent to f(x)",
+      "shapeDescription": "Tangent line touches curve at one point; slope changes with x",
+      "examUse": "Interpret max/min and monotonicity in 8-mark LAQ",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Defects of Bohr's theory — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Defects of Bohr's theory Atomic Structure diagram",
+      "schematic": true,
+      "nodes": [
+        "Spectrum of hydrogen atom",
+        "Defects of Bohr's theory",
+        "1. Topic Introduction — Where the Quantum Model Still Breaks",
+        "2. Fundamental Concepts — The Defects (state any five for 3m)",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Defects of Bohr's theory — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Defects of Bohr's theory labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Defects: fails for multi-electron atoms; no fine structure; no Zeeman (magnetic) or Stark (electric) splitting; orbits violate the uncertainty principle; cannot explain dual nature; no line-intensity rule; circular orbits only. Bohr's surviving truths: quantised levels, hν = ΔE, 13.6 eV ionisation, Rydberg constant.",
+        "- Bohr (works only for 1 electron): Eₙ = −13.6 Z²/n² eV\n- Uncertainty limit: Δx·Δp ≥ h/4π\n- Photon rule kept: hν = E₂ − E₁"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Defects of Bohr's theory",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Bohr's model is a classical–quantum hybrid, and its defects are the seams: it works only for one-electron species because it ignores electron–electron repulsion and shielding; it cannot explain fine structure (no l or s), the Zeeman and Stark line splittings (no mₗ), or line intensities; and its exact orbits violate the uncertainty principle, which replaces the electron track with a probability orbital. de Broglie's wave mechanics later derived Bohr's quantisation naturally — a whole number of wavelengths must fit the orbit. What survives is Bohr's real legacy: quantised levels, hν = E₂ − E₁, the 13.6 eV ionisation energy and the Rydberg constant. Each defect is a signpost to the quantum mechanical model — that is why NEB asks this question every cycle.",
+          "**Each defect points to a missing quantum number:** fine structure → l; Zeeman/Stark → mₗ; spin splitting → mₛ; multi-electron failure → shielding. The quantum model adds exactly these.",
+          "Defects: fails for multi-electron atoms; no fine structure; no Zeeman (magnetic) or Stark (electric) splitting; orbits violate the uncertainty principle; cannot explain dual nature; no line-intensity rule; circular orbits only. Bohr's surviving truths: quantised levels, hν = ΔE, 13.6 eV ionisation, Rydberg constant."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Where the Quantum Model Still Breaks",
+          "2. Fundamental Concepts — The Defects (state any five for 3m)",
+          "3. Scientific Definitions",
+          "4. Detailed Explanation",
+          "\"Bohr's model is a hybrid of classical mechanics and quantum conditions: it quantises the orbits but keeps the classical electron track.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- Bohr (works only for 1 electron): Eₙ = −13.6 Z²/n² eV\n- Uncertainty limit: Δx·Δp ≥ h/4π\n- Photon rule kept: hν = E₂ − E₁"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***Hα doublet*** — under a high-resolution spectrograph the single Balmer Hα line (656.3 nm) resolves into a close pair: fine structure, invisible to Bohr's model."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**Field pairings:** Zeeman → magnetic field; Stark → electric field. Mixing them loses the 2m mark.",
+          "**Fine structure is field-free:** it is intrinsic (spin + relativistic) splitting, not a Zeeman effect."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"M-Z-S-U-D: Multi-electron, Zeeman, Stark, Uncertainty, Dual nature — the five stock defects; Zeeman = Magnetic, Stark = Electric.\"",
+          "State defects as a numbered list with one clause of reason each — NEB awards per-point, not for prose. Always add one \"what Bohr got right\" line if space allows: it shows balance and earns presentation marks."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks)",
+          "**NEB-style (3m): State any three defects of Bohr's atomic model.** — (1) Works only for one-electron species; multi-electron atoms' spectra (repulsion + shielding) are not predicted. (2) Cannot explain the fine structure of spectral lines (no l, s quantum numbers). (3) Cannot explain the Zeeman (magnetic) and Stark (electric) splitting of lines (no mₗ). Also acceptable: orbits violate the uncertainty principle; cannot explain the dual nature of matter; gives no line intensities.",
+          "**NEB-style (2m): What is the Zeeman effect and why can Bohr's model not explain it?** — Splitting of spectral lines in a **magnetic field**. Bohr's circular orbits carry no magnetic quantum number, so the model offers no sub-levels for the lines to split into."
+        ]
+      }
+    ]
+  }
 }

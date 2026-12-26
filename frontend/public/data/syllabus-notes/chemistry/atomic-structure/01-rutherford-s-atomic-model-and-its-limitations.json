@@ -275,6 +275,464 @@
       "caption": "Thomson plum pudding model vs Rutherford",
       "imageUrl": null,
       "searchQuery": "Thomson plum pudding Rutherford model comparison"
+    },
+    {
+      "title": "Rutherford's atomic model and its limitations — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Rutherford's atomic model and its limitations Atomic Structure diagram",
+      "schematic": true,
+      "nodes": [
+        "Atomic Structure",
+        "Rutherford's atomic model and its limitations",
+        "Rutherford's atomic model and its limitations",
+        "3. Reaction and equation block",
+        "4. Mechanism, IUPAC and structures",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Rutherford's atomic model and its limitations — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Rutherford's atomic model and its limitations labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Most alpha particles passed through → atom is mostly empty space.",
+        "Few bounced back → tiny, dense, positively charged nucleus.",
+        "Nuclear radius ~10⁻¹⁵ m; atomic radius ~10⁻¹⁰ m (factor of 10⁵).",
+        "Distance of closest approach: $d = \\frac{1}{4\\pi\\varepsilon_0} \\cdot \\frac{2Ze^2}{K}$",
+        "Nuclear radius: $R = R_0 A^{1/3}$, $R_0 \\approx 1.2 \\times 10^{-15}$ m"
+      ],
+      "source": "hd-enrichment"
     }
-  ]
+  ],
+  "summary": "Alpha-Particle Scattering Experiment: Rutherford (1911) bombarded thin gold foil (~0.00004 cm thick) with fast alpha particles from a radioactive source. A fluorescent zinc sulphide screen detected scattered particles. This experiment fundamentally changed our understanding of atomic structure.",
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "atomic-structure",
+    "syllabusIndex": 125,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [
+      "Postulates of Bohr's atomic model and its application",
+      "Spectrum of hydrogen atom",
+      "Defects of Bohr's theory"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Atomic Structure",
+    "nebPriorityScore": 50,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 125,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (Atomic Structure), \"Rutherford's atomic model and its limitations\" is a quantitative concept topic. It is an entry concept of this unit. It prepares the learner for: Postulates of Bohr's atomic model and its application; Spectrum of hydrogen atom. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Observation → conclusion mapping — each observation earns its conclusion; NEB marks the pairs, not the story.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: Atomic Structure."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Observation → conclusion mapping — each observation earns its conclusion; NEB marks the pairs, not the story."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Most alpha particles passed through → atom is mostly empty space. · Few bounced back → tiny, dense, positively charged nucleus. · Nuclear radius ~10⁻¹⁵ m; atomic radius ~10⁻¹⁰ m (factor of 10⁵). · Model explains scattering but fails on stability and spectra."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Distance of closest approach: $d = \\frac{1}{4\\pi\\varepsilon_0} \\cdot \\frac{2Ze^2}{K}$ · Nuclear radius: $R = R_0 A^{1/3}$, $R_0 \\approx 1.2 \\times 10^{-15}$ m · Impact parameter relation: $b \\propto \\cot(\\theta/2)$ · Scattering fraction: $N(\\theta) \\propto \\frac{1}{\\sin^4(\\theta/2)}$ (Rutherford scattering formula)"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Rutherford's atomic model and its limitations → 3. Reaction and equation block → 4. Mechanism, IUPAC and structures → 5. Diagrams and figures"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Thin Foil Required: Gold foil must be extremely thin (~400 atoms thick) so alpha particles interact with at most one nucleus. Thick foils cause multiple scattering, invalidating single-collision analysis. · Point Charge Approximation: Alpha particle and nucleus treated as point charges. Valid when distance >> nuclear/alpha sizes. Breaks down at very close approach where nuclear forces matter. · Classical Mechanics Applied: Rutherford used Newtonian mechanics and Coulomb's law. Quantum effects ignored — valid for heavy alpha particles but not for electron behavior."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Alpha particle (K = 5.5 MeV) head-on with gold nucleus (Z = 79): d = (9×10⁹)(2×79×(1.6×10⁻¹⁹)²)/(5.5×10⁶×1.6×10⁻¹⁹) ≈ 4.1 × 10⁻¹⁴ m. · Gold nucleus radius (A = 197): R = 1.2 × 197^(1/3) ≈ 1.2 × 5.82 ≈ 7.0 fm = 7.0 × 10⁻¹⁵ m. · If atom scaled to 100 m diameter sphere, nucleus would be ~1 mm — demonstrating extreme emptiness."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Draw labeled diagram: alpha source, lead collimator, gold foil, ZnS screen, microscope. · State three observations with corresponding conclusions explicitly. · List both limitations (stability + spectra) with reasoning from classical physics."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Atomic Structure",
+      "Read the core definition: Observation → conclusion mapping — each observation earns its conclusion; NEB marks the pairs, not the story.",
+      "Study Rutherford's atomic model and its limitations",
+      "Study 3. Reaction and equation block",
+      "Study 4. Mechanism, IUPAC and structures",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "Rutherford's atomic model and its limitations",
+        "3. Reaction and equation block",
+        "4. Mechanism, IUPAC and structures",
+        "5. Diagrams and figures"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "N…",
+        "Im…",
+        "Sca…",
+        "Thin…",
+        "Point…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "P…",
+        "Cl…",
+        "Vac…"
+      ],
+      "applications": [
+        "…",
+        "G…",
+        "If…",
+        "Sca…"
+      ],
+      "commonErrors": [
+        "…",
+        "B…",
+        "Co…",
+        "Ass…"
+      ],
+      "workedPractice": [
+        "…",
+        "Q…",
+        "Q3…",
+        "Q4.…"
+      ],
+      "examFocus": [
+        "…",
+        "S…",
+        "Li…",
+        "Cal…"
+      ]
+    },
+    "summary": "Alpha-Particle Scattering Experiment: Rutherford (1911) bombarded thin gold foil (~0.00004 cm thick) with fast alpha particles from a radioactive source. A fluorescent zinc sulphide screen detected scattered particles. This experiment fundamentally changed our understanding of atomic structure."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "Q1. Describe Rutherford's alpha scattering experiment with a labeled diagram.",
+      "Q2. State three observations and their corresponding conclusions about atomic structure.",
+      "Q3. Explain why Rutherford's model cannot explain atomic stability using Maxwell's theory.",
+      "Q4. Calculate distance of closest approach for 7.7 MeV alpha particle approaching copper nucleus (Z=29).",
+      "Q5. Why does Rutherford's model predict continuous spectrum while hydrogen shows line spectrum?"
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Rutherford's atomic model and its limitations\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Rutherford's atomic model and its limitations — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Most alpha particles passed through → atom is mostly empty space.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Few bounced back → tiny, dense, positively charged nucleus.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "Nuclear radius ~10⁻¹⁵ m; atomic radius ~10⁻¹⁰ m (factor of 10⁵).",
+          "concept"
+        ],
+        [
+          "Key point 4",
+          "Model explains scattering but fails on stability and spectra.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Distance of closest approach: $d = \\frac{1}{4\\pi\\varepsilon_0} \\cdot \\frac{2Ze^2}{K}$",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Nuclear radius: $R = R_0 A^{1/3}$, $R_0 \\approx 1.2 \\times 10^{-15}$ m",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Thinking nucleus contains electrons",
+          "Nucleus contains only protons and neutrons. Electrons orbit outside."
+        ],
+        [
+          "Believing all alpha particles bounce back",
+          "Only ~1/8000 scatter >90°. Most pass through completely."
+        ],
+        [
+          "Confusing nuclear size with atomic size",
+          "Nucleus ~10⁻¹⁵ m, atom ~10⁻¹⁰ m — factor of 100,000 difference."
+        ],
+        [
+          "Assuming Rutherford explained electron orbits",
+          "He proposed orbits exist but couldn't explain their stability or energy quantization."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Distance of closest approach: $d = \\frac{1}{4\\pi\\varepsilon_0} \\cdot \\frac{2Ze^2}{K}$",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Nuclear radius: $R = R_0 A^{1/3}$, $R_0 \\approx 1.2 \\times 10^{-15}$ m",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Impact parameter relation: $b \\propto \\cot(\\theta/2)$",
+          "State symbols and conditions"
+        ],
+        [
+          "Condition / bound",
+          "Thin Foil Required: Gold foil must be extremely thin (~400 atoms thick) so alpha particles interact with at most one nucleus. Thick foils cause multiple scattering, invalidating single-collision analysis.",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Point Charge Approximation: Alpha particle and nucleus treated as point charges. Valid when distance >> nuclear/alpha sizes. Breaks down at very close approach where nuclear forces matter.",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Classical Mechanics Applied: Rutherford used Newtonian mechanics and Coulomb's law. Quantum effects ignored — valid for heavy alpha particles but not for electron behavior.",
+          "Check before applying"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "In Rutherford's experiment, most alpha particles:",
+          "B",
+          "Atom is mostly empty space — most alpha particles pass without interaction."
+        ],
+        [
+          "Q2",
+          "Rutherford's model fails to explain:",
+          "C",
+          "Orbiting electrons should radiate energy and collapse into nucleus per classical EM theory."
+        ],
+        [
+          "Q3",
+          "Nuclear radius is proportional to:",
+          "B",
+          "R = R₀A^(1/3) — radius proportional to cube root of mass number."
+        ],
+        [
+          "Q4",
+          "Distance of closest approach depends on:",
+          "C",
+          "d = (1/4πε₀)(2Ze²/K) — depends on both Z (nuclear charge) and K (alpha energy)."
+        ],
+        [
+          "Q5",
+          "Rutherford's model predicts which type of spectrum?",
+          "C",
+          "Spiraling electron should emit all frequencies continuously, contradicting observed discrete lines."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Function and tangent slope",
+      "type": "line-graph",
+      "xAxis": "x",
+      "yAxis": "f(x) and f'(x)",
+      "relation": "Derivative at a point equals slope of tangent to f(x)",
+      "shapeDescription": "Tangent line touches curve at one point; slope changes with x",
+      "examUse": "Interpret max/min and monotonicity in 8-mark LAQ",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Rutherford's atomic model and its limitations — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Rutherford's atomic model and its limitations Atomic Structure diagram",
+      "schematic": true,
+      "nodes": [
+        "Atomic Structure",
+        "Rutherford's atomic model and its limitations",
+        "Rutherford's atomic model and its limitations",
+        "3. Reaction and equation block",
+        "4. Mechanism, IUPAC and structures",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Rutherford's atomic model and its limitations — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Rutherford's atomic model and its limitations labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Most alpha particles passed through → atom is mostly empty space.",
+        "Few bounced back → tiny, dense, positively charged nucleus.",
+        "Nuclear radius ~10⁻¹⁵ m; atomic radius ~10⁻¹⁰ m (factor of 10⁵).",
+        "Distance of closest approach: $d = \\frac{1}{4\\pi\\varepsilon_0} \\cdot \\frac{2Ze^2}{K}$",
+        "Nuclear radius: $R = R_0 A^{1/3}$, $R_0 \\approx 1.2 \\times 10^{-15}$ m"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Rutherford's atomic model and its limitations",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Alpha-Particle Scattering Experiment: Rutherford (1911) bombarded thin gold foil (~0.00004 cm thick) with fast alpha particles from a radioactive source. A fluorescent zinc sulphide screen detected scattered particles. This experiment fundamentally changed our understanding of atomic structure.",
+          "**Observation → conclusion mapping** — each observation earns its conclusion; NEB marks the pairs, not the story.",
+          "Most alpha particles passed through → atom is mostly empty space.",
+          "Few bounced back → tiny, dense, positively charged nucleus."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Rutherford's atomic model and its limitations",
+          "3. Reaction and equation block",
+          "4. Mechanism, IUPAC and structures",
+          "5. Diagrams and figures"
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Distance of closest approach: $d = \\frac{1}{4\\pi\\varepsilon_0} \\cdot \\frac{2Ze^2}{K}$",
+          "Nuclear radius: $R = R_0 A^{1/3}$, $R_0 \\approx 1.2 \\times 10^{-15}$ m",
+          "Impact parameter relation: $b \\propto \\cot(\\theta/2)$",
+          "Scattering fraction: $N(\\theta) \\propto \\frac{1}{\\sin^4(\\theta/2)}$ (Rutherford scattering formula)",
+          "Thin Foil Required: Gold foil must be extremely thin (~400 atoms thick) so alpha particles interact with at most one nucleus. Thick foils cause multiple scattering, invalidating single-collision analysis.",
+          "Point Charge Approximation: Alpha particle and nucleus treated as point charges. Valid when distance >> nuclear/alpha sizes. Breaks down at very close approach where nuclear forces matter."
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Alpha particle (K = 5.5 MeV) head-on with gold nucleus (Z = 79): d = (9×10⁹)(2×79×(1.6×10⁻¹⁹)²)/(5.5×10⁶×1.6×10⁻¹⁹) ≈ 4.1 × 10⁻¹⁴ m.",
+          "Gold nucleus radius (A = 197): R = 1.2 × 197^(1/3) ≈ 1.2 × 5.82 ≈ 7.0 fm = 7.0 × 10⁻¹⁵ m.",
+          "If atom scaled to 100 m diameter sphere, nucleus would be ~1 mm — demonstrating extreme emptiness.",
+          "Scattering at 90° requires impact parameter b such that cot(45°) = 1; at 180°, b = 0 (direct hit)."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "Thinking nucleus contains electrons: Nucleus contains only protons and neutrons. Electrons orbit outside.",
+          "Believing all alpha particles bounce back: Only ~1/8000 scatter >90°. Most pass through completely.",
+          "Confusing nuclear size with atomic size: Nucleus ~10⁻¹⁵ m, atom ~10⁻¹⁰ m — factor of 100,000 difference.",
+          "Assuming Rutherford explained electron orbits: He proposed orbits exist but couldn't explain their stability or energy quantization."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Most passed → empty space. Few deflected → concentrated charge. Very few back → massive nucleus.",
+          "Stability problem: orbiting e⁻ should radiate → spiral in → atom collapses (doesn't happen).",
+          "Spectra problem: predicts continuous, observes discrete lines.",
+          "Draw labeled diagram: alpha source, lead collimator, gold foil, ZnS screen, microscope.",
+          "State three observations with corresponding conclusions explicitly."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "Q1. Describe Rutherford's alpha scattering experiment with a labeled diagram.",
+          "Q2. State three observations and their corresponding conclusions about atomic structure."
+        ]
+      }
+    ]
+  }
 }

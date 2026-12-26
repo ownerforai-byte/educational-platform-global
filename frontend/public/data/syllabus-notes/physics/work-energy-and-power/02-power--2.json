@@ -413,6 +413,398 @@
       "caption": "Collisions in 2D (conservation)",
       "imageUrl": null,
       "searchQuery": "2D collision conservation momentum vector diagram"
+    },
+    {
+      "title": "Power — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Power Work, Energy and Power diagram",
+      "schematic": true,
+      "nodes": [
+        "Work done by a constant force and a variable force",
+        "Power",
+        "1. Topic Introduction — The Rate of Energy Delivery",
+        "2. Fundamental Concepts",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Power — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Power labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "P = W/t = Fv cos θ with the watt as J/s: a 600 N climbing force at 5 m/s along the slope delivers 3,000 W.",
+        "1 kWh = 3.6 × 10⁶ J (NEB 2024 asked it): a 2 kW heater for 3 hours consumes 6 kWh = 2.16 × 10⁷ J — the billing unit and the SI unit differ by six orders of magnitude.",
+        "- P = W/t; P = Fv cos θ\n- 1 kWh = 3.6 × 10⁶ J; 1 hp ≈ 746 W\n- Lifting: t = mgh/P; climbing: P = mgh/t"
+      ],
+      "source": "hd-enrichment"
     }
-  ]
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "work-energy-power",
+    "syllabusIndex": 28,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Work done by a constant force and a variable force"
+    ],
+    "leadsTo": [
+      "Work-energy theorem; kinetic and potential energy",
+      "Conservation of energy",
+      "Conservative and non-conservative forces"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Work, Energy and Power",
+    "nebPriorityScore": 75,
+    "nebPriorityTier": "high",
+    "nebPriorityRank": 28,
+    "nebQuestionNumbers": "Group B SAQ (5 marks)",
+    "askingPattern": "Group B SAQ (5 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Work, Energy and Power), \"Power\" is a quantitative concept topic. It builds on: Work done by a constant force and a variable force. It prepares the learner for: Work-energy theorem; kinetic and potential energy; Conservation of energy. NEB asks it through Group B SAQ (5 marks).",
+    "coreConcept": "Power prices time, not effort: the same mgh costs more power when delivered faster.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Work done by a constant force and a variable force before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Power prices time, not effort: the same mgh costs more power when delivered faster."
+      },
+      {
+        "stage": "Key principles",
+        "content": "P = W/t = Fv cos θ with the watt as J/s: a 600 N climbing force at 5 m/s along the slope delivers 3,000 W. · 1 kWh = 3.6 × 10⁶ J (NEB 2024 asked it): a 2 kW heater for 3 hours consumes 6 kWh = 2.16 × 10⁷ J — the billing unit and the SI unit differ by six orders of magnitude. · Power prices time, not effort: the same mgh costs more power when delivered faster."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- P = W/t; P = Fv cos θ\n- 1 kWh = 3.6 × 10⁶ J; 1 hp ≈ 746 W\n- Lifting: t = mgh/P; climbing: P = mgh/t · P=F⃗·v⃗ uses instantaneous force and velocity; it applies even when force changes with time. · For efficiency, state whether the requested power is input or useful output."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — The Rate of Energy Delivery → 2. Fundamental Concepts → 3. Conceptual Relationships → 4. Exam Orientation and Previous Year Questions (NEB)"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "P=F⃗·v⃗ uses instantaneous force and velocity; it applies even when force changes with time. · For efficiency, state whether the requested power is input or useful output."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "2 kW motor, 500 kg, 20 m — t = 50 s (NEB 2022 & 2024). · Why does a car engine need more power uphill at the same speed?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "Most-tested unit topic: four verified power questions. Practise all three numerical templates. · \"Uniform speed → P = resistance × speed.\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Work done by a constant force and a variable force",
+      "Read the core definition: Power prices time, not effort: the same mgh costs more power when delivered faster.",
+      "Study 1. Topic Introduction — The Rate of Energy Delivery",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Conceptual Relationships",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — The Rate of Energy Delivery",
+        "2. Fundamental Concepts",
+        "3. Conceptual Relationships",
+        "4. Exam Orientation and Previous Year Questions (NEB)"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "P…",
+        "Fo…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "F…"
+      ],
+      "applications": [
+        "…",
+        "W…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "A…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "Power is the rate of energy delivery: $P = W/t$, or instantaneously $P = \\vec F\\cdot\\vec v$ — for a vehicle at uniform speed the engine force just balances resistance, so $P = F_{res}v$ (a 1000 kg car at 20 m/s against 500 N needs 10 kW — NEB 2024). Lifting numericals divide the work by the power: a 2 kW motor raises 500 kg through 20 m (10⁵ J) in 50 s (NEB 2022 & 2024); a 60 kg climber ascending 8 m in 20 s develops 235 W (NEB 2022). The commercial energy unit is the **kilowatt-hour**: 1 kWh = 3.6 × 10⁶ J (NEB 2024). Power prices speed of delivery, not the size of the job."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**Numerical (3m): A pump lifts 200 kg of water per minute to a height of 10 m. Calculate the power of the pump (g = 10 m/s²).** — Work per minute = mgh = 200 × 10 × 10 = 20,000 J; P = 20,000/60 ≈ 333 W (NEB 2024).",
+      "***2 kW motor, 500 kg, 20 m*** — t = 50 s (NEB 2022 & 2024).",
+      "Explain: P = W/t = Fv cos θ with the watt as J/s: a 600 N climbing force at 5 m/s along the slope delivers 3,000 W.",
+      "Explain: 1 kWh = 3.6 × 10⁶ J (NEB 2024 asked it): a 2 kW heater for 3 hours consumes 6 kWh = 2.16 × 10⁷ J — the billing unit and the SI unit differ by six orders of magnitude."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Power\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Power — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "P = W/t = Fv cos θ with the watt as J/s: a 600 N climbing force at 5 m/s along the slope delivers 3,000 W.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "1 kWh = 3.6 × 10⁶ J (NEB 2024 asked it): a 2 kW heater for 3 hours consumes 6 kWh = 2.16 × 10⁷ J — the billing unit and the SI unit differ by six orders of magnitude.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- P = W/t; P = Fv cos θ\n- 1 kWh = 3.6 × 10⁶ J; 1 hp ≈ 746 W\n- Lifting: t = mgh/P; climbing: P = mgh/t",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Power prices time, not effort: the same mgh costs more power when delivered faster.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "kW vs kWh",
+          "kilowatt is power (rate); kilowatt-hour is energy (power × time) — the bill charges for kWh."
+        ],
+        [
+          "Engine power at uniform speed",
+          "F = resistance (a = 0), so P = F_resistance × v — not ma × v."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- P = W/t; P = Fv cos θ\n- 1 kWh = 3.6 × 10⁶ J; 1 hp ≈ 746 W\n- Lifting: t = mgh/P; climbing: P = mgh/t",
+          "State symbols and conditions"
+        ],
+        [
+          "Condition / bound",
+          "P=F⃗·v⃗ uses instantaneous force and velocity; it applies even when force changes with time.",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "For efficiency, state whether the requested power is input or useful output.",
+          "Check before applying"
+        ],
+        [
+          "Exam shortcut",
+          "\"Uniform speed → P = resistance × speed.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Power is",
+          "A"
+        ],
+        [
+          "Q2",
+          "For a force along the velocity, P is",
+          "A"
+        ],
+        [
+          "Q3",
+          "200 N at 3.0 m/s is",
+          "A"
+        ],
+        [
+          "Q4",
+          "A perpendicular force does",
+          "B"
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Power — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Power Work, Energy and Power diagram",
+      "schematic": true,
+      "nodes": [
+        "Work done by a constant force and a variable force",
+        "Power",
+        "1. Topic Introduction — The Rate of Energy Delivery",
+        "2. Fundamental Concepts",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Power — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Power labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "P = W/t = Fv cos θ with the watt as J/s: a 600 N climbing force at 5 m/s along the slope delivers 3,000 W.",
+        "1 kWh = 3.6 × 10⁶ J (NEB 2024 asked it): a 2 kW heater for 3 hours consumes 6 kWh = 2.16 × 10⁷ J — the billing unit and the SI unit differ by six orders of magnitude.",
+        "- P = W/t; P = Fv cos θ\n- 1 kWh = 3.6 × 10⁶ J; 1 hp ≈ 746 W\n- Lifting: t = mgh/P; climbing: P = mgh/t"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Power",
+    "classification": "NEB high priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Power is the rate of energy delivery: $P = W/t$, or instantaneously $P = \\vec F\\cdot\\vec v$ — for a vehicle at uniform speed the engine force just balances resistance, so $P = F_{res}v$ (a 1000 kg car at 20 m/s against 500 N needs 10 kW — NEB 2024). Lifting numericals divide the work by the power: a 2 kW motor raises 500 kg through 20 m (10⁵ J) in 50 s (NEB 2022 & 2024); a 60 kg climber ascending 8 m in 20 s develops 235 W (NEB 2022). The commercial energy unit is the **kilowatt-hour**: 1 kWh = 3.6 × 10⁶ J (NEB 2024). Power prices speed of delivery, not the size of the job.",
+          "**Power prices time, not effort:** the same mgh costs more power when delivered faster.",
+          "P = W/t = Fv cos θ with the watt as J/s: a 600 N climbing force at 5 m/s along the slope delivers 3,000 W.",
+          "1 kWh = 3.6 × 10⁶ J (NEB 2024 asked it): a 2 kW heater for 3 hours consumes 6 kWh = 2.16 × 10⁷ J — the billing unit and the SI unit differ by six orders of magnitude."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — The Rate of Energy Delivery",
+          "2. Fundamental Concepts",
+          "3. Conceptual Relationships",
+          "4. Exam Orientation and Previous Year Questions (NEB)",
+          "\"Energy says how much; power says how fast.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- P = W/t; P = Fv cos θ\n- 1 kWh = 3.6 × 10⁶ J; 1 hp ≈ 746 W\n- Lifting: t = mgh/P; climbing: P = mgh/t",
+          "P=F⃗·v⃗ uses instantaneous force and velocity; it applies even when force changes with time.",
+          "For efficiency, state whether the requested power is input or useful output."
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***2 kW motor, 500 kg, 20 m*** — t = 50 s (NEB 2022 & 2024)."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**kW vs kWh:** kilowatt is power (rate); kilowatt-hour is energy (power × time) — the bill charges for kWh.",
+          "**Engine power at uniform speed:** F = resistance (a = 0), so P = F_resistance × v — not ma × v."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"Uniform speed → P = resistance × speed.\"",
+          "Most-tested unit topic: four verified power questions. Practise all three numerical templates."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks)",
+          "**Numerical (3m): A pump lifts 200 kg of water per minute to a height of 10 m. Calculate the power of the pump (g = 10 m/s²).** — Work per minute = mgh = 200 × 10 × 10 = 20,000 J; P = 20,000/60 ≈ 333 W (NEB 2024)."
+        ]
+      }
+    ]
+  }
 }

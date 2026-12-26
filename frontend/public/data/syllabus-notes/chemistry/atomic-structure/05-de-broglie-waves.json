@@ -391,6 +391,394 @@
       "caption": "Thomson plum pudding model vs Rutherford",
       "imageUrl": null,
       "searchQuery": "Thomson plum pudding Rutherford model comparison"
+    },
+    {
+      "title": "Elementary idea of quantum mechanical model: de Broglie's wave equation — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Elementary idea of quantum mechanical model: de Broglie's wave equation  diagram",
+      "schematic": true,
+      "nodes": [
+        "Defects of Bohr's theory",
+        "Elementary idea of quantum mechanical model: de Broglie's wave equation",
+        "1. Topic Introduction — Matter Learns to Wave",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Elementary idea of quantum mechanical model: de Broglie's wave equation — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Elementary idea of quantum mechanical model: de Broglie's wave equation labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "λ = h/mv (de Broglie, 1924); standing-wave condition 2πr = nλ derives Bohr's mvr = nh/2π; Davisson–Germer (1927) proved electron diffraction off nickel; Schrödinger's wave equation yields orbitals = ψ² probability regions; electron λ ~ 10⁻¹⁰ m (observable), macroscopic λ ~ 10⁻³⁴ m (unobservable).",
+        "- λ = h/mv = h/p (de Broglie)\n- Standing wave: 2πr = nλ → mvr = nh/2π (Bohr recovered)\n- h = 6.63 × 10⁻³⁴ J s; mₑ = 9.1 × 10⁻³¹ kg\n- Δx·Δp ≥ h/4π (why orbitals replace orbits)"
+      ],
+      "source": "hd-enrichment"
     }
-  ]
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "atomic-structure",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Postulates of Bohr's atomic model and its application",
+      "Spectrum of hydrogen atom",
+      "Defects of Bohr's theory"
+    ],
+    "leadsTo": [
+      "Heisenberg's Uncertainty Principle and concept of probability",
+      "Quantum numbers",
+      "Orbitals and shape of s and p orbitals only"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (), \"Elementary idea of quantum mechanical model: de Broglie's wave equation\" is a quantitative concept topic. It builds on: Spectrum of hydrogen atom; Defects of Bohr's theory. It prepares the learner for: Heisenberg's Uncertainty Principle and concept of probability; Quantum numbers.",
+    "coreConcept": "Quantisation becomes geometry: only orbits fitting a whole number of electron wavelengths are self-reinforcing standing waves — Bohr's rule is a consequence, not a postulate.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Spectrum of hydrogen atom and Defects of Bohr's theory before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Quantisation becomes geometry: only orbits fitting a whole number of electron wavelengths are self-reinforcing standing waves — Bohr's rule is a consequence, not a postulate."
+      },
+      {
+        "stage": "Key principles",
+        "content": "λ = h/mv (de Broglie, 1924); standing-wave condition 2πr = nλ derives Bohr's mvr = nh/2π; Davisson–Germer (1927) proved electron diffraction off nickel; Schrödinger's wave equation yields orbitals = ψ² probability regions; electron λ ~ 10⁻¹⁰ m (observable), macroscopic λ ~ 10⁻³⁴ m (unobservable). · Quantisation becomes geometry: only orbits fitting a whole number of electron wavelengths are self-reinforcing standing waves — Bohr's rule is a consequence, not a postulate."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- λ = h/mv = h/p (de Broglie)\n- Standing wave: 2πr = nλ → mvr = nh/2π (Bohr recovered)\n- h = 6.63 × 10⁻³⁴ J s; mₑ = 9.1 × 10⁻³¹ kg\n- Δx·Δp ≥ h/4π (why orbitals replace orbits)"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Matter Learns to Wave → 2. Fundamental Concepts → 3. Scientific Definitions → 4. Detailed Explanation"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Covers only: elementary idea of quantum mechanical model: de broglie's… (within Atomic Structure). · Out of scope here: topics of neighbouring units in Chemistry — don't mix them. · State the limit / condition where a formula or rule stops being valid before applying it."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Electron at 10⁶ m/s → λ ≈ 0.73 nm — atomic-scale wavelength, so nickel crystals (spacing ~ nm) diffract it; a cricket ball at 40 m/s gives λ ≈ 10⁻³⁴ m — 20 orders too small to ever observe. · Why can the wave nature of a moving car never be detected? · Why must the electron wave be a standing wave for the orbit to be stable?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "In numericals keep h = 6.63 × 10⁻³⁴ J s and mₑ = 9.1 × 10⁻³¹ kg; quote λ in nm for electrons. For the derivation, write all three steps — NEB awards each line. · \"λ = h over mv — small m, big λ.\" Derivation chain: standing wave → 2πr = nλ → substitute → mvr = nh/2π. Davisson–Germer = the proof name to drop."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Defects of Bohr's theory",
+      "Read the core definition: Quantisation becomes geometry: only orbits fitting a whole number of electron wavelengths are self-reinforcing standing waves — Bohr's rule…",
+      "Study 1. Topic Introduction — Matter Learns to Wave",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Scientific Definitions",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Matter Learns to Wave",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "4. Detailed Explanation"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "O…",
+        "St…"
+      ],
+      "applications": [
+        "…",
+        "W…",
+        "Wh…",
+        "Wha…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "**N…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "de Broglie (1924) turned Bohr's postulate into physics: every moving particle has wavelength λ = h/mv, so an orbiting electron is a wave that survives only when a whole number of wavelengths fits its circumference (2πr = nλ) — which rearranges exactly to Bohr's mvr = nh/2π. Davisson and Germer (1927) proved it by diffracting electrons off nickel. Schrödinger's wave equation built the quantum mechanical model on this foundation: wave functions ψ whose squares give probability clouds — **orbitals** — replacing Bohr's exact orbits, which the uncertainty principle had outlawed. An electron at 10⁶ m/s has λ ≈ 0.73 nm (atomic scale, observable); a cricket ball has λ ≈ 10⁻³⁴ m (unobservable) — dual nature is universal, its visibility is not."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB-style (2m): State de Broglie's relation and calculate the wavelength of an electron moving at 10⁶ m s⁻¹.** — λ = h/mv = 6.63 × 10⁻³⁴ / (9.1 × 10⁻³¹ × 10⁶) = **7.3 × 10⁻¹⁰ m ≈ 0.73 nm**. The relation asserts that every moving particle has a wave character with λ inversely proportional to its momentum.",
+      "**NEB-style (3m): Derive Bohr's quantisation condition from de Broglie's hypothesis.** — (1) For a stable orbit the electron wave must be a standing wave: 2πr = nλ. (2) Substituting λ = h/mv: 2πr = nh/mv. (3) Rearranging: mvr = nh/2π — Bohr's postulate of quantised angular momentum, now a consequence of wave geometry.",
+      "**NEB-style (2m): Describe the Davisson–Germer experiment and its conclusion.** — Electrons accelerated onto a **nickel crystal** produced a **diffraction pattern** (like X-rays), proving electrons behave as waves; the measured wavelength agreed with λ = h/mv. Conclusion: matter has wave nature — the experimental foundation of the quantum mechanical model.",
+      "**NEB-style (2m): Why does the quantum mechanical model replace orbits with orbitals?** — Because Δx·Δp ≥ h/4π forbids knowing the electron's exact path; the Schrödinger equation instead gives ψ, and ψ² maps the **probability** of finding the electron — a 3-D orbital, not a track.",
+      "***Electron at 10⁶ m/s → λ ≈ 0.73 nm*** — atomic-scale wavelength, so nickel crystals (spacing ~ nm) diffract it; a cricket ball at 40 m/s gives λ ≈ 10⁻³⁴ m — 20 orders too small to ever observe."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Elementary idea of quantum mechanical model: de Broglie's wave equation\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Elementary idea of quantum mechanical model: de Broglie's wave equation — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "λ = h/mv (de Broglie, 1924); standing-wave condition 2πr = nλ derives Bohr's mvr = nh/2π; Davisson–Germer (1927) proved electron diffraction off nickel; Schrödinger's wave equation yields orbitals = ψ² probability region…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- λ = h/mv = h/p (de Broglie)\n- Standing wave: 2πr = nλ → mvr = nh/2π (Bohr recovered)\n- h = 6.63 × 10⁻³⁴ J s; mₑ = 9.1 × 10⁻³¹ kg\n- Δx·Δp ≥ h/4π (why orbitals replace orbits)",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Quantisation becomes geometry: only orbits fitting a whole number of electron wavelengths are self-reinforcing standing waves — Bohr's rule is a consequence, not a postulate.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "ψ vs ψ²",
+          "ψ has no physical interpretation; ψ² is the probability density. Never interchange them."
+        ],
+        [
+          "Orbit vs orbital",
+          "orbit = Bohr's fixed circular track; orbital = quantum probability region. The words differ by one letter and one revolution of meaning."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- λ = h/mv = h/p (de Broglie)\n- Standing wave: 2πr = nλ → mvr = nh/2π (Bohr recovered)\n- h = 6.63 × 10⁻³⁴ J s; mₑ = 9.1 × 10⁻³¹ kg\n- Δx·Δp ≥ h/4π (why orbitals replace orbits)",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "\"λ = h over mv — small m, big λ.\" Derivation chain: standing wave → 2πr = nλ → substitute → mvr = nh/2π. Davisson–Germer = the proof name to drop.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The de Broglie wavelength of a particle is given by:",
+          "A",
+          "Inversely proportional to momentum."
+        ],
+        [
+          "Q2",
+          "Bohr's quantisation condition follows from the requirement that the electron wave be:",
+          "B",
+          "2πr = nλ — whole wavelengths fit."
+        ],
+        [
+          "Q3",
+          "Electron diffraction was demonstrated by:",
+          "A",
+          "Nickel crystal, 1927."
+        ],
+        [
+          "Q4",
+          "The de Broglie wavelength of an electron at 10⁶ m/s is about:",
+          "A",
+          "~10⁻¹⁰ m — atomic scale."
+        ],
+        [
+          "Q5",
+          "In the quantum mechanical model, ψ² represents:",
+          "B",
+          "ψ itself has no physical meaning."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Periodic wave relation",
+      "type": "sine-wave",
+      "xAxis": "Angle or time",
+      "yAxis": "Displacement or trigonometric ratio",
+      "relation": "Periodic oscillation with amplitude A and period T = 2π/ω",
+      "shapeDescription": "Smooth sinusoidal curve repeating every 2π radians",
+      "examUse": "Read amplitude, period and phase",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Elementary idea of quantum mechanical model: de Broglie's wave equation — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Elementary idea of quantum mechanical model: de Broglie's wave equation  diagram",
+      "schematic": true,
+      "nodes": [
+        "Defects of Bohr's theory",
+        "Elementary idea of quantum mechanical model: de Broglie's wave equation",
+        "1. Topic Introduction — Matter Learns to Wave",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Elementary idea of quantum mechanical model: de Broglie's wave equation — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Elementary idea of quantum mechanical model: de Broglie's wave equation labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "λ = h/mv (de Broglie, 1924); standing-wave condition 2πr = nλ derives Bohr's mvr = nh/2π; Davisson–Germer (1927) proved electron diffraction off nickel; Schrödinger's wave equation yields orbitals = ψ² probability regions; electron λ ~ 10⁻¹⁰ m (observable), macroscopic λ ~ 10⁻³⁴ m (unobservable).",
+        "- λ = h/mv = h/p (de Broglie)\n- Standing wave: 2πr = nλ → mvr = nh/2π (Bohr recovered)\n- h = 6.63 × 10⁻³⁴ J s; mₑ = 9.1 × 10⁻³¹ kg\n- Δx·Δp ≥ h/4π (why orbitals replace orbits)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Elementary idea of quantum mechanical model: de Broglie's wave equation",
+    "classification": "Syllabus topic",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "de Broglie (1924) turned Bohr's postulate into physics: every moving particle has wavelength λ = h/mv, so an orbiting electron is a wave that survives only when a whole number of wavelengths fits its circumference (2πr = nλ) — which rearranges exactly to Bohr's mvr = nh/2π. Davisson and Germer (1927) proved it by diffracting electrons off nickel. Schrödinger's wave equation built the quantum mechanical model on this foundation: wave functions ψ whose squares give probability clouds — **orbitals** — replacing Bohr's exact orbits, which the uncertainty principle had outlawed. An electron at 10⁶ m/s has λ ≈ 0.73 nm (atomic scale, observable); a cricket ball has λ ≈ 10⁻³⁴ m (unobservable) — dual nature is universal, its visibility is not.",
+          "**Quantisation becomes geometry:** only orbits fitting a whole number of electron wavelengths are self-reinforcing standing waves — Bohr's rule is a consequence, not a postulate.",
+          "λ = h/mv (de Broglie, 1924); standing-wave condition 2πr = nλ derives Bohr's mvr = nh/2π; Davisson–Germer (1927) proved electron diffraction off nickel; Schrödinger's wave equation yields orbitals = ψ² probability regions; electron λ ~ 10⁻¹⁰ m (observable), macroscopic λ ~ 10⁻³⁴ m (unobservable)."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Matter Learns to Wave",
+          "2. Fundamental Concepts",
+          "3. Scientific Definitions",
+          "4. Detailed Explanation",
+          "\"The electron is not a particle on a track but a wave of probability: where the wave is strong, the electron is likely to be found.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- λ = h/mv = h/p (de Broglie)\n- Standing wave: 2πr = nλ → mvr = nh/2π (Bohr recovered)\n- h = 6.63 × 10⁻³⁴ J s; mₑ = 9.1 × 10⁻³¹ kg\n- Δx·Δp ≥ h/4π (why orbitals replace orbits)"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***Electron at 10⁶ m/s → λ ≈ 0.73 nm*** — atomic-scale wavelength, so nickel crystals (spacing ~ nm) diffract it; a cricket ball at 40 m/s gives λ ≈ 10⁻³⁴ m — 20 orders too small to ever observe."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**ψ vs ψ²:** ψ has no physical interpretation; ψ² is the probability density. Never interchange them.",
+          "**Orbit vs orbital:** orbit = Bohr's fixed circular track; orbital = quantum probability region. The words differ by one letter and one revolution of meaning."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"λ = h over mv — small m, big λ.\" Derivation chain: standing wave → 2πr = nλ → substitute → mvr = nh/2π. Davisson–Germer = the proof name to drop.",
+          "In numericals keep h = 6.63 × 10⁻³⁴ J s and mₑ = 9.1 × 10⁻³¹ kg; quote λ in nm for electrons. For the derivation, write all three steps — NEB awards each line."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "**NEB-style (2m): State de Broglie's relation and calculate the wavelength of an electron moving at 10⁶ m s⁻¹.** — λ = h/mv = 6.63 × 10⁻³⁴ / (9.1 × 10⁻³¹ × 10⁶) = **7.3 × 10⁻¹⁰ m ≈ 0.73 nm**. The relation asserts that every moving particle has a wave character with λ inversely proportional to its momentum.",
+          "**NEB-style (3m): Derive Bohr's quantisation condition from de Broglie's hypothesis.** — (1) For a stable orbit the electron wave must be a standing wave: 2πr = nλ. (2) Substituting λ = h/mv: 2πr = nh/mv. (3) Rearranging: mvr = nh/2π — Bohr's postulate of quantised angular momentum, now a consequence of wave geometry."
+        ]
+      }
+    ]
+  }
 }

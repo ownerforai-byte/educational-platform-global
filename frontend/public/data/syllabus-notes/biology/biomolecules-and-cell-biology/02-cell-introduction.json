@@ -389,20 +389,20 @@
     }
   },
   "notes": [
-    "Cell theory (Schleiden, Schwann, Virchow): all organisms are made of one or more cells; the cell is the basic structural and functional unit; every cell arises from a pre-existing cell.",
-    "Cell = the smallest unit of life; bounded by the plasma membrane; size typically 1-100 µm.",
-    "Prokaryotic cell: no membrane-bound nucleus or organelles; 70S ribosomes; e.g. bacteria, cyanobacteria; smaller (1-10 µm).",
-    "Eukaryotic cell: true nucleus with a nuclear envelope, membrane-bound organelles, 80S ribosomes; e.g. plant and animal cells.",
-    "Key differences: nucleus, organelles, chromatin vs naked DNA, cell size, ribosome size, cytoskeleton.",
-    "Basic cell components: plasma membrane, cytoplasm (cytosol + organelles), genetic material, and (in prokaryotes) cell wall, capsule, pili, flagella.",
-    "**Cell theory — statements classified**\n\n| Statement | Author | Meaning |\n|---|---|---|\n| All living things are cells | Schleiden, Schwann | Cell is the unit of structure |\n| Cells come from cells | Virchow | Cell is the unit of reproduction |\n| Cell is the functional unit | Modern synthesis | All life processes happen in cells |"
+    "The cell is defined as the smallest structural and functional unit of life, typically ranging from 1 to 100 µm in diameter, and is bounded by a plasma membrane that regulates substance exchange.",
+    "Prokaryotic cells lack a true nucleus and membrane-bound organelles, possess 70S ribosomes, and are generally smaller (1-10 µm), exemplified by bacteria and cyanobacteria.",
+    "Eukaryotic cells contain a defined nucleus enclosed by a nuclear envelope, possess membrane-bound organelles such as mitochondria and endoplasmic reticulum, and have 80S ribosomes, exemplified by plant and animal cells.",
+    "Cell theory, formulated by Schleiden, Schwann, and Virchow, states that all living organisms are composed of one or more cells, the cell is the basic unit of structure and function, and all cells arise from pre‑existing cells.",
+    "The plasma membrane is a fluid mosaic structure composed of a phospholipid bilayer with embedded proteins, enabling selective permeability and signal transduction.",
+    "Cytoplasmic organization differs between prokaryotes (no compartmentalization) and eukaryotes (presence of organelles such as the Golgi apparatus, lysosomes, and peroxisomes).",
+    "The nucleolus, situated within the nucleus, is the site of ribosomal RNA synthesis and ribosome assembly, which are then exported to the cytoplasm for translation.",
+    "Cell size constraints arise from the surface area‑to‑volume ratio; as a cell grows, the ratio decreases, limiting efficient material exchange and often restricting maximum size in many organisms."
   ],
   "confusion": [
-    "A virus is not a cell and is not prokaryotic or eukaryotic; it is an acellular, obligate intracellular parasite.",
-    "Prokaryotes lack a nuclear membrane but still carry DNA (usually a single circular chromosome).",
-    "Mycoplasma has no cell wall and is among the smallest known free-living cells (~0.2–0.4 µm).",
-    "A eukaryotic nucleus is a true membrane-bound organelle; the nucleoid of a bacterium is not.",
-    "Cell walls are found in plants, fungi and most bacteria; they are ABSENT in animal cells."
+    "Mistake: Assuming all cells are the same size; fix: recall that prokaryotic cells are 1‑10 µm while eukaryotic cells are 10‑100 µm, and size influences SA:V ratio.",
+    "Mistake: Confusing 70S and 80S ribosome numbers; fix: prokaryotes have 70S ribosomes (smaller) and eukaryotes have 80S (larger), indicating different translational machinery.",
+    "Mistake: Forgetting the nuclear envelope in eukaryotic cell descriptions; fix: always mention the double‑membrane nuclear envelope when describing the nucleus.",
+    "Mistake: Using the wrong formula for volume; fix: remember volume of a sphere is (4/3)πr³, not πr²."
   ],
   "practice": [
     "Tabulate 6 differences between a prokaryotic and a eukaryotic cell.",
@@ -417,9 +417,9 @@
     "A human body contains roughly 3.7×10^13 cells (published estimate; counts vary with body size)."
   ],
   "examples": [
-    "E. coli is a classic prokaryotic model organism.",
-    "The onion root-tip cell is the standard school example of a plant eukaryotic cell.",
-    "Amoeba is a single eukaryotic cell that carries out all life functions."
+    "For a spherical cell of radius 5 µm, surface area = 4π(5)² ≈ 314 µm² and volume = 4/3π(5)³ ≈ 523 µm³, giving SA:V = 314/523 ≈ 0.60 µm⁻¹, which equals 3/r = 3/5 = 0.60 µm⁻¹.",
+    "A typical prokaryotic cell contains about 2 pg of DNA, whereas a eukaryotic cell contains roughly 10 pg; the higher DNA content in eukaryotes reflects their larger genome size and the presence of multiple chromosomes.",
+    "Assuming cytoplasm occupies ~70 % of a 1 pL cell (≈0.7 pL), and each 80S ribosome occupies ~10⁻⁹ L, the cell would contain about 0.7 pL / 10⁻⁹ L ≈ 7 × 10⁵ ribosomes."
   ],
   "practiceQuestions": [
     "Why are prokaryotes called \"lower\" organisms?",
@@ -429,16 +429,16 @@
     "Compare the 70S and 80S ribosomes."
   ],
   "formulas": [
-    "General size: prokaryote ~ 1-10 µm; eukaryote ~ 10-100 µm",
-    "Magnification = image size ÷ real size"
+    "$\\frac{SA}{V} = \\frac{4\\pi r^{2}}{\\frac{4}{3}\\pi r^{3}} = \\frac{3}{r}$ (surface area to volume ratio for a sphere)",
+    "$\\text{Cell volume} \\propto r^{3}$ (volume scales with the cube of the radius)",
+    "$\\text{Mass of cell} \\approx \\rho \\times \\frac{4}{3}\\pi r^{3}$, where \\(\\rho\\) is the average cellular density (~1 g/cm³)."
   ],
   "keyPoints": [
-    "Cell = smallest structural + functional unit of life.",
-    "Prokaryote: no nucleus, 70S ribosomes, circular DNA, cell wall usually peptidoglycan.",
-    "Eukaryote: membrane-bound nucleus, 80S ribosomes, linear chromosomes, organelles.",
-    "Three postulates of cell theory (Schleiden, Schwann, Virchow).",
-    "Cell wall: plants (cellulose), fungi (chitin), bacteria (peptidoglycan); absent in animals.",
-    "Viruses are acellular; they are NOT classified as cells."
+    "The cell is the basic structural and functional unit of life.",
+    "Prokaryotes lack a nucleus and membrane‑bound organelles, while eukaryotes have both.",
+    "The plasma membrane controls selective permeability and houses the fluid mosaic structure.",
+    "Cell theory includes three statements: all organisms are made of cells, cells are the unit of life, and cells arise from pre‑existing cells.",
+    "Surface area‑to‑volume ratio limits cell size and influences metabolic efficiency."
   ],
   "summary": "The cell is the basic structural and functional unit of life. Cell theory (Schleiden, Schwann, Virchow) unifies all organisms. Cells are grouped into prokaryotes (no true nucleus; bacteria, cyanobacteria) and eukaryotes (true nucleus and membrane-bound organelles; plants, animals). Mastering their structural differences — nucleus, ribosome type, cell wall, organelles — is a core NEB examination point.",
   "specialNotes": [
@@ -465,10 +465,11 @@
     "Largest cell = ostrich egg; smallest living cell = Mycoplasma."
   ],
   "examNotes": [
-    "Prokaryote/eukaryote comparison table is a very common short-answer.",
-    "State cell theory fully (3 postulates + names).",
-    "Describe the structure of a typical bacterium with a labelled diagram.",
-    "Explain why viruses are not considered living cells."
+    "Emphasize the distinction between prokaryotic and eukaryotic cell structures when answering diagram‑based questions.",
+    "Remember that cell theory includes three statements; any question may ask for all three components.",
+    "Use the SA:V ratio formula to justify size limits in cell growth and metabolic efficiency questions.",
+    "When interpreting cell size data, convert units consistently (µm to cm) to avoid calculation errors.",
+    "Draw clear labels for the plasma membrane, nucleus, and organelles in cell diagrams to secure full marks."
   ],
   "mcs": [
     {
@@ -550,83 +551,66 @@
     }
   ],
   "mindmap": {
-    "centralConcept": "The cell — structural and functional unit of life",
+    "centralConcept": "Cell: Introduction",
+    "classification": "Syllabus topic",
     "branches": [
       {
-        "topic": "Level 1 — Foundation: cell theory",
-        "subtopics": [
-          {
-            "name": "Historical development",
-            "points": [
-              "Robert Hooke (1665) coined 'cell' after observing cork under a compound microscope",
-              "Anton van Leeuwenhoek first saw living cells (bacteria, protozoa)",
-              "Schleiden and Schwann (1838-39) proposed that plants and animals are made of cells; Virchow (1855) added omnis cellula e cellula"
-            ]
-          },
-          {
-            "name": "Modern cell theory",
-            "points": [
-              "All living organisms are composed of one or more cells",
-              "The cell is the basic unit of structure and function",
-              "All cells arise from pre-existing cells by division",
-              "Cells contain hereditary material passed to daughter cells"
-            ]
-          }
+        "topic": "Core definition",
+        "details": [
+          "The cell is the basic structural and functional unit of life. Cell theory (Schleiden, Schwann, Virchow) unifies all organisms. Cells are grouped into prokaryotes (no true nucleus; bacteria, cyanobacteria) and eukaryotes (true nucleus and membrane-bound organelles; plants, animals). Mastering their structural differences — nucleus, ribosome type, cell wall, organelles — is a core NEB examination point.",
+          "Cell theory — Schleiden (1838, plants), Schwann (1839, animals) and Virchow (1855, 'omnis cellula e cellula') established that all living things are made of cells, the cell is the structural and functional unit of life, and new cells arise only from pre-existing cells. Example: healing a cut on your finger literally replays Virchow's postulate — every new skin cell descends by division from an existing one.",
+          "Prokaryote vs eukaryote — prokaryotes (bacteria) lack a membrane-bound nucleus and organelles, have a 70S ribosome, circular naked DNA in a nucleoid, and divide by binary fission; eukaryotes have a true nucleus with envelope, membrane-bound organelles, 80S ribosomes and linear chromosomes with histones. Example: E. coli (2 μm, no nucleus) vs a human liver cell (20 μm, nucleus plus dozens of mitochondria) — the same chemistry, two architectures.",
+          "Cell wall types — plant cells build cellulose walls (glucose chains in microfibrils), fungi build chitin walls (N-acetylglucosamine), and bacteria build peptidoglycan (sugar + amino acid mesh) — three chemically different solutions to the same mechanical problem. Example: the Gram stain works precisely because Gram-positive bacteria trap crystal-violet in their thick peptidoglycan while Gram-negative's thin wall plus outer membrane loses it.",
+          "Cell = smallest structural + functional unit of life.",
+          "Prokaryote: no nucleus, 70S ribosomes, circular DNA, cell wall usually peptidoglycan."
         ]
       },
       {
-        "topic": "Level 2 — Core: prokaryote vs eukaryote",
-        "subtopics": [
-          {
-            "name": "Prokaryotic cell",
-            "points": [
-              "No membrane-bound nucleus; DNA is a single circular chromosome in the nucleoid",
-              "No membrane-bound organelles; ribosomes are 70S",
-              "Cell wall usually present (peptidoglycan in bacteria); may have capsule, flagella, pili, plasmids"
-            ]
-          },
-          {
-            "name": "Eukaryotic cell",
-            "points": [
-              "True nucleus bounded by a double membrane with pores",
-              "Membrane-bound organelles: mitochondria, ER, Golgi, lysosomes, plastids",
-              "Ribosomes are 80S; extensive internal membrane system allows compartmentalised chemistry"
-            ]
-          }
+        "topic": "Principles & structure",
+        "details": [
+          "All known living organisms are cellular.",
+          "A prokaryote is the simplest true cell; a eukaryote is the most complex."
         ]
       },
       {
-        "topic": "Level 3 — Upgraded: size, shape and scale",
-        "subtopics": [
-          {
-            "name": "Dimensions",
-            "points": [
-              "Typical prokaryote 1-10 micrometre; typical eukaryote 10-100 micrometre",
-              "Surface area to volume ratio limits cell size — larger cells must divide or become flattened",
-              "Human red blood cell ~7 micrometre; a frog egg ~1 mm is near the practical single-cell ceiling"
-            ]
-          },
-          {
-            "name": "Cell as an open system",
-            "points": [
-              "Cells exchange matter and energy continuously with the environment",
-              "Compartmentalisation lets incompatible reactions run simultaneously",
-              "The endosymbiotic theory explains mitochondria and chloroplasts as captured prokaryotes"
-            ]
-          }
+        "topic": "Formulas & rules",
+        "details": [
+          "General size: prokaryote ~ 1-10 µm; eukaryote ~ 10-100 µm",
+          "Magnification = image size ÷ real size"
         ]
       },
       {
-        "topic": "Exam traps",
-        "subtopics": [
-          {
-            "name": "Frequently missed",
-            "points": [
-              "Prokaryotes DO have ribosomes — they lack membrane-bound organelles, not all organelles",
-              "Viruses are not cells: no cytoplasm, no metabolism, no independent reproduction",
-              "Cell theory's classical form predates the discovery of viruses and does not cover them"
-            ]
-          }
+        "topic": "Worked examples",
+        "details": [
+          "E. coli is a classic prokaryotic model organism.",
+          "The onion root-tip cell is the standard school example of a plant eukaryotic cell.",
+          "Amoeba is a single eukaryotic cell that carries out all life functions."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "A virus is not a cell and is not prokaryotic or eukaryotic; it is an acellular, obligate intracellular parasite.",
+          "Prokaryotes lack a nuclear membrane but still carry DNA (usually a single circular chromosome).",
+          "Mycoplasma has no cell wall and is among the smallest known free-living cells (~0.2–0.4 µm).",
+          "A eukaryotic nucleus is a true membrane-bound organelle; the nucleoid of a bacterium is not."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "PRO = small, NO nucleus; EU = nucleus + organelles.",
+          "Ribosome 7-0 (seventy) = prokaryote; 8-0 = eukaryote.",
+          "Cell wall: Plant (cellulose), Fungi (chitin), Bacteria (peptidoglycan), Animal (none).",
+          "Prokaryote/eukaryote comparison table is a very common short-answer.",
+          "State cell theory fully (3 postulates + names)."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Why are prokaryotes called \"lower\" organisms?",
+          "State two features present only in eukaryotes."
         ]
       }
     ]
@@ -689,6 +673,349 @@
       "caption": "Endoplasmic reticulum structure",
       "imageUrl": null,
       "searchQuery": "endoplasmic reticulum rough smooth structure diagram"
+    },
+    {
+      "title": "Cell: Introduction — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Cell: Introduction  diagram",
+      "schematic": true,
+      "nodes": [
+        "Cell: Introduction",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Cell: Introduction — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Cell: Introduction labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Cell = smallest structural + functional unit of life.",
+        "Prokaryote: no nucleus, 70S ribosomes, circular DNA, cell wall usually peptidoglycan.",
+        "Eukaryote: membrane-bound nucleus, 80S ribosomes, linear chromosomes, organelles.",
+        "General size: prokaryote ~ 1-10 µm; eukaryote ~ 10-100 µm",
+        "Magnification = image size ÷ real size"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "biology",
+    "unitId": "biomolecules-and-cell-biology",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "biology",
+    "category": "Structure & morphology",
+    "bloomLevel": "Understand",
+    "difficulty": "Intermediate",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Biology (), \"Cell: Introduction\" is a structure & morphology topic. It is an entry concept of this unit. It completes the unit's conceptual chain.",
+    "coreConcept": "Cell theory — Schleiden (1838, plants), Schwann (1839, animals) and Virchow (1855, 'omnis cellula e cellula') established that all living things are made of cells, the cell is the structural and functional unit of life, and new cells arise only from pre-existing cells. Example: healing a cut on your finger literally replays Virchow's postulate — every new skin cell descends by division from an existing one.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: ."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Cell theory — Schleiden (1838, plants), Schwann (1839, animals) and Virchow (1855, 'omnis cellula e cellula') established that all living things are made of cells, the cell is the structural and functional unit of life, and new cells arise only from pre-existing cells. Example: healing a cut on your finger literally replays Virchow's postulate — every new skin cell descends by division from an existing one."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Cell = smallest structural + functional unit of life. · Prokaryote: no nucleus, 70S ribosomes, circular DNA, cell wall usually peptidoglycan. · Eukaryote: membrane-bound nucleus, 80S ribosomes, linear chromosomes, organelles. · Three postulates of cell theory (Schleiden, Schwann, Virchow)."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "General size: prokaryote ~ 1-10 µm; eukaryote ~ 10-100 µm · Magnification = image size ÷ real size"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Cell theory (Schleiden, Schwann, Virchow): all organisms are made of one or more cells; the cell is the basic structural and functional unit; every cell arises from a pre-existing cell."
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "E. coli is a classic prokaryotic model organism. · The onion root-tip cell is the standard school example of a plant eukaryotic cell. · Amoeba is a single eukaryotic cell that carries out all life functions."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Prokaryote/eukaryote comparison table is a very common short-answer. · State cell theory fully (3 postulates + names). · Describe the structure of a typical bacterium with a labelled diagram."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite:",
+      "Read the core definition: Cell theory — Schleiden (1838, plants), Schwann (1839, animals) and Virchow (1855, 'omnis cellula e cellula') established that all living th…",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "C…",
+        "Pr…"
+      ],
+      "mechanism": [],
+      "formulasOrStructure": [
+        "…",
+        "M…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "T…",
+        "Am…",
+        "Tab…"
+      ],
+      "commonErrors": [
+        "…",
+        "P…",
+        "My…",
+        "A e…"
+      ],
+      "workedPractice": [
+        "…",
+        "S…",
+        "If…",
+        "Exp…"
+      ],
+      "examFocus": [
+        "…",
+        "S…",
+        "De…",
+        "Exp…"
+      ]
+    },
+    "summary": "The cell is the basic structural and functional unit of life. Cell theory (Schleiden, Schwann, Virchow) unifies all organisms. Cells are grouped into prokaryotes (no true nucleus; bacteria, cyanobacteria) and eukaryotes (true nucleus and membrane-bound organelles; plants, animals). Mastering their structural differences — nucleus, ribosome type, cell wall, organelles — is a core NEB examination point."
+  },
+  "comprehension": {
+    "bloomLevel": "Understand",
+    "conceptualQuestions": [
+      "Why are prokaryotes called \"lower\" organisms?",
+      "State two features present only in eukaryotes.",
+      "If a specimen has a cell wall, chloroplasts and a nucleus, is it plant, animal or fungal? Justify.",
+      "Explain the significance of the plasma membrane being selectively permeable.",
+      "Compare the 70S and 80S ribosomes."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Cell: Introduction\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Cell: Introduction — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Cell = smallest structural + functional unit of life.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Prokaryote: no nucleus, 70S ribosomes, circular DNA, cell wall usually peptidoglycan.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "Eukaryote: membrane-bound nucleus, 80S ribosomes, linear chromosomes, organelles.",
+          "concept"
+        ],
+        [
+          "Key point 4",
+          "Three postulates of cell theory (Schleiden, Schwann, Virchow).",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "General size: prokaryote ~ 1-10 µm; eukaryote ~ 10-100 µm",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Magnification = image size ÷ real size",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "A virus is not a cell and is not prokaryotic or eukaryotic; it is an acellular, obligate intracellular parasite."
+        ],
+        [
+          "Common error",
+          "Prokaryotes lack a nuclear membrane but still carry DNA (usually a single circular chromosome)."
+        ],
+        [
+          "Common error",
+          "Mycoplasma has no cell wall and is among the smallest known free-living cells (~0.2–0.4 µm)."
+        ],
+        [
+          "Common error",
+          "A eukaryotic nucleus is a true membrane-bound organelle; the nucleoid of a bacterium is not."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "General size: prokaryote ~ 1-10 µm; eukaryote ~ 10-100 µm",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Magnification = image size ÷ real size",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "PRO = small, NO nucleus; EU = nucleus + organelles.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Ribosome 7-0 (seventy) = prokaryote; 8-0 = eukaryote.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Cell wall: Plant (cellulose), Fungi (chitin), Bacteria (peptidoglycan), Animal (none).",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Which feature is present only in eukaryotic cells?",
+          "C"
+        ],
+        [
+          "Q2",
+          "The smallest known living cell is:",
+          "A"
+        ],
+        [
+          "Q3",
+          "The cell wall of bacteria is made of:",
+          "C"
+        ],
+        [
+          "Q4",
+          "The scientist who proposed that \"all cells arise from pre-existing cells\" was:",
+          "C"
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Cell: Introduction — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Cell: Introduction  diagram",
+      "schematic": true,
+      "nodes": [
+        "Cell: Introduction",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Cell: Introduction — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Cell: Introduction labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Cell = smallest structural + functional unit of life.",
+        "Prokaryote: no nucleus, 70S ribosomes, circular DNA, cell wall usually peptidoglycan.",
+        "Eukaryote: membrane-bound nucleus, 80S ribosomes, linear chromosomes, organelles.",
+        "General size: prokaryote ~ 1-10 µm; eukaryote ~ 10-100 µm",
+        "Magnification = image size ÷ real size"
+      ],
+      "source": "hd-enrichment"
     }
   ]
 }

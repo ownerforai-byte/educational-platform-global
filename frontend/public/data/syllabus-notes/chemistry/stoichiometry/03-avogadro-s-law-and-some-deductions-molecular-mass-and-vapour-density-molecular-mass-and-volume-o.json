@@ -144,5 +144,421 @@
   "importantStatements": [
     "Equal volumes of all gases at the same temperature and pressure contain equal numbers of molecules.",
     "The molecular mass of a gas equals twice its vapour density when vapour density is defined relative to hydrogen."
-  ]
+  ],
+  "summary": "Avogadro's law and some deductions: molecular mass and vapour density, molecular mass and volume of gas, molecular mass and number of particles\n\n## 1. Introduction\nChemical picture of Avogadro's law and some deductions — what the substance or principle is, an everyday or Nepal hook (cement, urea, fermentation where fit…",
+  "diagrams": [
+    {
+      "title": "Avogadro's law and some deductions: molecular mass and vapour density, molecular mass and volume of gas, molecular mass and number of particles — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Avogadro's law and some deductions: molecular mass and vapour density, molecular mass and volume of gas, molecular mass and number of particles Stoichiometry diagram",
+      "schematic": true,
+      "nodes": [
+        "Laws of stoichiometry",
+        "Avogadro's law and some deductions: molecular mass and vapour density, molecular mass and volume of gas, molecular mass and number of particles",
+        "Avogadro's law and some deductions: molecular mass and vapour density, molecular mass and volume of gas, molecular mass and number of particles",
+        "3. Reaction and equation block",
+        "4. Mechanism, IUPAC and structures",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Avogadro's law and some deductions: molecular mass and vapour density, molecular mass and volume of gas, molecular mass and number of particles — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Avogadro's law and some deductions: molecular mass and vapour density, molecular mass and volume of gas, molecular mass and number of particles labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Avogadro's law: equal volumes of all gases at the same temperature and pressure contain equal numbers of molecules.",
+        "Vapour density = mass of a volume of gas / mass of equal volume of hydrogen (same T, P); M = 2 × V.D.",
+        "One gram-mole of any gas occupies 22.4 L at STP (0 °C, 1 atm).",
+        "Avogadro's law: V ∝ n at fixed T, P — equal volumes of all gases at the same T, P hold equal molecule numbers; molar volume 22.4 L at STP.",
+        "Vapour density relation: molecular mass = 2 × vapour density (relative to H₂) — V.D. 22 ⇒ M = 44 (CO₂)."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "stoichiometry",
+    "syllabusIndex": 137,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Dalton's atomic theory and its postulates",
+      "Laws of stoichiometry"
+    ],
+    "leadsTo": [
+      "Mole and its relation with mass, volume and number of particles",
+      "Calculations based on mole concept",
+      "Limiting reactant and excess reactant"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Law & principle",
+    "bloomLevel": "Understand",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Stoichiometry",
+    "nebPriorityScore": 35,
+    "nebPriorityTier": "low",
+    "nebPriorityRank": 137,
+    "nebQuestionNumbers": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group A MCQ (1 mark) / Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (Stoichiometry), \"Avogadro's law and some deductions: molecular mass and vapour density, molecular mass and volume of gas, molecular mass and number of particles\" is a law & principle topic. It builds on: Dalton's atomic theory and its postulates; Laws of stoichiometry. It prepares the learner for: Mole and its relation with mass, volume and number of particles; Calculations based on mole concept. NEB asks it through Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Avogadro's hypothesis unified Gay-Lussac's volumes: H₂ + Cl₂ → 2HCl needs diatomic H₂ and Cl₂ — the hypothesis forced the diatomic conclusion. Example: one volume of H₂ + one of Cl₂ giving two of HCl is only explicable if each molecule is a pair.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Dalton's atomic theory and its postulates and Laws of stoichiometry before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Avogadro's hypothesis unified Gay-Lussac's volumes: H₂ + Cl₂ → 2HCl needs diatomic H₂ and Cl₂ — the hypothesis forced the diatomic conclusion. Example: one volume of H₂ + one of Cl₂ giving two of HCl is only explicable if each molecule is a pair."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Avogadro's law: equal volumes of all gases at the same temperature and pressure contain equal numbers of molecules. · Vapour density = mass of a volume of gas / mass of equal volume of hydrogen (same T, P); M = 2 × V.D. · One gram-mole of any gas occupies 22.4 L at STP (0 °C, 1 atm). · Avogadro's number NA = 6.022 × 10^23 particles per mole."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Avogadro's law: V ∝ n at fixed T, P — equal volumes of all gases at the same T, P hold equal molecule numbers; molar volume 22.4 L at STP. · Vapour density relation: molecular mass = 2 × vapour density (relative to H₂) — V.D. 22 ⇒ M = 44 (CO₂). · Molar volume arithmetic: n = V/22.4 at STP — 5.6 L of any gas = 0.25 mol."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Avogadro's law and some deductions: molecular mass and vapour density, molecular mass and volume of gas, molecular mass and number of particles → 3. Reaction and equation block → 4. Mechanism, IUPAC and structures → 5. Diagrams and figures"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Example: 0.56 L of a gas at STP weighs 1.1 g → M = 1.1/(0.56/22.4) = 44 g/mol — the classic density-to-molar-mass chain. · Example: a hydrocarbon's vapour density 36 → M = 72; with 83.3 % C by mass → C₅H₁₂ — identity from two numbers. · State Avogadro's law and deduce the relation between molecular mass and vapour density."
+      },
+      {
+        "stage": "Exam link",
+        "content": "M = 2 × VD and the 22.4 L molar volume are the two deduction marks. · Trick 1: Vapour density shortcut — V.D. = M/2, so molecular mass = 2 × V.D. Instantly converts any given V.D. into M. · Trick 2: At STP one mole of ANY gas occupies 22.4 L — so litres at STP / 22.4 = moles; moles × 22.4 = litres. Two directions, one number."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Laws of stoichiometry",
+      "Read the core definition: Avogadro's hypothesis unified Gay-Lussac's volumes: H₂ + Cl₂ → 2HCl needs diatomic H₂ and Cl₂ — the hypothesis forced the diatomic conclusio…",
+      "Study Avogadro's law and some deductions: molecular mass and vapour density, molecular mass and volume of gas, molecular mass and number of particles",
+      "Study 3. Reaction and equation block",
+      "Study 4. Mechanism, IUPAC and structures",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "A…",
+        "Va…"
+      ],
+      "mechanism": [
+        "Avogadro's law and some deductions: molecular mass and vapour density, molecular mass and volume of gas, molecular mass and number of particles",
+        "3. Reaction and equation block",
+        "4. Mechanism, IUPAC and structures",
+        "5. Diagrams and figures"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "V…",
+        "Mo…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "E…",
+        "St…",
+        "Sho…"
+      ],
+      "commonErrors": [
+        "…"
+      ],
+      "workedPractice": [
+        "…",
+        "Q…",
+        "St…"
+      ],
+      "examFocus": [
+        "…",
+        "T…",
+        "Tr…",
+        "Tri…"
+      ]
+    },
+    "summary": "Avogadro's law and some deductions: molecular mass and vapour density, molecular mass and volume of gas, molecular mass and number of particles\n\n## 1. Introduction\nChemical picture of Avogadro's law and some deductions — what the substance or principle is, an everyday or Nepal hook (cement, urea, fermentation where fit…"
+  },
+  "comprehension": {
+    "bloomLevel": "Understand",
+    "conceptualQuestions": [
+      "Q. Vapour density of a gas is 22. Find its molecular mass and the volume occupied by 4.4 g at STP. (3 marks) — M = 2 × 22 = 44 (CO2); moles = 4.4/44 = 0.1; V = 0.1 × 22.4 = 2.24 L.",
+      "Q. 500 mL of a gas at STP weighs 0.72 g. Find the molecular mass. (2 marks) — 22.4 L would weigh (0.72/0.5) × 22.4 = 32.256 ≈ 32 g/mol (O2-like).",
+      "Example: 0.56 L of a gas at STP weighs 1.1 g → M = 1.1/(0.56/22.4) = 44 g/mol — the classic density-to-molar-mass chain.",
+      "Example: a hydrocarbon's vapour density 36 → M = 72; with 83.3 % C by mass → C₅H₁₂ — identity from two numbers.",
+      "Explain: Avogadro's law: equal volumes of all gases at the same temperature and pressure contain equal numbers of molecules."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Avogadro's law and some deductions: molecular mass and vapour density, molecular mass and volume of gas, molecular mass and number of particles\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Avogadro's law and some deductions: molecular mass and vapour density, molecular mass and volume of gas, molecular mass and number of particles — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Avogadro's law: equal volumes of all gases at the same temperature and pressure contain equal numbers of molecules.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Vapour density = mass of a volume of gas / mass of equal volume of hydrogen (same T, P); M = 2 × V.D.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "One gram-mole of any gas occupies 22.4 L at STP (0 °C, 1 atm).",
+          "concept"
+        ],
+        [
+          "Key point 4",
+          "Avogadro's number NA = 6.022 × 10^23 particles per mole.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Avogadro's law: V ∝ n at fixed T, P — equal volumes of all gases at the same T, P hold equal molecule numbers; molar volume 22.4 L at STP.",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Vapour density relation: molecular mass = 2 × vapour density (relative to H₂) — V.D. 22 ⇒ M = 44 (CO₂).",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "❌ Equal volumes of gases contain equal atoms. ✅ Equal MOLECULES",
+          "the atom/molecule distinction is the historic point."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Avogadro's law: V ∝ n at fixed T, P — equal volumes of all gases at the same T, P hold equal molecule numbers; molar volume 22.4 L at STP.",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Vapour density relation: molecular mass = 2 × vapour density (relative to H₂) — V.D. 22 ⇒ M = 44 (CO₂).",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Molar volume arithmetic: n = V/22.4 at STP — 5.6 L of any gas = 0.25 mol.",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Trick 1: Vapour density shortcut — V.D. = M/2, so molecular mass = 2 × V.D. Instantly converts any given V.D. into M.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Trick 2: At STP one mole of ANY gas occupies 22.4 L — so litres at STP / 22.4 = moles; moles × 22.4 = litres. Two directions, one number.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Trick 3: Equal volumes of all gases at same T and P contain equal molecules (Avogadro) — this is why the ratio of volumes of reacting gases = ratio of moles (Gay-Lussac's combining volumes).",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Molecular mass = 2 ×",
+          "B",
+          "Relative to hydrogen."
+        ],
+        [
+          "Q2",
+          "Gram molecular volume at STP is:",
+          "A",
+          "Molar volume."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Pressure–volume relation",
+      "type": "curve-graph",
+      "xAxis": "Volume (V)",
+      "yAxis": "Pressure (P)",
+      "relation": "PV = constant at fixed temperature (Boyle's law)",
+      "shapeDescription": "Rectangular hyperbola; shifts outward at higher temperature",
+      "examUse": "Explain gas-law numericals and graph-based MCQs",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Avogadro's law and some deductions: molecular mass and vapour density, molecular mass and volume of gas, molecular mass and number of particles — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Avogadro's law and some deductions: molecular mass and vapour density, molecular mass and volume of gas, molecular mass and number of particles Stoichiometry diagram",
+      "schematic": true,
+      "nodes": [
+        "Laws of stoichiometry",
+        "Avogadro's law and some deductions: molecular mass and vapour density, molecular mass and volume of gas, molecular mass and number of particles",
+        "Avogadro's law and some deductions: molecular mass and vapour density, molecular mass and volume of gas, molecular mass and number of particles",
+        "3. Reaction and equation block",
+        "4. Mechanism, IUPAC and structures",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Avogadro's law and some deductions: molecular mass and vapour density, molecular mass and volume of gas, molecular mass and number of particles — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Avogadro's law and some deductions: molecular mass and vapour density, molecular mass and volume of gas, molecular mass and number of particles labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Avogadro's law: equal volumes of all gases at the same temperature and pressure contain equal numbers of molecules.",
+        "Vapour density = mass of a volume of gas / mass of equal volume of hydrogen (same T, P); M = 2 × V.D.",
+        "One gram-mole of any gas occupies 22.4 L at STP (0 °C, 1 atm).",
+        "Avogadro's law: V ∝ n at fixed T, P — equal volumes of all gases at the same T, P hold equal molecule numbers; molar volume 22.4 L at STP.",
+        "Vapour density relation: molecular mass = 2 × vapour density (relative to H₂) — V.D. 22 ⇒ M = 44 (CO₂)."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Avogadro's law and some deductions: molecular mass and vapour density, molecular mass and volume of gas, molecular mass and number of particles",
+    "classification": "NEB low priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Avogadro's law and some deductions: molecular mass and vapour density, molecular mass and volume of gas, molecular mass and number of particles\n\n## 1. Introduction\nChemical picture of Avogadro's law and some deductions — what the substance or principle is, an everyday or Nepal hook (cement, urea, fermentation where fit…",
+          "Avogadro's hypothesis unified Gay-Lussac's volumes: H₂ + Cl₂ → 2HCl needs diatomic H₂ and Cl₂ — the hypothesis forced the diatomic conclusion. Example: one volume of H₂ + one of Cl₂ giving two of HCl is only explicable if each molecule is a pair.",
+          "Vapour density as a weighing method: Regnault's/Dumas' method measures gas density, doubles it for molar mass — how Victorians weighed molecules without mass spectrometers.",
+          "Avogadro's law: equal volumes of all gases at the same temperature and pressure contain equal numbers of molecules.",
+          "Vapour density = mass of a volume of gas / mass of equal volume of hydrogen (same T, P); M = 2 × V.D."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Avogadro's law and some deductions: molecular mass and vapour density, molecular mass and volume of gas, molecular mass and number of particles",
+          "3. Reaction and equation block",
+          "4. Mechanism, IUPAC and structures",
+          "5. Diagrams and figures",
+          "Equal volumes of all gases at the same temperature and pressure contain equal numbers of molecules.",
+          "The molecular mass of a gas equals twice its vapour density when vapour density is defined relative to hydrogen."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Avogadro's law: V ∝ n at fixed T, P — equal volumes of all gases at the same T, P hold equal molecule numbers; molar volume 22.4 L at STP.",
+          "Vapour density relation: molecular mass = 2 × vapour density (relative to H₂) — V.D. 22 ⇒ M = 44 (CO₂).",
+          "Molar volume arithmetic: n = V/22.4 at STP — 5.6 L of any gas = 0.25 mol."
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Example: 0.56 L of a gas at STP weighs 1.1 g → M = 1.1/(0.56/22.4) = 44 g/mol — the classic density-to-molar-mass chain.",
+          "Example: a hydrocarbon's vapour density 36 → M = 72; with 83.3 % C by mass → C₅H₁₂ — identity from two numbers."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ Equal volumes of gases contain equal atoms. ✅ Equal MOLECULES — the atom/molecule distinction is the historic point."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Trick 1: Vapour density shortcut — V.D. = M/2, so molecular mass = 2 × V.D. Instantly converts any given V.D. into M.",
+          "Trick 2: At STP one mole of ANY gas occupies 22.4 L — so litres at STP / 22.4 = moles; moles × 22.4 = litres. Two directions, one number.",
+          "Trick 3: Equal volumes of all gases at same T and P contain equal molecules (Avogadro) — this is why the ratio of volumes of reacting gases = ratio of moles (Gay-Lussac's combining volumes).",
+          "M = 2 × VD and the 22.4 L molar volume are the two deduction marks."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "Q. Vapour density of a gas is 22. Find its molecular mass and the volume occupied by 4.4 g at STP. (3 marks) — M = 2 × 22 = 44 (CO2); moles = 4.4/44 = 0.1; V = 0.1 × 22.4 = 2.24 L.",
+          "Q. 500 mL of a gas at STP weighs 0.72 g. Find the molecular mass. (2 marks) — 22.4 L would weigh (0.72/0.5) × 22.4 = 32.256 ≈ 32 g/mol (O2-like)."
+        ]
+      }
+    ]
+  }
 }

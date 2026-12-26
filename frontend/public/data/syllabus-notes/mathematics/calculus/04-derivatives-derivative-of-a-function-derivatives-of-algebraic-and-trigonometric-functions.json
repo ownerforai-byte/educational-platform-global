@@ -345,6 +345,422 @@
     {
       "caption": "Fundamental theorem of calculus area",
       "searchQuery": "fundamental theorem calculus area under curve integral"
+    },
+    {
+      "title": "Derivatives: derivative of a function, derivatives of algebraic and trigonometric functions — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Derivatives: derivative of a function, derivatives of algebraic and trigonometric functions Calculus diagram",
+      "schematic": true,
+      "nodes": [
+        "Continuity of a function, types of discontinuity, graphs of discontinuous function",
+        "Derivatives: derivative of a function, derivatives of algebraic and trigonometric functions",
+        "1. Topic Introduction — The Derivative Is Born",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Derivatives: derivative of a function, derivatives of algebraic and trigonometric functions — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Derivatives: derivative of a function, derivatives of algebraic and trigonometric functions labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "First principles: f'(x) = lim_{h->0} [f(x+h) - f(x)]/h - tangent slope, instantaneous rate. Differentiability => continuity (proof via factoring the difference); converse false (|x| corner). Algebraic table: c' = 0; (x^n)' = n x^(n-1) via the star; (sqrt x)' = 1/(2sqrt x); (1/x)' = -1/x^2. Linearity: (af + bg)' = af' + bg'. Trig: (sin x)' = cos x and (cos x)' = -sin x via angle addition + stars sin h/h -> 1, (cos h - 1)/h -> 0; (tan x)' = sec^2 x. First-principles toolkit: difference of cubes A - B = (A^3 - B^3)/(A^2 + AB + B^2) for fractional powers.",
+        "f′(x) = lim_{h→0} [f(x+h) − f(x)]/h",
+        "(xⁿ)′ = n·xⁿ⁻¹; (√x)′ = 1/(2√x); (1/x)′ = −1/x²"
+      ],
+      "source": "hd-enrichment"
     }
-  ]
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "mathematics",
+    "unitId": "calculus",
+    "syllabusIndex": 3,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Limits and continuity: limits of a function, indeterminate forms, algebraic properties of limits (without proof), basic theorems on limits of algebraic, trigonometric, exponential and logarithmic functions",
+      "Continuity of a function, types of discontinuity, graphs of discontinuous function"
+    ],
+    "leadsTo": [
+      "Rules of differentiation; derivatives of parametric and implicit functions; higher order derivatives",
+      "Geometric interpretation of derivative; monotonicity of a function, interval of monotonicity, extreme values of a function, concavity, points of inflection",
+      "Anti-derivatives: integration using basic integrals, integration by substitution and by parts methods"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "mathematics",
+    "category": "Derivation & proof",
+    "bloomLevel": "Apply",
+    "difficulty": "Advanced",
+    "nebContentArea": "Calculus",
+    "nebPriorityScore": 98,
+    "nebPriorityTier": "high",
+    "nebPriorityRank": 3,
+    "nebQuestionNumbers": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group A MCQ (1 mark) / Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Mathematics (Calculus), \"Derivatives: derivative of a function, derivatives of algebraic and trigonometric functions\" is a derivation & proof topic. It builds on: Limits and continuity: limits of a function, indeterminate forms, algebraic properties of limits (without proof), basic theorems on limits of algebraic, trigonometric, exponential and logarithmic functions; Continuity of a function, types of discontinuity, graphs of discontinuous function. It prepares the learner for: Rules of differentiation; derivatives of parametric and implicit functions; higher order derivatives; Geometric interpretation of derivative; monotonicity of a function, interval of monotonicity, extreme values of a function, concavity, points of inflection. NEB asks it through Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "The derivative is the limit unit's destination: the (x^n - a^n)/(x - a) star and the trig stars are the moving parts of every first-principles proof.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Limits and continuity: limits of a function, indeterminate forms, algebraic properties of limits (without proof), basic theorems on limits of algebraic, trigonometric, exponential and logarithmic functions and Continuity of a function, types of discontinuity, graphs of discontinuous function before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "The derivative is the limit unit's destination: the (x^n - a^n)/(x - a) star and the trig stars are the moving parts of every first-principles proof."
+      },
+      {
+        "stage": "Key principles",
+        "content": "First principles: f'(x) = lim_{h->0} [f(x+h) - f(x)]/h - tangent slope, instantaneous rate. Differentiability => continuity (proof via factoring the difference); converse false (|x| corner). Algebraic table: c' = 0; (x^n)' = n x^(n-1) via the star; (sqrt x)' = 1/(2sqrt x); (1/x)' = -1/x^2. Linearity: (af + bg)' = af' + bg'. Trig: (sin x)' = cos x and (cos x)' = -sin x via angle addition + stars sin h/h -> 1, (cos h - 1)/h -> 0; (tan x)' = sec^2 x. First-principles toolkit: difference of cubes A - B = (A^3 - B^3)/(A^2 + AB + B^2) for fractional powers. · The derivative is the limit unit's destination: the (x^n - a^n)/(x - a) star and the trig stars are the moving parts of every first-principles proof."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "f′(x) = lim_{h→0} [f(x+h) − f(x)]/h · (xⁿ)′ = n·xⁿ⁻¹; (√x)′ = 1/(2√x); (1/x)′ = −1/x² · (sin x)′ = cos x; (cos x)′ = −sin x; (tan x)′ = sec²x"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — The Derivative Is Born → 2. Fundamental Concepts → 3. Scientific Definitions → 4. Detailed Explanation"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "The corner - |x| has left slope -1 and right slope +1 at 0: continuous everywhere, differentiable nowhere at the kink - the counterexample that keeps the definitions honest. · Find dy/dx for y = x³ + 2x² − 5x + 3. · Prove d/dx (x^{1/3}) = 1/(3x^{2/3}) from first principles."
+      },
+      {
+        "stage": "Exam link",
+        "content": "In first-principles proofs, name the standard limits you invoke - the citation is the method mark. · First-principles questions: write the definition, create the h-factor, use stars/conjugates. Power rule: bring down n, subtract 1. Sine gains cos; cosine loses sin."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Continuity of a function, types of discontinuity, graphs of discontinuous function",
+      "Read the core definition: The derivative is the limit unit's destination: the (x^n - a^n)/(x - a) star and the trig stars are the moving parts of every first-principl…",
+      "Study 1. Topic Introduction — The Derivative Is Born",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Scientific Definitions",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "T…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — The Derivative Is Born",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "4. Detailed Explanation"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "(…",
+        "(s…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "F…",
+        "Pr…",
+        "Der…"
+      ],
+      "commonErrors": [
+        "…",
+        "x…",
+        "x…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "**N…"
+      ],
+      "examFocus": [
+        "…",
+        "F…"
+      ]
+    },
+    "summary": "The **derivative** is born: f′(x) = lim_{h→0} [f(x+h) − f(x)]/h — the secant's limit, the tangent's slope, the instantaneous rate. **Differentiability implies continuity** (factor the difference; the derivative times the vanishing h), but never conversely — |x|'s corner has slopes −1 and +1. The **algebraic table** comes from first principles: (xⁿ)′ = nxⁿ⁻¹ *is* the (xⁿ−aⁿ)/(x−a) star; (√x)′ = 1/(2√x) is the conjugate; linearity makes polynomials one-line work (NEB 2024: 3x² + 4x − 5). **Fractional powers** yield to the difference-of-cubes identity: d/dx x^{1/3} = 1/(3x^{2/3}) (NEB 2021's four-marker). The **trigonometric derivatives** run on the standard limits: sin(x+h) − sin x splits via angle addition, and sin h/h → 1, (cos h−1)/h → 0 deliver (sin x)′ = cos x, (cos x)′ = −sin x, (tan x)′ = sec²x. The limits unit was the prologue; this is the play."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB 2024 (verified PYQ): Find dy/dx if y = x³ + 2x² − 5x + 3. (2m)** — **Differentiate term by term** (the linearity theorem licenses this): d/dx x³ = **3x²** (power rule); d/dx 2x² = **4x** (constant multiple + power rule); d/dx (−5x) = **−5**; d/dx 3 = **0** (constant rule). **Sum:** **dy/dx = 3x² + 4x − 5**. Each term's rule is a first-principles theorem in disguise — the polynomial case is where the machinery becomes one-line computation.",
+      "**NEB 2021 (verified PYQ): Using the first principles of differentiation, show that d/dx (x^{1/3}) = 1/(3x^{2/3}). (4m)** — **Definition:** f′(x) = lim_{h→0} [(x+h)^{1/3} − x^{1/3}]/h. **Create the h-factor:** let A = (x+h)^{1/3} and B = x^{1/3}; then A³ − B³ = (x + h) − x = h, and the **difference-of-cubes factorisation** A³ − B³ = (A − B)(A² + AB + B²) gives A − B = h/(A² + AB + B²). **Substitute:** the difference quotient = [h/(A² + AB + B²)]/h = **1/(A² + AB + B²)**. **Take the limit:** as h → 0, A → B (continuity of the cube root), so the denominator → B² + B² + B² = 3B² = **3x^{2/3}**. **Conclusion:** f′(x) = 1/(3x^{2/3}) ∎ — the conjugate-rationalisation strategy, upgraded to cube roots, exactly mirroring the limits unit's (√(7+x)−3)/(x−2) technique.",
+      "**NEB-style (3m): Derive the derivative of sin x from first principles.** — **Definition:** f′(x) = lim_{h→0} [sin(x+h) − sin x]/h. **Angle-addition expansion:** sin(x + h) = sin x cos h + cos x sin h, so the numerator = sin x(cos h − 1) + cos x·sin h. **Split the quotient** (both pieces' limits exist — the split is licensed): = sin x·[(cos h − 1)/h] + cos x·[sin h/h]. **Apply the stars** (h → 0, radians): (cos h − 1)/h → **0** and sin h/h → **1**. **Result:** f′(x) = sin x·0 + cos x·1 = **cos x** ∎. The entire proof rests on the two standard limits from the limits unit — first-principles trigonometric differentiation is applied limit theory.",
+      "**NEB-style (6m): Using first principles, prove that d/dx (cos x) = −sin x.** — **Definition:** f′(x) = lim_{h→0} [cos(x+h) − cos x]/h. **Angle addition:** cos(x + h) = cos x cos h − sin x sin h, so the numerator = cos x(cos h − 1) − sin x·sin h. **Split the quotient** (both pieces' limits exist — the split is licensed): = cos x·[(cos h − 1)/h] − sin x·[sin h/h]. **Apply the stars** (h → 0, radians): (cos h − 1)/h → **0** and sin h/h → **1**. **Result:** f′(x) = cos x·0 − sin x·1 = **−sin x** ∎. **Deep points:** (1) the minus sign is not an accident — cos starts *decreasing* at x = 0 (cos h < 1 for small h ≠ 0), so its rate there is negative; the first-principles computation and the graph's behaviour tell one story; (2) the proof consumes exactly two standard limits — the trig stars are the entire engine, and every first-principles trig derivative is this proof with a different angle-addition identity.",
+      "**NEB-style (5m): Using first principles, prove that d/dx (√x) = 1/(2√x) for x > 0.** — **Definition:** f′(x) = lim_{h→0} [√(x+h) − √x]/h. **Create the h-factor (conjugate):** multiply numerator and denominator by √(x+h) + √x: numerator = (x + h) − x = **h**, so the quotient = h/[h(√(x+h) + √x)] = **1/(√(x+h) + √x)** for h ≠ 0. **Take the limit:** as h → 0, √(x+h) → √x (continuity of the square root) ⟹ the denominator → 2√x ⟹ **f′(x) = 1/(2√x)** ∎. **Deep points:** (1) the conjugate is the difference-of-squares identity in working clothes — A − B = (A² − B²)/(A + B) with A = √(x+h), B = √x; (2) the result confirms the star (xⁿ − aⁿ)/(x − a) → naⁿ⁻¹ at n = ½: (1/2)x^{−1/2} = 1/(2√x) ✓; (3) the derivative *blows up* as x → 0⁺ — the square-root curve has a vertical tangent at the origin, which is why x^{1/2} is the boundary between differentiable (n > 1) and non-differentiable (n < 1) powers at 0."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Derivatives: derivative of a function, derivatives of algebraic and trigonometric functions\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Derivatives: derivative of a function, derivatives of algebraic and trigonometric functions — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "First principles: f'(x) = lim_{h->0} [f(x+h) - f(x)]/h - tangent slope, instantaneous rate. Differentiability => continuity (proof via factoring the difference); converse false (|x| corner). Algebraic table: c' = 0; (x^n…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "f′(x) = lim_{h→0} [f(x+h) − f(x)]/h",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "(xⁿ)′ = n·xⁿ⁻¹; (√x)′ = 1/(2√x); (1/x)′ = −1/x²",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "(sin x)′ = cos x; (cos x)′ = −sin x; (tan x)′ = sec²x",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "The derivative is the limit unit's destination: the (x^n - a^n)/(x - a) star and the trig stars are the moving parts of every first-principles proof.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "x d/dx(sin x) = cos x means slope is always positive. x Slope varies with x."
+        ],
+        [
+          "x d/dx(f.g) = f'.g. x Must use product rule",
+          "f'g + fg'."
+        ],
+        [
+          "Common error",
+          "x Derivative = slope of secant. x Derivative = slope of TANGENT line."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "f′(x) = lim_{h→0} [f(x+h) − f(x)]/h",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "(xⁿ)′ = n·xⁿ⁻¹; (√x)′ = 1/(2√x); (1/x)′ = −1/x²",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "(sin x)′ = cos x; (cos x)′ = −sin x; (tan x)′ = sec²x",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "First-principles questions: write the definition, create the h-factor, use stars/conjugates. Power rule: bring down n, subtract 1. Sine gains cos; cosine loses sin.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "If y = 3x^4 - 2x^3 + 5x - 1, then dy/dx is",
+          "A",
+          "Apply the power rule term by term: 3(4x^3) = 12x^3, -2(3x^2) = -6x^2 and 5(1) = 5, while the constant -1 differentiates to 0."
+        ],
+        [
+          "Q2",
+          "d/dx(sin^2 x) equals",
+          "B",
+          "Write sin^2 x as (sin x)^2 and use the chain rule to get 2 sin x cos x, which is also equal to sin 2x."
+        ],
+        [
+          "Q3",
+          "Using the product rule, d/dx(x^3 sin x) is",
+          "C",
+          "With f = x^3 and g = sin x, the rule (fg)' = f'g + fg' gives 3x^2 sin x + x^3 cos x. Both terms are required; differentiating one factor and multiplying is wron…"
+        ],
+        [
+          "Q4",
+          "d/dx[(3x^2 + 2)^4] equals",
+          "A",
+          "The chain rule gives 4(3x^2 + 2)^3 x 6x = 24x(3x^2 + 2)^3. The second option is the trap of forgetting the inner derivative."
+        ],
+        [
+          "Q5",
+          "d/dx(tan x) equals",
+          "D",
+          "This follows by differentiating 1 + tan^2 x = sec^2 x, which gives 2 tan x sec^2 x = 2 sec x sec x tan x. Note that d/dx(sec x) = sec x tan x, which is the thir…"
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Function and tangent slope",
+      "type": "line-graph",
+      "xAxis": "x",
+      "yAxis": "f(x) and f'(x)",
+      "relation": "Derivative at a point equals slope of tangent to f(x)",
+      "shapeDescription": "Tangent line touches curve at one point; slope changes with x",
+      "examUse": "Interpret max/min and monotonicity in 8-mark LAQ",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Derivatives: derivative of a function, derivatives of algebraic and trigonometric functions — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Derivatives: derivative of a function, derivatives of algebraic and trigonometric functions Calculus diagram",
+      "schematic": true,
+      "nodes": [
+        "Continuity of a function, types of discontinuity, graphs of discontinuous function",
+        "Derivatives: derivative of a function, derivatives of algebraic and trigonometric functions",
+        "1. Topic Introduction — The Derivative Is Born",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Derivatives: derivative of a function, derivatives of algebraic and trigonometric functions — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Derivatives: derivative of a function, derivatives of algebraic and trigonometric functions labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "First principles: f'(x) = lim_{h->0} [f(x+h) - f(x)]/h - tangent slope, instantaneous rate. Differentiability => continuity (proof via factoring the difference); converse false (|x| corner). Algebraic table: c' = 0; (x^n)' = n x^(n-1) via the star; (sqrt x)' = 1/(2sqrt x); (1/x)' = -1/x^2. Linearity: (af + bg)' = af' + bg'. Trig: (sin x)' = cos x and (cos x)' = -sin x via angle addition + stars sin h/h -> 1, (cos h - 1)/h -> 0; (tan x)' = sec^2 x. First-principles toolkit: difference of cubes A - B = (A^3 - B^3)/(A^2 + AB + B^2) for fractional powers.",
+        "f′(x) = lim_{h→0} [f(x+h) − f(x)]/h",
+        "(xⁿ)′ = n·xⁿ⁻¹; (√x)′ = 1/(2√x); (1/x)′ = −1/x²"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Derivatives: derivative of a function, derivatives of algebraic and trigonometric functions",
+    "classification": "NEB high priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "The **derivative** is born: f′(x) = lim_{h→0} [f(x+h) − f(x)]/h — the secant's limit, the tangent's slope, the instantaneous rate. **Differentiability implies continuity** (factor the difference; the derivative times the vanishing h), but never conversely — |x|'s corner has slopes −1 and +1. The **algebraic table** comes from first principles: (xⁿ)′ = nxⁿ⁻¹ *is* the (xⁿ−aⁿ)/(x−a) star; (√x)′ = 1/(2√x) is the conjugate; linearity makes polynomials one-line work (NEB 2024: 3x² + 4x − 5). **Fractional powers** yield to the difference-of-cubes identity: d/dx x^{1/3} = 1/(3x^{2/3}) (NEB 2021's four-marker). The **trigonometric derivatives** run on the standard limits: sin(x+h) − sin x splits via angle addition, and sin h/h → 1, (cos h−1)/h → 0 deliver (sin x)′ = cos x, (cos x)′ = −sin x, (tan x)′ = sec²x. The limits unit was the prologue; this is the play.",
+          "The derivative is the limit unit's destination: the (x^n - a^n)/(x - a) star and the trig stars are the moving parts of every first-principles proof.",
+          "First principles: f'(x) = lim_{h->0} [f(x+h) - f(x)]/h - tangent slope, instantaneous rate. Differentiability => continuity (proof via factoring the difference); converse false (|x| corner). Algebraic table: c' = 0; (x^n)' = n x^(n-1) via the star; (sqrt x)' = 1/(2sqrt x); (1/x)' = -1/x^2. Linearity: (af + bg)' = af' + bg'. Trig: (sin x)' = cos x and (cos x)' = -sin x via angle addition + stars sin h/h -> 1, (cos h - 1)/h -> 0; (tan x)' = sec^2 x. First-principles toolkit: difference of cubes A - B = (A^3 - B^3)/(A^2 + AB + B^2) for fractional powers."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — The Derivative Is Born",
+          "2. Fundamental Concepts",
+          "3. Scientific Definitions",
+          "4. Detailed Explanation",
+          "\"f'(x) = lim_{h->0} [f(x+h) - f(x)]/h; (x^n)' = n x^(n-1); (sin x)' = cos x; differentiability implies continuity.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "f′(x) = lim_{h→0} [f(x+h) − f(x)]/h",
+          "(xⁿ)′ = n·xⁿ⁻¹; (√x)′ = 1/(2√x); (1/x)′ = −1/x²",
+          "(sin x)′ = cos x; (cos x)′ = −sin x; (tan x)′ = sec²x"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***The corner*** - |x| has left slope -1 and right slope +1 at 0: continuous everywhere, differentiable nowhere at the kink - the counterexample that keeps the definitions honest."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "x d/dx(sin x) = cos x means slope is always positive. x Slope varies with x.",
+          "x d/dx(f.g) = f'.g. x Must use product rule: f'g + fg'.",
+          "x Derivative = slope of secant. x Derivative = slope of TANGENT line."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "First-principles questions: write the definition, create the h-factor, use stars/conjugates. Power rule: bring down n, subtract 1. Sine gains cos; cosine loses sin.",
+          "In first-principles proofs, name the standard limits you invoke - the citation is the method mark."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**NEB 2024 (verified PYQ): Find dy/dx if y = x³ + 2x² − 5x + 3. (2m)** — **Differentiate term by term** (the linearity theorem licenses this): d/dx x³ = **3x²** (power rule); d/dx 2x² = **4x** (constant multiple + power rule); d/dx (−5x) = **−5**; d/dx 3 = **0** (constant rule). **Sum:** **dy/dx = 3x² + 4x − 5**. Each term's rule is a first-principles theorem in disguise — the polynomial case is where the machinery becomes one-line computation.",
+          "**NEB 2021 (verified PYQ): Using the first principles of differentiation, show that d/dx (x^{1/3}) = 1/(3x^{2/3}). (4m)** — **Definition:** f′(x) = lim_{h→0} [(x+h)^{1/3} − x^{1/3}]/h. **Create the h-factor:** let A = (x+h)^{1/3} and B = x^{1/3}; then A³ − B³ = (x + h) − x = h, and the **difference-of-cubes factorisation** A³ − B³ = (A − B)(A² + AB + B²) gives A − B = h/(A² + AB + B²). **Substitute:** the difference quotient = [h/(A² + AB + B²)]/h = **1/(A² + AB + B²)**. **Take the limit:** as h → 0, A → B (continuity of the cube root), so the denominator → B² + B² + B² = 3B² = **3x^{2/3}**. **Conclusion:** f′(x) = 1/(3x^{2/3}) ∎ — the conjugate-rationalisation strategy, upgraded to cube roots, exactly mirroring the limits unit's (√(7+x)−3)/(x−2) technique."
+        ]
+      }
+    ]
+  }
 }

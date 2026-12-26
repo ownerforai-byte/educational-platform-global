@@ -281,5 +281,446 @@
   "importantStatements": [
     "Empirical and molecular formulas are determined from percentage composition and molar mass.",
     "In combustion analysis the carbon and hydrogen of an organic compound are recovered as CO₂ and H₂O and converted to percentage composition."
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Calculation of empirical and molecular formula from % composition (solving related numerical problems) — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Calculation of empirical and molecular formula from % composition (solving related numerical problems) Stoichiometry diagram",
+      "schematic": true,
+      "nodes": [
+        "Theoretical yield, experimental yield and % yield",
+        "Calculation of empirical and molecular formula from % composition (solving related numerical problems)",
+        "Calculation of empirical and molecular formula from % composition (solving related numerical problems)",
+        "2. Fundamental Conceptual Understanding",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Calculation of empirical and molecular formula from % composition (solving related numerical problems) — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Calculation of empirical and molecular formula from % composition (solving related numerical problems) labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "%E = (mass of E per mole ÷ M_r) × 100; bars sum to 100.",
+        "Urea N 46.67%; combustion factors 12/44 (C), 2/18 (H), O by difference.",
+        "Empirical from %; molecular = n × empirical via M_r (often 2×VD).",
+        "%E = (mass of E per mole ÷ M_r) × 100",
+        "Molecular mass = sum of atomic masses: C₆H₁₂O₆ = 6(12) + 12(1) + 6(16) = 180 u — the number that turns the empirical formula into the molecular one."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "stoichiometry",
+    "syllabusIndex": 127,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Calculations based on mole concept",
+      "Limiting reactant and excess reactant",
+      "Theoretical yield, experimental yield and % yield"
+    ],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Worked application & numericals",
+    "bloomLevel": "Apply",
+    "difficulty": "Advanced",
+    "nebContentArea": "Stoichiometry",
+    "nebPriorityScore": 47,
+    "nebPriorityTier": "low",
+    "nebPriorityRank": 127,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (Stoichiometry), \"Calculation of empirical and molecular formula from % composition (solving related numerical problems)\" is a worked application & numericals topic. It builds on: Limiting reactant and excess reactant; Theoretical yield, experimental yield and % yield. It completes the unit's conceptual chain. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "The two-formula chain: percentages → empirical ratio → empirical formula → molecular formula via n = M/empirical-mass. Example: 85.7 % C, 14.3 % H → CH₂ (14) → with M = 42 → C₃H₆ (propene).",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Limiting reactant and excess reactant and Theoretical yield, experimental yield and % yield before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "The two-formula chain: percentages → empirical ratio → empirical formula → molecular formula via n = M/empirical-mass. Example: 85.7 % C, 14.3 % H → CH₂ (14) → with M = 42 → C₃H₆ (propene)."
+      },
+      {
+        "stage": "Key principles",
+        "content": "%E = (mass of E per mole ÷ M_r) × 100; bars sum to 100. · Urea N 46.67%; combustion factors 12/44 (C), 2/18 (H), O by difference. · Empirical from %; molecular = n × empirical via M_r (often 2×VD). · Combustion analysis: %C (×12/44), %H (×2/18), O by difference."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "%E = (mass of E per mole ÷ M_r) × 100 · Molecular mass = sum of atomic masses: C₆H₁₂O₆ = 6(12) + 12(1) + 6(16) = 180 u — the number that turns the empirical formula into the molecular one. · Molecular mass from vapour density: M = 2 × VD — a measured VD of 90 gives M = 180, which combined with the empirical formula CH₂O (30) yields n = 6 → C₆H₁₂O₆. · n = M_r / E_r (empirical → molecular)"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Calculation of empirical and molecular formula from % composition (solving related numerical problems) → 2. Fundamental Conceptual Understanding → 3. Scientific Definitions → 4. Detailed Explanation"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Covers only: empirical/molecular formula from % composition (within Stoichiometry). · Out of scope: topics of neighbouring units in Chemistry — don't mix them. · State the limit / condition where a formula or rule stops being valid before applying it."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "'46-0-0' bag verified: 28/60 = 46.67% N. · Limestone audit: 40% Ca expected; less means impurity. · Lactic acid shares glucose's ratio (CH₂O) — ratio is not identity."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Show the mole-ratio table — layout earns method marks. · Memorise the conversion factors: %C = 12 × mass(CO₂)/(44 × sample); %H = 2 × mass(H₂O)/(18 × sample) — two fractions solve all combustion problems. · Check oxygen by subtraction: O % = 100 − (C + H + …) — the balance closes the analysis."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Theoretical yield, experimental yield and % yield",
+      "Read the core definition: The two-formula chain: percentages → empirical ratio → empirical formula → molecular formula via n = M/empirical-mass. Example: 85.7 % C, 14…",
+      "Study Calculation of empirical and molecular formula from % composition (solving related numerical problems)",
+      "Study 2. Fundamental Conceptual Understanding",
+      "Study 3. Scientific Definitions",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "T…",
+        "Co…"
+      ],
+      "mechanism": [
+        "Calculation of empirical and molecular formula from % composition (solving related numerical problems)",
+        "2. Fundamental Conceptual Understanding",
+        "3. Scientific Definitions",
+        "4. Detailed Explanation"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "M…",
+        "Mo…",
+        "n =…",
+        "%C =…",
+        "%H =…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "O…",
+        "St…"
+      ],
+      "applications": [
+        "…",
+        "L…",
+        "La…",
+        "H₂S…"
+      ],
+      "commonErrors": [
+        "…",
+        "O…",
+        "Em…",
+        "Vap…"
+      ],
+      "workedPractice": [
+        "…",
+        "S…",
+        "SH…",
+        "SHO…"
+      ],
+      "examFocus": [
+        "…",
+        "M…",
+        "Ch…"
+      ]
+    },
+    "summary": "Percentage composition = element mass ÷ molar mass × 100, always summing to 100: H₂SO₄ (2.04/32.65/65.31), urea N 46.67% (the bag proved), NH₄NO₃ N 35%, CaCO₃ Ca 40%. Backward: % → grams → moles → ratio → empirical (CH₂O); with M_r (often 2×VD): n = M_r/E_r → molecular (C₆H₁₂O₆; M_r 90 → C₃H₆O₃). Combustion analysis gives %C (×12/44) and %H (×2/18), O by difference. Figures: composition bars, analysis-to-formula flow, analytical balance photo, carbon-12 mole reference."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "SHORT (2 marks): Give the % composition formula and the sum rule.",
+      "SHORT (3 marks): Prove urea is 46.67% nitrogen.",
+      "SHORT (3 marks): Derive CH₂O from 40% C, 6.7% H, 53.3% O data.",
+      "SHORT (2 marks): How is M_r obtained from vapour density?",
+      "SHORT (3 marks): From 8.8 g CO₂ + 3.6 g H₂O out of 4.4 g sample, find %C and %H."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Calculation of empirical and molecular formula from % composition (solving related numerical problems)\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Calculation of empirical and molecular formula from % composition (solving related numerical problems) — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "%E = (mass of E per mole ÷ M_r) × 100; bars sum to 100.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Urea N 46.67%; combustion factors 12/44 (C), 2/18 (H), O by difference.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "Empirical from %; molecular = n × empirical via M_r (often 2×VD).",
+          "concept"
+        ],
+        [
+          "Key point 4",
+          "Combustion analysis: %C (×12/44), %H (×2/18), O by difference.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "%E = (mass of E per mole ÷ M_r) × 100",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Molecular mass = sum of atomic masses: C₆H₁₂O₆ = 6(12) + 12(1) + 6(16) = 180 u — the number that turns the empirical formula into the molecular one.",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Mass % and mole % differ",
+          "convert with A_r before comparing."
+        ],
+        [
+          "Common error",
+          "O-by-difference assumes only C, H, O present; N/S need separate estimation."
+        ],
+        [
+          "Empirical gives ratio, never identity (CH₂O ×n family",
+          "glucose, formaldehyde, lactic acid)."
+        ],
+        [
+          "Common error",
+          "Vapour density needs the H₂ = 2 scale stated; M_r = 2×VD."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "%E = (mass of E per mole ÷ M_r) × 100",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Molecular mass = sum of atomic masses: C₆H₁₂O₆ = 6(12) + 12(1) + 6(16) = 180 u — the number that turns the empirical formula into the molecular one.",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Molecular mass from vapour density: M = 2 × VD — a measured VD of 90 gives M = 180, which combined with the empirical formula CH₂O (30) yields n = 6 → C₆H₁₂O₆.",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Memorise the conversion factors: %C = 12 × mass(CO₂)/(44 × sample); %H = 2 × mass(H₂O)/(18 × sample) — two fractions solve all combustion problems.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Check oxygen by subtraction: O % = 100 − (C + H + …) — the balance closes the analysis.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "A compound is 85.7% C and 14.3% H (C = 12, H = 1). Empirical formula:",
+          "B",
+          "C 7.14, H 14.3 → ratio 1 : 2."
+        ],
+        [
+          "Q2",
+          "If the empirical formula is CH₂O (mass 30) and molar mass is 90, the molecular formula is:",
+          "B",
+          "n = 90/30 = 3 → C₃H₆O₃."
+        ],
+        [
+          "Q3",
+          "Which data pair can give the molecular formula?",
+          "B",
+          "The multiple n needs the molar mass."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Calculation of empirical and molecular formula from % composition (solving related numerical problems) — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Calculation of empirical and molecular formula from % composition (solving related numerical problems) Stoichiometry diagram",
+      "schematic": true,
+      "nodes": [
+        "Theoretical yield, experimental yield and % yield",
+        "Calculation of empirical and molecular formula from % composition (solving related numerical problems)",
+        "Calculation of empirical and molecular formula from % composition (solving related numerical problems)",
+        "2. Fundamental Conceptual Understanding",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Calculation of empirical and molecular formula from % composition (solving related numerical problems) — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Calculation of empirical and molecular formula from % composition (solving related numerical problems) labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "%E = (mass of E per mole ÷ M_r) × 100; bars sum to 100.",
+        "Urea N 46.67%; combustion factors 12/44 (C), 2/18 (H), O by difference.",
+        "Empirical from %; molecular = n × empirical via M_r (often 2×VD).",
+        "%E = (mass of E per mole ÷ M_r) × 100",
+        "Molecular mass = sum of atomic masses: C₆H₁₂O₆ = 6(12) + 12(1) + 6(16) = 180 u — the number that turns the empirical formula into the molecular one."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Calculation of empirical and molecular formula from % composition (solving related numerical problems)",
+    "classification": "NEB low priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Percentage composition = element mass ÷ molar mass × 100, always summing to 100: H₂SO₄ (2.04/32.65/65.31), urea N 46.67% (the bag proved), NH₄NO₃ N 35%, CaCO₃ Ca 40%. Backward: % → grams → moles → ratio → empirical (CH₂O); with M_r (often 2×VD): n = M_r/E_r → molecular (C₆H₁₂O₆; M_r 90 → C₃H₆O₃). Combustion analysis gives %C (×12/44) and %H (×2/18), O by difference. Figures: composition bars, analysis-to-formula flow, analytical balance photo, carbon-12 mole reference.",
+          "The two-formula chain: percentages → empirical ratio → empirical formula → molecular formula via n = M/empirical-mass. Example: 85.7 % C, 14.3 % H → CH₂ (14) → with M = 42 → C₃H₆ (propene).",
+          "Combustion analysis as data source: burn a known mass, catch CO₂ and H₂O, convert to %C and %H — the carbon goes to CO₂ (12/44 of its mass), hydrogen to H₂O (2/18). Example: 0.30 g organic compound gives 0.44 g CO₂ → C mass = 0.12 g → 40 % C.",
+          "%E = (mass of E per mole ÷ M_r) × 100; bars sum to 100.",
+          "Urea N 46.67%; combustion factors 12/44 (C), 2/18 (H), O by difference."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Calculation of empirical and molecular formula from % composition (solving related numerical problems)",
+          "2. Fundamental Conceptual Understanding",
+          "3. Scientific Definitions",
+          "4. Detailed Explanation",
+          "Empirical and molecular formulas are determined from percentage composition and molar mass.",
+          "In combustion analysis the carbon and hydrogen of an organic compound are recovered as CO₂ and H₂O and converted to percentage composition."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "%E = (mass of E per mole ÷ M_r) × 100",
+          "Molecular mass = sum of atomic masses: C₆H₁₂O₆ = 6(12) + 12(1) + 6(16) = 180 u — the number that turns the empirical formula into the molecular one.",
+          "Molecular mass from vapour density: M = 2 × VD — a measured VD of 90 gives M = 180, which combined with the empirical formula CH₂O (30) yields n = 6 → C₆H₁₂O₆.",
+          "n = M_r / E_r (empirical → molecular)",
+          "%C = mass CO₂ × 12/44 × 100 / mass sample"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "'46-0-0' bag verified: 28/60 = 46.67% N.",
+          "Limestone audit: 40% Ca expected; less means impurity.",
+          "Lactic acid shares glucose's ratio (CH₂O) — ratio is not identity.",
+          "H₂SO₄ shares: 2.04% H, 32.65% S, 65.31% O (sum 100)."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "Mass % and mole % differ — convert with A_r before comparing.",
+          "O-by-difference assumes only C, H, O present; N/S need separate estimation.",
+          "Empirical gives ratio, never identity (CH₂O ×n family: glucose, formaldehyde, lactic acid).",
+          "Vapour density needs the H₂ = 2 scale stated; M_r = 2×VD."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Memorise the conversion factors: %C = 12 × mass(CO₂)/(44 × sample); %H = 2 × mass(H₂O)/(18 × sample) — two fractions solve all combustion problems.",
+          "Check oxygen by subtraction: O % = 100 − (C + H + …) — the balance closes the analysis.",
+          "Show the mole-ratio table — layout earns method marks."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "SHORT (2 marks): Give the % composition formula and the sum rule.",
+          "SHORT (3 marks): Prove urea is 46.67% nitrogen."
+        ]
+      }
+    ]
+  }
 }

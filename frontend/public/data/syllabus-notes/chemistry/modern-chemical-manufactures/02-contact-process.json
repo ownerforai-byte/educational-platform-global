@@ -159,7 +159,7 @@
   "specialNotes": [
     "'King of chemicals' — justify with H₂SO₄'s role across fertilisers, batteries, refining."
   ],
-  "summary": "",
+  "summary": "Contact process — stages classified\n\n| Stage | Reaction | Note |\n|---|---|---|\n| Burner | S + O2 -> SO2 | Exothermic |\n| Converter | 2SO2 + O2 -> 2SO3 | V2O5, 1-2 atm, 450 C |\n| Absorber | SO3 into oleum | Direct water addition fogs; use H2SO4 first |\n| Dilution | H2S2O7 + water | Gives concentrated H2SO4 |",
   "universalFacts": [],
   "animation3D": "chemistry",
   "motionGraphics": "chemistry",
@@ -239,5 +239,383 @@
   "examShortTricks": [
     "Oleum step is compulsory in flow-sheets: SO₃ absorbed in conc. H₂SO₄, never water — the fog reason earns the explanation mark.",
     "Catalyst poison: As₂O₃ impurities poison V₂O₅, so gases are scrubbed first — a favourite 'why purify the gas?' question."
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "02 contact process — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "02 contact process  diagram",
+      "schematic": true,
+      "nodes": [
+        "02 contact process",
+        "Chemical manufactures",
+        "Diagram: Contact process - figure 1",
+        "Diagram: Contact process - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "02 contact process — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "02 contact process labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "The Contact process makes H₂SO₄: burn sulphur to SO₂, oxidise to SO₃ over V₂O₅ at 450 °C/2 atm, absorb in 98 % H₂SO₄ to give oleum — the exothermic 2SO₂ + O₂ ⇌ 2SO₃ step is the Le Chatelier heart of the plant."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "modern-chemical-manufactures",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Process & mechanism",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (), \"02 contact process\" is a process & mechanism topic. It is an entry concept of this unit. It completes the unit's conceptual chain.",
+    "coreConcept": "Contact process chain: S + O₂ → SO₂; 2SO₂ + O₂ ⇌ 2SO₃ (V₂O₅, 450 °C, 1–2 atm); SO₃ + H₂SO₄ → H₂S₂O₇ (oleum); oleum + H₂O → 2H₂SO₄ — direct SO₃ + H₂O is avoided because it forms an acid fog that escapes absorption.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: ."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Contact process chain: S + O₂ → SO₂; 2SO₂ + O₂ ⇌ 2SO₃ (V₂O₅, 450 °C, 1–2 atm); SO₃ + H₂SO₄ → H₂S₂O₇ (oleum); oleum + H₂O → 2H₂SO₄ — direct SO₃ + H₂O is avoided because it forms an acid fog that escapes absorption."
+      },
+      {
+        "stage": "Key principles",
+        "content": "The Contact process makes H₂SO₄: burn sulphur to SO₂, oxidise to SO₃ over V₂O₅ at 450 °C/2 atm, absorb in 98 % H₂SO₄ to give oleum — the exothermic 2SO₂ + O₂ ⇌ 2SO₃ step is the Le Chatelier heart of the plant. · Contact process chain: S + O₂ → SO₂; 2SO₂ + O₂ ⇌ 2SO₃ (V₂O₅, 450 °C, 1–2 atm); SO₃ + H₂SO₄ → H₂S₂O₇ (oleum); oleum + H₂O → 2H₂SO₄ — direct SO₃ + H₂O is avoided because it forms an acid fog that escapes absorption. · Pressure is low (1–2 atm) because Δn = 0 for the oxidation step — pressure does not shift this equilibrium, so the extra cost buys nothing; the catalyst step is the rate-limiting one."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "$F = m \\cdot a$ (relevant formula for 02 contact process)"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Chemical manufactures → Diagram: Contact process - figure 1 → Diagram: Contact process - figure 2 → Diagram: Contact process - figure 3"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Sulphuric acid's uses span the syllabus: fertiliser (superphosphate), car batteries, steel pickling and the dehydration demos — hence 'king of chemicals'. · Contact process details that earn marks: absorbing SO₃ directly in water fogs the acid mist — the plant dissolves it in 98 % acid instead, an engineering answer to a chemistry problem. · Practice distinguishing prokaryotic from eukaryotic cells."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Flow-sheet + conditions (V₂O₅, 450 °C, 1–2 atm) + oleum step — three compulsory elements. · Oleum step is compulsory in flow-sheets: SO₃ absorbed in conc. H₂SO₄, never water — the fog reason earns the explanation mark. · Catalyst poison: As₂O₃ impurities poison V₂O₅, so gases are scrubbed first — a favourite 'why purify the gas?' question."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite:",
+      "Read the core definition: Contact process chain: S + O₂ → SO₂; 2SO₂ + O₂ ⇌ 2SO₃ (V₂O₅, 450 °C, 1–2 atm); SO₃ + H₂SO₄ → H₂S₂O₇ (oleum); oleum + H₂O → 2H₂SO₄ — direct S…",
+      "Study Chemical manufactures",
+      "Study Diagram: Contact process - figure 1",
+      "Study Diagram: Contact process - figure 2",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "C…",
+        "Pr…"
+      ],
+      "mechanism": [
+        "Chemical manufactures",
+        "Diagram: Contact process - figure 1",
+        "Diagram: Contact process - figure 2",
+        "Diagram: Contact process - figure 3"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "C…",
+        "Pr…",
+        "Pra…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…",
+        "❌ M…"
+      ],
+      "workedPractice": [
+        "…",
+        "P…",
+        "Pr…",
+        "Pra…"
+      ],
+      "examFocus": [
+        "…",
+        "O…",
+        "Ca…"
+      ]
+    },
+    "summary": "Contact process — stages classified\n\n| Stage | Reaction | Note |\n|---|---|---|\n| Burner | S + O2 -> SO2 | Exothermic |\n| Converter | 2SO2 + O2 -> 2SO3 | V2O5, 1-2 atm, 450 C |\n| Absorber | SO3 into oleum | Direct water addition fogs; use H2SO4 first |\n| Dilution | H2S2O7 + water | Gives concentrated H2SO4 |"
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "Why is a catalyst used if it doesn't shift equilibrium?",
+      "Practice distinguishing prokaryotic from eukaryotic cells.",
+      "Practice drawing and labeling the fluid mosaic model of the cell membrane.",
+      "Practice explaining the steps of mitosis with diagrams.",
+      "Practice explaining the stages of meiosis and comparing with mitosis."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"02 contact process\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "02 contact process — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "The Contact process makes H₂SO₄: burn sulphur to SO₂, oxidise to SO₃ over V₂O₅ at 450 °C/2 atm, absorb in 98 % H₂SO₄ to give oleum — the exothermic 2SO₂ + O₂ ⇌ 2SO₃ step is the Le Chatelier heart of the plant.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Contact process chain: S + O₂ → SO₂; 2SO₂ + O₂ ⇌ 2SO₃ (V₂O₅, 450 °C, 1–2 atm); SO₃ + H₂SO₄ → H₂S₂O₇ (oleum); oleum + H₂O → 2H₂SO₄ — direct SO₃ + H₂O is avoided because it forms an acid fog that escapes absorption.",
+          "definition"
+        ],
+        [
+          "Core concept",
+          "Pressure is low (1–2 atm) because Δn = 0 for the oxidation step — pressure does not shift this equilibrium, so the extra cost buys nothing; the catalyst step is the rate-limiting one.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ All cells look the same under a microscope. ✅ Prokaryotic cells lack membrane-bound organelles; eukaryotic cells have them."
+        ],
+        [
+          "Common error",
+          "❌ DNA and RNA are identical in structure. ✅ DNA is double-stranded with deoxyribose and thymine; RNA is single-stranded with ribose and uracil."
+        ],
+        [
+          "Common error",
+          "❌ Mitosis produces genetically different cells. ✅ Mitosis produces genetically identical diploid daughter cells."
+        ],
+        [
+          "Common error",
+          "❌ Meiosis produces identical cells. ✅ Meiosis produces 4 genetically diverse haploid gametes."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Oleum step is compulsory in flow-sheets: SO₃ absorbed in conc. H₂SO₄, never water — the fog reason earns the explanation mark.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Catalyst poison: As₂O₃ impurities poison V₂O₅, so gases are scrubbed first — a favourite 'why purify the gas?' question.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Oleum is:",
+          "B",
+          "Pyrosulphuric acid."
+        ],
+        [
+          "Q2",
+          "Sulphur burns in air to give:",
+          "B",
+          "SO₃ needs catalysis."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "02 contact process — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "02 contact process  diagram",
+      "schematic": true,
+      "nodes": [
+        "02 contact process",
+        "Chemical manufactures",
+        "Diagram: Contact process - figure 1",
+        "Diagram: Contact process - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "02 contact process — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "02 contact process labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "The Contact process makes H₂SO₄: burn sulphur to SO₂, oxidise to SO₃ over V₂O₅ at 450 °C/2 atm, absorb in 98 % H₂SO₄ to give oleum — the exothermic 2SO₂ + O₂ ⇌ 2SO₃ step is the Le Chatelier heart of the plant."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "02 contact process",
+    "classification": "Syllabus topic",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Contact process — stages classified\n\n| Stage | Reaction | Note |\n|---|---|---|\n| Burner | S + O2 -> SO2 | Exothermic |\n| Converter | 2SO2 + O2 -> 2SO3 | V2O5, 1-2 atm, 450 C |\n| Absorber | SO3 into oleum | Direct water addition fogs; use H2SO4 first |\n| Dilution | H2S2O7 + water | Gives concentrated H2SO4 |",
+          "Contact process chain: S + O₂ → SO₂; 2SO₂ + O₂ ⇌ 2SO₃ (V₂O₅, 450 °C, 1–2 atm); SO₃ + H₂SO₄ → H₂S₂O₇ (oleum); oleum + H₂O → 2H₂SO₄ — direct SO₃ + H₂O is avoided because it forms an acid fog that escapes absorption.",
+          "Pressure is low (1–2 atm) because Δn = 0 for the oxidation step — pressure does not shift this equilibrium, so the extra cost buys nothing; the catalyst step is the rate-limiting one.",
+          "The Contact process makes H₂SO₄: burn sulphur to SO₂, oxidise to SO₃ over V₂O₅ at 450 °C/2 atm, absorb in 98 % H₂SO₄ to give oleum — the exothermic 2SO₂ + O₂ ⇌ 2SO₃ step is the Le Chatelier heart of the plant."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Chemical manufactures",
+          "Diagram: Contact process - figure 1",
+          "Diagram: Contact process - figure 2",
+          "Diagram: Contact process - figure 3"
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": []
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Sulphuric acid's uses span the syllabus: fertiliser (superphosphate), car batteries, steel pickling and the dehydration demos — hence 'king of chemicals'.",
+          "Contact process details that earn marks: absorbing SO₃ directly in water fogs the acid mist — the plant dissolves it in 98 % acid instead, an engineering answer to a chemistry problem."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ All cells look the same under a microscope. ✅ Prokaryotic cells lack membrane-bound organelles; eukaryotic cells have them.",
+          "❌ DNA and RNA are identical in structure. ✅ DNA is double-stranded with deoxyribose and thymine; RNA is single-stranded with ribose and uracil.",
+          "❌ Mitosis produces genetically different cells. ✅ Mitosis produces genetically identical diploid daughter cells.",
+          "❌ Meiosis produces identical cells. ✅ Meiosis produces 4 genetically diverse haploid gametes."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Oleum step is compulsory in flow-sheets: SO₃ absorbed in conc. H₂SO₄, never water — the fog reason earns the explanation mark.",
+          "Catalyst poison: As₂O₃ impurities poison V₂O₅, so gases are scrubbed first — a favourite 'why purify the gas?' question.",
+          "Flow-sheet + conditions (V₂O₅, 450 °C, 1–2 atm) + oleum step — three compulsory elements."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Why is a catalyst used if it doesn't shift equilibrium?",
+          "Practice distinguishing prokaryotic from eukaryotic cells."
+        ]
+      }
+    ]
+  }
 }

@@ -291,5 +291,407 @@
   ],
   "importantTasks": [
     "Compute one refraction angle and one critical angle."
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Relation between the angle of prism, minimum deviation and refractive index — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Relation between the angle of prism, minimum deviation and refractive index Refraction through Prisms diagram",
+      "schematic": true,
+      "nodes": [
+        "Minimum deviation condition",
+        "Relation between the angle of prism, minimum deviation and refractive index",
+        "1. Topic Introduction — The Prism Formula",
+        "2. Fundamental Concepts (NEB 2022, 2024)",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Relation between the angle of prism, minimum deviation and refractive index — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Relation between the angle of prism, minimum deviation and refractive index labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "δ = i + e − A; n = sin((A+δm)/2)/sin(A/2).",
+        "- δ = i + e − A; r₁ + r₂ = A\n- δm = 2i − A at minimum\n- n = sin((A+δm)/2)/sin(A/2)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "refraction-through-prisms",
+    "syllabusIndex": 72,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Minimum deviation condition"
+    ],
+    "leadsTo": [
+      "Deviation in small-angle prism"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Derivation & proof",
+    "bloomLevel": "Apply",
+    "difficulty": "Advanced",
+    "nebContentArea": "Refraction through Prisms",
+    "nebPriorityScore": 58,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 72,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Refraction through Prisms), \"Relation between the angle of prism, minimum deviation and refractive index\" is a derivation & proof topic. It builds on: Minimum deviation condition. It prepares the learner for: Deviation in small-angle prism. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "The prism formula is Snell's law dressed in minimum-deviation symmetry — the spectrometer's measuring principle.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Minimum deviation condition before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "The prism formula is Snell's law dressed in minimum-deviation symmetry — the spectrometer's measuring principle."
+      },
+      {
+        "stage": "Key principles",
+        "content": "δ = i + e − A; n = sin((A+δm)/2)/sin(A/2). · The prism formula is Snell's law dressed in minimum-deviation symmetry — the spectrometer's measuring principle."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- δ = i + e − A; r₁ + r₂ = A\n- δm = 2i − A at minimum\n- n = sin((A+δm)/2)/sin(A/2) · Minimum Deviation Condition: i = e, r₁ = r₂ = A/2, ray inside parallel to base — only at this symmetric position is D = D_min. · Small Angle Approximation: D ≈ (μ-1)A valid only for small A (typically < 10°) and small angles of incidence. · Transparent Prism: Material must be transparent in the wavelength range used; absorption affects deviation measurement."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — The Prism Formula → 2. Fundamental Concepts (NEB 2022, 2024) → 3. Conceptual Relationships → 4. Exam Orientation and Previous Year Questions (NEB)"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Minimum Deviation Condition: i = e, r₁ = r₂ = A/2, ray inside parallel to base — only at this symmetric position is D = D_min. · Small Angle Approximation: D ≈ (μ-1)A valid only for small A (typically < 10°) and small angles of incidence. · Transparent Prism: Material must be transparent in the wavelength range used; absorption affects deviation measurement."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "NEB 2024 — A = 60°, n = 1.5: δm ≈ 37.2°. · Why is the prism method more accurate than the glass-slab method for n?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "The 2024 5m derivation expects: symmetry conditions → δm = 2i − A → Snell → formula. · \"Memorise n = sin((A+δm)/2)/sin(A/2) and quote sin⁻¹(0.75) = 48.6°.\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Minimum deviation condition",
+      "Read the core definition: The prism formula is Snell's law dressed in minimum-deviation symmetry — the spectrometer's measuring principle.",
+      "Study 1. Topic Introduction — The Prism Formula",
+      "Study 2. Fundamental Concepts (NEB 2022, 2024)",
+      "Study 3. Conceptual Relationships",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — The Prism Formula",
+        "2. Fundamental Concepts (NEB 2022, 2024)",
+        "3. Conceptual Relationships",
+        "4. Exam Orientation and Previous Year Questions (NEB)"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "M…",
+        "Sm…",
+        "Tra…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "S…",
+        "Tr…"
+      ],
+      "applications": [
+        "…",
+        "W…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "S…",
+        "Ex…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "Prism optics rest on two relations. First, the **deviation relation**: δ = (i − r₁) + (e − r₂) with the geometry identity $r_1 + r_2 = A$ gives $\\delta = i + e - A$ (NEB 2024, 4m). Second, at minimum deviation the symmetric passage (i = e, r₁ = r₂ = A/2) plus Snell's law yields the **prism formula** $n = \\frac{\\sin\\frac{A+\\delta_m}{2}}{\\sin\\frac{A}{2}}$ (NEB 2024, 5m). Numerically: a 60° prism with n = 1.5 has δm ≈ 37.2° (NEB 2024, 3m); with i = 40°, r₁ = 30°, the emergent angle is 48.6° and δ = 28.6° (NEB 2022, 4m). This formula is how spectrometers measure refractive index."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**Numerical (4m): A prism of A = 60° and n = 1.6 is set at minimum deviation. Find δm.** — sin((60+δm)/2) = 1.6 sin 30° = 0.8 → (60+δm)/2 = 53.13° → δm = 46.3°.",
+      "***NEB 2024*** — A = 60°, n = 1.5: δm ≈ 37.2°.",
+      "Explain: δ = i + e − A; n = sin((A+δm)/2)/sin(A/2)."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Relation between the angle of prism, minimum deviation and refractive index\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Relation between the angle of prism, minimum deviation and refractive index — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "δ = i + e − A; n = sin((A+δm)/2)/sin(A/2).",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- δ = i + e − A; r₁ + r₂ = A\n- δm = 2i − A at minimum\n- n = sin((A+δm)/2)/sin(A/2)",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "The prism formula is Snell's law dressed in minimum-deviation symmetry — the spectrometer's measuring principle.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "r₁ + r₂ = A",
+          "the prism-angle identity that converts two-face geometry into one equation."
+        ],
+        [
+          "At δm",
+          "δm = 2i − A, so i = (A + δm)/2 — half-angles everywhere in the prism formula."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- δ = i + e − A; r₁ + r₂ = A\n- δm = 2i − A at minimum\n- n = sin((A+δm)/2)/sin(A/2)",
+          "State symbols and conditions"
+        ],
+        [
+          "Condition / bound",
+          "Minimum Deviation Condition: i = e, r₁ = r₂ = A/2, ray inside parallel to base — only at this symmetric position is D = D_min.",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Small Angle Approximation: D ≈ (μ-1)A valid only for small A (typically < 10°) and small angles of incidence.",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Transparent Prism: Material must be transparent in the wavelength range used; absorption affects deviation measurement.",
+          "Check before applying"
+        ],
+        [
+          "Exam shortcut",
+          "\"Memorise n = sin((A+δm)/2)/sin(A/2) and quote sin⁻¹(0.75) = 48.6°.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "At minimum deviation, the ray inside prism is:",
+          "A",
+          "Symmetric passage: ray inside prism parallel to base."
+        ],
+        [
+          "Q2",
+          "Prism formula for refractive index:",
+          "B",
+          "μ = sin((A + D_min)/2) / sin(A/2)."
+        ],
+        [
+          "Q3",
+          "For small angled prism, deviation D ≈",
+          "A",
+          "D_min ≈ (μ - 1)A for small A."
+        ],
+        [
+          "Q4",
+          "Deviation D = i + e - A: i and e are:",
+          "A",
+          "i = angle of incidence, e = angle of emergence."
+        ],
+        [
+          "Q5",
+          "At minimum deviation:",
+          "B",
+          "Symmetric condition: incidence angle equals emergence angle."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Relation between the angle of prism, minimum deviation and refractive index — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Relation between the angle of prism, minimum deviation and refractive index Refraction through Prisms diagram",
+      "schematic": true,
+      "nodes": [
+        "Minimum deviation condition",
+        "Relation between the angle of prism, minimum deviation and refractive index",
+        "1. Topic Introduction — The Prism Formula",
+        "2. Fundamental Concepts (NEB 2022, 2024)",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Relation between the angle of prism, minimum deviation and refractive index — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Relation between the angle of prism, minimum deviation and refractive index labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "δ = i + e − A; n = sin((A+δm)/2)/sin(A/2).",
+        "- δ = i + e − A; r₁ + r₂ = A\n- δm = 2i − A at minimum\n- n = sin((A+δm)/2)/sin(A/2)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Relation between the angle of prism, minimum deviation and refractive index",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Prism optics rest on two relations. First, the **deviation relation**: δ = (i − r₁) + (e − r₂) with the geometry identity $r_1 + r_2 = A$ gives $\\delta = i + e - A$ (NEB 2024, 4m). Second, at minimum deviation the symmetric passage (i = e, r₁ = r₂ = A/2) plus Snell's law yields the **prism formula** $n = \\frac{\\sin\\frac{A+\\delta_m}{2}}{\\sin\\frac{A}{2}}$ (NEB 2024, 5m). Numerically: a 60° prism with n = 1.5 has δm ≈ 37.2° (NEB 2024, 3m); with i = 40°, r₁ = 30°, the emergent angle is 48.6° and δ = 28.6° (NEB 2022, 4m). This formula is how spectrometers measure refractive index.",
+          "**The prism formula is Snell's law dressed in minimum-deviation symmetry** — the spectrometer's measuring principle.",
+          "δ = i + e − A; n = sin((A+δm)/2)/sin(A/2)."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — The Prism Formula",
+          "2. Fundamental Concepts (NEB 2022, 2024)",
+          "3. Conceptual Relationships",
+          "4. Exam Orientation and Previous Year Questions (NEB)",
+          "\"The refractive index of the prism material is given by the sine ratio of half the sum (A + δm) to half the prism angle.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- δ = i + e − A; r₁ + r₂ = A\n- δm = 2i − A at minimum\n- n = sin((A+δm)/2)/sin(A/2)",
+          "Minimum Deviation Condition: i = e, r₁ = r₂ = A/2, ray inside parallel to base — only at this symmetric position is D = D_min.",
+          "Small Angle Approximation: D ≈ (μ-1)A valid only for small A (typically < 10°) and small angles of incidence.",
+          "Transparent Prism: Material must be transparent in the wavelength range used; absorption affects deviation measurement."
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***NEB 2024*** — A = 60°, n = 1.5: δm ≈ 37.2°."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**r₁ + r₂ = A** — the prism-angle identity that converts two-face geometry into one equation.",
+          "**At δm:** δm = 2i − A, so i = (A + δm)/2 — half-angles everywhere in the prism formula."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"Memorise n = sin((A+δm)/2)/sin(A/2) and quote sin⁻¹(0.75) = 48.6°.\"",
+          "The 2024 5m derivation expects: symmetry conditions → δm = 2i − A → Snell → formula."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**Numerical (4m): A prism of A = 60° and n = 1.6 is set at minimum deviation. Find δm.** — sin((60+δm)/2) = 1.6 sin 30° = 0.8 → (60+δm)/2 = 53.13° → δm = 46.3°."
+        ]
+      }
+    ]
+  }
 }

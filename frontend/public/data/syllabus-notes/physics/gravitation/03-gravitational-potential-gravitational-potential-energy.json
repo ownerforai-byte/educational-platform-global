@@ -339,6 +339,417 @@
       "caption": "Tidal forces — Earth and Moon",
       "imageUrl": null,
       "searchQuery": "tidal forces moon earth bulge diagram"
+    },
+    {
+      "title": "Gravitational potential; gravitational potential energy — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Gravitational potential; gravitational potential energy Gravitation diagram",
+      "schematic": true,
+      "nodes": [
+        "Gravitational field strength",
+        "Gravitational potential; gravitational potential energy",
+        "1. Topic Introduction — The Energy Ledger of Gravity",
+        "2. Fundamental Concepts",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Gravitational potential; gravitational potential energy — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Gravitational potential; gravitational potential energy labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "$U = -GMm/r$; $V = -GM/r$ (zero at infinity); $g = -dV/dr$.",
+        "Near the surface $-GMm/r$ reduces to $mgh$ (h ≪ R).",
+        "- U = −GMm/r; V = −GM/r\n- g = −dV/dr\n- Near surface: U ≈ mgh"
+      ],
+      "source": "hd-enrichment"
     }
-  ]
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "gravitation",
+    "syllabusIndex": 2,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Newton's law of gravitation",
+      "Gravitational field strength"
+    ],
+    "leadsTo": [
+      "Variation in value of 'g' due to altitude and depth",
+      "Centre of mass and centre of gravity",
+      "Motion of a satellite: orbital velocity and time period of the satellite"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Gravitation",
+    "nebPriorityScore": 98,
+    "nebPriorityTier": "high",
+    "nebPriorityRank": 2,
+    "nebQuestionNumbers": "Group B SAQ (5 marks)",
+    "askingPattern": "Group B SAQ (5 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Gravitation), \"Gravitational potential; gravitational potential energy\" is a quantitative concept topic. It builds on: Newton's law of gravitation; Gravitational field strength. It prepares the learner for: Variation in value of 'g' due to altitude and depth; Centre of mass and centre of gravity. NEB asks it through Group B SAQ (5 marks).",
+    "coreConcept": "Negative PE = bound: the escape-velocity calculation is exactly the statement that total energy must reach zero.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Newton's law of gravitation and Gravitational field strength before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Negative PE = bound: the escape-velocity calculation is exactly the statement that total energy must reach zero."
+      },
+      {
+        "stage": "Key principles",
+        "content": "$U = -GMm/r$; $V = -GM/r$ (zero at infinity); $g = -dV/dr$. · Near the surface $-GMm/r$ reduces to $mgh$ (h ≪ R). · Negative PE = bound: the escape-velocity calculation is exactly the statement that total energy must reach zero."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- U = −GMm/r; V = −GM/r\n- g = −dV/dr\n- Near surface: U ≈ mgh · Reference at Infinity: Potential is defined with $V(\\infty) = 0$. This makes all finite-distance potentials negative — work must be done to separate masses. · Near-Surface Approximation: $U = mgh$ is valid only for $h \\ll R$ where $g$ is approximately constant. For large heights, use $U = -GMm/r$. · Potential is Not Field: Potential is scalar (can be negative), field is vector. $\\vec{g} = -\\nabla V$ — field points toward lower potential."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — The Energy Ledger of Gravity → 2. Fundamental Concepts → 3. Conceptual Relationships → 4. Exam Orientation and Previous Year Questions (NEB)"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Reference at Infinity: Potential is defined with $V(\\infty) = 0$. This makes all finite-distance potentials negative — work must be done to separate masses. · Near-Surface Approximation: $U = mgh$ is valid only for $h \\ll R$ where $g$ is approximately constant. For large heights, use $U = -GMm/r$. · Potential is Not Field: Potential is scalar (can be negative), field is vector. $\\vec{g} = -\\nabla V$ — field points toward lower potential."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "NEB 2021 — 200 kg satellite at 400 km: r = 6.8×10⁶ m → U = −1.18×10¹⁰ J. · Why is the zero of gravitational potential taken at infinity?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "The 2021 numerical is the pattern: orbital radius → one substitution. · \"r = R + h first; then U = −GMm/r with the minus sign.\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Gravitational field strength",
+      "Read the core definition: Negative PE = bound: the escape-velocity calculation is exactly the statement that total energy must reach zero.",
+      "Study 1. Topic Introduction — The Energy Ledger of Gravity",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Conceptual Relationships",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — The Energy Ledger of Gravity",
+        "2. Fundamental Concepts",
+        "3. Conceptual Relationships",
+        "4. Exam Orientation and Previous Year Questions (NEB)"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "R…",
+        "Ne…",
+        "Pot…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "N…",
+        "Po…"
+      ],
+      "applications": [
+        "…",
+        "W…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "D…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "Gravitational **potential energy** $U = -GMm/r$ and **potential** $V = -GM/r$ (J/kg) are measured from a zero at infinity; the minus sign encodes attraction — a bound system's energy lies below zero, and escape requires supplying energy. The integral $\\int_\\infty^r GMm/x^2\\,dx$ yields both, and the field is the potential gradient: $g = -dV/dr$. Near the surface the formula collapses to the familiar $mgh$. A 200 kg satellite orbiting 400 km up (r = 6.8×10⁶ m) has $U = -1.18 \\times 10^{10}$ J (NEB 2021) and sits in a potential of −5.9×10⁷ J/kg. This mathematics transfers unchanged to electrostatics with $1/4\\pi\\epsilon_0$ in place of G."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**Numerical (3m): Find the potential at Earth's surface (M = 6×10²⁴ kg, R = 6.4×10⁶ m).** — V = −GM/R = −(6.67×10⁻¹¹ × 6×10²⁴)/6.4×10⁶ = −6.25×10⁷ J/kg.",
+      "***NEB 2021*** — 200 kg satellite at 400 km: r = 6.8×10⁶ m → U = −1.18×10¹⁰ J.",
+      "Explain: $U = -GMm/r$; $V = -GM/r$ (zero at infinity); $g = -dV/dr$.",
+      "Explain: Near the surface $-GMm/r$ reduces to $mgh$ (h ≪ R)."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Gravitational potential; gravitational potential energy\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Gravitational potential; gravitational potential energy — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "$U = -GMm/r$; $V = -GM/r$ (zero at infinity); $g = -dV/dr$.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Near the surface $-GMm/r$ reduces to $mgh$ (h ≪ R).",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- U = −GMm/r; V = −GM/r\n- g = −dV/dr\n- Near surface: U ≈ mgh",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Negative PE = bound: the escape-velocity calculation is exactly the statement that total energy must reach zero.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Potential vs potential energy",
+          "V = −GM/r (J/kg, per unit mass); U = −GMm/r (J, for mass m)."
+        ],
+        [
+          "Why negative",
+          "with zero at infinity, bringing a mass closer against attraction releases energy — the bound system sits below zero."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- U = −GMm/r; V = −GM/r\n- g = −dV/dr\n- Near surface: U ≈ mgh",
+          "State symbols and conditions"
+        ],
+        [
+          "Condition / bound",
+          "Reference at Infinity: Potential is defined with $V(\\infty) = 0$. This makes all finite-distance potentials negative — work must be done to separate masses.",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Near-Surface Approximation: $U = mgh$ is valid only for $h \\ll R$ where $g$ is approximately constant. For large heights, use $U = -GMm/r$.",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Potential is Not Field: Potential is scalar (can be negative), field is vector. $\\vec{g} = -\\nabla V$ — field points toward lower potential.",
+          "Check before applying"
+        ],
+        [
+          "Exam shortcut",
+          "\"r = R + h first; then U = −GMm/r with the minus sign.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Gravitational potential at infinity is taken as:",
+          "A",
+          "Reference point for gravitational potential is infinity where V = 0."
+        ],
+        [
+          "Q2",
+          "Gravitational potential energy near Earth's surface is:",
+          "B",
+          "For h << R, U ≈ mgh relative to surface."
+        ],
+        [
+          "Q3",
+          "Escape velocity from Earth's surface is approximately:",
+          "B",
+          "$v_\\text{esc} = \\sqrt{2gR} = \\sqrt{2 \\times 9.8 \\times 6.4\\times 10^6} \\approx 11.2\\text{ km/s}$."
+        ],
+        [
+          "Q4",
+          "Gravitational potential is a:",
+          "B",
+          "Potential is scalar — it has magnitude but no direction."
+        ],
+        [
+          "Q5",
+          "Electric field inside a charged conducting spherical shell is:",
+          "B",
+          "By Gauss's law, Q_enc = 0 inside shell, so field = 0."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Gravitational potential; gravitational potential energy — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Gravitational potential; gravitational potential energy Gravitation diagram",
+      "schematic": true,
+      "nodes": [
+        "Gravitational field strength",
+        "Gravitational potential; gravitational potential energy",
+        "1. Topic Introduction — The Energy Ledger of Gravity",
+        "2. Fundamental Concepts",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Gravitational potential; gravitational potential energy — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Gravitational potential; gravitational potential energy labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "$U = -GMm/r$; $V = -GM/r$ (zero at infinity); $g = -dV/dr$.",
+        "Near the surface $-GMm/r$ reduces to $mgh$ (h ≪ R).",
+        "- U = −GMm/r; V = −GM/r\n- g = −dV/dr\n- Near surface: U ≈ mgh"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Gravitational potential; gravitational potential energy",
+    "classification": "NEB high priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Gravitational **potential energy** $U = -GMm/r$ and **potential** $V = -GM/r$ (J/kg) are measured from a zero at infinity; the minus sign encodes attraction — a bound system's energy lies below zero, and escape requires supplying energy. The integral $\\int_\\infty^r GMm/x^2\\,dx$ yields both, and the field is the potential gradient: $g = -dV/dr$. Near the surface the formula collapses to the familiar $mgh$. A 200 kg satellite orbiting 400 km up (r = 6.8×10⁶ m) has $U = -1.18 \\times 10^{10}$ J (NEB 2021) and sits in a potential of −5.9×10⁷ J/kg. This mathematics transfers unchanged to electrostatics with $1/4\\pi\\epsilon_0$ in place of G.",
+          "**Negative PE = bound:** the escape-velocity calculation is exactly the statement that total energy must reach zero.",
+          "$U = -GMm/r$; $V = -GM/r$ (zero at infinity); $g = -dV/dr$.",
+          "Near the surface $-GMm/r$ reduces to $mgh$ (h ≪ R)."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — The Energy Ledger of Gravity",
+          "2. Fundamental Concepts",
+          "3. Conceptual Relationships",
+          "4. Exam Orientation and Previous Year Questions (NEB)",
+          "\"Gravitational potential at a point is the work done per unit mass in bringing a test mass from infinity to that point.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- U = −GMm/r; V = −GM/r\n- g = −dV/dr\n- Near surface: U ≈ mgh",
+          "Reference at Infinity: Potential is defined with $V(\\infty) = 0$. This makes all finite-distance potentials negative — work must be done to separate masses.",
+          "Near-Surface Approximation: $U = mgh$ is valid only for $h \\ll R$ where $g$ is approximately constant. For large heights, use $U = -GMm/r$.",
+          "Potential is Not Field: Potential is scalar (can be negative), field is vector. $\\vec{g} = -\\nabla V$ — field points toward lower potential."
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***NEB 2021*** — 200 kg satellite at 400 km: r = 6.8×10⁶ m → U = −1.18×10¹⁰ J."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**Potential vs potential energy:** V = −GM/r (J/kg, per unit mass); U = −GMm/r (J, for mass m).",
+          "**Why negative:** with zero at infinity, bringing a mass closer against attraction *releases* energy — the bound system sits below zero."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"r = R + h first; then U = −GMm/r with the minus sign.\"",
+          "The 2021 numerical is the pattern: orbital radius → one substitution."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks)",
+          "**Numerical (3m): Find the potential at Earth's surface (M = 6×10²⁴ kg, R = 6.4×10⁶ m).** — V = −GM/R = −(6.67×10⁻¹¹ × 6×10²⁴)/6.4×10⁶ = −6.25×10⁷ J/kg."
+        ]
+      }
+    ]
+  }
 }

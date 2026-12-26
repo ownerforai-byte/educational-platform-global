@@ -149,5 +149,371 @@
   ],
   "importantStatements": [
     "\"Hadrons (baryons and mesons) feel the strong force; leptons do not.\""
-  ]
+  ],
+  "summary": "Elementary particles: Particles with no known internal structure or substructure. They are the fundamental constituents of matter and radiation under the Standard Model of particle physics. Elementary particles fall into two classes: fermions (matter) and bosons (force carriers).",
+  "diagrams": [
+    {
+      "title": "Particle Physics — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Particle Physics  diagram",
+      "schematic": true,
+      "nodes": [
+        "Particle Physics",
+        "Recent trends",
+        "Diagram: Particle physics - figure 1",
+        "Diagram: Particle physics - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Particle Physics — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Particle Physics labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "u (+⅔e), d (−⅓e); proton uud, neutron udd; neutrinos weakly interacting.",
+        "- q_u = +⅔e; q_d = −⅓e\n- Proton = uud (+e); Neutron = udd (0)\n- Pair threshold: 2mc²"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "recent-trends-in-physics",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (), \"Particle Physics\" is a quantitative concept topic. It is an entry concept of this unit. It completes the unit's conceptual chain.",
+    "coreConcept": "Every particle has an antiparticle — same mass, opposite charge; the photon is its own antiparticle.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: ."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Every particle has an antiparticle — same mass, opposite charge; the photon is its own antiparticle."
+      },
+      {
+        "stage": "Key principles",
+        "content": "u (+⅔e), d (−⅓e); proton uud, neutron udd; neutrinos weakly interacting. · Every particle has an antiparticle — same mass, opposite charge; the photon is its own antiparticle."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- q_u = +⅔e; q_d = −⅓e\n- Proton = uud (+e); Neutron = udd (0)\n- Pair threshold: 2mc²"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Recent trends → Diagram: Particle physics - figure 1 → Diagram: Particle physics - figure 2 → Diagram: Particle physics - figure 3"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Proton = uud — quark charges sum to +e; neutron = udd — sums to zero. · Problem: The proton mass is $m_p = 938.3\\\\\\,\\text{MeV}/c^2$. (a) Express $m_p$ in kilograms. (b) If a proton at rest decays into lighter mesons, check if charge is conserved for $p \\rightarrow \\\\\\pi^0 + e^+$. [Solution: (a) $m_p = 938.3 \\times 1.602\\times 10^{-13} / (3\\times10^8)^2 \\\\\\approx 1.673 \\times 10^{-27}\\\\\\,\\text{kg}$. (b) Initial charge: $+1$. Final charge: $\\\\\\pi^0(0) + e^+(+1) = +1$. Charge conserved. But baryon number: $B=+1$ (proton) → $B=0$ ($\\\\\\pi^0$, $e^+$) → not conserved. So this reaction does not occur.] · Problem: A $\\\\\\Lambda^0$ hyperon (quark content $uds$, baryon number $B=1$, strangeness $S=-1$) decays weakly. What are the quark contents of $\\\\\\Lambda^0 \\rightarrow p + \\\\\\pi^-$ ? Verify conservation laws. [Solution: Initial: $uds$. Final: $p(uud) + \\\\\\pi^-(d\\bar{u})$. Strangeness: $S=-1$ initially, $0$ finally - STRANGEONIUM violated unless mediated by weak interaction (it is). Baryon number: $+1 \\rightarrow +1 + 0 = +1$ OK. Charge: $0 \\rightarrow +1+(-1)=0$ OK.]"
+      },
+      {
+        "stage": "Exam link",
+        "content": "Baryon vs meson quark-count (3 vs q q̄) is the standard classification question. · \"3 quarks = baryon; quark + antiquark = meson; elementary = lepton.\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite:",
+      "Read the core definition: Every particle has an antiparticle — same mass, opposite charge; the photon is its own antiparticle.",
+      "Study Recent trends",
+      "Study Diagram: Particle physics - figure 1",
+      "Study Diagram: Particle physics - figure 2",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "Recent trends",
+        "Diagram: Particle physics - figure 1",
+        "Diagram: Particle physics - figure 2",
+        "Diagram: Particle physics - figure 3"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "P…",
+        "Pr…",
+        "Pro…"
+      ],
+      "commonErrors": [
+        "…",
+        "C…",
+        "Co…",
+        "Con…"
+      ],
+      "workedPractice": [
+        "…",
+        "O…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "Elementary particles: Particles with no known internal structure or substructure. They are the fundamental constituents of matter and radiation under the Standard Model of particle physics. Elementary particles fall into two classes: fermions (matter) and bosons (force carriers)."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "Question bank: particles + quarks + leptons.",
+      "***Proton = uud*** — quark charges sum to +e; ***neutron = udd*** — sums to zero.",
+      "Explain: u (+⅔e), d (−⅓e); proton uud, neutron udd; neutrinos weakly interacting."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Particle Physics\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Particle Physics — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "u (+⅔e), d (−⅓e); proton uud, neutron udd; neutrinos weakly interacting.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- q_u = +⅔e; q_d = −⅓e\n- Proton = uud (+e); Neutron = udd (0)\n- Pair threshold: 2mc²",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Every particle has an antiparticle — same mass, opposite charge; the photon is its own antiparticle.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Confusion",
+          "The proton is made of three quarks ($uud$), but its mass is $938\\\\\\,\\text{MeV}/c^2$ while the sum of quark masses is only $\\\\\\sim 10\\\\\\,\\text{MeV}/c^2$. The missing mass (99%) comes from the strong-field interaction energy within the proton…"
+        ],
+        [
+          "Confusion",
+          "There are only TWO stable hadrons found in nature — protons and electrons. Free neutrons decay ($\\tau_{1/2} \\\\\\approx 14.6\\\\\\,\\text{min}$). Free quarks are never found - color confinement means they only exist inside composite particles."
+        ],
+        [
+          "Confusion",
+          "A neutrino has almost no mass, but NOT zero mass. Oscillation experiments show $\\\\\\Delta m^2 \\neq 0$, so neutrinos must have mass. The absolute mass is unknown but $< 2\\\\\\,\\text{eV}$ (normal hierarchy)."
+        ],
+        [
+          "Confusion",
+          "Antimatter is NOT just a sci-fi plot device. Positron emission tomography (PET) uses $e^+e^-$ annihilation ($\\\\\\gamma$-pair detection). Antiprotons are stored in the AMS-02 detector on the ISS to study cosmic rays."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- q_u = +⅔e; q_d = −⅓e\n- Proton = uud (+e); Neutron = udd (0)\n- Pair threshold: 2mc²",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "\"3 quarks = baryon; quark + antiquark = meson; elementary = lepton.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "A proton consists of:",
+          "A",
+          "uud — charge +1."
+        ],
+        [
+          "Q2",
+          "Neutrinos are:",
+          "B",
+          "Weakly interacting."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Particle Physics — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Particle Physics  diagram",
+      "schematic": true,
+      "nodes": [
+        "Particle Physics",
+        "Recent trends",
+        "Diagram: Particle physics - figure 1",
+        "Diagram: Particle physics - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Particle Physics — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Particle Physics labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "u (+⅔e), d (−⅓e); proton uud, neutron udd; neutrinos weakly interacting.",
+        "- q_u = +⅔e; q_d = −⅓e\n- Proton = uud (+e); Neutron = udd (0)\n- Pair threshold: 2mc²"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Particle Physics",
+    "classification": "Syllabus topic",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Elementary particles: Particles with no known internal structure or substructure. They are the fundamental constituents of matter and radiation under the Standard Model of particle physics. Elementary particles fall into two classes: fermions (matter) and bosons (force carriers).",
+          "**Every particle has an antiparticle** — same mass, opposite charge; the photon is its own antiparticle.",
+          "u (+⅔e), d (−⅓e); proton uud, neutron udd; neutrinos weakly interacting."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Recent trends",
+          "Diagram: Particle physics - figure 1",
+          "Diagram: Particle physics - figure 2",
+          "Diagram: Particle physics - figure 3",
+          "\"Hadrons (baryons and mesons) feel the strong force; leptons do not.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- q_u = +⅔e; q_d = −⅓e\n- Proton = uud (+e); Neutron = udd (0)\n- Pair threshold: 2mc²"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***Proton = uud*** — quark charges sum to +e; ***neutron = udd*** — sums to zero."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "Confusion: The proton is made of three quarks ($uud$), but its mass is $938\\\\\\,\\text{MeV}/c^2$ while the sum of quark masses is only $\\\\\\sim 10\\\\\\,\\text{MeV}/c^2$. The missing mass (99%) comes from the strong-field interaction energy within the proton - mass is NOT just the sum of parts.",
+          "Confusion: There are only TWO stable hadrons found in nature: protons and electrons. Free neutrons decay ($\\tau_{1/2} \\\\\\approx 14.6\\\\\\,\\text{min}$). Free quarks are never found - color confinement means they only exist inside composite particles.",
+          "Confusion: A neutrino has almost no mass, but NOT zero mass. Oscillation experiments show $\\\\\\Delta m^2 \\neq 0$, so neutrinos must have mass. The absolute mass is unknown but $< 2\\\\\\,\\text{eV}$ (normal hierarchy).",
+          "Confusion: Antimatter is NOT just a sci-fi plot device. Positron emission tomography (PET) uses $e^+e^-$ annihilation ($\\\\\\gamma$-pair detection). Antiprotons are stored in the AMS-02 detector on the ISS to study cosmic rays."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"3 quarks = baryon; quark + antiquark = meson; elementary = lepton.\"",
+          "Baryon vs meson quark-count (3 vs q q̄) is the standard classification question."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Question bank: particles + quarks + leptons."
+        ]
+      }
+    ]
+  }
 }

@@ -120,53 +120,61 @@
     "**5. [Idea: compose the two limit statements, and notice where the hypothesis is used]** $f$ is continuous on $[a,b]$, $g$ is continuous on $[c,d]$, and $f([a,b])\\subseteq[c,d]$. Prove $g\\circ f$ is continuous on $[a,b]$.\n\n**Solution:** Fix $x_0\\in[a,b]$.$^{\\bullet}$ $f$ continuous at $x_0$: $\\lim_{x\\to x_0}f(x)=f(x_0)$.$^{\\bullet}$ $f(x_0)\\in[c,d]$ and $g$ continuous there: $\\lim_{u\\to f(x_0)}g(u)=g(f(x_0))$.\n\n$^{\\bullet}$ As $x\\to x_0$, $f(x)\\to f(x_0)$, so substituting $u=f(x)$ in the second statement gives$\n\\lim_{x\\to x_0}g(f(x)) = g(f(x_0))$.\n\nThat is precisely continuity of $g\\circ f$ at $x_0$, and $x_0$ was arbitrary.\n\n**Answer:** $g\\circ f$ continuous on $[a,b]$. **Where the hypothesis matters:** the inclusion $f([a,b])\\subseteq[c,d]$ ensures the second limit is taken where $g$ is actually continuous — otherwise $f(x_0)$ could land on a hole in $g$."
   ],
   "mindmap": {
-    "centralConcept": "Reading discontinuity from a graph",
+    "centralConcept": "Continuity of function",
+    "classification": "NEB high priority",
     "branches": [
       {
-        "topic": "Level 1 — Foundation",
-        "subtopics": [
-          {
-            "name": "Visual signatures",
-            "points": [
-              "A hole means removable discontinuity",
-              "A break with a vertical gap means jump discontinuity",
-              "A vertical asymptote means infinite discontinuity"
-            ]
-          }
+        "topic": "Core definition",
+        "details": [
+          "Discontinuity graphs speak the decision tree's language: holes and detached dots for the removable pair, branch-end gaps for jumps, arrowed vertical walls for infinities, dense folding for oscillation. Dots record assignments, branch endpoints record approaches — reading them separately is the whole skill. Sketch the continuous skeleton first and decorate the suspects with labelled coordinates and side arrows; a finished graph is an audit trail in which every feature testifies to one line of the classification.",
+          "Every graph feature maps to one line of the classification tree; the graph is evidence, not decoration.",
+          "Visual vocabulary: hole = open dot on meeting branches (removable, value missing); detached dot = open dot + filled dot at different heights (removable, mismatch); jump = branch ends at different heights, dot on the owning side; wall = hugging vertical line with side arrows (odd splits, even unifies); oscillatory = infinite folding. Dots record f(a), branch endpoints record one-sided limits. Sketch skeleton first, decorate suspects last."
         ]
       },
       {
-        "topic": "Level 2 — Core",
-        "subtopics": [
-          {
-            "name": "Reading the graph",
-            "points": [
-              "Trace from the left and from the right separately",
-              "Note whether the two traces meet, miss, or diverge",
-              "Check whether a solid dot fills the gap"
-            ]
-          },
-          {
-            "name": "Piecewise functions",
-            "points": [
-              "Piecewise definitions are the commonest source of jumps",
-              "Check the boundary point of each piece",
-              "Continuity at the boundary requires matching one-sided limits"
-            ]
-          }
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — The Companion Doorway to Discontinuity Graphs",
+          "2. Theorem Mirror — The Visual Vocabulary",
+          "3. Deep Conceptual — Reading Graphs as Evidence, Not Decoration",
+          "4. Deep Conceptual — Sketching Strategy: Skeleton First, Suspects Last",
+          "Walls are unfinished without their side arrows."
         ]
       },
       {
-        "topic": "Level 3 — Upgraded",
-        "subtopics": [
-          {
-            "name": "Graph to formula",
-            "points": [
-              "A graph with a hole suggests a cancelled common factor",
-              "A vertical asymptote suggests a zero in the denominator",
-              "A jump suggests a piecewise definition with mismatched pieces"
-            ]
-          }
+        "topic": "Formulas & rules",
+        "details": [
+          "Hole at (a, L): lim = L, f(a) undefined ⟹ open dot at (a, L)",
+          "Jump at a: branch ends at (a, LHL) and (a, RHL), LHL ≠ RHL"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***The misleading meeting*** - branches can meet at x = a while the dot sits elsewhere: the approaches agree, the assignment does not - removable, not continuous."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "Checking only that $f(a)$ is defined and declaring continuity — the limit must exist and match.",
+          "Conflating continuity with differentiability — $|x|$ at 0 is continuous but not differentiable.",
+          "Using a one-sided limit in place of the two-sided one at a join point."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Skeleton first, suspects last; arrows on every wall; dots on every seam.",
+          "In sketch questions, label the coordinates of holes, dots and walls - unlabelled features earn half marks."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks)",
+          "**NEB-style (5m): Describe the graph of f(x) = (x² − 4)/(x − 2) near x = 2, including the feature's type and coordinates.** — **Simplify:** f(x) = x + 2 for x ≠ 2 ⟹ the graph is the **line y = x + 2 with a hole at (2, 4)**. **Feature type:** the branches meet at x = 2 (both approach height 4) but f(2) is undefined ⟹ **removable discontinuity, value missing** — an open dot at (2, 4). **Repair picture:** filling the dot (defining f(2) = 4) makes the line complete. **Deep point:** the visual and the algebra agree perfectly — the cancelled root predicted a meeting of branches, and the missing value predicted the open dot; sketch and classification are one computation.",
+          "**NEB-style (6m): Describe the graph of f(x) = 1/(x − 3)² near x = 3, and contrast with 1/(x − 3).** — **For 1/(x−3)²:** the denominator is a square ⟹ positive from **both** sides ⟹ both branches rise along the vertical line x = 3 toward **+∞** — a **unifying wall** (arrows both up). **For 1/(x−3):** the denominator changes sign across 3 ⟹ the right branch rises to +∞ while the left branch dives to −∞ — a **splitting wall** (arrows opposite). **Classification:** both are infinite discontinuities; the parity of the denominator's zero decides the geometry. **Deep point:** the side arrows are the classification — same-direction arrows (even power) vs opposite arrows (odd power) is the visual form of the sign reading; a sketch without arrows has not answered the question."
         ]
       }
     ]
@@ -331,6 +339,337 @@
     {
       "caption": "Fundamental theorem of calculus area",
       "searchQuery": "fundamental theorem calculus area under curve integral"
+    },
+    {
+      "title": "Continuity of function — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Continuity of function Calculus diagram",
+      "schematic": true,
+      "nodes": [
+        "Limits and continuity: limits of a function, indeterminate forms, algebraic properties of limits (without proof), basic theorems on limits of algebraic, trigonometric, exponential and logarithmic functions",
+        "Continuity of function",
+        "1. Topic Introduction — The Companion Doorway to Discontinuity Graphs",
+        "2. Theorem Mirror — The Visual Vocabulary",
+        "3. Deep Conceptual — Reading Graphs as Evidence, Not Decoration",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Continuity of function — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Continuity of function labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Visual vocabulary: hole = open dot on meeting branches (removable, value missing); detached dot = open dot + filled dot at different heights (removable, mismatch); jump = branch ends at different heights, dot on the owning side; wall = hugging vertical line with side arrows (odd splits, even unifies); oscillatory = infinite folding. Dots record f(a), branch endpoints record one-sided limits. Sketch skeleton first, decorate suspects last.",
+        "Hole at (a, L): lim = L, f(a) undefined ⟹ open dot at (a, L)",
+        "Jump at a: branch ends at (a, LHL) and (a, RHL), LHL ≠ RHL"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "mathematics",
+    "unitId": "calculus",
+    "syllabusIndex": 2,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Limits and continuity: limits of a function, indeterminate forms, algebraic properties of limits (without proof), basic theorems on limits of algebraic, trigonometric, exponential and logarithmic functions"
+    ],
+    "leadsTo": [
+      "Derivatives: derivative of a function, derivatives of algebraic, trigonometric, inverse trigonometric, exponential and logarithmic functions by definition (simple forms)",
+      "Rules of differentiation; derivatives of parametric and implicit functions; higher order derivatives",
+      "Geometric interpretation of derivative; monotonicity of a function, interval of monotonicity, extreme values of a function, concavity, points of inflection"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "mathematics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Calculus",
+    "nebPriorityScore": 98,
+    "nebPriorityTier": "high",
+    "nebPriorityRank": 2,
+    "nebQuestionNumbers": "Group B SAQ (5 marks)",
+    "askingPattern": "Group B SAQ (5 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Mathematics (Calculus), \"Continuity of function\" is a quantitative concept topic. It builds on: Limits and continuity: limits of a function, indeterminate forms, algebraic properties of limits (without proof), basic theorems on limits of algebraic, trigonometric, exponential and logarithmic functions. It prepares the learner for: Derivatives: derivative of a function, derivatives of algebraic, trigonometric, inverse trigonometric, exponential and logarithmic functions by definition (simple forms); Rules of differentiation; derivatives of parametric and implicit functions; higher order derivatives. NEB asks it through Group B SAQ (5 marks).",
+    "coreConcept": "Every graph feature maps to one line of the classification tree; the graph is evidence, not decoration.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Limits and continuity: limits of a function, indeterminate forms, algebraic properties of limits (without proof), basic theorems on limits of algebraic, trigonometric, exponential and logarithmic functions before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Every graph feature maps to one line of the classification tree; the graph is evidence, not decoration."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Visual vocabulary: hole = open dot on meeting branches (removable, value missing); detached dot = open dot + filled dot at different heights (removable, mismatch); jump = branch ends at different heights, dot on the owning side; wall = hugging vertical line with side arrows (odd splits, even unifies); oscillatory = infinite folding. Dots record f(a), branch endpoints record one-sided limits. Sketch skeleton first, decorate suspects last. · Every graph feature maps to one line of the classification tree; the graph is evidence, not decoration."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Hole at (a, L): lim = L, f(a) undefined ⟹ open dot at (a, L) · Jump at a: branch ends at (a, LHL) and (a, RHL), LHL ≠ RHL"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — The Companion Doorway to Discontinuity Graphs → 2. Theorem Mirror — The Visual Vocabulary → 3. Deep Conceptual — Reading Graphs as Evidence, Not Decoration → 4. Deep Conceptual — Sketching Strategy: Skeleton First, Suspects Last"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "The misleading meeting - branches can meet at x = a while the dot sits elsewhere: the approaches agree, the assignment does not - removable, not continuous. · Sketch-reason f(x) = (x² − 4)/(x − 2) and mark the feature at x = 2. · Describe the graph of f(x) = 1/(x − 3)² near x = 3."
+      },
+      {
+        "stage": "Exam link",
+        "content": "In sketch questions, label the coordinates of holes, dots and walls - unlabelled features earn half marks. · Skeleton first, suspects last; arrows on every wall; dots on every seam."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Limits and continuity: limits of a function, indeterminate forms, algebraic properties of limits (without proof), basic theorems on limits of algebraic, trigonometric, exponential and logarithmic functions",
+      "Read the core definition: Every graph feature maps to one line of the classification tree; the graph is evidence, not decoration.",
+      "Study 1. Topic Introduction — The Companion Doorway to Discontinuity Graphs",
+      "Study 2. Theorem Mirror — The Visual Vocabulary",
+      "Study 3. Deep Conceptual — Reading Graphs as Evidence, Not Decoration",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "E…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — The Companion Doorway to Discontinuity Graphs",
+        "2. Theorem Mirror — The Visual Vocabulary",
+        "3. Deep Conceptual — Reading Graphs as Evidence, Not Decoration",
+        "4. Deep Conceptual — Sketching Strategy: Skeleton First, Suspects Last"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "J…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "S…",
+        "De…",
+        "For…"
+      ],
+      "commonErrors": [
+        "…",
+        "C…",
+        "Us…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "**N…"
+      ],
+      "examFocus": [
+        "…",
+        "S…"
+      ]
+    },
+    "summary": "Discontinuity graphs speak the decision tree's language: holes and detached dots for the removable pair, branch-end gaps for jumps, arrowed vertical walls for infinities, dense folding for oscillation. Dots record assignments, branch endpoints record approaches — reading them separately is the whole skill. Sketch the continuous skeleton first and decorate the suspects with labelled coordinates and side arrows; a finished graph is an audit trail in which every feature testifies to one line of the classification."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB-style (5m): Describe the graph of f(x) = (x² − 4)/(x − 2) near x = 2, including the feature's type and coordinates.** — **Simplify:** f(x) = x + 2 for x ≠ 2 ⟹ the graph is the **line y = x + 2 with a hole at (2, 4)**. **Feature type:** the branches meet at x = 2 (both approach height 4) but f(2) is undefined ⟹ **removable discontinuity, value missing** — an open dot at (2, 4). **Repair picture:** filling the dot (defining f(2) = 4) makes the line complete. **Deep point:** the visual and the algebra agree perfectly — the cancelled root predicted a meeting of branches, and the missing value predicted the open dot; sketch and classification are one computation.",
+      "**NEB-style (6m): Describe the graph of f(x) = 1/(x − 3)² near x = 3, and contrast with 1/(x − 3).** — **For 1/(x−3)²:** the denominator is a square ⟹ positive from **both** sides ⟹ both branches rise along the vertical line x = 3 toward **+∞** — a **unifying wall** (arrows both up). **For 1/(x−3):** the denominator changes sign across 3 ⟹ the right branch rises to +∞ while the left branch dives to −∞ — a **splitting wall** (arrows opposite). **Classification:** both are infinite discontinuities; the parity of the denominator's zero decides the geometry. **Deep point:** the side arrows are the classification — same-direction arrows (even power) vs opposite arrows (odd power) is the visual form of the sign reading; a sketch without arrows has not answered the question.",
+      "**NEB-style (6m): For f(x) = x + 1 for x < 1, f(x) = 5 − x for x ≥ 1: sketch-reason the seam at x = 1 and give the continuity verdict.** — **Left branch:** y = x + 1 on (−∞, 1), approaching height **2** at x = 1⁻ (open end — the branch's condition excludes 1). **Right branch:** y = 5 − x on [1, ∞), starting at height **4** at x = 1 (filled dot — the ≥ condition owns the point, f(1) = 4). **Seam picture:** the left branch ends at (1, 2) open, the right branch begins at (1, 4) filled ⟹ a **jump** of size 2. **Verdict:** discontinuous at 1 (sides disagree), right-continuous (dot matches RHL). **Deep point:** the three seam quantities — LHL endpoint 2, RHL endpoint 4, dot at 4 — are the entire verdict; the graph's geometry and the decision tree are the same audit.",
+      "**NEB-style (5m): A graph shows a curve with an open dot at (1, 3), a filled dot at (1, 5), and continuous branches meeting at the open dot. Classify and give the repair.** — **Reading the features:** branches meeting at height 3 ⟹ LHL = RHL = **3** (limit exists); filled dot at (1, 5) ⟹ f(1) = 5. **Classification:** limit exists, value differs ⟹ **removable discontinuity (mismatch)**. **Repair:** move the dot to (1, 3), i.e. redefine f(1) = 3 ⟹ continuous. **Deep point:** this is the detached-dot signature — the *approaches* are healthy and meet; only the *assignment* is away from them. The graph reading (branches vs dots) is exactly the two-question tree: sides first, value second.",
+      "***The misleading meeting*** - branches can meet at x = a while the dot sits elsewhere: the approaches agree, the assignment does not - removable, not continuous."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Continuity of function\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Continuity of function — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Visual vocabulary: hole = open dot on meeting branches (removable, value missing); detached dot = open dot + filled dot at different heights (removable, mismatch); jump = branch ends at different heights, dot on the owni…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Hole at (a, L): lim = L, f(a) undefined ⟹ open dot at (a, L)",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Jump at a: branch ends at (a, LHL) and (a, RHL), LHL ≠ RHL",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Every graph feature maps to one line of the classification tree; the graph is evidence, not decoration.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Checking only that $f(a)$ is defined and declaring continuity",
+          "the limit must exist and match."
+        ],
+        [
+          "Conflating continuity with differentiability",
+          "$|x|$ at 0 is continuous but not differentiable."
+        ],
+        [
+          "Common error",
+          "Using a one-sided limit in place of the two-sided one at a join point."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Hole at (a, L): lim = L, f(a) undefined ⟹ open dot at (a, L)",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Jump at a: branch ends at (a, LHL) and (a, RHL), LHL ≠ RHL",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Skeleton first, suspects last; arrows on every wall; dots on every seam.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "At $x=0$, $f(x)=|x|$ is:",
+          "B",
+          "Both one-sided limits equal $f(0)=0$ so it is continuous; the left derivative $-1$ and right derivative $+1$ disagree, so no derivative exists."
+        ],
+        [
+          "Q2",
+          "$f(x)=\\frac{x^2-4}{x-2}$ at $x=2$ fails which continuity condition?",
+          "B",
+          "The limit exists and equals 4; the failing condition is that $f(2)$ is not defined."
+        ],
+        [
+          "Q3",
+          "If $f$ is continuous on $[a,b]$, which must be true?",
+          "B",
+          "The extreme value theorem guarantees it attains a maximum and minimum, hence boundedness. Differentiability does not follow."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Function and tangent slope",
+      "type": "line-graph",
+      "xAxis": "x",
+      "yAxis": "f(x) and f'(x)",
+      "relation": "Derivative at a point equals slope of tangent to f(x)",
+      "shapeDescription": "Tangent line touches curve at one point; slope changes with x",
+      "examUse": "Interpret max/min and monotonicity in 8-mark LAQ",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Continuity of function — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Continuity of function Calculus diagram",
+      "schematic": true,
+      "nodes": [
+        "Limits and continuity: limits of a function, indeterminate forms, algebraic properties of limits (without proof), basic theorems on limits of algebraic, trigonometric, exponential and logarithmic functions",
+        "Continuity of function",
+        "1. Topic Introduction — The Companion Doorway to Discontinuity Graphs",
+        "2. Theorem Mirror — The Visual Vocabulary",
+        "3. Deep Conceptual — Reading Graphs as Evidence, Not Decoration",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Continuity of function — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Continuity of function labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Visual vocabulary: hole = open dot on meeting branches (removable, value missing); detached dot = open dot + filled dot at different heights (removable, mismatch); jump = branch ends at different heights, dot on the owning side; wall = hugging vertical line with side arrows (odd splits, even unifies); oscillatory = infinite folding. Dots record f(a), branch endpoints record one-sided limits. Sketch skeleton first, decorate suspects last.",
+        "Hole at (a, L): lim = L, f(a) undefined ⟹ open dot at (a, L)",
+        "Jump at a: branch ends at (a, LHL) and (a, RHL), LHL ≠ RHL"
+      ],
+      "source": "hd-enrichment"
     }
   ]
 }

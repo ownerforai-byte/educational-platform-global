@@ -5,13 +5,18 @@
   "topicTitle": "Genetics and Inheritance",
   "relevance": 90,
   "notes": [
-    "A gene can exist as alleles. A diploid individual carries two alleles of each gene.",
-    "Dominance means that in a heterozygote, one allele's phenotype hides the other allele's phenotype.",
-    "Segregation: those two alleles separate when gametes form, so each gamete gets one.",
-    "A cross of two heterozygotes therefore gives a genotype ratio of 1:2:1 and, if dominance is complete, a phenotype ratio of 3:1.",
-    "Independent assortment: alleles of different, unlinked genes are sorted independently. Two such genes in a double heterozygote cross give 9:3:3:1.",
-    "A test cross with the homozygous recessive reveals whether a dominant phenotype hides a recessive allele. Linked genes are the exception this note only flags: they do not assort independently.",
-    "**Mendel's laws — classified**\n\n| Law | Statement | Visible in |\n|---|---|---|\n| Dominance | Dominant allele masks recessive | F1 uniformity |\n| Segregation | Alleles separate in gametes | F2 3:1 ratio |\n| Independent assortment | Different genes behave independently | Dihybrid 9:3:3:1 |"
+    "Genetics is the branch of biology that studies heredity and variation. Heredity is the transmission of characters from parents to offspring, while variation refers to differences between parents and offspring or among individuals of the same species. Gregor Johann Mendel, working on garden pea (Pisum sativum), established the foundation of modern genetics through controlled crosses and mathematical analysis of large numbers of offspring.",
+    "A gene is a segment of DNA that controls a particular trait. Alternative forms of the same gene are called alleles. A diploid organism carries two alleles for each gene, one inherited from the male parent and one from the female parent. If both alleles are identical, the individual is homozygous; if they are different, the individual is heterozygous.",
+    "Dominance means that in a heterozygote, one allele's phenotype hides the effect of the other allele. The allele expressed in the heterozygote is called the dominant allele, while the masked allele is called the recessive allele. Dominance concerns phenotype, not disappearance of the recessive allele; the recessive allele remains in the genotype and can reappear in later generations.",
+    "The law of segregation, or law of purity of gametes, states that the two alleles of a gene separate during gamete formation, so each gamete receives only one allele. Therefore, a heterozygote Tt produces two types of gametes, T and t, in equal proportions. After fertilization, alleles are restored to pairs in the offspring.",
+    "A monohybrid cross between two heterozygotes, Tt x Tt, gives a genotype ratio of 1 TT : 2 Tt : 1 tt and, with complete dominance, a phenotype ratio of 3 tall : 1 dwarf. This 3:1 phenotypic ratio is the classical Mendelian monohybrid ratio in the F2 generation.",
+    "The law of independent assortment states that alleles of different, unlinked genes are sorted independently during gamete formation. In a dihybrid cross between two individuals heterozygous for two genes, RrYy x RrYy, the F2 phenotype ratio is 9 round-yellow : 3 round-green : 3 wrinkled-yellow : 1 wrinkled-green. This ratio appears when the two genes are located on different chromosomes or are sufficiently far apart on the same chromosome.",
+    "A test cross is a cross between an individual with a dominant phenotype but unknown genotype and a homozygous recessive individual. If all offspring show the dominant phenotype, the unknown parent is probably homozygous dominant; if offspring show a 1:1 ratio of dominant to recessive phenotypes, the unknown parent is heterozygous. A back cross is a cross between an offspring and one of its parents or an individual genetically similar to its parent.",
+    "Not all allele interactions show complete dominance. In incomplete dominance, the heterozygote shows an intermediate phenotype, as in snapdragon flower color where red x white gives pink flowers and F2 shows 1 red : 2 pink : 1 white. In codominance, both alleles are expressed in the heterozygote, as in the ABO blood group system where allele I^A and I^B together produce blood group AB.",
+    "The chromosome theory of inheritance states that genes are located on chromosomes and that the behavior of chromosomes during meiosis explains Mendel's laws. Homologous chromosomes separate during meiosis I, which provides the physical basis for segregation, while independent orientation of homologous pairs in metaphase I provides the basis for independent assortment.",
+    "Genes located on the same chromosome tend to be inherited together because of linkage, which is an exception to independent assortment. However, crossing over during prophase I of meiosis can separate linked genes and produce recombinant gametes. The closer two genes are on a chromosome, the less likely crossing over is to separate them.",
+    "Sex determination in humans follows the XY system. Females are XX and males are XY. The male parent determines the sex of the child because females produce only X-bearing eggs, while males produce both X-bearing and Y-bearing sperm. Genes present on the X chromosome, such as those for color blindness and hemophilia, show sex-linked inheritance.",
+    "A pedigree chart is a diagram showing inheritance of a trait through several generations of a family. It is used to determine whether a trait is dominant or recessive and whether it is autosomal or sex-linked. Such analysis is important in human genetics because controlled crosses cannot be performed in humans."
   ],
   "importantConcepts": [
     "Dominant and recessive alleles — in a heterozygote (Tt) the dominant allele masks the recessive one phenotypically while remaining intact for the next generation; dominance is a statement about the PROTEIN product, not about 'strength'. Example: a single tall allele (T) produces enough enzyme for full height in pea — the dwarf allele (t) codes a non-functional enzyme but is not destroyed.",
@@ -23,10 +28,12 @@
     "Mendel's law of segregation states that alleles separate during gamete formation."
   ],
   "keyPoints": [
-    "Mendelian ratios: 3:1 for dominant/recessive in monohybrid crosses.",
-    "Punnett squares are essential for predicting offspring genotypes and phenotypes.",
-    "Dominant traits appear in the phenotype even when recessive allele is present (heterozygous).",
-    "Recessive traits only appear in homozygous recessive individuals (aa)."
+    "Mendel's law of segregation states that paired alleles separate during gamete formation, so each gamete receives only one allele.",
+    "A monohybrid cross Tt x Tt gives genotype ratio 1:2:1 and phenotype ratio 3:1 under complete dominance.",
+    "A dihybrid cross RrYy x RrYy gives the F2 phenotype ratio 9:3:3:1 when the genes assort independently.",
+    "A test cross with a homozygous recessive individual reveals whether a dominant phenotype is homozygous or heterozygous.",
+    "Incomplete dominance gives an intermediate heterozygous phenotype, while codominance expresses both alleles in the heterozygote.",
+    "The chromosome theory explains segregation and independent assortment through chromosome behavior during meiosis."
   ],
   "specialNotes": [
     "Mendel worked with pea plants but his laws apply to all sexually reproducing organisms.",
@@ -39,9 +46,11 @@
     "Dominant allele masks recessive allele in heterozygotes (Aa looks like AA)."
   ],
   "examNotes": [
-    "Be careful with terminology: genotype = genetic makeup, phenotype = observable traits.",
-    "Use Punnett squares for dihybrid crosses (9:3:3:1 ratio for independent assortment).",
-    "Mendel's laws apply to autosomal traits; sex-linked traits require different analysis."
+    "Always distinguish genotype ratio from phenotype ratio; 1:2:1 is genotype ratio for a monohybrid F2, while 3:1 is phenotype ratio only when dominance is complete.",
+    "In dihybrid crosses, write gametes first, such as RY, Ry, rY, ry, before making the Punnett square; this avoids ratio errors.",
+    "Use a test cross whenever a question asks how to determine the genotype of a dominant-looking individual.",
+    "Mention meiosis as the physical basis of Mendel's laws: segregation occurs in anaphase I, and independent assortment occurs due to random orientation of homologous pairs in metaphase I.",
+    "For blood group or color-blindness questions, clearly write genotypes such as I^A I^A, I^A i, I^A I^B, I^B i, ii, X^C X^c, X^c X^c, X^C Y, and X^c Y."
   ],
   "practiceQuestions": [
     "In a cross between Aa and aa, what are the expected genotypes and phenotypes?",
@@ -51,64 +60,84 @@
   ],
   "mcs": [
     {
-      "question": "Segregation refers to",
+      "question": "In a monohybrid cross between two heterozygous tall pea plants, Tt x Tt, what is the expected F2 phenotype ratio?",
       "options": [
-        "The two alleles of one gene",
-        "Two different genes by definition",
-        "A whole chromosome set refusing to split",
-        "Proteins only"
+        "1 tall : 1 dwarf",
+        "3 tall : 1 dwarf",
+        "1 tall : 2 tall : 1 dwarf",
+        "9 tall : 7 dwarf"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Tt x Tt gives genotypes 1 TT : 2 Tt : 1 tt. Since T is completely dominant, TT and Tt are tall, giving 3 tall : 1 dwarf."
     },
     {
-      "question": "Phenotype ratio of a monohybrid heterozygote cross is",
+      "question": "A cross between RrYy and RrYy produces an F2 phenotypic ratio of 9:3:3:1. This ratio is due to which Mendelian law?",
       "options": [
-        "3:1",
-        "9:3:3:1",
-        "1:1 always",
-        "All recessive"
+        "Law of dominance",
+        "Law of segregation",
+        "Law of independent assortment",
+        "Law of linkage"
       ],
-      "answer": "A"
+      "answer": "C",
+      "explanation": "The 9:3:3:1 dihybrid ratio results when alleles of two different unlinked genes assort independently during gamete formation."
     },
     {
-      "question": "A test cross uses",
+      "question": "A tall pea plant is crossed with a dwarf plant, and all offspring are tall. What is the most likely genotype of the tall parent?",
       "options": [
-        "A homozygous recessive",
-        "Two dominant unknowns only",
-        "No gametes",
-        "A fungus"
+        "Tt",
+        "TT",
+        "tt",
+        "Tt or TT in equal probability"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "A homozygous dominant TT parent produces only T gametes, so crossing with tt produces all Tt tall offspring."
     },
     {
-      "question": "9:3:3:1 requires",
+      "question": "In the ABO blood group system, genotype I^A I^B produces blood group AB. This is an example of:",
       "options": [
-        "Independent assortment",
-        "Complete linkage of both genes",
-        "No dominance of any kind",
-        "A haploid adult"
+        "Complete dominance",
+        "Incomplete dominance",
+        "Codominance",
+        "Recessive epistasis"
       ],
-      "answer": "A"
+      "answer": "C",
+      "explanation": "In blood group AB, both I^A and I^B alleles are expressed, so this is codominance."
+    },
+    {
+      "question": "Which process provides the physical basis for segregation of alleles during sexual reproduction?",
+      "options": [
+        "Mitotic division",
+        "Separation of homologous chromosomes in meiosis I",
+        "Crossing over in mitosis",
+        "DNA replication in interphase"
+      ],
+      "answer": "B",
+      "explanation": "Homologous chromosomes, which carry alleles of the same gene, separate during meiosis I, so gametes receive only one allele of each gene."
     }
   ],
   "confusion": [
-    "3:1 is phenotype. 1:2:1 is genotype under complete dominance.",
-    "Assortment is for different genes. Segregation is for the two alleles of one gene.",
-    "A test cross is not a cross of two unknowns.",
-    "Linked genes break the 9:3:3:1 expectation."
+    "Confusing genotype with phenotype: Genotype is the genetic constitution, such as Tt, while phenotype is the observable trait, such as tall. Fix by writing genotype and phenotype ratios separately.",
+    "Thinking recessive alleles are lost: A recessive allele is hidden in a heterozygote but remains in the genotype and can be passed to offspring. Fix by tracking alleles, not just visible traits.",
+    "Applying independent assortment to linked genes: The 9:3:3:1 ratio applies only when genes assort independently. Linked genes deviate from this ratio unless separated by crossing over.",
+    "Mixing incomplete dominance with codominance: In incomplete dominance the heterozygote is intermediate, such as pink flowers; in codominance both alleles are separately expressed, such as AB blood group."
   ],
   "examples": [
-    "A gene can exist as alleles. A diploid individual carries two alleles of each gene.",
-    "Dominance means that in a heterozygote, one allele's phenotype hides the other allele's phenotype.",
-    "Segregation: those two alleles separate when gametes form, so each gamete gets one."
+    "Monohybrid cross: Cross Tt tall pea plant with Tt tall pea plant. Gametes are T and t from each parent. Punnett square gives TT, Tt, Tt, tt. Genotype ratio = 1 TT : 2 Tt : 1 tt. Since T is dominant, phenotype ratio = 3 tall : 1 dwarf.",
+    "Dihybrid cross: Cross RrYy with RrYy, where R = round seed, r = wrinkled seed, Y = yellow seed, y = green seed. Each parent produces four gametes: RY, Ry, rY, ry. The F2 phenotypes appear in the ratio 9 round-yellow : 3 round-green : 3 wrinkled-yellow : 1 wrinkled-green.",
+    "Test cross: A tall pea plant of unknown genotype is crossed with a dwarf plant, tt. If the offspring are all tall, the unknown parent is TT. If the offspring are 1 tall : 1 dwarf, the unknown parent is Tt.",
+    "Incomplete dominance: Cross red-flowered snapdragon, RR, with white-flowered snapdragon, rr. All F1 offspring are Rr and pink. Self-pollination of Rr gives F2 phenotype ratio 1 red : 2 pink : 1 white."
   ],
   "universalFacts": [
     "A gene can exist as alleles. A diploid individual carries two alleles of each gene.",
     "Dominance means that in a heterozygote, one allele's phenotype hides the other allele's phenotype."
   ],
   "formulas": [
-    "A gene can exist as alleles. A diploid individual carries two alleles of each gene.",
-    "Dominance means that in a heterozygote, one allele's phenotype hides the other allele's phenotype."
+    "Number of gamete types from a heterozygote with $n$ independently assorting gene pairs $= 2^n$.",
+    "Number of F2 phenotypes in a polyhybrid cross with complete dominance $= 2^n$; F2 phenotype ratio $= (3:1)^n$.",
+    "Monohybrid F2 genotype ratio: $1 \\text{ homozygous dominant} : 2 \\text{ heterozygous} : 1 \\text{ homozygous recessive}$.",
+    "Monohybrid F2 phenotype ratio under complete dominance: $3 \\text{ dominant} : 1 \\text{ recessive}$.",
+    "Dihybrid F2 phenotype ratio: $9 : 3 : 3 : 1$.",
+    "Test cross of heterozygote with recessive parent: $\\text{Dominant phenotype} : \\text{Recessive phenotype} = 1 : 1$."
   ],
   "practice": [
     "Give the character and one example.",

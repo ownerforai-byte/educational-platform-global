@@ -630,6 +630,455 @@
       "caption": "Atwood machine (pulley system)",
       "imageUrl": null,
       "searchQuery": "Atwood machine pulley two masses diagram"
+    },
+    {
+      "title": "Solid friction: laws of solid friction and their verifications — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Solid friction: laws of solid friction and their verifications Dynamics diagram",
+      "schematic": true,
+      "nodes": [
+        "Moment, torque and equilibrium",
+        "Solid friction: laws of solid friction and their verifications",
+        "Deep dive: the two-coefficient picture",
+        "Newton's laws and momentum",
+        "Diagrams",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Solid friction: laws of solid friction and their verifications — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Solid friction: laws of solid friction and their verifications labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Static friction is VARIABLE: it matches the applied force up to μ_sN.",
+        "Kinetic friction is approximately CONSTANT: f_k = μ_kN during sliding.",
+        "μ_k < μ_s — harder to start sliding than to keep sliding.",
+        "Maximum static friction: f_s(max) = μ_sN (acts just before slipping)",
+        "Kinetic friction: f_k = μ_kN (acts during sliding; μ_k < μ_s)"
+      ],
+      "source": "hd-enrichment"
     }
-  ]
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "dynamics",
+    "syllabusIndex": 26,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Conservation of linear momentum",
+      "Moment, torque and equilibrium"
+    ],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Law & principle",
+    "bloomLevel": "Understand",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Dynamics",
+    "nebPriorityScore": 75,
+    "nebPriorityTier": "high",
+    "nebPriorityRank": 26,
+    "nebQuestionNumbers": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group A MCQ (1 mark) / Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Dynamics), \"Solid friction: laws of solid friction and their verifications\" is a law & principle topic. It builds on: Application of Newton's laws; Moment, torque and equilibrium. It completes the unit's conceptual chain. NEB asks it through Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Friction is a contact force opposing relative motion (or its tendency) between two surfaces.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Application of Newton's laws and Moment, torque and equilibrium before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Friction is a contact force opposing relative motion (or its tendency) between two surfaces."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Static friction is VARIABLE: it matches the applied force up to μ_sN. · Kinetic friction is approximately CONSTANT: f_k = μ_kN during sliding. · μ_k < μ_s — harder to start sliding than to keep sliding. · Friction is (approximately) independent of the apparent area of contact."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Maximum static friction: f_s(max) = μ_sN (acts just before slipping) · Kinetic friction: f_k = μ_kN (acts during sliding; μ_k < μ_s) · Slope sliding condition: body slides when tan θ > μ_s; a = g(sin θ − μ_k cos θ) · Angle of friction: tan λ = μ_s (angle between normal and resultant reaction)"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Deep dive: the two-coefficient picture → Newton's laws and momentum → Diagrams → Diagram: Free-body diagram (Wikimedia Commons)"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Slope: A 5 kg block on a 30° slope (μ_s = 0.4). tan 30° = 0.577 > 0.4 → slides. a = g(sin30° − μ_k cos30°) = 9.8(0.5 − 0.4×0.866) = 1.51 m/s². · Horizontal pull: A 10 kg block (μ_k = 0.25) pulled by 40 N at 20° above horizontal. N = 98 − 40sin20° = 84.3 N; f = 21.1 N; F_net = 40cos20° − 21.1 = 16.5 N; a = 1.65 m/s². · Angle of repose: A block slides at constant speed down a 35° slope. μ_k = tan 35° = 0.70. μ_s is slightly higher (≈ 0.75)."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Slope problems are the most common — know the tan θ vs μ_s check and the a = g(sin θ − μ_k cos θ) formula. · Pulling/pushing at an angle changes the normal force — always recalculate N before finding friction. · Static friction is variable — do NOT assume f = μ_sN unless the body is at the point of slipping."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Moment, torque and equilibrium",
+      "Read the core definition: Friction is a contact force opposing relative motion (or its tendency) between two surfaces.",
+      "Study Deep dive: the two-coefficient picture",
+      "Study Newton's laws and momentum",
+      "Study Diagrams",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "F…",
+        "St…"
+      ],
+      "mechanism": [
+        "Deep dive: the two-coefficient picture",
+        "Newton's laws and momentum",
+        "Diagrams",
+        "Diagram: Free-body diagram (Wikimedia Commons)"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "K…",
+        "Sl…",
+        "Ang…",
+        "Angl…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "H…",
+        "An…",
+        "Sta…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…",
+        "❌ '…"
+      ],
+      "workedPractice": [
+        "…",
+        "A…",
+        "A…",
+        "A b…"
+      ],
+      "examFocus": [
+        "…",
+        "P…",
+        "St…",
+        "The…"
+      ]
+    },
+    "summary": "Friction is a contact force opposing relative motion. Static friction (variable, up to μ_sN) acts before sliding; kinetic friction (constant, μ_kN) acts during sliding, with μ_k < μ_s. The angle of repose equals the angle of friction (tan⁻¹μ_s). Slope problems, pulling/pushing at angles, and the distinction between static and kinetic friction are the key NEB topics."
+  },
+  "comprehension": {
+    "bloomLevel": "Understand",
+    "conceptualQuestions": [
+      "A 15 kg block rests on a horizontal surface (μ_s = 0.6). What is the maximum static friction? What horizontal force is needed to just start it moving?",
+      "A 5 kg block slides down a 40° slope (μ_k = 0.25). Find the acceleration.",
+      "A 10 kg block is pulled by a 50 N force at 30° above horizontal (μ_k = 0.2). Find the acceleration.",
+      "A block remains at rest on a slope up to 35°. Find μ_s. If the slope is increased to 40°, find the acceleration (μ_k = 0.6).",
+      "Explain why it is harder to start sliding a heavy box than to keep it sliding."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Solid friction: laws of solid friction and their verifications\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Solid friction: laws of solid friction and their verifications — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Static friction is VARIABLE: it matches the applied force up to μ_sN.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Kinetic friction is approximately CONSTANT: f_k = μ_kN during sliding.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "μ_k < μ_s — harder to start sliding than to keep sliding.",
+          "concept"
+        ],
+        [
+          "Key point 4",
+          "Friction is (approximately) independent of the apparent area of contact.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Maximum static friction: f_s(max) = μ_sN (acts just before slipping)",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Kinetic friction: f_k = μ_kN (acts during sliding; μ_k < μ_s)",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "❌ 'Friction always opposes motion.' ✅ Friction opposes RELATIVE motion (or its tendency). Static friction can act IN the direction of motion",
+          "e.g., the static friction on your feet pushes you forward when walking."
+        ],
+        [
+          "Common error",
+          "❌ 'Friction depends on the area of contact.' ✅ For a given normal force, friction is (approximately) independent of area. A wide tyre and a narrow tyre with the same load have the same maximum friction (in the simple model)."
+        ],
+        [
+          "❌ 'Static friction is always μ_sN.' ✅ Static friction is VARIABLE",
+          "it matches the applied force up to μ_sN. Only at the point of slipping does f_s = μ_sN."
+        ],
+        [
+          "❌ 'μ_k > μ_s because sliding is faster.' ✅ μ_k < μ_s",
+          "it is harder to start sliding than to keep sliding. This is why a heavy box jerks when you first push it."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Maximum static friction: f_s(max) = μ_sN (acts just before slipping)",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Kinetic friction: f_k = μ_kN (acts during sliding; μ_k < μ_s)",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Slope sliding condition: body slides when tan θ > μ_s; a = g(sin θ − μ_k cos θ)",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Slope check: compare tan θ with μ_s — if tan θ > μ_s, the body slides; otherwise it stays.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Normal force shortcut: N = mg (horizontal), N = mg cos θ (slope), N = mg − F sin θ (pulling up), N = mg + F sin θ (pushing down).",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Friction direction: it opposes relative motion — for a block being pulled, friction acts opposite to the pull.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "A 10 kg block rests on a horizontal surface (μ_s = 0.5). The maximum static friction is: (g = 10 m/s²)",
+          "A"
+        ],
+        [
+          "Q2",
+          "A block slides down a 30° slope at constant speed. The coefficient of kinetic friction is:",
+          "A"
+        ],
+        [
+          "Q3",
+          "A 5 kg block is pulled by a 20 N force at 30° above horizontal (μ_k = 0.2). The normal force is: (g = 10 m/s²)",
+          "A"
+        ],
+        [
+          "Q4",
+          "Which statement about friction is correct?",
+          "D"
+        ],
+        [
+          "Q5",
+          "The angle of repose for a surface with μ_s = 0.75 is:",
+          "A"
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Force–acceleration relation",
+      "type": "line-graph",
+      "xAxis": "Net force (N)",
+      "yAxis": "Acceleration (m/s²)",
+      "relation": "F = ma (linear through origin, slope = 1/m)",
+      "shapeDescription": "Straight line through origin; steeper for smaller mass",
+      "examUse": "Interpret slope and predict change when mass doubles",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Solid friction: laws of solid friction and their verifications — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Solid friction: laws of solid friction and their verifications Dynamics diagram",
+      "schematic": true,
+      "nodes": [
+        "Moment, torque and equilibrium",
+        "Solid friction: laws of solid friction and their verifications",
+        "Deep dive: the two-coefficient picture",
+        "Newton's laws and momentum",
+        "Diagrams",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Solid friction: laws of solid friction and their verifications — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Solid friction: laws of solid friction and their verifications labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Static friction is VARIABLE: it matches the applied force up to μ_sN.",
+        "Kinetic friction is approximately CONSTANT: f_k = μ_kN during sliding.",
+        "μ_k < μ_s — harder to start sliding than to keep sliding.",
+        "Maximum static friction: f_s(max) = μ_sN (acts just before slipping)",
+        "Kinetic friction: f_k = μ_kN (acts during sliding; μ_k < μ_s)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Solid friction: laws of solid friction and their verifications",
+    "classification": "NEB high priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Friction is a contact force opposing relative motion. Static friction (variable, up to μ_sN) acts before sliding; kinetic friction (constant, μ_kN) acts during sliding, with μ_k < μ_s. The angle of repose equals the angle of friction (tan⁻¹μ_s). Slope problems, pulling/pushing at angles, and the distinction between static and kinetic friction are the key NEB topics.",
+          "Friction is a contact force opposing relative motion (or its tendency) between two surfaces.",
+          "Static friction is variable (up to μ_sN); kinetic friction is approximately constant (μ_kN).",
+          "μ_k < μ_s — harder to start sliding than to keep sliding.",
+          "Static friction is VARIABLE: it matches the applied force up to μ_sN.",
+          "Kinetic friction is approximately CONSTANT: f_k = μ_kN during sliding."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Deep dive: the two-coefficient picture",
+          "Newton's laws and momentum",
+          "Diagrams",
+          "Diagram: Free-body diagram (Wikimedia Commons)",
+          "Friction opposes relative motion (or its tendency) between two surfaces in contact.",
+          "Maximum static friction and kinetic friction are both proportional to the normal reaction: f_max = μN."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Maximum static friction: f_s(max) = μ_sN (acts just before slipping)",
+          "Kinetic friction: f_k = μ_kN (acts during sliding; μ_k < μ_s)",
+          "Slope sliding condition: body slides when tan θ > μ_s; a = g(sin θ − μ_k cos θ)",
+          "Angle of friction: tan λ = μ_s (angle between normal and resultant reaction)",
+          "Angle of repose: tan θ_r = μ_s → θ_r = λ (steepest angle for rest)"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Slope: A 5 kg block on a 30° slope (μ_s = 0.4). tan 30° = 0.577 > 0.4 → slides. a = g(sin30° − μ_k cos30°) = 9.8(0.5 − 0.4×0.866) = 1.51 m/s².",
+          "Horizontal pull: A 10 kg block (μ_k = 0.25) pulled by 40 N at 20° above horizontal. N = 98 − 40sin20° = 84.3 N; f = 21.1 N; F_net = 40cos20° − 21.1 = 16.5 N; a = 1.65 m/s².",
+          "Angle of repose: A block slides at constant speed down a 35° slope. μ_k = tan 35° = 0.70. μ_s is slightly higher (≈ 0.75).",
+          "Static friction variable: A 20 kg box (μ_s = 0.5). Push with 40 N — box doesn't move, f_s = 40 N. Push with 120 N — box moves (max f_s = 98 N)."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ 'Friction always opposes motion.' ✅ Friction opposes RELATIVE motion (or its tendency). Static friction can act IN the direction of motion — e.g., the static friction on your feet pushes you forward when walking.",
+          "❌ 'Friction depends on the area of contact.' ✅ For a given normal force, friction is (approximately) independent of area. A wide tyre and a narrow tyre with the same load have the same maximum friction (in the simple model).",
+          "❌ 'Static friction is always μ_sN.' ✅ Static friction is VARIABLE: it matches the applied force up to μ_sN. Only at the point of slipping does f_s = μ_sN.",
+          "❌ 'μ_k > μ_s because sliding is faster.' ✅ μ_k < μ_s — it is harder to start sliding than to keep sliding. This is why a heavy box jerks when you first push it."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Slope check: compare tan θ with μ_s — if tan θ > μ_s, the body slides; otherwise it stays.",
+          "Normal force shortcut: N = mg (horizontal), N = mg cos θ (slope), N = mg − F sin θ (pulling up), N = mg + F sin θ (pushing down).",
+          "Friction direction: it opposes relative motion — for a block being pulled, friction acts opposite to the pull.",
+          "Slope problems are the most common — know the tan θ vs μ_s check and the a = g(sin θ − μ_k cos θ) formula.",
+          "Pulling/pushing at an angle changes the normal force — always recalculate N before finding friction."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "A 15 kg block rests on a horizontal surface (μ_s = 0.6). What is the maximum static friction? What horizontal force is needed to just start it moving?",
+          "A 5 kg block slides down a 40° slope (μ_k = 0.25). Find the acceleration."
+        ]
+      }
+    ]
+  }
 }

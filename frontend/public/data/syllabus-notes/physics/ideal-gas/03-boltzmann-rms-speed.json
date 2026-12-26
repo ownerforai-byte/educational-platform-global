@@ -219,5 +219,455 @@
   ],
   "importantConcepts": [
     "**The rms speed is the speed of a molecule carrying the average kinetic energy.**"
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Boltzmann Constant and RMS Speed — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Boltzmann Constant and RMS Speed  diagram",
+      "schematic": true,
+      "nodes": [
+        "Boltzmann Constant and RMS Speed",
+        "Ideal gas",
+        "Diagram: Boltzmann rms speed - figure 1",
+        "Diagram: Boltzmann rms speed - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Boltzmann Constant and RMS Speed — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Boltzmann Constant and RMS Speed labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "k = 1.38 × 10⁻²³ J/K bridges macroscopic T and microscopic energy.",
+        "v_rms = √(3RT/M): depends on T and M, not on P or V directly.",
+        "At same T, all gases have same ⟨KE⟩ but different v_rms.",
+        "Boltzmann constant: $k = \\frac{R}{N_A} = 1.38 \\times 10^{-23} \\text{ J/K}$",
+        "RMS speed: $v_{rms} = \\sqrt{\\frac{3kT}{m}} = \\sqrt{\\frac{3RT}{M}}$"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "ideal-gas",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (), \"Boltzmann Constant and RMS Speed\" is a quantitative concept topic. It is an entry concept of this unit. It completes the unit's conceptual chain.",
+    "coreConcept": "The rms speed is the speed of a molecule carrying the average kinetic energy.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: ."
+      },
+      {
+        "stage": "Core concept",
+        "content": "The rms speed is the speed of a molecule carrying the average kinetic energy."
+      },
+      {
+        "stage": "Key principles",
+        "content": "k = 1.38 × 10⁻²³ J/K bridges macroscopic T and microscopic energy. · v_rms = √(3RT/M): depends on T and M, not on P or V directly. · At same T, all gases have same ⟨KE⟩ but different v_rms. · v_rms > v_avg > v_mp always for Maxwellian distribution."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Boltzmann constant: $k = \\frac{R}{N_A} = 1.38 \\times 10^{-23} \\text{ J/K}$ · RMS speed: $v_{rms} = \\sqrt{\\frac{3kT}{m}} = \\sqrt{\\frac{3RT}{M}}$ · Most probable speed: $v_{mp} = \\sqrt{\\frac{2kT}{m}} = \\sqrt{\\frac{2RT}{M}}$ · Average speed: $v_{avg} = \\sqrt{\\frac{8kT}{\\pi m}} = \\sqrt{\\frac{8RT}{\\pi M}}$"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Ideal gas → Diagram: Boltzmann rms speed - figure 1 → Diagram: Boltzmann rms speed - figure 2 → Diagram: Boltzmann rms speed - figure 3"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Ideal Gas Assumption: Formulas assume point particles with elastic collisions and no intermolecular forces. Real gases deviate at high P or low T. · Thermal Equilibrium Required: Maxwell-Boltzmann distribution and well-defined v_rms apply only at equilibrium. Non-equilibrium flows have different velocity distributions. · Translational Motion Only: v_rms refers to center-of-mass translational speed. Rotational and vibrational energies contribute to total internal energy but not to v_rms."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Oxygen at 27°C (300 K): v_rms = √(3×8.314×300/0.032) = √(233,812) ≈ 483 m/s. · Hydrogen at 300 K: v_rms = √(3×8.314×300/0.002) ≈ 1920 m/s. Ratio to O₂: √(32/2) = 4×. · At what T does N₂ have v_rms = 1000 m/s? T = Mv²/(3R) = 0.028×10⁶/(3×8.314) ≈ 1123 K."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Calculate v_rms numerically: convert M to kg/mol (e.g., O₂ = 0.032 kg/mol). · Compare speeds of two gases at same T using v₁/v₂ = √(M₂/M₁). · Explain why hydrogen escapes Earth's atmosphere but nitrogen does not."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite:",
+      "Read the core definition: The rms speed is the speed of a molecule carrying the average kinetic energy.",
+      "Study Ideal gas",
+      "Study Diagram: Boltzmann rms speed - figure 1",
+      "Study Diagram: Boltzmann rms speed - figure 2",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "Ideal gas",
+        "Diagram: Boltzmann rms speed - figure 1",
+        "Diagram: Boltzmann rms speed - figure 2",
+        "Diagram: Boltzmann rms speed - figure 3"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "R…",
+        "Mo…",
+        "Ave…",
+        "Aver…",
+        "Speed…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "T…",
+        "Tr…",
+        "Cla…"
+      ],
+      "applications": [
+        "…",
+        "H…",
+        "At…",
+        "Gra…"
+      ],
+      "commonErrors": [
+        "…",
+        "U…",
+        "Th…",
+        "Bel…"
+      ],
+      "workedPractice": [
+        "…",
+        "Q…",
+        "Q3…",
+        "Q4.…"
+      ],
+      "examFocus": [
+        "…",
+        "C…",
+        "Ex…",
+        "Der…"
+      ]
+    },
+    "summary": "The Boltzmann constant k = R/N_A = 1.38 × 10⁻²³ J/K links macroscopic temperature to microscopic molecular energy. RMS speed v_rms = √(3kT/m) = √(3RT/M) characterizes the typical molecular speed in a gas at temperature T. At the same temperature, lighter molecules move faster; v_rms determines diffusion rates, effusion, and kinetic energy."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "Q2. Derive the expression for rms speed of gas molecules.",
+      "Q3. Calculate v_rms for helium at 400 K. (M = 4 g/mol)",
+      "Q4. Compare rms speeds of H₂ and CO₂ at the same temperature.",
+      "Q5. State Graham's law of effusion and explain it using kinetic theory."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Boltzmann Constant and RMS Speed\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Boltzmann Constant and RMS Speed — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "k = 1.38 × 10⁻²³ J/K bridges macroscopic T and microscopic energy.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "v_rms = √(3RT/M): depends on T and M, not on P or V directly.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "At same T, all gases have same ⟨KE⟩ but different v_rms.",
+          "concept"
+        ],
+        [
+          "Key point 4",
+          "v_rms > v_avg > v_mp always for Maxwellian distribution.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Boltzmann constant: $k = \\frac{R}{N_A} = 1.38 \\times 10^{-23} \\text{ J/K}$",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "RMS speed: $v_{rms} = \\sqrt{\\frac{3kT}{m}} = \\sqrt{\\frac{3RT}{M}}$",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Confusing v_rms with average speed",
+          "v_rms = √(⟨v²⟩) ≠ ⟨v⟩. They differ by ~8% for Maxwellian gases."
+        ],
+        [
+          "Using M in g/mol instead of kg/mol",
+          "Must convert to SI (kg/mol) for v_rms in m/s."
+        ],
+        [
+          "Thinking heavier gases have higher KE at same T",
+          "All gases at same T have identical ⟨KE⟩ = (3/2)kT regardless of mass."
+        ],
+        [
+          "Believing v_rms depends on pressure",
+          "v_rms depends only on T and M for ideal gases; P affects density, not individual molecular speeds."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Boltzmann constant: $k = \\frac{R}{N_A} = 1.38 \\times 10^{-23} \\text{ J/K}$",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "RMS speed: $v_{rms} = \\sqrt{\\frac{3kT}{m}} = \\sqrt{\\frac{3RT}{M}}$",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Most probable speed: $v_{mp} = \\sqrt{\\frac{2kT}{m}} = \\sqrt{\\frac{2RT}{M}}$",
+          "State symbols and conditions"
+        ],
+        [
+          "Condition / bound",
+          "Ideal Gas Assumption: Formulas assume point particles with elastic collisions and no intermolecular forces. Real gases deviate at high P or low T.",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Thermal Equilibrium Required: Maxwell-Boltzmann distribution and well-defined v_rms apply only at equilibrium. Non-equilibrium flows have different velocity distributions.",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Translational Motion Only: v_rms refers to center-of-mass translational speed. Rotational and vibrational energies contribute to total internal energy but not to v_rms.",
+          "Check before applying"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Boltzmann constant k equals:",
+          "B",
+          "k = R/N_A = 8.314 / (6.022×10²³) = 1.38×10⁻²³ J/K."
+        ],
+        [
+          "Q2",
+          "At the same temperature, which gas has the highest rms speed?",
+          "C",
+          "v_rms ∝ 1/√M; helium has smallest M, hence highest speed."
+        ],
+        [
+          "Q3",
+          "If temperature quadruples, v_rms becomes:",
+          "A",
+          "v_rms ∝ √T; √(4T) = 2√T, so speed doubles."
+        ],
+        [
+          "Q4",
+          "The correct ordering of molecular speeds is:",
+          "B",
+          "For Maxwell-Boltzmann: v_mp < v_avg < v_rms always."
+        ],
+        [
+          "Q5",
+          "Average translational KE per molecule depends on:",
+          "C",
+          "⟨KE⟩ = (3/2)kT — function of absolute temperature alone."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Boltzmann Constant and RMS Speed — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Boltzmann Constant and RMS Speed  diagram",
+      "schematic": true,
+      "nodes": [
+        "Boltzmann Constant and RMS Speed",
+        "Ideal gas",
+        "Diagram: Boltzmann rms speed - figure 1",
+        "Diagram: Boltzmann rms speed - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Boltzmann Constant and RMS Speed — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Boltzmann Constant and RMS Speed labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "k = 1.38 × 10⁻²³ J/K bridges macroscopic T and microscopic energy.",
+        "v_rms = √(3RT/M): depends on T and M, not on P or V directly.",
+        "At same T, all gases have same ⟨KE⟩ but different v_rms.",
+        "Boltzmann constant: $k = \\frac{R}{N_A} = 1.38 \\times 10^{-23} \\text{ J/K}$",
+        "RMS speed: $v_{rms} = \\sqrt{\\frac{3kT}{m}} = \\sqrt{\\frac{3RT}{M}}$"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Boltzmann Constant and RMS Speed",
+    "classification": "Syllabus topic",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "The Boltzmann constant k = R/N_A = 1.38 × 10⁻²³ J/K links macroscopic temperature to microscopic molecular energy. RMS speed v_rms = √(3kT/m) = √(3RT/M) characterizes the typical molecular speed in a gas at temperature T. At the same temperature, lighter molecules move faster; v_rms determines diffusion rates, effusion, and kinetic energy.",
+          "**The rms speed is the speed of a molecule carrying the average kinetic energy.**",
+          "k = 1.38 × 10⁻²³ J/K bridges macroscopic T and microscopic energy.",
+          "v_rms = √(3RT/M): depends on T and M, not on P or V directly."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Ideal gas",
+          "Diagram: Boltzmann rms speed - figure 1",
+          "Diagram: Boltzmann rms speed - figure 2",
+          "Diagram: Boltzmann rms speed - figure 3"
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Boltzmann constant: $k = \\frac{R}{N_A} = 1.38 \\times 10^{-23} \\text{ J/K}$",
+          "RMS speed: $v_{rms} = \\sqrt{\\frac{3kT}{m}} = \\sqrt{\\frac{3RT}{M}}$",
+          "Most probable speed: $v_{mp} = \\sqrt{\\frac{2kT}{m}} = \\sqrt{\\frac{2RT}{M}}$",
+          "Average speed: $v_{avg} = \\sqrt{\\frac{8kT}{\\pi m}} = \\sqrt{\\frac{8RT}{\\pi M}}$",
+          "Average KE per molecule: $\\langle KE \\rangle = \\frac{3}{2} kT$",
+          "Ideal Gas Assumption: Formulas assume point particles with elastic collisions and no intermolecular forces. Real gases deviate at high P or low T."
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Oxygen at 27°C (300 K): v_rms = √(3×8.314×300/0.032) = √(233,812) ≈ 483 m/s.",
+          "Hydrogen at 300 K: v_rms = √(3×8.314×300/0.002) ≈ 1920 m/s. Ratio to O₂: √(32/2) = 4×.",
+          "At what T does N₂ have v_rms = 1000 m/s? T = Mv²/(3R) = 0.028×10⁶/(3×8.314) ≈ 1123 K.",
+          "Graham's law: H₂ effuses √(32/2) = 4 times faster than O₂ through a pinhole at same T and P."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "Confusing v_rms with average speed: v_rms = √(⟨v²⟩) ≠ ⟨v⟩. They differ by ~8% for Maxwellian gases.",
+          "Using M in g/mol instead of kg/mol: Must convert to SI (kg/mol) for v_rms in m/s.",
+          "Thinking heavier gases have higher KE at same T: All gases at same T have identical ⟨KE⟩ = (3/2)kT regardless of mass.",
+          "Believing v_rms depends on pressure: v_rms depends only on T and M for ideal gases; P affects density, not individual molecular speeds."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "v_rms = √(3RT/M): plug T in K, M in kg/mol, R = 8.314.",
+          "Same T → same ⟨KE⟩; lighter = faster.",
+          "Ratio v_mp:v_avg:v_rms = √2 : √(8/π) : √3 ≈ 1.41:1.60:1.73.",
+          "Calculate v_rms numerically: convert M to kg/mol (e.g., O₂ = 0.032 kg/mol).",
+          "Compare speeds of two gases at same T using v₁/v₂ = √(M₂/M₁)."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Q2. Derive the expression for rms speed of gas molecules."
+        ]
+      }
+    ]
+  }
 }

@@ -188,5 +188,425 @@
   "numericals": [
     "Problem: How much heat raises 2 kg of water from 20 °C to 80 °C? (c = 4200 J/kgK)",
     "Problem: A 0.5 kg metal at 100 °C dropped into 0.4 kg water at 20 °C raises it to 25 °C — find the metal's c (neglect calorimeter)."
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Finding an Unknown Specific Heat Capacity by Comparing Cooling Rates — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Finding an Unknown Specific Heat Capacity by Comparing Cooling Rates  diagram",
+      "schematic": true,
+      "nodes": [
+        "Finding an Unknown Specific Heat Capacity by Comparing Cooling Rates",
+        "Quantity of heat",
+        "Diagram: Unknown specific heat via cooling rates - figure 1",
+        "Diagram: Unknown specific heat via cooling rates - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Finding an Unknown Specific Heat Capacity by Comparing Cooling Rates — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Finding an Unknown Specific Heat Capacity by Comparing Cooling Rates labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Use a known liquid, usually water: c₁ = 4,200 J/kg·K is the reference the unknown is measured against.",
+        "Times are measured, not assumed: t₁ and t₂ for the SAME temperature interval carry the whole answer — stopwatch work, not estimate work.",
+        "Solve for the unknown c: c₂ = m₁c₁t₂/(m₂t₁) — the cooling comparison rearranged; mass ratio and time ratio do the rest.",
+        "m1 c1 / t1 = m2 c2 / t2 when K and the interval match",
+        "Cooling comparison: c₂ = m₁c₁t₂/(m₂t₁) — water (m₁ = 0.2 kg, t₁ = 300 s) and unknown (m₂ = 0.2 kg, t₂ = 150 s): c₂ = 4,200 × 150/300 = 2,100 J/kg·K; the time ratio IS the specific-heat ratio for equal masses."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "quantity-of-heat",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (), \"Finding an Unknown Specific Heat Capacity by Comparing Cooling Rates\" is a quantitative concept topic. It is an entry concept of this unit. It completes the unit's conceptual chain.",
+    "coreConcept": "Cooling comparison method — cool the unknown liquid and a reference (water) in the SAME calorimeter under the SAME conditions: the shared K cancels. Example: equal volumes at equal initial excess, both cooled through the same interval — the times carry the specific-heat information.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: ."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Cooling comparison method — cool the unknown liquid and a reference (water) in the SAME calorimeter under the SAME conditions: the shared K cancels. Example: equal volumes at equal initial excess, both cooled through the same interval — the times carry the specific-heat information."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Use a known liquid, usually water: c₁ = 4,200 J/kg·K is the reference the unknown is measured against. · Times are measured, not assumed: t₁ and t₂ for the SAME temperature interval carry the whole answer — stopwatch work, not estimate work. · Solve for the unknown c: c₂ = m₁c₁t₂/(m₂t₁) — the cooling comparison rearranged; mass ratio and time ratio do the rest. · Cooling comparison method — cool the unknown liquid and a reference (water) in the SAME calorimeter under the SAME conditions: the shared K cancels. Example: equal volumes at equal initial excess, both cooled through the same interval — the times carry the specific-heat information."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "m1 c1 / t1 = m2 c2 / t2 when K and the interval match · Cooling comparison: c₂ = m₁c₁t₂/(m₂t₁) — water (m₁ = 0.2 kg, t₁ = 300 s) and unknown (m₂ = 0.2 kg, t₂ = 150 s): c₂ = 4,200 × 150/300 = 2,100 J/kg·K; the time ratio IS the specific-heat ratio for equal masses."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Quantity of heat → Diagram: Unknown specific heat via cooling rates - figure 1 → Diagram: Unknown specific heat via cooling rates - figure 2 → Diagram: Unknown specific heat via cooling rates - figure 3"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "An unknown specific heat can be found by timing how long the liquid takes to cool through a chosen interval, then repeating the run with water in the same calorimeter. · Newton's law says the time is proportional to the heat capacity when the surface factor and the temperature limits are unchanged. So (m_u c_u + W) / t_u = (m_w c_w + W) / t_w if the water equivalent W of the cup is included. · Equal masses of water and an unknown liquid cool through the same interval in 6.0 min and 4.0 min. Neglect the cup. Find c_u if c_w = 4200 J kg^-1 K^-1."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Definition, then formula, then substitution. · A vector answer is incomplete without its direction. · Recall the formula for Finding an Unknown Specific Heat Capacity by Comparing Cooling Rates."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite:",
+      "Read the core definition: Cooling comparison method — cool the unknown liquid and a reference (water) in the SAME calorimeter under the SAME conditions: the shared K…",
+      "Study Quantity of heat",
+      "Study Diagram: Unknown specific heat via cooling rates - figure 1",
+      "Study Diagram: Unknown specific heat via cooling rates - figure 2",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "C…",
+        "Kn…"
+      ],
+      "mechanism": [
+        "Quantity of heat",
+        "Diagram: Unknown specific heat via cooling rates - figure 1",
+        "Diagram: Unknown specific heat via cooling rates - figure 2",
+        "Diagram: Unknown specific heat via cooling rates - figure 3"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "C…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "N…",
+        "Eq…",
+        "Wri…"
+      ],
+      "commonErrors": [
+        "…",
+        "N…",
+        "Th…",
+        "Coo…"
+      ],
+      "workedPractice": [
+        "…",
+        "Q…",
+        "Wh…",
+        "Whe…"
+      ],
+      "examFocus": [
+        "…",
+        "A…",
+        "Re…",
+        "Sam…"
+      ]
+    },
+    "summary": "Finding an Unknown Specific Heat Capacity by Comparing Cooling Rates covers essential principles and applications."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "Which liquid is the usual known standard?",
+      "When can W be dropped?",
+      "What does a longer cooling time indicate?"
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Finding an Unknown Specific Heat Capacity by Comparing Cooling Rates\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Finding an Unknown Specific Heat Capacity by Comparing Cooling Rates — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Use a known liquid, usually water: c₁ = 4,200 J/kg·K is the reference the unknown is measured against.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Times are measured, not assumed: t₁ and t₂ for the SAME temperature interval carry the whole answer — stopwatch work, not estimate work.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "Solve for the unknown c: c₂ = m₁c₁t₂/(m₂t₁) — the cooling comparison rearranged; mass ratio and time ratio do the rest.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "m1 c1 / t1 = m2 c2 / t2 when K and the interval match",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Cooling comparison: c₂ = m₁c₁t₂/(m₂t₁) — water (m₁ = 0.2 kg, t₁ = 300 s) and unknown (m₂ = 0.2 kg, t₂ = 150 s): c₂ = 4,200 × 150/300 = 2,100 J/kg·K; the time ratio IS the specific-heat ratio for equal masses.",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Cooling comparison method — cool the unknown liquid and a reference (water) in the SAME calorimeter under the SAME conditions: the shared K cancels. Example: equal volumes at equal initial excess, both cooled through the…",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "A longer time means a larger heat capacity, not automatically a larger specific heat, because mass also matters."
+        ],
+        [
+          "Common error",
+          "Neglect W only when the question allows it."
+        ],
+        [
+          "Common error",
+          "The two runs must share the upper and lower temperatures."
+        ],
+        [
+          "Common error",
+          "Cooling gives c. It is not a latent-heat measurement."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "m1 c1 / t1 = m2 c2 / t2 when K and the interval match",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Cooling comparison: c₂ = m₁c₁t₂/(m₂t₁) — water (m₁ = 0.2 kg, t₁ = 300 s) and unknown (m₂ = 0.2 kg, t₂ = 150 s): c₂ = 4,200 × 150/300 = 2,100 J/kg·K; the time ratio IS the specific-heat ratio for equal masses.",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Same cup, same limits, ratio of times.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "c_u = c_w (m_w t_u) / (m_u t_w) if W = 0.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The usual known specific heat in this experiment is that of",
+          "B"
+        ],
+        [
+          "Q2",
+          "If the calorimeter is neglected and masses are equal, c_u / c_w equals",
+          "B"
+        ],
+        [
+          "Q3",
+          "W is",
+          "B"
+        ],
+        [
+          "Q4",
+          "The method fails if",
+          "B"
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Temperature–time heating curve",
+      "type": "line-graph",
+      "xAxis": "Time (with constant heat input)",
+      "yAxis": "Temperature (°C)",
+      "relation": "Flat plateaus occur during phase change (latent heat)",
+      "shapeDescription": "Rising line, horizontal plateau, rising line again",
+      "examUse": "Distinguish specific heat from latent heat",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Finding an Unknown Specific Heat Capacity by Comparing Cooling Rates — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Finding an Unknown Specific Heat Capacity by Comparing Cooling Rates  diagram",
+      "schematic": true,
+      "nodes": [
+        "Finding an Unknown Specific Heat Capacity by Comparing Cooling Rates",
+        "Quantity of heat",
+        "Diagram: Unknown specific heat via cooling rates - figure 1",
+        "Diagram: Unknown specific heat via cooling rates - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Finding an Unknown Specific Heat Capacity by Comparing Cooling Rates — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Finding an Unknown Specific Heat Capacity by Comparing Cooling Rates labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Use a known liquid, usually water: c₁ = 4,200 J/kg·K is the reference the unknown is measured against.",
+        "Times are measured, not assumed: t₁ and t₂ for the SAME temperature interval carry the whole answer — stopwatch work, not estimate work.",
+        "Solve for the unknown c: c₂ = m₁c₁t₂/(m₂t₁) — the cooling comparison rearranged; mass ratio and time ratio do the rest.",
+        "m1 c1 / t1 = m2 c2 / t2 when K and the interval match",
+        "Cooling comparison: c₂ = m₁c₁t₂/(m₂t₁) — water (m₁ = 0.2 kg, t₁ = 300 s) and unknown (m₂ = 0.2 kg, t₂ = 150 s): c₂ = 4,200 × 150/300 = 2,100 J/kg·K; the time ratio IS the specific-heat ratio for equal masses."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Finding an Unknown Specific Heat Capacity by Comparing Cooling Rates",
+    "classification": "Syllabus topic",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Cooling comparison method — cool the unknown liquid and a reference (water) in the SAME calorimeter under the SAME conditions: the shared K cancels. Example: equal volumes at equal initial excess, both cooled through the same interval — the times carry the specific-heat information.",
+          "Known specific heat of water — c₁ = 4,200 J/kg·K is the reference standard: the unknown is measured AGAINST water, not against an absolute scale. Example: the unknown cooling twice as fast as water (same masses, same interval) has half the thermal capacity — c₂ ≈ 2,100 J/kg·K.",
+          "Water equivalent — the calorimeter's contribution W (in kg of water) adds to both runs and cancels in the ratio IF the same vessel is used: mc_eff = mc + Wc_w. Example: using the same calorimeter for both liquids makes W's effect common and the ratio clean — switching vessels reintroduces the error.",
+          "Use a known liquid, usually water: c₁ = 4,200 J/kg·K is the reference the unknown is measured against.",
+          "Times are measured, not assumed: t₁ and t₂ for the SAME temperature interval carry the whole answer — stopwatch work, not estimate work."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Quantity of heat",
+          "Diagram: Unknown specific heat via cooling rates - figure 1",
+          "Diagram: Unknown specific heat via cooling rates - figure 2",
+          "Diagram: Unknown specific heat via cooling rates - figure 3",
+          "An unknown specific heat can be found by timing how long the liquid takes to cool through a chosen interval, then repeating the run with water in the same calorimeter.",
+          "Newton's law says the time is proportional to the heat capacity when the surface factor and the temperature limits are unchanged. So (m_u c_u + W) / t_u = (m_w c_w + W) / t_w if the water equivalent W of the cup is included."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "m1 c1 / t1 = m2 c2 / t2 when K and the interval match",
+          "Cooling comparison: c₂ = m₁c₁t₂/(m₂t₁) — water (m₁ = 0.2 kg, t₁ = 300 s) and unknown (m₂ = 0.2 kg, t₂ = 150 s): c₂ = 4,200 × 150/300 = 2,100 J/kg·K; the time ratio IS the specific-heat ratio for equal masses."
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "An unknown specific heat can be found by timing how long the liquid takes to cool through a chosen interval, then repeating the run with water in the same calorimeter.",
+          "Newton's law says the time is proportional to the heat capacity when the surface factor and the temperature limits are unchanged. So (m_u c_u + W) / t_u = (m_w c_w + W) / t_w if the water equivalent W of the cup is included.",
+          "Equal masses of water and an unknown liquid cool through the same interval in 6.0 min and 4.0 min. Neglect the cup. Find c_u if c_w = 4200 J kg^-1 K^-1."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "A longer time means a larger heat capacity, not automatically a larger specific heat, because mass also matters.",
+          "Neglect W only when the question allows it.",
+          "The two runs must share the upper and lower temperatures.",
+          "Cooling gives c. It is not a latent-heat measurement."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Same cup, same limits, ratio of times.",
+          "c_u = c_w (m_w t_u) / (m_u t_w) if W = 0.",
+          "Definition, then formula, then substitution.",
+          "A vector answer is incomplete without its direction."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": []
+      }
+    ]
+  }
 }

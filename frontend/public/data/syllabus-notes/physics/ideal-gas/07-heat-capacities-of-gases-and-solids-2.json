@@ -256,5 +256,368 @@
   "numericals": [
     "Problem: Compute Cv and Cp for one mole of a monatomic ideal gas.",
     "Problem: Heat 2 moles of a diatomic gas through 20 K at constant pressure — find Q."
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Heat capacities of gases and solids — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Heat capacities of gases and solids Ideal Gas diagram",
+      "schematic": true,
+      "nodes": [
+        "Boltzmann constant, root mean square speed",
+        "Heat capacities of gases and solids",
+        "1. Topic Introduction — Why Gases Have Two Heat Capacities",
+        "2. Fundamental Concepts (NEB 2021, 2024)",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Heat capacities of gases and solids — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Heat capacities of gases and solids labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "C_p − C_v = R for ideal gases and γ = C_p/C_v = 1 + 2/f (f = degrees of freedom): monatomic f = 3 → γ = 5/3; diatomic f = 5 → γ = 7/5 — the γ values that decide adiabatic behaviour and sound speed.",
+        "- U = (f/2)k_BT; C_V = (f/2)R\n- C_P − C_V = R; γ = C_P/C_V = 1 + 2/f\n- Dulong–Petit: C_solid = 3R ≈ 25 J/mol·K"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "ideal-gas",
+    "syllabusIndex": 15,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Derivation of pressure exerted by gas",
+      "Average translational kinetic energy of gas molecule",
+      "Boltzmann constant, root mean square speed"
+    ],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Ideal Gas",
+    "nebPriorityScore": 87,
+    "nebPriorityTier": "high",
+    "nebPriorityRank": 15,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Ideal Gas), \"Heat capacities of gases and solids\" is a quantitative concept topic. It builds on: Average translational kinetic energy of gas molecule; Boltzmann constant, root mean square speed. It completes the unit's conceptual chain. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Count degrees of freedom → read off Cv, Cp, γ — the equipartition machine.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Average translational kinetic energy of gas molecule and Boltzmann constant, root mean square speed before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Count degrees of freedom → read off Cv, Cp, γ — the equipartition machine."
+      },
+      {
+        "stage": "Key principles",
+        "content": "C_p − C_v = R for ideal gases and γ = C_p/C_v = 1 + 2/f (f = degrees of freedom): monatomic f = 3 → γ = 5/3; diatomic f = 5 → γ = 7/5 — the γ values that decide adiabatic behaviour and sound speed. · Count degrees of freedom → read off Cv, Cp, γ — the equipartition machine."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- U = (f/2)k_BT; C_V = (f/2)R\n- C_P − C_V = R; γ = C_P/C_V = 1 + 2/f\n- Dulong–Petit: C_solid = 3R ≈ 25 J/mol·K"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Why Gases Have Two Heat Capacities → 2. Fundamental Concepts (NEB 2021, 2024) → 3. Conceptual Relationships → 4. Exam Orientation and Previous Year Questions (NEB)"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Monatomic — f = 3: Cv = 12.5, Cp = 20.8, γ = 1.67 J/mol·K. · Why is γ always greater than 1?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "The 2m equipartition question repeats — statement + \"3 DOF\". · \"f = 3 → γ = 5/3; f = 5 → γ = 7/5; f = 6 → γ = 4/3.\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Boltzmann constant, root mean square speed",
+      "Read the core definition: Count degrees of freedom → read off Cv, Cp, γ — the equipartition machine.",
+      "Study 1. Topic Introduction — Why Gases Have Two Heat Capacities",
+      "Study 2. Fundamental Concepts (NEB 2021, 2024)",
+      "Study 3. Conceptual Relationships",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Why Gases Have Two Heat Capacities",
+        "2. Fundamental Concepts (NEB 2021, 2024)",
+        "3. Conceptual Relationships",
+        "4. Exam Orientation and Previous Year Questions (NEB)"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "W…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "D…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "The **equipartition theorem** states that in equilibrium a molecule's energy divides equally among all its degrees of freedom, $\\frac{1}{2}k_BT$ each (NEB 2021, 2024, 2m) — a monatomic molecule has **3** translational DOF. Counting f gives $C_V = \\frac{f}{2}R$ directly; heating at constant pressure must additionally supply expansion work $R\\,dT$, giving **Cp − Cv = R** and $\\gamma = 1 + 2/f$: monatomic (f = 3) γ = 5/3, diatomic (f = 5) γ = 1.4, polyatomic γ ≈ 1.33. Gases need two heat capacities because they expand; solids, barely expanding, obey the **Dulong–Petit law** $C ≈ 3R ≈ 25$ J mol⁻¹K⁻¹."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**Numerical (3m): A monatomic ideal gas has Cv = 12.47 J/mol·K. Find Cp and γ.** — Cp = Cv + R = 20.78 J/mol·K; γ = 20.78/12.47 = 1.67.",
+      "***Monatomic*** — f = 3: Cv = 12.5, Cp = 20.8, γ = 1.67 J/mol·K.",
+      "Explain: C_p − C_v = R for ideal gases and γ = C_p/C_v = 1 + 2/f (f = degrees of freedom): monatomic f = 3 → γ = 5/3; diatomic f = 5 → γ = 7/5 — the γ values that decide adiabatic behaviour and sound speed."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Heat capacities of gases and solids\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Heat capacities of gases and solids — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "C_p − C_v = R for ideal gases and γ = C_p/C_v = 1 + 2/f (f = degrees of freedom): monatomic f = 3 → γ = 5/3; diatomic f = 5 → γ = 7/5 — the γ values that decide adiabatic behaviour and sound speed.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- U = (f/2)k_BT; C_V = (f/2)R\n- C_P − C_V = R; γ = C_P/C_V = 1 + 2/f\n- Dulong–Petit: C_solid = 3R ≈ 25 J/mol·K",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Count degrees of freedom → read off Cv, Cp, γ — the equipartition machine.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Diatomic at room temperature",
+          "5 DOF (vibration frozen) — γ = 1.4, not 1.3."
+        ],
+        [
+          "Two capacities for gases, one for solids",
+          "expansion work is the difference."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- U = (f/2)k_BT; C_V = (f/2)R\n- C_P − C_V = R; γ = C_P/C_V = 1 + 2/f\n- Dulong–Petit: C_solid = 3R ≈ 25 J/mol·K",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "\"f = 3 → γ = 5/3; f = 5 → γ = 7/5; f = 6 → γ = 4/3.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "For a monatomic ideal gas, γ =",
+          "B",
+          "Cp/Cv = 5/3."
+        ],
+        [
+          "Q2",
+          "Cp > Cv because at constant pressure the gas:",
+          "B",
+          "Extra energy for work."
+        ],
+        [
+          "Q3",
+          "Which statement about Heat capacities of gases and solids is FALSE?",
+          "C"
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Temperature–time heating curve",
+      "type": "line-graph",
+      "xAxis": "Time (with constant heat input)",
+      "yAxis": "Temperature (°C)",
+      "relation": "Flat plateaus occur during phase change (latent heat)",
+      "shapeDescription": "Rising line, horizontal plateau, rising line again",
+      "examUse": "Distinguish specific heat from latent heat",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Heat capacities of gases and solids — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Heat capacities of gases and solids Ideal Gas diagram",
+      "schematic": true,
+      "nodes": [
+        "Boltzmann constant, root mean square speed",
+        "Heat capacities of gases and solids",
+        "1. Topic Introduction — Why Gases Have Two Heat Capacities",
+        "2. Fundamental Concepts (NEB 2021, 2024)",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Heat capacities of gases and solids — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Heat capacities of gases and solids labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "C_p − C_v = R for ideal gases and γ = C_p/C_v = 1 + 2/f (f = degrees of freedom): monatomic f = 3 → γ = 5/3; diatomic f = 5 → γ = 7/5 — the γ values that decide adiabatic behaviour and sound speed.",
+        "- U = (f/2)k_BT; C_V = (f/2)R\n- C_P − C_V = R; γ = C_P/C_V = 1 + 2/f\n- Dulong–Petit: C_solid = 3R ≈ 25 J/mol·K"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Heat capacities of gases and solids",
+    "classification": "NEB high priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "The **equipartition theorem** states that in equilibrium a molecule's energy divides equally among all its degrees of freedom, $\\frac{1}{2}k_BT$ each (NEB 2021, 2024, 2m) — a monatomic molecule has **3** translational DOF. Counting f gives $C_V = \\frac{f}{2}R$ directly; heating at constant pressure must additionally supply expansion work $R\\,dT$, giving **Cp − Cv = R** and $\\gamma = 1 + 2/f$: monatomic (f = 3) γ = 5/3, diatomic (f = 5) γ = 1.4, polyatomic γ ≈ 1.33. Gases need two heat capacities because they expand; solids, barely expanding, obey the **Dulong–Petit law** $C ≈ 3R ≈ 25$ J mol⁻¹K⁻¹.",
+          "**Count degrees of freedom → read off Cv, Cp, γ** — the equipartition machine.",
+          "C_p − C_v = R for ideal gases and γ = C_p/C_v = 1 + 2/f (f = degrees of freedom): monatomic f = 3 → γ = 5/3; diatomic f = 5 → γ = 7/5 — the γ values that decide adiabatic behaviour and sound speed."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Why Gases Have Two Heat Capacities",
+          "2. Fundamental Concepts (NEB 2021, 2024)",
+          "3. Conceptual Relationships",
+          "4. Exam Orientation and Previous Year Questions (NEB)",
+          "\"In thermal equilibrium the energy of a molecule is equally divided among its degrees of freedom, each getting (1/2)k_BT.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- U = (f/2)k_BT; C_V = (f/2)R\n- C_P − C_V = R; γ = C_P/C_V = 1 + 2/f\n- Dulong–Petit: C_solid = 3R ≈ 25 J/mol·K"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***Monatomic*** — f = 3: Cv = 12.5, Cp = 20.8, γ = 1.67 J/mol·K."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**Diatomic at room temperature:** 5 DOF (vibration frozen) — γ = 1.4, not 1.3.",
+          "**Two capacities for gases, one for solids** — expansion work is the difference."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"f = 3 → γ = 5/3; f = 5 → γ = 7/5; f = 6 → γ = 4/3.\"",
+          "The 2m equipartition question repeats — statement + \"3 DOF\"."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**Numerical (3m): A monatomic ideal gas has Cv = 12.47 J/mol·K. Find Cp and γ.** — Cp = Cv + R = 20.78 J/mol·K; γ = 20.78/12.47 = 1.67."
+        ]
+      }
+    ]
+  }
 }

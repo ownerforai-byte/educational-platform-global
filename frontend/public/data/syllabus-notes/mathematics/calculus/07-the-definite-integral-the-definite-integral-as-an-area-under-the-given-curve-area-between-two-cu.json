@@ -219,6 +219,404 @@
     {
       "caption": "Fundamental theorem of calculus area",
       "searchQuery": "fundamental theorem calculus area under curve integral"
+    },
+    {
+      "title": "The definite integral; the definite integral as an area under the given curve; area between two curves — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "The definite integral; the definite integral as an area under the given curve; area between two curves Calculus diagram",
+      "schematic": true,
+      "nodes": [
+        "Anti-derivatives: integration using basic integrals, integration by substitution and by parts methods",
+        "The definite integral; the definite integral as an area under the given curve; area between two curves",
+        "The definite integral; the definite integral as an area under the given curve; area between two curves",
+        "3. Formula sheet",
+        "4. Methods and standard forms",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "The definite integral; the definite integral as an area under the given curve; area between two curves — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "The definite integral; the definite integral as an area under the given curve; area between two curves labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "• Definite integral",
+        "• The definite integral as an area under the given curve",
+        "• Area between two curves"
+      ],
+      "source": "hd-enrichment"
     }
-  ]
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "mathematics",
+    "unitId": "calculus",
+    "syllabusIndex": 7,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Rules of differentiation; derivatives of parametric and implicit functions; higher order derivatives",
+      "Geometric interpretation of derivative; monotonicity of a function, interval of monotonicity, extreme values of a function, concavity, points of inflection",
+      "Anti-derivatives: integration using basic integrals, integration by substitution and by parts methods"
+    ],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "mathematics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Calculus",
+    "nebPriorityScore": 98,
+    "nebPriorityTier": "high",
+    "nebPriorityRank": 7,
+    "nebQuestionNumbers": "Group A MCQ (1 mark) · Group B SAQ (5 marks)",
+    "askingPattern": "Group A MCQ (1 mark) / Group B SAQ (5 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Mathematics (Calculus), \"The definite integral; the definite integral as an area under the given curve; area between two curves\" is a quantitative concept topic. It builds on: Geometric interpretation of derivative; monotonicity of a function, interval of monotonicity, extreme values of a function, concavity, points of inflection; Anti-derivatives: integration using basic integrals, integration by substitution and by parts methods. It completes the unit's conceptual chain. NEB asks it through Group A MCQ (1 mark) · Group B SAQ (5 marks).",
+    "coreConcept": "Definite integral as area: ∫ₐᵇ f(x)dx sums signed rectangles — positive above the axis, negative below. Example: ∫₀²x²dx = 8/3 square units under the parabola.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Geometric interpretation of derivative; monotonicity of a function, interval of monotonicity, extreme values of a function, concavity, points of inflection and Anti-derivatives: integration using basic integrals, integration by substitution and by parts methods before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Definite integral as area: ∫ₐᵇ f(x)dx sums signed rectangles — positive above the axis, negative below. Example: ∫₀²x²dx = 8/3 square units under the parabola."
+      },
+      {
+        "stage": "Key principles",
+        "content": "• Definite integral · • The definite integral as an area under the given curve · • Area between two curves · Definite integral as area: ∫ₐᵇ f(x)dx sums signed rectangles — positive above the axis, negative below. Example: ∫₀²x²dx = 8/3 square units under the parabola."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Standard result for \"The definite integral; the definite integral as an area u…\" — state it and verify by substituting a simple case."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "The definite integral; the definite integral as an area under the given curve; area between two curves → 3. Formula sheet → 4. Methods and standard forms → 5. Figures and graphs"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Covers only: definite integral, the definite integral as an area under the given curve, area between two curves (within Calculus). · Out of scope here: topics of neighbouring units in Mathematics — don't mix them. · State the limit / condition where a formula or rule stops being valid before applying it."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Worked: identify given → pick sub-concept → apply standard form → check units / edges. · define + example each sub-idea: definite integral, the definite integral as an area under the given curve, area between two curves. · one worked example for \"The definite integral; the definite integral as an area u…\" — check units / edge cases."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Area questions: sketch first, intersections set the limits, integrate upper − lower — the drawing is graded. · Definite integrals carry no +C; odd/even symmetry over symmetric intervals halves the work. · Intersections first: solve f = g before integrating — the crossing points are the limits, and integrating beyond them flips which curve is upper."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Anti-derivatives: integration using basic integrals, integration by substitution and by parts methods",
+      "Read the core definition: Definite integral as area: ∫ₐᵇ f(x)dx sums signed rectangles — positive above the axis, negative below. Example: ∫₀²x²dx = 8/3 square units…",
+      "Study The definite integral; the definite integral as an area under the given curve; area between two curves",
+      "Study 3. Formula sheet",
+      "Study 4. Methods and standard forms",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group A MCQ (1 mark) · Group B SAQ (5 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "D…",
+        "Ar…"
+      ],
+      "mechanism": [
+        "The definite integral; the definite integral as an area under the given curve; area between two curves",
+        "3. Formula sheet",
+        "4. Methods and standard forms",
+        "5. Figures and graphs"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "O…",
+        "St…"
+      ],
+      "applications": [
+        "…",
+        "d…",
+        "on…",
+        "rec…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…"
+      ],
+      "workedPractice": [
+        "…",
+        "Q…",
+        "Q3…",
+        "Q4.…"
+      ],
+      "examFocus": [
+        "…",
+        "D…",
+        "In…",
+        "Sym…"
+      ]
+    },
+    "summary": "The definite integral and its area readings: Riemann's limit defines the integral (chop, sample, sum, refine - valid even where no anti-derivative exists) while the Fundamental Theorem computes it as F(b) - F(a). The accumulation function bridges the two, the dummy variable separates numbers from functions, and live limits bring the chain rule and the reversal minus. Geometric area is the signed integral split at the axis crossings; area between curves is |f - g| resolved by the intersection analysis into top-minus-bottom, with the slicing axis chosen to minimise splits."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "Q1. **NEB-style (5m):** Evaluate $\\int_1^3(2x+1)\\,dx$ and verify geometrically. **Solution.** FTC Part 2: $F(x)=x^2+x$, so $F(3)-F(1)=12-2=10$. Geometry: the region under $y=2x+1$ from 1 to 3 is a trapezoid with parallel sides $f(1)=3$ and $f(3)=7$, width 2: area $=\\frac12(3+7)(2)=10$. Deep point: for linear integrands the Riemann limit is finite geometry - the trapezoid check is the FTC made visible.",
+      "Q2. **NEB-style (6m):** Evaluate $\\lim_{n\\to\\infty}\\sum_{i=1}^{n}\\left(\\frac{i}{n}\\right)^2\\cdot\\frac1n$ by recognising it as a definite integral. **Solution.** Anatomy: $\\Delta x=1/n$ gives $b-a=1$ with $a=0$; $x_i=i/n$ are the right endpoints of $[0,1]$; $f(x_i)=(i/n)^2=x_i^2$. The sum is the right-endpoint Riemann sum of $f(x)=x^2$ on $[0,1]$, so the limit is $\\int_0^1x^2dx=\\frac13$. Cross-check: $\\sum i^2=\\frac{n(n+1)(2n+1)}{6}$ gives $\\frac{1}{n^3}\\cdot\\frac{n(n+1)(2n+1)}{6}\\to\\frac26=\\frac13$. Deep point: recognising $\\Delta x$ and the sample points is the entire translation skill from sum to integral.",
+      "Q3. **NEB-style (6m):** Find $\\frac{d}{dx}\\int_1^{x^2}e^t\\,dt$ and $\\frac{d}{dx}\\int_x^5\\cos(t^2)\\,dt$. **Solution.** First (upper limit is a function): FTC Part 1 plus the chain rule gives $f(g(x))g'(x)=e^{x^2}\\cdot2x=2xe^{x^2}$. Second (lower limit is live): reversal gives $-\\int_5^x\\cos(t^2)dt$, so the derivative is $-\\cos(x^2)$. Verification of the first by Part 2: $\\int_1^{x^2}e^tdt=e^{x^2}-e$, derivative $2xe^{x^2}$. Deep point: $\\cos(t^2)$ has no elementary anti-derivative, yet Part 1 differentiates its accumulation anyway - the theorem outruns the table.",
+      "Q4. **NEB-style (6m):** Find the area between $y=x^2$ and $y=x$. **Solution.** Intersections: $x^2=x$ gives $x=0,1$. Order test at $x=1/2$: the line ($1/2$) is above the parabola ($1/4$), and with no interior crossing one test settles the strip. Area $=\\int_0^1(x-x^2)dx=\\frac12-\\frac13=\\frac16$. Deep point: the order cannot change without a crossing, so one sample point per strip is a proof, not a guess.",
+      "Q5. **NEB-style (6m):** Find the geometric area between $y=x^2-4$ and the $x$-axis on $[0,5]$. **Solution.** Root in $[0,5]$: $x=2$; the curve is below on $[0,2)$ and above on $(2,5]$. Piece 1: $\\int_0^2(4-x^2)dx=\\frac{16}{3}$. Piece 2: $\\int_2^5(x^2-4)dx=27$. Geometric area $=\\frac{16}{3}+27=\\frac{97}{3}$. The raw signed integral is $\\frac{65}{3}$ - smaller by exactly $2\\cdot\\frac{16}{3}$, the double-counted dip. Deep point: skipping the split understates the map by twice the below-axis region."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"The definite integral; the definite integral as an area under the given curve; area between two curves\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group A MCQ (1 mark) · Group B SAQ (5 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "The definite integral; the definite integral as an area under the given curve; area between two curves — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "• Definite integral",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "• The definite integral as an area under the given curve",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "• Area between two curves",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Definite integral as area: ∫ₐᵇ f(x)dx sums signed rectangles — positive above the axis, negative below. Example: ∫₀²x²dx = 8/3 square units under the parabola.",
+          "definition"
+        ],
+        [
+          "Core concept",
+          "Area between curves: integrate (upper − lower) between the intersection points — the vertical gap is the integrand. Example: between y² = x and x = 2 (as functions of y): ∫(2 − y²)dy from −√2 to √2 = 8√2/3.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error"
+        ],
+        [
+          "Common error",
+          "❌ answer with no steps → ✅ show each step and box the result."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Intersections first: solve f = g before integrating — the crossing points are the limits, and integrating beyond them flips which curve is upper.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Symmetry halves the work: even functions double the [0, a] piece; odd functions over symmetric limits integrate to zero — check parity before any antiderivative.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The area under y = f(x) ≥ 0 from a to b is:",
+          "B",
+          "Definite integral of the height function."
+        ],
+        [
+          "Q2",
+          "Area between two curves uses:",
+          "B",
+          "Non-negative height difference."
+        ],
+        [
+          "Q3",
+          "∫ₐᵇ f(x) dx with f < 0 gives:",
+          "B",
+          "Signed area — take |f| for geometric area."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Definite integral as area",
+      "type": "area-graph",
+      "xAxis": "x",
+      "yAxis": "f(x)",
+      "relation": "∫f(x)dx over [a,b] equals signed area under the curve",
+      "shapeDescription": "Shaded region between curve, x-axis and vertical lines x=a, x=b",
+      "examUse": "Compute area between curves",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "The definite integral; the definite integral as an area under the given curve; area between two curves — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "The definite integral; the definite integral as an area under the given curve; area between two curves Calculus diagram",
+      "schematic": true,
+      "nodes": [
+        "Anti-derivatives: integration using basic integrals, integration by substitution and by parts methods",
+        "The definite integral; the definite integral as an area under the given curve; area between two curves",
+        "The definite integral; the definite integral as an area under the given curve; area between two curves",
+        "3. Formula sheet",
+        "4. Methods and standard forms",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "The definite integral; the definite integral as an area under the given curve; area between two curves — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "The definite integral; the definite integral as an area under the given curve; area between two curves labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "• Definite integral",
+        "• The definite integral as an area under the given curve",
+        "• Area between two curves"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "The definite integral; the definite integral as an area under the given curve; area between two curves",
+    "classification": "NEB high priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "The definite integral and its area readings: Riemann's limit defines the integral (chop, sample, sum, refine - valid even where no anti-derivative exists) while the Fundamental Theorem computes it as F(b) - F(a). The accumulation function bridges the two, the dummy variable separates numbers from functions, and live limits bring the chain rule and the reversal minus. Geometric area is the signed integral split at the axis crossings; area between curves is |f - g| resolved by the intersection analysis into top-minus-bottom, with the slicing axis chosen to minimise splits.",
+          "Definite integral as area: ∫ₐᵇ f(x)dx sums signed rectangles — positive above the axis, negative below. Example: ∫₀²x²dx = 8/3 square units under the parabola.",
+          "Area between curves: integrate (upper − lower) between the intersection points — the vertical gap is the integrand. Example: between y² = x and x = 2 (as functions of y): ∫(2 − y²)dy from −√2 to √2 = 8√2/3.",
+          "Split at sign changes: geometric area needs |f| — find the zeros, integrate the positive and negative lobes separately, add magnitudes. Example: |x| on [−1, 1] gives area 1, while the integral alone gives 0.",
+          "• Definite integral",
+          "• The definite integral as an area under the given curve"
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "The definite integral; the definite integral as an area under the given curve; area between two curves",
+          "3. Formula sheet",
+          "4. Methods and standard forms",
+          "5. Figures and graphs",
+          "The definite integral of a non-negative function over an interval equals the area of the region bounded by its graph, the x-axis and the vertical lines at the endpoints.",
+          "The area between two curves is the integral of the difference of the upper and lower functions over the interval between their intersection points."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": []
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Worked: identify given → pick sub-concept → apply standard form → check units / edges."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ answer with no steps → ✅ show each step and box the result."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Intersections first: solve f = g before integrating — the crossing points are the limits, and integrating beyond them flips which curve is upper.",
+          "Symmetry halves the work: even functions double the [0, a] piece; odd functions over symmetric limits integrate to zero — check parity before any antiderivative.",
+          "Area questions: sketch first, intersections set the limits, integrate upper − lower — the drawing is graded.",
+          "Definite integrals carry no +C; odd/even symmetry over symmetric intervals halves the work."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group A MCQ (1 mark) · Group B SAQ (5 marks)",
+          "Q1. **NEB-style (5m):** Evaluate $\\int_1^3(2x+1)\\,dx$ and verify geometrically. **Solution.** FTC Part 2: $F(x)=x^2+x$, so $F(3)-F(1)=12-2=10$. Geometry: the region under $y=2x+1$ from 1 to 3 is a trapezoid with parallel sides $f(1)=3$ and $f(3)=7$, width 2: area $=\\frac12(3+7)(2)=10$. Deep point: for linear integrands the Riemann limit is finite geometry - the trapezoid check is the FTC made visible.",
+          "Q2. **NEB-style (6m):** Evaluate $\\lim_{n\\to\\infty}\\sum_{i=1}^{n}\\left(\\frac{i}{n}\\right)^2\\cdot\\frac1n$ by recognising it as a definite integral. **Solution.** Anatomy: $\\Delta x=1/n$ gives $b-a=1$ with $a=0$; $x_i=i/n$ are the right endpoints of $[0,1]$; $f(x_i)=(i/n)^2=x_i^2$. The sum is the right-endpoint Riemann sum of $f(x)=x^2$ on $[0,1]$, so the limit is $\\int_0^1x^2dx=\\frac13$. Cross-check: $\\sum i^2=\\frac{n(n+1)(2n+1)}{6}$ gives $\\frac{1}{n^3}\\cdot\\frac{n(n+1)(2n+1)}{6}\\to\\frac26=\\frac13$. Deep point: recognising $\\Delta x$ and the sample points is the entire translation skill from sum to integral."
+        ]
+      }
+    ]
+  }
 }

@@ -298,69 +298,61 @@
     }
   ],
   "mindmap": {
-    "centralConcept": "Electrical work, power and energy",
+    "centralConcept": "Work and power in electrical circuits",
+    "classification": "NEB high priority",
     "branches": [
       {
-        "topic": "Level 1 — Foundation",
-        "subtopics": [
-          {
-            "name": "Work done",
-            "points": [
-              "Work done moving charge Q through potential difference V is W = QV",
-              "Since Q = It, W = VIt",
-              "Unit joule"
-            ]
-          },
-          {
-            "name": "Power",
-            "points": [
-              "P = W/t = VI",
-              "Using Ohm's law: P = I^2 R = V^2/R",
-              "Unit watt; commercial unit is the kilowatt-hour"
-            ]
-          }
+        "topic": "Core definition",
+        "details": [
+          "Electrical work W = qV becomes power $P = VI = I^2R = V^2/R$ (watt). Choose the form by what's common: in series compare I²R (bigger resistor dissipates more); in parallel compare V²/R (smaller resistor wins). Joule heating $H = I^2Rt$ converts electrical energy to heat — toasters by design, transmission losses by accident (hence high-voltage grids). Bulb ratings decode as I = P/V and R = V²/P (a 220 V, 100 W bulb draws 0.45 A through 484 Ω hot). The **kilowatt-hour**, 3.6×10⁶ J, is the commercial unit on every electricity bill.",
+          "**Joule heating is unavoidable dissipation** — every real current pays I²R.",
+          "P = VI = I²R = V²/R; H = I²Rt; 1 kWh = 3.6 MJ."
         ]
       },
       {
-        "topic": "Level 2 — Core",
-        "subtopics": [
-          {
-            "name": "Choosing the right form",
-            "points": [
-              "Use P = I^2 R when current is common (series)",
-              "Use P = V^2/R when voltage is common (parallel)",
-              "All three forms are equivalent only for an ohmic resistor"
-            ]
-          },
-          {
-            "name": "Heating effect",
-            "points": [
-              "Joule heating: H = I^2 R t",
-              "This is the basis of electric heaters, fuses and filament lamps",
-              "It is also the source of transmission loss"
-            ]
-          }
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Watts in the Wire",
+          "2. Fundamental Concepts",
+          "Deep dive: one watt, three formulas — pick by what is shared",
+          "3. Conceptual Relationships",
+          "\"Electric power is the rate at which electrical energy is converted: P = VI.\""
         ]
       },
       {
-        "topic": "Level 3 — Upgraded",
-        "subtopics": [
-          {
-            "name": "Why power is transmitted at high voltage",
-            "points": [
-              "Loss in cables is I^2 R, so reducing current cuts loss quadratically",
-              "Stepping up voltage reduces current for the same power",
-              "This is why national grids use high-voltage AC transmission"
-            ]
-          },
-          {
-            "name": "Units and billing",
-            "points": [
-              "1 kWh = 3.6 x 10^6 J",
-              "Domestic billing is in units of kWh",
-              "A 100 W bulb left on for 10 hours uses 1 unit"
-            ]
-          }
+        "topic": "Formulas & rules",
+        "details": [
+          "- P = VI = I²R = V²/R\n- H = I²Rt (Joule's law of heating)\n- 1 kWh = 3.6×10⁶ J",
+          "**Power Formula Context:** $P = I^2R$ is used when current is known (series circuits). $P = V^2/R$ is used when voltage is known (parallel circuits). Both are derived from $P = VI$ and Ohm's law; using the wrong one gives incorrect results because $V$ and $I$ are coupled through $R$.",
+          "**Joule Heating is Irreversible:** The power $P = I^2R$ dissipated in a resistor represents an irreversible conversion of electrical energy to heat. It cannot be recovered within the circuit. This is distinct from energy stored in inductors/capacitors or converted to mechanical work.",
+          "**Energy Units:** Electrical energy is measured in joules (SI) or kilowatt-hours (practical). $1 \\text{ kWh} = 3.6 \\times 10^6 \\text{ J}$. Power (watts) is the *rate* of energy transfer, not energy itself."
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***60 W bulb at 220 V*** — I ≈ 0.27 A, hot R ≈ 807 Ω."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**Series → compare with I²R; parallel → compare with V²/R** — pick the formula whose variable is common.",
+          "**1 kWh = 3.6×10⁶ J** — the meter's unit, not a power."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Bulb arithmetic: R = V²/P and I = P/V — a '100 W, 220 V' bulb has R = 484 Ω and I = 0.45 A; run it at 110 V and P drops to V²/R = 25 W (quarter power at half voltage), the dimmer-switch physics.",
+          "Choose the comparison formula by what's common in the circuit."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**Numerical (3m): A 220 V, 60 W bulb: find I and hot resistance.** — I = 60/220 ≈ 0.27 A; R = 220²/60 ≈ 807 Ω."
         ]
       }
     ]
@@ -396,5 +388,347 @@
   ],
   "importantTasks": [
     "Compute one variable-force work from an F–x graph."
+  ],
+  "diagrams": [
+    {
+      "title": "Work and power in electrical circuits — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Work and power in electrical circuits DC Circuits diagram",
+      "schematic": true,
+      "nodes": [
+        "Electromotive force of a source, internal resistance",
+        "Work and power in electrical circuits",
+        "1. Topic Introduction — Watts in the Wire",
+        "2. Fundamental Concepts",
+        "Deep dive: one watt, three formulas — pick by what is shared",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Work and power in electrical circuits — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Work and power in electrical circuits labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "P = VI = I²R = V²/R; H = I²Rt; 1 kWh = 3.6 MJ.",
+        "- P = VI = I²R = V²/R\n- H = I²Rt (Joule's law of heating)\n- 1 kWh = 3.6×10⁶ J"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "dc-circuits",
+    "syllabusIndex": 22,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Resistances in series and parallel",
+      "Potential divider",
+      "Electromotive force of a source, internal resistance"
+    ],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "DC Circuits",
+    "nebPriorityScore": 82,
+    "nebPriorityTier": "high",
+    "nebPriorityRank": 22,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (DC Circuits), \"Work and power in electrical circuits\" is a quantitative concept topic. It builds on: Potential divider; Electromotive force of a source, internal resistance. It completes the unit's conceptual chain. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Joule heating is unavoidable dissipation — every real current pays I²R.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Potential divider and Electromotive force of a source, internal resistance before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Joule heating is unavoidable dissipation — every real current pays I²R."
+      },
+      {
+        "stage": "Key principles",
+        "content": "P = VI = I²R = V²/R; H = I²Rt; 1 kWh = 3.6 MJ. · Joule heating is unavoidable dissipation — every real current pays I²R."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- P = VI = I²R = V²/R\n- H = I²Rt (Joule's law of heating)\n- 1 kWh = 3.6×10⁶ J · Power Formula Context: $P = I^2R$ is used when current is known (series circuits). $P = V^2/R$ is used when voltage is known (parallel circuits). Both are derived from $P = VI$ and Ohm's law; using the wrong one gives incorrect results because $V$ and $I$ are coupled through $R$. · Joule Heating is Irreversible: The power $P = I^2R$ dissipated in a resistor represents an irreversible conversion of electrical energy to heat. It cannot be recovered within the circuit. This is distinct from energy stored in inductors/capacitors or converted to mechanical work. · Energy Units: Electrical energy is measured in joules (SI) or kilowatt-hours (practical). $1 \\text{ kWh} = 3.6 \\times 10^6 \\text{ J}$. Power (watts) is the rate of energy transfer, not energy itself."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Watts in the Wire → 2. Fundamental Concepts → Deep dive: one watt, three formulas — pick by what is shared → 3. Conceptual Relationships"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Power Formula Context: $P = I^2R$ is used when current is known (series circuits). $P = V^2/R$ is used when voltage is known (parallel circuits). Both are derived from $P = VI$ and Ohm's law; using the wrong one gives incorrect results because $V$ and $I$ are coupled through $R$. · Joule Heating is Irreversible: The power $P = I^2R$ dissipated in a resistor represents an irreversible conversion of electrical energy to heat. It cannot be recovered within the circuit. This is distinct from energy stored in inductors/capacitors or converted to mechanical work. · Energy Units: Electrical energy is measured in joules (SI) or kilowatt-hours (practical). $1 \\text{ kWh} = 3.6 \\times 10^6 \\text{ J}$. Power (watts) is the rate of energy transfer, not energy itself."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "60 W bulb at 220 V — I ≈ 0.27 A, hot R ≈ 807 Ω. · Why do kettles need thick short elements while transmission lines want thin long ones... or do they?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "Choose the comparison formula by what's common in the circuit. · Bulb arithmetic: R = V²/P and I = P/V — a '100 W, 220 V' bulb has R = 484 Ω and I = 0.45 A; run it at 110 V and P drops to V²/R = 25 W (quarter power at half voltage), the dimmer-switch physics."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Electromotive force of a source, internal resistance",
+      "Read the core definition: Joule heating is unavoidable dissipation — every real current pays I²R.",
+      "Study 1. Topic Introduction — Watts in the Wire",
+      "Study 2. Fundamental Concepts",
+      "Study Deep dive: one watt, three formulas — pick by what is shared",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Watts in the Wire",
+        "2. Fundamental Concepts",
+        "Deep dive: one watt, three formulas — pick by what is shared",
+        "3. Conceptual Relationships"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "*…",
+        "**…",
+        "**E…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "*…",
+        "**…"
+      ],
+      "applications": [
+        "…",
+        "W…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "D…",
+        "Co…"
+      ],
+      "examFocus": [
+        "…",
+        "B…"
+      ]
+    },
+    "summary": "Electrical work W = qV becomes power $P = VI = I^2R = V^2/R$ (watt). Choose the form by what's common: in series compare I²R (bigger resistor dissipates more); in parallel compare V²/R (smaller resistor wins). Joule heating $H = I^2Rt$ converts electrical energy to heat — toasters by design, transmission losses by accident (hence high-voltage grids). Bulb ratings decode as I = P/V and R = V²/P (a 220 V, 100 W bulb draws 0.45 A through 484 Ω hot). The **kilowatt-hour**, 3.6×10⁶ J, is the commercial unit on every electricity bill."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**Numerical (3m): A 220 V, 60 W bulb: find I and hot resistance.** — I = 60/220 ≈ 0.27 A; R = 220²/60 ≈ 807 Ω.",
+      "***60 W bulb at 220 V*** — I ≈ 0.27 A, hot R ≈ 807 Ω.",
+      "Explain: P = VI = I²R = V²/R; H = I²Rt; 1 kWh = 3.6 MJ."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Work and power in electrical circuits\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Work and power in electrical circuits — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "P = VI = I²R = V²/R; H = I²Rt; 1 kWh = 3.6 MJ.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- P = VI = I²R = V²/R\n- H = I²Rt (Joule's law of heating)\n- 1 kWh = 3.6×10⁶ J",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Joule heating is unavoidable dissipation — every real current pays I²R.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Series → compare with I²R; parallel → compare with V²/R",
+          "pick the formula whose variable is common."
+        ],
+        [
+          "1 kWh = 3.6×10⁶ J",
+          "the meter's unit, not a power."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- P = VI = I²R = V²/R\n- H = I²Rt (Joule's law of heating)\n- 1 kWh = 3.6×10⁶ J",
+          "State symbols and conditions"
+        ],
+        [
+          "Condition / bound",
+          "Power Formula Context: $P = I^2R$ is used when current is known (series circuits). $P = V^2/R$ is used when voltage is known (parallel circuits). Both are derived from $P = VI$ and Ohm's law; using the wrong one gives in…",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Joule Heating is Irreversible: The power $P = I^2R$ dissipated in a resistor represents an irreversible conversion of electrical energy to heat. It cannot be recovered within the circuit. This is distinct from energy sto…",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Energy Units: Electrical energy is measured in joules (SI) or kilowatt-hours (practical). $1 \\text{ kWh} = 3.6 \\times 10^6 \\text{ J}$. Power (watts) is the rate of energy transfer, not energy itself.",
+          "Check before applying"
+        ],
+        [
+          "Exam shortcut",
+          "Bulb arithmetic: R = V²/P and I = P/V — a '100 W, 220 V' bulb has R = 484 Ω and I = 0.45 A; run it at 110 V and P drops to V²/R = 25 W (quarter power at half voltage), the dimmer-switch physics.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Power dissipated in a resistor is:",
+          "D",
+          "Equivalent forms."
+        ],
+        [
+          "Q2",
+          "In a series circuit, compare dissipation with:",
+          "B",
+          "I is common."
+        ],
+        [
+          "Q3",
+          "In a parallel circuit, compare with:",
+          "A",
+          "V is common."
+        ],
+        [
+          "Q4",
+          "1 kWh equals:",
+          "A",
+          "Kilowatt × hour."
+        ],
+        [
+          "Q5",
+          "A 220 V, 100 W bulb draws:",
+          "A",
+          "P/V."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Temperature–time heating curve",
+      "type": "line-graph",
+      "xAxis": "Time (with constant heat input)",
+      "yAxis": "Temperature (°C)",
+      "relation": "Flat plateaus occur during phase change (latent heat)",
+      "shapeDescription": "Rising line, horizontal plateau, rising line again",
+      "examUse": "Distinguish specific heat from latent heat",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Work and power in electrical circuits — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Work and power in electrical circuits DC Circuits diagram",
+      "schematic": true,
+      "nodes": [
+        "Electromotive force of a source, internal resistance",
+        "Work and power in electrical circuits",
+        "1. Topic Introduction — Watts in the Wire",
+        "2. Fundamental Concepts",
+        "Deep dive: one watt, three formulas — pick by what is shared",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Work and power in electrical circuits — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Work and power in electrical circuits labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "P = VI = I²R = V²/R; H = I²Rt; 1 kWh = 3.6 MJ.",
+        "- P = VI = I²R = V²/R\n- H = I²Rt (Joule's law of heating)\n- 1 kWh = 3.6×10⁶ J"
+      ],
+      "source": "hd-enrichment"
+    }
   ]
 }

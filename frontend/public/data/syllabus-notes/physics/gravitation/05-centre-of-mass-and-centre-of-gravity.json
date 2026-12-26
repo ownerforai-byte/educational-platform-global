@@ -294,60 +294,58 @@
   ],
   "mindmap": {
     "centralConcept": "Centre of mass and centre of gravity",
+    "classification": "NEB high priority",
     "branches": [
       {
-        "topic": "Level 1 — Foundation",
-        "subtopics": [
-          {
-            "name": "Centre of mass",
-            "points": [
-              "The point where the entire mass of a system may be considered concentrated for translational motion",
-              "For two masses, it divides the separation in inverse ratio to the masses",
-              "It is a property of the mass distribution alone"
-            ]
-          },
-          {
-            "name": "Centre of gravity",
-            "points": [
-              "The point where the total gravitational force may be considered to act",
-              "Coincides with the centre of mass in a uniform gravitational field",
-              "Differs from it only over distances where g varies appreciably"
-            ]
-          }
+        "topic": "Core definition",
+        "details": [
+          "The **centre of mass** $\\vec r_{COM} = \\sum m_i\\vec r_i/\\sum m_i$ is the point where a system's mass acts concentrated for translation; the **centre of gravity** is where the resultant weight acts (zero net gravitational torque). They coincide in a uniform gravitational field — all everyday cases — and separate only when g varies across the body, the COG then sitting slightly below the COM. The COM divides the line between two masses in the ratio $m_2:m_1$, may lie outside the material (a ring), and obeys $\\vec F_{ext} = M\\vec a_{COM}$, which is momentum conservation restated. Stability is a COG story: a body topples when the vertical through its COG leaves its base.",
+          "**The whole body acts as a point mass at its COM** for translational motion and two-body orbits.",
+          "$\\vec r_{COM} = \\sum m_i\\vec r_i/\\sum m_i$; COG = point of zero gravitational torque.",
+          "They coincide when g is uniform; COG sits below COM for tall structures."
         ]
       },
       {
-        "topic": "Level 2 — Core",
-        "subtopics": [
-          {
-            "name": "Formulas",
-            "points": [
-              "x_cm = (m1 x1 + m2 x2)/(m1 + m2)",
-              "For a uniform body the centre of mass is at its geometric centre",
-              "For a hollow shape it may lie outside the material"
-            ]
-          },
-          {
-            "name": "Stability",
-            "points": [
-              "A body topples when its centre of gravity falls outside its base",
-              "Lower centre of gravity and wider base mean greater stability",
-              "Explains why racing cars are built low and wide"
-            ]
-          }
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Where an Object \"Is\"",
+          "2. Fundamental Concepts",
+          "Deep dive: one point that behaves like the whole body",
+          "3. Conceptual Relationships",
+          "\"The centre of gravity is the point at which the resultant weight of the body acts.\""
         ]
       },
       {
-        "topic": "Level 3 — Upgraded",
-        "subtopics": [
-          {
-            "name": "Motion of the centre of mass",
-            "points": [
-              "The centre of mass moves as if all external forces acted on all the mass there",
-              "Internal forces cannot change the motion of the centre of mass",
-              "Explains why a exploding shell's fragments have a centre of mass continuing on the original parabola"
-            ]
-          }
+        "topic": "Formulas & rules",
+        "details": [
+          "- r_COM = Σmᵢrᵢ/Σmᵢ\n- Two bodies: x = m₂d/(m₁+m₂) from m₁\n- F_ext = M a_COM"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***2 kg + 6 kg at 2 m apart*** → COM 1.5 m from the 2 kg mass."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**COM vs COG:** COM is mass-weighted position; COG is weight-torque-weighted position — identical only in a uniform g field.",
+          "**COM can be empty space:** a ring's COM is at its hollow centre."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"COM divides the join in ratio m₂:m₁ — closer to heavier.\"",
+          "Most likely: the distinction question and a two-mass COM calculation."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**Numerical (3m): Masses 1 kg, 2 kg, 3 kg sit at x = 0, 1, 2 m. Find the COM.** — x = (1×0 + 2×1 + 3×2)/6 = 8/6 = 1.33 m."
         ]
       }
     ]
@@ -428,6 +426,335 @@
       "caption": "Tidal forces — Earth and Moon",
       "imageUrl": null,
       "searchQuery": "tidal forces moon earth bulge diagram"
+    },
+    {
+      "title": "Centre of mass and centre of gravity — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Centre of mass and centre of gravity Gravitation diagram",
+      "schematic": true,
+      "nodes": [
+        "Variation in value of 'g' due to altitude and depth",
+        "Centre of mass and centre of gravity",
+        "1. Topic Introduction — Where an Object \"Is\"",
+        "2. Fundamental Concepts",
+        "Deep dive: one point that behaves like the whole body",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Centre of mass and centre of gravity — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Centre of mass and centre of gravity labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "$\\vec r_{COM} = \\sum m_i\\vec r_i/\\sum m_i$; COG = point of zero gravitational torque.",
+        "They coincide when g is uniform; COG sits below COM for tall structures.",
+        "- r_COM = Σmᵢrᵢ/Σmᵢ\n- Two bodies: x = m₂d/(m₁+m₂) from m₁\n- F_ext = M a_COM"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "gravitation",
+    "syllabusIndex": 17,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Gravitational field strength",
+      "Gravitational potential; gravitational potential energy",
+      "Variation in value of 'g' due to altitude and depth"
+    ],
+    "leadsTo": [
+      "Motion of a satellite: orbital velocity and time period of the satellite",
+      "Escape velocity",
+      "Potential and kinetic energy of the satellite"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Gravitation",
+    "nebPriorityScore": 82,
+    "nebPriorityTier": "high",
+    "nebPriorityRank": 17,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Gravitation), \"Centre of mass and centre of gravity\" is a quantitative concept topic. It builds on: Gravitational potential; gravitational potential energy; Variation in value of 'g' due to altitude and depth. It prepares the learner for: Motion of a satellite: orbital velocity and time period of the satellite; Escape velocity. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "The whole body acts as a point mass at its COM for translational motion and two-body orbits.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Gravitational potential; gravitational potential energy and Variation in value of 'g' due to altitude and depth before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "The whole body acts as a point mass at its COM for translational motion and two-body orbits."
+      },
+      {
+        "stage": "Key principles",
+        "content": "$\\vec r_{COM} = \\sum m_i\\vec r_i/\\sum m_i$; COG = point of zero gravitational torque. · They coincide when g is uniform; COG sits below COM for tall structures. · The whole body acts as a point mass at its COM for translational motion and two-body orbits."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- r_COM = Σmᵢrᵢ/Σmᵢ\n- Two bodies: x = m₂d/(m₁+m₂) from m₁\n- F_ext = M a_COM"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Where an Object \"Is\" → 2. Fundamental Concepts → Deep dive: one point that behaves like the whole body → 3. Conceptual Relationships"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "2 kg + 6 kg at 2 m apart → COM 1.5 m from the 2 kg mass. · Why does a leaning tower not topple until its COG line leaves the base?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "Most likely: the distinction question and a two-mass COM calculation. · \"COM divides the join in ratio m₂:m₁ — closer to heavier.\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Variation in value of 'g' due to altitude and depth",
+      "Read the core definition: The whole body acts as a point mass at its COM for translational motion and two-body orbits.",
+      "Study 1. Topic Introduction — Where an Object \"Is\"",
+      "Study 2. Fundamental Concepts",
+      "Study Deep dive: one point that behaves like the whole body",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Where an Object \"Is\"",
+        "2. Fundamental Concepts",
+        "Deep dive: one point that behaves like the whole body",
+        "3. Conceptual Relationships"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "W…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "D…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "The **centre of mass** $\\vec r_{COM} = \\sum m_i\\vec r_i/\\sum m_i$ is the point where a system's mass acts concentrated for translation; the **centre of gravity** is where the resultant weight acts (zero net gravitational torque). They coincide in a uniform gravitational field — all everyday cases — and separate only when g varies across the body, the COG then sitting slightly below the COM. The COM divides the line between two masses in the ratio $m_2:m_1$, may lie outside the material (a ring), and obeys $\\vec F_{ext} = M\\vec a_{COM}$, which is momentum conservation restated. Stability is a COG story: a body topples when the vertical through its COG leaves its base."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**Numerical (3m): Masses 1 kg, 2 kg, 3 kg sit at x = 0, 1, 2 m. Find the COM.** — x = (1×0 + 2×1 + 3×2)/6 = 8/6 = 1.33 m.",
+      "***2 kg + 6 kg at 2 m apart*** → COM 1.5 m from the 2 kg mass.",
+      "Explain: $\\vec r_{COM} = \\sum m_i\\vec r_i/\\sum m_i$; COG = point of zero gravitational torque.",
+      "Explain: They coincide when g is uniform; COG sits below COM for tall structures."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Centre of mass and centre of gravity\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Centre of mass and centre of gravity — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "$\\vec r_{COM} = \\sum m_i\\vec r_i/\\sum m_i$; COG = point of zero gravitational torque.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "They coincide when g is uniform; COG sits below COM for tall structures.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- r_COM = Σmᵢrᵢ/Σmᵢ\n- Two bodies: x = m₂d/(m₁+m₂) from m₁\n- F_ext = M a_COM",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "The whole body acts as a point mass at its COM for translational motion and two-body orbits.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "COM vs COG",
+          "COM is mass-weighted position; COG is weight-torque-weighted position — identical only in a uniform g field."
+        ],
+        [
+          "COM can be empty space",
+          "a ring's COM is at its hollow centre."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- r_COM = Σmᵢrᵢ/Σmᵢ\n- Two bodies: x = m₂d/(m₁+m₂) from m₁\n- F_ext = M a_COM",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "\"COM divides the join in ratio m₂:m₁ — closer to heavier.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The centre of mass of a uniform ring lies:",
+          "B",
+          "Symmetry places it at the geometric centre."
+        ],
+        [
+          "Q2",
+          "COM and COG coincide when:",
+          "B",
+          "Uniform field makes the g-weighting identical."
+        ],
+        [
+          "Q3",
+          "Masses 2 kg and 6 kg, 2 m apart — COM from the 2 kg mass:",
+          "C",
+          "x = 6×2/8 = 1.5 m."
+        ],
+        [
+          "Q4",
+          "The COM of an isolated system:",
+          "B",
+          "No external force → constant COM velocity."
+        ],
+        [
+          "Q5",
+          "A body topples when:",
+          "B",
+          "Torque about the base edge then overturns it."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Centre of mass and centre of gravity — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Centre of mass and centre of gravity Gravitation diagram",
+      "schematic": true,
+      "nodes": [
+        "Variation in value of 'g' due to altitude and depth",
+        "Centre of mass and centre of gravity",
+        "1. Topic Introduction — Where an Object \"Is\"",
+        "2. Fundamental Concepts",
+        "Deep dive: one point that behaves like the whole body",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Centre of mass and centre of gravity — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Centre of mass and centre of gravity labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "$\\vec r_{COM} = \\sum m_i\\vec r_i/\\sum m_i$; COG = point of zero gravitational torque.",
+        "They coincide when g is uniform; COG sits below COM for tall structures.",
+        "- r_COM = Σmᵢrᵢ/Σmᵢ\n- Two bodies: x = m₂d/(m₁+m₂) from m₁\n- F_ext = M a_COM"
+      ],
+      "source": "hd-enrichment"
     }
   ]
 }

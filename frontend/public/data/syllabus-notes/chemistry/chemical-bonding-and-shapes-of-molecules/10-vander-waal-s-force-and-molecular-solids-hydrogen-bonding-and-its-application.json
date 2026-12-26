@@ -299,69 +299,59 @@
     ]
   },
   "mindmap": {
-    "centralConcept": "Intermolecular forces — the weak forces that decide physical state",
+    "centralConcept": "Vander Waal's force and molecular solids; hydrogen bonding and its application",
+    "classification": "NEB medium priority",
     "branches": [
       {
-        "topic": "Level 1 — Foundation: the hierarchy",
-        "subtopics": [
-          {
-            "name": "Strength order",
-            "points": [
-              "Hydrogen bond > dipole-dipole > London dispersion forces",
-              "All are far weaker than covalent bonds, typically under 40 kJ/mol",
-              "They determine melting point, boiling point and solubility, not molecular identity"
-            ]
-          },
-          {
-            "name": "London dispersion forces",
-            "points": [
-              "Instantaneous dipole-induced dipole attraction present in all molecules",
-              "Strength increases with the number of electrons and surface area",
-              "Explains why boiling point rises down a noble gas group"
-            ]
-          }
+        "topic": "Core definition",
+        "details": [
+          "Between molecules, the forces are a ladder: **London dispersion** (universal, growing with electron count — the reason I₂ is solid and Cl₂ gaseous), **Debye** and **Keesom** dipole terms, and above them the **hydrogen bond** — X–H ⋯ Y where X and Y are small, electronegative F, O or N, worth 5–40 kJ mol⁻¹. Molecular solids (I₂, dry ice, naphthalene) are soft, volatile insulators because only these weak forces bind them. Hydrogen bonding's fingerprints are the boiling-point anomalies: water's four-connected network lifts H₂O to 100 °C against H₂S's −60 °C (NEB 2024), HF to 19.5 °C against HCl's −85 °C, NH₃ to −33 °C against PH₃'s −87.7 °C (NEB 2024). The same network freezes into ice's open tetrahedral lattice — 0.92 g cm⁻³, floating, lake-insulating. And architecture matters as much as presence: o-nitrophenol spends its H-bond internally (steam-volatile) while para associates externally (high bp), and DNA stores its code in two-versus-three H-bond pairs. Weak forces, large consequences.",
+          "Two anomalous-property generators: (1) H-bond count per molecule — water's four-connectivity beats HF's chains and NH₃'s lower donor capacity, which is why water's bp rise is the largest of the trio; (2) intramolecular H-bonds subtract from intermolecular association.",
+          "Intermolecular ladder: London dispersion (universal, ∝ polarisability/size) < Debye < Keesom < hydrogen bond (5–40 kJ mol⁻¹, X–H ⋯ Y with F/O/N). Molecular solids: soft, low mp, insulators (I₂, dry ice, naphthalene). Water: 4-connected H-bond network → bp 100 °C vs H₂S −60 °C (NEB 2024); HF 19.5 vs HCl −85; NH₃ −33 vs PH₃ −87.7 (NEB 2024). Ice: open tetrahedral lattice, 0.92 g cm⁻³, floats. o-Nitrophenol intramolecular → steam-volatile; para intermolecular → high bp. Dispersion ladder: F₂ −188 → I₂ 184 °C."
         ]
       },
       {
-        "topic": "Level 2 — Core: hydrogen bonding",
-        "subtopics": [
-          {
-            "name": "Conditions",
-            "points": [
-              "Hydrogen must be covalently bonded to a highly electronegative N, O or F",
-              "The H becomes strongly positive and attracts a lone pair on a neighbouring atom",
-              "Typical energy 10-40 kJ/mol, much stronger than other intermolecular forces"
-            ]
-          },
-          {
-            "name": "Consequences",
-            "points": [
-              "Water boils at 100 degrees Celsius, far above H2S at -60 degrees Celsius",
-              "Ice is less dense than water because the hydrogen-bonded lattice is open",
-              "Ethanol is miscible with water while ethane is not"
-            ]
-          }
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — The Weak Forces That Hold Matter Together",
+          "2. Fundamental Concepts",
+          "3. Scientific Definitions",
+          "4. Detailed Explanation",
+          "\"Hydrogen bonding is the electrostatic attraction between a hydrogen atom bonded to a highly electronegative atom (F, O, N) and a lone pair of another electronegative atom.\""
         ]
       },
       {
-        "topic": "Level 3 — Upgraded: applications",
-        "subtopics": [
-          {
-            "name": "Biological and material roles",
-            "points": [
-              "DNA base pairing (A-T two bonds, G-C three bonds) and protein secondary structure",
-              "Hydrogen bonding in nylon and in cellulose gives strength and water absorption",
-              "Anomalous properties of water: high specific heat, high surface tension, high latent heat"
-            ]
-          },
-          {
-            "name": "Intramolecular vs intermolecular",
-            "points": [
-              "Intramolecular hydrogen bonding (as in ortho-nitrophenol) lowers boiling point",
-              "Intermolecular hydrogen bonding (as in para-nitrophenol) raises it",
-              "This is a classic exam distinction"
-            ]
-          }
+        "topic": "Formulas & rules",
+        "details": [
+          "- H-bond energy: 5–40 kJ mol⁻¹ (vs O–H covalent 463)\n- Boiling points: H₂O 100, H₂S −60, HF 19.5, HCl −85, NH₃ −33, PH₃ −87.7 °C\n- Ice density 0.92 g cm⁻³ < water 1.00\n- Halogen bp: F₂ −188, Cl₂ −34, Br₂ 59, I₂ 184 °C"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***DNA's zipper*** — A=T held by 2 H-bonds, G≡C by 3: weak individually, but thousands in sequence give a stable double helix that still unzips for replication — hydrogen bonding doing information storage."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**H-bond strength vs covalent strength:** an H-bond is ~10× weaker than the O–H covalent bond (5–40 vs 463 kJ mol⁻¹) — boiling breaks H-bonds, not covalent bonds; water does not decompose at 100 °C.",
+          "**\"van der Waals\" as umbrella:** the term covers dispersion + Debye + Keesom; the hydrogen bond is usually treated separately because it is far stronger and directional."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "H-bond recipe: \"small + electronegative (F, O, N) + lone pair\". bp anomalies: H₂O 100, HF 19.5, NH₃ −33 — each far above its group neighbours. Ice density 0.92; o-nitrophenol steam-volatile.",
+          "For the water question, draw one central H₂O with four dashed H-bonds (2 donated, 2 accepted) — the diagram earns the \"network\" marks even before the comparison with H₂S."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**NEB 2024 (3m): What is hydrogen bonding? Explain why water has an unusually high boiling point.** — **Definition:** a hydrogen bond is the electrostatic attraction between a hydrogen atom covalently bonded to a small, highly electronegative atom (F, O or N) and a lone pair on another electronegative atom — written X–H ⋯ Y. It is weaker than a covalent bond (≈5–40 kJ mol⁻¹) but roughly ten times stronger than ordinary dipole or dispersion contacts. **Water:** each H₂O molecule has two O–H hydrogens to donate and two lone pairs on oxygen to accept — up to **four hydrogen bonds per molecule**, forming a tetrahedral three-dimensional network throughout the liquid. To vaporise water, a large fraction of this network must be broken, so the energy required is very large and the boiling point is pushed to **100 °C**. Its group neighbour H₂S cannot hydrogen-bond (sulphur is large and only weakly electronegative) and boils at **−60 °C** — a 160 °C gap attributable almost entirely to hydrogen bonding. HF (19.5 °C) and NH₃ (−33 °C) show the same anomaly.",
+          "**NEB 2024 (2m): Ammonia has a higher boiling point than phosphine (PH₃). Explain on the basis of molecular shape and bonding.** — Both molecules are pyramidal with a lone pair, but the bonding differs: in **NH₃** nitrogen is small and highly electronegative (3.0), the N–H bonds are strongly polar, and neighbouring molecules link through **N–H ⋯ N hydrogen bonds** — breaking these costs extra energy, so NH₃ boils at **−33 °C**. In **PH₃** phosphorus is larger and much less electronegative (2.1); P–H is nearly nonpolar, no hydrogen bonding is possible, and only weak dispersion/dipole forces hold the molecules — bp **−87.7 °C**. The ≈55 °C difference is the hydrogen-bond signature of ammonia."
         ]
       }
     ]
@@ -424,6 +414,313 @@
       "caption": "Resonance structures (benzene)",
       "imageUrl": null,
       "searchQuery": "benzene resonance structures delocalized electrons diagram"
+    },
+    {
+      "title": "Vander Waal's force and molecular solids; hydrogen bonding and its application — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Vander Waal's force and molecular solids; hydrogen bonding and its application Chemical Bonding and Shapes of Molecules diagram",
+      "schematic": true,
+      "nodes": [
+        "Bond characteristics: bond length, ionic character, dipole moment",
+        "Vander Waal's force and molecular solids; hydrogen bonding and its application",
+        "1. Topic Introduction — The Weak Forces That Hold Matter Together",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Vander Waal's force and molecular solids; hydrogen bonding and its application — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Vander Waal's force and molecular solids; hydrogen bonding and its application labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Intermolecular ladder: London dispersion (universal, ∝ polarisability/size) < Debye < Keesom < hydrogen bond (5–40 kJ mol⁻¹, X–H ⋯ Y with F/O/N). Molecular solids: soft, low mp, insulators (I₂, dry ice, naphthalene). Water: 4-connected H-bond network → bp 100 °C vs H₂S −60 °C (NEB 2024); HF 19.5 vs HCl −85; NH₃ −33 vs PH₃ −87.7 (NEB 2024). Ice: open tetrahedral lattice, 0.92 g cm⁻³, floats. o-Nitrophenol intramolecular → steam-volatile; para intermolecular → high bp. Dispersion ladder: F₂ −188 → I₂ 184 °C.",
+        "- H-bond energy: 5–40 kJ mol⁻¹ (vs O–H covalent 463)\n- Boiling points: H₂O 100, H₂S −60, HF 19.5, HCl −85, NH₃ −33, PH₃ −87.7 °C\n- Ice density 0.92 g cm⁻³ < water 1.00\n- Halogen bp: F₂ −188, Cl₂ −34, Br₂ 59, I₂ 184 °C"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "chemical-bonding-and-shapes-of-molecules",
+    "syllabusIndex": 49,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Elementary idea of Valence Bond Theory",
+      "Hybridization involving s and p orbitals only",
+      "Bond characteristics: bond length, ionic character, dipole moment"
+    ],
+    "leadsTo": [
+      "Metallic bonding and properties of metallic solids"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Application & impact",
+    "bloomLevel": "Evaluate",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Chemical Bonding and Shapes of Molecules",
+    "nebPriorityScore": 67,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 49,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (Chemical Bonding and Shapes of Molecules), \"Vander Waal's force and molecular solids; hydrogen bonding and its application\" is a application & impact topic. It builds on: Hybridization involving s and p orbitals only; Bond characteristics: bond length, ionic character, dipole moment. It prepares the learner for: Metallic bonding and properties of metallic solids. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Two anomalous-property generators: (1) H-bond count per molecule — water's four-connectivity beats HF's chains and NH₃'s lower donor capacity, which is why water's bp rise is the largest of the trio; (2) intramolecular H-bonds subtract from intermolecular association.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Hybridization involving s and p orbitals only and Bond characteristics: bond length, ionic character, dipole moment before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Two anomalous-property generators: (1) H-bond count per molecule — water's four-connectivity beats HF's chains and NH₃'s lower donor capacity, which is why water's bp rise is the largest of the trio; (2) intramolecular H-bonds subtract from intermolecular association."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Intermolecular ladder: London dispersion (universal, ∝ polarisability/size) < Debye < Keesom < hydrogen bond (5–40 kJ mol⁻¹, X–H ⋯ Y with F/O/N). Molecular solids: soft, low mp, insulators (I₂, dry ice, naphthalene). Water: 4-connected H-bond network → bp 100 °C vs H₂S −60 °C (NEB 2024); HF 19.5 vs HCl −85; NH₃ −33 vs PH₃ −87.7 (NEB 2024). Ice: open tetrahedral lattice, 0.92 g cm⁻³, floats. o-Nitrophenol intramolecular → steam-volatile; para intermolecular → high bp. Dispersion ladder: F₂ −188 → I₂ 184 °C. · Two anomalous-property generators: (1) H-bond count per molecule — water's four-connectivity beats HF's chains and NH₃'s lower donor capacity, which is why water's bp rise is the largest of the trio; (2) intramolecular H-bonds subtract from intermolecular association."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- H-bond energy: 5–40 kJ mol⁻¹ (vs O–H covalent 463)\n- Boiling points: H₂O 100, H₂S −60, HF 19.5, HCl −85, NH₃ −33, PH₃ −87.7 °C\n- Ice density 0.92 g cm⁻³ < water 1.00\n- Halogen bp: F₂ −188, Cl₂ −34, Br₂ 59, I₂ 184 °C"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — The Weak Forces That Hold Matter Together → 2. Fundamental Concepts → 3. Scientific Definitions → 4. Detailed Explanation"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "DNA's zipper — A=T held by 2 H-bonds, G≡C by 3: weak individually, but thousands in sequence give a stable double helix that still unzips for replication — hydrogen bonding doing information storage. · Why is the boiling point of ethanol (78 °C) far above that of its isomer dimethyl ether (−24 °C)? · Account for the boiling-point climb F₂ → I₂ using dispersion-force reasoning."
+      },
+      {
+        "stage": "Exam link",
+        "content": "For the water question, draw one central H₂O with four dashed H-bonds (2 donated, 2 accepted) — the diagram earns the \"network\" marks even before the comparison with H₂S. · H-bond recipe: \"small + electronegative (F, O, N) + lone pair\". bp anomalies: H₂O 100, HF 19.5, NH₃ −33 — each far above its group neighbours. Ice density 0.92; o-nitrophenol steam-volatile."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Bond characteristics: bond length, ionic character, dipole moment",
+      "Read the core definition: Two anomalous-property generators: (1) H-bond count per molecule — water's four-connectivity beats HF's chains and NH₃'s lower donor capacit…",
+      "Study 1. Topic Introduction — The Weak Forces That Hold Matter Together",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Scientific Definitions",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "T…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — The Weak Forces That Hold Matter Together",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "4. Detailed Explanation"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "W…",
+        "Ac…",
+        "Exp…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "Arr…"
+      ],
+      "examFocus": [
+        "…",
+        "H…"
+      ]
+    },
+    "summary": "Between molecules, the forces are a ladder: **London dispersion** (universal, growing with electron count — the reason I₂ is solid and Cl₂ gaseous), **Debye** and **Keesom** dipole terms, and above them the **hydrogen bond** — X–H ⋯ Y where X and Y are small, electronegative F, O or N, worth 5–40 kJ mol⁻¹. Molecular solids (I₂, dry ice, naphthalene) are soft, volatile insulators because only these weak forces bind them. Hydrogen bonding's fingerprints are the boiling-point anomalies: water's four-connected network lifts H₂O to 100 °C against H₂S's −60 °C (NEB 2024), HF to 19.5 °C against HCl's −85 °C, NH₃ to −33 °C against PH₃'s −87.7 °C (NEB 2024). The same network freezes into ice's open tetrahedral lattice — 0.92 g cm⁻³, floating, lake-insulating. And architecture matters as much as presence: o-nitrophenol spends its H-bond internally (steam-volatile) while para associates externally (high bp), and DNA stores its code in two-versus-three H-bond pairs. Weak forces, large consequences."
+  },
+  "comprehension": {
+    "bloomLevel": "Evaluate",
+    "conceptualQuestions": [
+      "**NEB 2024 (3m): What is hydrogen bonding? Explain why water has an unusually high boiling point.** — **Definition:** a hydrogen bond is the electrostatic attraction between a hydrogen atom covalently bonded to a small, highly electronegative atom (F, O or N) and a lone pair on another electronegative atom — written X–H ⋯ Y. It is weaker than a covalent bond (≈5–40 kJ mol⁻¹) but roughly ten times stronger than ordinary dipole or dispersion contacts. **Water:** each H₂O molecule has two O–H hydrogens to donate and two lone pairs on oxygen to accept — up to **four hydrogen bonds per molecule**, forming a tetrahedral three-dimensional network throughout the liquid. To vaporise water, a large fraction of this network must be broken, so the energy required is very large and the boiling point is pushed to **100 °C**. Its group neighbour H₂S cannot hydrogen-bond (sulphur is large and only weakly electronegative) and boils at **−60 °C** — a 160 °C gap attributable almost entirely to hydrogen bonding. HF (19.5 °C) and NH₃ (−33 °C) show the same anomaly.",
+      "**NEB 2024 (2m): Ammonia has a higher boiling point than phosphine (PH₃). Explain on the basis of molecular shape and bonding.** — Both molecules are pyramidal with a lone pair, but the bonding differs: in **NH₃** nitrogen is small and highly electronegative (3.0), the N–H bonds are strongly polar, and neighbouring molecules link through **N–H ⋯ N hydrogen bonds** — breaking these costs extra energy, so NH₃ boils at **−33 °C**. In **PH₃** phosphorus is larger and much less electronegative (2.1); P–H is nearly nonpolar, no hydrogen bonding is possible, and only weak dispersion/dipole forces hold the molecules — bp **−87.7 °C**. The ≈55 °C difference is the hydrogen-bond signature of ammonia.",
+      "**NEB-style (2m): Why is ice less dense than liquid water, and what follows for aquatic life?** — In ice, every oxygen atom is tetrahedrally hydrogen-bonded to four neighbouring oxygens, producing an **open hexagonal lattice** with about 11% empty space; density ≈ **0.92 g cm⁻³**. On melting, part of the H-bond network collapses and molecules pack more closely — liquid water is denser (**1.00 g cm⁻³**), so ice floats. Consequence: ponds and lakes freeze from the surface downward; the floating ice layer insulates the water beneath, letting fish and aquatic plants survive winter — a small density anomaly with ecosystem-scale consequences.",
+      "***DNA's zipper*** — A=T held by 2 H-bonds, G≡C by 3: weak individually, but thousands in sequence give a stable double helix that still unzips for replication — hydrogen bonding doing information storage.",
+      "Explain: Intermolecular ladder: London dispersion (universal, ∝ polarisability/size) < Debye < Keesom < hydrogen bond (5–40 kJ mol⁻¹, X–H ⋯ Y with F/O/N). Molecular solids: soft, low mp, insulators (I₂, dry ice, naphthalene). Water: 4-connected H-bond network → bp 100 °C vs H₂S −60 °C (NEB 2024); HF 19.5 vs HCl −85; NH₃ −33 vs PH₃ −87.7 (NEB 2024). Ice: open tetrahedral lattice, 0.92 g cm⁻³, floats. o-Nitrophenol intramolecular → steam-volatile; para intermolecular → high bp. Dispersion ladder: F₂ −188 → I₂ 184 °C."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Vander Waal's force and molecular solids; hydrogen bonding and its application\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Vander Waal's force and molecular solids; hydrogen bonding and its application — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Intermolecular ladder: London dispersion (universal, ∝ polarisability/size) < Debye < Keesom < hydrogen bond (5–40 kJ mol⁻¹, X–H ⋯ Y with F/O/N). Molecular solids: soft, low mp, insulators (I₂, dry ice, naphthalene). Wat…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- H-bond energy: 5–40 kJ mol⁻¹ (vs O–H covalent 463)\n- Boiling points: H₂O 100, H₂S −60, HF 19.5, HCl −85, NH₃ −33, PH₃ −87.7 °C\n- Ice density 0.92 g cm⁻³ < water 1.00\n- Halogen bp: F₂ −188, Cl₂ −34, Br₂ 59, I₂ 184 °C",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Two anomalous-property generators: (1) H-bond count per molecule — water's four-connectivity beats HF's chains and NH₃'s lower donor capacity, which is why water's bp rise is the largest of the trio; (2) intramolecular H…",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "H-bond strength vs covalent strength",
+          "an H-bond is ~10× weaker than the O–H covalent bond (5–40 vs 463 kJ mol⁻¹) — boiling breaks H-bonds, not covalent bonds; water does not decompose at 100 °C."
+        ],
+        [
+          "\"van der Waals\" as umbrella",
+          "the term covers dispersion + Debye + Keesom; the hydrogen bond is usually treated separately because it is far stronger and directional."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- H-bond energy: 5–40 kJ mol⁻¹ (vs O–H covalent 463)\n- Boiling points: H₂O 100, H₂S −60, HF 19.5, HCl −85, NH₃ −33, PH₃ −87.7 °C\n- Ice density 0.92 g cm⁻³ < water 1.00\n- Halogen bp: F₂ −188, Cl₂ −34, Br₂ 59, I₂ 184 °C",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "H-bond recipe: \"small + electronegative (F, O, N) + lone pair\". bp anomalies: H₂O 100, HF 19.5, NH₃ −33 — each far above its group neighbours. Ice density 0.92; o-nitrophenol steam-volatile.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Hydrogen bonding is strongest in:",
+          "B",
+          "F/O/N + H."
+        ],
+        [
+          "Q2",
+          "Dipole moment units are:",
+          "A",
+          "D."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Force–acceleration relation",
+      "type": "line-graph",
+      "xAxis": "Net force (N)",
+      "yAxis": "Acceleration (m/s²)",
+      "relation": "F = ma (linear through origin, slope = 1/m)",
+      "shapeDescription": "Straight line through origin; steeper for smaller mass",
+      "examUse": "Interpret slope and predict change when mass doubles",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Vander Waal's force and molecular solids; hydrogen bonding and its application — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Vander Waal's force and molecular solids; hydrogen bonding and its application Chemical Bonding and Shapes of Molecules diagram",
+      "schematic": true,
+      "nodes": [
+        "Bond characteristics: bond length, ionic character, dipole moment",
+        "Vander Waal's force and molecular solids; hydrogen bonding and its application",
+        "1. Topic Introduction — The Weak Forces That Hold Matter Together",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Vander Waal's force and molecular solids; hydrogen bonding and its application — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Vander Waal's force and molecular solids; hydrogen bonding and its application labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Intermolecular ladder: London dispersion (universal, ∝ polarisability/size) < Debye < Keesom < hydrogen bond (5–40 kJ mol⁻¹, X–H ⋯ Y with F/O/N). Molecular solids: soft, low mp, insulators (I₂, dry ice, naphthalene). Water: 4-connected H-bond network → bp 100 °C vs H₂S −60 °C (NEB 2024); HF 19.5 vs HCl −85; NH₃ −33 vs PH₃ −87.7 (NEB 2024). Ice: open tetrahedral lattice, 0.92 g cm⁻³, floats. o-Nitrophenol intramolecular → steam-volatile; para intermolecular → high bp. Dispersion ladder: F₂ −188 → I₂ 184 °C.",
+        "- H-bond energy: 5–40 kJ mol⁻¹ (vs O–H covalent 463)\n- Boiling points: H₂O 100, H₂S −60, HF 19.5, HCl −85, NH₃ −33, PH₃ −87.7 °C\n- Ice density 0.92 g cm⁻³ < water 1.00\n- Halogen bp: F₂ −188, Cl₂ −34, Br₂ 59, I₂ 184 °C"
+      ],
+      "source": "hd-enrichment"
     }
   ]
 }

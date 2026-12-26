@@ -292,6 +292,413 @@
     {
       "caption": "Fundamental theorem of calculus area",
       "searchQuery": "fundamental theorem calculus area under curve integral"
+    },
+    {
+      "title": "Derivatives: derivative of a function, derivatives of algebraic, trigonometric, inverse trigonometric, exponential and logarithmic functions by definition (simple forms) — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Derivatives: derivative of a function, derivatives of algebraic, trigonometric, inverse trigonometric, exponential and logarithmic functions by definition (simple forms) Calculus diagram",
+      "schematic": true,
+      "nodes": [
+        "Continuity of a function, types of discontinuity, graphs of discontinuous function",
+        "Derivatives: derivative of a function, derivatives of algebraic, trigonometric, inverse trigonometric, exponential and logarithmic functions by definition (simple forms)",
+        "1. Topic Introduction — The Extended Derivative Table",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Derivatives: derivative of a function, derivatives of algebraic, trigonometric, inverse trigonometric, exponential and logarithmic functions by definition (simple forms) — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Derivatives: derivative of a function, derivatives of algebraic, trigonometric, inverse trigonometric, exponential and logarithmic functions by definition (simple forms) labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Inverse trig derivatives: (sin^-1 x)' = 1/sqrt(1-x^2); (cos^-1 x)' = -1/sqrt(1-x^2); (tan^-1 x)' = 1/(1+x^2); (cot^-1 x)' = -1/(1+x^2); (sec^-1 x)' = 1/(|x| sqrt(x^2-1)); (cosec^-1 x)' = -1/(|x| sqrt(x^2-1)). Co-functions carry minus signs. Inverse-engine theorem: (f^-1)'(y) = 1/f'(x) at y = f(x) - derives the whole set. Exp/log: (e^x)' = e^x (from (e^h-1)/h -> 1); (a^x)' = a^x ln a; (ln x)' = 1/x; (log_a x)' = 1/(x ln a). Base e kills the constant; general bases pay ln a. Chain rule wraps everything: d/dx sin^-1(u) = u'/sqrt(1-u^2), d/dx ln(u) = u'/u, d/dx e^u = e^u u'.",
+        "(sin⁻¹x)′ = 1/√(1−x²); (tan⁻¹x)′ = 1/(1+x²); co-forms negate",
+        "(eˣ)′ = eˣ; (aˣ)′ = aˣ ln a; (ln x)′ = 1/x; (log_a x)′ = 1/(x ln a)"
+      ],
+      "source": "hd-enrichment"
     }
-  ]
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "mathematics",
+    "unitId": "calculus",
+    "syllabusIndex": 3,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Limits and continuity: limits of a function, indeterminate forms, algebraic properties of limits (without proof), basic theorems on limits of algebraic, trigonometric, exponential and logarithmic functions",
+      "Continuity of a function, types of discontinuity, graphs of discontinuous function"
+    ],
+    "leadsTo": [
+      "Rules of differentiation; derivatives of parametric and implicit functions; higher order derivatives",
+      "Geometric interpretation of derivative; monotonicity of a function, interval of monotonicity, extreme values of a function, concavity, points of inflection",
+      "Anti-derivatives: integration using basic integrals, integration by substitution and by parts methods"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "mathematics",
+    "category": "Derivation & proof",
+    "bloomLevel": "Apply",
+    "difficulty": "Advanced",
+    "nebContentArea": "Calculus",
+    "nebPriorityScore": 98,
+    "nebPriorityTier": "high",
+    "nebPriorityRank": 3,
+    "nebQuestionNumbers": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group A MCQ (1 mark) / Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Mathematics (Calculus), \"Derivatives: derivative of a function, derivatives of algebraic, trigonometric, inverse trigonometric, exponential and logarithmic functions by definition (simple forms)\" is a derivation & proof topic. It builds on: Limits and continuity: limits of a function, indeterminate forms, algebraic properties of limits (without proof), basic theorems on limits of algebraic, trigonometric, exponential and logarithmic functions; Continuity of a function, types of discontinuity, graphs of discontinuous function. It prepares the learner for: Rules of differentiation; derivatives of parametric and implicit functions; higher order derivatives; Geometric interpretation of derivative; monotonicity of a function, interval of monotonicity, extreme values of a function, concavity, points of inflection. NEB asks it through Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "The inverse-engine rule (f^-1)' = 1/f' derives the entire inverse-trig table from the trig table - one theorem, six derivatives.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Limits and continuity: limits of a function, indeterminate forms, algebraic properties of limits (without proof), basic theorems on limits of algebraic, trigonometric, exponential and logarithmic functions and Continuity of a function, types of discontinuity, graphs of discontinuous function before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "The inverse-engine rule (f^-1)' = 1/f' derives the entire inverse-trig table from the trig table - one theorem, six derivatives."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Inverse trig derivatives: (sin^-1 x)' = 1/sqrt(1-x^2); (cos^-1 x)' = -1/sqrt(1-x^2); (tan^-1 x)' = 1/(1+x^2); (cot^-1 x)' = -1/(1+x^2); (sec^-1 x)' = 1/(|x| sqrt(x^2-1)); (cosec^-1 x)' = -1/(|x| sqrt(x^2-1)). Co-functions carry minus signs. Inverse-engine theorem: (f^-1)'(y) = 1/f'(x) at y = f(x) - derives the whole set. Exp/log: (e^x)' = e^x (from (e^h-1)/h -> 1); (a^x)' = a^x ln a; (ln x)' = 1/x; (log_a x)' = 1/(x ln a). Base e kills the constant; general bases pay ln a. Chain rule wraps everything: d/dx sin^-1(u) = u'/sqrt(1-u^2), d/dx ln(u) = u'/u, d/dx e^u = e^u u'. · The inverse-engine rule (f^-1)' = 1/f' derives the entire inverse-trig table from the trig table - one theorem, six derivatives."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "(sin⁻¹x)′ = 1/√(1−x²); (tan⁻¹x)′ = 1/(1+x²); co-forms negate · (eˣ)′ = eˣ; (aˣ)′ = aˣ ln a; (ln x)′ = 1/x; (log_a x)′ = 1/(x ln a) · chain: d/dx F(u) = F′(u)·u′"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — The Extended Derivative Table → 2. Fundamental Concepts → 3. Scientific Definitions → 4. Detailed Explanation"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Covers only: derivatives, derivative of a function, derivatives of algebraic, trigonometric (within Calculus). · Out of scope here: topics of neighbouring units in Mathematics — don't mix them. · State the limit / condition where a formula or rule stops being valid before applying it."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "The self-replicating base - e^x is the unique function equal to its own derivative: the (e^h - 1)/h -> 1 star is the whole story of why e rules calculus. · Differentiate ln(sin x). · Match d/dx log_a(sin x) to its MCQ options."
+      },
+      {
+        "stage": "Exam link",
+        "content": "For MCQs on log_a(sin x)-type derivatives, compute the chain rule fully then match - do not pattern-match partially differentiated options. · Co-functions: minus sign. tan^-1: no absolute value needed. a^x: multiply by ln a. Chain rule: outer table + inner derivative."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Continuity of a function, types of discontinuity, graphs of discontinuous function",
+      "Read the core definition: The inverse-engine rule (f^-1)' = 1/f' derives the entire inverse-trig table from the trig table - one theorem, six derivatives.",
+      "Study 1. Topic Introduction — The Extended Derivative Table",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Scientific Definitions",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "T…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — The Extended Derivative Table",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "4. Detailed Explanation"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "(…",
+        "ch…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "O…",
+        "St…",
+        "Lim…"
+      ],
+      "applications": [
+        "…",
+        "D…",
+        "Ma…",
+        "Dif…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "**N…"
+      ],
+      "examFocus": [
+        "…",
+        "C…"
+      ]
+    },
+    "summary": "The **extended table** completes the derivative alphabet. **Inverse trigonometric:** (sin⁻¹x)′ = 1/√(1−x²), (tan⁻¹x)′ = 1/(1+x²), with the **co-functions negated** (cos⁻¹, cot⁻¹, cosec⁻¹ carry minus signs) — all six derived from one theorem, the **inverse-engine rule** (f⁻¹)′ = 1/f′ (sin⁻¹ via 1/cos y = 1/√(1−x²); tan⁻¹ via cos²y = 1/(1+x²)). **Exponential/logarithmic:** (eˣ)′ = **eˣ** — the self-replicating base, certified by the star (eʰ−1)/h → 1; (aˣ)′ = aˣ ln a (the ln a tax); (ln x)′ = 1/x (the ln(1+h)/h star); (log_a x)′ = 1/(x ln a). The **chain rule** wraps the table: log_a(sin x) → cot x/ln a (NEB 2020 MCQ — compute fully, then match), ln(sin x) → **cot x** (NEB 2022), tan⁻¹(3x) → 3/(1+9x²), e^{−x²} → −2xe^{−x²}. Outer table, inner derivative — the whole art."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB 2020 (verified PYQ): d/dx [log_a(sin x)] equals: (choose the correct option). (1m)** — **Chain rule, outer first:** the outer function is log_a(u) with u = sin x; its derivative is 1/(u ln a) (the general-base log derivative, carrying the ln a tax). **Inner:** (sin x)′ = cos x. **Compose:** d/dx log_a(sin x) = [1/(sin x·ln a)]·cos x = **cos x/(sin x·ln a) = cot x/ln a**. **Option matching:** the correct option is the one displaying cot x (equivalently cos x/(sin x·log_e a)); any option lacking the cos x factor (such as a bare 1/(sin x·log_e a)) is the classic incomplete-chain distractor. **Moral:** compute the full chain, then match — never pattern-match half-differentiated options.",
+      "**NEB 2022 (verified PYQ): Find dy/dx for y = ln(sin x). (3m)** — **Chain rule:** the outer function is ln(u) with derivative 1/u; the inner is u = sin x with derivative cos x. **Compose:** dy/dx = (1/sin x)·cos x = **cos x/sin x = cot x**. **Domain note:** ln requires sin x > 0 (x in intervals where sine is positive); on that domain cot x is defined and the answer stands. **Cross-check:** at x = π/2, y = ln 1 = 0 and dy/dx = cot(π/2) = 0 — the log curve flattens exactly where sin x peaks ✓. The composition ln ∘ sin is the archetype of \"outer table, inner derivative\".",
+      "**NEB-style (2m): Differentiate (i) y = tan⁻¹(3x), (ii) y = e^{−x²}.** — **(i)** Outer: (tan⁻¹u)′ = 1/(1 + u²); inner u = 3x, u′ = 3. Compose: dy/dx = **3/(1 + 9x²)** — the coefficient lands in both numerator and inside the square. **(ii)** Outer: (eᵘ)′ = eᵘ (self-replicating); inner u = −x², u′ = −2x. Compose: dy/dx = **−2x·e^{−x²}** — the Gaussian bell's slope, negative for x > 0 and positive for x < 0, zero at the peak. Both are pure chain-rule applications: the extended table supplies the outer derivative, the inner function supplies u′.",
+      "**NEB-style (5m): Derive d/dx (sin⁻¹x) = 1/√(1 − x²) using the inverse-function relation, stating the domain carefully.** — **Setup:** let y = sin⁻¹x, so x = sin y with y ∈ [−π/2, π/2] (the principal branch — this is what makes the inverse a *function*). **Differentiate implicitly with respect to x:** cos y·(dy/dx) = 1 ⟹ dy/dx = 1/cos y. **Express in x:** on the principal branch cos y ≥ 0 (y ∈ [−π/2, π/2]), so cos y = +√(1 − sin²y) = **√(1 − x²)** — the positive root is forced by the branch. **Result: dy/dx = 1/√(1 − x²)**, valid for |x| < 1 ∎. **Domain depth:** at x = ±1 the denominator vanishes ⟹ the derivative blows up — these are exactly where sin y has horizontal tangents (y = ±π/2), the inverse-engine rule's warning made visible. The formula is the trig table plus the reciprocal, with the branch supplying every sign.",
+      "**NEB-style (5m): Using first principles, prove that d/dx (aˣ) = aˣ ln a, and deduce the derivative of eˣ.** — **Definition:** f′(x) = lim_{h→0} [a^{x+h} − aˣ]/h = lim aˣ·[aʰ − 1]/h = **aˣ · lim_{h→0} (aʰ − 1)/h** (the constant aˣ factors out — the constant-multiple limit theorem). **The general-base star:** (aʰ − 1)/h → **ln a** as h → 0 (proved by writing a = e^{ln a}, so aʰ − 1 = e^{h ln a} − 1 ~ h ln a via the exponential star). **Result: d/dx (aˣ) = aˣ ln a** ∎. **Deduction:** for a = e, ln e = 1 ⟹ **(eˣ)′ = eˣ** — the self-replicating base. **Deep point:** the ln a factor is the \"general-base tax\"; e is the unique base that pays none, which is why natural logs are natural — calculus's algebra is simplest exactly in e's base, and every other base is e wearing a constant."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Derivatives: derivative of a function, derivatives of algebraic, trigonometric, inverse trigonometric, exponential and logarithmic functions by definition (simple forms)\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Derivatives: derivative of a function, derivatives of algebraic, trigonometric, inverse trigonometric, exponential and logarithmic functions by definition (simple forms) — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Inverse trig derivatives: (sin^-1 x)' = 1/sqrt(1-x^2); (cos^-1 x)' = -1/sqrt(1-x^2); (tan^-1 x)' = 1/(1+x^2); (cot^-1 x)' = -1/(1+x^2); (sec^-1 x)' = 1/(|x| sqrt(x^2-1)); (cosec^-1 x)' = -1/(|x| sqrt(x^2-1)). Co-function…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "(sin⁻¹x)′ = 1/√(1−x²); (tan⁻¹x)′ = 1/(1+x²); co-forms negate",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "(eˣ)′ = eˣ; (aˣ)′ = aˣ ln a; (ln x)′ = 1/x; (log_a x)′ = 1/(x ln a)",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "chain: d/dx F(u) = F′(u)·u′",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "The inverse-engine rule (f^-1)' = 1/f' derives the entire inverse-trig table from the trig table - one theorem, six derivatives.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error"
+        ],
+        [
+          "Common error",
+          "❌ answer with no steps → ✅ show each step and box the result."
+        ],
+        [
+          "❌ skip the key fact → ✅ derivative f'(x) = lim_{h→0} [f(x+h) − f(x)]/h = tangent slope; rules",
+          "sum, product, quotient, chain.."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "(sin⁻¹x)′ = 1/√(1−x²); (tan⁻¹x)′ = 1/(1+x²); co-forms negate",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "(eˣ)′ = eˣ; (aˣ)′ = aˣ ln a; (ln x)′ = 1/x; (log_a x)′ = 1/(x ln a)",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "chain: d/dx F(u) = F′(u)·u′",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Co-functions: minus sign. tan^-1: no absolute value needed. a^x: multiply by ln a. Chain rule: outer table + inner derivative.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The chain rule gives d/dx f(g(x)) =",
+          "B",
+          "Differentiate the outer at the inner value, times the inner derivative."
+        ],
+        [
+          "Q2",
+          "d/dx (u/v) is:",
+          "B",
+          "Quotient rule — order matters in the numerator."
+        ],
+        [
+          "Q3",
+          "For parametric curves, dy/dx =",
+          "B",
+          "Chain through the parameter."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Function and tangent slope",
+      "type": "line-graph",
+      "xAxis": "x",
+      "yAxis": "f(x) and f'(x)",
+      "relation": "Derivative at a point equals slope of tangent to f(x)",
+      "shapeDescription": "Tangent line touches curve at one point; slope changes with x",
+      "examUse": "Interpret max/min and monotonicity in 8-mark LAQ",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Derivatives: derivative of a function, derivatives of algebraic, trigonometric, inverse trigonometric, exponential and logarithmic functions by definition (simple forms) — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Derivatives: derivative of a function, derivatives of algebraic, trigonometric, inverse trigonometric, exponential and logarithmic functions by definition (simple forms) Calculus diagram",
+      "schematic": true,
+      "nodes": [
+        "Continuity of a function, types of discontinuity, graphs of discontinuous function",
+        "Derivatives: derivative of a function, derivatives of algebraic, trigonometric, inverse trigonometric, exponential and logarithmic functions by definition (simple forms)",
+        "1. Topic Introduction — The Extended Derivative Table",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Derivatives: derivative of a function, derivatives of algebraic, trigonometric, inverse trigonometric, exponential and logarithmic functions by definition (simple forms) — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Derivatives: derivative of a function, derivatives of algebraic, trigonometric, inverse trigonometric, exponential and logarithmic functions by definition (simple forms) labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Inverse trig derivatives: (sin^-1 x)' = 1/sqrt(1-x^2); (cos^-1 x)' = -1/sqrt(1-x^2); (tan^-1 x)' = 1/(1+x^2); (cot^-1 x)' = -1/(1+x^2); (sec^-1 x)' = 1/(|x| sqrt(x^2-1)); (cosec^-1 x)' = -1/(|x| sqrt(x^2-1)). Co-functions carry minus signs. Inverse-engine theorem: (f^-1)'(y) = 1/f'(x) at y = f(x) - derives the whole set. Exp/log: (e^x)' = e^x (from (e^h-1)/h -> 1); (a^x)' = a^x ln a; (ln x)' = 1/x; (log_a x)' = 1/(x ln a). Base e kills the constant; general bases pay ln a. Chain rule wraps everything: d/dx sin^-1(u) = u'/sqrt(1-u^2), d/dx ln(u) = u'/u, d/dx e^u = e^u u'.",
+        "(sin⁻¹x)′ = 1/√(1−x²); (tan⁻¹x)′ = 1/(1+x²); co-forms negate",
+        "(eˣ)′ = eˣ; (aˣ)′ = aˣ ln a; (ln x)′ = 1/x; (log_a x)′ = 1/(x ln a)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Derivatives: derivative of a function, derivatives of algebraic, trigonometric, inverse trigonometric, exponential and logarithmic functions by definition (simple forms)",
+    "classification": "NEB high priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "The **extended table** completes the derivative alphabet. **Inverse trigonometric:** (sin⁻¹x)′ = 1/√(1−x²), (tan⁻¹x)′ = 1/(1+x²), with the **co-functions negated** (cos⁻¹, cot⁻¹, cosec⁻¹ carry minus signs) — all six derived from one theorem, the **inverse-engine rule** (f⁻¹)′ = 1/f′ (sin⁻¹ via 1/cos y = 1/√(1−x²); tan⁻¹ via cos²y = 1/(1+x²)). **Exponential/logarithmic:** (eˣ)′ = **eˣ** — the self-replicating base, certified by the star (eʰ−1)/h → 1; (aˣ)′ = aˣ ln a (the ln a tax); (ln x)′ = 1/x (the ln(1+h)/h star); (log_a x)′ = 1/(x ln a). The **chain rule** wraps the table: log_a(sin x) → cot x/ln a (NEB 2020 MCQ — compute fully, then match), ln(sin x) → **cot x** (NEB 2022), tan⁻¹(3x) → 3/(1+9x²), e^{−x²} → −2xe^{−x²}. Outer table, inner derivative — the whole art.",
+          "The inverse-engine rule (f^-1)' = 1/f' derives the entire inverse-trig table from the trig table - one theorem, six derivatives.",
+          "Inverse trig derivatives: (sin^-1 x)' = 1/sqrt(1-x^2); (cos^-1 x)' = -1/sqrt(1-x^2); (tan^-1 x)' = 1/(1+x^2); (cot^-1 x)' = -1/(1+x^2); (sec^-1 x)' = 1/(|x| sqrt(x^2-1)); (cosec^-1 x)' = -1/(|x| sqrt(x^2-1)). Co-functions carry minus signs. Inverse-engine theorem: (f^-1)'(y) = 1/f'(x) at y = f(x) - derives the whole set. Exp/log: (e^x)' = e^x (from (e^h-1)/h -> 1); (a^x)' = a^x ln a; (ln x)' = 1/x; (log_a x)' = 1/(x ln a). Base e kills the constant; general bases pay ln a. Chain rule wraps everything: d/dx sin^-1(u) = u'/sqrt(1-u^2), d/dx ln(u) = u'/u, d/dx e^u = e^u u'."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — The Extended Derivative Table",
+          "2. Fundamental Concepts",
+          "3. Scientific Definitions",
+          "4. Detailed Explanation",
+          "\"(sin^-1 x)' = 1/sqrt(1-x^2); (tan^-1 x)' = 1/(1+x^2); (e^x)' = e^x; (ln x)' = 1/x; (a^x)' = a^x ln a.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "(sin⁻¹x)′ = 1/√(1−x²); (tan⁻¹x)′ = 1/(1+x²); co-forms negate",
+          "(eˣ)′ = eˣ; (aˣ)′ = aˣ ln a; (ln x)′ = 1/x; (log_a x)′ = 1/(x ln a)",
+          "chain: d/dx F(u) = F′(u)·u′"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***The self-replicating base*** - e^x is the unique function equal to its own derivative: the (e^h - 1)/h -> 1 star is the whole story of why e rules calculus."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ answer with no steps → ✅ show each step and box the result.",
+          "❌ skip the key fact → ✅ derivative f'(x) = lim_{h→0} [f(x+h) − f(x)]/h = tangent slope; rules: sum, product, quotient, chain.."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Co-functions: minus sign. tan^-1: no absolute value needed. a^x: multiply by ln a. Chain rule: outer table + inner derivative.",
+          "For MCQs on log_a(sin x)-type derivatives, compute the chain rule fully then match - do not pattern-match partially differentiated options."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**NEB 2020 (verified PYQ): d/dx [log_a(sin x)] equals: (choose the correct option). (1m)** — **Chain rule, outer first:** the outer function is log_a(u) with u = sin x; its derivative is 1/(u ln a) (the general-base log derivative, carrying the ln a tax). **Inner:** (sin x)′ = cos x. **Compose:** d/dx log_a(sin x) = [1/(sin x·ln a)]·cos x = **cos x/(sin x·ln a) = cot x/ln a**. **Option matching:** the correct option is the one displaying cot x (equivalently cos x/(sin x·log_e a)); any option lacking the cos x factor (such as a bare 1/(sin x·log_e a)) is the classic incomplete-chain distractor. **Moral:** compute the full chain, then match — never pattern-match half-differentiated options.",
+          "**NEB 2022 (verified PYQ): Find dy/dx for y = ln(sin x). (3m)** — **Chain rule:** the outer function is ln(u) with derivative 1/u; the inner is u = sin x with derivative cos x. **Compose:** dy/dx = (1/sin x)·cos x = **cos x/sin x = cot x**. **Domain note:** ln requires sin x > 0 (x in intervals where sine is positive); on that domain cot x is defined and the answer stands. **Cross-check:** at x = π/2, y = ln 1 = 0 and dy/dx = cot(π/2) = 0 — the log curve flattens exactly where sin x peaks ✓. The composition ln ∘ sin is the archetype of \"outer table, inner derivative\"."
+        ]
+      }
+    ]
+  }
 }

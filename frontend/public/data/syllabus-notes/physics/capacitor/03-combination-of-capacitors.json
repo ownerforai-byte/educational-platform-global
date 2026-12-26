@@ -259,5 +259,372 @@
   ],
   "importantTasks": [
     "Reduce one capacitor network and compute its stored energy."
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Combination of capacitors — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Combination of capacitors Capacitor diagram",
+      "schematic": true,
+      "nodes": [
+        "Parallel plate capacitor",
+        "Combination of capacitors",
+        "1. Topic Introduction — Wiring Capacitors Together",
+        "2. Fundamental Concepts (NEB 2024)",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Combination of capacitors — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Combination of capacitors labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Series: 1/C = 1/C₁ + 1/C₂; parallel: C = C₁ + C₂.",
+        "- Series: 1/C_s = Σ1/Cᵢ; two: C₁C₂/(C₁+C₂)\n- Parallel: C_p = ΣCᵢ"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "capacitor",
+    "syllabusIndex": 57,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Capacitance and capacitor",
+      "Parallel plate capacitor"
+    ],
+    "leadsTo": [
+      "Energy of charged capacitor",
+      "Effect of a dielectric: polarization and displacement"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Capacitor",
+    "nebPriorityScore": 66,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 57,
+    "nebQuestionNumbers": "Group B SAQ (5 marks)",
+    "askingPattern": "Group B SAQ (5 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Capacitor), \"Combination of capacitors\" is a quantitative concept topic. It builds on: Capacitance and capacitor; Parallel plate capacitor. It prepares the learner for: Energy of charged capacitor; Effect of a dielectric: polarization and displacement. NEB asks it through Group B SAQ (5 marks).",
+    "coreConcept": "Capacitor rules are resistor rules inverted — a classic conceptual trap.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Capacitance and capacitor and Parallel plate capacitor before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Capacitor rules are resistor rules inverted — a classic conceptual trap."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Series: 1/C = 1/C₁ + 1/C₂; parallel: C = C₁ + C₂. · Capacitor rules are resistor rules inverted — a classic conceptual trap."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- Series: 1/C_s = Σ1/Cᵢ; two: C₁C₂/(C₁+C₂)\n- Parallel: C_p = ΣCᵢ"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Wiring Capacitors Together → 2. Fundamental Concepts (NEB 2024) → 3. Conceptual Relationships → 4. Exam Orientation and Previous Year Questions (NEB)"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "NEB 2024 — 2 μF and 3 μF: series 1.2 μF, parallel 5 μF. · Why do engineers put capacitors in series for high-voltage work?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "Quote the comparison with resistors if asked conceptually. · \"Two in series: C = C₁C₂/(C₁+C₂) — product over sum.\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Parallel plate capacitor",
+      "Read the core definition: Capacitor rules are resistor rules inverted — a classic conceptual trap.",
+      "Study 1. Topic Introduction — Wiring Capacitors Together",
+      "Study 2. Fundamental Concepts (NEB 2024)",
+      "Study 3. Conceptual Relationships",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Wiring Capacitors Together",
+        "2. Fundamental Concepts (NEB 2024)",
+        "3. Conceptual Relationships",
+        "4. Exam Orientation and Previous Year Questions (NEB)"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "W…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "D…",
+        "An…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "Capacitors combine in two ways. **Series** (end-to-end): each carries the same induced charge Q while voltages add, giving $\\frac{1}{C_s} = \\frac{1}{C_1} + \\frac{1}{C_2}$ — equivalent capacitance *smaller than the smallest*, but withstanding higher total voltage. **Parallel** (same two nodes): each sees the same V while charges add, giving $C_p = C_1 + C_2$ — larger than the largest, storing more charge. NEB 2024's pair (2 μF, 3 μF) gives 1.2 μF in series and 5 μF in parallel (3m). The rules are the exact inverse of resistor combinations — the classic exam contrast."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**Numerical (3m): 2, 3 and 6 μF in parallel; find C and the charge on the 3 μF at 10 V.** — C_p = 11 μF; Q₃ = 3 μF × 10 V = 30 μC.",
+      "***NEB 2024*** — 2 μF and 3 μF: series 1.2 μF, parallel 5 μF.",
+      "Explain: Series: 1/C = 1/C₁ + 1/C₂; parallel: C = C₁ + C₂."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Combination of capacitors\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Combination of capacitors — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Series: 1/C = 1/C₁ + 1/C₂; parallel: C = C₁ + C₂.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- Series: 1/C_s = Σ1/Cᵢ; two: C₁C₂/(C₁+C₂)\n- Parallel: C_p = ΣCᵢ",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Capacitor rules are resistor rules inverted — a classic conceptual trap.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Series capacitors",
+          "same Q, divided V. Parallel — same V, divided Q — the exact mirror of resistors."
+        ],
+        [
+          "Common error",
+          "Series C is smaller than the smallest member."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- Series: 1/C_s = Σ1/Cᵢ; two: C₁C₂/(C₁+C₂)\n- Parallel: C_p = ΣCᵢ",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "\"Two in series: C = C₁C₂/(C₁+C₂) — product over sum.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Three capacitors of capacitance 3 μF each are connected in series. The equivalent capacitance of the combination is:",
+          "B",
+          "In series, 1/C_s = 1/3 + 1/3 + 1/3 = 3/3 = 1 μF⁻¹, giving C_s = 1 μF."
+        ],
+        [
+          "Q2",
+          "When two charged capacitors at different potentials are connected together by a conducting wire, which quantity is conserved?",
+          "B",
+          "Electric charge is strictly conserved by the law of conservation of charge. Electrostatic potential energy decreases due to dissipation as heat during current f…"
+        ],
+        [
+          "Q3",
+          "The ratio of equivalent capacitance in parallel to that in series for n identical capacitors is:",
+          "C",
+          "C_p = nC and C_s = C/n. Therefore C_p / C_s = nC / (C/n) = n²."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Combination of capacitors — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Combination of capacitors Capacitor diagram",
+      "schematic": true,
+      "nodes": [
+        "Parallel plate capacitor",
+        "Combination of capacitors",
+        "1. Topic Introduction — Wiring Capacitors Together",
+        "2. Fundamental Concepts (NEB 2024)",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Combination of capacitors — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Combination of capacitors labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Series: 1/C = 1/C₁ + 1/C₂; parallel: C = C₁ + C₂.",
+        "- Series: 1/C_s = Σ1/Cᵢ; two: C₁C₂/(C₁+C₂)\n- Parallel: C_p = ΣCᵢ"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Combination of capacitors",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Capacitors combine in two ways. **Series** (end-to-end): each carries the same induced charge Q while voltages add, giving $\\frac{1}{C_s} = \\frac{1}{C_1} + \\frac{1}{C_2}$ — equivalent capacitance *smaller than the smallest*, but withstanding higher total voltage. **Parallel** (same two nodes): each sees the same V while charges add, giving $C_p = C_1 + C_2$ — larger than the largest, storing more charge. NEB 2024's pair (2 μF, 3 μF) gives 1.2 μF in series and 5 μF in parallel (3m). The rules are the exact inverse of resistor combinations — the classic exam contrast.",
+          "**Capacitor rules are resistor rules inverted** — a classic conceptual trap.",
+          "Series: 1/C = 1/C₁ + 1/C₂; parallel: C = C₁ + C₂."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Wiring Capacitors Together",
+          "2. Fundamental Concepts (NEB 2024)",
+          "3. Conceptual Relationships",
+          "4. Exam Orientation and Previous Year Questions (NEB)",
+          "\"In series the charge is the same on each capacitor; in parallel the potential difference is the same.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- Series: 1/C_s = Σ1/Cᵢ; two: C₁C₂/(C₁+C₂)\n- Parallel: C_p = ΣCᵢ"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***NEB 2024*** — 2 μF and 3 μF: series 1.2 μF, parallel 5 μF."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**Series capacitors: same Q, divided V. Parallel: same V, divided Q** — the exact mirror of resistors.",
+          "**Series C is smaller than the smallest member.**"
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"Two in series: C = C₁C₂/(C₁+C₂) — product over sum.\"",
+          "Quote the comparison with resistors if asked conceptually."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks)",
+          "**Numerical (3m): 2, 3 and 6 μF in parallel; find C and the charge on the 3 μF at 10 V.** — C_p = 11 μF; Q₃ = 3 μF × 10 V = 30 μC."
+        ]
+      }
+    ]
+  }
 }

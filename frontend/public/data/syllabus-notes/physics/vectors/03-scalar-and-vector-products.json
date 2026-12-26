@@ -67,42 +67,59 @@
     }
   ],
   "mindmap": {
-    "centralConcept": "Scalar & Vector Products",
+    "centralConcept": "Scalar and vector products",
+    "classification": "NEB low priority",
     "branches": [
       {
-        "topic": "Dot (scalar) product",
+        "topic": "Core definition",
         "details": [
-          "A · B = AB cos θ — result is a scalar",
-          "A · B = A_xB_x + A_yB_y + A_zB_z",
-          "Zero when the vectors are perpendicular",
-          "Work W = F · d is the standard physical example"
+          "Vectors multiply in two ways. The **dot product**, $\\vec A\\cdot\\vec B = AB\\cos\\theta$, yields a scalar measuring alignment — zero for perpendicular vectors, maximal for parallel ones; it computes work ($W = \\vec F\\cdot\\vec s$), power and flux, extracts components, and gives the angle between vectors via $\\cos\\theta = \\vec A\\cdot\\vec B/AB$. The **cross product**, $\\vec A\\times\\vec B = AB\\sin\\theta\\,\\hat n$, yields a vector perpendicular to both by the right-hand rule — zero for parallel vectors, maximal for perpendicular ones, equal in size to the parallelogram area, and anticommutative; it computes torque ($\\vec\\tau = \\vec r\\times\\vec F$), angular momentum and magnetic force. Dot asks \"how much along\"; cross asks \"how much around\" — cos and sin, scalar and vector, commute and anticommute.",
+          "**cos for projection, sin for rotation:** the dot product measures alignment; the cross product measures perpendicular twist.",
+          "Dot: A⃗·B⃗ = AB cos θ — scalar, commutative, zero at 90°; examples: work, power, flux.",
+          "Cross: A⃗×B⃗ = AB sin θ n̂ — perpendicular vector, anticommutes, zero at 0°/180°; examples: torque, angular momentum, magnetic force."
         ]
       },
       {
-        "topic": "Cross (vector) product",
+        "topic": "Principles & structure",
         "details": [
-          "A × B = AB sin θ n̂ — result is a vector perpendicular to both",
-          "Magnitude equals the area of the parallelogram they span",
-          "A × B = −B × A (anticommutative)",
-          "Torque τ = r × F and angular momentum L = r × p"
+          "1. Topic Introduction — Two Ways to Multiply Vectors",
+          "2. Fundamental Concepts (NEB 2023)",
+          "3. Worked Numericals",
+          "4. Conceptual Relationships",
+          "\"Dot asks 'how much along', cross asks 'how much around'.\""
         ]
       },
       {
-        "topic": "Properties",
+        "topic": "Formulas & rules",
         "details": [
-          "Dot product is commutative; cross product is not",
-          "Parallel vectors: dot is maximum, cross is zero",
-          "Perpendicular vectors: dot is zero, cross is maximum",
-          "i · i = 1, i × i = 0, i × j = k"
+          "- A⃗·B⃗ = AB cos θ = AₓBₓ + A_yB_y + A_zB_z\n- |A⃗×B⃗| = AB sin θ; direction by right-hand rule\n- cos θ = (A⃗·B⃗)/(AB)\n- î×ĵ = k̂, ĵ×k̂ = î, k̂×î = ĵ (cyclic)"
         ]
       },
       {
-        "topic": "Traps",
+        "topic": "Worked examples",
         "details": [
-          "Do not mix up the results: dot gives a scalar, cross gives a vector",
-          "Right-hand rule fixes the direction of the cross product",
-          "Both products vanish only when one vector is zero",
-          "Angle used is always the smaller angle between the vectors"
+          "***Work*** — W = F⃗·s⃗: a force perpendicular to displacement does zero work."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**Dot vs cross zero:** the dot product vanishes for perpendicular vectors; the cross product vanishes for parallel vectors — opposite conditions.",
+          "**Area interpretation:** |A⃗ × B⃗| is the parallelogram area with sides A and B; |A⃗ · B⃗| is not an area."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"Dot-cos-scalar; cross-sin-vector — and cross flips sign when you swap.\"",
+          "Most-tested: the definition question (2023). Also expect numericals on the angle between vectors via the dot product."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**Numerical (3m): Find the angle between A⃗ = 2î + 3ĵ and B⃗ = 4î − ĵ.** — A⃗·B⃗ = 8 − 3 = 5; A = √13 = 3.61; B = √17 = 4.12; cos θ = 5/14.9 = 0.336 → θ ≈ 70.4°."
         ]
       }
     ]
@@ -295,5 +312,326 @@
   ],
   "importantTasks": [
     "Compute one dot and one cross product with directions stated."
+  ],
+  "diagrams": [
+    {
+      "title": "Scalar and vector products — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Scalar and vector products Vectors diagram",
+      "schematic": true,
+      "nodes": [
+        "Resolution of vectors; unit vectors",
+        "Scalar and vector products",
+        "1. Topic Introduction — Two Ways to Multiply Vectors",
+        "2. Fundamental Concepts (NEB 2023)",
+        "3. Worked Numericals",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Scalar and vector products — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Scalar and vector products labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Dot: A⃗·B⃗ = AB cos θ — scalar, commutative, zero at 90°; examples: work, power, flux.",
+        "Cross: A⃗×B⃗ = AB sin θ n̂ — perpendicular vector, anticommutes, zero at 0°/180°; examples: torque, angular momentum, magnetic force.",
+        "Component dot: A⃗·B⃗ = AₓBₓ + A_yB_y + A_zB_z; cos θ = A⃗·B⃗/(AB).",
+        "- A⃗·B⃗ = AB cos θ = AₓBₓ + A_yB_y + A_zB_z\n- |A⃗×B⃗| = AB sin θ; direction by right-hand rule\n- cos θ = (A⃗·B⃗)/(AB)\n- î×ĵ = k̂, ĵ×k̂ = î, k̂×î = ĵ (cyclic)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "vectors",
+    "syllabusIndex": 99,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Triangle, parallelogram and polygon laws of vectors",
+      "Resolution of vectors; unit vectors"
+    ],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Vectors",
+    "nebPriorityScore": 46,
+    "nebPriorityTier": "low",
+    "nebPriorityRank": 99,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Vectors), \"Scalar and vector products\" is a quantitative concept topic. It builds on: Triangle, parallelogram and polygon laws of vectors; Resolution of vectors; unit vectors. It completes the unit's conceptual chain. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "cos for projection, sin for rotation: the dot product measures alignment; the cross product measures perpendicular twist.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Triangle, parallelogram and polygon laws of vectors and Resolution of vectors; unit vectors before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "cos for projection, sin for rotation: the dot product measures alignment; the cross product measures perpendicular twist."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Dot: A⃗·B⃗ = AB cos θ — scalar, commutative, zero at 90°; examples: work, power, flux. · Cross: A⃗×B⃗ = AB sin θ n̂ — perpendicular vector, anticommutes, zero at 0°/180°; examples: torque, angular momentum, magnetic force. · Component dot: A⃗·B⃗ = AₓBₓ + A_yB_y + A_zB_z; cos θ = A⃗·B⃗/(AB). · cos for projection, sin for rotation: the dot product measures alignment; the cross product measures perpendicular twist."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- A⃗·B⃗ = AB cos θ = AₓBₓ + A_yB_y + A_zB_z\n- |A⃗×B⃗| = AB sin θ; direction by right-hand rule\n- cos θ = (A⃗·B⃗)/(AB)\n- î×ĵ = k̂, ĵ×k̂ = î, k̂×î = ĵ (cyclic)"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Two Ways to Multiply Vectors → 2. Fundamental Concepts (NEB 2023) → 3. Worked Numericals → 4. Conceptual Relationships"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Work — W = F⃗·s⃗: a force perpendicular to displacement does zero work. · Why is the cross product's direction perpendicular to both vectors?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "Most-tested: the definition question (2023). Also expect numericals on the angle between vectors via the dot product. · \"Dot-cos-scalar; cross-sin-vector — and cross flips sign when you swap.\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Resolution of vectors; unit vectors",
+      "Read the core definition: cos for projection, sin for rotation: the dot product measures alignment; the cross product measures perpendicular twist.",
+      "Study 1. Topic Introduction — Two Ways to Multiply Vectors",
+      "Study 2. Fundamental Concepts (NEB 2023)",
+      "Study 3. Worked Numericals",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Two Ways to Multiply Vectors",
+        "2. Fundamental Concepts (NEB 2023)",
+        "3. Worked Numericals",
+        "4. Conceptual Relationships"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "W…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "D…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "Vectors multiply in two ways. The **dot product**, $\\vec A\\cdot\\vec B = AB\\cos\\theta$, yields a scalar measuring alignment — zero for perpendicular vectors, maximal for parallel ones; it computes work ($W = \\vec F\\cdot\\vec s$), power and flux, extracts components, and gives the angle between vectors via $\\cos\\theta = \\vec A\\cdot\\vec B/AB$. The **cross product**, $\\vec A\\times\\vec B = AB\\sin\\theta\\,\\hat n$, yields a vector perpendicular to both by the right-hand rule — zero for parallel vectors, maximal for perpendicular ones, equal in size to the parallelogram area, and anticommutative; it computes torque ($\\vec\\tau = \\vec r\\times\\vec F$), angular momentum and magnetic force. Dot asks \"how much along\"; cross asks \"how much around\" — cos and sin, scalar and vector, commute and anticommute."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**Numerical (3m): Find the angle between A⃗ = 2î + 3ĵ and B⃗ = 4î − ĵ.** — A⃗·B⃗ = 8 − 3 = 5; A = √13 = 3.61; B = √17 = 4.12; cos θ = 5/14.9 = 0.336 → θ ≈ 70.4°.",
+      "***Work*** — W = F⃗·s⃗: a force perpendicular to displacement does zero work.",
+      "Explain: Dot: A⃗·B⃗ = AB cos θ — scalar, commutative, zero at 90°; examples: work, power, flux.",
+      "Explain: Cross: A⃗×B⃗ = AB sin θ n̂ — perpendicular vector, anticommutes, zero at 0°/180°; examples: torque, angular momentum, magnetic force.",
+      "Explain: Component dot: A⃗·B⃗ = AₓBₓ + A_yB_y + A_zB_z; cos θ = A⃗·B⃗/(AB)."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Scalar and vector products\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Scalar and vector products — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Dot: A⃗·B⃗ = AB cos θ — scalar, commutative, zero at 90°; examples: work, power, flux.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Cross: A⃗×B⃗ = AB sin θ n̂ — perpendicular vector, anticommutes, zero at 0°/180°; examples: torque, angular momentum, magnetic force.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "Component dot: A⃗·B⃗ = AₓBₓ + A_yB_y + A_zB_z; cos θ = A⃗·B⃗/(AB).",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- A⃗·B⃗ = AB cos θ = AₓBₓ + A_yB_y + A_zB_z\n- |A⃗×B⃗| = AB sin θ; direction by right-hand rule\n- cos θ = (A⃗·B⃗)/(AB)\n- î×ĵ = k̂, ĵ×k̂ = î, k̂×î = ĵ (cyclic)",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "cos for projection, sin for rotation: the dot product measures alignment; the cross product measures perpendicular twist.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Dot vs cross zero",
+          "the dot product vanishes for perpendicular vectors; the cross product vanishes for parallel vectors — opposite conditions."
+        ],
+        [
+          "Area interpretation",
+          "|A⃗ × B⃗| is the parallelogram area with sides A and B; |A⃗ · B⃗| is not an area."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- A⃗·B⃗ = AB cos θ = AₓBₓ + A_yB_y + A_zB_z\n- |A⃗×B⃗| = AB sin θ; direction by right-hand rule\n- cos θ = (A⃗·B⃗)/(AB)\n- î×ĵ = k̂, ĵ×k̂ = î, k̂×î = ĵ (cyclic)",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "\"Dot-cos-scalar; cross-sin-vector — and cross flips sign when you swap.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "A×A equals:",
+          "B",
+          "sin0 = 0."
+        ],
+        [
+          "Q2",
+          "Work is an example of:",
+          "B",
+          "F·d scalar."
+        ],
+        [
+          "Q3",
+          "Which statement about Scalar and vector products is FALSE?",
+          "C"
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Scalar and vector products — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Scalar and vector products Vectors diagram",
+      "schematic": true,
+      "nodes": [
+        "Resolution of vectors; unit vectors",
+        "Scalar and vector products",
+        "1. Topic Introduction — Two Ways to Multiply Vectors",
+        "2. Fundamental Concepts (NEB 2023)",
+        "3. Worked Numericals",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Scalar and vector products — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Scalar and vector products labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Dot: A⃗·B⃗ = AB cos θ — scalar, commutative, zero at 90°; examples: work, power, flux.",
+        "Cross: A⃗×B⃗ = AB sin θ n̂ — perpendicular vector, anticommutes, zero at 0°/180°; examples: torque, angular momentum, magnetic force.",
+        "Component dot: A⃗·B⃗ = AₓBₓ + A_yB_y + A_zB_z; cos θ = A⃗·B⃗/(AB).",
+        "- A⃗·B⃗ = AB cos θ = AₓBₓ + A_yB_y + A_zB_z\n- |A⃗×B⃗| = AB sin θ; direction by right-hand rule\n- cos θ = (A⃗·B⃗)/(AB)\n- î×ĵ = k̂, ĵ×k̂ = î, k̂×î = ĵ (cyclic)"
+      ],
+      "source": "hd-enrichment"
+    }
   ]
 }

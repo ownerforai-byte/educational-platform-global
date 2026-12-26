@@ -271,5 +271,372 @@
       ],
       "answer": "Symmetry reduces field calculations to Gaussian-surface geometry."
     }
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Gauss law: electric flux — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Gauss law: electric flux Electric Field diagram",
+      "schematic": true,
+      "nodes": [
+        "Electric field due to point charges; field lines",
+        "Gauss law: electric flux",
+        "1. Topic Introduction — Counting Field Lines Through a Surface",
+        "2. Fundamental Concepts (NEB 2023, 2024)",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Gauss law: electric flux — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Gauss law: electric flux labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Φ = EA cos θ counts field lines through a surface; Gauss's law ∮E·dA = q_enc/ε₀ converts symmetry into field values — the sphere around a point charge gives 4πr²E = q/ε₀ → E = kq/r², Coulomb recovered.",
+        "- Φ = EA cos θ\n- ∮E·dA = q_enc/ε₀\n- E_sheet = σ/2ε₀"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "electric-field",
+    "syllabusIndex": 86,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Electric field due to point charges; field lines"
+    ],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Law & principle",
+    "bloomLevel": "Understand",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Electric Field",
+    "nebPriorityScore": 54,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 86,
+    "nebQuestionNumbers": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group A MCQ (1 mark) / Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Electric Field), \"Gauss law: electric flux\" is a law & principle topic. It builds on: Electric field due to point charges; field lines. It prepares the learner for: Application of Gauss law: field of a charge sphere, line charge, charged plane conductor. NEB asks it through Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Gauss's law converts symmetry into answers — sphere, line, sheet each give E in one line.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Electric field due to point charges; field lines before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Gauss's law converts symmetry into answers — sphere, line, sheet each give E in one line."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Φ = EA cos θ counts field lines through a surface; Gauss's law ∮E·dA = q_enc/ε₀ converts symmetry into field values — the sphere around a point charge gives 4πr²E = q/ε₀ → E = kq/r², Coulomb recovered. · Gauss's law converts symmetry into answers — sphere, line, sheet each give E in one line."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- Φ = EA cos θ\n- ∮E·dA = q_enc/ε₀\n- E_sheet = σ/2ε₀"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Counting Field Lines Through a Surface → 2. Fundamental Concepts (NEB 2023, 2024) → 3. Conceptual Relationships → 4. Exam Orientation and Previous Year Questions (NEB)"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Covers only: gauss law, electric flux (within Electric Field). · Out of scope here: topics of neighbouring units in Physics — don't mix them. · State the limit / condition where a formula or rule stops being valid before applying it."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Infinite sheet — E = σ/2ε₀, uniform everywhere. · Why does a charge outside a closed box contribute zero net flux?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "Draw the pillbox and label both faces — diagram marks are real. · Sheet: 2EA = σA/ε₀ → E = σ/2ε₀ — the pillbox straddling an infinite sheet counts TWO flat faces, hence the 2; the field is uniform (no 1/r²) because the sheet is infinite."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Electric field due to point charges; field lines",
+      "Read the core definition: Gauss's law converts symmetry into answers — sphere, line, sheet each give E in one line.",
+      "Study 1. Topic Introduction — Counting Field Lines Through a Surface",
+      "Study 2. Fundamental Concepts (NEB 2023, 2024)",
+      "Study 3. Conceptual Relationships",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Counting Field Lines Through a Surface",
+        "2. Fundamental Concepts (NEB 2023, 2024)",
+        "3. Conceptual Relationships",
+        "4. Exam Orientation and Previous Year Questions (NEB)"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "O…",
+        "St…"
+      ],
+      "applications": [
+        "…",
+        "W…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "D…",
+        "Ap…"
+      ],
+      "examFocus": [
+        "…",
+        "S…"
+      ]
+    },
+    "summary": "**Electric flux** through area A in field E is $\\Phi = EA\\cos\\theta$ (N m²C⁻¹) — the field-line count through a surface. **Gauss's law** states that the total flux through any closed surface equals $q_{enclosed}/\\varepsilon_0$ (NEB 2023, 2024, 5m). Applied to an infinite plane sheet of charge with a cylindrical pillbox: flux $2EA$ = enclosed $\\sigma A/\\varepsilon_0$, giving the uniform field $E = \\sigma/2\\varepsilon_0$, independent of distance. The law works only cleanly when symmetry makes E constant over the Gaussian surface — spheres, lines, sheets — and it immediately explains the absence of field inside conductors."
+  },
+  "comprehension": {
+    "bloomLevel": "Understand",
+    "conceptualQuestions": [
+      "**Numerical (2m): Flux through a closed surface enclosing −3 μC.** — Φ = q/ε₀ = −3×10⁻⁶/8.85×10⁻¹² ≈ −3.39×10⁵ N m²C⁻¹ (negative sign: net inward flux).",
+      "***Infinite sheet*** — E = σ/2ε₀, uniform everywhere.",
+      "Explain: Φ = EA cos θ counts field lines through a surface; Gauss's law ∮E·dA = q_enc/ε₀ converts symmetry into field values — the sphere around a point charge gives 4πr²E = q/ε₀ → E = kq/r², Coulomb recovered."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Gauss law: electric flux\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Gauss law: electric flux — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Φ = EA cos θ counts field lines through a surface; Gauss's law ∮E·dA = q_enc/ε₀ converts symmetry into field values — the sphere around a point charge gives 4πr²E = q/ε₀ → E = kq/r², Coulomb recovered.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- Φ = EA cos θ\n- ∮E·dA = q_enc/ε₀\n- E_sheet = σ/2ε₀",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Gauss's law converts symmetry into answers — sphere, line, sheet each give E in one line.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Enclosed charge only",
+          "outside charges' flux enters and leaves — net contribution zero."
+        ],
+        [
+          "Pillbox has two faces",
+          "E = σ/2ε₀, not σ/ε₀."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- Φ = EA cos θ\n- ∮E·dA = q_enc/ε₀\n- E_sheet = σ/2ε₀",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Sheet: 2EA = σA/ε₀ → E = σ/2ε₀ — the pillbox straddling an infinite sheet counts TWO flat faces, hence the 2; the field is uniform (no 1/r²) because the sheet is infinite.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "If an electric dipole of moment p is enclosed within a closed spherical surface of radius R, the total electric flux emerging from the surface is:",
+          "C",
+          "An electric dipole consists of equal and opposite charges (+q and -q). The net enclosed charge is Q_enc = +q - q = 0. By Gauss's Law, total flux Φ = Q_enc / ε₀…"
+        ],
+        [
+          "Q2",
+          "A point charge q is placed at the center of an imaginary sphere of radius R. If the radius of the sphere is doubled, the total electric flux passing through the sphere will:",
+          "D",
+          "According to Gauss's Law, Φ = Q_enc / ε₀, which depends only on the enclosed charge, not on the surface radius or geometry."
+        ],
+        [
+          "Q3",
+          "The SI unit of electric flux is:",
+          "B",
+          "Flux is E · A, so units are (N/C) · m² = N·m²/C, which is also equivalent to Volt-meters (V·m)."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Gauss law: electric flux — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Gauss law: electric flux Electric Field diagram",
+      "schematic": true,
+      "nodes": [
+        "Electric field due to point charges; field lines",
+        "Gauss law: electric flux",
+        "1. Topic Introduction — Counting Field Lines Through a Surface",
+        "2. Fundamental Concepts (NEB 2023, 2024)",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Gauss law: electric flux — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Gauss law: electric flux labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Φ = EA cos θ counts field lines through a surface; Gauss's law ∮E·dA = q_enc/ε₀ converts symmetry into field values — the sphere around a point charge gives 4πr²E = q/ε₀ → E = kq/r², Coulomb recovered.",
+        "- Φ = EA cos θ\n- ∮E·dA = q_enc/ε₀\n- E_sheet = σ/2ε₀"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Gauss law: electric flux",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "**Electric flux** through area A in field E is $\\Phi = EA\\cos\\theta$ (N m²C⁻¹) — the field-line count through a surface. **Gauss's law** states that the total flux through any closed surface equals $q_{enclosed}/\\varepsilon_0$ (NEB 2023, 2024, 5m). Applied to an infinite plane sheet of charge with a cylindrical pillbox: flux $2EA$ = enclosed $\\sigma A/\\varepsilon_0$, giving the uniform field $E = \\sigma/2\\varepsilon_0$, independent of distance. The law works only cleanly when symmetry makes E constant over the Gaussian surface — spheres, lines, sheets — and it immediately explains the absence of field inside conductors.",
+          "**Gauss's law converts symmetry into answers** — sphere, line, sheet each give E in one line.",
+          "Φ = EA cos θ counts field lines through a surface; Gauss's law ∮E·dA = q_enc/ε₀ converts symmetry into field values — the sphere around a point charge gives 4πr²E = q/ε₀ → E = kq/r², Coulomb recovered."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Counting Field Lines Through a Surface",
+          "2. Fundamental Concepts (NEB 2023, 2024)",
+          "3. Conceptual Relationships",
+          "4. Exam Orientation and Previous Year Questions (NEB)",
+          "\"The total electric flux through any closed surface is equal to 1/ε₀ times the net charge enclosed by the surface.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- Φ = EA cos θ\n- ∮E·dA = q_enc/ε₀\n- E_sheet = σ/2ε₀"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***Infinite sheet*** — E = σ/2ε₀, uniform everywhere."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**Enclosed charge only:** outside charges' flux enters and leaves — net contribution zero.",
+          "**Pillbox has two faces:** E = σ/2ε₀, not σ/ε₀."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Sheet: 2EA = σA/ε₀ → E = σ/2ε₀ — the pillbox straddling an infinite sheet counts TWO flat faces, hence the 2; the field is uniform (no 1/r²) because the sheet is infinite.",
+          "Draw the pillbox and label both faces — diagram marks are real."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**Numerical (2m): Flux through a closed surface enclosing −3 μC.** — Φ = q/ε₀ = −3×10⁻⁶/8.85×10⁻¹² ≈ −3.39×10⁵ N m²C⁻¹ (negative sign: net inward flux)."
+        ]
+      }
+    ]
+  }
 }

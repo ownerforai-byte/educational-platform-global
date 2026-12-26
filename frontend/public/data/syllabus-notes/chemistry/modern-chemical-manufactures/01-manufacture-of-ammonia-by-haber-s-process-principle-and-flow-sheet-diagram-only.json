@@ -186,5 +186,380 @@
   ],
   "numericals": [
     "Problem: Predict the effect of removing NH₃ continuously on the equilibrium position."
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Manufacture of ammonia by Haber's process (principle and flow sheet diagram only) — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Manufacture of ammonia by Haber's process (principle and flow sheet diagram only) Modern Chemical Manufactures diagram",
+      "schematic": true,
+      "nodes": [
+        "Modern Chemical Manufactures",
+        "Manufacture of ammonia by Haber's process (principle and flow sheet diagram only)",
+        "1. Topic Introduction — The Haber Process: Feeding the World from Air",
+        "2. Theorem Mirror",
+        "3. Deep Conceptual — The Compromise That Runs the World",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Manufacture of ammonia by Haber's process (principle and flow sheet diagram only) — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Manufacture of ammonia by Haber's process (principle and flow sheet diagram only) labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "N2 + 3H2 <-> 2NH3, dH = -92 kJ/mol, 4 mol -> 2 mol. Conditions: 200-300 atm, 450-500 C, finely divided Fe with K2O/Al2O3 promoters. Feeds: N2 from liquid air; H2 by steam reforming (CH4 + H2O -> CO + 3H2) + shift (CO + H2O -> CO2 + H2). Flow: compress -> converter -> condenser (-33 C bp) -> recycle. Per-pass conversion ~15%; recycle lifts overall to ~97%. Why high pressure: equilibrium (fewer moles) + rate (collision density) + separation (NH3 dew point) - three layers. Temperature compromise: low T for yield, high T for rate - 450-500 C is the profit optimum; catalyst lowers it.",
+        "- N₂ + 3H₂ ⇌ 2NH₃, ΔH = −92 kJ/mol\n- CH₄ + H₂O → CO + 3H₂; CO + H₂O → CO₂ + H₂ (feed chemistry)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "modern-chemical-manufactures",
+    "syllabusIndex": 23,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [
+      "Manufacture of nitric acid by Ostwald's process",
+      "Manufacture of sulphuric acid by contact process",
+      "Manufacture of sodium hydroxide by Diaphragm Cell"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Law & principle",
+    "bloomLevel": "Understand",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Modern Chemical Manufactures",
+    "nebPriorityScore": 72,
+    "nebPriorityTier": "high",
+    "nebPriorityRank": 23,
+    "nebQuestionNumbers": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group A MCQ (1 mark) / Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (Modern Chemical Manufactures), \"Manufacture of ammonia by Haber's process (principle and flow sheet diagram only)\" is a law & principle topic. It is an entry concept of this unit. It prepares the learner for: Manufacture of nitric acid by Ostwald's process; Manufacture of sulphuric acid by contact process. NEB asks it through Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "The 450-500 C operating point is neither yield-optimal nor rate-optimal - it is the profit optimum, and the recycle loop pays for the shortfall.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: Modern Chemical Manufactures."
+      },
+      {
+        "stage": "Core concept",
+        "content": "The 450-500 C operating point is neither yield-optimal nor rate-optimal - it is the profit optimum, and the recycle loop pays for the shortfall."
+      },
+      {
+        "stage": "Key principles",
+        "content": "N2 + 3H2 <-> 2NH3, dH = -92 kJ/mol, 4 mol -> 2 mol. Conditions: 200-300 atm, 450-500 C, finely divided Fe with K2O/Al2O3 promoters. Feeds: N2 from liquid air; H2 by steam reforming (CH4 + H2O -> CO + 3H2) + shift (CO + H2O -> CO2 + H2). Flow: compress -> converter -> condenser (-33 C bp) -> recycle. Per-pass conversion ~15%; recycle lifts overall to ~97%. Why high pressure: equilibrium (fewer moles) + rate (collision density) + separation (NH3 dew point) - three layers. Temperature compromise: low T for yield, high T for rate - 450-500 C is the profit optimum; catalyst lowers it. · The 450-500 C operating point is neither yield-optimal nor rate-optimal - it is the profit optimum, and the recycle loop pays for the shortfall."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- N₂ + 3H₂ ⇌ 2NH₃, ΔH = −92 kJ/mol\n- CH₄ + H₂O → CO + 3H₂; CO + H₂O → CO₂ + H₂ (feed chemistry)"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — The Haber Process: Feeding the World from Air → 2. Theorem Mirror → 3. Deep Conceptual — The Compromise That Runs the World → 4. Deep Conceptual — Why High Pressure Is a Three-Layer Answer"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Covers only: manufacture of ammonia by haber's process, principle, flow sheet diagram only (within Modern Chemical Manufactures). · Out of scope here: topics of neighbouring units in Chemistry — don't mix them. · State the limit / condition where a formula or rule stops being valid before applying it."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "The three-layer pressure answer - equilibrium, rate, and condensation each improve with pressure - the rare exam question where one condition has three independent justifications. · Describe the Haber process with conditions and a labelled flow sheet. · Give the three-layer justification for high pressure."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Draw the flow sheet with the recycle arrow - the loop is the process's second engine and the diagram's key feature. · \"Why high pressure?\" = equilibrium + rate + condensation - three sentences, three marks."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Modern Chemical Manufactures",
+      "Read the core definition: The 450-500 C operating point is neither yield-optimal nor rate-optimal - it is the profit optimum, and the recycle loop pays for the shortf…",
+      "Study 1. Topic Introduction — The Haber Process: Feeding the World from Air",
+      "Study 2. Theorem Mirror",
+      "Study 3. Deep Conceptual — The Compromise That Runs the World",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "T…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — The Haber Process: Feeding the World from Air",
+        "2. Theorem Mirror",
+        "3. Deep Conceptual — The Compromise That Runs the World",
+        "4. Deep Conceptual — Why High Pressure Is a Three-Layer Answer"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "O…",
+        "St…"
+      ],
+      "applications": [
+        "…",
+        "D…",
+        "Gi…",
+        "Wri…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "**N…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "The Haber process fixes atmospheric nitrogen by the compromise of all compromises: N₂ + 3H₂ ⇌ 2NH₃ at 200–300 atm, 450–500 °C over promoted iron — hot enough to run, cool enough to yield, pressurised for three independent reasons (equilibrium's fewer moles, collision-dense rate, ammonia's raised dew point), and looped so that a 15% per-pass conversion becomes ~97% overall. The catalyst lowers the compromise temperature; the recycle pays the equilibrium's tax; and the feed train (reforming + shift + purification) is the quiet half of the flow sheet where the catalyst's life is protected."
+  },
+  "comprehension": {
+    "bloomLevel": "Understand",
+    "conceptualQuestions": [
+      "**NEB 2024 (5m): Describe the Haber process for ammonia manufacture. Why is high pressure used?** — **The process:** nitrogen (from fractional distillation of liquid air) and hydrogen (from steam reforming of natural gas: CH₄ + H₂O → CO + 3H₂, followed by the shift reaction CO + H₂O → CO₂ + H₂ with CO₂ removed) are purified (catalyst poisons removed), compressed to **200–300 atm**, and passed over a **finely divided iron catalyst (promoted with K₂O/Al₂O₃)** at **450–500 °C**: N₂ + 3H₂ ⇌ 2NH₃ + 92 kJ. The exit gases are cooled in a condenser — ammonia (bp −33 °C) liquefies and is drawn off; the unreacted N₂/H₂ are recompressed and **recycled** to the converter, lifting the overall conversion from ~15% per pass to ~97%. **Why high pressure (three layers):** (1) **equilibrium** — the forward reaction reduces 4 mol of gas to 2 mol, so Le Chatelier's principle shifts the equilibrium toward ammonia as pressure rises; (2) **rate** — higher pressure packs more molecules into the converter volume, increasing collision frequency on the catalyst surface and speeding the slow N₂ activation; (3) **separation** — high pressure raises ammonia's dew point, so the condenser liquefies the product efficiently. **Deep point:** the three layers are independent — even if the equilibrium argument were weaker, rate and condensation would still justify the pressure; complete answers quote all three, and the recycle arrow in the flow sheet is what makes the moderate per-pass conversion acceptable.",
+      "**NEB-style (5m): The Haber reaction is exothermic. Explain why the plant runs at 450-500 C rather than at a lower temperature, and what makes the chosen temperature defensible.** — **Thermodynamics says low:** the forward reaction is exothermic (ΔH = −92 kJ/mol), so low temperature shifts the equilibrium toward ammonia — more product per pass. **Kinetics says high:** reaction rate falls exponentially as temperature drops (Arrhenius); at very low T the N≡N triple bond's activation is so slow that yield-per-day approaches zero — a plant at 100 °C would have a beautiful equilibrium and no output. **The compromise:** 450–500 °C is hot enough for the iron catalyst to deliver a useful rate per pass, cool enough to keep a workable equilibrium; the yield shortfall is recovered by the recycle loop. **The catalyst's role:** it does not move the equilibrium (impossible) — it lowers the activation energy, allowing the compromise temperature to be *lower* than an uncatalysed process could afford. **Deep point:** \"compromise conditions\" is the exam phrase that unlocks every industrial-equilibrium question — the operating point is chosen where rate × equilibrium × recycle-economics is maximised, and saying \"profit optimum\" rather than \"best yield\" is the understanding mark.",
+      "**NEB-style (5m): Only about 15% of the entering gases convert to ammonia on each pass through the converter. Explain how the process nevertheless achieves ~97% overall conversion, and why the unreacted gases are not wasted.** — **The recycle loop:** after each pass, the condenser removes ammonia as liquid; the remaining gas — mostly unreacted N₂ and H₂ with only traces of NH₃ — is recompressed and fed back to the converter, mixing with fresh feed. **Arithmetic of looping:** each pass converts ~15% of what enters it; after n passes the cumulative conversion approaches 1 − (0.85)ⁿ — after ~25 passes the residual unconverted fraction falls below 2% ⟹ ~97–98% overall. **Why not wasted:** the unreacted gases are *reactants already paid for* — purged they would be an economic and environmental loss (and hydrogen vented is an energy loss); recycled they cost only recompression energy. **Design note:** a small purge stream removes the argon (from the nitrogen source) that would otherwise accumulate and dilute the loop. **Deep point:** the recycle loop is the industrial answer to an unfavourable single-pass equilibrium — it decouples *per-pass conversion* (set by the equilibrium at operating conditions) from *overall conversion* (set by how many loops you run), and that decoupling is what makes mildly-yielding equilibria commercially viable.",
+      "**NEB-style (6m): Write the reactions by which the hydrogen feed for the Haber process is obtained from natural gas, and state why both carbon oxides must be removed before the converter.** — **Steam reforming:** CH₄ + H₂O --(Ni, ~800–900 °C)--> CO + 3H₂ — the natural gas and steam pass over a nickel catalyst. **Water-gas shift:** CO + H₂O --(Fe/Cr catalyst, ~400 °C)--> CO₂ + H₂ — converts the toxic carbon monoxide into additional hydrogen; the CO₂ is absorbed off (e.g. by hot K₂CO₃ solution) leaving an H₂-rich stream. **Removal necessity:** (1) **CO is a catalyst poison** — it binds to the iron surface and blocks the N₂/H₂ activation sites (the same coordination that makes CO lethal to haemoglobin); (2) **CO₂ would re-enter the product** — any oxide passing through dilutes the synthesis gas and contaminates the ammonia stream. Purification precedes compression because poisons destroy the promoted-iron catalyst's activity irreversibly. **Deep point:** the feed-train chemistry is as examinable as the converter — the two equations plus the poisoning argument (CO on iron parallels CO on haemoglobin) turn a \"describe the process\" answer into a chemistry answer.",
+      "***The three-layer pressure answer*** - equilibrium, rate, and condensation each improve with pressure - the rare exam question where one condition has three independent justifications."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Manufacture of ammonia by Haber's process (principle and flow sheet diagram only)\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Manufacture of ammonia by Haber's process (principle and flow sheet diagram only) — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "N2 + 3H2 <-> 2NH3, dH = -92 kJ/mol, 4 mol -> 2 mol. Conditions: 200-300 atm, 450-500 C, finely divided Fe with K2O/Al2O3 promoters. Feeds: N2 from liquid air; H2 by steam reforming (CH4 + H2O -> CO + 3H2) + shift (CO + H…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- N₂ + 3H₂ ⇌ 2NH₃, ΔH = −92 kJ/mol\n- CH₄ + H₂O → CO + 3H₂; CO + H₂O → CO₂ + H₂ (feed chemistry)",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "The 450-500 C operating point is neither yield-optimal nor rate-optimal - it is the profit optimum, and the recycle loop pays for the shortfall.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "❌ Higher temperature gives more ammonia. ✅ The reaction is exothermic",
+          "high T shifts equilibrium back; 450–500 °C is a rate–yield compromise, not a yield maximum."
+        ],
+        [
+          "Common error",
+          "❌ The catalyst increases the amount of NH₃ at equilibrium. ✅ Fe catalyst only shortens the time to equilibrium; K is untouched."
+        ],
+        [
+          "❌ N₂ and H₂ react completely in the converter. ✅ Only ~15% converts per pass; unreacted gas is recycled",
+          "the flow sheet shows the recycle loop."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- N₂ + 3H₂ ⇌ 2NH₃, ΔH = −92 kJ/mol\n- CH₄ + H₂O → CO + 3H₂; CO + H₂O → CO₂ + H₂ (feed chemistry)",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "\"Why high pressure?\" = equilibrium + rate + condensation - three sentences, three marks.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The ammonia synthesis is favoured by:",
+          "B",
+          "Thermodynamics vs kinetics compromise."
+        ],
+        [
+          "Q2",
+          "Hydrogen for the Haber process comes from:",
+          "B",
+          "Methane steam reforming."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Manufacture of ammonia by Haber's process (principle and flow sheet diagram only) — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Manufacture of ammonia by Haber's process (principle and flow sheet diagram only) Modern Chemical Manufactures diagram",
+      "schematic": true,
+      "nodes": [
+        "Modern Chemical Manufactures",
+        "Manufacture of ammonia by Haber's process (principle and flow sheet diagram only)",
+        "1. Topic Introduction — The Haber Process: Feeding the World from Air",
+        "2. Theorem Mirror",
+        "3. Deep Conceptual — The Compromise That Runs the World",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Manufacture of ammonia by Haber's process (principle and flow sheet diagram only) — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Manufacture of ammonia by Haber's process (principle and flow sheet diagram only) labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "N2 + 3H2 <-> 2NH3, dH = -92 kJ/mol, 4 mol -> 2 mol. Conditions: 200-300 atm, 450-500 C, finely divided Fe with K2O/Al2O3 promoters. Feeds: N2 from liquid air; H2 by steam reforming (CH4 + H2O -> CO + 3H2) + shift (CO + H2O -> CO2 + H2). Flow: compress -> converter -> condenser (-33 C bp) -> recycle. Per-pass conversion ~15%; recycle lifts overall to ~97%. Why high pressure: equilibrium (fewer moles) + rate (collision density) + separation (NH3 dew point) - three layers. Temperature compromise: low T for yield, high T for rate - 450-500 C is the profit optimum; catalyst lowers it.",
+        "- N₂ + 3H₂ ⇌ 2NH₃, ΔH = −92 kJ/mol\n- CH₄ + H₂O → CO + 3H₂; CO + H₂O → CO₂ + H₂ (feed chemistry)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Manufacture of ammonia by Haber's process (principle and flow sheet diagram only)",
+    "classification": "NEB high priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "The Haber process fixes atmospheric nitrogen by the compromise of all compromises: N₂ + 3H₂ ⇌ 2NH₃ at 200–300 atm, 450–500 °C over promoted iron — hot enough to run, cool enough to yield, pressurised for three independent reasons (equilibrium's fewer moles, collision-dense rate, ammonia's raised dew point), and looped so that a 15% per-pass conversion becomes ~97% overall. The catalyst lowers the compromise temperature; the recycle pays the equilibrium's tax; and the feed train (reforming + shift + purification) is the quiet half of the flow sheet where the catalyst's life is protected.",
+          "The 450-500 C operating point is neither yield-optimal nor rate-optimal - it is the profit optimum, and the recycle loop pays for the shortfall.",
+          "N2 + 3H2 <-> 2NH3, dH = -92 kJ/mol, 4 mol -> 2 mol. Conditions: 200-300 atm, 450-500 C, finely divided Fe with K2O/Al2O3 promoters. Feeds: N2 from liquid air; H2 by steam reforming (CH4 + H2O -> CO + 3H2) + shift (CO + H2O -> CO2 + H2). Flow: compress -> converter -> condenser (-33 C bp) -> recycle. Per-pass conversion ~15%; recycle lifts overall to ~97%. Why high pressure: equilibrium (fewer moles) + rate (collision density) + separation (NH3 dew point) - three layers. Temperature compromise: low T for yield, high T for rate - 450-500 C is the profit optimum; catalyst lowers it."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — The Haber Process: Feeding the World from Air",
+          "2. Theorem Mirror",
+          "3. Deep Conceptual — The Compromise That Runs the World",
+          "4. Deep Conceptual — Why High Pressure Is a Three-Layer Answer",
+          "The catalyst cannot shift the equilibrium - its gift is a lower compromise temperature."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- N₂ + 3H₂ ⇌ 2NH₃, ΔH = −92 kJ/mol\n- CH₄ + H₂O → CO + 3H₂; CO + H₂O → CO₂ + H₂ (feed chemistry)"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***The three-layer pressure answer*** - equilibrium, rate, and condensation each improve with pressure - the rare exam question where one condition has three independent justifications."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ Higher temperature gives more ammonia. ✅ The reaction is exothermic — high T shifts equilibrium back; 450–500 °C is a rate–yield compromise, not a yield maximum.",
+          "❌ The catalyst increases the amount of NH₃ at equilibrium. ✅ Fe catalyst only shortens the time to equilibrium; K is untouched.",
+          "❌ N₂ and H₂ react completely in the converter. ✅ Only ~15% converts per pass; unreacted gas is recycled — the flow sheet shows the recycle loop."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"Why high pressure?\" = equilibrium + rate + condensation - three sentences, three marks.",
+          "Draw the flow sheet with the recycle arrow - the loop is the process's second engine and the diagram's key feature."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**NEB 2024 (5m): Describe the Haber process for ammonia manufacture. Why is high pressure used?** — **The process:** nitrogen (from fractional distillation of liquid air) and hydrogen (from steam reforming of natural gas: CH₄ + H₂O → CO + 3H₂, followed by the shift reaction CO + H₂O → CO₂ + H₂ with CO₂ removed) are purified (catalyst poisons removed), compressed to **200–300 atm**, and passed over a **finely divided iron catalyst (promoted with K₂O/Al₂O₃)** at **450–500 °C**: N₂ + 3H₂ ⇌ 2NH₃ + 92 kJ. The exit gases are cooled in a condenser — ammonia (bp −33 °C) liquefies and is drawn off; the unreacted N₂/H₂ are recompressed and **recycled** to the converter, lifting the overall conversion from ~15% per pass to ~97%. **Why high pressure (three layers):** (1) **equilibrium** — the forward reaction reduces 4 mol of gas to 2 mol, so Le Chatelier's principle shifts the equilibrium toward ammonia as pressure rises; (2) **rate** — higher pressure packs more molecules into the converter volume, increasing collision frequency on the catalyst surface and speeding the slow N₂ activation; (3) **separation** — high pressure raises ammonia's dew point, so the condenser liquefies the product efficiently. **Deep point:** the three layers are independent — even if the equilibrium argument were weaker, rate and condensation would still justify the pressure; complete answers quote all three, and the recycle arrow in the flow sheet is what makes the moderate per-pass conversion acceptable.",
+          "**NEB-style (5m): The Haber reaction is exothermic. Explain why the plant runs at 450-500 C rather than at a lower temperature, and what makes the chosen temperature defensible.** — **Thermodynamics says low:** the forward reaction is exothermic (ΔH = −92 kJ/mol), so low temperature shifts the equilibrium toward ammonia — more product per pass. **Kinetics says high:** reaction rate falls exponentially as temperature drops (Arrhenius); at very low T the N≡N triple bond's activation is so slow that yield-per-day approaches zero — a plant at 100 °C would have a beautiful equilibrium and no output. **The compromise:** 450–500 °C is hot enough for the iron catalyst to deliver a useful rate per pass, cool enough to keep a workable equilibrium; the yield shortfall is recovered by the recycle loop. **The catalyst's role:** it does not move the equilibrium (impossible) — it lowers the activation energy, allowing the compromise temperature to be *lower* than an uncatalysed process could afford. **Deep point:** \"compromise conditions\" is the exam phrase that unlocks every industrial-equilibrium question — the operating point is chosen where rate × equilibrium × recycle-economics is maximised, and saying \"profit optimum\" rather than \"best yield\" is the understanding mark."
+        ]
+      }
+    ]
+  }
 }

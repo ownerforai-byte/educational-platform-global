@@ -389,6 +389,389 @@
       "caption": "Ionic crystal lattice structure (NaCl)",
       "imageUrl": null,
       "searchQuery": "sodium chloride ionic crystal lattice structure diagram"
+    },
+    {
+      "title": "Deviation of real gas from ideality (solving related numerical problems based on gas laws) — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Deviation of real gas from ideality (solving related numerical problems based on gas laws)  diagram",
+      "schematic": true,
+      "nodes": [
+        "Ideal gas and ideal gas equation; universal gas constant and its significance",
+        "Deviation of real gas from ideality (solving related numerical problems based on gas laws)",
+        "1. Topic Introduction — When Gases Stop Being Ideal",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Deviation of real gas from ideality (solving related numerical problems based on gas laws) — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Deviation of real gas from ideality (solving related numerical problems based on gas laws) labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Real gases: finite molecular volume + intermolecular attraction. Van der Waals: (P + an²/V²)(V − nb) = nRT; a = attraction (large for NH₃ 4.17, CO₂ 3.59, H₂O 5.46; tiny for He 0.034, H₂ 0.244); b = volume ≈ 4× molecular volume. Max deviation: high P (Z > 1, volume term) and low T (Z < 1, attraction term). Z = PV/nRT; ideal Z = 1. H₂/He: Z > 1 always. Boyle temperature: Z ≈ 1 region. Ideal limit: high T, low P.",
+        "- (P + an²/V²)(V − nb) = nRT\n- Per mole: (P + a/V²)(V − b) = RT\n- Z = PV/nRT (Z = 1 ideal)\n- Boyle temperature: Z ≈ 1 over wide P range"
+      ],
+      "source": "hd-enrichment"
     }
-  ]
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "states-of-matter",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Gaseous state: Kinetic theory of gas and its postulates",
+      "Gas laws: Boyle's law, Charles' law, Avogadro's law, combined gas equation, Dalton's law of partial pressure, Graham's law of diffusion",
+      "Ideal gas and ideal gas equation; universal gas constant and its significance"
+    ],
+    "leadsTo": [
+      "Liquid state: physical properties of liquids — evaporation and condensation, vapour pressure and boiling point, surface tension and viscosity (qualitative idea only)",
+      "Liquid crystals and their applications",
+      "Solid state: types of solids, amorphous and crystalline solids"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Law & principle",
+    "bloomLevel": "Understand",
+    "difficulty": "Intermediate",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (), \"Deviation of real gas from ideality (solving related numerical problems based on gas laws)\" is a law & principle topic. It builds on: Gas laws: Boyle's law, Charles' law, Avogadro's law, combined gas equation, Dalton's law of partial pressure, Graham's law of diffusion; Ideal gas and ideal gas equation; universal gas constant and its significance. It prepares the learner for: Liquid state: physical properties of liquids — evaporation and condensation, vapour pressure and boiling point, surface tension and viscosity (qualitative idea only); Liquid crystals and their applications.",
+    "coreConcept": "Van der Waals' two corrections are the kinetic theory's failed postulates 1 and 3 made quantitative — the equation is the ideal law plus honest accounting.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Gas laws: Boyle's law, Charles' law, Avogadro's law, combined gas equation, Dalton's law of partial pressure, Graham's law of diffusion and Ideal gas and ideal gas equation; universal gas constant and its significance before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Van der Waals' two corrections are the kinetic theory's failed postulates 1 and 3 made quantitative — the equation is the ideal law plus honest accounting."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Real gases: finite molecular volume + intermolecular attraction. Van der Waals: (P + an²/V²)(V − nb) = nRT; a = attraction (large for NH₃ 4.17, CO₂ 3.59, H₂O 5.46; tiny for He 0.034, H₂ 0.244); b = volume ≈ 4× molecular volume. Max deviation: high P (Z > 1, volume term) and low T (Z < 1, attraction term). Z = PV/nRT; ideal Z = 1. H₂/He: Z > 1 always. Boyle temperature: Z ≈ 1 region. Ideal limit: high T, low P. · Van der Waals' two corrections are the kinetic theory's failed postulates 1 and 3 made quantitative — the equation is the ideal law plus honest accounting."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- (P + an²/V²)(V − nb) = nRT\n- Per mole: (P + a/V²)(V − b) = RT\n- Z = PV/nRT (Z = 1 ideal)\n- Boyle temperature: Z ≈ 1 over wide P range"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — When Gases Stop Being Ideal → 2. Fundamental Concepts → 3. Scientific Definitions → 4. Detailed Explanation"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Covers only: deviation of real gas from ideality, solving related numerical problems based on gas laws (within States of Matter). · Out of scope here: topics of neighbouring units in Chemistry — don't mix them. · State the limit / condition where a formula or rule stops being valid before applying it."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "The CO₂ fire extinguisher — CO₂ liquefies at ~60 atm room temperature (a = 3.59): attraction plus pressure does what cooling does for nitrogen. · Derive the van der Waals equation by applying volume and pressure corrections to PV = nRT. · Why does the compressibility factor of N₂ first fall below 1, then rise above 1, as pressure increases at room temperature?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "Name both corrections with their symbols and the Z consequence (Z > 1 at high P, Z < 1 at low T) — the Z values convert a descriptive answer into an analytical one. · Deviation dial: \"high P pushes Z up, low T pulls Z down\". a ladder: H₂O > NH₃ > CO₂ > O₂ > H₂ > He. b ≈ 4 × molecular volume. Ideal zone: hot and dilute."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Ideal gas and ideal gas equation; universal gas constant and its significance",
+      "Read the core definition: Van der Waals' two corrections are the kinetic theory's failed postulates 1 and 3 made quantitative — the equation is the ideal law plus hon…",
+      "Study 1. Topic Introduction — When Gases Stop Being Ideal",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Scientific Definitions",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "V…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — When Gases Stop Being Ideal",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "4. Detailed Explanation"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "O…",
+        "St…",
+        "Lim…"
+      ],
+      "applications": [
+        "…",
+        "D…",
+        "Wh…",
+        "Com…"
+      ],
+      "commonErrors": [
+        "…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "Exp…"
+      ],
+      "examFocus": [
+        "…",
+        "D…"
+      ]
+    },
+    "summary": "Real gases break the kinetic theory's two idealisations, and van der Waals priced each break: molecular **volume** shrinks the free space to (V − nb), and intermolecular **attraction** softens wall impacts, adding a(n/V)² to the pressure — together, **(P + an²/V²)(V − nb) = nRT**. The constants are fingerprints: a ranks stickiness (H₂O 5.46 > NH₃ 4.17 > CO₂ 3.59 > O₂ 1.36 > H₂ 0.244 > He 0.034) and predicts liquefaction ease; b runs about four times the true molecular volume. Deviation peaks at **high pressure** (volume term dominates, Z > 1, harder to compress) and **low temperature** (attraction dominates, Z < 1, easier to compress), while hot dilute gases of any species slide back to Z = 1 — and H₂ and He, with attraction too feeble to matter, ride above 1 everywhere. The compressibility factor Z = PV/nRT turns the story into one number, and the Boyle temperature marks where the two errors cancel."
+  },
+  "comprehension": {
+    "bloomLevel": "Understand",
+    "conceptualQuestions": [
+      "**NEB 2024 (3m): Under what conditions does a real gas deviate most from ideal behaviour? Explain using van der Waals' equation.** — A real gas deviates most at **high pressure and low temperature**. Van der Waals corrected the ideal equation for the two failed idealisations: **(P + an²/V²)(V − nb) = nRT**, where **a** accounts for intermolecular attraction and **b** for the finite volume of the molecules. **At high pressure**, the molecules' own volume becomes a significant fraction of the container, so the volume actually available for motion is (V − nb) — less than the measured V — and the gas is harder to compress than the ideal law predicts (compressibility factor Z > 1). **At low temperature**, molecular speeds drop until intermolecular attraction becomes effective: a molecule nearing the wall is pulled backwards by the attraction of the bulk, strikes with reduced momentum, and the observed pressure is lower than ideal — compensated by the added term a(n/V)² (Z < 1). At high temperature and low pressure both corrections vanish, and the gas behaves ideally (Z ≈ 1). The deviation is therefore largest exactly where the gas approaches condensation — high P, low T.",
+      "**NEB-style (2m): Explain why hydrogen and helium show positive deviation (Z > 1) at almost all pressures.** — The van der Waals attraction constant **a** of H₂ (0.244) and He (0.034) is extremely small: their molecules are tiny, light and nearly non-polarisable, so intermolecular attraction never becomes strong enough to pull the observed pressure below the ideal value. The only operative correction is therefore the volume term **b** — the excluded space around each molecule — which makes the gas harder to compress than ideal, so Z = PV/nRT stays **greater than 1** at essentially all pressures. They approach ideality only at very low pressures where even the b effect fades.",
+      "**NEB-style (2m): Ammonia liquefies under pressure at room temperature but nitrogen does not. Explain using van der Waals constants.** — Ammonia's attraction constant **a = 4.17 atm·L²/mol²** is among the largest for common gases because its polar N–H bonds and hydrogen bonding create strong intermolecular attraction; applying pressure alone brings the molecules close enough for this attraction to condense them. Nitrogen's **a = 1.39** is much smaller (nonpolar, weak London forces only), so at room temperature compression cannot overcome the molecules' thermal kinetic energy — N₂ must be cooled far down (to about 77 K at 1 atm) before liquefaction becomes possible. The contrast is a direct read-out of the a values.",
+      "***The CO₂ fire extinguisher*** — CO₂ liquefies at ~60 atm room temperature (a = 3.59): attraction plus pressure does what cooling does for nitrogen.",
+      "Explain: Real gases: finite molecular volume + intermolecular attraction. Van der Waals: (P + an²/V²)(V − nb) = nRT; a = attraction (large for NH₃ 4.17, CO₂ 3.59, H₂O 5.46; tiny for He 0.034, H₂ 0.244); b = volume ≈ 4× molecular volume. Max deviation: high P (Z > 1, volume term) and low T (Z < 1, attraction term). Z = PV/nRT; ideal Z = 1. H₂/He: Z > 1 always. Boyle temperature: Z ≈ 1 region. Ideal limit: high T, low P."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Deviation of real gas from ideality (solving related numerical problems based on gas laws)\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Deviation of real gas from ideality (solving related numerical problems based on gas laws) — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Real gases: finite molecular volume + intermolecular attraction. Van der Waals: (P + an²/V²)(V − nb) = nRT; a = attraction (large for NH₃ 4.17, CO₂ 3.59, H₂O 5.46; tiny for He 0.034, H₂ 0.244); b = volume ≈ 4× molecular…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- (P + an²/V²)(V − nb) = nRT\n- Per mole: (P + a/V²)(V − b) = RT\n- Z = PV/nRT (Z = 1 ideal)\n- Boyle temperature: Z ≈ 1 over wide P range",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Van der Waals' two corrections are the kinetic theory's failed postulates 1 and 3 made quantitative — the equation is the ideal law plus honest accounting.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "b is roughly four times the actual molecular volume, not equal to it",
+          "the excluded sphere around each molecule doubles its radius — a detail examiners like to probe."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- (P + an²/V²)(V − nb) = nRT\n- Per mole: (P + a/V²)(V − b) = RT\n- Z = PV/nRT (Z = 1 ideal)\n- Boyle temperature: Z ≈ 1 over wide P range",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Deviation dial: \"high P pushes Z up, low T pulls Z down\". a ladder: H₂O > NH₃ > CO₂ > O₂ > H₂ > He. b ≈ 4 × molecular volume. Ideal zone: hot and dilute.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "A real gas deviates most from ideal behaviour at:",
+          "B",
+          "Volume and attraction corrections peak together near condensation."
+        ],
+        [
+          "Q2",
+          "The van der Waals constant a measures:",
+          "B",
+          "b measures volume; a measures attraction."
+        ],
+        [
+          "Q3",
+          "At high pressure a real gas is compressed:",
+          "B",
+          "Z > 1 - molecules' own volume resists compression."
+        ],
+        [
+          "Q4",
+          "Z = PV/nRT equals 1 for:",
+          "B",
+          "Z = 1 defines ideality."
+        ],
+        [
+          "Q5",
+          "Which gas has the largest van der Waals a?",
+          "D",
+          "4.17 - strong polarity and hydrogen bonding."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Pressure–volume relation",
+      "type": "curve-graph",
+      "xAxis": "Volume (V)",
+      "yAxis": "Pressure (P)",
+      "relation": "PV = constant at fixed temperature (Boyle's law)",
+      "shapeDescription": "Rectangular hyperbola; shifts outward at higher temperature",
+      "examUse": "Explain gas-law numericals and graph-based MCQs",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Deviation of real gas from ideality (solving related numerical problems based on gas laws) — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Deviation of real gas from ideality (solving related numerical problems based on gas laws)  diagram",
+      "schematic": true,
+      "nodes": [
+        "Ideal gas and ideal gas equation; universal gas constant and its significance",
+        "Deviation of real gas from ideality (solving related numerical problems based on gas laws)",
+        "1. Topic Introduction — When Gases Stop Being Ideal",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Deviation of real gas from ideality (solving related numerical problems based on gas laws) — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Deviation of real gas from ideality (solving related numerical problems based on gas laws) labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Real gases: finite molecular volume + intermolecular attraction. Van der Waals: (P + an²/V²)(V − nb) = nRT; a = attraction (large for NH₃ 4.17, CO₂ 3.59, H₂O 5.46; tiny for He 0.034, H₂ 0.244); b = volume ≈ 4× molecular volume. Max deviation: high P (Z > 1, volume term) and low T (Z < 1, attraction term). Z = PV/nRT; ideal Z = 1. H₂/He: Z > 1 always. Boyle temperature: Z ≈ 1 region. Ideal limit: high T, low P.",
+        "- (P + an²/V²)(V − nb) = nRT\n- Per mole: (P + a/V²)(V − b) = RT\n- Z = PV/nRT (Z = 1 ideal)\n- Boyle temperature: Z ≈ 1 over wide P range"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Deviation of real gas from ideality (solving related numerical problems based on gas laws)",
+    "classification": "Syllabus topic",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Real gases break the kinetic theory's two idealisations, and van der Waals priced each break: molecular **volume** shrinks the free space to (V − nb), and intermolecular **attraction** softens wall impacts, adding a(n/V)² to the pressure — together, **(P + an²/V²)(V − nb) = nRT**. The constants are fingerprints: a ranks stickiness (H₂O 5.46 > NH₃ 4.17 > CO₂ 3.59 > O₂ 1.36 > H₂ 0.244 > He 0.034) and predicts liquefaction ease; b runs about four times the true molecular volume. Deviation peaks at **high pressure** (volume term dominates, Z > 1, harder to compress) and **low temperature** (attraction dominates, Z < 1, easier to compress), while hot dilute gases of any species slide back to Z = 1 — and H₂ and He, with attraction too feeble to matter, ride above 1 everywhere. The compressibility factor Z = PV/nRT turns the story into one number, and the Boyle temperature marks where the two errors cancel.",
+          "Van der Waals' two corrections are the kinetic theory's failed postulates 1 and 3 made quantitative — the equation is the ideal law plus honest accounting.",
+          "Real gases: finite molecular volume + intermolecular attraction. Van der Waals: (P + an²/V²)(V − nb) = nRT; a = attraction (large for NH₃ 4.17, CO₂ 3.59, H₂O 5.46; tiny for He 0.034, H₂ 0.244); b = volume ≈ 4× molecular volume. Max deviation: high P (Z > 1, volume term) and low T (Z < 1, attraction term). Z = PV/nRT; ideal Z = 1. H₂/He: Z > 1 always. Boyle temperature: Z ≈ 1 region. Ideal limit: high T, low P."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — When Gases Stop Being Ideal",
+          "2. Fundamental Concepts",
+          "3. Scientific Definitions",
+          "4. Detailed Explanation",
+          "\"A real gas deviates most from ideal behaviour at high pressure and low temperature, where molecular volume and intermolecular attraction can no longer be neglected.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- (P + an²/V²)(V − nb) = nRT\n- Per mole: (P + a/V²)(V − b) = RT\n- Z = PV/nRT (Z = 1 ideal)\n- Boyle temperature: Z ≈ 1 over wide P range"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***The CO₂ fire extinguisher*** — CO₂ liquefies at ~60 atm room temperature (a = 3.59): attraction plus pressure does what cooling does for nitrogen."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**b is roughly four times the actual molecular volume, not equal to it:** the excluded sphere around each molecule doubles its radius — a detail examiners like to probe."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Deviation dial: \"high P pushes Z up, low T pulls Z down\". a ladder: H₂O > NH₃ > CO₂ > O₂ > H₂ > He. b ≈ 4 × molecular volume. Ideal zone: hot and dilute.",
+          "Name both corrections with their symbols and the Z consequence (Z > 1 at high P, Z < 1 at low T) — the Z values convert a descriptive answer into an analytical one."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "**NEB 2024 (3m): Under what conditions does a real gas deviate most from ideal behaviour? Explain using van der Waals' equation.** — A real gas deviates most at **high pressure and low temperature**. Van der Waals corrected the ideal equation for the two failed idealisations: **(P + an²/V²)(V − nb) = nRT**, where **a** accounts for intermolecular attraction and **b** for the finite volume of the molecules. **At high pressure**, the molecules' own volume becomes a significant fraction of the container, so the volume actually available for motion is (V − nb) — less than the measured V — and the gas is harder to compress than the ideal law predicts (compressibility factor Z > 1). **At low temperature**, molecular speeds drop until intermolecular attraction becomes effective: a molecule nearing the wall is pulled backwards by the attraction of the bulk, strikes with reduced momentum, and the observed pressure is lower than ideal — compensated by the added term a(n/V)² (Z < 1). At high temperature and low pressure both corrections vanish, and the gas behaves ideally (Z ≈ 1). The deviation is therefore largest exactly where the gas approaches condensation — high P, low T.",
+          "**NEB-style (2m): Explain why hydrogen and helium show positive deviation (Z > 1) at almost all pressures.** — The van der Waals attraction constant **a** of H₂ (0.244) and He (0.034) is extremely small: their molecules are tiny, light and nearly non-polarisable, so intermolecular attraction never becomes strong enough to pull the observed pressure below the ideal value. The only operative correction is therefore the volume term **b** — the excluded space around each molecule — which makes the gas harder to compress than ideal, so Z = PV/nRT stays **greater than 1** at essentially all pressures. They approach ideality only at very low pressures where even the b effect fades."
+        ]
+      }
+    ]
+  }
 }

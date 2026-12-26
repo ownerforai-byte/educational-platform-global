@@ -299,53 +299,59 @@
     "Ethyne's sp C–H bonds (50% s-character) are acidic enough (pKₐ ≈ 25) to form acetylides with strong bases — hybridisation strength you can deprotonate."
   ],
   "mindmap": {
-    "centralConcept": "sp, sp2 and sp3 hybridization in organic molecules",
+    "centralConcept": "Hybridization involving s and p orbitals only",
+    "classification": "NEB medium priority",
     "branches": [
       {
-        "topic": "Level 1 — Foundation",
-        "subtopics": [
-          {
-            "name": "Sigma and pi frames",
-            "points": [
-              "Sigma bonds form by head-on overlap and lie along the internuclear axis",
-              "Pi bonds form by sideways overlap and lie above and below the axis",
-              "Only unhybridized p orbitals can form pi bonds"
-            ]
-          }
+        "topic": "Core definition",
+        "details": [
+          "Hybridisation is the orbital answer to VSEPR's shape count: same-shell s and p orbitals blend into equivalent, strongly directed hybrids — four sp³ pointing to a tetrahedron (CH₄ at 109.5°), three sp² in a plane (C₂H₄, BF₃ at 120°, one p orbital left over for π), two sp in a line (C₂H₂, BeCl₂ at 180°, two p orbitals for two π bonds). The mechanism needs promotion (carbon's 2s²2p² → 2s¹2p³) — an investment repaid by stronger, shorter bonds, since hybrid lobes overlap better and extra s-character (sp 50% > sp² 33% > sp³ 25%) pulls electrons closer. Lone pairs occupy hybrids too — NH₃ and H₂O are sp³ with angles compressed to 107° and 104.5° by VSEPR repulsion. Beyond the s–p syllabus the same rule extends: SF₆ sp³d² octahedral, IF₇ sp³d³ pentagonal bipyramidal (NEB 2024). Domain count gives the hybrid type; the leftover p orbitals give the π bonds; the shape follows.",
+          "Hybridisation and VSEPR agree by construction: the domain count from VSEPR equals the hybrid count from VBT — use VSEPR for shape, hybridisation for the orbital explanation behind it.",
+          "Hybridisation: same-shell s+p orbitals mix → equivalent directed hybrids; number conserved; large lobes overlap better. sp³ (4, tetrahedral 109.5°): CH₄, NH₃, H₂O. sp² (3, trigonal planar 120° + 1 p ⟂): C₂H₄, BF₃, SO₂. sp (2, linear 180° + 2 p ⟂): C₂H₂, BeCl₂, CO₂. s-character ladder sp > sp² > sp³ in bond strength. Extensions: SF₆ sp³d² octahedral; IF₇ sp³d³ pentagonal bipyramidal (NEB 2024)."
         ]
       },
       {
-        "topic": "Level 2 — Core: assignment in molecules",
-        "subtopics": [
-          {
-            "name": "Worked assignments",
-            "points": [
-              "Ethane C2H6: both carbons sp3, all single bonds, free rotation",
-              "Ethene C2H4: both carbons sp2, one pi bond, planar, no rotation",
-              "Ethyne C2H2: both carbons sp, two pi bonds, linear"
-            ]
-          },
-          {
-            "name": "Mixed examples",
-            "points": [
-              "Benzene: every carbon sp2, giving a planar ring with delocalised pi electrons",
-              "Acetaldehyde CH3CHO: CH3 carbon sp3, carbonyl carbon sp2",
-              "Carbon dioxide: carbon sp hybridized, two pi bonds"
-            ]
-          }
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Mixing Orbitals to Point Bonds",
+          "2. Fundamental Concepts",
+          "3. Scientific Definitions",
+          "4. Detailed Explanation",
+          "\"Hybridisation is the process of intermixing of orbitals of slightly different energies so as to redistribute their energies, resulting in the formation of new set of orbitals of equivalent energies and shape.\""
         ]
       },
       {
-        "topic": "Level 3 — Upgraded",
-        "subtopics": [
-          {
-            "name": "Reading hybridization from structure",
-            "points": [
-              "Count sigma bonds plus lone pairs on the atom — that is the steric number",
-              "An atom with one double bond and two single bonds is sp2",
-              "Hybridization explains geometry; geometry does not explain hybridization"
-            ]
-          }
+        "topic": "Formulas & rules",
+        "details": [
+          "- sp³: 4 hybrids, 109.5°; sp²: 3 hybrids + 1p, 120°; sp: 2 hybrids + 2p, 180°\n- s-character: sp 50% > sp² 33% > sp³ 25%\n- Bond strength/shortness ∝ s-character"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***Methane's four identical bonds*** — impossible for raw 2s/2p orbitals (one s bond would differ from three p bonds); sp³ mixing makes all four equivalent, as NMR and bond lengths confirm."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**sp³ ≠ four bonds always:** NH₃ (3 bonds) and H₂O (2 bonds) are sp³ — the hybrid count is four; bonds are what remain after lone pairs occupy hybrids.",
+          "**Promotion is an investment, not a loss:** the promotion energy is repaid by the extra bond energies of four strong sp³ bonds versus two weak pure-p bonds."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Count domains → hybrid: 2 sp, 3 sp², 4 sp³, 5 sp³d, 6 sp³d², 7 sp³d³. s-character: \"sp 50, sp² 33, sp³ 25 — more s, stronger, shorter, wider angle.\"",
+          "For the methane answer, write the four stages: ground state → promotion → hybridisation → overlap. Each stage is a mark; the angle 109.5° is the fifth."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**NEB 2024 (3m): What is hybridisation? Show how sp³ hybridisation explains the shape of methane.** — **Definition:** hybridisation is the intermixing of atomic orbitals of nearly equal energy on the same atom to form an equal number of equivalent hybrid orbitals oriented for maximum overlap. **Methane:** ground-state carbon (1s²2s²2p²) has only two unpaired p electrons — insufficient for four bonds. One 2s electron is **promoted** to 2p (2s¹2p³, four unpaired electrons; the promotion energy is repaid by forming two extra strong bonds). The 2s and three 2p orbitals then **hybridise** into four equivalent sp³ hybrids directed toward the corners of a tetrahedron. Each hybrid overlaps head-on with a hydrogen 1s orbital → four identical σ bonds with **H–C–H = 109.5°** — the observed tetrahedral shape, with all four C–H bonds equal in length and strength.",
+          "**NEB 2024 (2m): Predict the shape and hybridisation of SF₆ and IF₇.** — **SF₆:** sulphur forms six bond pairs with no lone pair → six electron domains → **octahedral shape, sp³d² hybridisation**, all F–S–F angles 90°. **IF₇:** iodine forms seven bond pairs → **pentagonal bipyramidal shape, sp³d³ hybridisation** — five equatorial I–F bonds at 72° to each other and two axial bonds at 90°. Both require d-orbital participation (period ≥ 3), extending the sp/sp²/sp³ series by the same \"hybrids = domains\" rule."
         ]
       }
     ]
@@ -408,6 +414,315 @@
       "caption": "Resonance structures (benzene)",
       "imageUrl": null,
       "searchQuery": "benzene resonance structures delocalized electrons diagram"
+    },
+    {
+      "title": "Hybridization involving s and p orbitals only — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Hybridization involving s and p orbitals only Chemical Bonding and Shapes of Molecules diagram",
+      "schematic": true,
+      "nodes": [
+        "Elementary idea of Valence Bond Theory",
+        "Hybridization involving s and p orbitals only",
+        "1. Topic Introduction — Mixing Orbitals to Point Bonds",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Hybridization involving s and p orbitals only — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Hybridization involving s and p orbitals only labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Hybridisation: same-shell s+p orbitals mix → equivalent directed hybrids; number conserved; large lobes overlap better. sp³ (4, tetrahedral 109.5°): CH₄, NH₃, H₂O. sp² (3, trigonal planar 120° + 1 p ⟂): C₂H₄, BF₃, SO₂. sp (2, linear 180° + 2 p ⟂): C₂H₂, BeCl₂, CO₂. s-character ladder sp > sp² > sp³ in bond strength. Extensions: SF₆ sp³d² octahedral; IF₇ sp³d³ pentagonal bipyramidal (NEB 2024).",
+        "- sp³: 4 hybrids, 109.5°; sp²: 3 hybrids + 1p, 120°; sp: 2 hybrids + 2p, 180°\n- s-character: sp 50% > sp² 33% > sp³ 25%\n- Bond strength/shortness ∝ s-character"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "chemical-bonding-and-shapes-of-molecules",
+    "syllabusIndex": 47,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Resonance",
+      "VSEPR theory and shapes of simple molecules (BeF2, BF3, CH4, CH3Cl, PCl5, SF6, H2O, NH3, CO2, H2S, PH3)",
+      "Elementary idea of Valence Bond Theory"
+    ],
+    "leadsTo": [
+      "Bond characteristics: bond length, ionic character, dipole moment",
+      "Vander Waal's force and molecular solids; hydrogen bonding and its application",
+      "Metallic bonding and properties of metallic solids"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Chemical Bonding and Shapes of Molecules",
+    "nebPriorityScore": 67,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 47,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (Chemical Bonding and Shapes of Molecules), \"Hybridization involving s and p orbitals only\" is a quantitative concept topic. It builds on: VSEPR theory and shapes of simple molecules (BeF2, BF3, CH4, CH3Cl, PCl5, SF6, H2O, NH3, CO2, H2S, PH3); Elementary idea of Valence Bond Theory. It prepares the learner for: Bond characteristics: bond length, ionic character, dipole moment; Vander Waal's force and molecular solids; hydrogen bonding and its application. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Hybridisation and VSEPR agree by construction: the domain count from VSEPR equals the hybrid count from VBT — use VSEPR for shape, hybridisation for the orbital explanation behind it.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall VSEPR theory and shapes of simple molecules (BeF2, BF3, CH4, CH3Cl, PCl5, SF6, H2O, NH3, CO2, H2S, PH3) and Elementary idea of Valence Bond Theory before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Hybridisation and VSEPR agree by construction: the domain count from VSEPR equals the hybrid count from VBT — use VSEPR for shape, hybridisation for the orbital explanation behind it."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Hybridisation: same-shell s+p orbitals mix → equivalent directed hybrids; number conserved; large lobes overlap better. sp³ (4, tetrahedral 109.5°): CH₄, NH₃, H₂O. sp² (3, trigonal planar 120° + 1 p ⟂): C₂H₄, BF₃, SO₂. sp (2, linear 180° + 2 p ⟂): C₂H₂, BeCl₂, CO₂. s-character ladder sp > sp² > sp³ in bond strength. Extensions: SF₆ sp³d² octahedral; IF₇ sp³d³ pentagonal bipyramidal (NEB 2024). · Hybridisation and VSEPR agree by construction: the domain count from VSEPR equals the hybrid count from VBT — use VSEPR for shape, hybridisation for the orbital explanation behind it."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- sp³: 4 hybrids, 109.5°; sp²: 3 hybrids + 1p, 120°; sp: 2 hybrids + 2p, 180°\n- s-character: sp 50% > sp² 33% > sp³ 25%\n- Bond strength/shortness ∝ s-character"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Mixing Orbitals to Point Bonds → 2. Fundamental Concepts → 3. Scientific Definitions → 4. Detailed Explanation"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Methane's four identical bonds — impossible for raw 2s/2p orbitals (one s bond would differ from three p bonds); sp³ mixing makes all four equivalent, as NMR and bond lengths confirm. · Why does boron in BF₃ remain with an empty p orbital after sp² hybridisation, and what follows from it? · Explain why the C–H bond in ethyne is stronger and shorter than in ethane."
+      },
+      {
+        "stage": "Exam link",
+        "content": "For the methane answer, write the four stages: ground state → promotion → hybridisation → overlap. Each stage is a mark; the angle 109.5° is the fifth. · Count domains → hybrid: 2 sp, 3 sp², 4 sp³, 5 sp³d, 6 sp³d², 7 sp³d³. s-character: \"sp 50, sp² 33, sp³ 25 — more s, stronger, shorter, wider angle.\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Elementary idea of Valence Bond Theory",
+      "Read the core definition: Hybridisation and VSEPR agree by construction: the domain count from VSEPR equals the hybrid count from VBT — use VSEPR for shape, hybridisa…",
+      "Study 1. Topic Introduction — Mixing Orbitals to Point Bonds",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Scientific Definitions",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "H…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Mixing Orbitals to Point Bonds",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "4. Detailed Explanation"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "W…",
+        "Ex…",
+        "Pre…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "Des…"
+      ],
+      "examFocus": [
+        "…",
+        "C…"
+      ]
+    },
+    "summary": "Hybridisation is the orbital answer to VSEPR's shape count: same-shell s and p orbitals blend into equivalent, strongly directed hybrids — four sp³ pointing to a tetrahedron (CH₄ at 109.5°), three sp² in a plane (C₂H₄, BF₃ at 120°, one p orbital left over for π), two sp in a line (C₂H₂, BeCl₂ at 180°, two p orbitals for two π bonds). The mechanism needs promotion (carbon's 2s²2p² → 2s¹2p³) — an investment repaid by stronger, shorter bonds, since hybrid lobes overlap better and extra s-character (sp 50% > sp² 33% > sp³ 25%) pulls electrons closer. Lone pairs occupy hybrids too — NH₃ and H₂O are sp³ with angles compressed to 107° and 104.5° by VSEPR repulsion. Beyond the s–p syllabus the same rule extends: SF₆ sp³d² octahedral, IF₇ sp³d³ pentagonal bipyramidal (NEB 2024). Domain count gives the hybrid type; the leftover p orbitals give the π bonds; the shape follows."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB 2024 (3m): What is hybridisation? Show how sp³ hybridisation explains the shape of methane.** — **Definition:** hybridisation is the intermixing of atomic orbitals of nearly equal energy on the same atom to form an equal number of equivalent hybrid orbitals oriented for maximum overlap. **Methane:** ground-state carbon (1s²2s²2p²) has only two unpaired p electrons — insufficient for four bonds. One 2s electron is **promoted** to 2p (2s¹2p³, four unpaired electrons; the promotion energy is repaid by forming two extra strong bonds). The 2s and three 2p orbitals then **hybridise** into four equivalent sp³ hybrids directed toward the corners of a tetrahedron. Each hybrid overlaps head-on with a hydrogen 1s orbital → four identical σ bonds with **H–C–H = 109.5°** — the observed tetrahedral shape, with all four C–H bonds equal in length and strength.",
+      "**NEB 2024 (2m): Predict the shape and hybridisation of SF₆ and IF₇.** — **SF₆:** sulphur forms six bond pairs with no lone pair → six electron domains → **octahedral shape, sp³d² hybridisation**, all F–S–F angles 90°. **IF₇:** iodine forms seven bond pairs → **pentagonal bipyramidal shape, sp³d³ hybridisation** — five equatorial I–F bonds at 72° to each other and two axial bonds at 90°. Both require d-orbital participation (period ≥ 3), extending the sp/sp²/sp³ series by the same \"hybrids = domains\" rule.",
+      "**NEB-style (3m): Using hybridisation, describe the bonding in ethyne (C₂H₂) and compare its C–H bonds with ethane's.** — Each carbon is **sp hybridised**: after promotion, 2s + one 2p mix into two sp hybrids at 180°, leaving two mutually perpendicular unhybridised p orbitals. One sp hybrid of each carbon overlaps head-on → the C–C σ bond; the other sp overlaps a hydrogen 1s → C–H σ. The two pairs of parallel p orbitals overlap sideways → **two π bonds** with perpendicular clouds, completing the triple bond (C≡C, 120 pm). The molecule is **linear (180°)**. **Comparison:** ethyne's sp hybrids carry 50% s-character versus ethane's sp³ 25% — s electrons sit closer to the nucleus, so ethyne's C–H bonds are **stronger and shorter** (106 pm vs 109 pm), and their carbon acidity is correspondingly higher.",
+      "***Methane's four identical bonds*** — impossible for raw 2s/2p orbitals (one s bond would differ from three p bonds); sp³ mixing makes all four equivalent, as NMR and bond lengths confirm.",
+      "Explain: Hybridisation: same-shell s+p orbitals mix → equivalent directed hybrids; number conserved; large lobes overlap better. sp³ (4, tetrahedral 109.5°): CH₄, NH₃, H₂O. sp² (3, trigonal planar 120° + 1 p ⟂): C₂H₄, BF₃, SO₂. sp (2, linear 180° + 2 p ⟂): C₂H₂, BeCl₂, CO₂. s-character ladder sp > sp² > sp³ in bond strength. Extensions: SF₆ sp³d² octahedral; IF₇ sp³d³ pentagonal bipyramidal (NEB 2024)."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Hybridization involving s and p orbitals only\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Hybridization involving s and p orbitals only — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Hybridisation: same-shell s+p orbitals mix → equivalent directed hybrids; number conserved; large lobes overlap better. sp³ (4, tetrahedral 109.5°): CH₄, NH₃, H₂O. sp² (3, trigonal planar 120° + 1 p ⟂): C₂H₄, BF₃, SO₂. s…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- sp³: 4 hybrids, 109.5°; sp²: 3 hybrids + 1p, 120°; sp: 2 hybrids + 2p, 180°\n- s-character: sp 50% > sp² 33% > sp³ 25%\n- Bond strength/shortness ∝ s-character",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Hybridisation and VSEPR agree by construction: the domain count from VSEPR equals the hybrid count from VBT — use VSEPR for shape, hybridisation for the orbital explanation behind it.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "sp³ ≠ four bonds always",
+          "NH₃ (3 bonds) and H₂O (2 bonds) are sp³ — the hybrid count is four; bonds are what remain after lone pairs occupy hybrids."
+        ],
+        [
+          "Promotion is an investment, not a loss",
+          "the promotion energy is repaid by the extra bond energies of four strong sp³ bonds versus two weak pure-p bonds."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- sp³: 4 hybrids, 109.5°; sp²: 3 hybrids + 1p, 120°; sp: 2 hybrids + 2p, 180°\n- s-character: sp 50% > sp² 33% > sp³ 25%\n- Bond strength/shortness ∝ s-character",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Count domains → hybrid: 2 sp, 3 sp², 4 sp³, 5 sp³d, 6 sp³d², 7 sp³d³. s-character: \"sp 50, sp² 33, sp³ 25 — more s, stronger, shorter, wider angle.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "In ethene, carbon is hybridised as:",
+          "B",
+          "Three σ + one π."
+        ],
+        [
+          "Q2",
+          "The bond angle in acetylene is:",
+          "C",
+          "Linear sp."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Hybridization involving s and p orbitals only — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Hybridization involving s and p orbitals only Chemical Bonding and Shapes of Molecules diagram",
+      "schematic": true,
+      "nodes": [
+        "Elementary idea of Valence Bond Theory",
+        "Hybridization involving s and p orbitals only",
+        "1. Topic Introduction — Mixing Orbitals to Point Bonds",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Hybridization involving s and p orbitals only — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Hybridization involving s and p orbitals only labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Hybridisation: same-shell s+p orbitals mix → equivalent directed hybrids; number conserved; large lobes overlap better. sp³ (4, tetrahedral 109.5°): CH₄, NH₃, H₂O. sp² (3, trigonal planar 120° + 1 p ⟂): C₂H₄, BF₃, SO₂. sp (2, linear 180° + 2 p ⟂): C₂H₂, BeCl₂, CO₂. s-character ladder sp > sp² > sp³ in bond strength. Extensions: SF₆ sp³d² octahedral; IF₇ sp³d³ pentagonal bipyramidal (NEB 2024).",
+        "- sp³: 4 hybrids, 109.5°; sp²: 3 hybrids + 1p, 120°; sp: 2 hybrids + 2p, 180°\n- s-character: sp 50% > sp² 33% > sp³ 25%\n- Bond strength/shortness ∝ s-character"
+      ],
+      "source": "hd-enrichment"
     }
   ]
 }

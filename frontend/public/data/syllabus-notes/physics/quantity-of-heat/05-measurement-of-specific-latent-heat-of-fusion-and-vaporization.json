@@ -265,5 +265,387 @@
     "practiceQuestions": [
       "**Numerical (4m): 30 g of ice at 0 °C is added to 150 g of water at 25 °C. Final temperature 10 °C (neglect calorimeter). Find L_f.** — Gained: 0.03L_f + 0.03×4200×10 = 0.03L_f + 1260. Lost: 0.15×4200×15 = 9450. → 0.03L_f = 8190 → L_f = 2.73×10⁵ J/kg."
     ]
+  },
+  "diagrams": [
+    {
+      "title": "Measurement of specific latent heat of fusion and vaporization — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Measurement of specific latent heat of fusion and vaporization Quantity of Heat diagram",
+      "schematic": true,
+      "nodes": [
+        "Specific latent heat of fusion and vaporization",
+        "Measurement of specific latent heat of fusion and vaporization",
+        "1. Topic Introduction — Measuring the Hidden Heat",
+        "2. Fundamental Concepts (NEB 2021)",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Measurement of specific latent heat of fusion and vaporization — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Measurement of specific latent heat of fusion and vaporization labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Q = mL; L_f = 3.34×10⁵; L_v = 2.26×10⁶ J/kg (standard values).",
+        "Steam method: mL_v + mc(100−T) = gained; Ice method: mL_f + mcT = gained.",
+        "- Q = mL; L_f = 3.34×10⁵ J/kg; L_v = 2.26×10⁶ J/kg\n- Steam: mL_v + mc_w(100−T) = (m_wc_w + m_cc_c)(T−T₂)\n- Ice: mL_f + mc_wT = (m_wc_w + m_cc_c)(T₂−T)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "quantity-of-heat",
+    "syllabusIndex": 41,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Measurement of specific heat capacity of solids and liquids",
+      "Change of phases: latent heat",
+      "Specific latent heat of fusion and vaporization"
+    ],
+    "leadsTo": [
+      "Triple point"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Quantity of Heat",
+    "nebPriorityScore": 74,
+    "nebPriorityTier": "high",
+    "nebPriorityRank": 41,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Quantity of Heat), \"Measurement of specific latent heat of fusion and vaporization\" is a quantitative concept topic. It builds on: Change of phases: latent heat; Specific latent heat of fusion and vaporization. It prepares the learner for: Triple point. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "The 5m steam numerical (NEB 2021) is the canonical calorimetry-with-phase-change problem.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Change of phases: latent heat and Specific latent heat of fusion and vaporization before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "The 5m steam numerical (NEB 2021) is the canonical calorimetry-with-phase-change problem."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Q = mL; L_f = 3.34×10⁵; L_v = 2.26×10⁶ J/kg (standard values). · Steam method: mL_v + mc(100−T) = gained; Ice method: mL_f + mcT = gained. · The 5m steam numerical (NEB 2021) is the canonical calorimetry-with-phase-change problem."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- Q = mL; L_f = 3.34×10⁵ J/kg; L_v = 2.26×10⁶ J/kg\n- Steam: mL_v + mc_w(100−T) = (m_wc_w + m_cc_c)(T−T₂)\n- Ice: mL_f + mc_wT = (m_wc_w + m_cc_c)(T₂−T)"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Measuring the Hidden Heat → 2. Fundamental Concepts (NEB 2021) → 3. Conceptual Relationships → 4. Exam Orientation and Previous Year Questions (NEB)"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Covers only: measurement of specific latent heat of fusion, vaporization (within Quantity of Heat). · Out of scope here: topics of neighbouring units in Physics — don't mix them. · State the limit / condition where a formula or rule stops being valid before applying it."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "NEB 2021 — 5 g steam into 50 g water (30→50 °C): L_v = 6.3×10⁵ J/kg from the given data. · Why is the value from the 2021 numerical lower than the standard 2.26×10⁶ J/kg?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "Practise the 5m balance twice: once steam-side, once ice-side. · \"Two heat terms per phase change: mL + mcΔT.\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Specific latent heat of fusion and vaporization",
+      "Read the core definition: The 5m steam numerical (NEB 2021) is the canonical calorimetry-with-phase-change problem.",
+      "Study 1. Topic Introduction — Measuring the Hidden Heat",
+      "Study 2. Fundamental Concepts (NEB 2021)",
+      "Study 3. Conceptual Relationships",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Measuring the Hidden Heat",
+        "2. Fundamental Concepts (NEB 2021)",
+        "3. Conceptual Relationships",
+        "4. Exam Orientation and Previous Year Questions (NEB)"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "O…",
+        "St…",
+        "Lim…"
+      ],
+      "applications": [
+        "…",
+        "W…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "5…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "**Specific latent heat** L is the heat to convert 1 kg across a phase change at constant temperature: $Q = mL$ — for water $L_f = 3.34\\times10^5$ J/kg (fusion) and $L_v = 2.26\\times10^6$ J/kg (vaporization). Both are measured by calorimetry. **Ice method:** $mL_f + mc_wT = (m_wc_w + m_cc_c)(T_2 - T)$. **Steam method:** $mL_v + mc_w(100 - T) = (m_wc_w + m_cc_c)(T - T_2)$ — the steam both condenses *and* cools, giving two heat terms. NEB 2021's 5m problem (5 g steam raising 50 g water from 30 to 50 °C) yields $L_v = 6.3 \\times 10^5$ J/kg from the given data; always mind dry ice, gram-kilogram conversion and the calorimeter term."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**Numerical (4m): 30 g of ice at 0 °C is added to 150 g of water at 25 °C. Final temperature 10 °C (neglect calorimeter). Find L_f.** — Gained: 0.03L_f + 0.03×4200×10 = 0.03L_f + 1260. Lost: 0.15×4200×15 = 9450. → 0.03L_f = 8190 → L_f = 2.73×10⁵ J/kg.",
+      "***NEB 2021*** — 5 g steam into 50 g water (30→50 °C): L_v = 6.3×10⁵ J/kg from the given data.",
+      "Explain: Q = mL; L_f = 3.34×10⁵; L_v = 2.26×10⁶ J/kg (standard values).",
+      "Explain: Steam method: mL_v + mc(100−T) = gained; Ice method: mL_f + mcT = gained."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Measurement of specific latent heat of fusion and vaporization\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Measurement of specific latent heat of fusion and vaporization — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Q = mL; L_f = 3.34×10⁵; L_v = 2.26×10⁶ J/kg (standard values).",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Steam method: mL_v + mc(100−T) = gained; Ice method: mL_f + mcT = gained.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- Q = mL; L_f = 3.34×10⁵ J/kg; L_v = 2.26×10⁶ J/kg\n- Steam: mL_v + mc_w(100−T) = (m_wc_w + m_cc_c)(T−T₂)\n- Ice: mL_f + mc_wT = (m_wc_w + m_cc_c)(T₂−T)",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "The 5m steam numerical (NEB 2021) is the canonical calorimetry-with-phase-change problem.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Steam's two-step release",
+          "L_v on condensing at 100 °C, then mcΔT cooling to the final temperature — both sides of the balance."
+        ],
+        [
+          "Dry ice matters",
+          "surface water on ice adds hidden mc terms."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- Q = mL; L_f = 3.34×10⁵ J/kg; L_v = 2.26×10⁶ J/kg\n- Steam: mL_v + mc_w(100−T) = (m_wc_w + m_cc_c)(T−T₂)\n- Ice: mL_f + mc_wT = (m_wc_w + m_cc_c)(T₂−T)",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "\"Two heat terms per phase change: mL + mcΔT.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Melting ice dropped into warm water absorbs",
+          "B"
+        ],
+        [
+          "Q2",
+          "Wet ice makes the calculated L_f",
+          "B"
+        ],
+        [
+          "Q3",
+          "Dry steam is required because",
+          "A"
+        ],
+        [
+          "Q4",
+          "After steam condenses, the water cools from",
+          "B"
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Temperature–time heating curve",
+      "type": "line-graph",
+      "xAxis": "Time (with constant heat input)",
+      "yAxis": "Temperature (°C)",
+      "relation": "Flat plateaus occur during phase change (latent heat)",
+      "shapeDescription": "Rising line, horizontal plateau, rising line again",
+      "examUse": "Distinguish specific heat from latent heat",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Measurement of specific latent heat of fusion and vaporization — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Measurement of specific latent heat of fusion and vaporization Quantity of Heat diagram",
+      "schematic": true,
+      "nodes": [
+        "Specific latent heat of fusion and vaporization",
+        "Measurement of specific latent heat of fusion and vaporization",
+        "1. Topic Introduction — Measuring the Hidden Heat",
+        "2. Fundamental Concepts (NEB 2021)",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Measurement of specific latent heat of fusion and vaporization — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Measurement of specific latent heat of fusion and vaporization labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Q = mL; L_f = 3.34×10⁵; L_v = 2.26×10⁶ J/kg (standard values).",
+        "Steam method: mL_v + mc(100−T) = gained; Ice method: mL_f + mcT = gained.",
+        "- Q = mL; L_f = 3.34×10⁵ J/kg; L_v = 2.26×10⁶ J/kg\n- Steam: mL_v + mc_w(100−T) = (m_wc_w + m_cc_c)(T−T₂)\n- Ice: mL_f + mc_wT = (m_wc_w + m_cc_c)(T₂−T)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Measurement of specific latent heat of fusion and vaporization",
+    "classification": "NEB high priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "**Specific latent heat** L is the heat to convert 1 kg across a phase change at constant temperature: $Q = mL$ — for water $L_f = 3.34\\times10^5$ J/kg (fusion) and $L_v = 2.26\\times10^6$ J/kg (vaporization). Both are measured by calorimetry. **Ice method:** $mL_f + mc_wT = (m_wc_w + m_cc_c)(T_2 - T)$. **Steam method:** $mL_v + mc_w(100 - T) = (m_wc_w + m_cc_c)(T - T_2)$ — the steam both condenses *and* cools, giving two heat terms. NEB 2021's 5m problem (5 g steam raising 50 g water from 30 to 50 °C) yields $L_v = 6.3 \\times 10^5$ J/kg from the given data; always mind dry ice, gram-kilogram conversion and the calorimeter term.",
+          "**The 5m steam numerical (NEB 2021)** is the canonical calorimetry-with-phase-change problem.",
+          "Q = mL; L_f = 3.34×10⁵; L_v = 2.26×10⁶ J/kg (standard values).",
+          "Steam method: mL_v + mc(100−T) = gained; Ice method: mL_f + mcT = gained."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Measuring the Hidden Heat",
+          "2. Fundamental Concepts (NEB 2021)",
+          "3. Conceptual Relationships",
+          "4. Exam Orientation and Previous Year Questions (NEB)",
+          "\"Specific latent heat of vaporization is the heat required to convert unit mass of liquid into vapour at its boiling point without change of temperature.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- Q = mL; L_f = 3.34×10⁵ J/kg; L_v = 2.26×10⁶ J/kg\n- Steam: mL_v + mc_w(100−T) = (m_wc_w + m_cc_c)(T−T₂)\n- Ice: mL_f + mc_wT = (m_wc_w + m_cc_c)(T₂−T)"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***NEB 2021*** — 5 g steam into 50 g water (30→50 °C): L_v = 6.3×10⁵ J/kg from the given data."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**Steam's two-step release:** L_v on condensing at 100 °C, then mcΔT cooling to the final temperature — both sides of the balance.",
+          "**Dry ice matters:** surface water on ice adds hidden mc terms."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"Two heat terms per phase change: mL + mcΔT.\"",
+          "Practise the 5m balance twice: once steam-side, once ice-side."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**Numerical (4m): 30 g of ice at 0 °C is added to 150 g of water at 25 °C. Final temperature 10 °C (neglect calorimeter). Find L_f.** — Gained: 0.03L_f + 0.03×4200×10 = 0.03L_f + 1260. Lost: 0.15×4200×15 = 9450. → 0.03L_f = 8190 → L_f = 2.73×10⁵ J/kg."
+        ]
+      }
+    ]
   }
 }

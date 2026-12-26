@@ -144,5 +144,388 @@
   "importantStatements": [
     "A pure chemical compound always contains the same elements combined in the same proportion by mass.",
     "Proust's law follows from the fixed atomic composition of each compound."
-  ]
+  ],
+  "summary": "The second law of chemical combination: Proust's law of definite proportions with its classic percentage data, the calculations it supports, and the compounds that break it.",
+  "diagrams": [
+    {
+      "title": "Laws of stoichiometry — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Laws of stoichiometry  diagram",
+      "schematic": true,
+      "nodes": [
+        "Dalton's atomic theory and its postulates",
+        "Laws of stoichiometry",
+        "Focus of this tab",
+        "Statement and history",
+        "The classic data",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Laws of stoichiometry — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Laws of stoichiometry labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "A compound's composition is fixed by its formula: pure water is always 11.1 % H and 88.9 % O by mass — from the Ganges to the lab tap, no matter the source.",
+        "$$\\%\\text{element}=\\frac{\\text{mass of element in one mole}}{\\text{molar mass}}\\times100;\\qquad \\text{H:O in water}=1:8$$"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "stoichiometry",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Dalton's atomic theory and its postulates"
+    ],
+    "leadsTo": [
+      "Avogadro's law and some deductions: molecular mass and vapour density, molecular mass and volume of gas, molecular mass and number of particles",
+      "Mole and its relation with mass, volume and number of particles",
+      "Calculations based on mole concept"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Law & principle",
+    "bloomLevel": "Understand",
+    "difficulty": "Intermediate",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (), \"Laws of stoichiometry\" is a law & principle topic. It builds on: Dalton's atomic theory and its postulates. It prepares the learner for: Avogadro's law and some deductions: molecular mass and vapour density, molecular mass and volume of gas, molecular mass and number of particles; Mole and its relation with mass, volume and number of particles.",
+    "coreConcept": "Definite proportions follow from Dalton: molecules contain fixed atom ratios, and fixed atom ratios fix mass ratios. Example: CuCO₃ from any mine decomposes to the same CuO:CO₂ ratio — the compound, not the origin, sets composition.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Dalton's atomic theory and its postulates before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Definite proportions follow from Dalton: molecules contain fixed atom ratios, and fixed atom ratios fix mass ratios. Example: CuCO₃ from any mine decomposes to the same CuO:CO₂ ratio — the compound, not the origin, sets composition."
+      },
+      {
+        "stage": "Key principles",
+        "content": "A compound's composition is fixed by its formula: pure water is always 11.1 % H and 88.9 % O by mass — from the Ganges to the lab tap, no matter the source. · Definite proportions follow from Dalton: molecules contain fixed atom ratios, and fixed atom ratios fix mass ratios. Example: CuCO₃ from any mine decomposes to the same CuO:CO₂ ratio — the compound, not the origin, sets composition. · Mixtures are exempt: brass, air and salt-water vary in composition — the law draws the compound-mixture boundary. Example: 18-carat vs 22-carat gold are both 'gold alloys' with different compositions — alloys are mixtures."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "$$\\%\\text{element}=\\frac{\\text{mass of element in one mole}}{\\text{molar mass}}\\times100;\\qquad \\text{H:O in water}=1:8$$"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Focus of this tab → Statement and history → The classic data → Deep dive — fixed ratios mean fixed composition, everywhere"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Problem: 1.0 g of a metal oxide contains 0.72 g of metal. If the metal's equivalent behaviour repeats, find the % oxygen. Solution: O = 0.28 g → 28% oxygen — a fixed composition the law predicts for this oxide. · State the law of definite proportions and illustrate with data for water from two sources. · Calculate the percentage of nitrogen in NH₃ and the mass of nitrogen in 100 g of it."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Each law needs a statement + a named example — the pair is the answer. · Verify the law numerically: compute the mass percentage from the formula (H₂O: 2/18 = 11.1 %) and quote it as the proof. · Distinguish compounds from solutions in answers: definite proportions apply to the former only — one sentence settles the classification."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Dalton's atomic theory and its postulates",
+      "Read the core definition: Definite proportions follow from Dalton: molecules contain fixed atom ratios, and fixed atom ratios fix mass ratios. Example: CuCO₃ from any…",
+      "Study Focus of this tab",
+      "Study Statement and history",
+      "Study The classic data",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "D…",
+        "Mi…"
+      ],
+      "mechanism": [
+        "Focus of this tab",
+        "Statement and history",
+        "The classic data",
+        "Deep dive — fixed ratios mean fixed composition, everywhere"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "S…",
+        "Ca…",
+        "Exp…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…"
+      ],
+      "workedPractice": [
+        "…",
+        "S…"
+      ],
+      "examFocus": [
+        "…",
+        "V…",
+        "Di…"
+      ]
+    },
+    "summary": "The second law of chemical combination: Proust's law of definite proportions with its classic percentage data, the calculations it supports, and the compounds that break it."
+  },
+  "comprehension": {
+    "bloomLevel": "Understand",
+    "conceptualQuestions": [
+      "Question bank: four laws + examples.",
+      "**Problem:** 1.0 g of a metal oxide contains 0.72 g of metal. If the metal's equivalent behaviour repeats, find the % oxygen. **Solution:** O = 0.28 g → 28% oxygen — a fixed composition the law predicts for this oxide.",
+      "Explain: A compound's composition is fixed by its formula: pure water is always 11.1 % H and 88.9 % O by mass — from the Ganges to the lab tap, no matter the source."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Laws of stoichiometry\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Laws of stoichiometry — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "A compound's composition is fixed by its formula: pure water is always 11.1 % H and 88.9 % O by mass — from the Ganges to the lab tap, no matter the source.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "$$\\%\\text{element}=\\frac{\\text{mass of element in one mole}}{\\text{molar mass}}\\times100;\\qquad \\text{H:O in water}=1:8$$",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Definite proportions follow from Dalton: molecules contain fixed atom ratios, and fixed atom ratios fix mass ratios. Example: CuCO₃ from any mine decomposes to the same CuO:CO₂ ratio — the compound, not the origin, sets…",
+          "definition"
+        ],
+        [
+          "Core concept",
+          "Mixtures are exempt: brass, air and salt-water vary in composition — the law draws the compound-mixture boundary. Example: 18-carat vs 22-carat gold are both 'gold alloys' with different compositions — alloys are mixture…",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "❌ The law means elements always combine in the same proportion. ✅ It applies to a given compound; the same two elements may form several compounds (CO, CO₂) wit…",
+          "that is multiple proportions."
+        ],
+        [
+          "❌ Heavy water is a counterexample to chemistry being consistent. ✅ It shows the law depends on the isotope chosen",
+          "D₂O and H₂O are different compounds."
+        ],
+        [
+          "Common error",
+          "❌ The law applies to brass or steel. ✅ Alloys are mixtures with variable composition; only pure compounds are covered."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "$$\\%\\text{element}=\\frac{\\text{mass of element in one mole}}{\\text{molar mass}}\\times100;\\qquad \\text{H:O in water}=1:8$$",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Verify the law numerically: compute the mass percentage from the formula (H₂O: 2/18 = 11.1 %) and quote it as the proof.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Distinguish compounds from solutions in answers: definite proportions apply to the former only — one sentence settles the classification.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "CO and CO₂ demonstrate:",
+          "B",
+          "Fixed oxygen ratio 1:2."
+        ],
+        [
+          "Q2",
+          "The law of definite proportions was given by:",
+          "B",
+          "Constant composition."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Laws of stoichiometry — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Laws of stoichiometry  diagram",
+      "schematic": true,
+      "nodes": [
+        "Dalton's atomic theory and its postulates",
+        "Laws of stoichiometry",
+        "Focus of this tab",
+        "Statement and history",
+        "The classic data",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Laws of stoichiometry — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Laws of stoichiometry labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "A compound's composition is fixed by its formula: pure water is always 11.1 % H and 88.9 % O by mass — from the Ganges to the lab tap, no matter the source.",
+        "$$\\%\\text{element}=\\frac{\\text{mass of element in one mole}}{\\text{molar mass}}\\times100;\\qquad \\text{H:O in water}=1:8$$"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Laws of stoichiometry",
+    "classification": "Syllabus topic",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "The second law of chemical combination: Proust's law of definite proportions with its classic percentage data, the calculations it supports, and the compounds that break it.",
+          "Definite proportions follow from Dalton: molecules contain fixed atom ratios, and fixed atom ratios fix mass ratios. Example: CuCO₃ from any mine decomposes to the same CuO:CO₂ ratio — the compound, not the origin, sets composition.",
+          "Mixtures are exempt: brass, air and salt-water vary in composition — the law draws the compound-mixture boundary. Example: 18-carat vs 22-carat gold are both 'gold alloys' with different compositions — alloys are mixtures.",
+          "A compound's composition is fixed by its formula: pure water is always 11.1 % H and 88.9 % O by mass — from the Ganges to the lab tap, no matter the source."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Focus of this tab",
+          "Statement and history",
+          "The classic data",
+          "Deep dive — fixed ratios mean fixed composition, everywhere",
+          "A pure chemical compound always contains the same elements combined in the same proportion by mass.",
+          "Proust's law follows from the fixed atomic composition of each compound."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "$$\\%\\text{element}=\\frac{\\text{mass of element in one mole}}{\\text{molar mass}}\\times100;\\qquad \\text{H:O in water}=1:8$$"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "**Problem:** 1.0 g of a metal oxide contains 0.72 g of metal. If the metal's equivalent behaviour repeats, find the % oxygen. **Solution:** O = 0.28 g → 28% oxygen — a fixed composition the law predicts for this oxide."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ The law means elements always combine in the same proportion. ✅ It applies to a given *compound*; the same two elements may form several compounds (CO, CO₂) with different ratios — that is multiple proportions.",
+          "❌ Heavy water is a counterexample to chemistry being consistent. ✅ It shows the law depends on the isotope chosen — D₂O and H₂O are different compounds.",
+          "❌ The law applies to brass or steel. ✅ Alloys are mixtures with variable composition; only pure compounds are covered."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Verify the law numerically: compute the mass percentage from the formula (H₂O: 2/18 = 11.1 %) and quote it as the proof.",
+          "Distinguish compounds from solutions in answers: definite proportions apply to the former only — one sentence settles the classification.",
+          "Each law needs a statement + a named example — the pair is the answer."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Question bank: four laws + examples."
+        ]
+      }
+    ]
+  }
 }

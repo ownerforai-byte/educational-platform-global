@@ -269,5 +269,370 @@
   "numericals": [
     "Problem: Find the potential at 0.5 m from a 4 μC charge.",
     "Problem: An electron accelerated through 100 V gains what energy in joules and eV?"
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Equipotential lines and surfaces — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Equipotential lines and surfaces Potential, Potential Difference and Potential Energy diagram",
+      "schematic": true,
+      "nodes": [
+        "Potential difference, potential due to a point charge, potential energy, electron volt",
+        "Equipotential lines and surfaces",
+        "1. Topic Introduction — Walking Uphill Without Effort",
+        "2. Fundamental Concepts (NEB 2024)",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Equipotential lines and surfaces — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Equipotential lines and surfaces labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "No work along the surface; field ⊥ surface; surfaces never intersect.",
+        "- W = qΔV = 0 along an equipotential\n- E ⊥ equipotential surface\n- Point charge: spheres V = kq/r"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "potential-potential-difference-and-potential-energy",
+    "syllabusIndex": 97,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Potential difference, potential due to a point charge, potential energy, electron volt"
+    ],
+    "leadsTo": [
+      "Potential gradient"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Potential, Potential Difference and Potential Energy",
+    "nebPriorityScore": 50,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 97,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Potential, Potential Difference and Potential Energy), \"Equipotential lines and surfaces\" is a quantitative concept topic. It builds on: Potential difference, potential due to a point charge, potential energy, electron volt. It prepares the learner for: Potential gradient. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Equipotentials are contour lines of the electric landscape — closer spacing means steeper potential, stronger field.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Potential difference, potential due to a point charge, potential energy, electron volt before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Equipotentials are contour lines of the electric landscape — closer spacing means steeper potential, stronger field."
+      },
+      {
+        "stage": "Key principles",
+        "content": "No work along the surface; field ⊥ surface; surfaces never intersect. · Equipotentials are contour lines of the electric landscape — closer spacing means steeper potential, stronger field."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- W = qΔV = 0 along an equipotential\n- E ⊥ equipotential surface\n- Point charge: spheres V = kq/r"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Walking Uphill Without Effort → 2. Fundamental Concepts (NEB 2024) → 3. Conceptual Relationships → 4. Exam Orientation and Previous Year Questions (NEB)"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Parallel plates — evenly spaced planes between the plates. · Why are equipotential surfaces closer together near a sharp point of a conductor?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "Pair the answer with a sketch — point-charge spheres and plate planes. · \"List: no work, ⊥ field lines, never intersect, crowded = strong.\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Potential difference, potential due to a point charge, potential energy, electron volt",
+      "Read the core definition: Equipotentials are contour lines of the electric landscape — closer spacing means steeper potential, stronger field.",
+      "Study 1. Topic Introduction — Walking Uphill Without Effort",
+      "Study 2. Fundamental Concepts (NEB 2024)",
+      "Study 3. Conceptual Relationships",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Walking Uphill Without Effort",
+        "2. Fundamental Concepts (NEB 2024)",
+        "3. Conceptual Relationships",
+        "4. Exam Orientation and Previous Year Questions (NEB)"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "W…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "D…",
+        "Ex…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "**Equipotential surfaces** are loci of constant potential. Their properties: moving a charge along one does **no work** ($W = q\\Delta V = 0$); field lines cross them **at right angles** (any tangential field component would change V); two surfaces **never intersect** (one point, two potentials — impossible); crowding marks strong fields; and a conductor's whole interior is a single equipotential region (NEB 2024, 3m). Point charges give concentric spherical equipotentials; parallel plates give evenly spaced planes. The geometry is the visual form of E = −dV/dr."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**Reasoning (2m): Why does a charge move along an equipotential surface with zero work?** — Work = qΔV and ΔV = 0 between any two points of the surface; the field's tangential component is zero, so no force acts along the path.",
+      "***Parallel plates*** — evenly spaced planes between the plates.",
+      "Explain: No work along the surface; field ⊥ surface; surfaces never intersect."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Equipotential lines and surfaces\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Equipotential lines and surfaces — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "No work along the surface; field ⊥ surface; surfaces never intersect.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- W = qΔV = 0 along an equipotential\n- E ⊥ equipotential surface\n- Point charge: spheres V = kq/r",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Equipotentials are contour lines of the electric landscape — closer spacing means steeper potential, stronger field.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Equipotential ⊥ field lines, always",
+          "the geometry encodes E = −dV/dr."
+        ],
+        [
+          "Zero work along the surface, not small work",
+          "ΔV = 0 exactly."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- W = qΔV = 0 along an equipotential\n- E ⊥ equipotential surface\n- Point charge: spheres V = kq/r",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "\"List: no work, ⊥ field lines, never intersect, crowded = strong.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The work done in moving a charge q from one equipotential surface to another surface at a higher potential is:",
+          "B",
+          "W = qΔV where ΔV is the potential difference between the two surfaces. This is non-zero because the surfaces are not equipotential with each other."
+        ],
+        [
+          "Q2",
+          "Equipotential surfaces of a point charge are:",
+          "B",
+          "Since V = kQ/r, V is constant for a fixed value of r, which is the equation of a sphere centred on the charge. Hence equipotentials are concentric spheres."
+        ],
+        [
+          "Q3",
+          "The spacing between two consecutive equipotential surfaces in a region is small. This indicates that the electric field in that region is:",
+          "B",
+          "A small separation for a fixed potential difference means a large gradient, E = -ΔV/Δs, so the field is very large in that region."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Equipotential lines and surfaces — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Equipotential lines and surfaces Potential, Potential Difference and Potential Energy diagram",
+      "schematic": true,
+      "nodes": [
+        "Potential difference, potential due to a point charge, potential energy, electron volt",
+        "Equipotential lines and surfaces",
+        "1. Topic Introduction — Walking Uphill Without Effort",
+        "2. Fundamental Concepts (NEB 2024)",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Equipotential lines and surfaces — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Equipotential lines and surfaces labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "No work along the surface; field ⊥ surface; surfaces never intersect.",
+        "- W = qΔV = 0 along an equipotential\n- E ⊥ equipotential surface\n- Point charge: spheres V = kq/r"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Equipotential lines and surfaces",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "**Equipotential surfaces** are loci of constant potential. Their properties: moving a charge along one does **no work** ($W = q\\Delta V = 0$); field lines cross them **at right angles** (any tangential field component would change V); two surfaces **never intersect** (one point, two potentials — impossible); crowding marks strong fields; and a conductor's whole interior is a single equipotential region (NEB 2024, 3m). Point charges give concentric spherical equipotentials; parallel plates give evenly spaced planes. The geometry is the visual form of E = −dV/dr.",
+          "**Equipotentials are contour lines of the electric landscape** — closer spacing means steeper potential, stronger field.",
+          "No work along the surface; field ⊥ surface; surfaces never intersect."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Walking Uphill Without Effort",
+          "2. Fundamental Concepts (NEB 2024)",
+          "3. Conceptual Relationships",
+          "4. Exam Orientation and Previous Year Questions (NEB)",
+          "\"An equipotential surface is one on which every point has the same electric potential.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- W = qΔV = 0 along an equipotential\n- E ⊥ equipotential surface\n- Point charge: spheres V = kq/r"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***Parallel plates*** — evenly spaced planes between the plates."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**Equipotential ⊥ field lines, always** — the geometry encodes E = −dV/dr.",
+          "**Zero work along the surface, not small work** — ΔV = 0 exactly."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"List: no work, ⊥ field lines, never intersect, crowded = strong.\"",
+          "Pair the answer with a sketch — point-charge spheres and plate planes."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**Reasoning (2m): Why does a charge move along an equipotential surface with zero work?** — Work = qΔV and ΔV = 0 between any two points of the surface; the field's tangential component is zero, so no force acts along the path."
+        ]
+      }
+    ]
+  }
 }

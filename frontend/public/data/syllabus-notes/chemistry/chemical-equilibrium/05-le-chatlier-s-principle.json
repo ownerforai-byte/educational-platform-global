@@ -222,5 +222,411 @@
   ],
   "universalFacts": [
     "Haemoglobin's oxygen loading is Le Chatelier in the bloodstream: at high altitude, lower O₂ partial pressure shifts the equilibrium toward release — the body compensates with more haemoglobin (concentration shift, the mountaineers' polycythaemia)."
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Le Chatelier's Principle (numericals not required) — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Le Chatelier's Principle (numericals not required)  diagram",
+      "schematic": true,
+      "nodes": [
+        "Relationship between Kp and Kc",
+        "Le Chatelier's Principle (numericals not required)",
+        "Deep dive — the principle in one table",
+        "Chemical equilibrium",
+        "Diagram: Le chatlier s principle - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Le Chatelier's Principle (numericals not required) — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Le Chatelier's Principle (numericals not required) labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Kc is temperature's property alone: for N₂ + 3H₂ ⇌ 2NH₃, Kc = [NH₃]²/[N₂][H₂]³ — Le Chatelier shifts the position, but only changing T shifts the constant itself.",
+        "Kp = Kc(RT)^Δn — for the ammonia synthesis Δn = −2; compressing the mixture shifts equilibrium toward fewer moles (NH₃), the industrial reason for 200 atm."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "chemical-equilibrium",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Law of mass action",
+      "Expression for equilibrium constant and its importance",
+      "Relationship between Kp and Kc"
+    ],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Law & principle",
+    "bloomLevel": "Understand",
+    "difficulty": "Intermediate",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (), \"Le Chatelier's Principle (numericals not required)\" is a law & principle topic. It builds on: Expression for equilibrium constant and its importance; Relationship between Kp and Kc. It completes the unit's conceptual chain.",
+    "coreConcept": "Industrial applications: Haber (NH₃) uses 200 atm because 4 mol → 2 mol favours high pressure and ~450 °C as the yield-vs-rate compromise; Contact (H₂SO₄) uses 1–2 atm because Δn = 0 makes pressure pointless.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Expression for equilibrium constant and its importance and Relationship between Kp and Kc before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Industrial applications: Haber (NH₃) uses 200 atm because 4 mol → 2 mol favours high pressure and ~450 °C as the yield-vs-rate compromise; Contact (H₂SO₄) uses 1–2 atm because Δn = 0 makes pressure pointless."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Core point for 05 le chatlier s principle. · Industrial applications: Haber (NH₃) uses 200 atm because 4 mol → 2 mol favours high pressure and ~450 °C as the yield-vs-rate compromise; Contact (H₂SO₄) uses 1–2 atm because Δn = 0 makes pressure pointless. · Concentration removal trick: continuously liquefying/absorbing the product (NH₃ condenses, SO₃ absorbed in H₂SO₄) drags the equilibrium forward — this is how industry beats an unfavourable K."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Kc is temperature's property alone: for N₂ + 3H₂ ⇌ 2NH₃, Kc = [NH₃]²/[N₂][H₂]³ — Le Chatelier shifts the position, but only changing T shifts the constant itself. · Kp = Kc(RT)^Δn — for the ammonia synthesis Δn = −2; compressing the mixture shifts equilibrium toward fewer moles (NH₃), the industrial reason for 200 atm. · pH = −log[H⁺]: adding acid to pure water at pH 7 pushes [H⁺] up and the reading falls — the scale is inverse, which surprises every first-time titration student. · Ka × Kb = Kw: adding common ion CH₃COO⁻ to acetic acid suppresses dissociation — the buffer's mathematical backbone, since Ka stays fixed while [H⁺] readjusts."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Deep dive — the principle in one table → Chemical equilibrium → Diagram: Le chatlier s principle - figure 2 → Diagram: Le chatlier s principle - figure 3"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "N₂ + 3H₂ ⇌ 2NH₃ (exothermic): high pressure, low temp favor NH₃ (Haber process) · Practice distinguishing prokaryotic from eukaryotic cells. · Practice drawing and labeling the fluid mosaic model of the cell membrane."
+      },
+      {
+        "stage": "Exam link",
+        "content": "For each disturbance, answer in three words: identify the stress, state the shift (left/right), name the effect on yield — e.g. 'pressure ↑ → shifts to fewer moles → more NH₃'. · Catalyst answers must say 'no change in K or position; equilibrium reached faster' — omitting 'no change in K' loses the mark. · Recall the formula for Le Chatelier's Principle."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Relationship between Kp and Kc",
+      "Read the core definition: Industrial applications: Haber (NH₃) uses 200 atm because 4 mol → 2 mol favours high pressure and ~450 °C as the yield-vs-rate compromise; C…",
+      "Study Deep dive — the principle in one table",
+      "Study Chemical equilibrium",
+      "Study Diagram: Le chatlier s principle - figure 2",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "I…",
+        "Co…"
+      ],
+      "mechanism": [
+        "Deep dive — the principle in one table",
+        "Chemical equilibrium",
+        "Diagram: Le chatlier s principle - figure 2",
+        "Diagram: Le chatlier s principle - figure 3"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "K…",
+        "pH…",
+        "Ka…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "P…",
+        "Pr…",
+        "Pra…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…",
+        "❌ M…"
+      ],
+      "workedPractice": [
+        "…",
+        "P…",
+        "Pr…",
+        "Pra…"
+      ],
+      "examFocus": [
+        "…",
+        "C…",
+        "Re…"
+      ]
+    },
+    "summary": "Chemical equilibrium describes the state where opposing reactions occur at equal rates, maintaining constant concentrations."
+  },
+  "comprehension": {
+    "bloomLevel": "Understand",
+    "conceptualQuestions": [
+      "Predict shifts for three given reactions under pressure/concentration changes.",
+      "Practice distinguishing prokaryotic from eukaryotic cells.",
+      "Practice drawing and labeling the fluid mosaic model of the cell membrane.",
+      "Practice explaining the steps of mitosis with diagrams.",
+      "Practice explaining the stages of meiosis and comparing with mitosis."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Le Chatelier's Principle (numericals not required)\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Le Chatelier's Principle (numericals not required) — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Kc is temperature's property alone: for N₂ + 3H₂ ⇌ 2NH₃, Kc = [NH₃]²/[N₂][H₂]³ — Le Chatelier shifts the position, but only changing T shifts the constant itself.",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Kp = Kc(RT)^Δn — for the ammonia synthesis Δn = −2; compressing the mixture shifts equilibrium toward fewer moles (NH₃), the industrial reason for 200 atm.",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "pH = −log[H⁺]: adding acid to pure water at pH 7 pushes [H⁺] up and the reading falls — the scale is inverse, which surprises every first-time titration student.",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Industrial applications: Haber (NH₃) uses 200 atm because 4 mol → 2 mol favours high pressure and ~450 °C as the yield-vs-rate compromise; Contact (H₂SO₄) uses 1–2 atm because Δn = 0 makes pressure pointless.",
+          "definition"
+        ],
+        [
+          "Core concept",
+          "Concentration removal trick: continuously liquefying/absorbing the product (NH₃ condenses, SO₃ absorbed in H₂SO₄) drags the equilibrium forward — this is how industry beats an unfavourable K.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ All cells look the same under a microscope. ✅ Prokaryotic cells lack membrane-bound organelles; eukaryotic cells have them."
+        ],
+        [
+          "Common error",
+          "❌ DNA and RNA are identical in structure. ✅ DNA is double-stranded with deoxyribose and thymine; RNA is single-stranded with ribose and uracil."
+        ],
+        [
+          "Common error",
+          "❌ Mitosis produces genetically different cells. ✅ Mitosis produces genetically identical diploid daughter cells."
+        ],
+        [
+          "Common error",
+          "❌ Meiosis produces identical cells. ✅ Meiosis produces 4 genetically diverse haploid gametes."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Kc is temperature's property alone: for N₂ + 3H₂ ⇌ 2NH₃, Kc = [NH₃]²/[N₂][H₂]³ — Le Chatelier shifts the position, but only changing T shifts the constant itself.",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Kp = Kc(RT)^Δn — for the ammonia synthesis Δn = −2; compressing the mixture shifts equilibrium toward fewer moles (NH₃), the industrial reason for 200 atm.",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "pH = −log[H⁺]: adding acid to pure water at pH 7 pushes [H⁺] up and the reading falls — the scale is inverse, which surprises every first-time titration student.",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Le Chatelier's principle predicts the effect of changes on:",
+          "B",
+          "Shift direction."
+        ],
+        [
+          "Q2",
+          "Increasing pressure shifts equilibrium toward:",
+          "B",
+          "Volume stress relief."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Pressure–volume relation",
+      "type": "curve-graph",
+      "xAxis": "Volume (V)",
+      "yAxis": "Pressure (P)",
+      "relation": "PV = constant at fixed temperature (Boyle's law)",
+      "shapeDescription": "Rectangular hyperbola; shifts outward at higher temperature",
+      "examUse": "Explain gas-law numericals and graph-based MCQs",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Le Chatelier's Principle (numericals not required) — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Le Chatelier's Principle (numericals not required)  diagram",
+      "schematic": true,
+      "nodes": [
+        "Relationship between Kp and Kc",
+        "Le Chatelier's Principle (numericals not required)",
+        "Deep dive — the principle in one table",
+        "Chemical equilibrium",
+        "Diagram: Le chatlier s principle - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Le Chatelier's Principle (numericals not required) — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Le Chatelier's Principle (numericals not required) labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Kc is temperature's property alone: for N₂ + 3H₂ ⇌ 2NH₃, Kc = [NH₃]²/[N₂][H₂]³ — Le Chatelier shifts the position, but only changing T shifts the constant itself.",
+        "Kp = Kc(RT)^Δn — for the ammonia synthesis Δn = −2; compressing the mixture shifts equilibrium toward fewer moles (NH₃), the industrial reason for 200 atm."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Le Chatelier's Principle (numericals not required)",
+    "classification": "Syllabus topic",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Chemical equilibrium describes the state where opposing reactions occur at equal rates, maintaining constant concentrations.",
+          "Industrial applications: Haber (NH₃) uses 200 atm because 4 mol → 2 mol favours high pressure and ~450 °C as the yield-vs-rate compromise; Contact (H₂SO₄) uses 1–2 atm because Δn = 0 makes pressure pointless.",
+          "Concentration removal trick: continuously liquefying/absorbing the product (NH₃ condenses, SO₃ absorbed in H₂SO₄) drags the equilibrium forward — this is how industry beats an unfavourable K."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Deep dive — the principle in one table",
+          "Chemical equilibrium",
+          "Diagram: Le chatlier s principle - figure 2",
+          "Diagram: Le chatlier s principle - figure 3"
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Kc is temperature's property alone: for N₂ + 3H₂ ⇌ 2NH₃, Kc = [NH₃]²/[N₂][H₂]³ — Le Chatelier shifts the position, but only changing T shifts the constant itself.",
+          "Kp = Kc(RT)^Δn — for the ammonia synthesis Δn = −2; compressing the mixture shifts equilibrium toward fewer moles (NH₃), the industrial reason for 200 atm.",
+          "pH = −log[H⁺]: adding acid to pure water at pH 7 pushes [H⁺] up and the reading falls — the scale is inverse, which surprises every first-time titration student.",
+          "Ka × Kb = Kw: adding common ion CH₃COO⁻ to acetic acid suppresses dissociation — the buffer's mathematical backbone, since Ka stays fixed while [H⁺] readjusts."
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "N₂ + 3H₂ ⇌ 2NH₃ (exothermic): high pressure, low temp favor NH₃ (Haber process)"
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ All cells look the same under a microscope. ✅ Prokaryotic cells lack membrane-bound organelles; eukaryotic cells have them.",
+          "❌ DNA and RNA are identical in structure. ✅ DNA is double-stranded with deoxyribose and thymine; RNA is single-stranded with ribose and uracil.",
+          "❌ Mitosis produces genetically different cells. ✅ Mitosis produces genetically identical diploid daughter cells.",
+          "❌ Meiosis produces identical cells. ✅ Meiosis produces 4 genetically diverse haploid gametes."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "For each disturbance, answer in three words: identify the stress, state the shift (left/right), name the effect on yield — e.g. 'pressure ↑ → shifts to fewer moles → more NH₃'.",
+          "Catalyst answers must say 'no change in K or position; equilibrium reached faster' — omitting 'no change in K' loses the mark."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Predict shifts for three given reactions under pressure/concentration changes.",
+          "Practice distinguishing prokaryotic from eukaryotic cells."
+        ]
+      }
+    ]
+  }
 }

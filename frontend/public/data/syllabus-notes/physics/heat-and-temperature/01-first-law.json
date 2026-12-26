@@ -327,6 +327,403 @@
       "caption": "Heat engine efficiency Carnot cycle",
       "imageUrl": null,
       "searchQuery": "Carnot cycle heat engine efficiency PV diagram"
+    },
+    {
+      "title": "Meaning of thermal equilibrium and Zeroth law of thermodynamics — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Meaning of thermal equilibrium and Zeroth law of thermodynamics  diagram",
+      "schematic": true,
+      "nodes": [
+        "Molecular concept of thermal energy, heat and temperature; cause and direction of heat flow",
+        "Meaning of thermal equilibrium and Zeroth law of thermodynamics",
+        "1. Topic Introduction — The Law That Makes Thermometers Possible",
+        "2. Fundamental Concepts (NEB 2023, 2024)",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Meaning of thermal equilibrium and Zeroth law of thermodynamics — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Meaning of thermal equilibrium and Zeroth law of thermodynamics labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "A~C and B~C ⇒ A~B (transitivity of thermal equilibrium).",
+        "The zeroth law underlies the very definition of temperature.",
+        "- A ~ C and B ~ C ⇒ A ~ B\n- Equilibrium condition: T_A = T_B (no net heat flow)"
+      ],
+      "source": "hd-enrichment"
     }
-  ]
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "heat-and-temperature",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Molecular concept of thermal energy, heat and temperature; cause and direction of heat flow"
+    ],
+    "leadsTo": [
+      "Thermal equilibrium as a working principle of a mercury thermometer"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Law & principle",
+    "bloomLevel": "Understand",
+    "difficulty": "Intermediate",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (), \"Meaning of thermal equilibrium and Zeroth law of thermodynamics\" is a law & principle topic. It builds on: Molecular concept of thermal energy, heat and temperature; cause and direction of heat flow. It prepares the learner for: Thermal equilibrium as a working principle of a mercury thermometer.",
+    "coreConcept": "The thermometer's licence: the zeroth law is what lets one instrument compare temperatures of many bodies.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Molecular concept of thermal energy, heat and temperature; cause and direction of heat flow before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "The thermometer's licence: the zeroth law is what lets one instrument compare temperatures of many bodies."
+      },
+      {
+        "stage": "Key principles",
+        "content": "A~C and B~C ⇒ A~B (transitivity of thermal equilibrium). · The zeroth law underlies the very definition of temperature. · The thermometer's licence: the zeroth law is what lets one instrument compare temperatures of many bodies."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- A ~ C and B ~ C ⇒ A ~ B\n- Equilibrium condition: T_A = T_B (no net heat flow) · Energy Conservation Foundation: The first law ($\\Delta U = Q - W$) is energy conservation applied to thermodynamic systems. Internal energy $U$ is a state function; heat $Q$ and work $W$ are path-dependent energy transfers. The sign convention: $Q > 0$ when heat enters the system, $W > 0$ when work is done BY the system. · Process Dependence: $Q$ and $W$ depend on the thermodynamic path (isothermal, adiabatic, isobaric, isochoric), but $\\Delta U$ depends only on initial and final states. For a cyclic process, $\\Delta U = 0$ and $Q = W$ — net heat in equals net work out. · Work in Thermodynamics: Only $PV$-work is considered in the basic first law: $W = \\int P_{ext} dV$. Reversible work uses the system pressure $W = \\int P dV$. Other work forms (electrical, surface tension, magnetic) must be added as extra terms if present."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — The Law That Makes Thermometers Possible → 2. Fundamental Concepts (NEB 2023, 2024) → 3. Conceptual Relationships → 4. Exam Orientation and Previous Year Questions (NEB)"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Energy Conservation Foundation: The first law ($\\Delta U = Q - W$) is energy conservation applied to thermodynamic systems. Internal energy $U$ is a state function; heat $Q$ and work $W$ are path-dependent energy transfers. The sign convention: $Q > 0$ when heat enters the system, $W > 0$ when work is done BY the system. · Process Dependence: $Q$ and $W$ depend on the thermodynamic path (isothermal, adiabatic, isobaric, isochoric), but $\\Delta U$ depends only on initial and final states. For a cyclic process, $\\Delta U = 0$ and $Q = W$ — net heat in equals net work out. · Work in Thermodynamics: Only $PV$-work is considered in the basic first law: $W = \\int P_{ext} dV$. Reversible work uses the system pressure $W = \\int P dV$. Other work forms (electrical, surface tension, magnetic) must be added as extra terms if present."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "NEB 2024 — A~C, B~C ⇒ A~B: same temperature, no net flow on contact. · Why can't a thermometer measure temperature instantaneously?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "The same 2m question appeared in 2023 and 2024 — a near-certain repeat. · \"Statement → transitivity → 'logically prior, numbered zero'.\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Molecular concept of thermal energy, heat and temperature; cause and direction of heat flow",
+      "Read the core definition: The thermometer's licence: the zeroth law is what lets one instrument compare temperatures of many bodies.",
+      "Study 1. Topic Introduction — The Law That Makes Thermometers Possible",
+      "Study 2. Fundamental Concepts (NEB 2023, 2024)",
+      "Study 3. Conceptual Relationships",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — The Law That Makes Thermometers Possible",
+        "2. Fundamental Concepts (NEB 2023, 2024)",
+        "3. Conceptual Relationships",
+        "4. Exam Orientation and Previous Year Questions (NEB)"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "*…",
+        "**…",
+        "**W…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "*…",
+        "**…"
+      ],
+      "applications": [
+        "…",
+        "W…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "A…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "Bodies in thermal contact exchange energy until **thermal equilibrium** — equal temperature, no net heat flow. The **zeroth law** states that if A and B are each separately in thermal equilibrium with C, then A and B are in thermal equilibrium with each other: equilibrium is transitive, and this transitivity is precisely what licenses thermometers to compare temperatures (NEB 2023, 2024). It is called the *zeroth* law because although formulated after the first and second laws, it is logically prior to them — the definition of temperature itself rests on it. A~C and B~C therefore means A and B share a temperature and would exchange no heat on contact (NEB 2024)."
+  },
+  "comprehension": {
+    "bloomLevel": "Understand",
+    "conceptualQuestions": [
+      "**Short (2m): Why does a thermometer need to stay in a liquid before reading?** — It must reach thermal equilibrium with the liquid (zeroth law); only then does its reading equal the liquid's temperature.",
+      "***NEB 2024*** — A~C, B~C ⇒ A~B: same temperature, no net flow on contact.",
+      "Explain: A~C and B~C ⇒ A~B (transitivity of thermal equilibrium).",
+      "Explain: The zeroth law underlies the very definition of temperature."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Meaning of thermal equilibrium and Zeroth law of thermodynamics\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Meaning of thermal equilibrium and Zeroth law of thermodynamics — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "A~C and B~C ⇒ A~B (transitivity of thermal equilibrium).",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "The zeroth law underlies the very definition of temperature.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- A ~ C and B ~ C ⇒ A ~ B\n- Equilibrium condition: T_A = T_B (no net heat flow)",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "The thermometer's licence: the zeroth law is what lets one instrument compare temperatures of many bodies.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Equal temperature ≠ equal heat",
+          "equilibrium equalises temperature, not energy content."
+        ],
+        [
+          "Zeroth, not third",
+          "formulated after the first two laws but logically prior to them."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- A ~ C and B ~ C ⇒ A ~ B\n- Equilibrium condition: T_A = T_B (no net heat flow)",
+          "State symbols and conditions"
+        ],
+        [
+          "Condition / bound",
+          "Energy Conservation Foundation: The first law ($\\Delta U = Q - W$) is energy conservation applied to thermodynamic systems. Internal energy $U$ is a state function; heat $Q$ and work $W$ are path-dependent energy transfe…",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Process Dependence: $Q$ and $W$ depend on the thermodynamic path (isothermal, adiabatic, isobaric, isochoric), but $\\Delta U$ depends only on initial and final states. For a cyclic process, $\\Delta U = 0$ and $Q = W$ — n…",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Work in Thermodynamics: Only $PV$-work is considered in the basic first law: $W = \\int P_{ext} dV$. Reversible work uses the system pressure $W = \\int P dV$. Other work forms (electrical, surface tension, magnetic) must…",
+          "Check before applying"
+        ],
+        [
+          "Exam shortcut",
+          "\"Statement → transitivity → 'logically prior, numbered zero'.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The first law is",
+          "B"
+        ],
+        [
+          "Q2",
+          "If the gas expands, work done on the gas is",
+          "B"
+        ],
+        [
+          "Q3",
+          "An adiabatic process has",
+          "A"
+        ],
+        [
+          "Q4",
+          "Isothermal ideal-gas internal energy",
+          "B"
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Equilibrium / rate progression",
+      "type": "curve-graph",
+      "xAxis": "Time or concentration",
+      "yAxis": "Rate or concentration of product",
+      "relation": "Forward and reverse rates become equal at dynamic equilibrium",
+      "shapeDescription": "Rising product curve meeting falling reactant curve at a plateau",
+      "examUse": "Explain effect of pressure, temperature and catalyst",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Meaning of thermal equilibrium and Zeroth law of thermodynamics — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Meaning of thermal equilibrium and Zeroth law of thermodynamics  diagram",
+      "schematic": true,
+      "nodes": [
+        "Molecular concept of thermal energy, heat and temperature; cause and direction of heat flow",
+        "Meaning of thermal equilibrium and Zeroth law of thermodynamics",
+        "1. Topic Introduction — The Law That Makes Thermometers Possible",
+        "2. Fundamental Concepts (NEB 2023, 2024)",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Meaning of thermal equilibrium and Zeroth law of thermodynamics — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Meaning of thermal equilibrium and Zeroth law of thermodynamics labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "A~C and B~C ⇒ A~B (transitivity of thermal equilibrium).",
+        "The zeroth law underlies the very definition of temperature.",
+        "- A ~ C and B ~ C ⇒ A ~ B\n- Equilibrium condition: T_A = T_B (no net heat flow)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Meaning of thermal equilibrium and Zeroth law of thermodynamics",
+    "classification": "Syllabus topic",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Bodies in thermal contact exchange energy until **thermal equilibrium** — equal temperature, no net heat flow. The **zeroth law** states that if A and B are each separately in thermal equilibrium with C, then A and B are in thermal equilibrium with each other: equilibrium is transitive, and this transitivity is precisely what licenses thermometers to compare temperatures (NEB 2023, 2024). It is called the *zeroth* law because although formulated after the first and second laws, it is logically prior to them — the definition of temperature itself rests on it. A~C and B~C therefore means A and B share a temperature and would exchange no heat on contact (NEB 2024).",
+          "**The thermometer's licence:** the zeroth law is what lets one instrument compare temperatures of many bodies.",
+          "A~C and B~C ⇒ A~B (transitivity of thermal equilibrium).",
+          "The zeroth law underlies the very definition of temperature."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — The Law That Makes Thermometers Possible",
+          "2. Fundamental Concepts (NEB 2023, 2024)",
+          "3. Conceptual Relationships",
+          "4. Exam Orientation and Previous Year Questions (NEB)",
+          "\"Bodies in thermal equilibrium have the same temperature.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- A ~ C and B ~ C ⇒ A ~ B\n- Equilibrium condition: T_A = T_B (no net heat flow)",
+          "**Energy Conservation Foundation:** The first law ($\\Delta U = Q - W$) is energy conservation applied to thermodynamic systems. Internal energy $U$ is a state function; heat $Q$ and work $W$ are path-dependent energy transfers. The sign convention: $Q > 0$ when heat enters the system, $W > 0$ when work is done BY the system.",
+          "**Process Dependence:** $Q$ and $W$ depend on the thermodynamic path (isothermal, adiabatic, isobaric, isochoric), but $\\Delta U$ depends only on initial and final states. For a cyclic process, $\\Delta U = 0$ and $Q = W$ — net heat in equals net work out.",
+          "**Work in Thermodynamics:** Only $PV$-work is considered in the basic first law: $W = \\int P_{ext} dV$. Reversible work uses the system pressure $W = \\int P dV$. Other work forms (electrical, surface tension, magnetic) must be added as extra terms if present."
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***NEB 2024*** — A~C, B~C ⇒ A~B: same temperature, no net flow on contact."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**Equal temperature ≠ equal heat:** equilibrium equalises temperature, not energy content.",
+          "**Zeroth, not third:** formulated after the first two laws but logically prior to them."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"Statement → transitivity → 'logically prior, numbered zero'.\"",
+          "The same 2m question appeared in 2023 and 2024 — a near-certain repeat."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "**Short (2m): Why does a thermometer need to stay in a liquid before reading?** — It must reach thermal equilibrium with the liquid (zeroth law); only then does its reading equal the liquid's temperature."
+        ]
+      }
+    ]
+  }
 }

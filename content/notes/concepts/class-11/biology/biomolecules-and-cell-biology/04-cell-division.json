@@ -399,23 +399,22 @@
     }
   },
   "notes": [
-    "Cell cycle: interphase (G1 growth, S DNA replication, G2 preparation) + M phase (mitosis).",
-    "Amitosis (direct division): simple splitting of the nucleus; rare, described in some protozoans and fungi.",
-    "Mitosis: one division producing two genetically identical diploid (2n) daughter cells; phases — prophase, metaphase, anaphase, telophase (PMAT).",
-    "Meiosis: two successive divisions producing four genetically diverse haploid (n) gametes; involves crossing over (Prophase I) and independent assortment.",
-    "Chromosome: chromatin condensed; the centromere joins sister chromatids.",
-    "Significance of mitosis: growth, asexual reproduction, tissue repair.",
-    "Significance of meiosis: gamete formation, reduction of chromosome number, genetic variation (crossing over, independent assortment).",
-    "Errors in mitosis → uncontrolled division = cancer; errors in meiosis → non-disjunction (e.g. Down syndrome, trisomy 21).",
-    "**Cell cycle phases — classified**\n\n| Phase | Event | Checkpoint role |\n|---|---|---|\n| G1 | Growth, organelle build | Size and damage check |\n| S | DNA replication | Fidelity check |\n| G2 | Preparation for division | Repair completes |\n| M | Mitosis and cytokinesis | Spindle attachment check |"
+    "Cell division is the process by which a parent cell gives rise to two or more daughter cells. It is essential for growth, repair and replacement of worn-out cells, asexual reproduction in many organisms, and gamete formation in sexually reproducing organisms. In Nepal's Class 11 Biology curriculum, cell division is studied under the unit Biomolecules and Cell Biology, with emphasis on the cell cycle, mitosis, meiosis and their significance.",
+    "The cell cycle consists of interphase and M phase. Interphase occupies about 90–95% of the cycle and has three stages: G1 (growth, synthesis of RNA and proteins, organelle duplication), S (DNA replication and histone synthesis; each chromosome now has two sister chromatids) and G2 (further growth, synthesis of spindle proteins, checking of DNA for errors). M phase includes karyokinesis (nuclear division) and cytokinesis (cytoplasmic division).",
+    "Amitosis or direct division is a simple method in which the nucleus elongates and constricts into two without spindle formation or chromosome condensation. It is rare and has been reported in some protozoans (e.g., Amoeba in certain conditions), bacteria and some fungi. Since it lacks the precise segregation of chromosomes, it is not the usual mode of division in higher organisms.",
+    "Mitosis is an equational division in which one diploid (2n) parent cell produces two genetically identical diploid daughter cells. It occurs in somatic cells and is responsible for growth, tissue repair and asexual reproduction. The four phases are remembered as PMAT: prophase, metaphase, anaphase and telophase, followed by cytokinesis.",
+    "Prophase: chromosomes condense and become visible, each with two sister chromatids joined at the centromere; the nucleolus disappears, the nuclear envelope breaks down, and the spindle fibres begin to form from the centrosomes (in animal cells) or from the poles (in plant cells). In late prophase (prometaphase), spindle fibres attach to the kinetochores of chromosomes.",
+    "Metaphase: chromosomes align along the equatorial plane (metaphase plate) of the cell, with spindle fibres attached to the centromere/kinetochore. This is the best stage for studying chromosome morphology and number because chromosomes are most condensed. Anaphase: centromeres split and sister chromatids separate into daughter chromosomes, which move toward opposite poles due to shortening of spindle fibres; this is the shortest phase.",
+    "Telophase: daughter chromosomes reach the poles and decondense into chromatin; the nuclear envelope reforms around each set, nucleoli reappear, and the spindle disappears. Cytokinesis then divides the cytoplasm: in animal cells by a cleavage furrow (constriction of the cell membrane), and in plant cells by a cell plate formed from the Golgi apparatus, which develops into the middle lamella and new cell wall.",
+    "Meiosis is a reductional division occurring in germ cells (reproductive tissue) in which two successive divisions (Meiosis I and Meiosis II) produce four haploid (n) daughter cells from one diploid (2n) parent cell. Meiosis I is reductional (homologous chromosomes separate) and Meiosis II is equational (sister chromatids separate). It introduces genetic variation through crossing over and independent assortment, and maintains the chromosome number constant across generations after fertilisation.",
+    "Meiosis I includes prophase I (with five sub-stages: leptotene, zygotene, pachytene, diplotene and diakinesis), metaphase I (bivalents align at the equator), anaphase I (homologous chromosomes separate) and telophase I (two haploid cells formed). Crossing over occurs at the pachytene stage between non-sister chromatids of homologous chromosomes at the chiasma, producing recombinant chromatids. Meiosis II resembles mitosis but starts with haploid cells: prophase II, metaphase II, anaphase II (sister chromatids separate) and telophase II, resulting in four haploid cells.",
+    "Significance of cell division: mitosis maintains chromosome number and produces genetically identical cells for growth and repair; meiosis produces gametes, reduces chromosome number by half, and generates genetic diversity through crossing over and independent assortment. Errors in cell division can lead to conditions such as cancer (uncontrolled mitosis) and chromosomal abnormalities (non-disjunction during meiosis)."
   ],
   "confusion": [
-    "Mitosis maintains the chromosome number (2n → 2n); meiosis halves it (2n → n).",
-    "Crossing over and independent assortment occur in MEIOSIS only, not mitosis.",
-    "Sister chromatids separate in Anaphase of mitosis and in Anaphase II of meiosis; homologous chromosomes separate in Anaphase I.",
-    "Meiosis produces 4 haploid cells; mitosis produces 2 diploid cells.",
-    "G2 is not a resting phase; DNA has already doubled in S, cells grow in G1.",
-    "Non-disjunction means a pair fails to separate; it can happen in meiosis I or II."
+    "Confusing mitosis with meiosis: Mitosis produces two identical diploid cells; meiosis produces four genetically diverse haploid cells.",
+    "Thinking DNA replication occurs in M phase: DNA replication occurs in the S phase of interphase, not during mitosis.",
+    "Believing crossing over occurs in metaphase I: Crossing over occurs at the pachytene stage of prophase I.",
+    "Assuming cytokinesis is the same in plants and animals: Animal cells use a cleavage furrow; plant cells form a cell plate due to the rigid cell wall."
   ],
   "practice": [
     "Draw the four phases of mitosis with labelled chromosomes.",
@@ -430,9 +429,10 @@
     "Crossing over shuffles alleles between non-sister chromatids of homologous chromosomes."
   ],
   "examples": [
-    "Onion root-tip cells show classic mitotic figures.",
-    "Human spermatogenesis (1 primary → 4 sperm) and oogenesis (1 primary → 1 functional ovum + usually 2–3 polar bodies).",
-    "Down syndrome usually results from trisomy-21 non-disjunction (translocation and mosaic forms also occur)."
+    "Example 1: A diploid cell with 2n = 46 (human somatic cell) undergoes mitosis. Each daughter cell receives 46 chromosomes, and the two daughter cells are genetically identical to the parent cell.",
+    "Example 2: A germ cell with 2n = 46 undergoes meiosis. Meiosis I reduces the chromosome number to n = 23 in each of two cells; Meiosis II separates sister chromatids, producing four haploid cells each with 23 chromosomes.",
+    "Example 3: If one cell undergoes 5 successive mitotic divisions, the number of cells produced = 2^5 = 32 cells, all diploid and genetically identical.",
+    "Example 4: In a plant cell, cytokinesis occurs by formation of a cell plate from the Golgi apparatus, which grows outward to form the middle lamella and new cell wall, whereas in an animal cell a cleavage furrow pinches the cell into two."
   ],
   "practiceQuestions": [
     "How is the anaphase of meiosis I different from that of mitosis?",
@@ -442,17 +442,19 @@
     "Define non-disjunction and give one disease example."
   ],
   "formulas": [
-    "Mitosis: 2n parent → 2 daughter cells of 2n",
-    "Meiosis: 2n parent → 4 gametes of n",
-    "Crossing over adds to independent assortment → variation"
+    "$\\text{Cell cycle duration} = G_1 + S + G_2 + M$",
+    "$\\text{Number of daughter cells in mitosis} = 2 \\text{ (diploid, } 2n\\text{)}$",
+    "$\\text{Number of daughter cells in meiosis} = 4 \\text{ (haploid, } n\\text{)}$",
+    "$\\text{Chromosome number after meiosis} = \\frac{2n}{2} = n$",
+    "$\\text{Number of cells after } k \\text{ mitotic divisions} = 2^k$"
   ],
   "keyPoints": [
-    "Mitosis = growth, repair, asexual reproduction; meiosis = gametes + variation.",
-    "PMAT is the mnemonic for mitotic phases.",
-    "Crossing over (Prophase I) and independent assortment create variation.",
-    "S phase doubles DNA; G2 prepares; checkpoints control entry to M.",
-    "Meiosis has two divisions (I & II); mitosis one.",
-    "Mitotic errors → cancer; meiotic errors → aneuploidy (trisomy)."
+    "Cell cycle = interphase (G1, S, G2) + M phase; interphase occupies about 90–95% of the cycle.",
+    "Mitosis produces two genetically identical diploid (2n) daughter cells and is equational division.",
+    "Meiosis involves two successive divisions producing four haploid (n) daughter cells and is reductional.",
+    "Crossing over occurs at pachytene of prophase I between non-sister chromatids of homologous chromosomes.",
+    "Cytokinesis in animal cells occurs by cleavage furrow; in plant cells by cell plate formation.",
+    "Mitosis is for growth, repair and asexual reproduction; meiosis is for gamete formation and genetic variation."
   ],
   "summary": "Cells divide by amitosis, mitosis or meiosis. The cell cycle (G1, S, G2, M) is regulated by checkpoints. Mitosis produces two genetically identical diploid cells for growth, repair and asexual reproduction. Meiosis halves the chromosome number and, through crossing over and independent assortment, generates the genetic diversity needed for sexual reproduction. Errors lead to cancer (mitosis) or aneuploidies such as Down syndrome (meiosis).",
   "specialNotes": [
@@ -479,51 +481,67 @@
     "No S phase → no DNA duplication → division fails."
   ],
   "examNotes": [
-    "Draw and label all four mitotic phases.",
-    "Tabulate mitosis vs meiosis (6 points).",
-    "Explain how meiosis creates variation (two mechanisms).",
-    "Describe cell-cycle checkpoints and the cause of cancer."
+    "Remember the sequence PMAT (Prophase, Metaphase, Anaphase, Telophase) for mitosis and the sub-stages of prophase I: Leptotene, Zygotene, Pachytene, Diplotene, Diakinesis.",
+    "Clearly distinguish mitosis (equational, 2n → 2n, two cells) from meiosis (reductional, 2n → n, four cells) in comparative questions.",
+    "State the significance of crossing over and independent assortment in generating genetic variation during meiosis.",
+    "Describe cytokinesis differences between plant and animal cells with labelled diagrams for full marks.",
+    "Mention that metaphase is the best stage for chromosome study because chromosomes are most condensed and clearly visible."
   ],
   "mcs": [
     {
-      "question": "The number of daughter cells produced by meiosis is:",
+      "question": "In which phase of the cell cycle does DNA replication occur?",
       "options": [
-        "2",
-        "4",
-        "8",
-        "1"
+        "G1 phase",
+        "S phase",
+        "G2 phase",
+        "M phase"
       ],
-      "answer": "B"
+      "answer": "B",
+      "explanation": "DNA replication takes place during the S (synthesis) phase of interphase, producing two sister chromatids per chromosome."
     },
     {
-      "question": "Crossing over occurs during:",
+      "question": "Crossing over between non-sister chromatids of homologous chromosomes occurs during which stage?",
       "options": [
-        "Prophase of mitosis",
-        "Prophase I of meiosis",
-        "Metaphase II of meiosis",
-        "Telophase of mitosis"
+        "Leptotene",
+        "Zygotene",
+        "Pachytene",
+        "Diplotene"
       ],
-      "answer": "B"
+      "answer": "C",
+      "explanation": "Crossing over occurs at the pachytene stage of prophase I of meiosis, producing recombinant chromatids."
     },
     {
-      "question": "If a species has 2n = 46, a sperm cell contains:",
+      "question": "Which of the following is the best stage for studying chromosome morphology and number?",
       "options": [
-        "46",
-        "23",
-        "92",
-        "48"
+        "Prophase",
+        "Metaphase",
+        "Anaphase",
+        "Telophase"
       ],
-      "answer": "B"
+      "answer": "B",
+      "explanation": "During metaphase, chromosomes are most condensed and aligned at the equatorial plate, making them easiest to observe and count."
     },
     {
-      "question": "The \"direct division\" or amitosis is best observed in:",
+      "question": "Cytokinesis in plant cells occurs by:",
       "options": [
-        "Onion root tip",
-        "Human oocyte",
-        "Liver cells of some animals",
-        "Human sperm"
+        "Cleavage furrow formation",
+        "Cell plate formation",
+        "Spindle fibre contraction",
+        "Nuclear envelope breakdown"
       ],
-      "answer": "C"
+      "answer": "B",
+      "explanation": "In plant cells, cytokinesis occurs by formation of a cell plate from the Golgi apparatus, which develops into the middle lamella and new cell wall."
+    },
+    {
+      "question": "The number of daughter cells produced after meiosis from one diploid parent cell is:",
+      "options": [
+        "Two diploid cells",
+        "Two haploid cells",
+        "Four diploid cells",
+        "Four haploid cells"
+      ],
+      "answer": "D",
+      "explanation": "Meiosis involves two successive divisions producing four haploid (n) daughter cells from one diploid (2n) parent cell."
     }
   ],
   "importantConcepts": [

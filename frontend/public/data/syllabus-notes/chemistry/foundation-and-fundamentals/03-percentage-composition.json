@@ -128,7 +128,7 @@
   ],
   "formulas": [],
   "keyPoints": [],
-  "summary": "",
+  "summary": "Composition calculations — classified by question type\n\n| Question | Route | Output |\n|---|---|---|\n| Percentage of element | mass of element / molar mass x 100 | % composition |\n| Empirical formula | Convert % to moles, simplest ratio | EF |\n| Molecular formula | EF x (molar mass / EF mass) | MF |\n| Water of crystalli…",
   "specialNotes": [
     "Percentage composition underpins purity analysis and formula determination — link the two uses."
   ],
@@ -237,5 +237,370 @@
   "importantConcepts": [
     "Percentage composition = (mass of element in one formula unit / molar mass) × 100 — e.g. urea CO(NH₂)₂: N = 28/60 × 100 = 46.7%, the highest of any solid fertiliser.",
     "Reverse direction: percentage data → empirical formula via mole ratios (assume 100 g, divide by atomic masses, normalise) — the forward and reverse uses make this the workhorse of formula analysis."
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Percentage Composition — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Percentage Composition  diagram",
+      "schematic": true,
+      "nodes": [
+        "Percentage Composition",
+        "Foundations of chemistry",
+        "Diagram: Percentage composition - figure 1",
+        "Diagram: Percentage composition - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Percentage Composition — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Percentage Composition labelled diagram",
+      "schematic": true,
+      "nodes": [],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "foundation-and-fundamentals",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (), \"Percentage Composition\" is a quantitative concept topic. It is an entry concept of this unit. It completes the unit's conceptual chain.",
+    "coreConcept": "Percentage composition = (mass of element in one formula unit / molar mass) × 100 — e.g. urea CO(NH₂)₂: N = 28/60 × 100 = 46.7%, the highest of any solid fertiliser.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: ."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Percentage composition = (mass of element in one formula unit / molar mass) × 100 — e.g. urea CO(NH₂)₂: N = 28/60 × 100 = 46.7%, the highest of any solid fertiliser."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Core point for 03 percentage composition. · Percentage composition = (mass of element in one formula unit / molar mass) × 100 — e.g. urea CO(NH₂)₂: N = 28/60 × 100 = 46.7%, the highest of any solid fertiliser. · Reverse direction: percentage data → empirical formula via mole ratios (assume 100 g, divide by atomic masses, normalise) — the forward and reverse uses make this the workhorse of formula analysis."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "$F = m \\cdot a$ (relevant formula for 03 percentage composition)"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Foundations of chemistry → Diagram: Percentage composition - figure 1 → Diagram: Percentage composition - figure 2 → Diagram: Percentage composition - figure 3"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Percentage composition worked: in H₂O, %H = (2×1)/18 × 100 = 11.1 %, %O = 88.9 % — every 18 g of water carries 2 g of hydrogen, the arithmetic fertiliser bags and ore grades are built on. · Air's composition is volume-percent, not mass: 78 % N₂ by volume but only ~75 % by mass — a reminder that gas percentages are counted in moles, not grams. · Practice distinguishing prokaryotic from eukaryotic cells."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Percentage questions are 'free marks' — write the formula (% = part/whole × 100) before substituting; the marker looks for it. · For hydrates, remember water of crystallisation counts in the molar mass (CuSO₄·5H₂O = 249.5, not 159.5). · Recall the formula for Percentage Composition."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite:",
+      "Read the core definition: Percentage composition = (mass of element in one formula unit / molar mass) × 100 — e.g. urea CO(NH₂)₂: N = 28/60 × 100 = 46.7%, the highest…",
+      "Study Foundations of chemistry",
+      "Study Diagram: Percentage composition - figure 1",
+      "Study Diagram: Percentage composition - figure 2",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "P…",
+        "Re…"
+      ],
+      "mechanism": [
+        "Foundations of chemistry",
+        "Diagram: Percentage composition - figure 1",
+        "Diagram: Percentage composition - figure 2",
+        "Diagram: Percentage composition - figure 3"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "A…",
+        "Pr…",
+        "Pra…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…",
+        "❌ M…"
+      ],
+      "workedPractice": [
+        "…",
+        "P…",
+        "Pr…",
+        "Pra…"
+      ],
+      "examFocus": [
+        "…",
+        "F…",
+        "Re…"
+      ]
+    },
+    "summary": "Composition calculations — classified by question type\n\n| Question | Route | Output |\n|---|---|---|\n| Percentage of element | mass of element / molar mass x 100 | % composition |\n| Empirical formula | Convert % to moles, simplest ratio | EF |\n| Molecular formula | EF x (molar mass / EF mass) | MF |\n| Water of crystalli…"
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "Compute % C in glucose (C₆H₁₂O₆).",
+      "Practice distinguishing prokaryotic from eukaryotic cells.",
+      "Practice drawing and labeling the fluid mosaic model of the cell membrane.",
+      "Practice explaining the steps of mitosis with diagrams.",
+      "Practice explaining the stages of meiosis and comparing with mitosis."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Percentage Composition\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Percentage Composition — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Percentage composition = (mass of element in one formula unit / molar mass) × 100 — e.g. urea CO(NH₂)₂: N = 28/60 × 100 = 46.7%, the highest of any solid fertiliser.",
+          "definition"
+        ],
+        [
+          "Core concept",
+          "Reverse direction: percentage data → empirical formula via mole ratios (assume 100 g, divide by atomic masses, normalise) — the forward and reverse uses make this the workhorse of formula analysis.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ All cells look the same under a microscope. ✅ Prokaryotic cells lack membrane-bound organelles; eukaryotic cells have them."
+        ],
+        [
+          "Common error",
+          "❌ DNA and RNA are identical in structure. ✅ DNA is double-stranded with deoxyribose and thymine; RNA is single-stranded with ribose and uracil."
+        ],
+        [
+          "Common error",
+          "❌ Mitosis produces genetically different cells. ✅ Mitosis produces genetically identical diploid daughter cells."
+        ],
+        [
+          "Common error",
+          "❌ Meiosis produces identical cells. ✅ Meiosis produces 4 genetically diverse haploid gametes."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "% of an element = (mass of element in formula / molar mass) ×",
+          "B",
+          "Standard formula."
+        ],
+        [
+          "Q2",
+          "The % of oxygen in H₂O is:",
+          "B",
+          "16/18."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Percentage Composition — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Percentage Composition  diagram",
+      "schematic": true,
+      "nodes": [
+        "Percentage Composition",
+        "Foundations of chemistry",
+        "Diagram: Percentage composition - figure 1",
+        "Diagram: Percentage composition - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Percentage Composition — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Percentage Composition labelled diagram",
+      "schematic": true,
+      "nodes": [],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Percentage Composition",
+    "classification": "Syllabus topic",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Composition calculations — classified by question type\n\n| Question | Route | Output |\n|---|---|---|\n| Percentage of element | mass of element / molar mass x 100 | % composition |\n| Empirical formula | Convert % to moles, simplest ratio | EF |\n| Molecular formula | EF x (molar mass / EF mass) | MF |\n| Water of crystalli…",
+          "Percentage composition = (mass of element in one formula unit / molar mass) × 100 — e.g. urea CO(NH₂)₂: N = 28/60 × 100 = 46.7%, the highest of any solid fertiliser.",
+          "Reverse direction: percentage data → empirical formula via mole ratios (assume 100 g, divide by atomic masses, normalise) — the forward and reverse uses make this the workhorse of formula analysis."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Foundations of chemistry",
+          "Diagram: Percentage composition - figure 1",
+          "Diagram: Percentage composition - figure 2",
+          "Diagram: Percentage composition - figure 3"
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": []
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Percentage composition worked: in H₂O, %H = (2×1)/18 × 100 = 11.1 %, %O = 88.9 % — every 18 g of water carries 2 g of hydrogen, the arithmetic fertiliser bags and ore grades are built on.",
+          "Air's composition is volume-percent, not mass: 78 % N₂ by volume but only ~75 % by mass — a reminder that gas percentages are counted in moles, not grams."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ All cells look the same under a microscope. ✅ Prokaryotic cells lack membrane-bound organelles; eukaryotic cells have them.",
+          "❌ DNA and RNA are identical in structure. ✅ DNA is double-stranded with deoxyribose and thymine; RNA is single-stranded with ribose and uracil.",
+          "❌ Mitosis produces genetically different cells. ✅ Mitosis produces genetically identical diploid daughter cells.",
+          "❌ Meiosis produces identical cells. ✅ Meiosis produces 4 genetically diverse haploid gametes."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Percentage questions are 'free marks' — write the formula (% = part/whole × 100) before substituting; the marker looks for it.",
+          "For hydrates, remember water of crystallisation counts in the molar mass (CuSO₄·5H₂O = 249.5, not 159.5)."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Compute % C in glucose (C₆H₁₂O₆).",
+          "Practice distinguishing prokaryotic from eukaryotic cells."
+        ]
+      }
+    ]
+  }
 }

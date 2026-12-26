@@ -188,5 +188,429 @@
   "numericals": [
     "Problem: Check whether the equation v = u + at is dimensionally homogeneous.",
     "Problem: Convert 1 joule into ergs using dimensional analysis."
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Uses of Dimensional Analysis & Its Limitations — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Uses of Dimensional Analysis & Its Limitations Physical Quantities diagram",
+      "schematic": true,
+      "nodes": [
+        "Precision and significant figures",
+        "Uses of Dimensional Analysis & Its Limitations",
+        "Physical quantities and measurement",
+        "Diagram: Uses and limitations of dimensional analysis - figure 1",
+        "Diagram: Uses and limitations of dimensional analysis - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Uses of Dimensional Analysis & Its Limitations — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Uses of Dimensional Analysis & Its Limitations labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Uses: check an equation's homogeneity (T = 2π√(l/g) passes, T = 2π√(l/g²) fails), convert units (1 N = 10⁵ dyne by MLT⁻²), and find how a quantity depends on variables (T ∝ √(l/g) for a pendulum).",
+        "Limitations: dimensional analysis cannot find dimensionless constants (the 2π in T = 2π√(l/g) is invisible), cannot distinguish sin θ from tan θ, and fails when too many variables share dimensions.",
+        "Assume the dependence, then match powers of M, L and T.",
+        "T = k sqrt(l/g), and k is not fixed by dimensions"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "physical-quantities",
+    "syllabusIndex": 77,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Precision and significant figures"
+    ],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Application & impact",
+    "bloomLevel": "Evaluate",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Physical Quantities",
+    "nebPriorityScore": 54,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 77,
+    "nebQuestionNumbers": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group A MCQ (1 mark) / Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Physical Quantities), \"Uses of Dimensional Analysis & Its Limitations\" is a application & impact topic. It builds on: Precision and significant figures. It completes the unit's conceptual chain. NEB asks it through Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Checking equations — homogeneity test: every term must share dimensions, or the equation is wrong. Example: T = 2π√(l/g) survives ([√(L/LT⁻²)] = T); T = 2π√(l/g²) fails immediately — a free mark per question.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Precision and significant figures before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Checking equations — homogeneity test: every term must share dimensions, or the equation is wrong. Example: T = 2π√(l/g) survives ([√(L/LT⁻²)] = T); T = 2π√(l/g²) fails immediately — a free mark per question."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Uses: check an equation's homogeneity (T = 2π√(l/g) passes, T = 2π√(l/g²) fails), convert units (1 N = 10⁵ dyne by MLT⁻²), and find how a quantity depends on variables (T ∝ √(l/g) for a pendulum). · Limitations: dimensional analysis cannot find dimensionless constants (the 2π in T = 2π√(l/g) is invisible), cannot distinguish sin θ from tan θ, and fails when too many variables share dimensions. · Checking equations — homogeneity test: every term must share dimensions, or the equation is wrong. Example: T = 2π√(l/g) survives ([√(L/LT⁻²)] = T); T = 2π√(l/g²) fails immediately — a free mark per question. · Finding a dependence — assume Q ∝ xᵃyᵇ and solve for exponents dimensionally: the pendulum gives T ∝ √(l/g) with mass absent. Example: setting [T] = [l]ᵃ[g]ᵇ gives a = ½, b = −½; the constant 2π stays invisible, the dependence does not."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Assume the dependence, then match powers of M, L and T. · T = k sqrt(l/g), and k is not fixed by dimensions"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Physical quantities and measurement → Diagram: Uses and limitations of dimensional analysis - figure 1 → Diagram: Uses and limitations of dimensional analysis - figure 2 → Diagram: Uses and limitations of dimensional analysis - figure 3"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Dimensional analysis is used in three ways. It checks whether an equation could be right. It converts a numerical value from one unit system to another. It suggests the form of a relation when the relevant quantities are known. · To find a form, write the unknown as a product of powers of the chosen quantities, then equate the powers of M, L and T on both sides. The solution of those three equations gives the powers. · Assume the period of a simple pendulum depends on length l and g as T = k l^a g^b. Find a and b."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Definition, then formula, then substitution. · A vector answer is incomplete without its direction. · Recall the formula for Uses of Dimensional Analysis & Its Limitations."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Precision and significant figures",
+      "Read the core definition: Checking equations — homogeneity test: every term must share dimensions, or the equation is wrong. Example: T = 2π√(l/g) survives ([√(L/LT⁻²…",
+      "Study Physical quantities and measurement",
+      "Study Diagram: Uses and limitations of dimensional analysis - figure 1",
+      "Study Diagram: Uses and limitations of dimensional analysis - figure 2",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "C…",
+        "Fi…"
+      ],
+      "mechanism": [
+        "Physical quantities and measurement",
+        "Diagram: Uses and limitations of dimensional analysis - figure 1",
+        "Diagram: Uses and limitations of dimensional analysis - figure 2",
+        "Diagram: Uses and limitations of dimensional analysis - figure 3"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "T…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "T…",
+        "As…",
+        "Wri…"
+      ],
+      "commonErrors": [
+        "…",
+        "Y…",
+        "Un…",
+        "Add…"
+      ],
+      "workedPractice": [
+        "…",
+        "Q…",
+        "Wh…",
+        "Why…"
+      ],
+      "examFocus": [
+        "…",
+        "A…",
+        "Re…",
+        "Thr…"
+      ]
+    },
+    "summary": "Uses of Dimensional Analysis & Its Limitations covers essential principles and applications."
+  },
+  "comprehension": {
+    "bloomLevel": "Evaluate",
+    "conceptualQuestions": [
+      "What three jobs does dimensional analysis do?",
+      "Why is 2π missing from a dimensional pendulum formula?",
+      "When do the powers fail to be unique?"
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Uses of Dimensional Analysis & Its Limitations\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Uses of Dimensional Analysis & Its Limitations — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Uses: check an equation's homogeneity (T = 2π√(l/g) passes, T = 2π√(l/g²) fails), convert units (1 N = 10⁵ dyne by MLT⁻²), and find how a quantity depends on variables (T ∝ √(l/g) for a pendulum).",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Limitations: dimensional analysis cannot find dimensionless constants (the 2π in T = 2π√(l/g) is invisible), cannot distinguish sin θ from tan θ, and fails when too many variables share dimensions.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Assume the dependence, then match powers of M, L and T.",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "T = k sqrt(l/g), and k is not fixed by dimensions",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Checking equations — homogeneity test: every term must share dimensions, or the equation is wrong. Example: T = 2π√(l/g) survives ([√(L/LT⁻²)] = T); T = 2π√(l/g²) fails immediately — a free mark per question.",
+          "definition"
+        ],
+        [
+          "Core concept",
+          "Finding a dependence — assume Q ∝ xᵃyᵇ and solve for exponents dimensionally: the pendulum gives T ∝ √(l/g) with mass absent. Example: setting [T] = [l]ᵃ[g]ᵇ gives a = ½, b = −½; the constant 2π stays invisible, the depe…",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "A formula that passes the check can still have the wrong numerical factor."
+        ],
+        [
+          "Common error",
+          "You cannot derive a law from dimensions if you omit a quantity that matters."
+        ],
+        [
+          "Common error",
+          "Unit conversion is not the same task as finding a new law."
+        ],
+        [
+          "Common error",
+          "Adding quantities of different dimensions is rejected, even if the numbers look similar."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Assume the dependence, then match powers of M, L and T.",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "T = k sqrt(l/g), and k is not fixed by dimensions",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Three base dimensions can fix three powers.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Look for a forgotten dimensionless constant.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Dimensional analysis cannot find",
+          "B"
+        ],
+        [
+          "Q2",
+          "For a simple pendulum, T depends on",
+          "A"
+        ],
+        [
+          "Q3",
+          "A sine may contain",
+          "B"
+        ],
+        [
+          "Q4",
+          "If four quantities are assumed and only M, L, T are available, the powers are",
+          "B"
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Function and tangent slope",
+      "type": "line-graph",
+      "xAxis": "x",
+      "yAxis": "f(x) and f'(x)",
+      "relation": "Derivative at a point equals slope of tangent to f(x)",
+      "shapeDescription": "Tangent line touches curve at one point; slope changes with x",
+      "examUse": "Interpret max/min and monotonicity in 8-mark LAQ",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Uses of Dimensional Analysis & Its Limitations — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Uses of Dimensional Analysis & Its Limitations Physical Quantities diagram",
+      "schematic": true,
+      "nodes": [
+        "Precision and significant figures",
+        "Uses of Dimensional Analysis & Its Limitations",
+        "Physical quantities and measurement",
+        "Diagram: Uses and limitations of dimensional analysis - figure 1",
+        "Diagram: Uses and limitations of dimensional analysis - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Uses of Dimensional Analysis & Its Limitations — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Uses of Dimensional Analysis & Its Limitations labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Uses: check an equation's homogeneity (T = 2π√(l/g) passes, T = 2π√(l/g²) fails), convert units (1 N = 10⁵ dyne by MLT⁻²), and find how a quantity depends on variables (T ∝ √(l/g) for a pendulum).",
+        "Limitations: dimensional analysis cannot find dimensionless constants (the 2π in T = 2π√(l/g) is invisible), cannot distinguish sin θ from tan θ, and fails when too many variables share dimensions.",
+        "Assume the dependence, then match powers of M, L and T.",
+        "T = k sqrt(l/g), and k is not fixed by dimensions"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Uses of Dimensional Analysis & Its Limitations",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Checking equations — homogeneity test: every term must share dimensions, or the equation is wrong. Example: T = 2π√(l/g) survives ([√(L/LT⁻²)] = T); T = 2π√(l/g²) fails immediately — a free mark per question.",
+          "Finding a dependence — assume Q ∝ xᵃyᵇ and solve for exponents dimensionally: the pendulum gives T ∝ √(l/g) with mass absent. Example: setting [T] = [l]ᵃ[g]ᵇ gives a = ½, b = −½; the constant 2π stays invisible, the dependence does not.",
+          "Dimensionless constant — the blind spot: numerical factors (½, 2π), additive constants and trig functions never appear in dimensions. Example: s = ut + ½at² and s = ut + at² are dimensionally identical — the experiment, not the dimensions, picks the ½.",
+          "Uses: check an equation's homogeneity (T = 2π√(l/g) passes, T = 2π√(l/g²) fails), convert units (1 N = 10⁵ dyne by MLT⁻²), and find how a quantity depends on variables (T ∝ √(l/g) for a pendulum).",
+          "Limitations: dimensional analysis cannot find dimensionless constants (the 2π in T = 2π√(l/g) is invisible), cannot distinguish sin θ from tan θ, and fails when too many variables share dimensions."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Physical quantities and measurement",
+          "Diagram: Uses and limitations of dimensional analysis - figure 1",
+          "Diagram: Uses and limitations of dimensional analysis - figure 2",
+          "Diagram: Uses and limitations of dimensional analysis - figure 3",
+          "Dimensional analysis is used in three ways. It checks whether an equation could be right. It converts a numerical value from one unit system to another. It suggests the form of a relation when the relevant quantities are known.",
+          "To find a form, write the unknown as a product of powers of the chosen quantities, then equate the powers of M, L and T on both sides. The solution of those three equations gives the powers."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Assume the dependence, then match powers of M, L and T.",
+          "T = k sqrt(l/g), and k is not fixed by dimensions"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Dimensional analysis is used in three ways. It checks whether an equation could be right. It converts a numerical value from one unit system to another. It suggests the form of a relation when the relevant quantities are known.",
+          "To find a form, write the unknown as a product of powers of the chosen quantities, then equate the powers of M, L and T on both sides. The solution of those three equations gives the powers.",
+          "Assume the period of a simple pendulum depends on length l and g as T = k l^a g^b. Find a and b."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "A formula that passes the check can still have the wrong numerical factor.",
+          "You cannot derive a law from dimensions if you omit a quantity that matters.",
+          "Unit conversion is not the same task as finding a new law.",
+          "Adding quantities of different dimensions is rejected, even if the numbers look similar."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Three base dimensions can fix three powers.",
+          "Look for a forgotten dimensionless constant.",
+          "Definition, then formula, then substitution.",
+          "A vector answer is incomplete without its direction."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+        ]
+      }
+    ]
+  }
 }

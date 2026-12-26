@@ -160,7 +160,7 @@
   "specialNotes": [
     "Only σ bonds use hybrids; π bonds use unhybridised p orbitals — the crucial distinction."
   ],
-  "summary": "",
+  "summary": "Hybridisation — classified by mixing count\n\n| Type | Mixing | Geometry | Example |\n|---|---|---|---|\n| sp | s + one p | Linear, 180 | BeCl2, C2H2 |\n| sp2 | s + two p | Trigonal, 120 | BF3, C2H4 |\n| sp3 | s + three p | Tetrahedral, 109.5 | CH4, NH3 |",
   "animation3D": "chemistry",
   "motionGraphics": "chemistry",
   "duplicateType": 2,
@@ -212,69 +212,61 @@
   },
   "visualType": "hybridization-orbitals",
   "mindmap": {
-    "centralConcept": "Hybridization — mixing orbitals to explain real geometry",
+    "centralConcept": "03 hybridization",
+    "classification": "Syllabus topic",
     "branches": [
       {
-        "topic": "Level 1 — Foundation: why hybridize",
-        "subtopics": [
-          {
-            "name": "The problem",
-            "points": [
-              "Carbon's ground state has two unpaired electrons, predicting only two bonds, yet it forms four",
-              "Pure s and p orbitals would give unequal bond angles, which is not observed",
-              "Hybridization mixes orbitals of similar energy to give equivalent new orbitals"
-            ]
-          },
-          {
-            "name": "Definition",
-            "points": [
-              "Hybrid orbitals have identical shape and energy, directed to minimise repulsion",
-              "Number of hybrid orbitals equals the number of atomic orbitals mixed",
-              "Hybridization is a model, not a physical process that can be observed"
-            ]
-          }
+        "topic": "Core definition",
+        "details": [
+          "Hybridisation — classified by mixing count\n\n| Type | Mixing | Geometry | Example |\n|---|---|---|---|\n| sp | s + one p | Linear, 180 | BeCl2, C2H2 |\n| sp2 | s + two p | Trigonal, 120 | BF3, C2H4 |\n| sp3 | s + three p | Tetrahedral, 109.5 | CH4, NH3 |",
+          "sp³ in CH₄: one s + three p → four equivalent orbitals at 109.5°; sp² in C₂H₄: three σ from sp² orbitals at 120° plus one unhybridised p–p π bond; sp in C₂H₂: two σ at 180° plus two π bonds.",
+          "Lone pairs are hybridised too: NH₃ is sp³ with one lp (pyramidal), H₂O is sp³ with two lp (bent) — hybridisation describes the electron geometry, VSEPR describes the molecular shape.",
+          "Hybridisation mixes atomic orbitals of one atom into equivalent hybrids: sp³ (tetrahedral, 109.5°, e.g. CH₄), sp² (trigonal planar, 120°, e.g. C₂H₄), sp (linear, 180°, e.g. C₂H₂) — count σ bonds plus lone pairs to assign it."
         ]
       },
       {
-        "topic": "Level 2 — Core: the standard types",
-        "subtopics": [
-          {
-            "name": "sp3, sp2, sp",
-            "points": [
-              "sp3: one s + three p, four orbitals, tetrahedral, 109.5 degrees (CH4, NH3, H2O)",
-              "sp2: one s + two p, three orbitals, trigonal planar, 120 degrees, leaves one p for a pi bond (C2H4)",
-              "sp: one s + one p, two orbitals, linear, 180 degrees, leaves two p for two pi bonds (C2H2)"
-            ]
-          },
-          {
-            "name": "Steric number link",
-            "points": [
-              "Steric number 4 gives sp3; 3 gives sp2; 2 gives sp",
-              "Lone pairs occupy hybrid orbitals and affect shape but not the hybridization label",
-              "Water is sp3 hybridized although its molecular shape is bent"
-            ]
-          }
+        "topic": "Principles & structure",
+        "details": [
+          "Chemical bonding and shape",
+          "Diagram: Hybridization - figure 1",
+          "Diagram: Hybridization - figure 2",
+          "Diagram: Hybridization - figure 3"
         ]
       },
       {
-        "topic": "Level 3 — Upgraded: consequences",
-        "subtopics": [
-          {
-            "name": "Bond length and strength",
-            "points": [
-              "More s character means a shorter, stronger bond",
-              "sp has 50% s character, sp2 33%, sp3 25%",
-              "C-H bond length: sp 106 pm < sp2 108 pm < sp3 109 pm"
-            ]
-          },
-          {
-            "name": "Pi bonding and rotation",
-            "points": [
-              "Unhybridized p orbitals form pi bonds by sideways overlap",
-              "Pi bonds prevent free rotation, which is why alkenes show cis-trans isomerism",
-              "A double bond is one sigma plus one pi; a triple bond is one sigma plus two pi"
-            ]
-          }
+        "topic": "Formulas & rules",
+        "details": []
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Water's oxygen is sp³ hybridised — four hybrids, two holding lone pairs — giving the bent 104.5° geometry; the hybrids' s-character also explains oxygen's high electronegativity effect on the O–H bond.",
+          "Methane's carbon is sp³ hybridised: one 2s and three 2p orbitals blend into four equivalent hybrids pointing to tetrahedron corners at 109.5° — identical C–H bond energies prove the hybrids really are equivalent.",
+          "Ammonia's nitrogen is sp³ hybridised with one lone pair in a hybrid — pyramidal 107°, and the lone-pair hybrid is why NH₃ donates that pair so readily as a base."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ All cells look the same under a microscope. ✅ Prokaryotic cells lack membrane-bound organelles; eukaryotic cells have them.",
+          "❌ DNA and RNA are identical in structure. ✅ DNA is double-stranded with deoxyribose and thymine; RNA is single-stranded with ribose and uracil.",
+          "❌ Mitosis produces genetically different cells. ✅ Mitosis produces genetically identical diploid daughter cells.",
+          "❌ Meiosis produces identical cells. ✅ Meiosis produces 4 genetically diverse haploid gametes."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Hybridisation shortcut: count σ bonds + lone pairs on the atom — 4 → sp³, 3 → sp², 2 → sp; never count π bonds in the count.",
+          "Bond-angle ladder to memorise: sp 180° > sp² 120° > sp³ 109.5° (reduced by lp: 107° NH₃, 104.5° H₂O).",
+          "sp³ (CH₄, 109.5°), sp² (C₂H₄, 120°), sp (C₂H₂, 180°); define hybridisation then tabulate the three types."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Show hybridisation of BeCl₂ and BF₃.",
+          "Practice distinguishing prokaryotic from eukaryotic cells."
         ]
       }
     ]
@@ -348,6 +340,323 @@
       "caption": "Resonance structures (benzene)",
       "imageUrl": null,
       "searchQuery": "benzene resonance structures delocalized electrons diagram"
+    },
+    {
+      "title": "03 hybridization — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "03 hybridization  diagram",
+      "schematic": true,
+      "nodes": [
+        "03 hybridization",
+        "Chemical bonding and shape",
+        "Diagram: Hybridization - figure 1",
+        "Diagram: Hybridization - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "03 hybridization — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "03 hybridization labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Hybridisation mixes atomic orbitals of one atom into equivalent hybrids: sp³ (tetrahedral, 109.5°, e.g. CH₄), sp² (trigonal planar, 120°, e.g. C₂H₄), sp (linear, 180°, e.g. C₂H₂) — count σ bonds plus lone pairs to assign it."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "chemical-bonding",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (), \"03 hybridization\" is a quantitative concept topic. It is an entry concept of this unit. It completes the unit's conceptual chain.",
+    "coreConcept": "sp³ in CH₄: one s + three p → four equivalent orbitals at 109.5°; sp² in C₂H₄: three σ from sp² orbitals at 120° plus one unhybridised p–p π bond; sp in C₂H₂: two σ at 180° plus two π bonds.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: ."
+      },
+      {
+        "stage": "Core concept",
+        "content": "sp³ in CH₄: one s + three p → four equivalent orbitals at 109.5°; sp² in C₂H₄: three σ from sp² orbitals at 120° plus one unhybridised p–p π bond; sp in C₂H₂: two σ at 180° plus two π bonds."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Hybridisation mixes atomic orbitals of one atom into equivalent hybrids: sp³ (tetrahedral, 109.5°, e.g. CH₄), sp² (trigonal planar, 120°, e.g. C₂H₄), sp (linear, 180°, e.g. C₂H₂) — count σ bonds plus lone pairs to assign it. · sp³ in CH₄: one s + three p → four equivalent orbitals at 109.5°; sp² in C₂H₄: three σ from sp² orbitals at 120° plus one unhybridised p–p π bond; sp in C₂H₂: two σ at 180° plus two π bonds. · Lone pairs are hybridised too: NH₃ is sp³ with one lp (pyramidal), H₂O is sp³ with two lp (bent) — hybridisation describes the electron geometry, VSEPR describes the molecular shape."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "$F = m \\cdot a$ (relevant formula for 03 hybridization)"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Chemical bonding and shape → Diagram: Hybridization - figure 1 → Diagram: Hybridization - figure 2 → Diagram: Hybridization - figure 3"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Water's oxygen is sp³ hybridised — four hybrids, two holding lone pairs — giving the bent 104.5° geometry; the hybrids' s-character also explains oxygen's high electronegativity effect on the O–H bond. · Methane's carbon is sp³ hybridised: one 2s and three 2p orbitals blend into four equivalent hybrids pointing to tetrahedron corners at 109.5° — identical C–H bond energies prove the hybrids really are equivalent. · Ammonia's nitrogen is sp³ hybridised with one lone pair in a hybrid — pyramidal 107°, and the lone-pair hybrid is why NH₃ donates that pair so readily as a base."
+      },
+      {
+        "stage": "Exam link",
+        "content": "sp³ (CH₄, 109.5°), sp² (C₂H₄, 120°), sp (C₂H₂, 180°); define hybridisation then tabulate the three types. · Hybridisation shortcut: count σ bonds + lone pairs on the atom — 4 → sp³, 3 → sp², 2 → sp; never count π bonds in the count. · Bond-angle ladder to memorise: sp 180° > sp² 120° > sp³ 109.5° (reduced by lp: 107° NH₃, 104.5° H₂O)."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite:",
+      "Read the core definition: sp³ in CH₄: one s + three p → four equivalent orbitals at 109.5°; sp² in C₂H₄: three σ from sp² orbitals at 120° plus one unhybridised p–p π…",
+      "Study Chemical bonding and shape",
+      "Study Diagram: Hybridization - figure 1",
+      "Study Diagram: Hybridization - figure 2",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "s…",
+        "Lo…"
+      ],
+      "mechanism": [
+        "Chemical bonding and shape",
+        "Diagram: Hybridization - figure 1",
+        "Diagram: Hybridization - figure 2",
+        "Diagram: Hybridization - figure 3"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "M…",
+        "Am…",
+        "Pra…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…",
+        "❌ M…"
+      ],
+      "workedPractice": [
+        "…",
+        "P…",
+        "Pr…",
+        "Pra…"
+      ],
+      "examFocus": [
+        "…",
+        "H…",
+        "Bo…"
+      ]
+    },
+    "summary": "Hybridisation — classified by mixing count\n\n| Type | Mixing | Geometry | Example |\n|---|---|---|---|\n| sp | s + one p | Linear, 180 | BeCl2, C2H2 |\n| sp2 | s + two p | Trigonal, 120 | BF3, C2H4 |\n| sp3 | s + three p | Tetrahedral, 109.5 | CH4, NH3 |"
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "Show hybridisation of BeCl₂ and BF₃.",
+      "Practice distinguishing prokaryotic from eukaryotic cells.",
+      "Practice drawing and labeling the fluid mosaic model of the cell membrane.",
+      "Practice explaining the steps of mitosis with diagrams.",
+      "Practice explaining the stages of meiosis and comparing with mitosis."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"03 hybridization\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "03 hybridization — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Hybridisation mixes atomic orbitals of one atom into equivalent hybrids: sp³ (tetrahedral, 109.5°, e.g. CH₄), sp² (trigonal planar, 120°, e.g. C₂H₄), sp (linear, 180°, e.g. C₂H₂) — count σ bonds plus lone pairs to assign…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "sp³ in CH₄: one s + three p → four equivalent orbitals at 109.5°; sp² in C₂H₄: three σ from sp² orbitals at 120° plus one unhybridised p–p π bond; sp in C₂H₂: two σ at 180° plus two π bonds.",
+          "definition"
+        ],
+        [
+          "Core concept",
+          "Lone pairs are hybridised too: NH₃ is sp³ with one lp (pyramidal), H₂O is sp³ with two lp (bent) — hybridisation describes the electron geometry, VSEPR describes the molecular shape.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ All cells look the same under a microscope. ✅ Prokaryotic cells lack membrane-bound organelles; eukaryotic cells have them."
+        ],
+        [
+          "Common error",
+          "❌ DNA and RNA are identical in structure. ✅ DNA is double-stranded with deoxyribose and thymine; RNA is single-stranded with ribose and uracil."
+        ],
+        [
+          "Common error",
+          "❌ Mitosis produces genetically different cells. ✅ Mitosis produces genetically identical diploid daughter cells."
+        ],
+        [
+          "Common error",
+          "❌ Meiosis produces identical cells. ✅ Meiosis produces 4 genetically diverse haploid gametes."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Hybridisation shortcut: count σ bonds + lone pairs on the atom — 4 → sp³, 3 → sp², 2 → sp; never count π bonds in the count.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Bond-angle ladder to memorise: sp 180° > sp² 120° > sp³ 109.5° (reduced by lp: 107° NH₃, 104.5° H₂O).",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "In ethene, carbon is hybridised as:",
+          "B",
+          "Three σ + one π."
+        ],
+        [
+          "Q2",
+          "The bond angle in acetylene is:",
+          "C",
+          "Linear sp."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "03 hybridization — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "03 hybridization  diagram",
+      "schematic": true,
+      "nodes": [
+        "03 hybridization",
+        "Chemical bonding and shape",
+        "Diagram: Hybridization - figure 1",
+        "Diagram: Hybridization - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "03 hybridization — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "03 hybridization labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Hybridisation mixes atomic orbitals of one atom into equivalent hybrids: sp³ (tetrahedral, 109.5°, e.g. CH₄), sp² (trigonal planar, 120°, e.g. C₂H₄), sp (linear, 180°, e.g. C₂H₂) — count σ bonds plus lone pairs to assign it."
+      ],
+      "source": "hd-enrichment"
     }
   ]
 }

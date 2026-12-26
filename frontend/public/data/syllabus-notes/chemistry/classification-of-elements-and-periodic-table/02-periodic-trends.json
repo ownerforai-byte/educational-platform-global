@@ -234,69 +234,61 @@
   },
   "visualType": "periodic-trends",
   "mindmap": {
-    "centralConcept": "Periodic trends — how size, energy and character change",
+    "centralConcept": "02 periodic trends",
+    "classification": "Syllabus topic",
     "branches": [
       {
-        "topic": "Level 1 — Foundation: the two directions",
-        "subtopics": [
-          {
-            "name": "Across a period",
-            "points": [
-              "Nuclear charge increases while electrons enter the same shell",
-              "Effective nuclear charge rises, so the atom contracts",
-              "Atomic radius decreases left to right"
-            ]
-          },
-          {
-            "name": "Down a group",
-            "points": [
-              "A new shell is added each period",
-              "Shielding increases faster than nuclear charge",
-              "Atomic radius increases down the group"
-            ]
-          }
+        "topic": "Core definition",
+        "details": [
+          "Atomic structure: From Rutherford's nuclear model through Bohr's quantized orbits to the modern quantum mechanical model, understanding electron configuration using four quantum numbers is fundamental.\n\nStoichiometry: The mole concept bridges atomic and macroscopic scales; limiting reagent determines theoretical yield; concentration expressed as molarity or molality.\n\nChemical equilibrium: Dynamic equilibrium has equal forward and backward rates; Kc/Kp are temperature-dependent; Le Chatelier's principle predicts response to stress.\n\nThermodynamics: First law (energy conservation); enthalpy changes in reactions; Gibbs free energy determines spontaneity; entropy of universe always increases.\n\nOxidation-reduction: Redox involves electron transfer; oxidation numbers track electron flow; electrochemical cells convert chemical to electrical energy; Faraday's laws quantify electrolysis.\n\nStates of matter: Gas laws relate P, V, T, n; kinetic theory explains gas behavior; real gases deviate due to intermolecular forces and molecular volume.\n\nSolutions: Molarity and molality express concentration; colligative properties depend on particle number; Raoult's law describes vapor pressure of ideal solutions.\n\nChemical bonding: Ionic bonds form from electron transfer; covalent bonds from sharing; VSEPR predicts molecular geometry; hybridization explains bonding orbitals.\n\nOrganic chemistry basics: Carbon's tetravalency and catenation enable millions of compounds; functional groups determine reactivity; IUPAC nomenclature provides systematic naming.\n\nHydrocarbons: Alkanes (CnH2n+2) are saturated; alkenes (CnH2n) have C=C; alkynes (CnH2n-2) have C≡C; aromatic compounds based on benzene ring.\n\nPeriodic table: Elements arranged by atomic number; periodic trends in radius, ionization energy, electronegativity; s, p, d, f blocks based on orbital type.\n\nApplied chemistry: Petrochemical industry, polymer science, green chemistry principles; importance of sustainable chemical manufacturing for environmental protection.",
+          "Effective nuclear charge drives everything: across a period Zeff rises (same shell, more protons) → radius ↓, IE ↑, EA more negative, electronegativity ↑; down a group shells increase → radius ↑, IE ↓, metallic character ↑.",
+          "The two IE anomalies and their reasons: Be > B (Be's 2s² is a filled, penetrating subshell; B removes from higher-energy 2p¹) and N > O (N's 2p³ is half-filled and symmetric; O's first removal creates a paired, repelled 2p⁴).",
+          "Electron-affinity anomaly: Cl (−349 kJ/mol) beats F (−328) despite F's higher electronegativity, because F's tiny 2p shell suffers severe interelectronic repulsion when the extra electron arrives.",
+          "Periodic trends in one line each: atomic radius falls left→right (rising Z_eff) and rises down a group (new shells); IE and electronegativity mirror the radius; metallic character runs opposite to both."
         ]
       },
       {
-        "topic": "Level 2 — Core: the trends",
-        "subtopics": [
-          {
-            "name": "Ionisation energy and electron affinity",
-            "points": [
-              "Ionisation energy increases across a period, decreases down a group",
-              "Electron affinity becomes more negative across a period",
-              "Exceptions: Be > B and N > O in ionisation energy, due to filled or half-filled subshells"
-            ]
-          },
-          {
-            "name": "Electronegativity and metallic character",
-            "points": [
-              "Electronegativity increases across a period, decreases down a group",
-              "Fluorine is the most electronegative element at 3.98",
-              "Metallic character decreases across a period, increases down a group"
-            ]
-          }
+        "topic": "Principles & structure",
+        "details": [
+          "Classification of elements",
+          "Diagram: Periodic trends - figure 1",
+          "Diagram: Periodic trends - figure 2",
+          "Diagram: Periodic trends - figure 3"
         ]
       },
       {
-        "topic": "Level 3 — Upgraded: explaining the exceptions",
-        "subtopics": [
-          {
-            "name": "Why anomalies occur",
-            "points": [
-              "Half-filled and fully-filled subshells are extra stable, raising ionisation energy",
-              "N has 2p3 half-filled, so its ionisation energy exceeds O's",
-              "Be has 2s2 filled, so it exceeds B's"
-            ]
-          },
-          {
-            "name": "Ionic versus atomic radius",
-            "points": [
-              "Cations are smaller than their parent atoms; anions are larger",
-              "Isoelectronic species: more protons means smaller radius (Na+ < F- < O2-)",
-              "Across an isoelectronic series, radius falls as nuclear charge rises"
-            ]
-          }
+        "topic": "Formulas & rules",
+        "details": []
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Radius trend measured: Li 152 pm → Na 186 pm → K 227 pm down the group, but Na 186 pm → Mg 160 pm → Al 143 pm across the period — down grows, across shrinks.",
+          "IE trend measured: first ionisation energies rise across period 2 (Li 520 → Ne 2,080 kJ/mol) with dips at Be→B and N→O — the dips are the exam-favourite exceptions."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ All atoms are identical in an element. ✅ Isotopes have same protons but different neutrons.",
+          "❌ Atoms are indivisible. ✅ Atoms consist of protons, neutrons, and electrons.",
+          "❌ Electrons orbit in fixed paths like planets. ✅ Electrons exist in probability clouds (orbitals).",
+          "❌ Heisenberg uncertainty means we cannot measure position and momentum precisely simultaneously — not that we lack good instruments."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Every trend MCQ reduces to: count shells (down) vs Zeff (across) — decide which the option changes and the answer follows.",
+          "For IE comparisons involving Be/B or N/O, name the subshell argument explicitly ('half-filled stability' / 'penetration') — the reason carries the mark, not the order.",
+          "Five trends: atomic radius, ionic radius, IE, EA, electronegativity — direction + reason for each."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Practice drawing Lewis structures for ionic and covalent compounds.",
+          "Practice using the mole concept to convert between mass, moles, and particles."
         ]
       }
     ]
@@ -315,5 +307,324 @@
   ],
   "universalFacts": [
     "Oganesson (Og, Z = 118) honours Yuri Oganessian — only the second element named after a living scientist (after Seaborgium)."
+  ],
+  "diagrams": [
+    {
+      "title": "02 periodic trends — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "02 periodic trends  diagram",
+      "schematic": true,
+      "nodes": [
+        "02 periodic trends",
+        "Classification of elements",
+        "Diagram: Periodic trends - figure 1",
+        "Diagram: Periodic trends - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "02 periodic trends — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "02 periodic trends labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Periodic trends in one line each: atomic radius falls left→right (rising Z_eff) and rises down a group (new shells); IE and electronegativity mirror the radius; metallic character runs opposite to both."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "classification-of-elements-and-periodic-table",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (), \"02 periodic trends\" is a quantitative concept topic. It is an entry concept of this unit. It completes the unit's conceptual chain.",
+    "coreConcept": "Effective nuclear charge drives everything: across a period Zeff rises (same shell, more protons) → radius ↓, IE ↑, EA more negative, electronegativity ↑; down a group shells increase → radius ↑, IE ↓, metallic character ↑.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: ."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Effective nuclear charge drives everything: across a period Zeff rises (same shell, more protons) → radius ↓, IE ↑, EA more negative, electronegativity ↑; down a group shells increase → radius ↑, IE ↓, metallic character ↑."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Periodic trends in one line each: atomic radius falls left→right (rising Z_eff) and rises down a group (new shells); IE and electronegativity mirror the radius; metallic character runs opposite to both. · Effective nuclear charge drives everything: across a period Zeff rises (same shell, more protons) → radius ↓, IE ↑, EA more negative, electronegativity ↑; down a group shells increase → radius ↑, IE ↓, metallic character ↑. · The two IE anomalies and their reasons: Be > B (Be's 2s² is a filled, penetrating subshell; B removes from higher-energy 2p¹) and N > O (N's 2p³ is half-filled and symmetric; O's first removal creates a paired, repelled 2p⁴). · Electron-affinity anomaly: Cl (−349 kJ/mol) beats F (−328) despite F's higher electronegativity, because F's tiny 2p shell suffers severe interelectronic repulsion when the extra electron arrives."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "$F = m \\cdot a$ (relevant formula for 02 periodic trends)"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Classification of elements → Diagram: Periodic trends - figure 1 → Diagram: Periodic trends - figure 2 → Diagram: Periodic trends - figure 3"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Radius trend measured: Li 152 pm → Na 186 pm → K 227 pm down the group, but Na 186 pm → Mg 160 pm → Al 143 pm across the period — down grows, across shrinks. · IE trend measured: first ionisation energies rise across period 2 (Li 520 → Ne 2,080 kJ/mol) with dips at Be→B and N→O — the dips are the exam-favourite exceptions. · Practice drawing Lewis structures for ionic and covalent compounds."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Five trends: atomic radius, ionic radius, IE, EA, electronegativity — direction + reason for each. · Every trend MCQ reduces to: count shells (down) vs Zeff (across) — decide which the option changes and the answer follows. · For IE comparisons involving Be/B or N/O, name the subshell argument explicitly ('half-filled stability' / 'penetration') — the reason carries the mark, not the order."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite:",
+      "Read the core definition: Effective nuclear charge drives everything: across a period Zeff rises (same shell, more protons) → radius ↓, IE ↑, EA more negative, electr…",
+      "Study Classification of elements",
+      "Study Diagram: Periodic trends - figure 1",
+      "Study Diagram: Periodic trends - figure 2",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "E…",
+        "Th…"
+      ],
+      "mechanism": [
+        "Classification of elements",
+        "Diagram: Periodic trends - figure 1",
+        "Diagram: Periodic trends - figure 2",
+        "Diagram: Periodic trends - figure 3"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "I…",
+        "Pr…",
+        "Pra…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…",
+        "❌ H…"
+      ],
+      "workedPractice": [
+        "…",
+        "P…",
+        "Ex…",
+        "Pra…"
+      ],
+      "examFocus": [
+        "…",
+        "E…",
+        "Fo…"
+      ]
+    },
+    "summary": "Atomic structure: From Rutherford's nuclear model through Bohr's quantized orbits to the modern quantum mechanical model, understanding electron configuration using four quantum numbers is fundamental.\n\nStoichiometry: The mole concept bridges atomic and macroscopic scales; limiting reagent determines theoretical yield; concentration expressed as molarity or molality.\n\nChemical equilibrium: Dynamic equilibrium has equal forward and backward rates; Kc/Kp are temperature-dependent; Le Chatelier's principle predicts response to stress.\n\nThermodynamics: First law (energy conservation); enthalpy changes in reactions; Gibbs free energy determines spontaneity; entropy of universe always increases.\n\nOxidation-reduction: Redox involves electron transfer; oxidation numbers track electron flow; electrochemical cells convert chemical to electrical energy; Faraday's laws quantify electrolysis.\n\nStates of matter: Gas laws relate P, V, T, n; kinetic theory explains gas behavior; real gases deviate due to intermolecular forces and molecular volume.\n\nSolutions: Molarity and molality express concentration; colligative properties depend on particle number; Raoult's law describes vapor pressure of ideal solutions.\n\nChemical bonding: Ionic bonds form from electron transfer; covalent bonds from sharing; VSEPR predicts molecular geometry; hybridization explains bonding orbitals.\n\nOrganic chemistry basics: Carbon's tetravalency and catenation enable millions of compounds; functional groups determine reactivity; IUPAC nomenclature provides systematic naming.\n\nHydrocarbons: Alkanes (CnH2n+2) are saturated; alkenes (CnH2n) have C=C; alkynes (CnH2n-2) have C≡C; aromatic compounds based on benzene ring.\n\nPeriodic table: Elements arranged by atomic number; periodic trends in radius, ionization energy, electronegativity; s, p, d, f blocks based on orbital type.\n\nApplied chemistry: Petrochemical industry, polymer science, green chemistry principles; importance of sustainable chemical manufacturing for environmental protection."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "Practice drawing Lewis structures for ionic and covalent compounds.",
+      "Practice using the mole concept to convert between mass, moles, and particles.",
+      "Explain why Cl has higher EA magnitude than F.",
+      "Practice calculating percent yield from experimental data.",
+      "Practice converting between molarity and molality."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"02 periodic trends\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "02 periodic trends — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Periodic trends in one line each: atomic radius falls left→right (rising Z_eff) and rises down a group (new shells); IE and electronegativity mirror the radius; metallic character runs opposite to both.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Effective nuclear charge drives everything: across a period Zeff rises (same shell, more protons) → radius ↓, IE ↑, EA more negative, electronegativity ↑; down a group shells increase → radius ↑, IE ↓, metallic character…",
+          "definition"
+        ],
+        [
+          "Core concept",
+          "The two IE anomalies and their reasons: Be > B (Be's 2s² is a filled, penetrating subshell; B removes from higher-energy 2p¹) and N > O (N's 2p³ is half-filled and symmetric; O's first removal creates a paired, repelled…",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ All atoms are identical in an element. ✅ Isotopes have same protons but different neutrons."
+        ],
+        [
+          "Common error",
+          "❌ Atoms are indivisible. ✅ Atoms consist of protons, neutrons, and electrons."
+        ],
+        [
+          "Common error",
+          "❌ Electrons orbit in fixed paths like planets. ✅ Electrons exist in probability clouds (orbitals)."
+        ],
+        [
+          "❌ Heisenberg uncertainty means we cannot measure position and momentum precisely simultaneously",
+          "not that we lack good instruments."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Every trend MCQ reduces to: count shells (down) vs Zeff (across) — decide which the option changes and the answer follows.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "For IE comparisons involving Be/B or N/O, name the subshell argument explicitly ('half-filled stability' / 'penetration') — the reason carries the mark, not the order.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Electron gain enthalpy is most negative for:",
+          "B",
+          "Chlorine anomaly."
+        ],
+        [
+          "Q2",
+          "Metallic character increases:",
+          "B",
+          "Falling IE."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "02 periodic trends — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "02 periodic trends  diagram",
+      "schematic": true,
+      "nodes": [
+        "02 periodic trends",
+        "Classification of elements",
+        "Diagram: Periodic trends - figure 1",
+        "Diagram: Periodic trends - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "02 periodic trends — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "02 periodic trends labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Periodic trends in one line each: atomic radius falls left→right (rising Z_eff) and rises down a group (new shells); IE and electronegativity mirror the radius; metallic character runs opposite to both."
+      ],
+      "source": "hd-enrichment"
+    }
   ]
 }

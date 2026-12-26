@@ -121,60 +121,59 @@
   ],
   "mindmap": {
     "centralConcept": "Area between two curves",
+    "classification": "Syllabus topic",
     "branches": [
       {
-        "topic": "Level 1 — Foundation",
-        "subtopics": [
-          {
-            "name": "The formula",
-            "points": [
-              "Area = integral from a to b of (upper curve - lower curve) dx",
-              "a and b are the x-coordinates of the intersection points",
-              "Subtracting handles the case where both curves are below the axis"
-            ]
-          }
+        "topic": "Core definition",
+        "details": [
+          "Area between two curves is |f − g| made structured: the intersections supply the limits and split points, the strip test fixes who is on top, and top-minus-bottom integrates the resolved order. Interior crossings swap the roles and demand partitioning; the slicing axis is chosen by counting splits; and verified symmetry doubles a half. Solve f = g first, sketch to bound the answer, and let a negative result send you back to the order test.",
+          "Top-minus-bottom is |f - g| disassembled: the intersection analysis resolves the absolute value into an explicit order.",
+          "Area between curves = integral of (top - bottom) dx, nonnegative; intersections from f = g supply the limits and any splits. Interior crossings swap top/bottom - partition and test one point per strip. The formula is |f - g| with the absolute value resolved by the order analysis. Choose the slicing axis that minimises splits (dy for x = g(y) boundaries). Verify symmetry before doubling a half."
         ]
       },
       {
-        "topic": "Level 2 — Core",
-        "subtopics": [
-          {
-            "name": "Finding the limits",
-            "points": [
-              "Set the two equations equal and solve for x",
-              "Intersection points give the integration limits",
-              "If curves cross inside the interval, split the integral there"
-            ]
-          },
-          {
-            "name": "Which curve is upper",
-            "points": [
-              "Test a point between the intersections",
-              "The larger y-value at that test point belongs to the upper curve",
-              "Getting this backwards gives a negative area"
-            ]
-          }
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — The Companion Doorway to Area Between Two Curves",
+          "2. Theorem Mirror",
+          "3. Deep Conceptual — Top Minus Bottom Is |Difference| Made Structured",
+          "4. Deep Conceptual — Choosing the Slicing Axis",
+          "A sketch is not decoration - it bounds the answer and exposes the crossings."
         ]
       },
       {
-        "topic": "Level 3 — Upgraded",
-        "subtopics": [
-          {
-            "name": "Choosing the variable",
-            "points": [
-              "If the region is bounded left and right by curves, integrate with respect to y",
-              "Right minus left when integrating dy",
-              "Picking the wrong variable can force an unnecessary split"
-            ]
-          },
-          {
-            "name": "Common exam shapes",
-            "points": [
-              "Line and parabola, circle and line, two parabolas",
-              "Symmetry often halves the work",
-              "Always sketch — the sketch is worth marks on its own"
-            ]
-          }
+        "topic": "Formulas & rules",
+        "details": [
+          "A = ∫ₐᵇ[f_top(x) − f_bottom(x)]dx",
+          "A = ∫[g_right(y) − g_left(y)]dy (horizontal slices)"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***The swap*** - two curves crossing mid-interval: the strip test (who is on top at a sample point?) settles each subinterval's order."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "Integrating one curve and ignoring the other instead of taking the difference.",
+          "Using the same expression over the whole interval when the top curve changes partway.",
+          "Failing to find the intersection points, which is what actually bounds the region."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Solve f = g first; the intersection x-values are the integral's limits and split points.",
+          "Negative answers mean the order was wrong on some strip - re-test with a sample point."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "**NEB-style (6m): Find the area of the region bounded by y = x² and y = x.** — **Intersections:** x² = x ⟹ x = 0, 1 ⟹ limits [0, 1]. **Order test:** at x = 1/2: line 1/2 > parabola 1/4 ⟹ **line on top**. **Evaluate:** ∫₀¹(x − x²)dx = [x²/2 − x³/3]₀¹ = 1/2 − 1/3 = **1/6**. **Sanity:** the region sits inside the unit square (area 1) and is a slender sliver — 1/6 is plausible. **Deep point:** the order test at one interior point settles the whole strip (the order cannot change without a crossing, and there is none inside [0, 1]) — one sample point is a proof, not a guess.",
+          "**NEB-style (6m): Find the area between y = 4 − x² and y = x + 2.** — **Intersections:** 4 − x² = x + 2 ⟹ x² + x − 2 = 0 ⟹ (x + 2)(x − 1) = 0 ⟹ x = −2, 1. **Order test:** at x = 0: parabola 4 > line 2 ⟹ parabola on top throughout (no interior crossing). **Evaluate:** ∫₋₂¹[(4 − x²) − (x + 2)]dx = ∫₋₂¹(2 − x − x²)dx = [2x − x²/2 − x³/3]₋₂¹ = (2 − 1/2 − 1/3) − (−4 − 2 + 8/3) = (7/6) − (−10/3) = 7/6 + 20/6 = **27/6 = 9/2**. **Deep point:** the intersection solutions came from a quadratic whose factorisation was checked by expansion — the limits are the roots, and the order test confirmed a single-strip region; two integrals would have been wrong here, one was right."
         ]
       }
     ]
@@ -338,6 +337,329 @@
     {
       "caption": "Fundamental theorem of calculus area",
       "searchQuery": "fundamental theorem calculus area under curve integral"
+    },
+    {
+      "title": "Area between two curves — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Area between two curves  diagram",
+      "schematic": true,
+      "nodes": [
+        "Area between two curves",
+        "1. Topic Introduction — The Companion Doorway to Area Between Two Curves",
+        "2. Theorem Mirror",
+        "3. Deep Conceptual — Top Minus Bottom Is |Difference| Made Structured",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Area between two curves — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Area between two curves labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Area between curves = integral of (top - bottom) dx, nonnegative; intersections from f = g supply the limits and any splits. Interior crossings swap top/bottom - partition and test one point per strip. The formula is |f - g| with the absolute value resolved by the order analysis. Choose the slicing axis that minimises splits (dy for x = g(y) boundaries). Verify symmetry before doubling a half.",
+        "A = ∫ₐᵇ[f_top(x) − f_bottom(x)]dx",
+        "A = ∫[g_right(y) − g_left(y)]dy (horizontal slices)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "mathematics",
+    "unitId": "calculus",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "mathematics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Mathematics (), \"Area between two curves\" is a quantitative concept topic. It is an entry concept of this unit. It completes the unit's conceptual chain.",
+    "coreConcept": "Top-minus-bottom is |f - g| disassembled: the intersection analysis resolves the absolute value into an explicit order.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: ."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Top-minus-bottom is |f - g| disassembled: the intersection analysis resolves the absolute value into an explicit order."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Area between curves = integral of (top - bottom) dx, nonnegative; intersections from f = g supply the limits and any splits. Interior crossings swap top/bottom - partition and test one point per strip. The formula is |f - g| with the absolute value resolved by the order analysis. Choose the slicing axis that minimises splits (dy for x = g(y) boundaries). Verify symmetry before doubling a half. · Top-minus-bottom is |f - g| disassembled: the intersection analysis resolves the absolute value into an explicit order."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "A = ∫ₐᵇ[f_top(x) − f_bottom(x)]dx · A = ∫[g_right(y) − g_left(y)]dy (horizontal slices)"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — The Companion Doorway to Area Between Two Curves → 2. Theorem Mirror → 3. Deep Conceptual — Top Minus Bottom Is |Difference| Made Structured → 4. Deep Conceptual — Choosing the Slicing Axis"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "The swap - two curves crossing mid-interval: the strip test (who is on top at a sample point?) settles each subinterval's order. · Find the area between y = x² and y = x. · Find the area between y = 4 − x² and y = x + 2."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Negative answers mean the order was wrong on some strip - re-test with a sample point. · Solve f = g first; the intersection x-values are the integral's limits and split points."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite:",
+      "Read the core definition: Top-minus-bottom is |f - g| disassembled: the intersection analysis resolves the absolute value into an explicit order.",
+      "Study 1. Topic Introduction — The Companion Doorway to Area Between Two Curves",
+      "Study 2. Theorem Mirror",
+      "Study 3. Deep Conceptual — Top Minus Bottom Is |Difference| Made Structured",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "T…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — The Companion Doorway to Area Between Two Curves",
+        "2. Theorem Mirror",
+        "3. Deep Conceptual — Top Minus Bottom Is |Difference| Made Structured",
+        "4. Deep Conceptual — Choosing the Slicing Axis"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "A…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "F…",
+        "Fi…",
+        "Fin…"
+      ],
+      "commonErrors": [
+        "…",
+        "U…",
+        "Fa…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "**N…"
+      ],
+      "examFocus": [
+        "…",
+        "S…"
+      ]
+    },
+    "summary": "Area between two curves is |f − g| made structured: the intersections supply the limits and split points, the strip test fixes who is on top, and top-minus-bottom integrates the resolved order. Interior crossings swap the roles and demand partitioning; the slicing axis is chosen by counting splits; and verified symmetry doubles a half. Solve f = g first, sketch to bound the answer, and let a negative result send you back to the order test."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB-style (6m): Find the area of the region bounded by y = x² and y = x.** — **Intersections:** x² = x ⟹ x = 0, 1 ⟹ limits [0, 1]. **Order test:** at x = 1/2: line 1/2 > parabola 1/4 ⟹ **line on top**. **Evaluate:** ∫₀¹(x − x²)dx = [x²/2 − x³/3]₀¹ = 1/2 − 1/3 = **1/6**. **Sanity:** the region sits inside the unit square (area 1) and is a slender sliver — 1/6 is plausible. **Deep point:** the order test at one interior point settles the whole strip (the order cannot change without a crossing, and there is none inside [0, 1]) — one sample point is a proof, not a guess.",
+      "**NEB-style (6m): Find the area between y = 4 − x² and y = x + 2.** — **Intersections:** 4 − x² = x + 2 ⟹ x² + x − 2 = 0 ⟹ (x + 2)(x − 1) = 0 ⟹ x = −2, 1. **Order test:** at x = 0: parabola 4 > line 2 ⟹ parabola on top throughout (no interior crossing). **Evaluate:** ∫₋₂¹[(4 − x²) − (x + 2)]dx = ∫₋₂¹(2 − x − x²)dx = [2x − x²/2 − x³/3]₋₂¹ = (2 − 1/2 − 1/3) − (−4 − 2 + 8/3) = (7/6) − (−10/3) = 7/6 + 20/6 = **27/6 = 9/2**. **Deep point:** the intersection solutions came from a quadratic whose factorisation was checked by expansion — the limits are the roots, and the order test confirmed a single-strip region; two integrals would have been wrong here, one was right.",
+      "**NEB-style (6m): Find the area of the region bounded by x = y² and x = 4.** — **Set-up choice:** the boundaries are x = y² (left) and x = 4 (right) — functions of y ⟹ **horizontal slices (dy)**. **Intersections:** y² = 4 ⟹ y = ±2 ⟹ limits y ∈ [−2, 2]. **Order:** at y = 1: right boundary 4 > left boundary y² = 1 ✓. **Evaluate:** ∫₋₂²(4 − y²)dy = 2∫₀²(4 − y²)dy (even) = 2[4y − y³/3]₀² = 2(8 − 8/3) = 2·(16/3) = **32/3**. **Cost comparison:** in dx this region needs two integrals (left boundary is √x for y > 0 and −√x for y < 0); in dy, one — the axis choice halved the work. **Deep point:** the slicing axis is decided by the boundary functions' form, and the symmetry doubling (even integrand in y) stacked a second saving; two cheap decisions replaced two hard integrals.",
+      "**NEB-style (6m): Find the area enclosed between y² = 2x and y = x − 4 — carefully identifying all boundary pieces.** — **Intersections:** substitute x = y + 4 into y² = 2x: y² = 2y + 8 ⟹ y² − 2y − 8 = 0 ⟹ (y − 4)(y + 2) = 0 ⟹ y = 4, −2 ⟹ points (8, 4) and (2, −2). **Slicing choice:** the parabola is naturally x = y²/2 (left boundary), the line x = y + 4 (right boundary) ⟹ **dy slices**, one integral. **Order test:** at y = 0: line x = 4 > parabola x = 0 ✓. **Evaluate:** ∫₋₂⁴[(y + 4) − y²/2]dy = [y²/2 + 4y − y³/6]₋₂⁴ = (8 + 16 − 64/6) − (2 − 8 + 8/6) = (24 − 32/3) − (−6 + 4/3) = 40/3 + 14/3 = **54/3 = 18**. **Deep point:** the classic trap is integrating in dx and missing that the region's left boundary changes at the vertex — the dy choice kept one formula per boundary; when curves are given as x = g(y), the horizontal slice is the honest native habitat.",
+      "***The swap*** - two curves crossing mid-interval: the strip test (who is on top at a sample point?) settles each subinterval's order."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Area between two curves\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Area between two curves — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Area between curves = integral of (top - bottom) dx, nonnegative; intersections from f = g supply the limits and any splits. Interior crossings swap top/bottom - partition and test one point per strip. The formula is |f…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "A = ∫ₐᵇ[f_top(x) − f_bottom(x)]dx",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "A = ∫[g_right(y) − g_left(y)]dy (horizontal slices)",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Top-minus-bottom is |f - g| disassembled: the intersection analysis resolves the absolute value into an explicit order.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "Integrating one curve and ignoring the other instead of taking the difference."
+        ],
+        [
+          "Common error",
+          "Using the same expression over the whole interval when the top curve changes partway."
+        ],
+        [
+          "Common error",
+          "Failing to find the intersection points, which is what actually bounds the region."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "A = ∫ₐᵇ[f_top(x) − f_bottom(x)]dx",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "A = ∫[g_right(y) − g_left(y)]dy (horizontal slices)",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Solve f = g first; the intersection x-values are the integral's limits and split points.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The area between $y=x$ and $y=x^2$ on $[0,1]$ is:",
+          "A",
+          "$\\int_0^1(x-x^2)dx=\\frac12-\\frac13=\\frac16$."
+        ],
+        [
+          "Q2",
+          "A computed area between curves comes out negative. This means:",
+          "B",
+          "Top minus bottom is non-negative over a bounded region, so a negative value means the subtraction was reversed."
+        ],
+        [
+          "Q3",
+          "The intersection points of two curves are needed to:",
+          "B",
+          "The region exists only between successive intersections, which supply the limits of integration."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Area between two curves — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Area between two curves  diagram",
+      "schematic": true,
+      "nodes": [
+        "Area between two curves",
+        "1. Topic Introduction — The Companion Doorway to Area Between Two Curves",
+        "2. Theorem Mirror",
+        "3. Deep Conceptual — Top Minus Bottom Is |Difference| Made Structured",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Area between two curves — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Area between two curves labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Area between curves = integral of (top - bottom) dx, nonnegative; intersections from f = g supply the limits and any splits. Interior crossings swap top/bottom - partition and test one point per strip. The formula is |f - g| with the absolute value resolved by the order analysis. Choose the slicing axis that minimises splits (dy for x = g(y) boundaries). Verify symmetry before doubling a half.",
+        "A = ∫ₐᵇ[f_top(x) − f_bottom(x)]dx",
+        "A = ∫[g_right(y) − g_left(y)]dy (horizontal slices)"
+      ],
+      "source": "hd-enrichment"
     }
   ]
 }

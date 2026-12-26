@@ -339,6 +339,392 @@
       "caption": "Atwood machine (pulley system)",
       "imageUrl": null,
       "searchQuery": "Atwood machine pulley two masses diagram"
+    },
+    {
+      "title": "Linear momentum, impulse — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Linear momentum, impulse Dynamics diagram",
+      "schematic": true,
+      "nodes": [
+        "Dynamics",
+        "Linear momentum, impulse",
+        "1. Topic Introduction — Mass in Motion",
+        "2. Fundamental Concepts",
+        "3. Worked Numericals",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Linear momentum, impulse — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Linear momentum, impulse labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "p⃗ = mv⃗ (kg·m/s, vector); J⃗ = F⃗Δt = Δp⃗ (N·s).",
+        "Newton's second law in momentum form: F⃗ = dp⃗/dt.",
+        "Recoil: m_g v_g + m_b v_b = 0 → v_g = −m_b v_b/m_g.",
+        "- p⃗ = mv⃗\n- J⃗ = F⃗Δt = Δp⃗ = mv⃗ − mu⃗\n- F⃗ = dp⃗/dt; constant mass → F⃗ = ma⃗"
+      ],
+      "source": "hd-enrichment"
     }
-  ]
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "dynamics",
+    "syllabusIndex": 23,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [
+      "Conservation of linear momentum",
+      "Moment, torque and equilibrium"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Dynamics",
+    "nebPriorityScore": 75,
+    "nebPriorityTier": "high",
+    "nebPriorityRank": 23,
+    "nebQuestionNumbers": "Group B SAQ (5 marks)",
+    "askingPattern": "Group B SAQ (5 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Dynamics), \"Linear momentum, impulse\" is a quantitative concept topic. It is an entry concept of this unit. It prepares the learner for: Conservation of linear momentum; Application of Newton's laws. NEB asks it through Group B SAQ (5 marks).",
+    "coreConcept": "Longer time, smaller force: the impulse–momentum theorem is why airbags, crumple zones and \"riding the catch\" save lives — same Δp, more time, less F.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: Dynamics."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Longer time, smaller force: the impulse–momentum theorem is why airbags, crumple zones and \"riding the catch\" save lives — same Δp, more time, less F."
+      },
+      {
+        "stage": "Key principles",
+        "content": "p⃗ = mv⃗ (kg·m/s, vector); J⃗ = F⃗Δt = Δp⃗ (N·s). · Newton's second law in momentum form: F⃗ = dp⃗/dt. · Recoil: m_g v_g + m_b v_b = 0 → v_g = −m_b v_b/m_g. · Longer time, smaller force: the impulse–momentum theorem is why airbags, crumple zones and \"riding the catch\" save lives — same Δp, more time, less F."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- p⃗ = mv⃗\n- J⃗ = F⃗Δt = Δp⃗ = mv⃗ − mu⃗\n- F⃗ = dp⃗/dt; constant mass → F⃗ = ma⃗"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Mass in Motion → 2. Fundamental Concepts → 3. Worked Numericals → 4. Conceptual Relationships"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Gun recoil — 5 kg gun, 10 g bullet at 400 m/s → recoil 0.8 m/s (NEB 2024). · Why does a cricketer lower his hands while catching a fast ball?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "Most-tested: recoil numerical (2024). Always convert grams to kilograms before substituting. · \"FΔt = Δp — the longer the push, the gentler the force.\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Dynamics",
+      "Read the core definition: Longer time, smaller force: the impulse–momentum theorem is why airbags, crumple zones and \"riding the catch\" save lives — same Δp, more tim…",
+      "Study 1. Topic Introduction — Mass in Motion",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Worked Numericals",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Mass in Motion",
+        "2. Fundamental Concepts",
+        "3. Worked Numericals",
+        "4. Conceptual Relationships"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "W…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "S…",
+        "Ex…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "Linear momentum, $\\vec p = m\\vec v$, is the vector \"quantity of motion\"; its rate of change is force — Newton's second law in the form $\\vec F = d\\vec p/dt$. Impulse, $\\vec J = \\vec F\\Delta t$, measures the momentum delivered by a push: $\\vec F\\Delta t = \\Delta\\vec p$. For a fixed momentum change, stretching the contact time shrinks the force — the design principle behind airbags and the cricketer's drawn-back hands. Worked results: a 5 kg gun firing a 10 g bullet at 400 m/s recoils at 0.8 m/s (NEB 2024); a 5 kg body speeding from 2 to 10 m/s in 4 s feels a 10 N force (NEB 2023). Momentum is the conserved currency that the next topic banks."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**Numerical (3m): A 60 g ball hits a bat at 20 m/s and returns along the same line at 30 m/s. If contact lasts 0.02 s, find the average force.** — Take the return direction positive: Δp = m(v−u) = 0.06(30 − (−20)) = 0.06 × 50 = 3 kg·m/s; F = Δp/Δt = 3/0.02 = 150 N. Direction reversal doubles the momentum change.",
+      "***Gun recoil*** — 5 kg gun, 10 g bullet at 400 m/s → recoil 0.8 m/s (NEB 2024).",
+      "Explain: p⃗ = mv⃗ (kg·m/s, vector); J⃗ = F⃗Δt = Δp⃗ (N·s).",
+      "Explain: Newton's second law in momentum form: F⃗ = dp⃗/dt.",
+      "Explain: Recoil: m_g v_g + m_b v_b = 0 → v_g = −m_b v_b/m_g."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Linear momentum, impulse\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Linear momentum, impulse — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "p⃗ = mv⃗ (kg·m/s, vector); J⃗ = F⃗Δt = Δp⃗ (N·s).",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Newton's second law in momentum form: F⃗ = dp⃗/dt.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "Recoil: m_g v_g + m_b v_b = 0 → v_g = −m_b v_b/m_g.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- p⃗ = mv⃗\n- J⃗ = F⃗Δt = Δp⃗ = mv⃗ − mu⃗\n- F⃗ = dp⃗/dt; constant mass → F⃗ = ma⃗",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Longer time, smaller force: the impulse–momentum theorem is why airbags, crumple zones and \"riding the catch\" save lives — same Δp, more time, less F.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Momentum vs kinetic energy",
+          "momentum p = mv (vector, conserved in all collisions); KE = ½mv² (scalar, conserved only in elastic ones)."
+        ],
+        [
+          "Impulse vs force",
+          "impulse is force × time — the same push spread over longer time delivers smaller force."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- p⃗ = mv⃗\n- J⃗ = F⃗Δt = Δp⃗ = mv⃗ − mu⃗\n- F⃗ = dp⃗/dt; constant mass → F⃗ = ma⃗",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "\"FΔt = Δp — the longer the push, the gentler the force.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The SI unit of impulse is:",
+          "C"
+        ],
+        [
+          "Q2",
+          "A 2 kg ball at 10 m/s bounces back at 10 m/s. The impulse magnitude is:",
+          "C"
+        ],
+        [
+          "Q3",
+          "Doubling the collision time for the same momentum change makes the average force:",
+          "B"
+        ],
+        [
+          "Q4",
+          "$F = dp/dt$ reduces to $F = ma$ when:",
+          "B"
+        ],
+        [
+          "Q5",
+          "A cricket player pulling hands back while catching reduces:",
+          "C"
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Linear momentum, impulse — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Linear momentum, impulse Dynamics diagram",
+      "schematic": true,
+      "nodes": [
+        "Dynamics",
+        "Linear momentum, impulse",
+        "1. Topic Introduction — Mass in Motion",
+        "2. Fundamental Concepts",
+        "3. Worked Numericals",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Linear momentum, impulse — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Linear momentum, impulse labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "p⃗ = mv⃗ (kg·m/s, vector); J⃗ = F⃗Δt = Δp⃗ (N·s).",
+        "Newton's second law in momentum form: F⃗ = dp⃗/dt.",
+        "Recoil: m_g v_g + m_b v_b = 0 → v_g = −m_b v_b/m_g.",
+        "- p⃗ = mv⃗\n- J⃗ = F⃗Δt = Δp⃗ = mv⃗ − mu⃗\n- F⃗ = dp⃗/dt; constant mass → F⃗ = ma⃗"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Linear momentum, impulse",
+    "classification": "NEB high priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Linear momentum, $\\vec p = m\\vec v$, is the vector \"quantity of motion\"; its rate of change is force — Newton's second law in the form $\\vec F = d\\vec p/dt$. Impulse, $\\vec J = \\vec F\\Delta t$, measures the momentum delivered by a push: $\\vec F\\Delta t = \\Delta\\vec p$. For a fixed momentum change, stretching the contact time shrinks the force — the design principle behind airbags and the cricketer's drawn-back hands. Worked results: a 5 kg gun firing a 10 g bullet at 400 m/s recoils at 0.8 m/s (NEB 2024); a 5 kg body speeding from 2 to 10 m/s in 4 s feels a 10 N force (NEB 2023). Momentum is the conserved currency that the next topic banks.",
+          "**Longer time, smaller force:** the impulse–momentum theorem is why airbags, crumple zones and \"riding the catch\" save lives — same Δp, more time, less F.",
+          "p⃗ = mv⃗ (kg·m/s, vector); J⃗ = F⃗Δt = Δp⃗ (N·s).",
+          "Newton's second law in momentum form: F⃗ = dp⃗/dt."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Mass in Motion",
+          "2. Fundamental Concepts",
+          "3. Worked Numericals",
+          "4. Conceptual Relationships",
+          "\"Momentum is the currency of motion — forces are its exchange rate in time.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- p⃗ = mv⃗\n- J⃗ = F⃗Δt = Δp⃗ = mv⃗ − mu⃗\n- F⃗ = dp⃗/dt; constant mass → F⃗ = ma⃗"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***Gun recoil*** — 5 kg gun, 10 g bullet at 400 m/s → recoil 0.8 m/s (NEB 2024)."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**Momentum vs kinetic energy:** momentum p = mv (vector, conserved in all collisions); KE = ½mv² (scalar, conserved only in elastic ones).",
+          "**Impulse vs force:** impulse is force × time — the same push spread over longer time delivers smaller force."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"FΔt = Δp — the longer the push, the gentler the force.\"",
+          "Most-tested: recoil numerical (2024). Always convert grams to kilograms before substituting."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks)",
+          "**Numerical (3m): A 60 g ball hits a bat at 20 m/s and returns along the same line at 30 m/s. If contact lasts 0.02 s, find the average force.** — Take the return direction positive: Δp = m(v−u) = 0.06(30 − (−20)) = 0.06 × 50 = 3 kg·m/s; F = Δp/Δt = 3/0.02 = 150 N. Direction reversal doubles the momentum change."
+        ]
+      }
+    ]
+  }
 }

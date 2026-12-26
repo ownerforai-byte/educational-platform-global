@@ -175,5 +175,383 @@
   ],
   "numericals": [
     "Problem: Show why the Kekulé structure predicts two ortho-dichlorobenzenes but experiment gives one."
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Kekule structure of benzene — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Kekule structure of benzene Aromatic Hydrocarbons diagram",
+      "schematic": true,
+      "nodes": [
+        "Huckel's rule of aromaticity",
+        "Kekule structure of benzene",
+        "1. Topic Introduction — Kekulé's Structure: The Model That Almost Worked",
+        "2. Theorem Mirror",
+        "3. Deep Conceptual — The Three Failures as Three Experiments",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Kekule structure of benzene — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Kekule structure of benzene labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Kekule 1865: cyclic hexagon, alternating single/double bonds - the first correct ring skeleton. Explains: C6H6, one monosubstitution product, three (o/m/p) disubstitution patterns. Fails: bond length 139 pm (between 154 and 134, not alternating); hydrogenation 208 vs 360 kJ/mol; substitutes instead of adding. The two Kekule forms survive as the contributing structures of the resonance hybrid - the circle is the hybrid's icon.",
+        "- C–C 154 pm; C=C 134 pm; benzene C–C 139 pm (all equal)\n- ΔH hydrogenation: benzene 208 vs 3 × 120 = 360 kJ/mol expected"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "aromatic-hydrocarbons",
+    "syllabusIndex": 80,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Introduction and characteristics of aromatic compounds",
+      "Huckel's rule of aromaticity"
+    ],
+    "leadsTo": [
+      "Resonance and isomerism in benzene",
+      "Preparation of benzene from decarboxylation of sodium benzoate, phenol, and ethyne only",
+      "Physical properties of benzene"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Structure & morphology",
+    "bloomLevel": "Understand",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Aromatic Hydrocarbons",
+    "nebPriorityScore": 61,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 80,
+    "nebQuestionNumbers": "Group B SAQ (5 marks)",
+    "askingPattern": "Group B SAQ (5 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (Aromatic Hydrocarbons), \"Kekule structure of benzene\" is a structure & morphology topic. It builds on: Introduction and characteristics of aromatic compounds; Huckel's rule of aromaticity. It prepares the learner for: Resonance and isomerism in benzene; Preparation of benzene from decarboxylation of sodium benzoate, phenol, and ethyne only. NEB asks it through Group B SAQ (5 marks).",
+    "coreConcept": "A model's failures are as informative as its successes - three independent experiments falsify simple alternation and point to delocalisation.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Introduction and characteristics of aromatic compounds and Huckel's rule of aromaticity before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "A model's failures are as informative as its successes - three independent experiments falsify simple alternation and point to delocalisation."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Kekule 1865: cyclic hexagon, alternating single/double bonds - the first correct ring skeleton. Explains: C6H6, one monosubstitution product, three (o/m/p) disubstitution patterns. Fails: bond length 139 pm (between 154 and 134, not alternating); hydrogenation 208 vs 360 kJ/mol; substitutes instead of adding. The two Kekule forms survive as the contributing structures of the resonance hybrid - the circle is the hybrid's icon. · A model's failures are as informative as its successes - three independent experiments falsify simple alternation and point to delocalisation."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- C–C 154 pm; C=C 134 pm; benzene C–C 139 pm (all equal)\n- ΔH hydrogenation: benzene 208 vs 3 × 120 = 360 kJ/mol expected"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Kekulé's Structure: The Model That Almost Worked → 2. Theorem Mirror → 3. Deep Conceptual — The Three Failures as Three Experiments → Deep dive — Kekulé's postulates and their experimental verdicts"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Covers only: kekule structure of benzene (within Aromatic Hydrocarbons). · Out of scope here: topics of neighbouring units in Chemistry — don't mix them. · State the limit / condition where a formula or rule stops being valid before applying it."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "The 139 pm measurement - one bond length where the model predicts two: the single number that killed the alternating structure and launched resonance theory. · Draw both Kekulé structures of benzene and state the modern objection to each taken alone. · Predict the number of monosubstitution and disubstitution products from the ring model, then verify."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Never say the two forms \"interconvert\" - say they are contributing structures of one hybrid; the wording carries marks. · Answer \"why equal lengths\" with the hybrid argument plus the number 139 pm - structure and measurement in one line."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Huckel's rule of aromaticity",
+      "Read the core definition: A model's failures are as informative as its successes - three independent experiments falsify simple alternation and point to delocalisatio…",
+      "Study 1. Topic Introduction — Kekulé's Structure: The Model That Almost Worked",
+      "Study 2. Theorem Mirror",
+      "Study 3. Deep Conceptual — The Three Failures as Three Experiments",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "A…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Kekulé's Structure: The Model That Almost Worked",
+        "2. Theorem Mirror",
+        "3. Deep Conceptual — The Three Failures as Three Experiments",
+        "Deep dive — Kekulé's postulates and their experimental verdicts"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "O…",
+        "St…"
+      ],
+      "applications": [
+        "…",
+        "D…",
+        "Pr…",
+        "Con…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "**N…"
+      ],
+      "examFocus": [
+        "…",
+        "A…"
+      ]
+    },
+    "summary": "Kekulé's 1865 hexagon gave benzene its skeleton, its isomer counts, and its two contributing structures — and failed on three independent experiments: one bond length (139 pm) where it predicted two, 208 kJ/mol of hydrogenation where it predicted 360, and substitution where it predicted addition. Modern resonance theory keeps the two forms as equal contributors to a single hybrid, the circle-icon of every textbook. The model's failures are the roadmap: each one points directly at delocalisation."
+  },
+  "comprehension": {
+    "bloomLevel": "Understand",
+    "conceptualQuestions": [
+      "**NEB 2024 (2m): Draw the two Kekule structures of benzene. Why are all carbon-carbon bond lengths in benzene equal?** — **The two structures:** the same hexagon with the three double bonds placed on alternating edges — form A with double bonds at bonds 1-2, 3-4, 5-6; form B with them at 2-3, 4-6... equivalently at 2-3, 4-5, 6-1; the two are related by shifting every double bond one position around the ring. **Why equal lengths:** neither Kekulé form describes real benzene — the actual molecule is a *resonance hybrid* of the two with equal contributions; every C–C bond is a single bond in one form and a double bond in the other, so each has identical partial double-bond character ⟹ one uniform bond length, measured **139 pm** — between C–C (154 pm) and C=C (134 pm). **Deep point:** the equal-length fact is the experimental fingerprint of the equal weights — if the two forms contributed unequally, the lengths would split; symmetry forces equality, and the measurement confirms it.",
+      "**NEB-style (6m): The measured C-C bond length in benzene is 139 pm. Explain why this single number refutes the Kekule alternating-bond structure and supports the resonance hybrid.** — **Kekulé's prediction:** alternating single (154 pm) and double (134 pm) bonds ⟹ two distinct lengths in the ring, alternating around it. **Measurement:** one length only, 139 pm. **Refutation:** a structure predicting two lengths cannot survive a measurement showing one — the alternating model is falsified. **Hybrid support:** in the resonance hybrid every bond carries identical partial double-bond character (bond order ≈ 1.5), so all six bonds must be identical; 139 pm sits between 154 and 134, exactly where bond order 1.5 places it (closer to the double-bond end, as the π contribution is strong). **Deep point:** structure determination in chemistry is this loop — propose, predict a measurable, measure, keep or kill; the 139 pm reading is the cleanest kill-and-replace in the history of the benzene problem.",
+      "**NEB-style (6m): Benzene's heat of hydrogenation is 208 kJ/mol, while cyclohexene's is 120 kJ/mol. Show what the Kekule structure would predict and what the discrepancy means.** — **Kekulé prediction:** three independent double bonds ⟹ 3 × 120 = **360 kJ/mol**. **Observed:** **208 kJ/mol**. **Discrepancy:** 360 − 208 = **152 kJ/mol** — benzene releases 152 kJ/mol *less* than three isolated double bonds would, meaning its starting energy is already 152 kJ/mol lower: the π electrons are delocalised over the whole ring (the resonance stabilisation). **Chemical consequence:** hydrogenation (an addition) destroys the aromatic π system and must climb this energy barrier — which is why benzene resists addition and prefers substitution reactions that preserve the sextet. **Deep point:** the discrepancy is not an error to be explained away but the *measurement* of resonance energy — the Kekulé structure fails numerically in exactly the way that reveals the truth it could not contain.",
+      "**NEB-style (5m): Using the ring structure of benzene, predict the number of (a) monosubstitution and (b) disubstitution products of benzene, naming the disubstitution patterns.** — **(a) One.** All six ring positions are equivalent by the sixfold symmetry of the regular hexagon — substituting any hydrogen gives the same compound (e.g. chlorobenzene, however the substitution site is drawn). **(b) Three.** With one substituent fixed at position 1, the second can occupy: position 2 or 6 (equivalent) ⟹ **ortho (1,2)**; position 3 or 5 (equivalent) ⟹ **meta (1,3)**; position 4 ⟹ **para (1,4)**. **Historical note:** these counts were known before any structure — the ring model was *deduced* partly from them; a chain or isolated-double-bond model predicts different (wrong) counts. **Deep point:** isomer counting is structural inference — the observed \"one and three\" is data that any correct benzene structure must reproduce; Kekulé's ring passed this test even though his bond alternation later failed, which is why the ring survived the theory's evolution.",
+      "***The 139 pm measurement*** - one bond length where the model predicts two: the single number that killed the alternating structure and launched resonance theory."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Kekule structure of benzene\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Kekule structure of benzene — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Kekule 1865: cyclic hexagon, alternating single/double bonds - the first correct ring skeleton. Explains: C6H6, one monosubstitution product, three (o/m/p) disubstitution patterns. Fails: bond length 139 pm (between 154…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- C–C 154 pm; C=C 134 pm; benzene C–C 139 pm (all equal)\n- ΔH hydrogenation: benzene 208 vs 3 × 120 = 360 kJ/mol expected",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "A model's failures are as informative as its successes - three independent experiments falsify simple alternation and point to delocalisation.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ Kekulé's structure is the accepted structure of benzene. ✅ It fails two tests (two o-isomers, unequal bond lengths); the accepted picture is the resonance hybrid."
+        ],
+        [
+          "❌ Benzene has three double bonds and three single bonds. ✅ All six C–C bonds are equal at 139 pm",
+          "between single (154) and double (134 pm)."
+        ],
+        [
+          "Common error",
+          "❌ Kekulé's oscillating rings (1865→1872) fixed the isomer problem. ✅ Only resonance/delocalisation explains one o-isomer and equal bonds; oscillation is a historical footnote."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- C–C 154 pm; C=C 134 pm; benzene C–C 139 pm (all equal)\n- ΔH hydrogenation: benzene 208 vs 3 × 120 = 360 kJ/mol expected",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Answer \"why equal lengths\" with the hybrid argument plus the number 139 pm - structure and measurement in one line.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Ortho-disubstitution of benzene gives:",
+          "B",
+          "Resonance equalises positions."
+        ],
+        [
+          "Q2",
+          "Kekulé proposed his structure in:",
+          "B",
+          "Historical date."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Kekule structure of benzene — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Kekule structure of benzene Aromatic Hydrocarbons diagram",
+      "schematic": true,
+      "nodes": [
+        "Huckel's rule of aromaticity",
+        "Kekule structure of benzene",
+        "1. Topic Introduction — Kekulé's Structure: The Model That Almost Worked",
+        "2. Theorem Mirror",
+        "3. Deep Conceptual — The Three Failures as Three Experiments",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Kekule structure of benzene — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Kekule structure of benzene labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Kekule 1865: cyclic hexagon, alternating single/double bonds - the first correct ring skeleton. Explains: C6H6, one monosubstitution product, three (o/m/p) disubstitution patterns. Fails: bond length 139 pm (between 154 and 134, not alternating); hydrogenation 208 vs 360 kJ/mol; substitutes instead of adding. The two Kekule forms survive as the contributing structures of the resonance hybrid - the circle is the hybrid's icon.",
+        "- C–C 154 pm; C=C 134 pm; benzene C–C 139 pm (all equal)\n- ΔH hydrogenation: benzene 208 vs 3 × 120 = 360 kJ/mol expected"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Kekule structure of benzene",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Kekulé's 1865 hexagon gave benzene its skeleton, its isomer counts, and its two contributing structures — and failed on three independent experiments: one bond length (139 pm) where it predicted two, 208 kJ/mol of hydrogenation where it predicted 360, and substitution where it predicted addition. Modern resonance theory keeps the two forms as equal contributors to a single hybrid, the circle-icon of every textbook. The model's failures are the roadmap: each one points directly at delocalisation.",
+          "A model's failures are as informative as its successes - three independent experiments falsify simple alternation and point to delocalisation.",
+          "Kekule 1865: cyclic hexagon, alternating single/double bonds - the first correct ring skeleton. Explains: C6H6, one monosubstitution product, three (o/m/p) disubstitution patterns. Fails: bond length 139 pm (between 154 and 134, not alternating); hydrogenation 208 vs 360 kJ/mol; substitutes instead of adding. The two Kekule forms survive as the contributing structures of the resonance hybrid - the circle is the hybrid's icon."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Kekulé's Structure: The Model That Almost Worked",
+          "2. Theorem Mirror",
+          "3. Deep Conceptual — The Three Failures as Three Experiments",
+          "Deep dive — Kekulé's postulates and their experimental verdicts",
+          "Benzene is a resonance hybrid of two equal Kekule structures - neither form exists, both contribute."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- C–C 154 pm; C=C 134 pm; benzene C–C 139 pm (all equal)\n- ΔH hydrogenation: benzene 208 vs 3 × 120 = 360 kJ/mol expected"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***The 139 pm measurement*** - one bond length where the model predicts two: the single number that killed the alternating structure and launched resonance theory."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ Kekulé's structure is the accepted structure of benzene. ✅ It fails two tests (two o-isomers, unequal bond lengths); the accepted picture is the resonance hybrid.",
+          "❌ Benzene has three double bonds and three single bonds. ✅ All six C–C bonds are equal at 139 pm — between single (154) and double (134 pm).",
+          "❌ Kekulé's oscillating rings (1865→1872) fixed the isomer problem. ✅ Only resonance/delocalisation explains one o-isomer and equal bonds; oscillation is a historical footnote."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Answer \"why equal lengths\" with the hybrid argument plus the number 139 pm - structure and measurement in one line.",
+          "Never say the two forms \"interconvert\" - say they are contributing structures of one hybrid; the wording carries marks."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks)",
+          "**NEB 2024 (2m): Draw the two Kekule structures of benzene. Why are all carbon-carbon bond lengths in benzene equal?** — **The two structures:** the same hexagon with the three double bonds placed on alternating edges — form A with double bonds at bonds 1-2, 3-4, 5-6; form B with them at 2-3, 4-6... equivalently at 2-3, 4-5, 6-1; the two are related by shifting every double bond one position around the ring. **Why equal lengths:** neither Kekulé form describes real benzene — the actual molecule is a *resonance hybrid* of the two with equal contributions; every C–C bond is a single bond in one form and a double bond in the other, so each has identical partial double-bond character ⟹ one uniform bond length, measured **139 pm** — between C–C (154 pm) and C=C (134 pm). **Deep point:** the equal-length fact is the experimental fingerprint of the equal weights — if the two forms contributed unequally, the lengths would split; symmetry forces equality, and the measurement confirms it.",
+          "**NEB-style (6m): The measured C-C bond length in benzene is 139 pm. Explain why this single number refutes the Kekule alternating-bond structure and supports the resonance hybrid.** — **Kekulé's prediction:** alternating single (154 pm) and double (134 pm) bonds ⟹ two distinct lengths in the ring, alternating around it. **Measurement:** one length only, 139 pm. **Refutation:** a structure predicting two lengths cannot survive a measurement showing one — the alternating model is falsified. **Hybrid support:** in the resonance hybrid every bond carries identical partial double-bond character (bond order ≈ 1.5), so all six bonds must be identical; 139 pm sits between 154 and 134, exactly where bond order 1.5 places it (closer to the double-bond end, as the π contribution is strong). **Deep point:** structure determination in chemistry is this loop — propose, predict a measurable, measure, keep or kill; the 139 pm reading is the cleanest kill-and-replace in the history of the benzene problem."
+        ]
+      }
+    ]
+  }
 }

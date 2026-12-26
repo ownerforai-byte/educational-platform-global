@@ -407,39 +407,20 @@
     }
   },
   "notes": [
-    "Biomolecules are organic molecules essential to life: carbohydrates, proteins, lipids, nucleic acids, plus minerals, enzymes and water.",
-    "**The biomolecules — highly classified master table**\n\n| Class | Elements | Monomer / unit | Bond | Main functions |\n|---|---|---|---|---|\n| Carbohydrates | C, H, O | Monosaccharide (glucose) | Glycosidic | Energy (4 kcal/g), storage, cell walls |\n| Proteins | C, H, O, N, S | Amino acid (20 types) | Peptide | Enzymes, structure, transport, immunity |\n| Lipids | C, H, O (less O) | Fatty acid + glycerol | Ester | Energy store (9 kcal/g), membranes, hormones |\n| Nucleic acids | C, H, O, N, P | Nucleotide (base + sugar + phosphate) | Phosphodiester | Genetic information; ATP energy transfer |\n| Water | H, O | Molecule | H-bonds | Solvent, reactant, temperature buffer |\n| Minerals | Ca, P, K, Na, Fe, I | Ions | — | Skeleton, nerve impulses, haemoglobin, thyroxine |",
-    "Carbohydrates (CH2O)n: monosaccharides (glucose, fructose, ribose), disaccharides (sucrose=glucose+fructose, lactose, maltose), polysaccharides (starch, glycogen, cellulose). Provide energy (4 kcal/g) and structural support.",
-    "Proteins: polymers of 20 standard amino acids (L-forms; glycine is achiral) joined by peptide (-CO-NH-) bonds. Four structural levels (primary, secondary, tertiary, quaternary). Functions: enzymes, transport (haemoglobin), contraction, defence, structural.",
-    "Lipids: hydrophobic; triglycerides (fat storage, 9 kcal/g), phospholipids (membrane bilayer), steroids (cholesterol, hormones). Not true polymers.",
-    "Nucleic acids: DNA (double helix, deoxyribose, A=T 2 H-bonds, G=C 3 H-bonds) stores heredity; RNA (single strand, ribose, A=U) in protein synthesis (mRNA, tRNA, rRNA).",
-    "Enzymes: biological catalysts (mostly proteins); work by the lock-and-key / induced-fit model; denatured by high temperature or extreme pH; show high substrate specificity.",
-    "```svg Enzyme action — lock-and-key vs induced fit\n<svg viewBox=\"0 0 640 380\" font-family=\"Segoe UI\" font-size=\"14\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"380\" fill=\"#ffffff\"/><text x=\"320\" y=\"28\" text-anchor=\"middle\" font-size=\"19\" font-weight=\"bold\" fill=\"#14161a\">Enzymes: specificity and the active site</text><path d=\"M 90 120 q 0 -40 60 -40 q 60 0 60 40 q 0 30 -30 35 l 0 30 q -60 0 -60 -30 q -30 -5 -30 -35 Z\" fill=\"#bfdbfe\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><text x=\"150\" y=\"240\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1e3a8a\">enzyme with active site</text><path d=\"M 230 105 l 40 0 l 0 22 l -40 0 Z\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2.5\"/><text x=\"250\" y=\"90\" text-anchor=\"middle\" font-size=\"12\" fill=\"#854d0e\">substrate fits exactly</text><line x1=\"320\" y1=\"120\" x2=\"360\" y2=\"120\" stroke=\"#16a34a\" stroke-width=\"3\"/><polygon points=\"358,114 358,126 368,120\" fill=\"#16a34a\"/><text x=\"470\" y=\"105\" text-anchor=\"middle\" font-size=\"12\" fill=\"#14532d\">products released</text><path d=\"M 430 130 l 30 0 M 480 130 l 30 0\" stroke=\"#14532d\" stroke-width=\"4\"/><text x=\"470\" y=\"125\" text-anchor=\"middle\" font-size=\"11\" fill=\"#14532d\">&#8593;&#8595;</text><text x=\"320\" y=\"300\" text-anchor=\"middle\" font-size=\"13\" fill=\"#4b5563\">Enzyme is NOT used up. Activity depends on temperature, pH and substrate concentration —</text><text x=\"320\" y=\"322\" text-anchor=\"middle\" font-size=\"13\" fill=\"#4b5563\">each enzyme has an optimum; extremes denature the protein shape permanently.</text></svg>\n```",
-    "Water (major solvent, ~70% of cell) and minerals (Ca, P, K, Na, Fe, I) act as structural, catalytic and osmotic regulators; deficiency causes deficiency diseases.",
-    "**Deep dive — why enzymes decide life.** Without enzymes, glucose oxidation would take years at body temperature; with them, seconds. The cell does not change the laws of chemistry — it lowers the activation energy by holding substrates in a strained, ideal orientation inside the active site. That is why vitamins and minerals matter: many are cofactors or coenzyme precursors without which the protein catalyst cannot work at all.",
-    "## Diagrams",
-    "### Diagram: Monosaccharide (glucose ring)\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 220\" role=\"img\" aria-label=\"Glucose ring structure\">\n  <polygon points=\"150,30 220,70 220,150 150,190 80,150 80,70\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"3\"/>\n  <text x=\"150\" y=\"18\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1a202c\">Glucose ring (C6H12O6)</text>\n  <text x=\"150\" y=\"115\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1a202c\">O</text>\n  <circle cx=\"150\" cy=\"140\" r=\"4\" fill=\"#2f855a\"/>\n  <text x=\"240\" y=\"105\" font-size=\"12\" fill=\"#1a202c\">OH</text>\n  <text x=\"40\" y=\"105\" font-size=\"12\" fill=\"#1a202c\">HO</text>\n  <text x=\"150\" y=\"210\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\">Six-carbon sugar unit</text>\n</svg>\n```",
-    "### Diagram: Peptide bond formation\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 180\" role=\"img\" aria-label=\"Two amino acids join with a peptide bond\">\n  <rect x=\"10\" y=\"60\" width=\"120\" height=\"50\" rx=\"8\" fill=\"#ebf8ff\" stroke=\"#2b6cb0\" stroke-width=\"2\"/>\n  <text x=\"70\" y=\"90\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\">Amino acid 1</text>\n  <rect x=\"230\" y=\"60\" width=\"120\" height=\"50\" rx=\"8\" fill=\"#ebf8ff\" stroke=\"#2b6cb0\" stroke-width=\"2\"/>\n  <text x=\"290\" y=\"90\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\">Amino acid 2</text>\n  <line x1=\"130\" y1=\"85\" x2=\"230\" y2=\"85\" stroke=\"#2b6cb0\" stroke-width=\"3\"/>\n  <text x=\"180\" y=\"72\" text-anchor=\"middle\" font-size=\"12\" fill=\"#c53030\">peptide bond</text>\n  <text x=\"180\" y=\"120\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\">(-CO-NH-)</text>\n  <text x=\"180\" y=\"150\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\">water is released (condensation)</text>\n</svg>\n```",
-    "### Diagram: Triglyceride\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 220\" role=\"img\" aria-label=\"Triglyceride has a glycerol backbone with three fatty acid chains\">\n  <line x1=\"160\" y1=\"20\" x2=\"160\" y2=\"120\" stroke=\"#744210\" stroke-width=\"6\"/>\n  <text x=\"160\" y=\"140\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\">glycerol backbone</text>\n  <line x1=\"160\" y1=\"40\" x2=\"260\" y2=\"40\" stroke=\"#b7791f\" stroke-width=\"5\"/>\n  <line x1=\"160\" y1=\"70\" x2=\"260\" y2=\"70\" stroke=\"#b7791f\" stroke-width=\"5\"/>\n  <line x1=\"160\" y1=\"100\" x2=\"260\" y2=\"100\" stroke=\"#b7791f\" stroke-width=\"5\"/>\n  <text x=\"285\" y=\"44\" font-size=\"11\" fill=\"#1a202c\">fatty acid</text>\n  <text x=\"285\" y=\"74\" font-size=\"11\" fill=\"#1a202c\">fatty acid</text>\n  <text x=\"285\" y=\"104\" font-size=\"11\" fill=\"#1a202c\">fatty acid</text>\n  <text x=\"160\" y=\"190\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\">energy store, insulation, membranes</text>\n</svg>\n```",
-    "### Diagram: DNA double helix\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 220\" role=\"img\" aria-label=\"DNA double helix with base pairs\">\n  <path d=\"M100 20 C 200 60, 200 100, 100 140 C 0 180, 0 200, 100 210\" fill=\"none\" stroke=\"#2b6cb0\" stroke-width=\"4\"/>\n  <path d=\"M200 20 C 100 60, 100 100, 200 140 C 300 180, 300 200, 200 210\" fill=\"none\" stroke=\"#6b46c1\" stroke-width=\"4\"/>\n  <line x1=\"125\" y1=\"40\" x2=\"175\" y2=\"40\" stroke=\"#718096\" stroke-width=\"3\"/>\n  <line x1=\"145\" y1=\"70\" x2=\"155\" y2=\"70\" stroke=\"#718096\" stroke-width=\"3\"/>\n  <line x1=\"145\" y1=\"100\" x2=\"155\" y2=\"100\" stroke=\"#718096\" stroke-width=\"3\"/>\n  <line x1=\"125\" y1=\"130\" x2=\"175\" y2=\"130\" stroke=\"#718096\" stroke-width=\"3\"/>\n  <line x1=\"125\" y1=\"170\" x2=\"175\" y2=\"170\" stroke=\"#718096\" stroke-width=\"3\"/>\n  <text x=\"150\" y=\"15\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\">DNA double helix</text>\n  <text x=\"150\" y=\"200\" text-anchor=\"middle\" font-size=\"11\" fill=\"#4a5568\">A-T and G-C base pairs</text>\n</svg>\n```",
-    "### Diagram: Enzyme lowering activation energy\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 200\" role=\"img\" aria-label=\"Energy profile with and without an enzyme\">\n  <line x1=\"30\" y1=\"170\" x2=\"320\" y2=\"170\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"30\" y1=\"170\" x2=\"30\" y2=\"20\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"175\" y=\"192\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\">reaction progress</text>\n  <text x=\"14\" y=\"95\" font-size=\"12\" fill=\"#4a5568\" transform=\"rotate(-90 14 95)\">energy</text>\n  <path d=\"M60 150 C 120 150, 140 40, 180 40 C 220 40, 240 150, 300 150\" fill=\"none\" stroke=\"#c53030\" stroke-width=\"3\"/>\n  <path d=\"M60 150 C 120 150, 150 90, 180 90 C 210 90, 240 150, 300 150\" fill=\"none\" stroke=\"#2f855a\" stroke-width=\"3\"/>\n  <text x=\"255\" y=\"60\" font-size=\"11\" fill=\"#c53030\">without enzyme</text>\n  <text x=\"255\" y=\"110\" font-size=\"11\" fill=\"#2f855a\">with enzyme</text>\n</svg>\n```",
-    "## Why biomolecules matter",
-    "Life is built from a small set of molecule families: carbohydrates store quick energy, proteins carry out nearly every function (enzymes, structure, transport), lipids form membranes and long-term reserves, and nucleic acids store and copy information. Minerals and water complete the picture - water is the medium every reaction happens in.",
-    "## How the four families differ",
-    "- **Carbohydrates** - built from monosaccharides joined by glycosidic bonds; the main immediate energy source.",
-    "- **Proteins** - chains of amino acids joined by peptide bonds; shape determines function.",
-    "- **Lipids** - glycerol plus fatty acids (or sterols); hydrophobic, ideal for membranes and insulation.",
-    "- **Nucleic acids** - nucleotide chains (sugar, phosphate, base); DNA stores information, RNA carries it.",
-    "### Diagram: DNA double helix (Wikimedia Commons)",
-    "![DNA double helix](https://commons.wikimedia.org/wiki/Special:FilePath/DNA_double_helix.svg)"
+    "Biomolecules are the chemical substances — both organic (carbohydrates, proteins, lipids, nucleic acids, enzymes, vitamins) and inorganic (water, minerals) — that build and operate living cells. Organic biomolecules are carbon-based compounds in which carbon atoms form stable covalent chains and rings; their functional groups (–OH, –COOH, –NH₂, –CHO, –PO₄³⁻) determine chemical behaviour. Living matter is composed mainly of about 25–30 elements, with C, H, O, N making up over 96% of cell mass, and these elements occur as small molecules (glucose, amino acids) or macromolecules (starch, proteins, DNA).",
+    "Carbohydrates are polyhydroxy aldehydes or ketones (or substances that yield them on hydrolysis) with general formula (CH₂O)ₙ. They are classified as monosaccharides (glucose, fructose, ribose — single sugar units), disaccharides (sucrose, maltose, lactose — two units joined by a glycosidic bond) and polysaccharides (starch, glycogen, cellulose, chitin — many units). Glucose is the universal respiratory fuel yielding about 4 kcal/g (17 kJ/g); starch in plants and glycogen in animals are storage forms; cellulose builds plant cell walls; chitin forms fungal walls and arthropod exoskeletons; ribose and deoxyribose form the backbone of RNA and DNA.",
+    "Proteins are polymers of 20 standard amino acids linked by peptide bonds (–CO–NH–). Each amino acid has a central carbon bearing an amino group, a carboxyl group, a hydrogen atom and a variable R group; the R group determines whether the amino acid is acidic, basic, neutral, polar or non-polar. Proteins have four structural levels: primary (amino acid sequence), secondary (α-helix and β-pleated sheet held by hydrogen bonds), tertiary (three-dimensional folding of a single polypeptide) and quaternary (association of two or more polypeptides, as in haemoglobin). Proteins perform catalytic (enzymes), structural (collagen, keratin), transport (haemoglobin), defensive (immunoglobulins), hormonal (insulin, growth hormone) and contractile (actin, myosin) functions, and provide about 4 kcal/g.",
+    "Lipids are water-insoluble organic compounds that are soluble in organic solvents such as ether, benzene and chloroform. They include fats and oils (triglycerides = glycerol + 3 fatty acids joined by ester bonds), phospholipids, steroids (cholesterol, testosterone, oestrogen), waxes and terpenes. Saturated fatty acids have no C=C double bonds and are solid at room temperature (animal fats), whereas unsaturated fatty acids contain one or more double bonds and are liquid (plant oils). Lipids store energy at about 9 kcal/g — more than twice that of carbohydrates — because they are highly reduced; they also form the phospholipid bilayer of membranes, insulate the body, cushion organs, carry fat-soluble vitamins (A, D, E, K) and act as steroid hormones.",
+    "Nucleic acids are polymers of nucleotides, each nucleotide consisting of a pentose sugar, a nitrogenous base and a phosphate group. DNA (deoxyribonucleic acid) contains deoxyribose, the bases adenine, guanine, cytosine and thymine, and is a double helix held by hydrogen bonds (A=T, G≡C) and phosphodiester bonds; it stores and transmits hereditary information. RNA (ribonucleic acid) contains ribose and uracil instead of thymine, is usually single-stranded, and occurs as mRNA, tRNA and rRNA. Together with proteins, nucleic acids are the only biomolecules that can be considered true informational macromolecules; ATP, a nucleotide derivative, is the universal energy currency of the cell.",
+    "Enzymes are biological catalysts — almost all globular proteins, with a few RNA enzymes called ribozymes — that accelerate biochemical reactions by lowering activation energy without being consumed. They are highly specific, acting on a particular substrate at an active site, and their activity depends on temperature and pH; most human enzymes work best around 37 °C and pH 7, and extreme conditions cause denaturation. Enzymes are classified into six major classes (oxidoreductases, transferases, hydrolases, lyases, isomerases and ligases). The lock-and-key and induced-fit models explain substrate specificity, and cofactors, coenzymes (NAD⁺, FAD, coenzyme A) and prosthetic groups assist many enzymes.",
+    "Water is the most abundant compound in living cells, forming 70–90% of cell mass, and is essential because it is a polar solvent for ions and polar molecules, a medium for metabolic reactions, a reactant in hydrolysis and photosynthesis, and a regulator of temperature through its high specific heat and latent heat of vaporisation. Its high surface tension and cohesion support transport in xylem and give turgidity to cells. Minerals (macronutrients such as Ca, Mg, Na, K, P, S, Cl and micronutrients such as Fe, Zn, Cu, Mn, I, F) occur as ions and are needed for bone and tooth formation, nerve impulse conduction, muscle contraction, osmotic balance, enzyme activation and as components of biomolecules — for example, iron in haemoglobin, iodine in thyroxine, magnesium in chlorophyll and phosphorus in ATP and nucleic acids.",
+    "Vitamins are organic micronutrients required in small amounts that mostly act as coenzymes; they are classified as fat-soluble (A, D, E, K) and water-soluble (B-complex and C). Deficiency diseases include night blindness (A), rickets (D), scurvy (C), beri-beri (B₁) and anaemia (B₁₂/folate). Water-soluble vitamins must be supplied regularly because they are not stored, while fat-soluble vitamins are stored in the liver and adipose tissue and can be toxic in excess."
   ],
   "confusion": [
-    "Cellulose is a structural polymer in plant cell walls, not an energy reserve; glycogen (animal) and starch (plant) are the storage forms.",
-    "Starch is unbranched amylose + branched amylopectin; both yield maltose on hydrolysis.",
-    "Ribose and deoxyribose differ only by one oxygen atom on C-2; hence RNA vs DNA sugars.",
-    "Denaturation unfolds protein (loss of secondary/tertiary structure); it is often reversible at low temperature.",
-    "Lipids are not polymers; they do not have repeating monomers like the other three macromolecule classes.",
-    "A peptide bond forms between the -COOH of one amino acid and the -NH2 of the next, releasing one water (condensation)."
+    "Confusing lipids as polymers: lipids are not true macromolecular polymers of a repeating monomer like starch or protein; triglycerides are esters of glycerol and fatty acids. Fix: describe lipids as small ester molecules that aggregate into membranes.",
+    "Thinking all enzymes are proteins: ribozymes are catalytic RNA molecules. Fix: state that most enzymes are globular proteins but some are RNA.",
+    "Mixing up monosaccharide and disaccharide formulas: glucose is C₆H₁₂O₆ while sucrose is C₁₂H₂₂O₁₁. Fix: memorise the (CH₂O)ₙ rule and note that disaccharides lose one water on condensation.",
+    "Believing water and minerals are not biomolecules because they are inorganic: the syllabus includes them as biomolecules essential to life. Fix: classify biomolecules as organic and inorganic, listing water and minerals under inorganic."
   ],
   "practice": [
     "Match each biomolecule to a function: insulin (hormone), haemoglobin (transport), cellulose (structure), ATP (energy currency).",
@@ -455,10 +436,10 @@
     "Human insulin (51 amino acids) was produced by recombinant-DNA technology in 1978 and approved in 1982 — the first approved recombinant-DNA pharmaceutical."
   ],
   "examples": [
-    "Starch in rice/potato is a storage polysaccharide; glycogen in liver/muscle is the animal reserve.",
-    "Cellulose (beta-glucose) forms the cell wall of green plants.",
-    "DNA replication and mRNA synthesis link nucleic acids to protein production.",
-    "Iodine deficiency enlarges the thyroid; iron deficiency causes anaemia."
+    "A student eats 50 g of rice (≈40 g carbohydrate) and 20 g of ghee (≈20 g lipid). Energy from carbohydrate = 40 × 4 = 160 kcal; from lipid = 20 × 9 = 180 kcal; total = 340 kcal. This shows why lipids are the most energy-dense biomolecules.",
+    "Two amino acids, glycine (R = H) and alanine (R = CH₃), condense: the –COOH of glycine joins the –NH₂ of alanine, releasing one water molecule and forming the dipeptide glycyl-alanine with one peptide bond.",
+    "A polypeptide of 100 amino acids is formed by 99 peptide bonds and releases 99 water molecules; its molecular mass ≈ (100 × 110) − (99 × 18) ≈ 9218 Da, using average residue mass 110 Da.",
+    "In a DNA sample, adenine = 30%, so thymine = 30% (A = T); the remaining 40% is shared equally by guanine and cytosine, giving G = C = 20% each, illustrating complementary base pairing."
   ],
   "practiceQuestions": [
     "How is a triglyceride different from a phospholipid in structure and function?",
@@ -468,18 +449,20 @@
     "Differentiate amylose and amylopectin and state the test for starch."
   ],
   "formulas": [
-    "General carbohydrate ratio: C : H : O = 1 : 2 : 1, i.e. (CH2O)n",
-    "Endergonic polymerisation (condensation): monomer + monomer → dimer + H2O",
-    "Peptide bond — –CO–NH– joins amino acids by condensation, releasing H₂O; e.g. glycine + glycine → glycylglycine + H₂O. The planar amide link is the protein backbone's repeating unit.",
-    "DNA base pairing: A=T (2 H-bonds), G≡C (3 H-bonds)"
+    "Carbohydrate general formula: $\\mathrm{(CH_2O)_n}$; monosaccharide C₆H₁₂O₆, disaccharide C₁₂H₂₂O₁₁",
+    "Peptide bond formation: $\\mathrm{NH_2{-}CHR{-}COOH + NH_2{-}CHR'{-}COOH \\rightarrow NH_2{-}CHR{-}CO{-}NH{-}CHR'{-}COOH + H_2O}$",
+    "Triglyceride formation: $\\mathrm{C_3H_5(OH)_3 + 3RCOOH \\rightarrow C_3H_5(OOCR)_3 + 3H_2O}$",
+    "Energy yield: carbohydrates $\\approx 4\\ \\mathrm{kcal\\,g^{-1}}$, proteins $\\approx 4\\ \\mathrm{kcal\\,g^{-1}}$, lipids $\\approx 9\\ \\mathrm{kcal\\,g^{-1}}$",
+    "Nucleotide = pentose sugar + nitrogenous base + phosphate: $\\mathrm{C_5H_{10}O_4 + Base + H_3PO_4 \\rightarrow Nucleotide + 2H_2O}$",
+    "Enzyme–substrate relation: $\\mathrm{E + S \\rightleftharpoons ES \\rightarrow E + P}$"
   ],
   "keyPoints": [
-    "Functions: C=energy+structure, P=enzymes/transport/structure, L=storage+membrane, N=heredity+protein synthesis.",
-    "A hydrolysis breaks a bond + water; a condensation joins molecules - water.",
-    "Enzymes are specific, reversible regulators, not consumed in the reaction.",
-    "DNA is the gene; RNA is the messenger/scaffold in protein synthesis.",
-    "Essential amino acids (8 in adults, 9 in children) must come from food.",
-    "Deficiency of minerals leads to named diseases (Fe→anaemia, I→goitre, Ca→rickets)."
+    "Biomolecules include organic molecules (carbohydrates, proteins, lipids, nucleic acids, enzymes, vitamins) and inorganic molecules (water, minerals); C, H, O, N form over 96% of living matter.",
+    "Carbohydrates (CH₂O)ₙ are classified as mono-, di- and polysaccharides; glucose is the chief respiratory fuel (~4 kcal/g), starch/glycogen store energy, cellulose builds plant cell walls.",
+    "Proteins are polymers of 20 amino acids joined by peptide bonds, show primary to quaternary structure, and serve catalytic, structural, transport, defensive and hormonal roles (~4 kcal/g).",
+    "Lipids are water-insoluble esters of glycerol and fatty acids; they store energy (~9 kcal/g), form membrane bilayers and steroid hormones, and carry fat-soluble vitamins.",
+    "Nucleic acids (DNA and RNA) are polymers of nucleotides that store, replicate and express genetic information; ATP is the universal energy currency.",
+    "Enzymes are specific protein catalysts that lower activation energy; water is the universal solvent and temperature regulator, and minerals are essential cofactors and structural components."
   ],
   "summary": "Biomolecules are the chemical basis of life. Carbohydrates supply and store energy and form structural fibres; proteins (from 20 amino acids) act as enzymes, transporters, contractile and defence molecules in four structural levels; lipids store energy and build membranes; nucleic acids (DNA/RNA) store and express genetic information; enzymes, water and minerals complete the set. Mastery of structure-function links and enzyme kinetics is a frequent NEB examination focus.",
   "specialNotes": [
@@ -507,51 +490,67 @@
     "Starch test: iodine → blue-black; reducing sugar: Benedict's → brick-red."
   ],
   "examNotes": [
-    "High frequency: monomer/polymer matching tables, enzyme action and factors affecting enzymes.",
-    "Diagram-based marks: label a phospholipid bilayer and a DNA nucleotide.",
-    "Application: explain a disease caused by a biomolecule deficiency.",
-    "Do not confuse structural (cellulose) with storage (starch/glycogen) polysaccharides."
+    "Always link each biomolecule to its monomer, bond type and at least two functions — NEB short-answer questions frequently ask for a comparison table.",
+    "Remember the energy values 4-4-9 kcal/g (carbohydrate–protein–lipid) and the general formula (CH₂O)ₙ; these are common one-mark questions.",
+    "For enzyme questions, state that enzymes lower activation energy, are specific, are not consumed, and are denatured by high temperature or extreme pH.",
+    "Distinguish clearly between DNA (deoxyribose, thymine, double-stranded) and RNA (ribose, uracil, single-stranded) — a favourite 2-mark comparison.",
+    "When listing minerals, give the element, its source/function and deficiency disease (Fe–anaemia, I–goitre, Ca–rickets, Mg–chlorophyll) for full marks."
   ],
   "mcs": [
     {
-      "question": "Which biomolecule is NOT a true polymer?",
+      "question": "Which biomolecule is the chief immediate source of energy for cells?",
       "options": [
         "Protein",
-        "Starch",
-        "Lipid",
-        "DNA"
-      ],
-      "answer": "C"
-    },
-    {
-      "question": "How many hydrogen bonds are present between G and C in DNA?",
-      "options": [
-        "1",
-        "2",
-        "3",
-        "4"
-      ],
-      "answer": "C"
-    },
-    {
-      "question": "Insulin, haemoglobin and amylase all belong to which class of biomolecule?",
-      "options": [
         "Carbohydrate",
         "Lipid",
-        "Protein",
         "Nucleic acid"
       ],
-      "answer": "C"
+      "answer": "B",
+      "explanation": "Glucose, a monosaccharide, is oxidised in respiration to release about 4 kcal/g of energy, making carbohydrates the chief immediate energy source; lipids store more energy per gram but are mobilised more slowly."
     },
     {
-      "question": "The primary structure of a protein is determined by which bond?",
+      "question": "The bond joining two amino acids in a protein is:",
       "options": [
+        "Glycosidic bond",
+        "Ester bond",
         "Peptide bond",
-        "Hydrogen bond",
-        "Phosphodiester bond",
-        "Van der Waals force"
+        "Phosphodiester bond"
       ],
-      "answer": "A"
+      "answer": "C",
+      "explanation": "A peptide bond (–CO–NH–) forms by condensation between the carboxyl group of one amino acid and the amino group of another, with the loss of a water molecule."
+    },
+    {
+      "question": "Which of the following is a nitrogenous base found in RNA but not in DNA?",
+      "options": [
+        "Thymine",
+        "Uracil",
+        "Cytosine",
+        "Adenine"
+      ],
+      "answer": "B",
+      "explanation": "RNA contains uracil in place of thymine; adenine, guanine and cytosine occur in both DNA and RNA."
+    },
+    {
+      "question": "Enzymes increase the rate of a biochemical reaction by:",
+      "options": [
+        "Increasing the activation energy",
+        "Lowering the activation energy",
+        "Raising the temperature of the cell",
+        "Being consumed during the reaction"
+      ],
+      "answer": "B",
+      "explanation": "Enzymes lower the activation energy required for the reaction by stabilising the transition state at the active site, and they remain unchanged at the end of the reaction."
+    },
+    {
+      "question": "Which element is present in chlorophyll and is therefore essential for photosynthesis?",
+      "options": [
+        "Iron",
+        "Magnesium",
+        "Iodine",
+        "Calcium"
+      ],
+      "answer": "B",
+      "explanation": "Magnesium is the central atom of the chlorophyll molecule; iron, though needed for chlorophyll synthesis, is not a structural component of chlorophyll."
     }
   ],
   "importantConcepts": [

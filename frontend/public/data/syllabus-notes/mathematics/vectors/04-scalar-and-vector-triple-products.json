@@ -290,6 +290,390 @@
       "caption": "Vector polygon law",
       "imageUrl": null,
       "searchQuery": "polygon law vector addition closed figure diagram"
+    },
+    {
+      "title": "Scalar and Vector Triple Products — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Scalar and Vector Triple Products  diagram",
+      "schematic": true,
+      "nodes": [
+        "Scalar and Vector Triple Products",
+        "1. Topic Introduction — Volume in One Number",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Scalar and Vector Triple Products — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Scalar and Vector Triple Products labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Scalar triple product: [a b c] = a.(b x c) = determinant of components = (a x b).c. Volume theorem: |[a b c]| = parallelepiped volume; tetrahedron = (1/6)|[a b c]|. Coplanarity: [a b c] = 0. Cyclic invariance: [a b c] = [b c a] = [c a b]; any swap flips sign. Dot and cross interchangeable: a.(b x c) = (a x b).c. Vector triple product: a x (b x c) = (a.c)b - (a.b)c (BAC-CAB); (a x b) x c = (a.c)b - (b.c)a; NOT associative - bracketing changes the plane.",
+        "[a b c] = a·(b × c) = |a₁ a₂ a₃; b₁ b₂ b₃; c₁ c₂ c₃| = (a × b)·c",
+        "|[a b c]| = parallelepiped volume; tetrahedron Ⅵ... ⅙|[a b c]|"
+      ],
+      "source": "hd-enrichment"
     }
-  ]
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "mathematics",
+    "unitId": "vectors",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "mathematics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Mathematics (), \"Scalar and Vector Triple Products\" is a quantitative concept topic. It is an entry concept of this unit. It completes the unit's conceptual chain.",
+    "coreConcept": "The scalar triple product is base-times-height in one symbol: cross for the base area, dot for the height - volume with a sign.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: ."
+      },
+      {
+        "stage": "Core concept",
+        "content": "The scalar triple product is base-times-height in one symbol: cross for the base area, dot for the height - volume with a sign."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Scalar triple product: [a b c] = a.(b x c) = determinant of components = (a x b).c. Volume theorem: |[a b c]| = parallelepiped volume; tetrahedron = (1/6)|[a b c]|. Coplanarity: [a b c] = 0. Cyclic invariance: [a b c] = [b c a] = [c a b]; any swap flips sign. Dot and cross interchangeable: a.(b x c) = (a x b).c. Vector triple product: a x (b x c) = (a.c)b - (a.b)c (BAC-CAB); (a x b) x c = (a.c)b - (b.c)a; NOT associative - bracketing changes the plane. · The scalar triple product is base-times-height in one symbol: cross for the base area, dot for the height - volume with a sign."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "[a b c] = a·(b × c) = |a₁ a₂ a₃; b₁ b₂ b₃; c₁ c₂ c₃| = (a × b)·c · |[a b c]| = parallelepiped volume; tetrahedron Ⅵ... ⅙|[a b c]| · [a b c] = [b c a] = [c a b]; [b a c] = −[a b c] · a × (b × c) = (a·c)b − (a·b)c"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Volume in One Number → 2. Fundamental Concepts → 3. Scientific Definitions → 4. Detailed Explanation"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "BAC-CAB in the plane — a x (b x c) always lands in the plane of b and c: the identity's right side contains only b and c, no a. · Define the scalar triple product and state its geometric significance. · Prove the cyclic invariance of [a b c]."
+      },
+      {
+        "stage": "Exam link",
+        "content": "For the definition question, give the formula AND the volume interpretation - the significance sentence is a full mark. · Coplanarity: determinant = 0. Volume: |determinant|; tetrahedron: divide by 6. Swaps flip sign; rotations keep it. BAC-CAB: (a.c)b - (a.b)c - c pairs with b."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite:",
+      "Read the core definition: The scalar triple product is base-times-height in one symbol: cross for the base area, dot for the height - volume with a sign.",
+      "Study 1. Topic Introduction — Volume in One Number",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Scientific Definitions",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "T…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Volume in One Number",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "4. Detailed Explanation"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "|…",
+        "[a…",
+        "a ×…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "D…",
+        "Pr…",
+        "Sta…"
+      ],
+      "commonErrors": [
+        "…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "Def…"
+      ],
+      "examFocus": [
+        "…",
+        "C…"
+      ]
+    },
+    "summary": "The **scalar triple product** [a b c] = a·(b × c) — the component determinant — measures **signed volume**: |[a b c]| is the parallelepiped's volume (NEB 2024's definition-and-significance answer), ⅙ of it the tetrahedron's, and **zero exactly for coplanar** vectors. It is **cyclically invariant** ([a b c] = [b c a] = [c a b]) and **sign-flipping** under any single swap. The **vector triple product** a × (b × c) is a vector lying in the plane of b and c, expanded by **BAC–CAB**: (a·c)b − (a·b)c — and its non-associativity is structural: the two bracketings land in different planes. Volume with a sign; plane membership for free; BAC–CAB for the vector case — the triple products close the vector-algebra toolkit."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB 2024 (verified PYQ): What is the scalar triple product? Write its geometric significance. (2m)** — **Definition:** for three vectors a, b, c the **scalar triple product** is **[a b c] = a·(b × c)** — the scalar obtained by dotting one vector with the cross product of the other two. In components it is the determinant **|a₁ a₂ a₃; b₁ b₂ b₃; c₁ c₂ c₃|**, and the dot and cross can be exchanged: a·(b × c) = (a × b)·c. **Geometric significance:** |[a b c]| is the **volume of the parallelepiped** whose coterminous edges are a, b, c — the cross product b × c supplies the base parallelogram's area vector, and the dot product with a supplies the height. The **sign** of [a b c] records the orientation (handedness) of the triple, and **[a b c] = 0 exactly when the three vectors are coplanar** — the collapsed box. The tetrahedron on the same edges has volume ⅙|[a b c]|.",
+      "**NEB-style (3m): Prove the cyclic invariance [a b c] = [b c a] = [c a b] and that interchanging two vectors reverses the sign.** — **Determinant route:** [a b c] is the determinant of the matrix with rows a, b, c. **Cyclic rotation** of the rows (a,b,c → b,c,a) is achieved by **two** row interchanges: (a,b,c) → (b,a,c) → (b,c,a). Each interchange multiplies the determinant by −1, so two of them multiply by (−1)² = +1: [a b c] = [b c a], and similarly [c a b]. **Single interchange** (a,b,c → b,a,c) is one swap: the determinant changes sign, so [b a c] = −[a b c]. ∎ **Geometric reading:** rotating which vector is called \"first\" does not change the box or its handedness; swapping two vectors mirrors the box, flipping the orientation sign while leaving the volume.",
+      "**NEB-style (2m): Verify the BAC–CAB rule for a = î, b = ĵ, c = k̂.** — **Left side:** b × c = ĵ × k̂ = î, so a × (b × c) = î × î = **0**. **Right side:** (a·c)b − (a·b)c = (î·k̂)ĵ − (î·ĵ)k̂ = (0)ĵ − (0)k̂ = **0**. Both sides agree ✓. (A non-degenerate check: a = î, b = ĵ, c = k̂ replaced by c = î + k̂ gives left = î × (ĵ × (î + k̂)) = î × (ĵ × î + ĵ × k̂) = î × (−k̂ + î) = −(î × k̂) + 0 = ĵ; right = (î·(î+k̂))ĵ − (î·ĵ)(î+k̂) = ĵ ✓ — the identity survives.)",
+      "***BAC-CAB in the plane*** — a x (b x c) always lands in the plane of b and c: the identity's right side contains only b and c, no a.",
+      "Explain: Scalar triple product: [a b c] = a.(b x c) = determinant of components = (a x b).c. Volume theorem: |[a b c]| = parallelepiped volume; tetrahedron = (1/6)|[a b c]|. Coplanarity: [a b c] = 0. Cyclic invariance: [a b c] = [b c a] = [c a b]; any swap flips sign. Dot and cross interchangeable: a.(b x c) = (a x b).c. Vector triple product: a x (b x c) = (a.c)b - (a.b)c (BAC-CAB); (a x b) x c = (a.c)b - (b.c)a; NOT associative - bracketing changes the plane."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Scalar and Vector Triple Products\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Scalar and Vector Triple Products — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Scalar triple product: [a b c] = a.(b x c) = determinant of components = (a x b).c. Volume theorem: |[a b c]| = parallelepiped volume; tetrahedron = (1/6)|[a b c]|. Coplanarity: [a b c] = 0. Cyclic invariance: [a b c] =…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "[a b c] = a·(b × c) = |a₁ a₂ a₃; b₁ b₂ b₃; c₁ c₂ c₃| = (a × b)·c",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "|[a b c]| = parallelepiped volume; tetrahedron Ⅵ... ⅙|[a b c]|",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "[a b c] = [b c a] = [c a b]; [b a c] = −[a b c]",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "The scalar triple product is base-times-height in one symbol: cross for the base area, dot for the height - volume with a sign.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "❌ a×(b×c) = (a×b)×c. ✅ The vector triple product is NOT associative",
+          "BAC–CAB — a×(b×c) = (a·c)b − (a·b)c."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "[a b c] = a·(b × c) = |a₁ a₂ a₃; b₁ b₂ b₃; c₁ c₂ c₃| = (a × b)·c",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "|[a b c]| = parallelepiped volume; tetrahedron Ⅵ... ⅙|[a b c]|",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "[a b c] = [b c a] = [c a b]; [b a c] = −[a b c]",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Coplanarity: determinant = 0. Volume: |determinant|; tetrahedron: divide by 6. Swaps flip sign; rotations keep it. BAC-CAB: (a.c)b - (a.b)c - c pairs with b.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "[a b c] = 0 means the vectors are:",
+          "B",
+          "Degenerate (zero-volume) box."
+        ],
+        [
+          "Q2",
+          "The vector triple product is:",
+          "B",
+          "Bracket position changes the result."
+        ],
+        [
+          "Q3",
+          "Volume of a tetrahedron on three edges is:",
+          "B",
+          "Tetrahedron = 1/6 of the parallelepiped."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Pressure–volume relation",
+      "type": "curve-graph",
+      "xAxis": "Volume (V)",
+      "yAxis": "Pressure (P)",
+      "relation": "PV = constant at fixed temperature (Boyle's law)",
+      "shapeDescription": "Rectangular hyperbola; shifts outward at higher temperature",
+      "examUse": "Explain gas-law numericals and graph-based MCQs",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Scalar and Vector Triple Products — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Scalar and Vector Triple Products  diagram",
+      "schematic": true,
+      "nodes": [
+        "Scalar and Vector Triple Products",
+        "1. Topic Introduction — Volume in One Number",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Scalar and Vector Triple Products — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Scalar and Vector Triple Products labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Scalar triple product: [a b c] = a.(b x c) = determinant of components = (a x b).c. Volume theorem: |[a b c]| = parallelepiped volume; tetrahedron = (1/6)|[a b c]|. Coplanarity: [a b c] = 0. Cyclic invariance: [a b c] = [b c a] = [c a b]; any swap flips sign. Dot and cross interchangeable: a.(b x c) = (a x b).c. Vector triple product: a x (b x c) = (a.c)b - (a.b)c (BAC-CAB); (a x b) x c = (a.c)b - (b.c)a; NOT associative - bracketing changes the plane.",
+        "[a b c] = a·(b × c) = |a₁ a₂ a₃; b₁ b₂ b₃; c₁ c₂ c₃| = (a × b)·c",
+        "|[a b c]| = parallelepiped volume; tetrahedron Ⅵ... ⅙|[a b c]|"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Scalar and Vector Triple Products",
+    "classification": "Syllabus topic",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "The **scalar triple product** [a b c] = a·(b × c) — the component determinant — measures **signed volume**: |[a b c]| is the parallelepiped's volume (NEB 2024's definition-and-significance answer), ⅙ of it the tetrahedron's, and **zero exactly for coplanar** vectors. It is **cyclically invariant** ([a b c] = [b c a] = [c a b]) and **sign-flipping** under any single swap. The **vector triple product** a × (b × c) is a vector lying in the plane of b and c, expanded by **BAC–CAB**: (a·c)b − (a·b)c — and its non-associativity is structural: the two bracketings land in different planes. Volume with a sign; plane membership for free; BAC–CAB for the vector case — the triple products close the vector-algebra toolkit.",
+          "The scalar triple product is base-times-height in one symbol: cross for the base area, dot for the height - volume with a sign.",
+          "Scalar triple product: [a b c] = a.(b x c) = determinant of components = (a x b).c. Volume theorem: |[a b c]| = parallelepiped volume; tetrahedron = (1/6)|[a b c]|. Coplanarity: [a b c] = 0. Cyclic invariance: [a b c] = [b c a] = [c a b]; any swap flips sign. Dot and cross interchangeable: a.(b x c) = (a x b).c. Vector triple product: a x (b x c) = (a.c)b - (a.b)c (BAC-CAB); (a x b) x c = (a.c)b - (b.c)a; NOT associative - bracketing changes the plane."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Volume in One Number",
+          "2. Fundamental Concepts",
+          "3. Scientific Definitions",
+          "4. Detailed Explanation",
+          "\"[a b c] = a.(b x c); |[a b c]| is the parallelepiped volume; a x (b x c) = (a.c)b - (a.b)c.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "[a b c] = a·(b × c) = |a₁ a₂ a₃; b₁ b₂ b₃; c₁ c₂ c₃| = (a × b)·c",
+          "|[a b c]| = parallelepiped volume; tetrahedron Ⅵ... ⅙|[a b c]|",
+          "[a b c] = [b c a] = [c a b]; [b a c] = −[a b c]",
+          "a × (b × c) = (a·c)b − (a·b)c"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***BAC-CAB in the plane*** — a x (b x c) always lands in the plane of b and c: the identity's right side contains only b and c, no a."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ a×(b×c) = (a×b)×c. ✅ The vector triple product is NOT associative — BAC–CAB: a×(b×c) = (a·c)b − (a·b)c."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Coplanarity: determinant = 0. Volume: |determinant|; tetrahedron: divide by 6. Swaps flip sign; rotations keep it. BAC-CAB: (a.c)b - (a.b)c - c pairs with b.",
+          "For the definition question, give the formula AND the volume interpretation - the significance sentence is a full mark."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "**NEB 2024 (verified PYQ): What is the scalar triple product? Write its geometric significance. (2m)** — **Definition:** for three vectors a, b, c the **scalar triple product** is **[a b c] = a·(b × c)** — the scalar obtained by dotting one vector with the cross product of the other two. In components it is the determinant **|a₁ a₂ a₃; b₁ b₂ b₃; c₁ c₂ c₃|**, and the dot and cross can be exchanged: a·(b × c) = (a × b)·c. **Geometric significance:** |[a b c]| is the **volume of the parallelepiped** whose coterminous edges are a, b, c — the cross product b × c supplies the base parallelogram's area vector, and the dot product with a supplies the height. The **sign** of [a b c] records the orientation (handedness) of the triple, and **[a b c] = 0 exactly when the three vectors are coplanar** — the collapsed box. The tetrahedron on the same edges has volume ⅙|[a b c]|.",
+          "**NEB-style (3m): Prove the cyclic invariance [a b c] = [b c a] = [c a b] and that interchanging two vectors reverses the sign.** — **Determinant route:** [a b c] is the determinant of the matrix with rows a, b, c. **Cyclic rotation** of the rows (a,b,c → b,c,a) is achieved by **two** row interchanges: (a,b,c) → (b,a,c) → (b,c,a). Each interchange multiplies the determinant by −1, so two of them multiply by (−1)² = +1: [a b c] = [b c a], and similarly [c a b]. **Single interchange** (a,b,c → b,a,c) is one swap: the determinant changes sign, so [b a c] = −[a b c]. ∎ **Geometric reading:** rotating which vector is called \"first\" does not change the box or its handedness; swapping two vectors mirrors the box, flipping the orientation sign while leaving the volume."
+        ]
+      }
+    ]
+  }
 }

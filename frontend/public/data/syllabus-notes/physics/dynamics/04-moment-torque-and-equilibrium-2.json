@@ -705,6 +705,449 @@
       "caption": "Atwood machine (pulley system)",
       "imageUrl": null,
       "searchQuery": "Atwood machine pulley two masses diagram"
+    },
+    {
+      "title": "Moment, torque and equilibrium — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Moment, torque and equilibrium Dynamics diagram",
+      "schematic": true,
+      "nodes": [
+        "Moment, torque and equilibrium",
+        "Moment, torque and equilibrium",
+        "3. Derivation block",
+        "4. Formula and units table",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Moment, torque and equilibrium — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Moment, torque and equilibrium labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Torque = $rF \\sin \\theta$ — it depends on force, distance, AND the angle between them.",
+        "Equilibrium requires BOTH $\\sum F = 0$ and $\\sum \\tau = 0$ — one without the other is not enough.",
+        "A couple produces pure rotation (zero net force, non-zero torque) — the torque is the same about any point.",
+        "Torque of a force: $\\tau = rF \\sin \\theta$ (positive = anticlockwise, negative = clockwise)",
+        "Equilibrium conditions: $\\sum F = 0$ (translational) AND $\\sum \\tau = 0$ (rotational)"
+      ],
+      "source": "hd-enrichment"
     }
-  ]
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "dynamics",
+    "syllabusIndex": 64,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Linear momentum, impulse",
+      "Conservation of linear momentum"
+    ],
+    "leadsTo": [
+      "Solid friction: laws of solid friction and their verifications"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Dynamics",
+    "nebPriorityScore": 58,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 64,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Dynamics), \"Moment, torque and equilibrium\" is a quantitative concept topic. It builds on: Conservation of linear momentum; Application of Newton's laws. It prepares the learner for: Solid friction: laws of solid friction and their verifications. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Torque τ = r×F (magnitude rF sin θ) — moment of force about a point; couple = two equal-opposite forces giving pure rotation (τ = F×d, no net force).",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Conservation of linear momentum and Application of Newton's laws before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Torque τ = r×F (magnitude rF sin θ) — moment of force about a point; couple = two equal-opposite forces giving pure rotation (τ = F×d, no net force)."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Torque = $rF \\sin \\theta$ — it depends on force, distance, AND the angle between them. · Equilibrium requires BOTH $\\sum F = 0$ and $\\sum \\tau = 0$ — one without the other is not enough. · A couple produces pure rotation (zero net force, non-zero torque) — the torque is the same about any point. · The centre of gravity simplifies a distributed weight to a single point force."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Torque of a force: $\\tau = rF \\sin \\theta$ (positive = anticlockwise, negative = clockwise) · Equilibrium conditions: $\\sum F = 0$ (translational) AND $\\sum \\tau = 0$ (rotational) · Couple torque: $\\tau = F \\times d$ (independent of pivot position) · Centre of gravity: $x_{CG} = \\frac{\\sum (m_i x_i)}{\\sum m_i}$ (weighted average of positions)"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Moment, torque and equilibrium → 3. Derivation block → 4. Formula and units table → 5. Diagrams and figures"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Seesaw: A 30 kg child sits 1.5 m from the fulcrum. A 45 kg child sits on the other side. Balance distance = $30 \\times 1.5 / 45 = 1.0 \\text{ m}$. · Spanner: A 200 N force is applied at 0.25 m from a bolt. Torque = $200 \\times 0.25 = 50 \\text{ Nm}$. · Uniform beam: A 6 m uniform beam (mass 20 kg) supports a 10 kg load at its end. The support force at the free end: torque about the wall $\\rightarrow T \\times 6 = 20 \\times 9.8 \\times 3 + 10 \\times 9.8 \\times 6 \\rightarrow T = 196 \\text{ N}$."
+      },
+      {
+        "stage": "Exam link",
+        "content": "The FBD is essential — draw ALL forces with their correct points of application. · Choose the pivot wisely: at the point of an unknown force, that force contributes zero torque. · Ladder problems (smooth wall, rough ground) are standard — know the torque equation about the base."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Application of Newton's laws",
+      "Read the core definition: Torque τ = r×F (magnitude rF sin θ) — moment of force about a point; couple = two equal-opposite forces giving pure rotation (τ = F×d, no ne…",
+      "Study Moment, torque and equilibrium",
+      "Study 3. Derivation block",
+      "Study 4. Formula and units table",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "T…",
+        "Eq…"
+      ],
+      "mechanism": [
+        "Moment, torque and equilibrium",
+        "3. Derivation block",
+        "4. Formula and units table",
+        "5. Diagrams and figures"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "E…",
+        "Co…",
+        "Cen…",
+        "Prin…",
+        "Appli…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "S…",
+        "Un…",
+        "Lad…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…",
+        "❌ '…"
+      ],
+      "workedPractice": [
+        "…",
+        "A…",
+        "A…",
+        "Two…"
+      ],
+      "examFocus": [
+        "…",
+        "C…",
+        "La…",
+        "See…"
+      ]
+    },
+    "summary": "Torque ($\\tau = rF \\sin \\theta$) is the rotational analogue of force. A rigid body is in equilibrium only when both $\\sum F = 0$ (no linear acceleration) and $\\sum \\tau = 0$ (no angular acceleration). The principle of moments, couples, and centre of gravity are the key tools for solving beam, ladder, and structure problems. Moment, torque and equilibrium is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "A 50 N force is applied at $30^\\circ$ to a spanner of length 0.3 m. Find the torque about the bolt.",
+      "A uniform beam of length 4 m and mass 10 kg supports a 20 kg load at its end. Find the support forces at both ends.",
+      "A 3 m ladder of mass 8 kg leans against a smooth wall at $50^\\circ$ to the horizontal. Find the reactions at the wall and ground.",
+      "Two children of masses 25 kg and 35 kg sit on a seesaw 3 m long. Where should the fulcrum be placed?",
+      "A couple consists of two 20 N forces separated by 0.5 m. Find the torque and show it is the same about any point."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Moment, torque and equilibrium\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Moment, torque and equilibrium — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Torque = $rF \\sin \\theta$ — it depends on force, distance, AND the angle between them.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Equilibrium requires BOTH $\\sum F = 0$ and $\\sum \\tau = 0$ — one without the other is not enough.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "A couple produces pure rotation (zero net force, non-zero torque) — the torque is the same about any point.",
+          "concept"
+        ],
+        [
+          "Key point 4",
+          "The centre of gravity simplifies a distributed weight to a single point force.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Torque of a force: $\\tau = rF \\sin \\theta$ (positive = anticlockwise, negative = clockwise)",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Equilibrium conditions: $\\sum F = 0$ (translational) AND $\\sum \\tau = 0$ (rotational)",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "❌ 'Torque and moment are different.' ✅ In physics problems, they are the same quantity",
+          "$\\tau = rF \\sin \\theta$. Engineers sometimes distinguish 'moment' (bending) from 'torque' (twisting), but here they are interchangeable."
+        ],
+        [
+          "❌ 'A body with zero net force is in equilibrium.' ✅ It must ALSO have zero net torque. A couple (equal and opposite forces) produces zero net force but a non-ze…",
+          "the body rotates."
+        ],
+        [
+          "Common error",
+          "❌ 'The torque depends on the pivot chosen.' ✅ The torque of a single force depends on the pivot, but the NET torque in equilibrium is zero about ANY pivot. Choose the pivot to eliminate unknowns."
+        ],
+        [
+          "Common error",
+          "❌ 'Heavier bodies always produce more torque.' ✅ Torque depends on BOTH force and distance. A small force far from the pivot can produce more torque than a large force close to it."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Torque of a force: $\\tau = rF \\sin \\theta$ (positive = anticlockwise, negative = clockwise)",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Equilibrium conditions: $\\sum F = 0$ (translational) AND $\\sum \\tau = 0$ (rotational)",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Couple torque: $\\tau = F \\times d$ (independent of pivot position)",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Ladder/wall problems: take torques about the CONTACT POINT to eliminate the unknown there — choice of pivot is the entire solution strategy.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Centre of gravity: the point where the total weight may be taken to act; Στ = 0 about it for any orientation.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "A 40 N force is applied perpendicularly at the end of a 0.5 m spanner. The torque is:",
+          "A"
+        ],
+        [
+          "Q2",
+          "A uniform beam of length L and mass M is supported at both ends. Each support carries:",
+          "A"
+        ],
+        [
+          "Q3",
+          "A couple consists of two 10 N forces separated by 0.3 m. The torque is:",
+          "A"
+        ],
+        [
+          "Q4",
+          "A 2 m uniform rod is balanced at its centre. A 5 N weight is placed at one end. The support force at the other end to balance it is:",
+          "A"
+        ],
+        [
+          "Q5",
+          "Which condition is necessary for a rigid body to be in static equilibrium?",
+          "C"
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Force–acceleration relation",
+      "type": "line-graph",
+      "xAxis": "Net force (N)",
+      "yAxis": "Acceleration (m/s²)",
+      "relation": "F = ma (linear through origin, slope = 1/m)",
+      "shapeDescription": "Straight line through origin; steeper for smaller mass",
+      "examUse": "Interpret slope and predict change when mass doubles",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Moment, torque and equilibrium — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Moment, torque and equilibrium Dynamics diagram",
+      "schematic": true,
+      "nodes": [
+        "Moment, torque and equilibrium",
+        "Moment, torque and equilibrium",
+        "3. Derivation block",
+        "4. Formula and units table",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Moment, torque and equilibrium — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Moment, torque and equilibrium labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Torque = $rF \\sin \\theta$ — it depends on force, distance, AND the angle between them.",
+        "Equilibrium requires BOTH $\\sum F = 0$ and $\\sum \\tau = 0$ — one without the other is not enough.",
+        "A couple produces pure rotation (zero net force, non-zero torque) — the torque is the same about any point.",
+        "Torque of a force: $\\tau = rF \\sin \\theta$ (positive = anticlockwise, negative = clockwise)",
+        "Equilibrium conditions: $\\sum F = 0$ (translational) AND $\\sum \\tau = 0$ (rotational)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Moment, torque and equilibrium",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Torque ($\\tau = rF \\sin \\theta$) is the rotational analogue of force. A rigid body is in equilibrium only when both $\\sum F = 0$ (no linear acceleration) and $\\sum \\tau = 0$ (no angular acceleration). The principle of moments, couples, and centre of gravity are the key tools for solving beam, ladder, and structure problems. Moment, torque and equilibrium is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
+          "Torque τ = r×F (magnitude rF sin θ) — moment of force about a point; couple = two equal-opposite forces giving pure rotation (τ = F×d, no net force).",
+          "Equilibrium conditions: ΣF = 0 (no translation) AND Στ = 0 (no rotation) — both needed; a body can satisfy one and fail the other (couple).",
+          "Torque = $rF \\sin \\theta$ — it depends on force, distance, AND the angle between them.",
+          "Equilibrium requires BOTH $\\sum F = 0$ and $\\sum \\tau = 0$ — one without the other is not enough."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Moment, torque and equilibrium",
+          "3. Derivation block",
+          "4. Formula and units table",
+          "5. Diagrams and figures",
+          "Torque is the rotational effect of a force: $\\tau = \\mathbf{r} \\times \\mathbf{F}$ (vector cross product), magnitude $rF \\sin \\theta$.",
+          "A rigid body is in static equilibrium if and only if $\\sum F = 0$ and $\\sum \\tau = 0$ about any point."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Torque of a force: $\\tau = rF \\sin \\theta$ (positive = anticlockwise, negative = clockwise)",
+          "Equilibrium conditions: $\\sum F = 0$ (translational) AND $\\sum \\tau = 0$ (rotational)",
+          "Couple torque: $\\tau = F \\times d$ (independent of pivot position)",
+          "Centre of gravity: $x_{CG} = \\frac{\\sum (m_i x_i)}{\\sum m_i}$ (weighted average of positions)",
+          "Principle of moments: for equilibrium, sum of clockwise torques = sum of anticlockwise torques"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Seesaw: A 30 kg child sits 1.5 m from the fulcrum. A 45 kg child sits on the other side. Balance distance = $30 \\times 1.5 / 45 = 1.0 \\text{ m}$.",
+          "Spanner: A 200 N force is applied at 0.25 m from a bolt. Torque = $200 \\times 0.25 = 50 \\text{ Nm}$.",
+          "Uniform beam: A 6 m uniform beam (mass 20 kg) supports a 10 kg load at its end. The support force at the free end: torque about the wall $\\rightarrow T \\times 6 = 20 \\times 9.8 \\times 3 + 10 \\times 9.8 \\times 6 \\rightarrow T = 196 \\text{ N}$.",
+          "Ladder: A 5 m uniform ladder (mass 15 kg) leans at $60^\\circ$ against a smooth wall. Wall reaction $N = \\frac{15 \\times 9.8 \\times 2.5 \\times \\cos 60^\\circ}{5 \\times \\sin 60^\\circ} = 42.4 \\text{ N}$."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ 'Torque and moment are different.' ✅ In physics problems, they are the same quantity: $\\tau = rF \\sin \\theta$. Engineers sometimes distinguish 'moment' (bending) from 'torque' (twisting), but here they are interchangeable.",
+          "❌ 'A body with zero net force is in equilibrium.' ✅ It must ALSO have zero net torque. A couple (equal and opposite forces) produces zero net force but a non-zero torque — the body rotates.",
+          "❌ 'The torque depends on the pivot chosen.' ✅ The torque of a single force depends on the pivot, but the NET torque in equilibrium is zero about ANY pivot. Choose the pivot to eliminate unknowns.",
+          "❌ 'Heavier bodies always produce more torque.' ✅ Torque depends on BOTH force and distance. A small force far from the pivot can produce more torque than a large force close to it."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Ladder/wall problems: take torques about the CONTACT POINT to eliminate the unknown there — choice of pivot is the entire solution strategy.",
+          "Centre of gravity: the point where the total weight may be taken to act; Στ = 0 about it for any orientation.",
+          "The FBD is essential — draw ALL forces with their correct points of application.",
+          "Choose the pivot wisely: at the point of an unknown force, that force contributes zero torque."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "A 50 N force is applied at $30^\\circ$ to a spanner of length 0.3 m. Find the torque about the bolt.",
+          "A uniform beam of length 4 m and mass 10 kg supports a 20 kg load at its end. Find the support forces at both ends."
+        ]
+      }
+    ]
+  }
 }

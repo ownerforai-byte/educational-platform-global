@@ -121,60 +121,59 @@
   ],
   "mindmap": {
     "centralConcept": "Monotonicity and extreme values",
+    "classification": "Syllabus topic",
     "branches": [
       {
-        "topic": "Level 1 — Foundation",
-        "subtopics": [
-          {
-            "name": "Monotonicity",
-            "points": [
-              "Increasing on an interval if f'(x) > 0 throughout",
-              "Decreasing if f'(x) < 0 throughout",
-              "Strictly monotonic means never flat"
-            ]
-          }
+        "topic": "Core definition",
+        "details": [
+          "Monotonicity and extrema run on one machine: the MVT promotes local derivative signs to global increase/decrease, the critical-point list (f′ = 0 or f′ fails) supplies the candidates, and the sign change — with the second-derivative test as a quick shortcut — classifies them. Absolute extrema on closed intervals add the endpoints to the comparison list, and optimisation problems wrap the same machinery in a story: translate, reduce, differentiate, classify, and close with a contextual sentence.",
+          "Fermat: f' = 0 is necessary for smooth interior extrema; the sign change is what is sufficient.",
+          "f' > 0 => increasing; f' < 0 => decreasing (MVT promotes local signs to global). Critical points: f' = 0 OR f' fails - corners and cusps are candidates too. First-derivative test: the SIGN CHANGE classifies (+ to - max, - to + min, no change terrace). Second-derivative test: f''(c) > 0 min, < 0 max, = 0 inconclusive. Absolute extrema on [a,b]: compare critical values AND endpoints (EVT guarantees existence)."
         ]
       },
       {
-        "topic": "Level 2 — Core: extrema",
-        "subtopics": [
-          {
-            "name": "First derivative test",
-            "points": [
-              "Find critical points where f'(x) = 0",
-              "If f' changes from positive to negative, it is a local maximum",
-              "If f' changes from negative to positive, it is a local minimum"
-            ]
-          },
-          {
-            "name": "Second derivative test",
-            "points": [
-              "At a critical point, f'' < 0 gives a local maximum",
-              "f'' > 0 gives a local minimum",
-              "f'' = 0 is inconclusive — fall back to the first derivative test"
-            ]
-          }
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — The Companion Doorway to Monotonicity and Extreme Values",
+          "2. Theorem Mirror",
+          "3. Deep Conceptual — The Sign Table Is the Theorem Made Mechanical",
+          "4. Deep Conceptual — Absolute vs Local, Closed vs Open",
+          "On a closed interval, endpoints are first-class candidates for absolute extrema."
         ]
       },
       {
-        "topic": "Level 3 — Upgraded",
-        "subtopics": [
-          {
-            "name": "Global extrema on a closed interval",
-            "points": [
-              "Evaluate f at all critical points inside the interval",
-              "Also evaluate f at both endpoints",
-              "The largest and smallest of these are the global extrema"
-            ]
-          },
-          {
-            "name": "Optimisation problems",
-            "points": [
-              "Express the quantity to be optimised as a function of one variable",
-              "Use the constraint to eliminate the second variable",
-              "Check that the critical point is a maximum or minimum, and that it lies in the valid domain"
-            ]
-          }
+        "topic": "Formulas & rules",
+        "details": [
+          "f′(c) = 0, f′ changes + → − ⟹ local max; − → + ⟹ local min",
+          "f′(c) = 0 and f″(c) > 0 ⟹ local min"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***The terrace point*** - x^3 at 0: stationary, sign of f' unchanged, no extremum - the zero alone never classifies."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "Treating every solution of $f'=0$ as a maximum or a minimum.",
+          "Forgetting the two endpoints when finding absolute extrema on a closed interval.",
+          "Checking $f'$ at a single point instead of across the interval when deciding monotonicity."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Build the sign table before classifying - the intervals, not the zeros, carry the verdicts.",
+          "In optimisation, close with a context sentence: units, the answer's meaning, and why it is the max/min."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "**NEB-style (6m): Find the intervals of increase/decrease and classify the critical points of f(x) = x³ − 3x.** — **Derivative:** f′ = 3x² − 3 = 3(x − 1)(x + 1); zeros at x = ±1; f′ exists everywhere ⟹ candidates {−1, 1}. **Sign table:** f′ > 0 on (−∞, −1) (test x = −2: 9 > 0); f′ < 0 on (−1, 1) (test 0: −3); f′ > 0 on (1, ∞) (test 2: 9). **Verdicts:** increasing on (−∞, −1) ∪ (1, ∞); decreasing on (−1, 1); **local max at (−1, 2)** (sign + → −); **local min at (1, −2)** (sign − → +). **Deep point:** the sign table's test values are MVT applications in disguise — each interval's uniform sign certifies uniform behaviour, and the sign *change* at the boundary is the classification, not the zero itself.",
+          "**NEB-style (6m): Classify the critical points of f(x) = x⁴ − 4x³ using the second-derivative test, noting any inconclusive cases.** — **Derivative:** f′ = 4x³ − 12x² = 4x²(x − 3); candidates x = 0 and x = 3. **Second derivative:** f″ = 12x² − 24x = 12x(x − 2). **At x = 3:** f″(3) = 36 > 0 ⟹ **local min** at (3, −27). **At x = 0:** f″(0) = 0 ⟹ **inconclusive** — fall back to the first-derivative test: f′ = 4x²(x − 3) ≤ 0 on both sides of 0 (x² ≥ 0, x − 3 < 0) ⟹ no sign change ⟹ **terrace point** (neither max nor min; a horizontal flattening on a descent). **Deep point:** the second-derivative test's inconclusive case is not a failure but a referral — the first-derivative test (sign change) is the court of final appeal, and x⁴'s flat quartic bottom... here a cubic's inflection-terrace, shows why."
         ]
       }
     ]
@@ -337,6 +336,329 @@
     {
       "caption": "Fundamental theorem of calculus area",
       "searchQuery": "fundamental theorem calculus area under curve integral"
+    },
+    {
+      "title": "Monotonicity and extreme values — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Monotonicity and extreme values  diagram",
+      "schematic": true,
+      "nodes": [
+        "Monotonicity and extreme values",
+        "1. Topic Introduction — The Companion Doorway to Monotonicity and Extreme Values",
+        "2. Theorem Mirror",
+        "3. Deep Conceptual — The Sign Table Is the Theorem Made Mechanical",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Monotonicity and extreme values — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Monotonicity and extreme values labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "f' > 0 => increasing; f' < 0 => decreasing (MVT promotes local signs to global). Critical points: f' = 0 OR f' fails - corners and cusps are candidates too. First-derivative test: the SIGN CHANGE classifies (+ to - max, - to + min, no change terrace). Second-derivative test: f''(c) > 0 min, < 0 max, = 0 inconclusive. Absolute extrema on [a,b]: compare critical values AND endpoints (EVT guarantees existence).",
+        "f′(c) = 0, f′ changes + → − ⟹ local max; − → + ⟹ local min",
+        "f′(c) = 0 and f″(c) > 0 ⟹ local min"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "mathematics",
+    "unitId": "calculus",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "mathematics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Mathematics (), \"Monotonicity and extreme values\" is a quantitative concept topic. It is an entry concept of this unit. It completes the unit's conceptual chain.",
+    "coreConcept": "Fermat: f' = 0 is necessary for smooth interior extrema; the sign change is what is sufficient.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: ."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Fermat: f' = 0 is necessary for smooth interior extrema; the sign change is what is sufficient."
+      },
+      {
+        "stage": "Key principles",
+        "content": "f' > 0 => increasing; f' < 0 => decreasing (MVT promotes local signs to global). Critical points: f' = 0 OR f' fails - corners and cusps are candidates too. First-derivative test: the SIGN CHANGE classifies (+ to - max, - to + min, no change terrace). Second-derivative test: f''(c) > 0 min, < 0 max, = 0 inconclusive. Absolute extrema on [a,b]: compare critical values AND endpoints (EVT guarantees existence). · Fermat: f' = 0 is necessary for smooth interior extrema; the sign change is what is sufficient."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "f′(c) = 0, f′ changes + → − ⟹ local max; − → + ⟹ local min · f′(c) = 0 and f″(c) > 0 ⟹ local min"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — The Companion Doorway to Monotonicity and Extreme Values → 2. Theorem Mirror → 3. Deep Conceptual — The Sign Table Is the Theorem Made Mechanical → 4. Deep Conceptual — Absolute vs Local, Closed vs Open"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "The terrace point - x^3 at 0: stationary, sign of f' unchanged, no extremum - the zero alone never classifies. · Find the intervals of increase and decrease for f(x) = x³ − 3x. · Classify the critical points of f(x) = x⁴ − 4x³ using the second-derivative test."
+      },
+      {
+        "stage": "Exam link",
+        "content": "In optimisation, close with a context sentence: units, the answer's meaning, and why it is the max/min. · Build the sign table before classifying - the intervals, not the zeros, carry the verdicts."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite:",
+      "Read the core definition: Fermat: f' = 0 is necessary for smooth interior extrema; the sign change is what is sufficient.",
+      "Study 1. Topic Introduction — The Companion Doorway to Monotonicity and Extreme Values",
+      "Study 2. Theorem Mirror",
+      "Study 3. Deep Conceptual — The Sign Table Is the Theorem Made Mechanical",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "F…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — The Companion Doorway to Monotonicity and Extreme Values",
+        "2. Theorem Mirror",
+        "3. Deep Conceptual — The Sign Table Is the Theorem Made Mechanical",
+        "4. Deep Conceptual — Absolute vs Local, Closed vs Open"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "f…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "F…",
+        "Cl…",
+        "Fin…"
+      ],
+      "commonErrors": [
+        "…",
+        "F…",
+        "Ch…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "**N…"
+      ],
+      "examFocus": [
+        "…",
+        "B…"
+      ]
+    },
+    "summary": "Monotonicity and extrema run on one machine: the MVT promotes local derivative signs to global increase/decrease, the critical-point list (f′ = 0 or f′ fails) supplies the candidates, and the sign change — with the second-derivative test as a quick shortcut — classifies them. Absolute extrema on closed intervals add the endpoints to the comparison list, and optimisation problems wrap the same machinery in a story: translate, reduce, differentiate, classify, and close with a contextual sentence."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB-style (6m): Find the intervals of increase/decrease and classify the critical points of f(x) = x³ − 3x.** — **Derivative:** f′ = 3x² − 3 = 3(x − 1)(x + 1); zeros at x = ±1; f′ exists everywhere ⟹ candidates {−1, 1}. **Sign table:** f′ > 0 on (−∞, −1) (test x = −2: 9 > 0); f′ < 0 on (−1, 1) (test 0: −3); f′ > 0 on (1, ∞) (test 2: 9). **Verdicts:** increasing on (−∞, −1) ∪ (1, ∞); decreasing on (−1, 1); **local max at (−1, 2)** (sign + → −); **local min at (1, −2)** (sign − → +). **Deep point:** the sign table's test values are MVT applications in disguise — each interval's uniform sign certifies uniform behaviour, and the sign *change* at the boundary is the classification, not the zero itself.",
+      "**NEB-style (6m): Classify the critical points of f(x) = x⁴ − 4x³ using the second-derivative test, noting any inconclusive cases.** — **Derivative:** f′ = 4x³ − 12x² = 4x²(x − 3); candidates x = 0 and x = 3. **Second derivative:** f″ = 12x² − 24x = 12x(x − 2). **At x = 3:** f″(3) = 36 > 0 ⟹ **local min** at (3, −27). **At x = 0:** f″(0) = 0 ⟹ **inconclusive** — fall back to the first-derivative test: f′ = 4x²(x − 3) ≤ 0 on both sides of 0 (x² ≥ 0, x − 3 < 0) ⟹ no sign change ⟹ **terrace point** (neither max nor min; a horizontal flattening on a descent). **Deep point:** the second-derivative test's inconclusive case is not a failure but a referral — the first-derivative test (sign change) is the court of final appeal, and x⁴'s flat quartic bottom... here a cubic's inflection-terrace, shows why.",
+      "**NEB-style (6m): Find the absolute maximum and minimum of f(x) = x³ − 3x on [−2, 2].** — **Candidates:** critical points from the previous analysis: x = −1, 1; **plus endpoints** x = −2, 2 (the EVT guarantees absolute extrema exist on the closed interval, and they may sit at the ends). **Compare values:** f(−2) = −8 + 6 = −2; f(−1) = −1 + 3 = **2**; f(1) = 1 − 3 = −2; f(2) = 8 − 6 = **2**. **Verdict:** absolute **maximum 2** attained at both x = −1 and x = 2; absolute **minimum −2** attained at both x = 1 and x = −2. **Deep point:** the tie (local max value = endpoint value) shows absolute and local classifications are independent — x = 2 is an endpoint, not a critical point, yet it shares the absolute maximum; comparing *all* candidates is the only safe protocol.",
+      "**NEB-style (6m): A rectangle has perimeter 40 cm. Find the dimensions that maximise its area, justifying the maximum.** — **Translate:** sides x and y with 2x + 2y = 40 ⟹ y = 20 − x, 0 < x < 20. **Objective:** A(x) = x(20 − x) = 20x − x². **Critical point:** A′ = 20 − 2x = 0 ⟹ **x = 10**. **Classify:** A″ = −4 < 0 ⟹ concave down everywhere ⟹ the critical point is the **absolute maximum** (a concave-down parabola's vertex is its global top). **Answer:** x = 10, y = 10 — the **square of side 10 cm**, area 100 cm². **Context sentence:** among all rectangles with perimeter 40, the square encloses the most area. **Deep point:** the optimisation grammar — constraint eliminates a variable, the derivative finds the critical point, the second derivative (or sign change) justifies, and the answer returns to the problem's units; the justification sentence is worth as much as the computation.",
+      "***The terrace point*** - x^3 at 0: stationary, sign of f' unchanged, no extremum - the zero alone never classifies."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Monotonicity and extreme values\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Monotonicity and extreme values — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "f' > 0 => increasing; f' < 0 => decreasing (MVT promotes local signs to global). Critical points: f' = 0 OR f' fails - corners and cusps are candidates too. First-derivative test: the SIGN CHANGE classifies (+ to - max,…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "f′(c) = 0, f′ changes + → − ⟹ local max; − → + ⟹ local min",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "f′(c) = 0 and f″(c) > 0 ⟹ local min",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Fermat: f' = 0 is necessary for smooth interior extrema; the sign change is what is sufficient.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "Treating every solution of $f'=0$ as a maximum or a minimum."
+        ],
+        [
+          "Common error",
+          "Forgetting the two endpoints when finding absolute extrema on a closed interval."
+        ],
+        [
+          "Common error",
+          "Checking $f'$ at a single point instead of across the interval when deciding monotonicity."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "f′(c) = 0, f′ changes + → − ⟹ local max; − → + ⟹ local min",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "f′(c) = 0 and f″(c) > 0 ⟹ local min",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Build the sign table before classifying - the intervals, not the zeros, carry the verdicts.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "A stationary point of $f$ is necessarily:",
+          "D",
+          "$f'(c)=0$ is necessary but not sufficient; $y=x^3$ at 0 is stationary with no extremum."
+        ],
+        [
+          "Q2",
+          "For the absolute maximum of a continuous $f$ on $[a,b]$, consider:",
+          "C",
+          "A maximum can sit at an endpoint, so critical values must be compared with $f(a)$ and $f(b)$."
+        ],
+        [
+          "Q3",
+          "If $f'(x)<0$ throughout $(a,b)$ then $f$ is:",
+          "B",
+          "A negative derivative over the whole interval means strictly decreasing there."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Monotonicity and extreme values — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Monotonicity and extreme values  diagram",
+      "schematic": true,
+      "nodes": [
+        "Monotonicity and extreme values",
+        "1. Topic Introduction — The Companion Doorway to Monotonicity and Extreme Values",
+        "2. Theorem Mirror",
+        "3. Deep Conceptual — The Sign Table Is the Theorem Made Mechanical",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Monotonicity and extreme values — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Monotonicity and extreme values labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "f' > 0 => increasing; f' < 0 => decreasing (MVT promotes local signs to global). Critical points: f' = 0 OR f' fails - corners and cusps are candidates too. First-derivative test: the SIGN CHANGE classifies (+ to - max, - to + min, no change terrace). Second-derivative test: f''(c) > 0 min, < 0 max, = 0 inconclusive. Absolute extrema on [a,b]: compare critical values AND endpoints (EVT guarantees existence).",
+        "f′(c) = 0, f′ changes + → − ⟹ local max; − → + ⟹ local min",
+        "f′(c) = 0 and f″(c) > 0 ⟹ local min"
+      ],
+      "source": "hd-enrichment"
     }
   ]
 }

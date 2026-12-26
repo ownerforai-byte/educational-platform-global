@@ -205,5 +205,454 @@
   "numericals": [
     "Problem: A = 2î + 3ĵ, B = 4î − ĵ. Compute A·B and the angle between them.",
     "Problem: Compute |A×B| for A = 3 N east, B = 4 N north, and state the direction."
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Scalar and Vector Products — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Scalar and Vector Products Vectors diagram",
+      "schematic": true,
+      "nodes": [
+        "Resolution of vectors; unit vectors",
+        "Scalar and Vector Products",
+        "Vectors",
+        "Diagrams",
+        "Diagram: Vector addition (Wikimedia Commons)",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Scalar and Vector Products — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Scalar and Vector Products labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Triangle, parallelogram and polygon laws are three views of the same addition rule — use whichever suits the number of vectors.",
+        "The cross-term $2PQ\\cos\\theta$ is what makes vector addition different from ordinary addition.",
+        "A closed polygon of vectors ⇒ zero resultant ⇒ equilibrium.",
+        "Master formula: $R = \\sqrt{P^2 + Q^2 + 2PQ\\cos\\theta}$",
+        "Direction: $\\alpha = \\tan^{-1}\\!\\left(\\frac{Q\\sin\\theta}{P + Q\\cos\\theta}\\right)$ from $\\vec{P}$"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "vectors",
+    "syllabusIndex": 99,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Triangle, parallelogram and polygon laws of vectors",
+      "Resolution of vectors; unit vectors"
+    ],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Vectors",
+    "nebPriorityScore": 46,
+    "nebPriorityTier": "low",
+    "nebPriorityRank": 99,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Vectors), \"Scalar and Vector Products\" is a quantitative concept topic. It builds on: Triangle, parallelogram and polygon laws of vectors; Resolution of vectors; unit vectors. It completes the unit's conceptual chain. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Concept 1: Triangle law — head-to-tail addition; resultant is the closing vector.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Triangle, parallelogram and polygon laws of vectors and Resolution of vectors; unit vectors before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Concept 1: Triangle law — head-to-tail addition; resultant is the closing vector."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Triangle, parallelogram and polygon laws are three views of the same addition rule — use whichever suits the number of vectors. · The cross-term $2PQ\\cos\\theta$ is what makes vector addition different from ordinary addition. · A closed polygon of vectors ⇒ zero resultant ⇒ equilibrium. · Lami's theorem works only for three concurrent forces in equilibrium."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Master formula: $R = \\sqrt{P^2 + Q^2 + 2PQ\\cos\\theta}$ · Direction: $\\alpha = \\tan^{-1}\\!\\left(\\frac{Q\\sin\\theta}{P + Q\\cos\\theta}\\right)$ from $\\vec{P}$ · Equal vectors: $R = 2P\\cos(\\theta/2)$; $R = P$ when $\\theta = 120°$ · Resultant bounds: |P − Q| ≤ R ≤ P + Q — 5 N and 3 N give 2 to 8 N; the bounds come straight from cos θ = ±1."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Vectors → Diagrams → Diagram: Vector addition (Wikimedia Commons) → Diagram: Scalar vector products - figure 3"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Example 1 (Pythagoras case): a boat is rowed at 4 m/s across a river flowing at 3 m/s — resultant speed $= \\sqrt{4^2+3^2} = 5$ m/s at $\\tan^{-1}(3/4) \\approx 36.9°$ from the boat's heading. · Example 2 (equal vectors): two ropes each pull with 200 N at 60° apart — resultant $= 2(200)\\cos30° = 346$ N along the bisector; this is why wide angles waste pulling force. · Example 3 (equilibrium): a picture hung on a nail by two strings — each string tension found via the triangle of forces; as the strings become horizontal, tension grows without limit ($T = W/2\\cos\\theta$)."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Exam Tip 1: The parallelogram-law derivation (with figure, perpendicular drop, and the $\\sin^2+\\cos^2=1$ step) is a guaranteed derivation question — rehearse it in full written form. · Exam Tip 2: Numericals often combine resolution with the polygon law: resolve first, add components, only then quote $R$ and $\\alpha$. · Exam Tip 3: In 'show that the system is in equilibrium' questions, demonstrate the closed polygon OR both component sums equal to zero."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Resolution of vectors; unit vectors",
+      "Read the core definition: Concept 1: Triangle law — head-to-tail addition; resultant is the closing vector.",
+      "Study Vectors",
+      "Study Diagrams",
+      "Study Diagram: Vector addition (Wikimedia Commons)",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "C…",
+        "Co…"
+      ],
+      "mechanism": [
+        "Vectors",
+        "Diagrams",
+        "Diagram: Vector addition (Wikimedia Commons)",
+        "Diagram: Scalar vector products - figure 3"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "D…",
+        "Eq…",
+        "Res…",
+        "Lami…",
+        "Equil…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "E…",
+        "Ex…",
+        "Exa…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…",
+        "❌ '…"
+      ],
+      "workedPractice": [
+        "…",
+        "Q…",
+        "Q3…",
+        "Q4.…"
+      ],
+      "examFocus": [
+        "…",
+        "E…",
+        "Ex…",
+        "Exa…"
+      ]
+    },
+    "summary": "The triangle, parallelogram and polygon laws are the graphical and analytical foundations of vector addition. All three lead to the master resultant formula $R = \\sqrt{P^2+Q^2+2PQ\\cos\\theta}$ with direction $\\alpha = \\tan^{-1}(Q\\sin\\theta/(P+Q\\cos\\theta))$. Special cases ($0°$, $90°$, $180°$, equal vectors, 120°) cover most NEB numericals, while equilibrium problems use the closed polygon and Lami's theorem. The equilibrant ($-\\vec{R}$) balances the system. These laws are the working tools behind statics, navigation, and force analysis throughout physics."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "Q1. State the triangle law of vector addition and derive $R = \\sqrt{P^2+Q^2+2PQ\\cos\\theta}$.",
+      "Q2. Show that the parallelogram law and the triangle law are equivalent.",
+      "Q3. Two forces of 7 N and 5 N act at 60°. Find the magnitude and direction of the resultant.",
+      "Q4. State Lami's theorem and use it to find the tensions in two strings supporting a 50 N weight at 45° each."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Scalar and Vector Products\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Scalar and Vector Products — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Triangle, parallelogram and polygon laws are three views of the same addition rule — use whichever suits the number of vectors.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "The cross-term $2PQ\\cos\\theta$ is what makes vector addition different from ordinary addition.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "A closed polygon of vectors ⇒ zero resultant ⇒ equilibrium.",
+          "concept"
+        ],
+        [
+          "Key point 4",
+          "Lami's theorem works only for three concurrent forces in equilibrium.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Master formula: $R = \\sqrt{P^2 + Q^2 + 2PQ\\cos\\theta}$",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Direction: $\\alpha = \\tan^{-1}\\!\\left(\\frac{Q\\sin\\theta}{P + Q\\cos\\theta}\\right)$ from $\\vec{P}$",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "❌ 'The triangle law and parallelogram law give different resultants.' ✅ They are mathematically EQUIVALENT",
+          "the triangle is half the parallelogram, so the same diagonal/resultant appears in both."
+        ],
+        [
+          "❌ Measuring the angle between the two sides INSIDE the parallelogram. ✅ $\\theta$ is the angle between the vectors placed TAIL-TO-TAIL at the common origin",
+          "not the parallelogram's obtuse interior angle."
+        ],
+        [
+          "❌ 'The resultant of three vectors is always bigger than each.' ✅ Not necessarily",
+          "vectors can partially or fully cancel; a closed polygon gives $\\vec{R} = \\vec{0}$, smaller than every individual magnitude."
+        ],
+        [
+          "❌ 'The equilibrant is another name for the resultant.' ✅ They are OPPOSITE",
+          "equilibrant $\\vec{E} = -\\vec{R}$. Same magnitude, opposite direction — the force that balances the system."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Master formula: $R = \\sqrt{P^2 + Q^2 + 2PQ\\cos\\theta}$",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Direction: $\\alpha = \\tan^{-1}\\!\\left(\\frac{Q\\sin\\theta}{P + Q\\cos\\theta}\\right)$ from $\\vec{P}$",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Equal vectors: $R = 2P\\cos(\\theta/2)$; $R = P$ when $\\theta = 120°$",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Trick 1: 'Resultant equals either vector' + 'equal vectors' ⇒ angle 120° instantly.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Trick 2: For max/min resultant MCQs: $R_{max} = P+Q$ at 0°, $R_{min} = |P-Q|$ at 180°.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Trick 3: Perpendicular vectors ⇒ drop straight to Pythagoras; don't write the full formula.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Two equal vectors have a resultant equal to either vector. The angle between them is:",
+          "C"
+        ],
+        [
+          "Q2",
+          "The magnitude of the resultant of two forces P and Q is ALWAYS:",
+          "B"
+        ],
+        [
+          "Q3",
+          "If a number of vectors are represented head-to-tail by the sides of a polygon, the resultant is represented by:",
+          "C"
+        ],
+        [
+          "Q4",
+          "Three concurrent forces in equilibrium satisfy:",
+          "B"
+        ],
+        [
+          "Q5",
+          "The equilibrant of a force system has magnitude equal to the resultant and direction:",
+          "B"
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Scalar and Vector Products — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Scalar and Vector Products Vectors diagram",
+      "schematic": true,
+      "nodes": [
+        "Resolution of vectors; unit vectors",
+        "Scalar and Vector Products",
+        "Vectors",
+        "Diagrams",
+        "Diagram: Vector addition (Wikimedia Commons)",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Scalar and Vector Products — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Scalar and Vector Products labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Triangle, parallelogram and polygon laws are three views of the same addition rule — use whichever suits the number of vectors.",
+        "The cross-term $2PQ\\cos\\theta$ is what makes vector addition different from ordinary addition.",
+        "A closed polygon of vectors ⇒ zero resultant ⇒ equilibrium.",
+        "Master formula: $R = \\sqrt{P^2 + Q^2 + 2PQ\\cos\\theta}$",
+        "Direction: $\\alpha = \\tan^{-1}\\!\\left(\\frac{Q\\sin\\theta}{P + Q\\cos\\theta}\\right)$ from $\\vec{P}$"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Scalar and Vector Products",
+    "classification": "NEB low priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "The triangle, parallelogram and polygon laws are the graphical and analytical foundations of vector addition. All three lead to the master resultant formula $R = \\sqrt{P^2+Q^2+2PQ\\cos\\theta}$ with direction $\\alpha = \\tan^{-1}(Q\\sin\\theta/(P+Q\\cos\\theta))$. Special cases ($0°$, $90°$, $180°$, equal vectors, 120°) cover most NEB numericals, while equilibrium problems use the closed polygon and Lami's theorem. The equilibrant ($-\\vec{R}$) balances the system. These laws are the working tools behind statics, navigation, and force analysis throughout physics.",
+          "Concept 1: Triangle law — head-to-tail addition; resultant is the closing vector.",
+          "Concept 2: Parallelogram law — diagonal through the common origin; analytically identical to the triangle law.",
+          "Concept 3: Polygon law — generalisation to any number of coplanar vectors; closure ⇒ equilibrium.",
+          "Triangle, parallelogram and polygon laws are three views of the same addition rule — use whichever suits the number of vectors.",
+          "The cross-term $2PQ\\cos\\theta$ is what makes vector addition different from ordinary addition."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Vectors",
+          "Diagrams",
+          "Diagram: Vector addition (Wikimedia Commons)",
+          "Diagram: Scalar vector products - figure 3"
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Master formula: $R = \\sqrt{P^2 + Q^2 + 2PQ\\cos\\theta}$",
+          "Direction: $\\alpha = \\tan^{-1}\\!\\left(\\frac{Q\\sin\\theta}{P + Q\\cos\\theta}\\right)$ from $\\vec{P}$",
+          "Equal vectors: $R = 2P\\cos(\\theta/2)$; $R = P$ when $\\theta = 120°$",
+          "Resultant bounds: |P − Q| ≤ R ≤ P + Q — 5 N and 3 N give 2 to 8 N; the bounds come straight from cos θ = ±1.",
+          "Lami's theorem (equilibrium of 3 concurrent forces): $\\frac{F_1}{\\sin\\alpha} = \\frac{F_2}{\\sin\\beta} = \\frac{F_3}{\\sin\\gamma}$"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Example 1 (Pythagoras case): a boat is rowed at 4 m/s across a river flowing at 3 m/s — resultant speed $= \\sqrt{4^2+3^2} = 5$ m/s at $\\tan^{-1}(3/4) \\approx 36.9°$ from the boat's heading.",
+          "Example 2 (equal vectors): two ropes each pull with 200 N at 60° apart — resultant $= 2(200)\\cos30° = 346$ N along the bisector; this is why wide angles waste pulling force.",
+          "Example 3 (equilibrium): a picture hung on a nail by two strings — each string tension found via the triangle of forces; as the strings become horizontal, tension grows without limit ($T = W/2\\cos\\theta$).",
+          "Example 4 (120° result): three equal forces F acting at 120° around a point give zero resultant — the geometry behind symmetric three-leg stands and tripod stability."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ 'The triangle law and parallelogram law give different resultants.' ✅ They are mathematically EQUIVALENT — the triangle is half the parallelogram, so the same diagonal/resultant appears in both.",
+          "❌ Measuring the angle between the two sides INSIDE the parallelogram. ✅ $\\theta$ is the angle between the vectors placed TAIL-TO-TAIL at the common origin — not the parallelogram's obtuse interior angle.",
+          "❌ 'The resultant of three vectors is always bigger than each.' ✅ Not necessarily — vectors can partially or fully cancel; a closed polygon gives $\\vec{R} = \\vec{0}$, smaller than every individual magnitude.",
+          "❌ 'The equilibrant is another name for the resultant.' ✅ They are OPPOSITE: equilibrant $\\vec{E} = -\\vec{R}$. Same magnitude, opposite direction — the force that balances the system."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Trick 1: 'Resultant equals either vector' + 'equal vectors' ⇒ angle 120° instantly.",
+          "Trick 2: For max/min resultant MCQs: $R_{max} = P+Q$ at 0°, $R_{min} = |P-Q|$ at 180°.",
+          "Trick 3: Perpendicular vectors ⇒ drop straight to Pythagoras; don't write the full formula.",
+          "Exam Tip 1: The parallelogram-law derivation (with figure, perpendicular drop, and the $\\sin^2+\\cos^2=1$ step) is a guaranteed derivation question — rehearse it in full written form.",
+          "Exam Tip 2: Numericals often combine resolution with the polygon law: resolve first, add components, only then quote $R$ and $\\alpha$."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "Q1. State the triangle law of vector addition and derive $R = \\sqrt{P^2+Q^2+2PQ\\cos\\theta}$.",
+          "Q2. Show that the parallelogram law and the triangle law are equivalent."
+        ]
+      }
+    ]
+  }
 }

@@ -189,5 +189,439 @@
   "importantStatements": [
     "The general second-degree equation in x and y represents a pair of straight lines when the expression factors into two linear factors in x and y.",
     "For a homogeneous equation of second degree, the two component lines always pass through the origin."
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Pair of straight lines: general equation of second degree in x and y, condition for representing a pair of lines, homogenous second-degree equation in x and y, angle between pair of lines, bisectors of the angles between pair of lines — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Pair of straight lines: general equation of second degree in x and y, condition for representing a pair of lines, homogenous second-degree equation in x and y, angle between pair of lines, bisectors of the angles between pair of lines Analytic Geometry diagram",
+      "schematic": true,
+      "nodes": [
+        "Straight line: length of perpendicular from a given point to a given line, bisectors of the angles between two straight lines",
+        "Pair of straight lines: general equation of second degree in x and y, condition for representing a pair of lines, homogenous second-degree equation in x and y, angle between pair of lines, bisectors of the angles between pair of lines",
+        "Pair of straight lines: general equation of second degree in x and y, condition for representing a pair of lines, homogenous second-degree equation in x and y, angle between pair of lines, bisectors of the angles between pair of lines",
+        "3. Formula sheet",
+        "4. Methods and standard forms",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Pair of straight lines: general equation of second degree in x and y, condition for representing a pair of lines, homogenous second-degree equation in x and y, angle between pair of lines, bisectors of the angles between pair of lines — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Pair of straight lines: general equation of second degree in x and y, condition for representing a pair of lines, homogenous second-degree equation in x and y, angle between pair of lines, bisectors of the angles between pair of lines labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "• Pair of straight lines: general equation of second degree in x",
+        "• Condition for representing a pair of lines",
+        "• Homogenous second-degree equation in x",
+        "d = |ax₁+by₁+c|/√(a²+b²)",
+        "h² ≥ ab ⟺ real pair"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "mathematics",
+    "unitId": "analytic-geometry",
+    "syllabusIndex": 17,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Straight line: length of perpendicular from a given point to a given line, bisectors of the angles between two straight lines"
+    ],
+    "leadsTo": [
+      "Coordinates in space: points in space, distance between two points, direction cosines and ratios of a line"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "mathematics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Analytic Geometry",
+    "nebPriorityScore": 54,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 17,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Mathematics (Analytic Geometry), \"Pair of straight lines: general equation of second degree in x and y, condition for representing a pair of lines, homogenous second-degree equation in x and y, angle between pair of lines, bisectors of the angles between pair of lines\" is a quantitative concept topic. It builds on: Straight line: length of perpendicular from a given point to a given line, bisectors of the angles between two straight lines. It prepares the learner for: Coordinates in space: points in space, distance between two points, direction cosines and ratios of a line. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "General second-degree equation: ax² + 2hxy + by² + 2gx + 2fy + c = 0 represents a pair of lines when its discriminant condition abc + 2fgh − af² − bg² − ch² = 0 holds. Example: x² − y² = 0 factors as (x+y)(x−y) — two lines through the origin.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Straight line: length of perpendicular from a given point to a given line, bisectors of the angles between two straight lines before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "General second-degree equation: ax² + 2hxy + by² + 2gx + 2fy + c = 0 represents a pair of lines when its discriminant condition abc + 2fgh − af² − bg² − ch² = 0 holds. Example: x² − y² = 0 factors as (x+y)(x−y) — two lines through the origin."
+      },
+      {
+        "stage": "Key principles",
+        "content": "• Pair of straight lines: general equation of second degree in x · • Condition for representing a pair of lines · • Homogenous second-degree equation in x · • Angle between pair of lines"
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "d = |ax₁+by₁+c|/√(a²+b²) · h² ≥ ab ⟺ real pair · l²+m²+n² = 1"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Pair of straight lines: general equation of second degree in x and y, condition for representing a pair of lines, homogenous second-degree equation in x and y, angle between pair of lines, bisectors of the angles between pair of lines → 3. Formula sheet → 4. Methods and standard forms → 5. Figures and graphs"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Covers only: pair of straight lines: general equation of second degree in x, condition for representing a pair of lines, homogenous second-degree equation in x, angle between pair of lines (within Analytic Geometry). · Out of scope here: topics of neighbouring units in Mathematics — don't mix them. · State the limit / condition where a formula or rule stops being valid before applying it."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Worked: identify given → pick sub-concept → apply standard form → check units / edges. · define + example each sub-idea: pair of straight lines: general equation of second degree in x, condition for representing a pair of lines, homogenous second-degree equation in x, angle between pair of lines. · one worked example for \"Pair of straight lines: general equation of second degree…\" — check units / edge cases."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Pair of lines through origin: factor the homogeneous quadratic — h²−ab decides real/coincident/imaginary. · Angle between the lines: tanθ = 2√(h²−ab)/|a+b|; perpendicular ⇔ a+b = 0. · Trick 1: ax² + 2hxy + by² = 0 through the origin → factorise by treating as quadratic in (y/x); slopes m1m2 = a/b, m1 + m2 = −2h/b."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Straight line: length of perpendicular from a given point to a given line, bisectors of the angles between two straight lines",
+      "Read the core definition: General second-degree equation: ax² + 2hxy + by² + 2gx + 2fy + c = 0 represents a pair of lines when its discriminant condition abc + 2fgh −…",
+      "Study Pair of straight lines: general equation of second degree in x and y, condition for representing a pair of lines, homogenous second-degree equation in x and y, angle between pair of lines, bisectors of the angles between pair of lines",
+      "Study 3. Formula sheet",
+      "Study 4. Methods and standard forms",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "G…",
+        "Fa…"
+      ],
+      "mechanism": [
+        "Pair of straight lines: general equation of second degree in x and y, condition for representing a pair of lines, homogenous second-degree equation in x and y, angle between pair of lines, bisectors of the angles between pair of lines",
+        "3. Formula sheet",
+        "4. Methods and standard forms",
+        "5. Figures and graphs"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "h…",
+        "l²…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "O…",
+        "St…",
+        "Lim…"
+      ],
+      "applications": [
+        "…",
+        "d…",
+        "on…",
+        "rec…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…"
+      ],
+      "workedPractice": [
+        "…",
+        "Q…",
+        "Q3…",
+        "Q4.…"
+      ],
+      "examFocus": [
+        "…",
+        "A…",
+        "Tr…",
+        "Tri…"
+      ]
+    },
+    "summary": "Pair of straight lines: general equation of second degree… (Analytic Geometry, Mathematics, class-11-notes) covers Pair of straight lines: general equation of second degree in x, condition for representing a pair of lines, homogenous second-degree equation in x. Master the standard form, the sub-ideas and one worked example; most exam questions on this topic are built from exactly these."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "Q1. **NEB-style (5m):** Show that 2x$^2$ + 5xy + 3y$^2$ = 0 represents a pair of real straight lines and find them. **Solution.** Condition: $h^2-ab=\\frac{25}{4}-6=\\frac14>0$ ✓ real pair. Factor: $2x^2+5xy+3y^2=(2x+3y)(x+y)$ ⟹ lines $2x+3y=0$ and $x+y=0$, both through the origin. Check by expansion: $2x^2+2xy+3xy+3y^2$ ✓. Deep point: a homogeneous second-degree equation always passes through the origin - the pair's vertex is fixed there; the discriminant condition $h^2\\ge ab$ decides real versus imaginary lines.",
+      "Q2. **NEB-style (5m):** For which values of k does x$^2$ - kxy + 9y$^2$ = 0 represent a pair of real lines? **Solution.** Here $a=1$, $h=-\\frac{k}{2}$, $b=9$; condition $h^2\\ge ab$: $\\frac{k^2}{4}\\ge9$ ⟹ $|k|\\ge6$, i.e. $k\\le-6$ or $k\\ge6$. Boundary: $k=\\pm6$ gives $h^2=ab$ - coincident lines (a perfect square: $(x\\mp3y)^2$). Deep point: the inequality's boundary is the coincidence case - the pair degenerates to a double line exactly when the discriminant vanishes, the quadratic-form analogue of a repeated root.",
+      "Q3. **NEB-style (6m):** Find the angle between the pair of lines 3x$^2$ - 8xy - 3y$^2$ = 0. **Solution.** $a=3$, $h=-4$, $b=-3$: $h^2-ab=16+9=25$, $\\sqrt{h^2-ab}=5$. $\\tan\\theta=\\frac{2\\sqrt{h^2-ab}}{|a+b|}=\\frac{10}{|0|}$ ⟹ denominator zero ⟹ $\\theta=90°$ - the lines are perpendicular. Confirm by factoring: $3x^2-8xy-3y^2=(3x+y)(x-3y)$ ⟹ slopes $-3$ and $\\frac13$ ⟹ product $-1$ ✓. Deep point: perpendicularity of a pair is $a+b=0$ - the tangent formula's infinite value is the vertical-angle case read through the formula's failure mode.",
+      "Q4. **NEB-style (5m):** Factor 6x$^2$ - xy - y$^2$ = 0 into its pair of lines and state their slopes. **Solution.** $6x^2-xy-y^2=(3x+y)(2x-y)$ ⟹ lines $3x+y=0$ (slope $-3$) and $2x-y=0$ (slope 2). Slope check via $m_1+m_2=-\\frac{2h}{b}=\\frac{1}{-1}=-1$ and $m_1m_2=\\frac{a}{b}=\\frac{6}{-1}=-6$: $-3+2=-1$ ✓, $(-3)(2)=-6$ ✓. Deep point: the slope relations $\\sum m=-2h/b$, $\\prod m=a/b$ (from substituting $y=mx$) verify a factoring without re-expanding - two one-line checks against two expansion-prone multiplications.",
+      "Q5. **NEB-style (6m):** Find the equations of the bisectors of the angles between the pair 2x$^2$ + 5xy + 3y$^2$ = 0. **Solution.** The pair's lines: $2x+3y=0$, $x+y=0$; standardise: $-2x-3y=0$ and $-x-y=0$ (constants 0 - homogeneous lines need no constant fix). Normalisers $\\sqrt{13}$ and $\\sqrt2$. Bisectors: $\\frac{-2x-3y}{\\sqrt{13}}=\\pm\\frac{-x-y}{\\sqrt2}$; rationalise: $\\sqrt2(-2x-3y)=\\pm\\sqrt{13}(x+y)$ ⟹ $(-2\\sqrt2\\mp\\sqrt{13})x+(-3\\sqrt2\\mp\\sqrt{13})y=0$ - two bisectors through the origin, perpendicular as required. Deep point: homogeneous pairs have bisectors through the origin (the pair's vertex); irrational coefficients are normal here - the bisector formula does not promise integers."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Pair of straight lines: general equation of second degree in x and y, condition for representing a pair of lines, homogenous second-degree equation in x and y, angle between pair of lines, bisectors of the angles between pair of lines\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Pair of straight lines: general equation of second degree in x and y, condition for representing a pair of lines, homogenous second-degree equation in x and y, angle between pair of lines, bisectors of the angles between pair of lines — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "• Pair of straight lines: general equation of second degree in x",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "• Condition for representing a pair of lines",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "• Homogenous second-degree equation in x",
+          "concept"
+        ],
+        [
+          "Key point 4",
+          "• Angle between pair of lines",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "d = |ax₁+by₁+c|/√(a²+b²)",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "h² ≥ ab ⟺ real pair",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error"
+        ],
+        [
+          "Common error",
+          "❌ answer with no steps → ✅ show each step and box the result."
+        ],
+        [
+          "❌ skip the key fact → ✅ line",
+          "point–slope y − y₁ = m(x − x₁); perpendicular distance from (x₁,y₁) to ax+by+c=0 is |ax₁+by₁+c|/√(a²+b²).."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "d = |ax₁+by₁+c|/√(a²+b²)",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "h² ≥ ab ⟺ real pair",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "l²+m²+n² = 1",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Trick 1: ax² + 2hxy + by² = 0 through the origin → factorise by treating as quadratic in (y/x); slopes m1m2 = a/b, m1 + m2 = −2h/b.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Trick 2: General second-degree represents a pair of lines when abc + 2fgh − af² − bg² − ch² = 0 — memorise as 'abc + 2fgh − af² − bg² − ch²'.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Trick 3: Angle between the lines: tan θ = 2√(h² − ab)/(a + b); perpendicular when a + b = 0; parallel when h² = ab.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "ax² + 2hxy + by² = 0 always represents:",
+          "B",
+          "Homogeneous second-degree equation factors into two lines through O."
+        ],
+        [
+          "Q2",
+          "Lines are perpendicular when:",
+          "B",
+          "Sum of x² and y² coefficients zero."
+        ],
+        [
+          "Q3",
+          "Lines are coincident when:",
+          "A",
+          "Zero discriminant → single (double) line."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Pair of straight lines: general equation of second degree in x and y, condition for representing a pair of lines, homogenous second-degree equation in x and y, angle between pair of lines, bisectors of the angles between pair of lines — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Pair of straight lines: general equation of second degree in x and y, condition for representing a pair of lines, homogenous second-degree equation in x and y, angle between pair of lines, bisectors of the angles between pair of lines Analytic Geometry diagram",
+      "schematic": true,
+      "nodes": [
+        "Straight line: length of perpendicular from a given point to a given line, bisectors of the angles between two straight lines",
+        "Pair of straight lines: general equation of second degree in x and y, condition for representing a pair of lines, homogenous second-degree equation in x and y, angle between pair of lines, bisectors of the angles between pair of lines",
+        "Pair of straight lines: general equation of second degree in x and y, condition for representing a pair of lines, homogenous second-degree equation in x and y, angle between pair of lines, bisectors of the angles between pair of lines",
+        "3. Formula sheet",
+        "4. Methods and standard forms",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Pair of straight lines: general equation of second degree in x and y, condition for representing a pair of lines, homogenous second-degree equation in x and y, angle between pair of lines, bisectors of the angles between pair of lines — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Pair of straight lines: general equation of second degree in x and y, condition for representing a pair of lines, homogenous second-degree equation in x and y, angle between pair of lines, bisectors of the angles between pair of lines labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "• Pair of straight lines: general equation of second degree in x",
+        "• Condition for representing a pair of lines",
+        "• Homogenous second-degree equation in x",
+        "d = |ax₁+by₁+c|/√(a²+b²)",
+        "h² ≥ ab ⟺ real pair"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Pair of straight lines: general equation of second degree in x and y, condition for representing a pair of lines, homogenous second-degree equation in x and y, angle between pair of lines, bisectors of the angles between pair of lines",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "General second-degree equation: ax² + 2hxy + by² + 2gx + 2fy + c = 0 represents a pair of lines when its discriminant condition abc + 2fgh − af² − bg² − ch² = 0 holds. Example: x² − y² = 0 factors as (x+y)(x−y) — two lines through the origin.",
+          "Factoring test: a homogeneous second-degree equation ax² + 2hxy + by² = 0 always factors into two lines through the origin — solve for the slope ratio. Example: x² − 3xy + 2y² = 0 gives (x − y)(x − 2y) = 0: slopes 1 and 2.",
+          "Angle between the pair: tan θ = 2√(h² − ab)/(a + b) — the angle lives in the quadratic's coefficients; perpendicularity needs a + b = 0. Example: x² − y² = 0 has a + b = 0, so the lines are perpendicular.",
+          "• Pair of straight lines: general equation of second degree in x",
+          "• Condition for representing a pair of lines"
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Pair of straight lines: general equation of second degree in x and y, condition for representing a pair of lines, homogenous second-degree equation in x and y, angle between pair of lines, bisectors of the angles between pair of lines",
+          "3. Formula sheet",
+          "4. Methods and standard forms",
+          "5. Figures and graphs",
+          "The general second-degree equation in x and y represents a pair of straight lines when the expression factors into two linear factors in x and y.",
+          "For a homogeneous equation of second degree, the two component lines always pass through the origin."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "d = |ax₁+by₁+c|/√(a²+b²)",
+          "h² ≥ ab ⟺ real pair",
+          "l²+m²+n² = 1"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Worked: identify given → pick sub-concept → apply standard form → check units / edges."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ answer with no steps → ✅ show each step and box the result.",
+          "❌ skip the key fact → ✅ line: point–slope y − y₁ = m(x − x₁); perpendicular distance from (x₁,y₁) to ax+by+c=0 is |ax₁+by₁+c|/√(a²+b²).."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Trick 1: ax² + 2hxy + by² = 0 through the origin → factorise by treating as quadratic in (y/x); slopes m1m2 = a/b, m1 + m2 = −2h/b.",
+          "Trick 2: General second-degree represents a pair of lines when abc + 2fgh − af² − bg² − ch² = 0 — memorise as 'abc + 2fgh − af² − bg² − ch²'.",
+          "Trick 3: Angle between the lines: tan θ = 2√(h² − ab)/(a + b); perpendicular when a + b = 0; parallel when h² = ab.",
+          "Pair of lines through origin: factor the homogeneous quadratic — h²−ab decides real/coincident/imaginary.",
+          "Angle between the lines: tanθ = 2√(h²−ab)/|a+b|; perpendicular ⇔ a+b = 0."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "Q1. **NEB-style (5m):** Show that 2x$^2$ + 5xy + 3y$^2$ = 0 represents a pair of real straight lines and find them. **Solution.** Condition: $h^2-ab=\\frac{25}{4}-6=\\frac14>0$ ✓ real pair. Factor: $2x^2+5xy+3y^2=(2x+3y)(x+y)$ ⟹ lines $2x+3y=0$ and $x+y=0$, both through the origin. Check by expansion: $2x^2+2xy+3xy+3y^2$ ✓. Deep point: a homogeneous second-degree equation always passes through the origin - the pair's vertex is fixed there; the discriminant condition $h^2\\ge ab$ decides real versus imaginary lines.",
+          "Q2. **NEB-style (5m):** For which values of k does x$^2$ - kxy + 9y$^2$ = 0 represent a pair of real lines? **Solution.** Here $a=1$, $h=-\\frac{k}{2}$, $b=9$; condition $h^2\\ge ab$: $\\frac{k^2}{4}\\ge9$ ⟹ $|k|\\ge6$, i.e. $k\\le-6$ or $k\\ge6$. Boundary: $k=\\pm6$ gives $h^2=ab$ - coincident lines (a perfect square: $(x\\mp3y)^2$). Deep point: the inequality's boundary is the coincidence case - the pair degenerates to a double line exactly when the discriminant vanishes, the quadratic-form analogue of a repeated root."
+        ]
+      }
+    ]
+  }
 }
