@@ -57,5 +57,60 @@
     "provider": "sybil",
     "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
     "createdAt": "2026-12-25T17:10:14Z"
+  },
+  {
+    "question": "A satellite moves in a circular orbit around the Earth at a distance equal to Earth's radius R from the centre. If the radius of its orbit is doubled, what happens to its orbital speed? (A) It remains the same (B) It becomes √2 times the original speed (C) It becomes 1/√2 times the original speed (D) It becomes half the original speed",
+    "answer": "C. It becomes 1/√2 times the original speed",
+    "explanation": "First, for a circular orbit the gravitational force provides the centripetal force: GMm/r^2 = mv^2/r. Second, solving for v gives v = sqrt(GM/r). Third, if r is doubled, v becomes sqrt(GM/(2r)) = v_original/√2, so the speed becomes 1/√2 times the original speed.",
+    "kind": "cee",
+    "subject": "physics",
+    "classLevel": "class-11",
+    "provider": "sybil",
+    "model": "RecursiveSI/flint-v1.1",
+    "createdAt": "2026-12-26T01:45:58Z"
+  },
+  {
+    "question": "A silicon p‑n junction diode is formed by doping the p‑side with an acceptor concentration N_a = 5×10^15 cm⁻³ and the n‑side with a donor concentration N_d = 5×10^13 cm⁻³. At room temperature (T = 300 K) and with no applied bias, what is the built‑in potential V_bi across the junction?",
+    "answer": "C) 0.55 V",
+    "explanation": "First, use the relation V_bi = (kT/q) ln[(N_a N_d)/n_i²]. The intrinsic carrier concentration of silicon at 300 K is n_i ≈ 1.5×10¹⁰ cm⁻³, so n_i² ≈ 2.25×10²⁰. Next, calculate the product N_a N_d = (5×10¹⁵)(5×10¹³) = 2.5×10²⁹. Divide by n_i²: (2.5×10²⁹)/(2.25×10²⁰) ≈ 1.11×10⁹. Take the natural logarithm: ln(1.11×10⁹) ≈ 21.13. Finally, multiply by kT/q: kT/q ≈ 0.02585 V at 300 K. Thus V_bi ≈ 0.02585 V × 21.13 ≈ 0.546 V, which rounds to 0.55 V, corresponding to option C.",
+    "kind": "cee",
+    "subject": "physics",
+    "classLevel": "class-12",
+    "provider": "sybil",
+    "model": "openai/gpt-oss-20b",
+    "createdAt": "2026-12-26T01:46:29Z"
+  },
+  {
+    "question": "A force of 10 N acts on an object and moves it through a distance of 5 m in a direction making 60° with the force. The work done by the force is\nA) 25 J\nB) 43.3 J\nC) 50 J\nD) 75 J",
+    "answer": "A: 25 J",
+    "explanation": "First, the work done by a constant force is W = F s cosθ. Second, substituting F = 10 N, s = 5 m, and θ = 60° gives W = 10 × 5 × cos60° = 50 × 0.5 = 25 J. Third, since 25 J matches option A, the correct answer is A.",
+    "kind": "cee",
+    "subject": "physics",
+    "classLevel": "class-11",
+    "provider": "sybil",
+    "model": "RecursiveSI/flint-v1.1",
+    "createdAt": "2026-12-26T01:47:14Z"
+  },
+  {
+    "question": "A coil of 20 turns experiences a change in magnetic flux from 5 Wb to 2 Wb in 0.5 s. What is the magnitude of the average induced emf in the coil?",
+    "answer": "D) 120 V",
+    "explanation": "First, recall Faraday’s law for average emf: emf = N·|ΔΦ|/Δt. Second, calculate the change in flux: ΔΦ = 5 Wb – 2 Wb = 3 Wb. Third, substitute N = 20, ΔΦ = 3 Wb and Δt = 0.5 s into the formula: emf = 20·3 / 0.5 = 120 V, so the magnitude is 120 V.",
+    "kind": "cee",
+    "subject": "physics",
+    "classLevel": "class-12",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T01:47:53Z"
+  },
+  {
+    "question": "An ambulance siren emits a sound of frequency 500 Hz and moves directly toward a stationary observer at 20 m/s. Taking the speed of sound in air as 340 m/s, what is the frequency of the sound heard by the observer?\n\nA) 470 Hz\nB) 500 Hz\nC) 531 Hz\nD) 560 Hz",
+    "answer": "C) 531 Hz",
+    "explanation": "This is an application of the Doppler effect for a moving source and stationary observer.\n\nFirst, identify the correct formula: when the source moves toward a stationary observer, the observed frequency is f' = f × v / (v − vs), where f = 500 Hz is the source frequency, v = 340 m/s is the speed of sound, and vs = 20 m/s is the speed of the source.\n\nSecond, substitute the values: f' = 500 × 340 / (340 − 20) = 500 × 340 / 320.\n\nThird, compute: 340/320 = 1.0625, so f' = 500 × 1.0625 = 531.25 Hz ≈ 531 Hz. Since the source approaches the observer, the pitch must increase above 500 Hz, which rules out options A, B and D; only option C is both greater than 500 Hz and numerically correct.",
+    "kind": "cee",
+    "subject": "physics",
+    "classLevel": "class-11",
+    "provider": "sybil",
+    "model": "zai-org/GLM-5.3-Flash",
+    "createdAt": "2026-12-26T01:49:56Z"
   }
 ]

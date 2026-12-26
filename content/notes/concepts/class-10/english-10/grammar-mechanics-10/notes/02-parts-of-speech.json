@@ -6,10 +6,111 @@
   "relevance": 97,
   "generatedAt": "2026-12-16T10:44:00Z",
   "notes": [
-    "## Parts of Speech and Their Functions\n\nThe eight parts of speech form the building blocks of English sentences. Mastery requires recognizing words by function, not just memorizing categories.\n\n### The Eight Categories\n| Part | Function | Examples |\n|---|---|---|\n| Noun | Person, place, thing, idea | book, Nepal, happiness |\n| Pronoun | Replaces noun | he, she, it, they |\n| Verb | Action or state | run, is, become |\n| Adjective | Modifies noun | beautiful, three, this |\n| Adverb | Modifies verb/adj/adv | quickly, very, well |\n| Preposition | Shows relation | in, on, at, between |\n| Conjunction | Joins elements | and, but, although |\n| Interjection | Emotion/exclamation! Wow!, Alas! |\n\n### Key Rules\n- **Articles**: a/an (indefinite), the (definite) — only with nouns\n- **Prepositional phrases**: preposition + noun object = adjective/adverb phrase\n- **Verbs**: must agree with subject (singular/plural)\n- **Adverbs vs Adjectives**: adverb modifies verb; adjective modifies noun\n\n### Common Errors\n- Using adjective where adverb needed: \"She sings beautiful\" → \"beautifully\"\n- Wrong pronoun case: \"between you and me\" not \"I\"\n- Subject-verb agreement mismatch: \"The list of items are long\" → \"is\"\n\n## Practice Questions\n1. Label all parts of speech in given sentences\n2. Convert adjectives to adverbs where appropriate\n3. Identify function of underlined words"
+    "Parts of speech are the eight functional classes into which every English word falls according to the job it performs in a sentence: noun, pronoun, verb, adjective, adverb, preposition, conjunction and interjection. The classification is functional rather than fixed, because the same word can belong to different classes in different sentences—'book' is a noun in 'Give me the book' but a verb in 'Book the ticket now'.",
+    "Nouns name persons, places, things or ideas (teacher, Pokhara, table, honesty) and function as subjects, objects, complements, appositives or objects of prepositions. Pronouns (he, she, it, they, who, someone, myself) substitute for nouns to avoid repetition and must agree with their antecedents in number, gender and person. Verbs express action (run, write), occurrence (happen, become) or state (be, seem, have) and carry the tense, aspect and voice of the clause; every complete sentence needs a finite verb.",
+    "Adjectives modify nouns or pronouns and answer the questions which, what kind, how many or whose (beautiful garden, three books, this pen, Nepali culture). Adverbs modify verbs, adjectives, other adverbs or whole sentences and answer how, when, where, how often or to what degree (runs quickly, very tall, always late, fortunately). Prepositions (in, on, under, between, during, despite) link a noun or pronoun to another element and introduce prepositional phrases that act as adjectives or adverbs.",
+    "Conjunctions join words, phrases or clauses: coordinating conjunctions (for, and, nor, but, or, yet, so) join equal units, subordinating conjunctions (because, although, if, when, unless, since) introduce dependent clauses, and correlative pairs (either…or, neither…nor, not only…but also) work together. Interjections (Oh! Alas! Wow! Hurrah!) express sudden feeling and stand apart from the grammatical structure, usually set off by a comma or exclamation mark.",
+    "The decisive test is the word's function in context. If a word names, it is a noun; if it replaces a noun, a pronoun; if it asserts or shows state, a verb; if it describes a noun, an adjective; if it describes anything else, an adverb. Many words shift class freely: 'fast' is an adjective in 'a fast train', an adverb in 'he runs fast', and a noun in 'break your fast'. Similarly 'water' is a noun in 'drink water' and a verb in 'water the plants'.",
+    "Determiners (a, an, the, this, some, my, every) are often treated as a separate modern class, but in the NEB framework they are handled under adjectives. Words such as 'to' can be a preposition ('to school') or an infinitive marker ('to go'), and 'that' can be a demonstrative adjective, a demonstrative pronoun or a subordinating conjunction. Always identify the word's syntactic role before labelling it.",
+    "Correct identification of parts of speech supports every other grammar topic: subject–verb agreement depends on locating the noun subject and finite verb; tense choice depends on recognizing verbs; article use depends on identifying nouns; and sentence transformation (active to passive, direct to indirect speech) depends on knowing which words are verbs, objects and modifiers. Errors such as 'She sings good' (adjective for adverb) or 'Me and him went' (object pronoun for subject pronoun) arise from misidentifying function."
   ],
   "examShortTricks": [
     "Word test → Can 'very' go before it? If yes, likely adverb or adjective",
     "Subject = who/does action first; Verb = what happens; Object = receives action"
+  ],
+  "keyPoints": [
+    "There are eight parts of speech: noun, pronoun, verb, adjective, adverb, preposition, conjunction and interjection.",
+    "Classification is by function in the sentence, not by the word in isolation; many words shift class (book, fast, water, that).",
+    "Nouns and pronouns serve as subjects and objects; verbs carry tense and agreement; adjectives modify nouns; adverbs modify verbs, adjectives and other adverbs.",
+    "Prepositions link nouns/pronouns to other elements; conjunctions join words, phrases or clauses; interjections express sudden emotion.",
+    "Determiners and demonstratives are usually taught under adjectives in the NEB syllabus.",
+    "Identifying parts of speech correctly is the foundation for agreement, tense, articles, voice and reported speech."
+  ],
+  "examples": [
+    "{'sentence': 'The diligent student answered every question correctly.', 'analysis': \"'The' and 'diligent' are adjectives modifying the noun 'student'; 'student' is the subject noun; 'answered' is the finite verb; 'every' is a determiner/adjective modifying 'question'; 'question' is the object noun; 'correctly' is an adverb modifying the verb 'answered'.\"}",
+    "{'sentence': 'Oh! She and I will meet them at the station tomorrow.', 'analysis': \"'Oh!' is an interjection; 'She' and 'I' are subject pronouns joined by the coordinating conjunction 'and'; 'will meet' is the verb phrase; 'them' is the object pronoun; 'at' is a preposition introducing the phrase 'at the station'; 'the' is an adjective/determiner; 'tomorrow' is an adverb of time.\"}",
+    "{'sentence': 'Although it was raining heavily, we continued our journey.', 'analysis': \"'Although' is a subordinating conjunction introducing the dependent clause 'it was raining heavily'; 'it' is a pronoun subject; 'was raining' is the verb; 'heavily' is an adverb modifying the verb; 'we' is a pronoun subject; 'continued' is the verb; 'our' is a possessive adjective; 'journey' is the object noun.\"}",
+    "{'sentence': 'Fast runners finish fast, but they do not finish first without practice.', 'analysis': \"The same word 'fast' appears as an adjective in 'fast runners' (modifying the noun 'runners') and as an adverb in 'finish fast' (modifying the verb 'finish'); 'first' functions as an adverb; 'but' is a coordinating conjunction; 'without' is a preposition; 'practice' is a noun functioning as its object.\"}"
+  ],
+  "examNotes": [
+    "NEB board questions frequently ask you to underline and name the part of speech of a highlighted word in a sentence—always test the word's function in that sentence, not its dictionary category.",
+    "Expect transformation and error-correction items where the error is a wrong part of speech, e.g. 'He drives careful' → 'He drives carefully' (adverb needed).",
+    "When a word is repeated in different roles (fast, water, book, that), examiners test whether you can distinguish adjective from adverb or noun from verb; practise contrastive sentence pairs.",
+    "In fill-in-the-blank grammar items, decide first what grammatical slot is empty (subject, verb, modifier) and then choose the matching part of speech.",
+    "Write answers in complete, clearly labelled form—state the word, its part of speech and its function (e.g. 'quickly — adverb modifying the verb ran') to secure full marks."
+  ],
+  "confusion": [
+    "{'mistake': \"Treating a word's part of speech as permanent (e.g. calling 'book' always a noun).\", 'fix': \"Identify the word's function in the specific sentence; 'Book the ticket' uses 'book' as a verb and 'a booked seat' uses it as an adjective/participle.\"}",
+    "{'mistake': \"Using an adjective where an adverb is required, as in 'She sings good' or 'He runs quick'.\", 'fix': \"If the word modifies a verb, it must be an adverb: 'She sings well', 'He runs quickly'. Linking verbs (be, seem, become, feel) take adjectives: 'She feels happy'.\"}",
+    "{'mistake': \"Confusing prepositions with conjunctions or infinitive markers, especially 'to' and 'that'.\", 'fix': \"A preposition is followed by a noun/pronoun/gerund ('to school', 'to him'); 'to' before a base verb is an infinitive marker ('to go'); 'that' introducing a clause with its own subject and verb is a conjunction.\"}",
+    "{'mistake': \"Classifying 'this', 'some', 'my', 'every' as pronouns when they stand before a noun.\", 'fix': \"Before a noun they are determiners/adjectives ('this book', 'my pen'); standing alone in place of a noun they are pronouns ('This is mine').\"}"
+  ],
+  "mcs": [
+    {
+      "question": "In the sentence 'The old man walked slowly across the bridge', which word is an adverb?",
+      "options": [
+        "old",
+        "walked",
+        "slowly",
+        "bridge"
+      ],
+      "answer": "C",
+      "explanation": "'Slowly' modifies the verb 'walked', answering the question 'how?', so it is an adverb. 'Old' is an adjective modifying 'man'; 'walked' is the verb; 'bridge' is a noun."
+    },
+    {
+      "question": "Identify the part of speech of the underlined word: 'She has a beautiful voice.' (underlined: beautiful)",
+      "options": [
+        "Adverb",
+        "Adjective",
+        "Noun",
+        "Pronoun"
+      ],
+      "answer": "B",
+      "explanation": "'Beautiful' describes the noun 'voice', so it functions as an adjective."
+    },
+    {
+      "question": "Which sentence uses 'fast' as an adverb?",
+      "options": [
+        "He took a fast train.",
+        "He runs fast.",
+        "He broke his fast at noon.",
+        "The fast was observed strictly."
+      ],
+      "answer": "B",
+      "explanation": "In 'He runs fast', 'fast' modifies the verb 'runs', so it is an adverb. In option A it modifies the noun 'train' (adjective); in C and D it is a noun."
+    },
+    {
+      "question": "In 'Although it was late, we continued working', the word 'Although' is a:",
+      "options": [
+        "Preposition",
+        "Coordinating conjunction",
+        "Subordinating conjunction",
+        "Interjection"
+      ],
+      "answer": "C",
+      "explanation": "'Although' introduces the dependent clause 'it was late' and joins it to the main clause, so it is a subordinating conjunction."
+    },
+    {
+      "question": "Choose the correct sentence.",
+      "options": [
+        "She sings very good.",
+        "She sings very well.",
+        "She sings very goodly.",
+        "She sings very goodness."
+      ],
+      "answer": "B",
+      "explanation": "The word modifies the verb 'sings', so an adverb is needed: 'well' is the adverb form of 'good'. 'Good' is an adjective and cannot modify a verb."
+    },
+    {
+      "question": "Which word in 'Wow! What a wonderful performance!' is an interjection?",
+      "options": [
+        "What",
+        "wonderful",
+        "performance",
+        "Wow"
+      ],
+      "answer": "D",
+      "explanation": "'Wow!' expresses sudden emotion and stands outside the sentence structure, so it is an interjection. 'What' and 'wonderful' are adjectives/determiners and 'performance' is a noun."
+    }
   ]
 }

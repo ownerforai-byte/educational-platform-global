@@ -56,5 +56,49 @@
     "provider": "sybil",
     "model": "openai/gpt-oss-20b",
     "createdAt": "2026-12-25T17:05:56Z"
+  },
+  {
+    "question": "NEB (+2) English – Grammar: Voice (Active/Passive Transformation) (5 marks). Transform the following sentences into Passive Voice:\n1. The gardener waters the flowers daily.\n2. They are constructing a new hospital.\n3. She has written the novel.\n4. The chef will prepare the meal.\n5. Someone has broken the window.",
+    "answer": "Working:\n1. Tense: Simple Present → is/am/are + V3. Object 'the flowers' becomes subject. → The flowers are watered by the gardener.\n2. Tense: Present Continuous → is/am/are being + V3. Object 'a new hospital' becomes subject. → A new hospital is being constructed by them.\n3. Tense: Present Perfect → has/have been + V3. Object 'the novel' becomes subject. → The novel has been written by her.\n4. Tense: Simple Future → will be + V3. Object 'the meal' becomes subject. → The meal will be prepared by the chef.\n5. Tense: Present Perfect → has/have been + V3. Object 'the window' becomes subject. → The window has been broken by someone.\nFinal Result: All five sentences are correctly transformed into Passive Voice with appropriate auxiliary verbs, past participles, and unchanged original tenses, fully satisfying NEB Class 11 marking criteria.",
+    "explanation": "First, identify the tense of each active sentence to select the correct form of the auxiliary verb 'to be' (e.g., 'is', 'is being', 'has been', 'will be'), which ensures the time frame remains identical to the original.\nSecond, shift the object of the active sentence to the subject position of the passive sentence, and convert the main verb into its past participle (V3) form to complete the passive verb phrase.\nThird, place the original subject after the preposition 'by' as the agent (or retain indefinite pronouns like 'someone'/'they'), then verify subject-verb agreement and punctuation. This systematic three-step process guarantees grammatical accuracy and aligns with NEB board standards.",
+    "kind": "neb",
+    "subject": "english",
+    "classLevel": "class-11",
+    "provider": "sybil",
+    "model": "Qwen/Qwen3.6-35B-A3B-FP8",
+    "createdAt": "2026-12-26T01:37:46Z"
+  },
+  {
+    "question": "NEB (+2) English – Writing: Job Application Letter (5 marks). Read the following advertisement: 'WANTED: Secondary Level English Teacher. Everest Secondary School, Pokhara, invites applications from qualified candidates (Bachelor's degree in English; B.Ed. preferred; at least two years of teaching experience) for the post of Secondary Level English Teacher. Apply with a detailed CV within fifteen days.' Write an application letter for this post in about 150 words, addressing the Principal. Invent suitable details such as your name, address, qualifications and experience.",
+    "answer": "Pokhara-16, Kaski\n12 March 2025\n\nThe Principal\nEverest Secondary School\nPokhara, Kaski\n\nSubject: Application for the post of Secondary Level English Teacher\n\nRespected Sir/Madam,\n\nWith reference to your advertisement in The Kathmandu Post dated 10 March 2025, I would like to apply for the post of Secondary Level English Teacher at your school.\n\nI have completed my Bachelor of Arts in English from Prithvi Narayan Campus, Pokhara, and I am pursuing a B.Ed. degree. I have two years of teaching experience at Sunshine Academy, Pokhara, where I taught English from grades six to ten. I am fluent in English and Nepali, and I can deliver communicative, ICT-based lessons that actively involve students.\n\nI am hardworking, punctual and passionate about teaching. I believe my qualifications and experience match your requirements, and I have enclosed my detailed curriculum vitae for your kind perusal. If selected, I assure you of sincere and dedicated service.\n\nI would be grateful if you would call me for an interview at your convenience.\n\nYours faithfully,\nSita Sharma\nContact: 9846000000\nEnclosure: Curriculum Vitae\n\n(Word count: approximately 160 words – within the prescribed limit.)",
+    "explanation": "First, the format is complete and correct: the sender's address and date appear at the top, followed by the inside address of the Principal, a clear subject line, the formal salutation 'Respected Sir/Madam', and the complimentary close 'Yours faithfully' with a signature and contact details – this layout is exactly what the NEB marking rubric checks first. Second, the content follows the 'state – support – act' structure examiners reward: the opening paragraph states the post applied for and cites the source of the advertisement, the middle paragraph presents qualifications, experience and skills that directly answer every requirement listed in the advertisement (English degree, B.Ed., two years' experience), and the closing paragraph politely requests an interview. Third, the language and conventions are appropriate for a formal business letter: a formal tone with no contractions, precise verbs ('apply', 'enclosed', 'assure'), correct use of the enclosure notation for the CV, and a length that stays within the word limit, so no marks are lost on conciseness or informality.",
+    "kind": "neb",
+    "subject": "english",
+    "classLevel": "class-11",
+    "provider": "sybil",
+    "model": "zai-org/GLM-5.3-Flash",
+    "createdAt": "2026-12-26T01:40:38Z"
+  },
+  {
+    "question": "Write an article (150‑200 words) for your school magazine on the topic ‘The Impact of Social Media on Youth’. Include a suitable heading, an introduction, two or three body paragraphs and a conclusion.",
+    "answer": "Impact of Social Media on Youth\n\nIn recent years, social media has become an integral part of young people's daily lives. While it offers numerous opportunities for communication and learning, it also poses significant challenges.\n\nFirstly, social media platforms enable youths to stay connected with friends and family across distances, fostering a sense of community. They also provide access to educational resources, tutorials, and platforms for creative expression, thereby enhancing knowledge and skills.\n\nHowever, excessive use can lead to negative effects. Studies show that prolonged exposure to social media correlates with increased anxiety, depression, and poor sleep patterns among adolescents. Moreover, the pressure to present an idealized self can affect self‑esteem and body image.\n\nIn conclusion, social media is a powerful tool that, when used responsibly, can enrich youth's lives. It is essential for young individuals to balance online activities with offline interactions and to develop critical thinking about the content they consume.",
+    "explanation": "First, the question asks for a 150‑200 word article with a heading, introduction, body and conclusion, which the answer satisfies. Second, the article contains a clear heading, a concise introduction that sets the context, two body paragraphs that discuss positive and negative impacts with specific examples, and a concluding paragraph that summarises the stance and offers a recommendation. Third, the word count is approximately 153 words, falling within the required range, and the language is formal yet appropriate for a school magazine, meeting the assessment criteria for marks.",
+    "kind": "neb",
+    "subject": "english",
+    "classLevel": "class-11",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T01:43:23Z"
+  },
+  {
+    "question": "Write a notice of about 50 words to be displayed on your school’s notice board to inform students about an upcoming Inter-School English Debate Competition. Ensure it includes the date, venue, registration deadline, and a brief line about the prize. (4 marks)",
+    "answer": "STRUCTURE (Working): Heading (NOTICE) → Date → Subject → Body (5W1H) → Designation/Signature.\nCONSTRAINTS (Units): ~50 words, formal tone, no salutation/closing, centered layout.\nFINAL RESULT:\nNOTICE\nDate: 20th May 2024\nINTER-SCHOOL ENGLISH DEBATE COMPETITION\nAll interested students are informed that an Inter-School English Debate Competition will be held on 28th May 2024 at the School Auditorium. Registration closes on 25th May. First prize: NPR 5,000. Submit names to the English Club.\n[Signature]\nAnisha Sharma\nHead Girl",
+    "explanation": "First, the response strictly follows the NEB-prescribed functional writing format with a centered heading, date, subject line, and proper designation, which directly addresses the format-marking criteria. Second, the body explicitly covers all required details (event name, date, venue, registration deadline, prize) within the strict 50-word limit, ensuring full content credit without unnecessary fluff. Third, the language uses objective, formal imperatives and passive constructions typical of official school notices, maintaining the appropriate register and guaranteeing maximum expression marks.",
+    "kind": "neb",
+    "subject": "english",
+    "classLevel": "class-11",
+    "provider": "sybil",
+    "model": "Qwen/Qwen3.6-35B-A3B-FP8",
+    "createdAt": "2026-12-26T01:44:50Z"
   }
 ]

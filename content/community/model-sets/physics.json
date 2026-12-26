@@ -47,5 +47,60 @@
     "provider": "sybil",
     "model": "RecursiveSI/flint-v1.1",
     "createdAt": "2026-12-25T17:04:51Z"
+  },
+  {
+    "question": "A simple pendulum has a bob of mass 100 g suspended by a string of length 1.0 m. The bob is pulled aside until the string makes an angle of 10° with the vertical and is then released from rest. Taking g = 9.8 m s⁻², calculate: (a) the period of oscillation of the pendulum, (b) the total mechanical energy of the oscillation, and (c) the maximum speed of the bob during its motion. [5]",
+    "answer": "(a) Period of a simple pendulum:\nT = 2π√(L/g) = 2π√(1.0/9.8) = 2π × 0.3194\nT ≈ 2.01 s ≈ 2.0 s\n(Here ω = √(g/L) = √9.8 = 3.13 rad s⁻¹)\n\n(b) The bob is released from rest, so its energy at the 10° position is entirely potential (measured from the lowest point).\nVertical height of the bob above the lowest point:\nh = L(1 − cos θ) = 1.0 × (1 − cos 10°) = 1.0 × (1 − 0.9848) = 0.0152 m\nTotal energy: E = mgh = 0.100 × 9.8 × 0.0152\nE ≈ 1.5 × 10⁻² J\n\n(c) At the lowest point all the energy is kinetic:\n½ m v_max² = mgh\nv_max = √(2gh) = √(2 × 9.8 × 0.0152) = √0.298\nv_max ≈ 0.55 m s⁻¹\n\nFinal answers: (a) T ≈ 2.0 s, (b) E ≈ 1.5 × 10⁻² J, (c) v_max ≈ 0.55 m s⁻¹",
+    "explanation": "First, the period of a simple pendulum depends only on the length and the acceleration due to gravity — not on the bob's mass or, for small swings, the angle of release: T = 2π√(L/g). Substituting L = 1.0 m and g = 9.8 m s⁻² gives T ≈ 2.0 s, which is consistent with the fact that a 'seconds pendulum' is about 1 m long.\n\nSecond, since the bob is released from rest, its kinetic energy at the 10° position is zero, so the total mechanical energy equals the gravitational potential energy measured from the lowest point of the path. The vertical rise is h = L(1 − cos θ) = 0.0152 m, giving E = mgh ≈ 1.5 × 10⁻² J. This agrees with the SHM formula E = ½mω²A² using A ≈ Lθ = 0.175 m and ω = 3.13 rad s⁻¹, which confirms the result.\n\nThird, by conservation of mechanical energy, all the potential energy at release converts to kinetic energy at the lowest point: ½mv_max² = mgh, so v_max = √(2gh) ≈ 0.55 m s⁻¹. The small-angle approximations (sin θ ≈ θ, cos θ ≈ 1 − θ²/2) introduce errors below 1% at 10°, so these values are accurate for this standard Class 11 SHM board question.",
+    "kind": "neb",
+    "subject": "physics",
+    "classLevel": "class-11",
+    "provider": "sybil",
+    "model": "zai-org/GLM-5.3-Flash",
+    "createdAt": "2026-12-26T01:37:00Z"
+  },
+  {
+    "question": "A steel rod 2.0 m long has a cross‑sectional area of 5.0 cm². It is subjected to a tensile force of 500 N. The Young's modulus of steel is 2.0×10¹¹ N m⁻². Calculate (i) the stress developed in the rod, (ii) the strain, and (iii) the extension of the rod.",
+    "answer": "Area A = 5.0 cm² = 5.0×10⁻⁴ m².\nStress σ = F/A = 500 N / (5.0×10⁻⁴ m²) = 1.0×10⁶ N m⁻² = 1.0 MPa.\nStrain ε = σ / Y = (1.0×10⁶ N m⁻²) / (2.0×10¹¹ N m⁻²) = 5.0×10⁻⁶ (dimensionless).\nExtension ΔL = ε × L = 5.0×10⁻⁶ × 2.0 m = 1.0×10⁻⁵ m = 10 µm.",
+    "explanation": "First, convert the cross‑sectional area from cm² to m² (1 cm = 10⁻² m, so 5.0 cm² = 5.0×10⁻⁴ m²). Second, apply σ = F/A to find stress, using the given force and converted area; this yields 1.0×10⁶ N m⁻² (1.0 MPa). Third, use ε = σ/Y to obtain strain, which is a dimensionless ratio of 5.0×10⁻⁶. Fourth, calculate the extension with ΔL = ε·L, giving 1.0×10⁻⁵ m (10 µm). Each step follows the standard definitions and unit conversions, producing the correct results.",
+    "kind": "neb",
+    "subject": "physics",
+    "classLevel": "class-11",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T01:38:20Z"
+  },
+  {
+    "question": "Model Set 13/25 (Class 11 NEB Physics): A ball is projected horizontally with a speed of 20 m/s from the top of a tower 45 m high. Taking g = 10 m/s², calculate: (i) the time of flight, (ii) the horizontal distance from the foot of the tower at which the ball strikes the ground, and (iii) the magnitude and direction of the velocity with which the ball strikes the ground.",
+    "answer": "Given: horizontal velocity u_x = 20 m/s, initial vertical velocity u_y = 0, height h = 45 m, g = 10 m/s².\n\n(i) Time of flight: For vertical motion, h = u_y t + ½gt² = 0 + ½gt². So t = √(2h/g) = √(2×45/10) = √9 = 3 s.\n\n(ii) Horizontal distance: R = u_x t = 20×3 = 60 m.\n\n(iii) Velocity on striking the ground: Horizontal component v_x = u_x = 20 m/s. Vertical component v_y = gt = 10×3 = 30 m/s downward. Resultant speed v = √(v_x² + v_y²) = √(20² + 30²) = √1300 = 10√13 ≈ 36.06 m/s. Direction: tan θ = v_y/v_x = 30/20 = 1.5, so θ = tan⁻¹(1.5) ≈ 56.3° below the horizontal.\n\nFinal results: time of flight = 3 s; horizontal distance = 60 m; striking speed ≈ 36.1 m/s at about 56.3° below the horizontal.",
+    "explanation": "First, split the motion into horizontal and vertical components. The horizontal velocity remains constant because there is no horizontal acceleration, while the vertical motion is uniformly accelerated downward by gravity.\n\nSecond, use the vertical motion to find the time of flight: the ball falls 45 m from rest vertically, so h = ½gt² gives t = √(2h/g) = 3 s.\n\nThird, use this time in the horizontal motion: R = u_x t = 20×3 = 60 m.\n\nFinally, at impact the horizontal velocity is still 20 m/s and the vertical velocity is v_y = gt = 30 m/s downward. Combining them vectorially gives v = √(20² + 30²) ≈ 36.1 m/s, and tan θ = 30/20 gives θ ≈ 56.3° below the horizontal. This is correct because projectile motion has independent horizontal and vertical motions connected only by the common time.",
+    "kind": "neb",
+    "subject": "physics",
+    "classLevel": "class-11",
+    "provider": "sybil",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "createdAt": "2026-12-26T01:41:51Z"
+  },
+  {
+    "question": "Three point charges, +5 µC, -2 µC, and +3 µC, are placed at the corners A, B, and C of an equilateral triangle of side 10 cm respectively. Calculate the electric potential at the centroid of the triangle. Also, calculate the work done in bringing a unit positive charge from infinity to that point.",
+    "answer": "Given:\nDistance between charges (side of triangle), $L = 10 \text{ cm} = 0.10 \text{ m}$\nCharge at A, $q_1 = +5 \\mu \text{C} = 5 \times 10^{-6} \text{ C}$\nCharge at B, $q_2 = -2 \\mu \text{C} = -2 \times 10^{-6} \text{ C}$\nCharge at C, $q_3 = +3 \\mu \text{C} = 3 \times 10^{-6} \text{ C}$\n\n1.  Distance from the centroid to any vertex of an equilateral triangle:\n   $r = \frac{L}{\\sqrt{3}} = \frac{0.10}{\\sqrt{3}} \text{ m}$\n\n2.  Electric Potential at the centroid ($V$):\n   The electric potential is a scalar quantity, so we can sum the potentials due to individual charges:\n   $V = \frac{1}{4\\pi\\epsilon_0} \\left[ \frac{q_1}{r} + \frac{q_2}{r} + \frac{q_3}{r} \right] = \frac{1}{4\\pi\\epsilon_0} \frac{q_1 + q_2 + q_3}{r}$\n\n   $V = 9 \times 10^9 \times \frac{5 \times 10^{-6} - 2 \times 10^{-6} + 3 \times 10^{-6}}{0.10 / \\sqrt{3}}$\n   $V = 9 \times 10^9 \times \frac{6 \times 10^{-6} \times \\sqrt{3}}{0.10}$\n   $V = 54 \times 10^3 \times 1.732$\n   $V = 93,528 \text{ V}$\n   $V = 9.35 \times 10^4 \text{ V}$\n\n3.  Work Done ($W$):\n   Work done in bringing a unit positive charge ($q = 1 \text{ C}$) from infinity to the point is numerically equal to the potential at that point.\n   $W = V \times q = 9.35 \times 10^4 \text{ J}$",
+    "explanation": "1.  **Identify the Formula:** The electric potential $V$ at a distance $r$ from a point charge $q$ is given by $V = \frac{1}{4\\pi\\epsilon_0} \frac{q}{r}$.\n2.  **Apply Superposition Principle:** Since potential is a scalar quantity, the total potential at the centroid is the algebraic sum of the potentials due to each charge. This simplifies to finding the sum of the charges ($q_1 + q_2 + q_3$) divided by the distance $r$.\n3.  **Calculate Distance:** For an equilateral triangle, the distance from the centroid to any vertex is exactly one-third the length of the median. The median length is $L\\sqrt{3}/2$, so the distance $r = L/\\sqrt{3}$.\n4.  **Perform Calculation:** Substitute the values for Coulomb's constant, the sum of charges, and the distance $r$ to find the potential in Volts (V).\n5.  **Relate to Work Done:** The work done by an external force to bring a test charge from infinity (where potential is zero) to a point is defined as $W = V \times q_{test}$. Since the test charge is 1 C, the work done equals the potential calculated in the previous step.",
+    "kind": "neb",
+    "subject": "physics",
+    "classLevel": "class-11",
+    "provider": "zai",
+    "model": "glm-4.7-flash",
+    "createdAt": "2026-12-26T01:43:59Z"
+  },
+  {
+    "question": "A 200 g block of ice at –10 °C is placed in 300 g of water at 40 °C. The specific heat capacities are: ice = 2.1 × 10³ J kg⁻¹ K⁻¹, water = 4.2 × 10³ J kg⁻¹ K⁻¹. The latent heat of fusion of ice is 3.34 × 10⁵ J kg⁻¹. Assuming no heat loss, determine the final equilibrium temperature of the mixture and the mass of ice that melts.",
+    "answer": "1. Heat required to warm the ice to 0 °C:\n   Q₁ = m_i c_i ΔT = 0.200 kg × 2.1×10³ J kg⁻¹ K⁻¹ × (0 – (–10)) K = 4.20×10³ J.\n\n2. Heat released by the water cooling to 0 °C:\n   Q_water = m_w c_w (40 – 0) = 0.300 kg × 4.2×10³ J kg⁻¹ K⁻¹ × 40 K = 5.04×10⁴ J.\n\n3. Energy balance (Q_water = Q₁ + m L_f) gives the melted mass:\n   m = (Q_water – Q₁) / L_f = (5.04×10⁴ J – 4.20×10³ J) / 3.34×10⁵ J kg⁻¹\n   = 4.62×10⁴ J / 3.34×10⁵ J kg⁻¹ ≈ 0.138 kg.\n\n4. Remaining ice = 0.200 kg – 0.138 kg = 0.062 kg, still at 0 °C.\n\n5. Since the system stays at the melting point, the final equilibrium temperature is 0 °C.\n\nFinal result: T_final = 0 °C, mass of ice melted = 0.138 kg.",
+    "explanation": "First, calculate the heat needed to raise the ice from –10 °C to 0 °C (Q₁). Second, determine how much heat the water can supply by cooling from 40 °C to 0 °C (Q_water). Third, compare Q_water with Q₁; because Q_water > Q₁, some ice will melt. Fourth, use the energy balance Q_water = Q₁ + m L_f to find the mass m of ice that melts. Fifth, subtract m from the initial ice mass to see that ice remains, so the final temperature cannot rise above 0 °C. Hence the equilibrium temperature is 0 °C and 0.138 kg of ice melt.",
+    "kind": "neb",
+    "subject": "physics",
+    "classLevel": "class-11",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T01:45:51Z"
   }
 ]

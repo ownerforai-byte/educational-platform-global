@@ -57,5 +57,60 @@
     "provider": "nvidia",
     "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
     "createdAt": "2026-12-25T17:10:40Z"
+  },
+  {
+    "question": "A vector equation of the plane passing through the point (1, 2, 3) and parallel to the vectors i + j and j + k is:",
+    "answer": "B. r = (i + 2j + 3k) + λ(i + j) + μ(j + k)",
+    "explanation": "First, recall that the vector equation of a plane through a point with position vector a and parallel to two non-parallel vectors b and c is r = a + λb + μc. Second, the position vector of the given point is a = i + 2j + 3k, and the two direction vectors are b = i + j and c = j + k, which are not parallel. Third, substituting these into the formula gives r = (i + 2j + 3k) + λ(i + j) + μ(j + k), so option B is correct.",
+    "kind": "cee",
+    "subject": "mathematics",
+    "classLevel": "class-12",
+    "provider": "sybil",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "createdAt": "2026-12-26T01:46:17Z"
+  },
+  {
+    "question": "Evaluate: lim(x→0) (sin 3x)/(tan 5x)\n\nA) 3/5\nB) 5/3\nC) 1\nD) 0",
+    "answer": "A) 3/5",
+    "explanation": "First, recall the standard limits lim(θ→0) (sin θ)/θ = 1 and lim(θ→0) (tan θ)/θ = 1. Second, rewrite the expression so these standard forms appear: (sin 3x)/(tan 5x) = [(sin 3x)/(3x)] × [(5x)/(tan 5x)] × (3/5). Third, as x→0, (sin 3x)/(3x) → 1 and (5x)/(tan 5x) → 1, so the limit equals 1 × 1 × (3/5) = 3/5. Hence option A.",
+    "kind": "cee",
+    "subject": "mathematics",
+    "classLevel": "class-11",
+    "provider": "subq",
+    "model": "subq-savant-1.4",
+    "createdAt": "2026-12-26T01:47:02Z"
+  },
+  {
+    "question": "Evaluate the definite integral: ∫₀^π (x sin x)/(1 + cos² x) dx\nA) π²/2\nB) π²/4\nC) π²/3\nD) 0",
+    "answer": "B) π²/4",
+    "explanation": "First, apply the symmetry property of definite integrals, ∫₀ᵃ f(x) dx = ∫₀ᵃ f(a−x) dx, to rewrite the integral as I = ∫₀^π ((π−x) sin x)/(1 + cos² x) dx. Second, add the original and transformed expressions to eliminate the linear 'x' term, yielding 2I = π ∫₀^π (sin x)/(1 + cos² x) dx, then use the substitution u = cos x (du = −sin x dx) to convert it into the standard form ∫₋₁¹ 1/(1+u²) du. Third, evaluate the arctangent integral [tan⁻¹ u]₋₁¹ = π/2, substitute this result back to get 2I = π(π/2) = π²/2, and solve for I = π²/4, which matches option B.",
+    "kind": "cee",
+    "subject": "mathematics",
+    "classLevel": "class-12",
+    "provider": "sybil",
+    "model": "Qwen/Qwen3.6-35B-A3B-FP8",
+    "createdAt": "2026-12-26T01:47:36Z"
+  },
+  {
+    "question": "If the sum of the first n terms of an arithmetic progression is given by $S_n = 3n^2 + 5n$, what is the n-th term of the progression?",
+    "answer": "A) $6n + 2$",
+    "explanation": "First, recall the relationship between the sum of the first n terms and the n-th term, which is $a_n = S_n - S_{n-1}$.\nSecond, substitute $(n-1)$ into the formula for $S_n$ to find $S_{n-1}$: $S_{n-1} = 3(n-1)^2 + 5(n-1) = 3(n^2 - 2n + 1) + 5n - 5 = 3n^2 - 6n + 3 + 5n - 5 = 3n^2 - n - 2$.\nThird, subtract $S_{n-1}$ from $S_n$ to isolate the n-th term: $a_n = (3n^2 + 5n) - (3n^2 - n - 2)$.\nFourth, simplify the result by distributing the negative sign and combining like terms: $a_n = 3n^2 + 5n - 3n^2 + n + 2 = 6n + 2$.\nThus, the correct answer is option A.",
+    "kind": "cee",
+    "subject": "mathematics",
+    "classLevel": "class-11",
+    "provider": "zai",
+    "model": "glm-4.7-flash",
+    "createdAt": "2026-12-26T01:49:40Z"
+  },
+  {
+    "question": "Let A be a 3×3 matrix with det A = 5. Which of the following gives det(3A^{-1})? \n\nA) 27/125 \nB) 27/5 \nC) 125/27 \nD) 5/27",
+    "answer": "B) 27/5",
+    "explanation": "First, use the property det(cA)=cⁿdet(A) for an n×n matrix. Here n=3, so det(3A)=3³det(A)=27·5=135. \nSecond, the determinant of the inverse matrix is the reciprocal: det(A⁻¹)=1/det(A)=1/5. \nThird, det(3A⁻¹)=det(3·A⁻¹)=3³·det(A⁻¹)=27·(1/5)=27/5. \nThus option B is correct.",
+    "kind": "cee",
+    "subject": "mathematics",
+    "classLevel": "class-12",
+    "provider": "sybil",
+    "model": "openai/gpt-oss-20b",
+    "createdAt": "2026-12-26T01:50:09Z"
   }
 ]
