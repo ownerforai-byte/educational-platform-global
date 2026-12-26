@@ -1,0 +1,954 @@
+{
+  "title": "Public Subject Q&A Library",
+  "description": "Free questions with worked answers across all subjects, unlocked by watching a short reward ad.",
+  "unlockDurationHours": 24,
+  "subjects": [
+    {
+      "slug": "physics",
+      "label": "Physics"
+    },
+    {
+      "slug": "chemistry",
+      "label": "Chemistry"
+    },
+    {
+      "slug": "biology",
+      "label": "Biology"
+    },
+    {
+      "slug": "mathematics",
+      "label": "Mathematics"
+    },
+    {
+      "slug": "english",
+      "label": "English"
+    },
+    {
+      "slug": "nepali",
+      "label": "Nepali"
+    }
+  ],
+  "items": [
+    {
+      "id": "class-11-physics-01",
+      "classSlug": "class-11",
+      "classLabel": "Class 11",
+      "subjectSlug": "physics",
+      "subject": "Physics",
+      "unit": "Thermal Expansion",
+      "question": "Describe the Dulong–Petit method.",
+      "answer": "The Dulong–Petit apparatus separates liquid expansion from container expansion.",
+      "steps": [
+        "Liquid in a U-tube/siphon heated through ΔT",
+        "Column heights give apparent expansion",
+        "Container expansion corrected using solid's γ",
+        "Compute γ_liquid absolute"
+      ]
+    },
+    {
+      "id": "class-11-physics-02",
+      "classSlug": "class-11",
+      "classLabel": "Class 11",
+      "subjectSlug": "physics",
+      "subject": "Physics",
+      "unit": "Nuclear Physics",
+      "question": "Compare nuclear fission and fusion.",
+      "answer": "Fission splits heavy nuclei (reactors); fusion merges light nuclei (stars) — both climb the BE curve.",
+      "steps": [
+        "Fission — heavy nucleus splits (U-235 + n → Ba, Kr + neutrons); chain reaction",
+        "Fusion — light nuclei merge (D + T → He + n); needs huge temperature",
+        "Energy per event — fission ~200 MeV; fusion releases more per nucleon",
+        "Applications — reactors vs stars/thermonuclear"
+      ]
+    },
+    {
+      "id": "class-11-physics-03",
+      "classSlug": "class-11",
+      "classLabel": "Class 11",
+      "subjectSlug": "physics",
+      "subject": "Physics",
+      "unit": "Kinematics",
+      "question": "Solve a freely-falling-body problem.",
+      "answer": "Free fall is uniform acceleration — apply the equations with g.",
+      "steps": [
+        "Take g = 9.8 m/s² downward; choose sign convention",
+        "Apply v = u + gt or s = ut + ½gt²",
+        "Check the answer's sign/direction"
+      ]
+    },
+    {
+      "id": "class-11-physics-04",
+      "classSlug": "class-11",
+      "classLabel": "Class 11",
+      "subjectSlug": "physics",
+      "subject": "Physics",
+      "unit": "Dc Circuits",
+      "question": "State Kirchhoff's laws and apply them.",
+      "answer": "Kirchhoff's rules extend Ohm's law to any network via conservation laws.",
+      "steps": [
+        "Junction rule — ΣI in = ΣI out (charge conservation)",
+        "Loop rule — ΣΔV = 0 (energy conservation)",
+        "Sign conventions for EMF and drops",
+        "Solve simultaneous equations"
+      ]
+    },
+    {
+      "id": "class-11-physics-05",
+      "classSlug": "class-11",
+      "classLabel": "Class 11",
+      "subjectSlug": "physics",
+      "subject": "Physics",
+      "unit": "Dc Circuits",
+      "question": "Compute work done by a variable force.",
+      "answer": "Variable-force work is the area under the F–x curve.",
+      "steps": [
+        "W = ∫F dx — area under F–x graph",
+        "Spring: W = ½kx²",
+        "Graph method for piecewise forces"
+      ]
+    },
+    {
+      "id": "class-11-chemistry-01",
+      "classSlug": "class-11",
+      "classLabel": "Class 11",
+      "subjectSlug": "chemistry",
+      "subject": "Chemistry",
+      "unit": "Chemical Bonding And Shapes Of Molecules",
+      "question": "Predict shape of NH₃",
+      "answer": "Pyramidal",
+      "steps": [
+        "3 bonding pairs + 1 lone pair",
+        "sp³ hybridization",
+        "Pyramidal geometry",
+        "Bond angle ≈107°"
+      ]
+    },
+    {
+      "id": "class-11-chemistry-02",
+      "classSlug": "class-11",
+      "classLabel": "Class 11",
+      "subjectSlug": "chemistry",
+      "subject": "Chemistry",
+      "unit": "Hydrocarbons",
+      "question": "Describe Baeyer's test.",
+      "answer": "KMnO₄ decolourised with brown MnO₂ — positive for unsaturation.",
+      "steps": [
+        "Cold dilute alkaline KMnO₄ added",
+        "Purple disappears; brown MnO₂ forms",
+        "Glycol (ethane-1,2-diol) formed from ethene"
+      ]
+    },
+    {
+      "id": "class-11-chemistry-03",
+      "classSlug": "class-11",
+      "classLabel": "Class 11",
+      "subjectSlug": "chemistry",
+      "subject": "Chemistry",
+      "unit": "Chemistry Of Non Metals",
+      "question": "Give the test for ozone.",
+      "answer": "Blue starch–iodide paper (also 'tailing' of mercury).",
+      "steps": [
+        "Ozone oxidises iodide to iodine",
+        "Starch–iodide paper turns blue",
+        "O₃ + 2KI + H₂O → 2KOH + I₂ + O₂"
+      ]
+    },
+    {
+      "id": "class-11-chemistry-04",
+      "classSlug": "class-11",
+      "classLabel": "Class 11",
+      "subjectSlug": "chemistry",
+      "subject": "Chemistry",
+      "unit": "Chemical Equilibrium",
+      "question": "Calculate pH of 0.01M HCl",
+      "answer": "pH = 2",
+      "steps": [
+        "HCl→H⁺+Cl⁻",
+        "[H⁺]=0.01",
+        "pH=-log(0.01)=2"
+      ]
+    },
+    {
+      "id": "class-11-chemistry-05",
+      "classSlug": "class-11",
+      "classLabel": "Class 11",
+      "subjectSlug": "chemistry",
+      "subject": "Chemistry",
+      "unit": "Chemistry Of Non Metals",
+      "question": "State three uses of ozone.",
+      "answer": "Water disinfection, bleaching, air purification.",
+      "steps": [
+        "Disinfecting drinking water (no residual taste)",
+        "Bleaching oils, waxes, starch",
+        "Air purification and ozonolysis in organic labs"
+      ]
+    },
+    {
+      "id": "class-11-biology-01",
+      "classSlug": "class-11",
+      "classLabel": "Class 11",
+      "subjectSlug": "biology",
+      "subject": "Biology",
+      "unit": "Biomolecules And Cell Biology",
+      "question": "Why are food chains short?",
+      "answer": "Because about nine tenths of the energy is lost at each step.",
+      "steps": [
+        "Each transfer passes on about a tenth of the energy.",
+        "The rest is lost as heat and maintenance.",
+        "After a few steps too little energy remains for another level.",
+        "A web does not cancel that loss. It only joins chains."
+      ]
+    },
+    {
+      "id": "class-11-biology-02",
+      "classSlug": "class-11",
+      "classLabel": "Class 11",
+      "subjectSlug": "biology",
+      "subject": "Biology",
+      "unit": "Faunal Diversity",
+      "question": "Why are the hind feet of a frog webbed?",
+      "answer": "Webbed hind feet act as paddles for efficient swimming in water",
+      "steps": [
+        "Frogs swim to reach water for breeding",
+        "Webbing increases the surface area of the foot",
+        "Acts as a paddle for propulsion in water"
+      ]
+    },
+    {
+      "id": "class-11-biology-03",
+      "classSlug": "class-11",
+      "classLabel": "Class 11",
+      "subjectSlug": "biology",
+      "subject": "Biology",
+      "unit": "Faunal Diversity",
+      "question": "Why must an earthworm's skin stay moist?",
+      "answer": "Because it breathes through its skin; dry skin stops gas exchange",
+      "steps": [
+        "Respiration is cutaneous (through skin)",
+        "O2 must dissolve in a moist film",
+        "If skin dries, gas exchange stops"
+      ]
+    },
+    {
+      "id": "class-11-biology-04",
+      "classSlug": "class-11",
+      "classLabel": "Class 11",
+      "subjectSlug": "biology",
+      "subject": "Biology",
+      "unit": "Floral Diversity",
+      "question": "Why is a potato not called a root tuber?",
+      "answer": "It is a stem, because it has buds.",
+      "steps": [
+        "A potato has buds, the eyes.",
+        "Buds and nodes mark a stem.",
+        "A storage root such as a sweet potato does not bear those buds as a stem does.",
+        "Food storage alone does not decide the organ."
+      ]
+    },
+    {
+      "id": "class-11-biology-05",
+      "classSlug": "class-11",
+      "classLabel": "Class 11",
+      "subjectSlug": "biology",
+      "subject": "Biology",
+      "unit": "Ecology",
+      "question": "Describe hydrophyte and xerophyte adaptations.",
+      "answer": "Water abundance and scarcity shape opposing structural suites.",
+      "steps": [
+        "Hydrophytes — thin cuticle, aerenchyma, floating leaves, poorly developed roots (Hydrilla, water lily)",
+        "Xerophytes — thick cuticle, sunken stomata, succulence, spines (cacti, Opuntia)",
+        "Mesophytes — the middle ground",
+        "Link each trait to its water challenge"
+      ]
+    },
+    {
+      "id": "class-11-mathematics-01",
+      "classSlug": "class-11",
+      "classLabel": "Class 11",
+      "subjectSlug": "mathematics",
+      "subject": "Mathematics",
+      "unit": "Trigonometry",
+      "question": "Find cos⁻¹(−1/2).",
+      "answer": "2π/3.",
+      "steps": [
+        "Range of cos⁻¹ = [0, π]",
+        "cos(2π/3) = −1/2"
+      ]
+    },
+    {
+      "id": "class-11-mathematics-02",
+      "classSlug": "class-11",
+      "classLabel": "Class 11",
+      "subjectSlug": "mathematics",
+      "subject": "Mathematics",
+      "unit": "Calculus",
+      "question": "Evaluate ∫x·eˣ dx.",
+      "answer": "x eˣ − eˣ + C.",
+      "steps": [
+        "By parts: ∫u dv = uv − ∫v du",
+        "u = x, dv = eˣ dx",
+        "x·eˣ − ∫eˣ dx"
+      ]
+    },
+    {
+      "id": "class-11-mathematics-03",
+      "classSlug": "class-11",
+      "classLabel": "Class 11",
+      "subjectSlug": "mathematics",
+      "subject": "Mathematics",
+      "unit": "Algebra",
+      "question": "Solve |2x + 1| ≥ 5.",
+      "answer": "(−∞, −3] ∪ [2, ∞).",
+      "steps": [
+        "2x+1 ≥ 5 or 2x+1 ≤ −5",
+        "x ≥ 2 or x ≤ −3"
+      ]
+    },
+    {
+      "id": "class-11-mathematics-04",
+      "classSlug": "class-11",
+      "classLabel": "Class 11",
+      "subjectSlug": "mathematics",
+      "subject": "Mathematics",
+      "unit": "Calculus",
+      "question": "Find lim(x→0⁺) 1/x.",
+      "answer": "+∞ (diverges to infinity).",
+      "steps": [
+        "x positive tiny",
+        "1/x → +∞"
+      ]
+    },
+    {
+      "id": "class-11-mathematics-05",
+      "classSlug": "class-11",
+      "classLabel": "Class 11",
+      "subjectSlug": "mathematics",
+      "subject": "Mathematics",
+      "unit": "Vectors",
+      "question": "Compute i×j, j×k, k×i.",
+      "answer": "k, i, j respectively.",
+      "steps": [
+        "Right-hand cyclic order",
+        "i×j = k, j×k = i, k×i = j",
+        "Reversed order gives minus"
+      ]
+    },
+    {
+      "id": "class-11-english-01",
+      "classSlug": "class-11",
+      "classLabel": "Class 11",
+      "subjectSlug": "english",
+      "subject": "English",
+      "unit": "Writing And Composition",
+      "question": "Fix a comma splice.",
+      "answer": "'It rained, we stayed home.' → 'It rained, so we stayed home.'",
+      "steps": [
+        "Spot two independent clauses joined by a comma",
+        "Repair: full stop, semicolon, or conjunction",
+        "Re-read for flow"
+      ]
+    },
+    {
+      "id": "class-11-english-02",
+      "classSlug": "class-11",
+      "classLabel": "Class 11",
+      "subjectSlug": "english",
+      "subject": "English",
+      "unit": "Critical Thinking",
+      "question": "Define theme vs subject.",
+      "answer": "Subject = topic; theme = the text's claim about it.",
+      "steps": [
+        "Subject — what the text is about (war)",
+        "Theme — what it says about it (war destroys the innocent)",
+        "Theme is a statement, not a word"
+      ]
+    },
+    {
+      "id": "class-11-english-03",
+      "classSlug": "class-11",
+      "classLabel": "Class 11",
+      "subjectSlug": "english",
+      "subject": "English",
+      "unit": "Reading And Comprehension",
+      "question": "What is the central irony?",
+      "answer": "The masterpiece succeeds exactly as the woman dies.",
+      "steps": [
+        "Perfect portrait = dead wife",
+        "Art's triumph is life's loss",
+        "The artist never sees her, only the canvas"
+      ]
+    },
+    {
+      "id": "class-11-english-04",
+      "classSlug": "class-11",
+      "classLabel": "Class 11",
+      "subjectSlug": "english",
+      "subject": "English",
+      "unit": "Critical Thinking",
+      "question": "Evaluate a statistic's use.",
+      "answer": "Three questions before trusting any number.",
+      "steps": [
+        "Source and date",
+        "Sample size and representativeness",
+        "What comparison is implied"
+      ]
+    },
+    {
+      "id": "class-11-english-05",
+      "classSlug": "class-11",
+      "classLabel": "Class 11",
+      "subjectSlug": "english",
+      "subject": "English",
+      "unit": "Literature Essays Plays",
+      "question": "What does the play satirise?",
+      "answer": "The absurdity of education reduced to mark-transactions.",
+      "steps": [
+        "Exam systems that test memorised trivia",
+        "Teacher–student commerce — marks as refunds",
+        "Both school cruelty and student cunning"
+      ]
+    },
+    {
+      "id": "class-11-nepali-01",
+      "classSlug": "class-11",
+      "classLabel": "Class 11",
+      "subjectSlug": "nepali",
+      "subject": "Nepali",
+      "unit": "Katha Natak Ra Sanskriti",
+      "question": "कथा र उपन्यासमा के भिन्नता छ?",
+      "answer": "आकार-आधारित भेद — उदाहरणसहित।",
+      "steps": [
+        "आकार — कथा छोटो, उपन्यास लामो",
+        "पात्र-संख्या र विकासको गहिराइ",
+        "घटनाक्रमको विस्तार",
+        "पठन-समय र प्रभाव"
+      ]
+    },
+    {
+      "id": "class-11-nepali-02",
+      "classSlug": "class-11",
+      "classLabel": "Class 11",
+      "subjectSlug": "nepali",
+      "subject": "Nepali",
+      "unit": "Sahitya Adhyayan",
+      "question": "संवाद-शैलीको मूल्यांकन गर्नुहोस्।",
+      "answer": "संवाद-संरचनाका तत्त्वहरू पाठले पुष्टि गर्ने ढङ्ग।",
+      "steps": [
+        "दुई पक्षको स्वर-भिन्नता",
+        "विषय-निरन्तरता",
+        "प्रश्न-उत्तरको प्रवाह",
+        "निष्कर्ष-देखिने अन्त्य"
+      ]
+    },
+    {
+      "id": "class-11-nepali-03",
+      "classSlug": "class-11",
+      "classLabel": "Class 11",
+      "subjectSlug": "nepali",
+      "subject": "Nepali",
+      "unit": "Sahitya Adhyayan",
+      "question": "'वीर पुर्खा' कविताको मूल भाव के हो?",
+      "answer": "पुर्खाले रगत-पसिनाले बनाएको देश जोगाउने युवा-पुस्ताको दायित्व-बोध।",
+      "steps": [
+        "पुर्खाको बलिदान-स्मरण",
+        "राष्ट्रिय गौरव र उत्तरदायित्व-बोध",
+        "नयाँ पुस्ताको आग्रह — पुर्खाको कदममा हिँड्ने"
+      ]
+    },
+    {
+      "id": "class-11-nepali-04",
+      "classSlug": "class-11",
+      "classLabel": "Class 11",
+      "subjectSlug": "nepali",
+      "subject": "Nepali",
+      "unit": "Bhasha Ra Vyakarana",
+      "question": "आत्मपरक र वस्तुपरक निबन्धमा के भिन्नता छ?",
+      "answer": "दृष्टि-भेदबाट निबन्धका दुई भेद।",
+      "steps": [
+        "आत्मपरक — 'म' को दृष्टि, अनुभव-प्रधान",
+        "वस्तुपरक — तथ्य, तर्क, विश्लेषण-प्रधान",
+        "भाषा-शैली: भावुक vs तथ्यात्मक",
+        "प्रत्येकको एक उदाहरण-विषय"
+      ]
+    },
+    {
+      "id": "class-11-nepali-05",
+      "classSlug": "class-11",
+      "classLabel": "Class 11",
+      "subjectSlug": "nepali",
+      "subject": "Nepali",
+      "unit": "Lekhan Ra Rachana",
+      "question": "सूचना-लेखनको ढाँचा उदाहरणसहित लेख्नुहोस्।",
+      "answer": "सूचनाको ढाँचा-नमुना।",
+      "steps": [
+        "सूचना-शीर्षक",
+        "दिनांक-समय-स्थान",
+        "मुख्य विवरण — के, को लागि, कसले",
+        "सम्पर्क-विवरण"
+      ]
+    },
+    {
+      "id": "class-12-physics-01",
+      "classSlug": "class-12",
+      "classLabel": "Class 12",
+      "subjectSlug": "physics",
+      "subject": "Physics",
+      "unit": "Electrostatics",
+      "question": "Analyse series-parallel resistor networks.",
+      "answer": "Networks reduce by series-parallel rules; balanced bridges detect resistance ratios.",
+      "steps": [
+        "Series: R = ΣRᵢ (same I); parallel: 1/R = Σ1/Rᵢ (same V)",
+        "Reduce step by step; redraw the circuit",
+        "Current division: I₁ = I·R₂/(R₁+R₂)",
+        "Wheatstone bridge balance: P/Q = R/S — no current through galvanometer"
+      ]
+    },
+    {
+      "id": "class-12-physics-02",
+      "classSlug": "class-12",
+      "classLabel": "Class 12",
+      "subjectSlug": "physics",
+      "subject": "Physics",
+      "unit": "Alternating Current",
+      "question": "Explain LC oscillations and the transformer.",
+      "answer": "LC circuits oscillate at their natural frequency; transformers shift voltage levels with near-unity efficiency.",
+      "steps": [
+        "LC circuit: energy oscillates between capacitor (E-field) and inductor (B-field); f = 1/2π√(LC)",
+        "Transformer: ε_s/ε_p = N_s/N_p; step-up/step-down",
+        "Efficiency losses — copper, eddy, hysteresis, flux leakage",
+        "Transmission advantage — high voltage reduces I²R loss"
+      ]
+    },
+    {
+      "id": "class-12-physics-03",
+      "classSlug": "class-12",
+      "classLabel": "Class 12",
+      "subjectSlug": "physics",
+      "subject": "Physics",
+      "unit": "Modern Physics",
+      "question": "Describe logic gates and build truth tables.",
+      "answer": "Gates implement Boolean logic; NAND and NOR alone can build any circuit.",
+      "steps": [
+        "Basic gates — AND, OR, NOT",
+        "Derived — NAND, NOR (universal), XOR",
+        "Truth tables for two inputs",
+        "Boolean symbols and combinations"
+      ]
+    },
+    {
+      "id": "class-12-physics-04",
+      "classSlug": "class-12",
+      "classLabel": "Class 12",
+      "subjectSlug": "physics",
+      "subject": "Physics",
+      "unit": "Communication Systems",
+      "question": "Explain AM and FM modulation and wave propagation modes.",
+      "answer": "Modulation embeds information on carriers; propagation mode depends on frequency.",
+      "steps": [
+        "AM — carrier amplitude varies with signal; simple, noise-prone; bandwidth 2f_m",
+        "FM — carrier frequency varies; better noise immunity; wider bandwidth",
+        "Propagation — ground wave (MW), sky wave (ionospheric HF), space wave (VHF line-of-sight)",
+        "Range relations for each mode"
+      ]
+    },
+    {
+      "id": "class-12-physics-05",
+      "classSlug": "class-12",
+      "classLabel": "Class 12",
+      "subjectSlug": "physics",
+      "subject": "Physics",
+      "unit": "Modern Physics",
+      "question": "Explain the photoelectric effect and Einstein's equation.",
+      "answer": "Light delivers energy in photons; emission requires ν above the threshold, with excess becoming kinetic energy.",
+      "steps": [
+        "Observations — threshold frequency, instantaneous emission, KE independent of intensity",
+        "Einstein: hν = φ + KE_max; φ = hν₀",
+        "Stopping potential eV₀ = KE_max",
+        "Failure of wave theory — particle (photon) explanation"
+      ]
+    },
+    {
+      "id": "class-12-chemistry-01",
+      "classSlug": "class-12",
+      "classLabel": "Class 12",
+      "subjectSlug": "chemistry",
+      "subject": "Chemistry",
+      "unit": "Aldehydes Ketones Carboxylic Acids",
+      "question": "Explain the iodoform test.",
+      "answer": "Yellow iodoform ppt — positive for CH₃CO– and oxidisable equivalents.",
+      "steps": [
+        "Methyl ketones CH₃CO– + I₂/NaOH → yellow CHI₃",
+        "Also ethanol and 2° alcohols with CH₃CH(OH)– group",
+        "Oxidation to methyl ketone happens first for alcohols"
+      ]
+    },
+    {
+      "id": "class-12-chemistry-02",
+      "classSlug": "class-12",
+      "classLabel": "Class 12",
+      "subjectSlug": "chemistry",
+      "subject": "Chemistry",
+      "unit": "Chemistry In Everyday Life",
+      "question": "How do preservatives work?",
+      "answer": "They suppress spoilage microbes — acid-type preservatives need acidic food.",
+      "steps": [
+        "Inhibit microbial growth (lower pH, disrupt membranes)",
+        "Sodium benzoate works best below pH 4.5",
+        "Sulphur dioxide (sulphite) — antioxidant + preservative"
+      ]
+    },
+    {
+      "id": "class-12-chemistry-03",
+      "classSlug": "class-12",
+      "classLabel": "Class 12",
+      "subjectSlug": "chemistry",
+      "subject": "Chemistry",
+      "unit": "Chemistry In Everyday Life",
+      "question": "How do antihistamines work?",
+      "answer": "Receptor antagonism of histamine.",
+      "steps": [
+        "Compete with histamine at receptor sites",
+        "Block H₁ receptors → allergy relief",
+        "Do not treat the cause — suppress the response"
+      ]
+    },
+    {
+      "id": "class-12-chemistry-04",
+      "classSlug": "class-12",
+      "classLabel": "Class 12",
+      "subjectSlug": "chemistry",
+      "subject": "Chemistry",
+      "unit": "Chemical Kinetics",
+      "question": "Why can order be fractional?",
+      "answer": "Order reflects the mechanism; chain and complex mechanisms give fractional values.",
+      "steps": [
+        "Rate law comes from mechanism, not the balanced equation",
+        "Slow step + pre-equilibria can give fractional powers",
+        "Example: 3/2 order in some decompositions"
+      ]
+    },
+    {
+      "id": "class-12-chemistry-05",
+      "classSlug": "class-12",
+      "classLabel": "Class 12",
+      "subjectSlug": "chemistry",
+      "subject": "Chemistry",
+      "unit": "Aldehydes Ketones Carboxylic Acids",
+      "question": "Write the Cannizzaro reaction.",
+      "answer": "Disproportionation to alcohol + acid salt.",
+      "steps": [
+        "Aldehydes without α-H + concentrated NaOH",
+        "Hydride transfer: one oxidised, one reduced",
+        "2 C₆H₅CHO → C₆H₅CH₂OH + C₆H₅COONa"
+      ]
+    },
+    {
+      "id": "class-12-biology-01",
+      "classSlug": "class-12",
+      "classLabel": "Class 12",
+      "subjectSlug": "biology",
+      "subject": "Biology",
+      "unit": "Human Health And Diseases",
+      "question": "Compare innate and adaptive immunity.",
+      "answer": "Two cooperating tiers: immediate nonspecific defence plus specific memory-based response.",
+      "steps": [
+        "Innate — barriers, phagocytes, complement, NK; nonspecific, immediate",
+        "Adaptive — lymphocytes, specificity, memory; humoral + cell-mediated",
+        "APC role — antigen presentation bridges tiers",
+        "Primary vs secondary response"
+      ]
+    },
+    {
+      "id": "class-12-biology-02",
+      "classSlug": "class-12",
+      "classLabel": "Class 12",
+      "subjectSlug": "biology",
+      "subject": "Biology",
+      "unit": "Human Health And Diseases",
+      "question": "Explain vaccination and immunisation.",
+      "answer": "Vaccines prime adaptive memory, protecting individuals and populations.",
+      "steps": [
+        "Principle — deliberate antigen exposure builds memory without disease",
+        "Types — live attenuated, killed, toxoid, subunit, mRNA",
+        "Herd immunity threshold",
+        "Nepal schedule — BCG, DPT, measles, polio"
+      ]
+    },
+    {
+      "id": "class-12-biology-03",
+      "classSlug": "class-12",
+      "classLabel": "Class 12",
+      "subjectSlug": "biology",
+      "subject": "Biology",
+      "unit": "Environmental Issues",
+      "question": "Discuss nuclear and radiation hazards.",
+      "answer": "Ionising radiation causes somatic and genetic damage; protection relies on shielding, distance and time.",
+      "steps": [
+        "Sources — accidents (Chernobyl, Fukushima), weapons, medical/industrial waste",
+        "Radiation types — alpha, beta, gamma with penetration",
+        "Effects — somatic (cancer, burns) and genetic (mutation) damage",
+        "Protection — shielding, distance, time; waste storage protocols"
+      ]
+    },
+    {
+      "id": "class-12-biology-04",
+      "classSlug": "class-12",
+      "classLabel": "Class 12",
+      "subjectSlug": "biology",
+      "subject": "Biology",
+      "unit": "Strategies For Food Production",
+      "question": "Describe plant-breeding methods and examples.",
+      "answer": "Breeding pipelines combine crossing, selection and testing to release improved cultivars.",
+      "steps": [
+        "Collection of germplasm → evaluation",
+        "Crossing parents → selection of recombinants → testing → release",
+        "Tools — hybridisation, selection, mutation breeding, polyploidy",
+        "Examples — high-yield wheat/rice (Green Revolution), disease-resistant varieties,fortified crops"
+      ]
+    },
+    {
+      "id": "class-12-biology-05",
+      "classSlug": "class-12",
+      "classLabel": "Class 12",
+      "subjectSlug": "biology",
+      "subject": "Biology",
+      "unit": "Microbes In Human Welfare",
+      "question": "Describe bioremediation and biogas production.",
+      "answer": "Microbes clean pollutants and convert waste into methane fuel and fertiliser.",
+      "steps": [
+        "Bioremediation — microbes degrade pollutants (oil spills, heavy-metal immobilisation)",
+        "Biogas — anaerobic digestion: hydrolysis → acidogenesis → acetogenesis → methanogenesis",
+        "Methanogens — Methanobacterium; substrate — cattle dung, waste",
+        "Composition — CH4 ~55–75%, CO2; uses — cooking, lighting, slurry fertiliser"
+      ]
+    },
+    {
+      "id": "class-12-mathematics-01",
+      "classSlug": "class-12",
+      "classLabel": "Class 12",
+      "subjectSlug": "mathematics",
+      "subject": "Mathematics",
+      "unit": "Integration",
+      "question": "Evaluate ∫sin²x dx.",
+      "answer": "x/2 − sin2x/4 + C.",
+      "steps": [
+        "sin²x = (1 − cos 2x)/2",
+        "∫ = x/2 − sin 2x/4 + C"
+      ]
+    },
+    {
+      "id": "class-12-mathematics-02",
+      "classSlug": "class-12",
+      "classLabel": "Class 12",
+      "subjectSlug": "mathematics",
+      "subject": "Mathematics",
+      "unit": "Integration",
+      "question": "Evaluate ∫sin³x dx.",
+      "answer": "−cos x + cos³x/3 + C.",
+      "steps": [
+        "Peel one sin: ∫sin²x·sin x",
+        "sin²x = 1−cos²x, u = cos x",
+        "−cos x + cos³x/3 + C"
+      ]
+    },
+    {
+      "id": "class-12-mathematics-03",
+      "classSlug": "class-12",
+      "classLabel": "Class 12",
+      "subjectSlug": "mathematics",
+      "subject": "Mathematics",
+      "unit": "Probability",
+      "question": "State Bayes' theorem.",
+      "answer": "P(Bᵢ|A) = P(Bᵢ)P(A|Bᵢ) / Σ P(Bⱼ)P(A|Bⱼ).",
+      "steps": [
+        "P(Bᵢ|A) = P(Bᵢ)P(A|Bᵢ)/P(A)",
+        "Reverse conditioning — cause from effect",
+        "Denominator is the total probability"
+      ]
+    },
+    {
+      "id": "class-12-mathematics-04",
+      "classSlug": "class-12",
+      "classLabel": "Class 12",
+      "subjectSlug": "mathematics",
+      "subject": "Mathematics",
+      "unit": "Differentiation",
+      "question": "Differentiate y = x^x.",
+      "answer": "xˣ(1 + ln x).",
+      "steps": [
+        "ln y = x ln x",
+        "y′/y = ln x + 1",
+        "y′ = xˣ(1 + ln x)"
+      ]
+    },
+    {
+      "id": "class-12-mathematics-05",
+      "classSlug": "class-12",
+      "classLabel": "Class 12",
+      "subjectSlug": "mathematics",
+      "subject": "Mathematics",
+      "unit": "Limits And Continuity",
+      "question": "Evaluate lim(x→0⁺) xˣ.",
+      "answer": "1.",
+      "steps": [
+        "1^... no — 0⁰ form",
+        "ln y = x ln x → 0 (from previous)",
+        "y → e⁰ = 1"
+      ]
+    },
+    {
+      "id": "class-12-english-01",
+      "classSlug": "class-12",
+      "classLabel": "Class 12",
+      "subjectSlug": "english",
+      "subject": "English",
+      "unit": "Writing Skills",
+      "question": "Fix a comma splice.",
+      "answer": "'It rained, we stayed home.' → 'It rained, so we stayed home.'",
+      "steps": [
+        "Spot two independent clauses joined by a comma",
+        "Repair: full stop, semicolon, or conjunction",
+        "Re-read for flow"
+      ]
+    },
+    {
+      "id": "class-12-english-02",
+      "classSlug": "class-12",
+      "classLabel": "Class 12",
+      "subjectSlug": "english",
+      "subject": "English",
+      "unit": "Grammar",
+      "question": "Punctuate direct speech.",
+      "answer": "She said, \"We leave at dawn.\"",
+      "steps": [
+        "Quotation marks around spoken words",
+        "Comma before the quote's reporting clause",
+        "Capital after the opening quote"
+      ]
+    },
+    {
+      "id": "class-12-english-03",
+      "classSlug": "class-12",
+      "classLabel": "Class 12",
+      "subjectSlug": "english",
+      "subject": "English",
+      "unit": "Literary Analysis",
+      "question": "Why is the storm 'soft'?",
+      "answer": "A tender, meditative anger — mourning cruelty rather than wielding it.",
+      "steps": [
+        "The speaker's anger is contemplative, not violent",
+        "Witnessed cruelty (a beaten boy, a hurt falcon) stirs it",
+        "Softness holds both grief and resistance"
+      ]
+    },
+    {
+      "id": "class-12-english-04",
+      "classSlug": "class-12",
+      "classLabel": "Class 12",
+      "subjectSlug": "english",
+      "subject": "English",
+      "unit": "Oral Communication",
+      "question": "Design effective slides.",
+      "answer": "Slides support; the speaker speaks.",
+      "steps": [
+        "One idea per slide",
+        "Keywords, not sentences",
+        "Visuals over text where possible"
+      ]
+    },
+    {
+      "id": "class-12-english-05",
+      "classSlug": "class-12",
+      "classLabel": "Class 12",
+      "subjectSlug": "english",
+      "subject": "English",
+      "unit": "Literary Analysis",
+      "question": "Comment on a poem's title.",
+      "answer": "Titles often hold the theme in miniature.",
+      "steps": [
+        "Literal reference",
+        "Symbolic layer",
+        "How it reframes the poem after reading"
+      ]
+    },
+    {
+      "id": "class-12-nepali-01",
+      "classSlug": "class-12",
+      "classLabel": "Class 12",
+      "subjectSlug": "nepali",
+      "subject": "Nepali",
+      "unit": "Sahitya Adhyayan",
+      "question": "दमयन्तीको पात्र-चित्रण गर्नुहोस्।",
+      "answer": "स्नेह+धैर्य+आत्मसम्मानकी संयुक्त चरित्र — बहुआयामिक पात्र।",
+      "steps": [
+        "स्नेह-प्रधान पत्नी-भाव",
+        "धैर्य र आत्म-सम्मान",
+        "सामाजिक दबाव-सामना",
+        "आशावाद-गहिराइ"
+      ]
+    },
+    {
+      "id": "class-12-nepali-02",
+      "classSlug": "class-12",
+      "classLabel": "Class 12",
+      "subjectSlug": "nepali",
+      "subject": "Nepali",
+      "unit": "Bhasha Tatha Vyakaran",
+      "question": "शब्द-वर्ग र पद-वर्गमा के भिन्नता छ?",
+      "answer": "शब्द स्तर र पद स्तरको भेद — प्रयोग-आधारित वर्गीकरण।",
+      "steps": [
+        "शब्द-वर्ग — अर्थका आधारमा शब्दको विभाजन (सञ्ज्ञा, सर्वनाम, क्रिया...)",
+        "पद-वर्ग — वाक्यमा प्रयोग भएपछिको व्याकरणिक भूमिका-आधार",
+        "एउटै शब्द भिन्न पदमा प्रयोग हुन सक्छ",
+        "उदाहरण: 'राम्रो' — विशेषण पद, तर 'राम्रो गर!' मा क्रिया-समीप"
+      ]
+    },
+    {
+      "id": "class-12-nepali-03",
+      "classSlug": "class-12",
+      "classLabel": "Class 12",
+      "subjectSlug": "nepali",
+      "subject": "Nepali",
+      "unit": "Sahitya Adhyayan",
+      "question": "कविताका रूपक-प्रयोग पहिचान गर्नुहोस्।",
+      "answer": "यात्रा-रूपकको शिल्प-विश्लेषण।",
+      "steps": [
+        "मार्ग/बाटो — जीवन-यात्रा",
+        "अवरोध — समस्या",
+        "पैदल-हिँडाइ — मिहिनेत",
+        "प्रत्येकको उद्धरण-व्याख्या"
+      ]
+    },
+    {
+      "id": "class-12-nepali-04",
+      "classSlug": "class-12",
+      "classLabel": "Class 12",
+      "subjectSlug": "nepali",
+      "subject": "Nepali",
+      "unit": "Bhasha Tatha Vyakaran",
+      "question": "पदबन्ध के हो? उदाहरणसहित भेद लेख्नुहोस्।",
+      "answer": "पदबन्धको परिभाषा, भेद र मुख्य-पद पहिचान-विधि।",
+      "steps": [
+        "पदबन्ध — एक पदको काम गर्ने शब्द-समूह",
+        "सञ्ज्ञा-पदबन्ध ('हरियो भिर'), विशेषण-पदबन्ध ('एकदमै मिहिनेती'), क्रिया-पदबन्ध, क्रियाविशेषण-पदबन्ध",
+        "मुख्य पद + सहायक पदको पहिचान"
+      ]
+    },
+    {
+      "id": "class-12-nepali-05",
+      "classSlug": "class-12",
+      "classLabel": "Class 12",
+      "subjectSlug": "nepali",
+      "subject": "Nepali",
+      "unit": "Lekhan Koushal",
+      "question": "समीक्षा र सारांशको भेद स्पष्ट गर्नुहोस्।",
+      "answer": "पुनर्कथन र मूल्यांकनको भेद — दुई विभिन्न लेखन-कार्य।",
+      "steps": [
+        "सारांश — मूल लेखको सङ्कुचित पुनर्कथन, नयाँ मत हुँदैन",
+        "समीक्षा — मूल्यांकनात्मक, आधार-सहितको आफ्नै दृष्टि",
+        "उद्देश्य-भेद: बुझाइ vs मूल्यांकन",
+        "ढाँचा-भेद"
+      ]
+    }
+  ]
+}
