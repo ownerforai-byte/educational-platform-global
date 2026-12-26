@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.grid.GridCells
@@ -33,7 +34,6 @@ import androidx.compose.material.icons.filled.Groups
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Lightbulb
 import androidx.compose.material.icons.filled.Psychology
-import androidx.compose.material.icons.filled.PushPin
 import androidx.compose.material.icons.filled.QuestionAnswer
 import androidx.compose.material.icons.filled.Science
 import androidx.compose.material.icons.filled.Search
@@ -41,7 +41,6 @@ import androidx.compose.material.icons.filled.TrackChanges
 import androidx.compose.material.icons.filled.Translate
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -54,6 +53,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -101,6 +101,26 @@ data class AiToolsHubState(
     val spark: SparkStripState = SparkStripState(),
     val online: Boolean? = null,
 )
+
+/** Device-local "Recently used" list for the AI Tools hub (max 2 tools). */
+internal object AiToolsRecentStore {
+    private const val PREFS = "ai_tools_recent"
+    private const val KEY = "hrefs"
+    private val defaults = listOf("/ai/math", "/ai/paraphraser")
+
+    fun recent(context: android.content.Context): List<String> {
+        val saved = context.getSharedPreferences(PREFS, android.content.Context.MODE_PRIVATE)
+            .getString(KEY, null)
+            ?.split(",")?.filter { it.isNotBlank() }.orEmpty()
+        return (saved + defaults).distinct().take(2)
+    }
+
+    fun record(context: android.content.Context, href: String) {
+        val updated = (listOf(href) + recent(context)).distinct().take(2)
+        context.getSharedPreferences(PREFS, android.content.Context.MODE_PRIVATE)
+            .edit().putString(KEY, updated.joinToString(",")).apply()
+    }
+}
 
 @HiltViewModel
 class AiToolsHubViewModel @Inject constructor(
@@ -189,9 +209,9 @@ fun AiToolsHubScreen(
 ) {
     val state by viewModel.state.collectAsState()
     val context = androidx.compose.ui.platform.LocalContext.current
-    var active by rememberSaveable { mutableStateOf("All") }
     var searchQuery by rememberSaveable { mutableStateOf("") }
     var showSaved by rememberSaveable { mutableStateOf(false) }
+    var recentVersion by remember { mutableIntStateOf(0) }
     val level = accessLevelFor(state.user)
 
     LaunchedEffect(Unit) {
@@ -212,7 +232,10 @@ fun AiToolsHubScreen(
     }
     DisposableEffect(lifecycleOwner) {
         val observer = LifecycleEventObserver { _, event ->
-            if (event == Lifecycle.Event.ON_RESUME) viewModel.refresh()
+            if (event == Lifecycle.Event.ON_RESUME) {
+                viewModel.refresh()
+                recentVersion += 1
+            }
         }
         lifecycleOwner.lifecycle.addObserver(observer)
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
@@ -225,12 +248,17 @@ fun AiToolsHubScreen(
             tool.href == "/chat" || (tool.href == "/mind-studio" && !hasLevel(level, AccessLevel.PRO))
         }
     }
-    val visible = remember(active, searchQuery, all) {
+    val visible = remember(searchQuery, all) {
         val q = searchQuery.trim().lowercase()
         all.filter { tool ->
-            (active == "All" || tool.category == active) &&
-                (q.isEmpty() || tool.title.lowercase().contains(q) || tool.description.lowercase().contains(q) || tool.category.lowercase().contains(q))
+            q.isEmpty() || tool.title.lowercase().contains(q) ||
+                tool.description.lowercase().contains(q) || tool.category.lowercase().contains(q)
         }
+    }
+    val recentTools = remember(recentVersion, all) {
+        AiToolsRecentStore.recent(context)
+            .mapNotNull { href -> all.firstOrNull { it.href == href } }
+            .take(2)
     }
 
     val gridState = androidx.compose.foundation.lazy.grid.rememberLazyGridState()
@@ -292,11 +320,11 @@ fun AiToolsHubScreen(
                                 )
                             }
                         }
-                        Text(
-                            "AI Tools",
-                            color = Color.White,
-                            style = MaterialTheme.typography.headlineSmall,
-                            fontWeight = FontWeight.Bold,
+                        Box(
+                            Modifier
+                                .fillMaxWidth()
+                                .height(2.dp)
+                                .background(Color.White.copy(alpha = 0.9f)),
                         )
                     }
                 }
@@ -342,14 +370,14 @@ fun AiToolsHubScreen(
                 OutlinedTextField(
                     value = searchQuery,
                     onValueChange = { searchQuery = it },
-                    placeholder = { Text("Search tools...") },
+                    placeholder = { Text("Search") },
                     leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
                     singleLine = true,
                     shape = RoundedCornerShape(16.dp),
                     modifier = Modifier.fillMaxWidth(),
                 )
                 Text(
-                    "Pinned",
+                    "Recently used",
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.Bold,
                 )
@@ -357,16 +385,14 @@ fun AiToolsHubScreen(
                     Modifier.horizontalScroll(rememberScrollState()),
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    val pinnedTools = remember {
-                        AI_DIRECTORY_TOOLS.filter {
-                            it.href == "/ai/paraphraser" || it.href == "/ai/writing-coach"
-                        }
-                    }
-                    pinnedTools.forEach { pinned ->
-                        val pVisual = visualForTool(pinned)
-                        val pRoute = AiClusterNav.routeForWebHref(pinned.href) ?: Routes.AI_TOOLS
+                    recentTools.forEach { recentTool ->
+                        val rVisual = visualForTool(recentTool)
+                        val rRoute = AiClusterNav.routeForWebHref(recentTool.href) ?: Routes.AI_TOOLS
                         Card(
-                            onClick = { onNavigate(pRoute) },
+                            onClick = {
+                                AiToolsRecentStore.record(context, recentTool.href)
+                                onNavigate(rRoute)
+                            },
                             shape = RoundedCornerShape(14.dp),
                             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
                             modifier = Modifier.border(
@@ -380,28 +406,14 @@ fun AiToolsHubScreen(
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                             ) {
-                                Icon(pVisual.icon, contentDescription = null, tint = pVisual.tint, modifier = Modifier.size(18.dp))
-                                Text(pinned.title, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.SemiBold)
-                                Icon(Icons.Filled.PushPin, contentDescription = "Pinned", tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(15.dp))
+                                Icon(rVisual.icon, contentDescription = null, tint = rVisual.tint, modifier = Modifier.size(18.dp))
+                                Text(recentTool.title, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.SemiBold)
                             }
                         }
                     }
                 }
                 com.ravikisan.platform.compose.ui.screens.GetSparksBanner(
                     onClick = { onNavigate(Routes.CREDITS) },
-                )
-                Row(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    modifier = Modifier.horizontalScroll(rememberScrollState()),
-                ) {
-                    AI_DIRECTORY_TABS.forEach { tab ->
-                        FilterChip(selected = active == tab, onClick = { active = tab }, label = { Text(tab) })
-                    }
-                }
-                Text(
-                    (if (active == "All") "All Tools" else active) + " (${visible.size})",
-                    style = MaterialTheme.typography.titleSmall,
-                    fontWeight = FontWeight.ExtraBold,
                 )
             }
         }
@@ -419,7 +431,10 @@ fun AiToolsHubScreen(
             Card(
                 onClick = {
                     when {
-                        available -> onNavigate(route)
+                        available -> {
+                            AiToolsRecentStore.record(context, tool.href)
+                            onNavigate(route)
+                        }
                         state.user == null -> onNavigate(Routes.AUTH_LOGIN)
                         else -> onNavigate(Routes.PLANS)
                     }
