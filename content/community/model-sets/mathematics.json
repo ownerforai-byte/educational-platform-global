@@ -126,5 +126,49 @@
     "provider": "sybil",
     "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
     "createdAt": "2026-12-26T03:59:38Z"
+  },
+  {
+    "question": "A pair of tangents are drawn from the point (4, 3) to the circle x^2 + y^2 = 25. Find (a) the equation of the chord of contact, (b) the coordinates of the points of tangency, and (c) the area of the triangle formed by the two tangents and the chord of contact.",
+    "answer": "Given circle: x^2 + y^2 = 25, so centre O(0,0), radius r = 5. External point P(4,3).\n\nCheck: OP^2 = 16 + 9 = 25, so OP = 5 = r. Hence P lies ON the circle, not outside it.\n\nTherefore the two tangents coincide: there is only one tangent at P(4,3), namely the tangent at the point of contact P itself. The chord of contact degenerates to the single point P(4,3), and the triangle is degenerate (area 0).\n\nEquation of tangent at (4,3): xx1 + yy1 = 25 gives 4x + 3y = 25.\n\nSo: (a) chord of contact: 4x + 3y = 25 degenerates to the point (4,3); (b) point of tangency: (4,3) only; (c) area = 0.",
+    "explanation": "First, we identify the circle x^2 + y^2 = 25 with centre (0,0) and radius 5, and compute the distance of P(4,3) from the centre: OP = sqrt(16+9) = 5. Second, since OP equals the radius, P lies on the circle, so the standard chord-of-contact formula xx1 + yy1 = a^2 gives 4x + 3y = 25, which is the tangent at P and the 'chord' collapses to the single point (4,3); the two tangents coincide. Third, because the two tangents and the chord of contact all shrink to the same point, the triangle has zero base and zero height, so its area is 0.",
+    "kind": "neb",
+    "subject": "mathematics",
+    "classLevel": "class-12",
+    "provider": "sybil",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "createdAt": "2026-12-26T04:51:39Z"
+  },
+  {
+    "question": "Find the area of the region bounded by the curve \\(y = \\sin x + \\cos x\\), the x-axis, and the lines \\(x = 0\\) and \\(x = \frac{\\pi}{2}\\).",
+    "answer": "The area is \\(2\\) square units.\n\nCalculation: \\(\\int_{0}^{\\pi/2} (\\sin x + \\cos x) \\, dx = [-\\cos x + \\sin x]_{0}^{\\pi/2} = (-\\cos(\frac{\\pi}{2}) + \\sin(\frac{\\pi}{2})) - (-\\cos(0) + \\sin(0)) = (0 + 1) - (-1 + 0) = 1 + 1 = 2\\).",
+    "explanation": "1. This problem requires calculating the area under a curve. Since the function \\(y = \\sin x + \\cos x\\) is non-negative in the interval \\([0, \\pi/2]\\), the area can be found by integrating the function with respect to \\(x\\).\n2. The formula for the area \\(A\\) bounded by the curve \\(y = f(x)\\), the x-axis, and the lines \\(x = a\\) and \\(x = b\\) is given by \\(A = \\int_{a}^{b} f(x) \\, dx\\).\n3. We substitute the given values: \\(f(x) = \\sin x + \\cos x\\), \\(a = 0\\), and \\(b = \\pi/2\\).\n4. The antiderivative (integral) of \\(\\sin x\\) is \\(-\\cos x\\) and the antiderivative of \\(\\cos x\\) is \\(\\sin x\\). Thus, the indefinite integral is \\(-\\cos x + \\sin x + C\\).\n5. Applying the Fundamental Theorem of Calculus, we evaluate the antiderivative at the upper limit \\(\\pi/2\\) and subtract the value at the lower limit \\(0\\).",
+    "kind": "neb",
+    "subject": "mathematics",
+    "classLevel": "class-12",
+    "provider": "zai",
+    "model": "glm-4.7-flash",
+    "createdAt": "2026-12-26T04:53:52Z"
+  },
+  {
+    "question": "Question: (4 marks) A factory manufactures two items, P and Q. The profit (in Rs.) per unit of P is 50 and per unit of Q is 20. The production is limited by the following constraints: 3P + 2Q ≤ 180, 2P + Q ≤ 100, P ≥ 0, Q ≥ 0. (a) Write the linear programming problem to maximize profit. (b) Solve it graphically and determine the maximum profit.",
+    "answer": "Let x = number of units of P and y = number of units of Q.\n\n(a) Objective function (to be maximized): Z = 50x + 20y.\n\nConstraints:\n3x + 2y ≤ 180,\n2x + y ≤ 100,\nx ≥ 0,\ny ≥ 0.\n\n(b) Plotting the lines:\n- 3x + 2y = 180 passes through (60,0) and (0,90).\n- 2x + y = 100 passes through (50,0) and (0,100).\nThe feasible region is the polygon bounded by these lines and the axes.\nCorner points of the feasible region are:\n(0,0), (0,90) [since y ≤ 90 from first constraint and y ≤ 100 from second], (50,0), and the intersection of 3x+2y=180 with 2x+y=100.\nSolving the two equations:\ny = 100 - 2x → 3x + 2(100 - 2x) = 180 → 3x + 200 - 4x = 180 → -x = -20 → x = 20, y = 100 - 40 = 60.\nThus the corner points are (0,0), (0,90), (50,0), (20,60).\nEvaluating Z at each point:\n(0,0): Z = 0.\n(0,90): Z = 50·0 + 20·90 = 1800.\n(50,0): Z = 50·50 + 20·0 = 2500.\n(20,60): Z = 50·20 + 20·60 = 1000 + 1200 = 2200.\nThe maximum value of Z is 2500, attained at (x, y) = (50, 0).\n\nMaximum profit = Rs. 2500.",
+    "explanation": "First, we introduce variables x and y to represent the quantities of products P and Q.\nSecond, we write the objective function Z = 50x + 20y to be maximized and list all constraints, ensuring non‑negativity.\nThird, we graph the constraint lines, determine the feasible region, and identify its corner points: (0,0), (0,90), (50,0), and the intersection (20,60).\nFourth, we calculate the profit Z at each corner point.\nFifth, we compare the values and see that Z = 2500 at (50,0) is the largest, so the maximum profit is Rs. 2500.",
+    "kind": "neb",
+    "subject": "mathematics",
+    "classLevel": "class-12",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T04:56:19Z"
+  },
+  {
+    "question": "A ball is thrown vertically upward from the top of a tower 40 m high with an initial velocity of 20 m/s. Taking g = 10 m/s², find (a) the maximum height reached by the ball above the ground, (b) the total time taken by the ball to reach the ground, and (c) the velocity with which it strikes the ground.",
+    "answer": "Take the point of projection as origin and upward direction as positive.\n\nGiven: initial velocity u = 20 m/s, acceleration a = –g = –10 m/s², displacement to ground s = –40 m.\n\n(a) At maximum height, v = 0. Using v² = u² + 2as:\n0 = (20)² + 2(–10)h\n⇒ 0 = 400 – 20h\n⇒ h = 20 m\nSo maximum height above the ground = 40 + 20 = 60 m.\n\n(b) Total time of flight: using s = ut + ½at² with s = –40 m:\n–40 = 20t – 5t²\n⇒ 5t² – 20t – 40 = 0\n⇒ t² – 4t – 8 = 0\n⇒ t = [4 ± √(16 + 32)]/2 = [4 ± √48]/2 = [4 ± 4√3]/2 = 2 ± 2√3\nTaking the positive value: t = 2 + 2√3 ≈ 2 + 3.464 = 5.46 s.\n\n(c) Velocity on striking the ground: v = u + at = 20 + (–10)(5.46) = 20 – 54.6 = –34.6 m/s.\nThe negative sign shows the direction is downward. Hence speed = 34.6 m/s (≈ 2√300 = 20√3 ≈ 34.64 m/s).\n\nAnswers: (a) 60 m above the ground, (b) about 5.46 s, (c) about 34.6 m/s downward.",
+    "explanation": "First, fix a sign convention: take upward as positive, so acceleration is –10 m/s² and the ground lies 40 m below the point of projection (s = –40 m). Second, for maximum height use v² = u² + 2as with v = 0, giving h = u²/2g = 400/20 = 20 m above the tower, i.e. 60 m above the ground. Third, for the total time use s = ut + ½at² with s = –40 m, which gives the quadratic t² – 4t – 8 = 0 and the positive root t = 2 + 2√3 ≈ 5.46 s. Finally, use v = u + at with this time to get v ≈ –34.6 m/s; the negative sign merely indicates downward motion, so the ball strikes the ground with speed about 34.6 m/s. Each step uses a standard equation of motion for uniformly accelerated motion under gravity, so the results are consistent and dimensionally correct.",
+    "kind": "neb",
+    "subject": "mathematics",
+    "classLevel": "class-12",
+    "provider": "sybil",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "createdAt": "2026-12-26T04:59:14Z"
   }
 ]

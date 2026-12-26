@@ -157,5 +157,60 @@
     "provider": "nvidia",
     "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
     "createdAt": "2026-12-26T04:01:39Z"
+  },
+  {
+    "question": "A flywheel having a moment of inertia of 0.4 kg m² is rotating at 300 rpm. A constant retarding frictional torque brings it uniformly to rest in 10 s. Calculate: (a) the angular deceleration of the flywheel, (b) the magnitude of the retarding torque, (c) the total number of revolutions made by the flywheel before coming to rest, and (d) the rotational kinetic energy lost by the flywheel.",
+    "answer": "Given: Moment of inertia I = 0.4 kg m², initial speed N = 300 rpm, final speed ω = 0, time t = 10 s.\n\nInitial angular velocity: ω₀ = 2πN/60 = (2π × 300)/60 = 10π ≈ 31.42 rad/s.\n\n(a) Using ω = ω₀ + αt:\n0 = 31.42 + α × 10\nα = −31.42/10 = −3.14 rad/s²\nAngular deceleration = 3.14 rad/s² (magnitude), i.e. π rad/s².\n\n(b) Retarding torque: τ = I|α| = 0.4 × 3.14 = 1.26 N·m (exactly 0.4π N·m).\n\n(c) Angular displacement before stopping:\nθ = ω₀t + ½αt² = (31.42 × 10) − ½ × 3.14 × 10²\nθ = 314.2 − 157.1 = 157.1 rad\nNumber of revolutions n = θ/2π = 157.1/(2 × 3.1416) = 25 revolutions.\n\n(d) Rotational kinetic energy lost:\nInitial KE = ½Iω₀² = ½ × 0.4 × (31.42)² = 0.2 × 987.0 = 197.4 J\nFinal KE = 0, so energy lost = 197.4 J (exactly 20π² J).\n\nFinal results: (a) 3.14 rad/s², (b) 1.26 N·m, (c) 25 revolutions, (d) 197.4 J of rotational kinetic energy dissipated as heat.",
+    "explanation": "First, the given speed in rpm must be converted to SI angular velocity: multiplying revolutions per second (300/60 = 5 rps) by 2π gives ω₀ = 10π ≈ 31.42 rad/s, because one revolution corresponds to 2π radians. Second, since the retarding torque is constant, the angular motion is uniformly decelerated, so the kinematic equation ω = ω₀ + αt applies; with ω = 0 at t = 10 s, α = −31.42/10 = −3.14 rad/s², and the negative sign only shows the angular velocity is decreasing. Third, Newton's second law for rotation, τ = Iα, converts angular deceleration into torque: τ = 0.4 × 3.14 = 1.26 N·m, which is the frictional torque acting against the rotation. Fourth, the total angle turned while stopping follows from θ = ω₀t + ½αt² = 314.2 − 157.1 = 157.1 rad, and dividing by 2π rad per revolution gives exactly 25 revolutions — equivalently, the average angular velocity (ω₀ + 0)/2 times 10 s gives the same result. Fifth, the lost kinetic energy is the initial rotational energy ½Iω₀² minus the final energy (zero at rest): ½ × 0.4 × (31.42)² ≈ 197.4 J, which by the work–energy theorem equals the work done by the frictional torque (τ × θ = 1.26 × 157.1 ≈ 197.4 J), confirming consistency between parts (b), (c) and (d).",
+    "kind": "neb",
+    "subject": "physics",
+    "classLevel": "class-11",
+    "provider": "sybil",
+    "model": "zai-org/GLM-5.3-Flash",
+    "createdAt": "2026-12-26T04:51:02Z"
+  },
+  {
+    "question": "A steel rod of length 2.0 m and cross-sectional area 5.0 cm² is subjected to a tensile force of 500 N. Determine (i) the stress developed in the rod, (ii) the strain, (iii) the extension of the rod, given Young's modulus of steel is 2.0×10^11 N m⁻². State the units for each quantity.",
+    "answer": "Stress = 1.0×10^6 Pa (N/m²); Strain = 5.0×10⁻⁶ (dimensionless); Extension = 1.0×10⁻⁵ m (0.01 mm).",
+    "explanation": "First, convert the area from cm² to m²: 5.0 cm² = 5.0×10⁻⁴ m². Then calculate stress as force divided by area: σ = 500 N / 5.0×10⁻⁴ m² = 1.0×10⁶ N/m² (Pa). Second, use Hooke's law for stress‑strain: ε = σ / Y = (1.0×10⁶) / (2.0×10¹¹) = 5.0×10⁻⁶, which is unitless. Third, find the extension by multiplying strain by the original length: ΔL = ε × L = 5.0×10⁻⁶ × 2.0 m = 1.0×10⁻⁵ m, i.e., 0.01 mm. Each step follows the definitions of stress, strain, and Young's modulus, giving a complete 4‑6 mark solution.",
+    "kind": "neb",
+    "subject": "physics",
+    "classLevel": "class-11",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T04:52:58Z"
+  },
+  {
+    "question": "A Carnot engine operates between a source at 600 K and a sink at 300 K. It absorbs 1200 J of heat from the source per cycle. (i) Find the efficiency of the engine and the work done per cycle. (ii) Find the heat rejected to the sink per cycle. (iii) If the engine is required to do 900 J of work per cycle between the same two temperatures, how much heat must be absorbed from the source, and what is the heat rejected?",
+    "answer": "(i) Efficiency: η = 1 − T₂/T₁ = 1 − 300/600 = 1 − 0.5 = 0.5 = 50%.\nWork done per cycle: W = η Q₁ = 0.5 × 1200 J = 600 J.\n\n(ii) Heat rejected: Q₂ = Q₁ − W = 1200 J − 600 J = 600 J. (Check: Q₂/Q₁ = T₂/T₁ = 300/600 = 0.5, so Q₂ = 0.5 × 1200 = 600 J.)\n\n(iii) Required W = 900 J. Since η = W/Q₁, Q₁ = W/η = 900/0.5 = 1800 J.\nHeat rejected: Q₂ = Q₁ − W = 1800 J − 900 J = 900 J.\n\nFinal results: (i) η = 50%, W = 600 J; (ii) Q₂ = 600 J; (iii) Q₁ = 1800 J, Q₂ = 900 J.",
+    "explanation": "First, identify the Carnot efficiency formula η = 1 − T₂/T₁, using absolute temperatures in kelvin (600 K and 300 K): η = 1 − 300/600 = 0.5, i.e. 50%. Then use the definition of efficiency, η = W/Q₁, to get the work output per cycle: W = ηQ₁ = 0.5 × 1200 J = 600 J. Second, apply energy conservation for one complete cycle, Q₁ = W + Q₂, so the heat rejected to the sink is Q₂ = Q₁ − W = 1200 − 600 = 600 J; this is confirmed by the Carnot ratio Q₂/Q₁ = T₂/T₁ = 0.5. Third, for a new work output of 900 J at the same temperatures, the efficiency is still 50%, so Q₁ = W/η = 900/0.5 = 1800 J, and Q₂ = Q₁ − W = 1800 − 900 = 900 J. The key points are to use Kelvin temperatures, remember that efficiency is fixed by the two temperatures alone for a Carnot engine, and check each answer with Q₁ = W + Q₂.",
+    "kind": "neb",
+    "subject": "physics",
+    "classLevel": "class-11",
+    "provider": "sybil",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "createdAt": "2026-12-26T04:55:21Z"
+  },
+  {
+    "question": "A steel wire of length 1.5 m and cross-sectional area 2.0 × 10⁻⁶ m² is stretched horizontally between two rigid supports with a tension of 100 N. (a) Find the fundamental frequency of vibration of the wire. (b) If the wire is plucked at the centre, what is the frequency of the first overtone? (c) The temperature of the wire is raised by 20 °C and it is found that the fundamental frequency decreases by 0.5%. Calculate the tension in the wire at the higher temperature. (Density of steel = 7800 kg m⁻³)",
+    "answer": "(a) Mass per unit length, m = ρA = 7800 × 2.0 × 10⁻⁶ = 1.56 × 10⁻² kg m⁻¹.\nSpeed of transverse wave, v = √(T/m) = √(100 / 1.56 × 10⁻²) = √6410 = 80.06 m s⁻¹.\nFundamental frequency, f₁ = v/(2L) = 80.06/(2 × 1.5) = 26.7 Hz.\n\n(b) For a string fixed at both ends, the first overtone is the second harmonic: f₂ = 2f₁ = 2 × 26.7 = 53.4 Hz.\n\n(c) f ∝ √T, so T ∝ f². If f decreases by 0.5%, f′ = 0.995 f, hence T′ = (0.995)²T = 0.990025 × 100 = 99.0025 N ≈ 99.0 N.\nTension at higher temperature ≈ 99.0 N (a decrease of about 1.0 N).",
+    "explanation": "First, the wire is a stretched string fixed at both ends, so the fundamental mode has wavelength λ = 2L and frequency f = (1/2L)√(T/m), where m = ρA is the mass per unit length; this gives f₁ = 26.7 Hz. Second, the first overtone of a string is the second harmonic, so its frequency is simply twice the fundamental, 53.4 Hz. Third, since f = (1/2L)√(T/m), the frequency is proportional to the square root of tension, so a 0.5% decrease in frequency corresponds to T′ = (0.995)²T ≈ 99.0 N, a drop of about 1 N in tension.",
+    "kind": "neb",
+    "subject": "physics",
+    "classLevel": "class-11",
+    "provider": "sybil",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "createdAt": "2026-12-26T04:57:56Z"
+  },
+  {
+    "question": "Consider a simple harmonic oscillator consisting of a block of mass 0.25 kg attached to a light spring of force constant 150 N/m. The block is pulled down through a distance of 0.04 m and released from rest. (i) Determine the time period T of the motion. (ii) Find the maximum speed attained by the block.",
+    "answer": "First compute the angular frequency: \\(\\omega = \\sqrt{\\frac{k}{m}} = \\sqrt{\\frac{150\\,\\text{N/m}}{0.25\\,\\text{kg}}} = \\sqrt{600}\\,\\text{rad s}^{-1}=10\\sqrt{6}\\,\\text{rad s}^{-1}\\).\n\n(i) Time period: \\(T = \\frac{2\\pi}{\\omega}=\\frac{2\\pi}{10\\sqrt{6}}=\\frac{\\pi}{5\\sqrt{6}}\\ \\text{s}\\approx 0.257\\ \\text{s}\\).\n\n(ii) Maximum speed: \\(v_{\\max}= \\omega A = (10\\sqrt{6})\\times 0.04\\ \\text{m}=0.4\\sqrt{6}\\,\\text{m s}^{-1}\\approx 0.98\\ \\text{m s}^{-1}\\).",
+    "explanation": "First, the angular frequency \\(\\omega\\) is obtained from \\(\\omega = \\sqrt{k/m}\\), giving \\(10\\sqrt{6}\\) rad s⁻¹. Then, the period T is the reciprocal of the frequency, T = 2π/ω, which evaluates to π/(5√6) s ≈ 0.257 s. Finally, the maximum speed in SHM is v_max = ω·A, where the amplitude A = 0.04 m, leading to v_max = 0.4√6 m s⁻¹ ≈ 0.98 m s⁻¹. Each step follows directly from the definitions of angular frequency, period, and maximum speed in simple harmonic motion.",
+    "kind": "neb",
+    "subject": "physics",
+    "classLevel": "class-11",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T05:00:04Z"
   }
 ]

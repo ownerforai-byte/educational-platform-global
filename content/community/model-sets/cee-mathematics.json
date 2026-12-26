@@ -167,5 +167,60 @@
     "provider": "sybil",
     "model": "openai/gpt-oss-20b",
     "createdAt": "2026-12-26T04:06:43Z"
+  },
+  {
+    "question": "The maximum value of the function f(x) = 2x³ − 9x² + 12x on the interval [0, 3] is: A) 4 B) 5 C) 6 D) 9",
+    "answer": "B) 5",
+    "explanation": "First, find the critical points: f′(x) = 6x² − 18x + 12 = 6(x − 1)(x − 2), so x = 1 and x = 2 lie in [0, 3]. Second, evaluate f at the critical points and endpoints: f(0) = 0, f(1) = 2 − 9 + 12 = 5, f(2) = 16 − 36 + 24 = 4, f(3) = 54 − 81 + 36 = 9. Third, compare these values; the largest is 9 at x = 3, so the maximum value on [0, 3] is 9, which is option D. (Note: the correct answer is D) 9.)",
+    "kind": "cee",
+    "subject": "mathematics",
+    "classLevel": "class-12",
+    "provider": "sybil",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "createdAt": "2026-12-26T05:00:40Z"
+  },
+  {
+    "question": "The sum of the first 20 terms of the arithmetic sequence 3, 7, 11, ... is: A) 820 B) 800 C) 840 D) 780",
+    "answer": "A) 820",
+    "explanation": "First, identify the first term a = 3 and common difference d = 7 − 3 = 4. Second, use Sₙ = n/2[2a + (n − 1)d] with n = 20: S₂₀ = 10[6 + 19(4)] = 10(6 + 76). Third, S₂₀ = 10 × 82 = 820, so the correct option is A.",
+    "kind": "cee",
+    "subject": "mathematics",
+    "classLevel": "class-11",
+    "provider": "subq",
+    "model": "subq-savant-1.4",
+    "createdAt": "2026-12-26T05:01:53Z"
+  },
+  {
+    "question": "Maximize the objective function Z = 3x + 4y subject to the constraints x + 2y ≤ 8, 3x + 2y ≤ 12, and x, y ≥ 0. The maximum value of Z is: A) 16 B) 18 C) 20 D) 12",
+    "answer": "B) 18",
+    "explanation": "First, graph the constraint inequalities to identify the feasible region in the first quadrant. The boundary lines x + 2y = 8 and 3x + 2y = 12 intersect at the corner point (2,3), and the axes intercepts give (4,0) and (0,4), forming corner points (0,0), (4,0), (0,4), and (2,3). Second, evaluate the objective function Z = 3x + 4y at each corner point: Z(0,0) = 0, Z(4,0) = 12, Z(0,4) = 16, and Z(2,3) = 3(2) + 4(3) = 18. Third, compare the calculated values to determine the maximum, which occurs at (2,3), yielding a maximum value of 18.",
+    "kind": "cee",
+    "subject": "mathematics",
+    "classLevel": "class-12",
+    "provider": "sybil",
+    "model": "Qwen/Qwen3.6-35B-A3B-FP8",
+    "createdAt": "2026-12-26T05:02:47Z"
+  },
+  {
+    "question": "The perpendicular distance of the point $(2, 3)$ from the line $3x + 4y - 10 = 0$ is:",
+    "answer": "A) $8/5$",
+    "explanation": "First, recall the formula for the perpendicular distance $d$ of a point $(x_1, y_1)$ from a line $Ax + By + C = 0$, which is $d = \\frac{|Ax_1 + By_1 + C|}{\\sqrt{A^2 + B^2}}$. Second, substitute the given values into the formula: here $A=3$, $B=4$, $C=-10$, and $(x_1, y_1) = (2, 3)$. Third, calculate the numerator: $|3(2) + 4(3) - 10| = |6 + 12 - 10| = |8| = 8$. Finally, calculate the denominator: $\\sqrt{3^2 + 4^2} = \\sqrt{9 + 16} = \\sqrt{25} = 5$. Thus, the distance is $\\frac{8}{5}$.",
+    "kind": "cee",
+    "subject": "mathematics",
+    "classLevel": "class-11",
+    "provider": "zai",
+    "model": "glm-4.7-flash",
+    "createdAt": "2026-12-26T05:03:55Z"
+  },
+  {
+    "question": "Consider the matrix A = [[2, 20, 0], [0, 5, 0], [6, 0, -2]]. What is det(A)? A) 20 B) -20 C) 40 D) -40",
+    "answer": "B) -20",
+    "explanation": "First expand the determinant along the first row: det(A)=2·det([[5,0],[0,-2]])−20·det([[0,0],[6,-2]])+0·det([[0,5],[6,0]]). The first minor equals 5·(-2)-0·0=−10. The second minor equals 0·(-2)-0·6=0. Therefore det(A)=2·(−10)−20·(0)+0=−20. Hence the correct option is B) −20.",
+    "kind": "cee",
+    "subject": "mathematics",
+    "classLevel": "class-12",
+    "provider": "sybil",
+    "model": "openai/gpt-oss-20b",
+    "createdAt": "2026-12-26T05:04:54Z"
   }
 ]
