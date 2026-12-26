@@ -88,6 +88,9 @@ Whenever you need to know how the platform works and where things route, refer O
 | `frontend/components/content/neb-class-11-doc.tsx` | Academic Docs Viewer rendering of one canonical NEB Class 11 topic note (priority card, 1-mark answer blueprint, concept notes, legend & key facts, exam shortcuts, time-saving notes, PYQ-style practice, wired sources, priority neighbours). |
 | `frontend/app/(app)/topics/class-11/page.tsx` | Class 11 Topic Hub (`/topics/class-11`) — all 6 subjects and their NEB priority-ordered topic lists. |
 | `frontend/app/(app)/topics/class-11/[subject]/[unit]/[topicSlug]/page.tsx` | Canonical NEB topic content page (425 static pages via `generateStaticParams`). |
+| `content-tools/build-neb-native-assets.mjs` | Builds the Android offline NEB bundle (`assets/neb/class-11-index.json` + 6 subject shards) from `content/notes/neb/class-11/**`; `--check` is the drift gate in `scoped-check.mjs`. |
+| `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/neb/NebClass11Data.kt` | Offline `@Serializable` models + asset repository for the canonical NEB Class 11 notes. |
+| `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/neb/NebClass11Screens.kt` | Native `NebClass11TopicsScreen` (subject → priority-ordered topics) and `NebClass11TopicContentScreen` (canonical NEB study sheet), plus `NebClass11InlineCard` for the existing topic Details tab. |
 | `frontend/app/(app)/layout.tsx` | Main App layout shell, wraps pages in header, sidebar, navigation, auth, and credit gates. |
 | `frontend/components/layout/app-shell.tsx` | Main UI layout container and responsive navigation shell. |
 | `frontend/app/(app)/not-found.tsx` | In-app 404 boundary: compact `ErrorPage` for non-lab routes; lab routes keep the prior full-screen fallback. |

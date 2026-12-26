@@ -133,6 +133,8 @@
     "native:info": "tsx content-tools/native-info-pages.ts",
     "native:notes": "node content-tools/native-note-library.mjs",
     "native:notes:check": "node content-tools/native-note-library.mjs --check",
+    "native:neb-assets": "node content-tools/build-neb-native-assets.mjs",
+    "native:neb-assets:check": "node content-tools/build-neb-native-assets.mjs --check",
     "native:dictionary-examples": "node content-tools/native-dictionary-examples.mjs",
     "native:dictionary-examples:check": "node content-tools/native-dictionary-examples.mjs --check",
     "native:rails": "node content-tools/native-rails-catalog.mjs",

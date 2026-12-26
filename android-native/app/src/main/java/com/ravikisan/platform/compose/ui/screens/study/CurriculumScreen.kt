@@ -1627,6 +1627,13 @@ private fun SubjectsSurface(
         item(key = "reference") {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 LearnHighlightBannerChip(
+                    title = "Class 11 Topics (NEB Priority)",
+                    subtitle = "425 NEB notes · 1-mark answer blueprints & key facts",
+                    badge = "NEB",
+                    icon = Icons.Filled.AutoAwesome,
+                    onClick = { onNavigatePath("/topics/class-11") },
+                )
+                LearnHighlightBannerChip(
                     title = "Legend & Key Facts",
                     subtitle = "High-yield definitions, laws & quick facts",
                     badge = "Key Facts",

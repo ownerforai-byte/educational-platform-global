@@ -209,6 +209,8 @@ object Routes {
     const val PRACTICAL = "practical?subject={subject}&experiment={experiment}"
     const val LEGEND = "legend"
     const val NOTES_ARCHIVE = "notes"
+    const val NEB_CLASS_11 = "neb-topics/class-11"
+    const val NEB_CLASS_11_TOPIC = "neb-topics/class-11/{subject}/{unit}/{topicSlug}"
 
     /** Indexed note library: bundled theory notes + searchable concept index. */
     const val NOTE_LIBRARY = "note-library"
@@ -353,6 +355,10 @@ object Routes {
     fun topic(classSlug: String, subjectSlug: String, unitId: String, topicSlug: String, tab: String? = null) =
         "topic/${android.net.Uri.encode(classSlug)}/${android.net.Uri.encode(subjectSlug)}/${android.net.Uri.encode(unitId)}/${android.net.Uri.encode(topicSlug)}?tab=${android.net.Uri.encode(tab ?: "")}"
 
+    /** Helper for opening a canonical NEB Class 11 note in the native reader. */
+    fun nebClass11Topic(subject: String, unitId: String, topicSlug: String) =
+        "neb-topics/class-11/${android.net.Uri.encode(subject)}/${android.net.Uri.encode(unitId)}/${android.net.Uri.encode(topicSlug)}"
+
     /** Helper for the native reset-password screen with its recovery proof. */
     fun resetPassword(code: String? = null, oobCode: String? = null): String {
         val c = android.net.Uri.encode(code.orEmpty())
@@ -479,6 +485,7 @@ object WebParity {
         "/my-notes" to Routes.MY_NOTES,
         "/downloads" to Routes.DOWNLOADS,
         "/notes" to Routes.NOTES_ARCHIVE,
+        "/topics/class-11" to Routes.NEB_CLASS_11,
         "/note-library" to Routes.NOTE_LIBRARY,
         "/revision" to Routes.REVISION,
         "/mock-exams" to Routes.MOCK_EXAMS,
@@ -1106,6 +1113,7 @@ fun RnNavHost() {
             under("pyqs", StudyAccessLevel.PLUS),
             under("practical", StudyAccessLevel.PLUS),
             under("legend", StudyAccessLevel.PLUS),
+            under("neb-topics", StudyAccessLevel.PLUS),
             under("notes", StudyAccessLevel.MEMBER),
             under("search", StudyAccessLevel.MEMBER),
             under("planner", StudyAccessLevel.PLUS),
@@ -1599,6 +1607,48 @@ fun RnNavHost() {
                 SyllabusScreen(onOpenUnit = { unitId ->
                     navController.navigateSafely(Routes.studyUnit(unitId))
                 })
+            }
+            composable(
+                route = Routes.NEB_CLASS_11,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/topics/class-11" }),
+            ) {
+                tierGate(Routes.NEB_CLASS_11, "Class 11 Topics") {
+                    com.ravikisan.platform.compose.ui.screens.neb.NebClass11TopicsScreen(
+                        onBack = { navController.popBackSafely() },
+                        onOpenTopic = { s, u, t ->
+                            navController.navigateSafely(Routes.nebClass11Topic(s, u, t))
+                        },
+                    )
+                }
+            }
+            composable(
+                route = Routes.NEB_CLASS_11_TOPIC,
+                arguments = listOf(
+                    navArgument("subject") { type = NavType.StringType },
+                    navArgument("unit") { type = NavType.StringType },
+                    navArgument("topicSlug") { type = NavType.StringType },
+                ),
+                deepLinks = listOf(
+                    navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/topics/class-11/{subject}/{unit}/{topicSlug}" },
+                ),
+            ) { entry ->
+                val s = runCatching { android.net.Uri.decode(entry.arguments?.getString("subject").orEmpty()) }
+                    .getOrDefault(entry.arguments?.getString("subject").orEmpty())
+                val u = runCatching { android.net.Uri.decode(entry.arguments?.getString("unit").orEmpty()) }
+                    .getOrDefault(entry.arguments?.getString("unit").orEmpty())
+                val t = runCatching { android.net.Uri.decode(entry.arguments?.getString("topicSlug").orEmpty()) }
+                    .getOrDefault(entry.arguments?.getString("topicSlug").orEmpty())
+                tierGate(Routes.NEB_CLASS_11_TOPIC, "NEB Topic") {
+                    com.ravikisan.platform.compose.ui.screens.neb.NebClass11TopicContentScreen(
+                        subject = s,
+                        unitId = u,
+                        topicSlug = t,
+                        onBack = { navController.popBackSafely() },
+                        onOpenTopic = { ns, nu, nt ->
+                            navController.navigateSafely(Routes.nebClass11Topic(ns, nu, nt))
+                        },
+                    )
+                }
             }
             composable(
                 route = Routes.STUDY_UNIT,

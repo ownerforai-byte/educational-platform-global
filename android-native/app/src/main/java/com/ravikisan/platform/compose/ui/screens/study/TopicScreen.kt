@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -330,7 +331,19 @@ fun TopicScreen(
                             val bundledNote = remember(context, classSlug, subjectSlug, unitId, topicSlug) {
                                 com.ravikisan.platform.compose.ui.screens.notes.bundledTopicNote(context, classSlug, subjectSlug, unitId, topicSlug)
                             }
-                            DetailsTab(state = state, onNavigatePath = openWebPath, bundledNote = bundledNote)
+                            val nebNote = remember(context, classSlug, subjectSlug, unitId, topicSlug) {
+                                if (classSlug.removeSuffix("-notes") == "class-11") {
+                                    com.ravikisan.platform.compose.ui.screens.neb.nebClass11Topic(
+                                        context, subjectSlug, unitId, topicSlug,
+                                    )
+                                } else null
+                            }
+                            DetailsTab(
+                                state = state,
+                                onNavigatePath = openWebPath,
+                                bundledNote = bundledNote,
+                                nebNote = nebNote,
+                            )
                         }
                         "mcq" -> McqTab(mcqs = state.mcqs)
                         "numericals" -> NumericalsTab(
@@ -398,13 +411,31 @@ private fun DetailsTab(
     state: TopicUiState,
     onNavigatePath: (String) -> Boolean,
     bundledNote: com.ravikisan.platform.compose.ui.screens.notes.TopicNote? = null,
+    nebNote: com.ravikisan.platform.compose.ui.screens.neb.NebClass11Topic? = null,
 ) {
+    // Class 11 NEB study-sheet strip appears in the canonical topic flow
+    // (unit → subject → chapter → topic → content) without duplicating notes.
+    @Composable
+    fun WithNebStrip(content: @Composable (Modifier) -> Unit) {
+        if (nebNote == null) {
+            content(Modifier.fillMaxSize())
+        } else {
+            Column(modifier = Modifier.fillMaxSize().padding(16.dp)) {
+                com.ravikisan.platform.compose.ui.screens.neb.NebClass11InlineCard(
+                    topic = nebNote,
+                    onOpenFullNeb = {
+                        onNavigatePath(
+                            "/topics/class-11/${nebNote.subject}/${nebNote.unitId}/${nebNote.topicSlug}",
+                        )
+                    },
+                )
+                Spacer(Modifier.height(10.dp))
+                content(Modifier.fillMaxWidth().weight(1f))
+            }
+        }
+    }
     when {
-        state.sections.isNotEmpty() -> Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(16.dp),
-        ) {
+        state.sections.isNotEmpty() -> WithNebStrip { mod ->
             // NoteReader is itself a LazyColumn: wrapping it in verticalScroll
             // measures it with infinite height and crashes. It scrolls alone.
             NoteReader(
@@ -413,6 +444,7 @@ private fun DetailsTab(
                 sections = state.sections.map { section ->
                     NoteSection(heading = section.heading, paragraphs = section.paragraphs)
                 },
+                modifier = mod,
             )
         }
 
@@ -425,17 +457,14 @@ private fun DetailsTab(
 
         // The bundled corpus before the website: the web embed below is only a
         // last resort, and a missing web page shows as "Page not found".
-        bundledNote != null -> Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(16.dp),
-        ) {
+        bundledNote != null -> WithNebStrip { mod ->
             NoteReader(
                 title = bundledNote.title,
                 intro = bundledNote.summary,
                 sections = bundledNote.sections.map { section ->
                     NoteSection(heading = section.heading, paragraphs = section.items)
                 },
+                modifier = mod,
             )
         }
 

@@ -75,6 +75,7 @@ function areasFor(files) {
       "visuals",
       "labManifest",
       "nativeParity",
+      "nebAssets",
     ];
   const a = new Set();
   for (const f of files) {
@@ -89,6 +90,16 @@ function areasFor(files) {
       f === "frontend/lib/core/site-index.ts"
     )
       a.add("nativeParity");
+  }
+  // The canonical NEB Class 11 notes and their Android asset shards must stay in sync.
+  if (
+    [...files].some(
+      (f) =>
+        f.startsWith("content/notes/neb/") ||
+        f.startsWith("android-native/app/src/main/assets/neb/"),
+    )
+  ) {
+    a.add("nebAssets");
   }
   // The gates always run when note content or mindmap data is in play.
   if (a.has("content")) a.add("contentScopes");
@@ -252,6 +263,15 @@ const runners = {
     label: "native parity check (web sections ↔ native routes)",
     run() {
       const r = spawnSync(process.execPath, ["scripts/ci/native-parity-check.mjs"], {
+        stdio: "inherit",
+      });
+      return r.status ?? 1;
+    },
+  },
+  nebAssets: {
+    label: "NEB Class 11 native asset drift gate",
+    run() {
+      const r = spawnSync(process.execPath, ["content-tools/build-neb-native-assets.mjs", "--check"], {
         stdio: "inherit",
       });
       return r.status ?? 1;

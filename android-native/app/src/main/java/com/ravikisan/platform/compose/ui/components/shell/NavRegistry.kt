@@ -88,6 +88,7 @@ val HOME_SECTIONS: List<NavSection> = listOf(
     NavSection("veer-deep-dive", "Detail", "Syllabus breakdowns, conceptual visualizers and exam deep-dives.", "/ai/deep-dive", PLUS, Icons.Filled.Psychology),
     NavSection("search", "Search", "Search the whole library.", "/search", PLUS, Icons.Filled.Search),
     NavSection("class-11-notes", "Class 11 Notes", "Theory notes for all six CDC subjects.", "/class-11-notes", PLUS, Icons.Filled.MenuBook),
+    NavSection("class-11-neb-topics", "Class 11 Topics", "All 425 topics in NEB priority order with answer blueprints.", "/topics/class-11", PLUS, Icons.Filled.AutoAwesome),
     NavSection("formula-sheets", "Legends & Key Facts", "Key facts and symbols by subject.", "/legend", PLUS, Icons.Filled.Functions),
     NavSection("resources-reference", "Resources & Reference", "Extra references and practical notebooks.", "/resources", PLUS, Icons.Filled.FolderOpen),
     NavSection("progress-profile", "Profile", "Saved work, profile and account settings.", "/profile", MEMBER, Icons.Filled.TrendingUp),
