@@ -77,40 +77,47 @@ export function useChapterNote(
   offlineUncached: boolean;
   error: Error | null;
 } {
-  const [chapter, setChapter] = useState<ChapterNotePayload | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [offlineUncached, setOfflineUncached] = useState(false);
-  const [error, setError] = useState<Error | null>(null);
+  const reqKey = `${gradeOrClassSlug}/${subjectSlug}/${chapterSlug}#${retryKey}`;
+  const [state, setState] = useState<{
+    key: string;
+    chapter: ChapterNotePayload | null;
+    offlineUncached: boolean;
+    error: Error | null;
+  }>({ key: "", chapter: null, offlineUncached: false, error: null });
 
   useEffect(() => {
     let cancelled = false;
-    setLoading(true);
-    setOfflineUncached(false);
-    setError(null);
 
     void notesRepository
       .getChapterByCoords(gradeOrClassSlug, subjectSlug, chapterSlug)
       .then((res) => {
         if (!cancelled) {
-          setChapter(res.data);
-          setLoading(false);
+          setState({ key: reqKey, chapter: res.data, offlineUncached: false, error: null });
         }
       })
       .catch((err: unknown) => {
         if (cancelled) return;
         const e = err instanceof Error ? err : new Error(String(err));
-        setOfflineUncached(err instanceof NotesOfflineUncachedError);
-        setError(e);
-        setChapter(null);
-        setLoading(false);
+        setState({
+          key: reqKey,
+          chapter: null,
+          offlineUncached: err instanceof NotesOfflineUncachedError,
+          error: e,
+        });
       });
 
     return () => {
       cancelled = true;
     };
-  }, [gradeOrClassSlug, subjectSlug, chapterSlug, retryKey]);
+  }, [gradeOrClassSlug, subjectSlug, chapterSlug, retryKey, reqKey]);
 
-  return { chapter, loading, offlineUncached, error };
+  const loading = state.key !== reqKey;
+  return {
+    chapter: loading ? null : state.chapter,
+    loading,
+    offlineUncached: loading ? false : state.offlineUncached,
+    error: loading ? null : state.error,
+  };
 }
 
 export function useNebChapter(
@@ -123,71 +130,66 @@ export function useNebChapter(
   offlineUncached: boolean;
   error: Error | null;
 } {
-  const [chapter, setChapter] = useState<NebChapterPayload | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [offlineUncached, setOfflineUncached] = useState(false);
-  const [error, setError] = useState<Error | null>(null);
+  const reqKey = `${subjectSlug}/${unitId}#${retryKey}`;
+  const [state, setState] = useState<{
+    key: string;
+    chapter: NebChapterPayload | null;
+    offlineUncached: boolean;
+    error: Error | null;
+  }>({ key: "", chapter: null, offlineUncached: false, error: null });
 
   useEffect(() => {
     let cancelled = false;
-    setLoading(true);
-    setOfflineUncached(false);
-    setError(null);
 
     void notesRepository
       .getNebChapter(subjectSlug, unitId)
       .then((res) => {
         if (!cancelled) {
-          setChapter(res.data);
-          setLoading(false);
+          setState({ key: reqKey, chapter: res.data, offlineUncached: false, error: null });
         }
       })
       .catch((err: unknown) => {
         if (cancelled) return;
         const e = err instanceof Error ? err : new Error(String(err));
-        setOfflineUncached(err instanceof NotesOfflineUncachedError);
-        setError(e);
-        setChapter(null);
-        setLoading(false);
+        setState({
+          key: reqKey,
+          chapter: null,
+          offlineUncached: err instanceof NotesOfflineUncachedError,
+          error: e,
+        });
       });
 
     return () => {
       cancelled = true;
     };
-  }, [subjectSlug, unitId, retryKey]);
+  }, [subjectSlug, unitId, retryKey, reqKey]);
 
-  return { chapter, loading, offlineUncached, error };
+  const loading = state.key !== reqKey;
+  return {
+    chapter: loading ? null : state.chapter,
+    loading,
+    offlineUncached: loading ? false : state.offlineUncached,
+    error: loading ? null : state.error,
+  };
 }
 
 export function useNoteMediaUrl(src: string | undefined): {
   url: string | null;
   loading: boolean;
 } {
-  const [url, setUrl] = useState<string | null>(null);
-  const [loading, setLoading] = useState<boolean>(Boolean(src));
+  const [state, setState] = useState<{ key: string; url: string | null }>({ key: "", url: null });
 
   useEffect(() => {
-    if (!src) {
-      setUrl(null);
-      setLoading(false);
-      return;
-    }
+    if (!src) return;
     let cancelled = false;
-    setLoading(true);
 
     void notesRepository
       .resolveMediaUrl(src)
       .then((resolved) => {
-        if (!cancelled) {
-          setUrl(resolved);
-          setLoading(false);
-        }
+        if (!cancelled) setState({ key: src, url: resolved });
       })
       .catch(() => {
-        if (!cancelled) {
-          setUrl(null);
-          setLoading(false);
-        }
+        if (!cancelled) setState({ key: src, url: null });
       });
 
     return () => {
@@ -195,7 +197,9 @@ export function useNoteMediaUrl(src: string | undefined): {
     };
   }, [src]);
 
-  return { url, loading };
+  if (!src) return { url: null, loading: false };
+  const loading = state.key !== src;
+  return { url: loading ? null : state.url, loading };
 }
 
 export type { NotesCacheStats };
