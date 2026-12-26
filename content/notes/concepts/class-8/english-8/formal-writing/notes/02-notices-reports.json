@@ -6,11 +6,86 @@
   "relevance": 95,
   "generatedAt": "2026-12-16T11:35:00Z",
   "notes": [
-    "## Notices and Report Writing\n\nNotice and report writing are essential skills for school and professional communication.\n\n### Notice Format\n```\n[BOLD] NOTICE [/BOLD]\n[Organization Name]\n[Date]\n\nSUBJECT: [Topic in uppercase]\n\nBody: What happened, what action needed, deadline\n\n[Signature + Designation]\n```",
-    "**Key Rules:**\n- Heading centered bold NOTCE\n- Date clearly stated\n- Subject line concise\n- Body clear who what when where how much\n- Signature block at end\n- Usually max 50 words\n\n### Report Writing\n| Type | Purpose | Structure |\n|---|---|---|\n| Event Report | Record occurrence | When/where/what happened/highlights |\n| Incident Report | Document accident/problem | When/where/what happened/causes/recommendations |\n| Progress Report | Update on ongoing project | Completed/pending/planned actions |\n\n### Report Tips\n- Objective tone no opinions\n- Factual sequence chronological\n- Quantify data where possible\n- Clear recommendation conclusion\n\n## Practice Questions\n1. Prepare a notice announcing a school sports day event\n2. Write a 50-word report about a recent school activity\n3. Identify missing elements in an incomplete notice"
+    "Notices are formal announcements intended for a specific group or the general public to convey information about upcoming events, meetings, or requirements. They are concise, direct, and designed to elicit immediate action or awareness from the reader.",
+    "The standard format for a notice includes a bold, centered heading 'NOTICE', followed by the name of the issuing organization or authority. The date of issue is placed immediately below the name, and a concise subject line in uppercase clearly states the topic.",
+    "The body of the notice must contain the '5 Ws': Who is being invited or informed, What the event or action is, When it will take place, Where it will happen, and Why it is being organized. Clarity and brevity are paramount in the body text.",
+    "A report is a factual account of an event or incident, usually written to be published in a school magazine, newsletter, or newspaper. Unlike a notice, which looks forward to an event, a report describes an event that has already occurred.",
+    "Reports are written in a formal and objective tone, avoiding personal opinions, slang, or emotional language. The language used should be simple, factual, and grammatically correct to ensure the information is accessible to the reader.",
+    "The format of a report typically includes a catchy heading, the name of the reporter, the date of writing, and a structured body divided into paragraphs. The conclusion often summarizes the outcome or the significance of the event.",
+    "Chronological order is essential in report writing to maintain a logical flow of events. The writer must arrange the details of the event in the sequence they happened, from the beginning to the end, without jumping between timeframes.",
+    "In notices, the signature block is mandatory and must include the name and designation of the person issuing the notice. This adds credibility and allows the reader to know who is responsible for the announcement.",
+    "Reports often require a brief introduction to set the context of the event and a conclusion to reflect on the overall experience or impact. The introduction should hook the reader, while the conclusion provides a summary of the visit or event.",
+    "Both notices and reports are critical components of formal writing in the curriculum. Mastering these skills ensures students can communicate effectively in school administration and journalistic contexts."
   ],
   "examShortTricks": [
     "Notice = Heading + Date + What happened + What to do + By when + Signature",
     "Report = When + Where + What happened + How it ended + Recommendations"
+  ],
+  "keyPoints": [
+    "Heading must be centered and bold.",
+    "Notices require a subject line; Reports generally do not.",
+    "Notices are written in the third person (Organization name); Reports are often written in the first person (Reporter's name).",
+    "Use of Present Tense for Notices; Past Tense for Reports."
+  ],
+  "examples": [
+    "{'type': 'Notice', 'text': 'NOTICE\\nThe English Department\\nKantipur English School\\nKathmandu, 15th November, 2023\\n\\nSUBJECT: INTER-CLASS FOOTBALL TOURNAMENT\\n\\nAll students of Class 6 to 10 are informed that the Annual Inter-Class Football Tournament will be held from 25th November to 30th November in the school ground. Teams must submit their names and player details to the sports in-charge by 20th November. Participation is compulsory for all classes.\\n\\nPrincipal\\nKantipur English School'}",
+    "{'type': 'Report', 'text': \"A Visit to the National Museum\\nBy: Rahul Sharma, Reporter\\nKantipur English School\\n15th November, 2023\\n\\nA visit to the National Museum was organized for the students of Class 8 on 14th November, 2023. The visit aimed to provide historical knowledge and enhance students' awareness of Nepali culture.\\n\\nUpon arrival, the students were divided into groups and led by museum guides. They explored the galleries displaying ancient artifacts, coins, and weapons. The students were particularly fascinated by the ancient tools and the traditional attire displayed in the museum.\\n\\nThe visit concluded with a vote of thanks to the museum authorities for their guidance. The students expressed their gratitude and pledged to preserve our rich cultural heritage.\"}"
+  ],
+  "examNotes": [
+    "Always check the date format (e.g., Day, Date, Month, Year) as it is a common error.",
+    "Ensure the signature block in notices matches the designation (e.g., Principal, Secretary).",
+    "Reports must be written in the past tense (e.g., 'The event started at 9 AM'), while notices use the present tense (e.g., 'The event starts at 9 AM').",
+    "Do not exceed the prescribed word limit."
+  ],
+  "confusion": [
+    "{'mistake': 'Writing a report with a subject line.', 'fix': \"Reports generally do not have a subject line. They start directly with the heading or the reporter's name.\"}",
+    "{'mistake': 'Using the first person (I) in a notice.', 'fix': \"Notices are written in the third person (e.g., 'The School Management Committee announces...').\"}",
+    "{'mistake': 'Using the past tense in a notice.', 'fix': \"Notices use the present tense to announce future events (e.g., 'The meeting will be held...').\"}"
+  ],
+  "mcs": [
+    {
+      "question": "Which tense is generally used in a report writing?",
+      "options": [
+        "Present Tense",
+        "Future Tense",
+        "Past Tense",
+        "Mixed Tense"
+      ],
+      "answer": "C",
+      "explanation": "Reports describe events that have already taken place, so they are typically written in the past tense."
+    },
+    {
+      "question": "What is the primary purpose of a notice?",
+      "options": [
+        "To record an event",
+        "To announce an upcoming event or requirement",
+        "To tell a story",
+        "To entertain"
+      ],
+      "answer": "B",
+      "explanation": "The main purpose of a notice is to inform people about something that will happen or an action that is needed."
+    },
+    {
+      "question": "Which element is NOT found in a standard report format?",
+      "options": [
+        "Heading",
+        "Subject Line",
+        "Reporter's Name",
+        "Date"
+      ],
+      "answer": "B",
+      "explanation": "Unlike notices, reports do not usually have a subject line. They are generally written under a descriptive heading."
+    },
+    {
+      "question": "Where should the signature be placed in a notice?",
+      "options": [
+        "At the top",
+        "In the middle",
+        "At the bottom right corner",
+        "Hidden"
+      ],
+      "answer": "C",
+      "explanation": "The signature block, including the name and designation, is placed at the bottom right corner of the notice."
+    }
   ]
 }
