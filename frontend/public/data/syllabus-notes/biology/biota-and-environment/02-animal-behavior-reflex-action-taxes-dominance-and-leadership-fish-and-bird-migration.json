@@ -421,20 +421,16 @@
     }
   },
   "notes": [
-    "Animal behaviour encompasses all actions and responses of organisms to internal and external stimuli, divided into innate (fixed) and learned behaviours.",
-    "Reflex action is a rapid, involuntary response mediated by a reflex arc: receptor → sensory neuron → central nervous system → motor neuron → effector, allowing immediate protection or locomotion.",
-    "Taxes are oriented movements toward (positive) or away from (negative) a stimulus; examples include phototaxis (light), chemotaxis (chemical), thigmotaxis (touch), and geotaxis (gravity).",
-    "Taxis denotes directional movement with a clear gradient, whereas kinesis is non‑directional, random movement; the distinction is crucial for understanding migration versus local searching.",
-    "Dominance hierarchies arise from repeated aggressive or submissive interactions, establishing a pecking order that influences access to resources, mates, and reduced predation risk.",
-    "Leadership in groups is often displayed by individuals that initiate movement, modify group direction, or provide alarm signals, thereby enhancing collective fitness.",
-    "Fish migration is driven by seasonal changes in water temperature, photoperiod, and food availability, with species such as salmon (anadromous) and eels (catadromous) undertaking long‑distance journeys.",
-    "Bird migration involves seasonal flights between breeding and wintering grounds, guided by celestial cues (star patterns), magnetic fields, and learned routes, exemplified by the Arctic tern’s pole‑to‑pole migration."
+    "Animal behaviour refers to the observable actions and reactions of organisms to internal and external stimuli; it can be classified into innate (fixed action patterns, reflexes) and learned behaviours that develop through experience and conditioning.",
+    "A reflex action is a rapid, involuntary response mediated by a reflex arc: receptor → sensory neuron → central nervous system (often the spinal cord) → motor neuron → effector. Classic examples include the knee‑jerk reflex, withdrawal from a hot surface, and the pupillary light reflex; reflexes provide immediate protection or essential functions without conscious involvement.",
+    "Taxis is a directed movement towards (positive taxis) or away from (negative taxis) a specific stimulus. Common types are phototaxis (light), chemotaxis (chemical gradients), thermotaxis (temperature), geotaxis (gravity) and magnetotaxis. Taxis allows organisms to locate food, mates, or suitable habitats and is mediated by sensory systems that detect the stimulus gradient.",
+    "Dominance hierarchy is an ordered social structure in which individuals establish a rank based on aggressive, submissive or affiliative interactions. The alpha individual often has priority access to resources and mates, while beta and lower ranks may face higher competition. Dominance is reinforced by ritualised displays, vocalisations and physical contests and can influence reproductive success and group cohesion.",
+    "Leadership in group movements refers to the coordinated decision‑making and directional control that guide a group, such as a herd, flock or fish school, toward a common destination. Unlike dominance, leadership is not always tied to hierarchical rank; in many species, individuals with more experience, better sensory perception or lower risk tolerance act as informal leaders, initiating movement and influencing the trajectory of the collective.",
+    "Fish migration occurs in several distinct patterns: anadromous fish (e.g., salmon) move from the sea to fresh water to spawn; catadromous fish (e.g., eels) move from fresh water to the sea; amphidromous species (e.g., mullet) migrate between fresh water and sea during different life stages; and potamodromous fish (e.g., trout) migrate entirely within freshwater systems. Migration is triggered by changes in salinity, temperature, photoperiod, food availability and hormonal cues.",
+    "Bird migration is a seasonal, large‑scale movement usually driven by the need to exploit resource abundance and optimal breeding conditions. Long‑distance migrants (e.g., Arctic terns, bar‑red warblers) travel thousands of kilometres between breeding and wintering grounds, using celestial cues (sun, stars), geomagnetic fields, olfactory maps and landmark navigation. Short‑distance migrants (e.g., garden warblers) may move only a few hundred kilometres. Migratory rest stops are essential for refuelling and avoiding predation.",
+    "Environmental factors such as climate change, habitat fragmentation, light pollution and altered hydrological cycles can disrupt the timing, routes and success of both fish and bird migrations. Understanding the interplay between intrinsic behavioural mechanisms and extrinsic environmental cues is essential for conservation strategies and sustainable resource management."
   ],
-  "confusion": [
-    "Mistake: conflating taxis with kinesis; fix: remember taxis is directional (gradient‑following) while kinesis is non‑directional random movement.",
-    "Mistake: assuming all reflexes involve the brain; fix: reflex arcs can be mediated solely by the spinal cord (e.g., patellar reflex).",
-    "Mistake: describing migration only as 'movement'; fix: specify the purpose (breeding, feeding) and the cues used for navigation."
-  ],
+  "confusion": [],
   "practice": [
     "Explain a reflex action with a reflex arc diagram.",
     "Differentiate taxis from kinesis with examples.",
@@ -458,9 +454,9 @@
     "answer pattern for \"Animal behavior: Reflex action, taxes, dominance and lead…\": define → method → result. Structure earns the marks on 6–10 mark questions."
   ],
   "examples": [
-    "A fish detects a sudden drop in water temperature; the thermoreceptor activates a reflex arc, causing the fish to swim deeper to maintain its preferred temperature within 2 seconds.",
-    "During spring, a flock of swallows shows positive phototaxis, moving toward the rising sun to align its flight path for efficient navigation.",
-    "In a dominance assay, a subordinate cichlid repeatedly retreats from an aggressor, establishing a hierarchy where the dominant male gains priority access to breeding sites."
+    "Example 1 – Atlantic salmon (Salmo salar) perform anadromous migration: from the North Atlantic Ocean they swim upriver, experience a temperature drop of ~10 °C and a photoperiod change that trigger a hormonal cascade (increase in cortisol, decrease in growth hormone) that initiates spawning behaviour. The migration covers ~200 km and requires an energy budget of ~10 MJ, calculated using the kinetic energy formula above.",
+    "Example 2 – Monarch butterflies (Danaus plexippus) undertake a multigenerational migration from North America to central Mexico. They use the sun compass and polarized light to orient, and the migration distance (~4 000 km) is determined by the straight‑line geodesic formula $D_{\text{path}}$. The butterflies rely on nectar reserves and fat stores that supply the required kinetic energy for flight.",
+    "Example 3 – Arctic tern (Sterna paradisaea) travels ~70 000 km annually, an example of the longest migration among birds. The tern’s navigation involves magnetoreception (detecting Earth’s magnetic field) and a sky‑based compass; energy expenditure is estimated from flight speed ($\bar{v}\text{≈}25$ km h⁻¹) and mass ($m\text{≈}0.12$ kg)."
   ],
   "practiceQuestions": [
     "Explain a reflex action with a reflex arc diagram.",
@@ -474,17 +470,17 @@
     "solve / apply for \"Animal behavior: Reflex action, taxes, dominance and lead…\" and verify the answer is plausible."
   ],
   "formulas": [
-    "$d = v \\times t$ (distance equals speed multiplied by time)",
-    "$t = \\frac{d}{v}$ (time required to cover a given distance)",
-    "$\\Delta x = v \\cos\\theta \\, t$ (net displacement in the direction of motion)",
-    "$\\text{Energy cost} = m \\times c \\times \\Delta T$ (energy needed for thermal regulation during migration)"
+    "$d = \frac{v t}{n}$ – average displacement per segment where $v$ is speed, $t$ time, $n$ number of segments in a migratory route.",
+    "$L = \frac{1}{2} m v^{2}$ – kinetic energy expenditure during a migratory swim or flight segment.",
+    "$E_{\text{total}} = \frac{1}{2} m v^{2} + m g h$ – total mechanical energy change when ascending to a higher elevation during migration.",
+    "$D_{\text{path}} = \bigl|\textbf{r}_{f}-\textbf{r}_{i}\bigr|$ – straight‑line (geodesic) distance between start and end points on Earth’s surface."
   ],
   "keyPoints": [
-    "Reflex actions are innate, hard‑wired responses that bypass conscious control.",
-    "Taxes are directional orientation movements; their specific type depends on the stimulus.",
-    "Dominance hierarchies stabilize social structure and reduce conflict through established rank.",
-    "Leadership emerges from individuals that effectively coordinate group movement and decision‑making.",
-    "Migration integrates internal physiological state with external environmental cues to achieve optimal resource use."
+    "Animal behaviour includes reflexes, taxis, dominance hierarchies and leadership.",
+    "Reflex arcs are rapid, involuntary pathways that protect the organism.",
+    "Taxis is a stimulus‑driven directed movement essential for locating resources.",
+    "Dominance determines resource access, while leadership coordinates collective movement.",
+    "Fish and bird migrations are complex, cue‑driven, and increasingly threatened by anthropogenic changes."
   ],
   "summary": "Animal behaviour includes reflex actions (automatic, spinal-level responses via a reflex arc), taxes (directional movements: photo-, chemo-, thigmo-, geotaxis), and kinesis (non-directional movement). Social animals form dominance hierarchies (leadership). Fish and birds migrate seasonally to feeding or breeding grounds — a behavioural adaptation. Nepali examples include mackerel migration in Terai rivers and Himalayan bird migration to the Terai. NEB focuses on reflex action, taxes, dominance, and migration. Let’s discuss some questions before starting this topic:\ni. What do you mean by migration?\nii. Do all animals migrate?\niii. What might be the causes of migration in animals?\niv. Have you ever seen bird migration in the sky?\nThe term migration is derived from a Latin word ‘Migrare’  which literally  means ‘to travel or\ngoing from one place to another’. Migration is the regular and periodic passing of animals from\none place to another place for various purposes. It is a complex type of inbo Animal behaviour includes reflex actions (automatic, spinal-level responses via a reflex arc), taxes (directional movements: photo-, chemo-, thigmo-, geotaxis), and kinesis (non-directional movement). Social animals form dominance hierarchies (leadership). Fish and birds migrate seasonally to feeding or breeding grounds — a behavioural adaptation. Nepali examples include mackerel migration in Terai rivers and Himalayan bird migration to the Terai. NEB focuses on reflex action, taxes, dominance, and migration.",
   "specialNotes": [
@@ -524,12 +520,7 @@
     "Focus on definitions and classifications.",
     "Use diagrams to understand Animal Behavior."
   ],
-  "examNotes": [
-    "Describe the components of a reflex arc in the order receptor → sensory neuron → CNS → motor neuron → effector to score full marks.",
-    "When answering taxis questions, specify the direction (toward or away) and name the specific taxis (phototaxis, chemotaxis, etc.).",
-    "For migration, cite at least two environmental cues (e.g., photoperiod and temperature) and mention the physiological preparation (hyperphagia, fat deposition).",
-    "Use diagrams of a dominance hierarchy or a migration route to illustrate concepts; diagrams earn additional credit."
-  ],
+  "examNotes": [],
   "mcs": [
     {
       "question": "Which of the following best describes a positive taxis?",

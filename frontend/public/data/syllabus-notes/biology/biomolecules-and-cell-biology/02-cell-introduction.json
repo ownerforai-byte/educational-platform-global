@@ -389,20 +389,18 @@
     }
   },
   "notes": [
-    "The cell is defined as the smallest structural and functional unit of life, typically ranging from 1 to 100 µm in diameter, and is bounded by a plasma membrane that regulates substance exchange.",
-    "Prokaryotic cells lack a true nucleus and membrane-bound organelles, possess 70S ribosomes, and are generally smaller (1-10 µm), exemplified by bacteria and cyanobacteria.",
-    "Eukaryotic cells contain a defined nucleus enclosed by a nuclear envelope, possess membrane-bound organelles such as mitochondria and endoplasmic reticulum, and have 80S ribosomes, exemplified by plant and animal cells.",
-    "Cell theory, formulated by Schleiden, Schwann, and Virchow, states that all living organisms are composed of one or more cells, the cell is the basic unit of structure and function, and all cells arise from pre‑existing cells.",
-    "The plasma membrane is a fluid mosaic structure composed of a phospholipid bilayer with embedded proteins, enabling selective permeability and signal transduction.",
-    "Cytoplasmic organization differs between prokaryotes (no compartmentalization) and eukaryotes (presence of organelles such as the Golgi apparatus, lysosomes, and peroxisomes).",
-    "The nucleolus, situated within the nucleus, is the site of ribosomal RNA synthesis and ribosome assembly, which are then exported to the cytoplasm for translation.",
-    "Cell size constraints arise from the surface area‑to‑volume ratio; as a cell grows, the ratio decreases, limiting efficient material exchange and often restricting maximum size in many organisms."
+    "The cell is defined as the smallest structural and functional unit of life, typically measuring 1–100 µm in diameter, and is enclosed by a plasma membrane that regulates the passage of substances.",
+    "Prokaryotic cells lack a true, membrane‑bound nucleus and other membrane‑bound organelles, contain 70S ribosomes, and are generally 1–10 µm in size, with bacteria and cyanobacteria as representative examples.",
+    "Eukaryotic cells possess a defined nucleus surrounded by a nuclear envelope, contain multiple membrane‑bound organelles such as mitochondria, endoplasmic reticulum, Golgi apparatus, and chloroplasts in photosynthetic taxa, and have 80S ribosomes.",
+    "Cell theory asserts that all living organisms are composed of one or more cells, the cell is the basic unit of structure and function, and all cells arise from pre‑existing cells.",
+    "The typical diameter of a plant cell ranges from 15–100 µm, while animal cells are usually 10–30 µm, reflecting the presence of a rigid cell wall in plants.",
+    "Mitochondria, the powerhouse of the cell, have a double membrane, inner folds called cristae, and generate ATP via oxidative phosphorylation.",
+    "The plasma membrane is a fluid mosaic composed of a phospholipid bilayer with embedded proteins that facilitate transport, signaling, and cell adhesion."
   ],
   "confusion": [
-    "Mistake: Assuming all cells are the same size; fix: recall that prokaryotic cells are 1‑10 µm while eukaryotic cells are 10‑100 µm, and size influences SA:V ratio.",
-    "Mistake: Confusing 70S and 80S ribosome numbers; fix: prokaryotes have 70S ribosomes (smaller) and eukaryotes have 80S (larger), indicating different translational machinery.",
-    "Mistake: Forgetting the nuclear envelope in eukaryotic cell descriptions; fix: always mention the double‑membrane nuclear envelope when describing the nucleus.",
-    "Mistake: Using the wrong formula for volume; fix: remember volume of a sphere is (4/3)πr³, not πr²."
+    "Mistake: Assuming prokaryotic cells have no organelles. Fix: Note that they possess ribosomes and some internal membrane structures, but lack membrane‑bound organelles.",
+    "Mistake: Confusing the plasma membrane with the nuclear envelope. Fix: The plasma membrane surrounds the entire cell, whereas the nuclear envelope encloses the nucleus within the cell.",
+    "Mistake: Using centimeters instead of micrometers for cell dimensions. Fix: Always convert to µm (1 µm = 10⁻⁴ cm) when reporting cell size."
   ],
   "practice": [
     "Tabulate 6 differences between a prokaryotic and a eukaryotic cell.",
@@ -417,9 +415,9 @@
     "A human body contains roughly 3.7×10^13 cells (published estimate; counts vary with body size)."
   ],
   "examples": [
-    "For a spherical cell of radius 5 µm, surface area = 4π(5)² ≈ 314 µm² and volume = 4/3π(5)³ ≈ 523 µm³, giving SA:V = 314/523 ≈ 0.60 µm⁻¹, which equals 3/r = 3/5 = 0.60 µm⁻¹.",
-    "A typical prokaryotic cell contains about 2 pg of DNA, whereas a eukaryotic cell contains roughly 10 pg; the higher DNA content in eukaryotes reflects their larger genome size and the presence of multiple chromosomes.",
-    "Assuming cytoplasm occupies ~70 % of a 1 pL cell (≈0.7 pL), and each 80S ribosome occupies ~10⁻⁹ L, the cell would contain about 0.7 pL / 10⁻⁹ L ≈ 7 × 10⁵ ribosomes."
+    "A spherical cell has a radius of 4 µm. Volume $V = \\frac{4}{3}\\pi (4)^3 \\approx 268\\,\\mu\\text{m}^3$. Surface area $A = 4\\pi (4)^2 \\approx 201\\,\\mu\\text{m}^2$. SA:V ratio $A/V \\approx 0.75\\,\\mu\\text{m}^{-1}$.",
+    "A bacterial cell measures 2 µm in length and 1 µm in width, approximated as a rectangular prism. Approximate volume $V \\approx 2 \\times 1 \\times 1 = 2\\,\\mu\\text{m}^3$. Its lack of membrane‑bound organelles gives a higher metabolic rate per unit volume than a comparable eukaryotic cell.",
+    "For a eukaryotic cell with diameter 20 µm (radius 10 µm), volume $V = \\frac{4}{3}\\pi (10)^3 \\approx 4189\\,\\mu\\text{m}^3$, surface area $A = 4\\pi (10)^2 = 400\\pi \\approx 1257\\,\\mu\\text{m}^2$, and SA:V ratio $A/V \\approx 0.30\\,\\mu\\text{m}^{-1}$."
   ],
   "practiceQuestions": [
     "Why are prokaryotes called \"lower\" organisms?",
@@ -429,16 +427,18 @@
     "Compare the 70S and 80S ribosomes."
   ],
   "formulas": [
-    "$\\frac{SA}{V} = \\frac{4\\pi r^{2}}{\\frac{4}{3}\\pi r^{3}} = \\frac{3}{r}$ (surface area to volume ratio for a sphere)",
-    "$\\text{Cell volume} \\propto r^{3}$ (volume scales with the cube of the radius)",
-    "$\\text{Mass of cell} \\approx \\rho \\times \\frac{4}{3}\\pi r^{3}$, where \\(\\rho\\) is the average cellular density (~1 g/cm³)."
+    "$V = \\frac{4}{3}\\pi r^{3}$ (volume of a spherical cell)",
+    "$A = 4\\pi r^{2}$ (surface area of a spherical cell)",
+    "$\\frac{A}{V} = \\frac{3}{r}$ (surface‑area‑to‑volume ratio for a sphere)",
+    "Cell diameter $d = 1\\text{–}100\\,\\mu\\text{m}$ (typical range for living cells)",
+    "Plasma membrane thickness $\\approx 5\\text{–}10\\,\\text{nm}$"
   ],
   "keyPoints": [
-    "The cell is the basic structural and functional unit of life.",
-    "Prokaryotes lack a nucleus and membrane‑bound organelles, while eukaryotes have both.",
-    "The plasma membrane controls selective permeability and houses the fluid mosaic structure.",
-    "Cell theory includes three statements: all organisms are made of cells, cells are the unit of life, and cells arise from pre‑existing cells.",
-    "Surface area‑to‑volume ratio limits cell size and influences metabolic efficiency."
+    "Cell size ranges from 1 µm to 100 µm, with prokaryotes at the lower end and eukaryotes at the higher end.",
+    "Prokaryotes lack a membrane‑bound nucleus and organelles, while eukaryotes have both.",
+    "Ribosomal sedimentation coefficients differ: 70S in prokaryotes versus 80S in eukaryotes.",
+    "The surface‑area‑to‑volume ratio influences metabolic rate; smaller cells have higher SA:V ratios.",
+    "Membrane‑bound organelles compartmentalize cellular processes, enhancing efficiency."
   ],
   "summary": "The cell is the basic structural and functional unit of life. Cell theory (Schleiden, Schwann, Virchow) unifies all organisms. Cells are grouped into prokaryotes (no true nucleus; bacteria, cyanobacteria) and eukaryotes (true nucleus and membrane-bound organelles; plants, animals). Mastering their structural differences — nucleus, ribosome type, cell wall, organelles — is a core NEB examination point.",
   "specialNotes": [
@@ -465,11 +465,11 @@
     "Largest cell = ostrich egg; smallest living cell = Mycoplasma."
   ],
   "examNotes": [
-    "Emphasize the distinction between prokaryotic and eukaryotic cell structures when answering diagram‑based questions.",
-    "Remember that cell theory includes three statements; any question may ask for all three components.",
-    "Use the SA:V ratio formula to justify size limits in cell growth and metabolic efficiency questions.",
-    "When interpreting cell size data, convert units consistently (µm to cm) to avoid calculation errors.",
-    "Draw clear labels for the plasma membrane, nucleus, and organelles in cell diagrams to secure full marks."
+    "When answering questions about cell size, always state the typical range (1–100 µm) and specify whether the cell is prokaryotic or eukaryotic.",
+    "Remember that the presence of a nucleus and membrane‑bound organelles defines a eukaryotic cell; absence of these features denotes a prokaryotic cell.",
+    "Use the SA:V ratio concept to explain why smaller cells (e.g., bacteria) have higher metabolic rates.",
+    "In board exams, distinguish between 70S (prokaryotic) and 80S (eukaryotic) ribosomes as a key point.",
+    "If a question asks about the function of an organelle, mention both its structure (e.g., double membrane of mitochondria) and its role (ATP production)."
   ],
   "mcs": [
     {

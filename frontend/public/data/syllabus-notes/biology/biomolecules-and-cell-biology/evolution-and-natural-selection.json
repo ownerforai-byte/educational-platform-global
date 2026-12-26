@@ -5,14 +5,13 @@
   "topicTitle": "Evolution and Natural Selection",
   "relevance": 85,
   "notes": [
-    "Individuals within a population exhibit heritable phenotypic variation, which provides the raw material for evolutionary change.",
-    "The reproductive capacity of organisms often exceeds the available resources, leading to competition among individuals for limited nutrients and space.",
-    "Natural selection operates when individuals possessing advantageous heritable traits have higher reproductive success, producing more offspring that inherit those traits.",
-    "Over successive generations, the frequency of beneficial alleles increases while deleterious alleles decrease, resulting in a measurable change in the genetic composition of the population—this is evolution by natural selection.",
-    "The differential survival and reproduction can be quantified using the concept of fitness, where fitness is proportional to the contribution of an individual’s genotype to the gene pool of the next generation.",
-    "Population genetics models, such as the Hardy‑Weinberg principle, predict that allele frequencies remain constant in the absence of evolutionary forces like mutation, migration, genetic drift, or selection.",
-    "Genetic drift, especially in small populations, can cause random fluctuations in allele frequencies, leading to fixation or loss of alleles independent of their selective advantage.",
-    "Speciation may arise when isolated subpopulations accumulate genetic differences through selection, drift, and mutation, eventually becoming reproductively isolated and forming new species."
+    "Within a population, individuals display heritable phenotypic variation caused by differences in alleles, which constitute the raw material for evolutionary change.",
+    "When the reproductive capacity of a species exceeds the carrying capacity of its environment, individuals compete for limited resources such as food, water, and nesting sites.",
+    "Natural selection occurs when individuals possessing advantageous heritable traits produce more viable offspring, thereby increasing the frequency of those traits in subsequent generations.",
+    "Over successive generations, the allele frequencies in a population change non‑randomly, leading to adaptation and, eventually, to speciation.",
+    "The differential survival and reproduction can be quantified using fitness, defined as an organism’s relative reproductive success compared to the average in the population.",
+    "Gene flow, genetic drift, mutation, and natural selection are the four main mechanisms that modify allele frequencies, each operating under distinct ecological and demographic contexts.",
+    "Hardy–Weinberg equilibrium provides a null model whereby allele and genotype frequencies remain constant from generation to generation in the absence of evolutionary forces."
   ],
   "importantConcepts": [
     "Variation: genetic diversity within populations",
@@ -27,11 +26,12 @@
     "Evolution occurs gradually over many generations, not overnight."
   ],
   "keyPoints": [
-    "Heritable variation is essential for evolution.",
-    "Overproduction creates competition and differential survival.",
-    "Natural selection increases advantageous allele frequencies over generations.",
-    "Fitness measures reproductive success and drives allele frequency changes.",
-    "Evolution can be described mathematically by population genetics equations (e.g., Hardy‑Weinberg)."
+    "Heritable variation provides the substrate for evolution.",
+    "Resource limitation creates competition among individuals.",
+    "Natural selection favors advantageous heritable traits through differential reproductive success.",
+    "Allele frequencies shift over generations, producing adaptation.",
+    "Four evolutionary mechanisms (gene flow, genetic drift, mutation, natural selection) alter allele frequencies.",
+    "Hardy–Weinberg equilibrium describes conditions with no evolutionary change."
   ],
   "specialNotes": [
     "The peppered moth example (Biston betularia) is a classic case of natural selection in action.",
@@ -44,9 +44,11 @@
     "Adaptation = trait that increases fitness in a given environment."
   ],
   "examNotes": [
-    "Use Hardy‑Weinberg calculations to determine if a population is in equilibrium or to compute expected genotype frequencies.",
-    "Apply fitness concepts to real‑world examples such as antibiotic resistance or pesticide tolerance.",
-    "Remember that genetic drift is random and more influential in small populations; include this in explanations of evolutionary change."
+    "Natural selection acts on phenotypes, but the underlying cause is heritable genotype differences; always mention heritability in answers.",
+    "When solving Hardy–Weinberg problems, verify that allele frequencies sum to 1 and that genotype frequencies sum to 1; check assumptions of random mating and no selection.",
+    "Distinguish microevolution (changes in allele frequencies) from macroevolution (formation of new species) when writing exam responses.",
+    "Use the term “fitness” correctly; it reflects reproductive success, not survival alone.",
+    "In questions about genetic drift, emphasize that its effect is stronger in small populations and is random, unlike directional natural selection."
   ],
   "practiceQuestions": [
     "How does natural selection lead to adaptation?",
@@ -56,35 +58,32 @@
   ],
   "mcs": [
     {
-      "question": "Which of the following best describes the primary mechanism that increases the frequency of a beneficial allele in a population over generations?",
+      "question": "In a population where the frequency of allele A is 0.7, what is the expected frequency of genotype AA under Hardy–Weinberg equilibrium?",
       "options": [
-        "A) Genetic drift",
-        "B) Mutation",
-        "C) Natural selection",
-        "D) Gene flow"
+        "0.49",
+        "0.36",
+        "0.21",
+        "0.70"
       ],
-      "answer": "C",
-      "explanation": "Natural selection favors alleles that improve survival and reproductive success, causing their frequencies to rise, whereas genetic drift, mutation, and gene flow act through random processes or introduce new variation rather than directly increasing beneficial allele frequencies."
+      "answer": "A",
+      "explanation": "The genotype frequency AA = p² = (0.7)² = 0.49, so option A is correct."
     }
   ],
   "confusion": [
-    "Mistake: Assuming natural selection always produces a \"more fit\" individual; actually it acts on differential reproductive success. Fix: Emphasize that selection increases allele frequencies that enhance reproductive success in a given environment.",
-    "Mistake: Confusing genotype frequency with allele frequency; using p^2 for allele frequency instead of genotype frequency. Fix: Remember p and q are allele frequencies; genotype frequencies are derived by squaring and doubling.",
-    "Mistake: Applying Hardy‑Weinberg assumptions without checking conditions (no mutation, migration, selection, random mating, infinite population). Fix: Verify that the population meets all five HWE assumptions before using the equation."
+    "Mistake: Assuming all phenotypic differences are heritable; fix: verify genetic basis of the trait before applying natural selection.",
+    "Mistake: Applying Hardy–Weinberg equation without confirming equilibrium conditions; fix: ensure large population, random mating, no mutation, migration, or selection before using p² + 2pq + q² = 1."
   ],
-  "examples": [
-    "In a population where the frequency of allele A is 0.6 (p=0.6) and allele a is 0.4 (q=0.4), calculate the expected genotype frequencies under Hardy‑Weinberg equilibrium. Solution: p^2 = 0.36 (AA), 2pq = 0.48 (Aa), q^2 = 0.16 (aa).",
-    "If the fitness of genotype AA is 1.2, Aa is 1.0, and aa is 0.8, and the current allele frequency p=0.5, compute the expected change in p after one generation using Δp = p[(w_AA p + w_Aa q) - \\bar{w}]/ \\bar{w}. First calculate mean fitness \\bar{w}= p^2 w_AA + 2pq w_Aa + q^2 w_aa = 0.25(1.2)+0.5(1.0)+0.25(0.8)=0.34. Then w_A = p w_AA + q w_Aa = 0.5(1.2)+0.5(1.0)=1.1. Δp = 0.5(1.1-0.34)/0.34 ≈ 0.5(0.76)/0.34 ≈ 1.12, indicating an increase; the new p ≈ 0.5+0.12=0.62.",
-    "A small island population of 50 individuals has 8 individuals with a rare allele a (frequency q=0.08). If genetic drift causes the allele to be lost in the next generation, what is the probability of this event? Probability ≈ (1-1/50)^50 ≈ 0.366, showing a substantial chance of loss."
-  ],
+  "examples": [],
   "universalFacts": [
     "Individuals in a population differ from one another, and some of those differences are hereditary and can be passed to offspring.",
     "More offspring are born than the resources can support, so not all of them survive and breed."
   ],
   "formulas": [
+    "$p + q = 1$",
+    "$q = 1 - p$",
     "$p^2 + 2pq + q^2 = 1$",
-    "$\\Delta p = p \\frac{(w_A - \\bar{w})}{\\bar{w}}$",
-    "$w = \\frac{\\text{number of offspring}}{\\text{average number of offspring in population}}$"
+    "$\\Delta p = p' - p$",
+    "$w = \\frac{\\text{number of offspring}}{\\text{average number of offspring}}$"
   ],
   "practice": [
     "Give the character and one example.",

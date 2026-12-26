@@ -423,19 +423,20 @@
     }
   },
   "notes": [
-    "The cell wall, present in plants, fungi and some protists, is a rigid outer layer composed mainly of cellulose in plants and chitin in fungi, providing structural support and protection; it lies external to the plasma membrane.",
-    "The plasma membrane (cell membrane) is a fluid‑mosaic structure consisting of a phospholipid bilayer with hydrophilic heads outward and hydrophobic tails inward, embedded with integral proteins (channels, pumps, receptors), peripheral proteins, cholesterol molecules that modulate fluidity, and a glycocalyx of carbohydrate chains that mediate cell recognition and adhesion.",
-    "Mitochondria are double‑membrane organelles; the outer membrane is smooth and contains transport proteins, while the inner membrane is highly folded into cristae that increase surface area for oxidative phosphorylation; the intervening matrix houses the Krebs cycle enzymes, mitochondrial DNA, and 70S ribosomes, enabling aerobic respiration (glycolysis → pyruvate oxidation → Krebs cycle → electron transport chain in cristae).",
-    "Plastids are a family of double‑membrane organelles in plant cells; chloroplasts contain thylakoid stacks (grana) surrounded by stroma and house chlorophyll for photosynthesis, whereas chromoplasts store pigments and leucoplasts (including amyloplasts) store starch, all derived from proplastids.",
-    "The endoplasmic reticulum exists as rough ER (studded with 80S ribosomes for protein synthesis) and smooth ER (lacking ribosomes) which synthesizes lipids, steroids, and detoxifies carbohydrates and drugs; both are continuous with the nuclear envelope and form a network of tubules and sacs.",
-    "The Golgi apparatus consists of a series of flattened, membrane‑bound cisternae organized into cis‑ and trans‑faces; it modifies, sorts and packages proteins and lipids received from the ER into vesicles for transport to the plasma membrane, lysosomes or secretion.",
-    "Lysosomes are single‑membrane organelles filled with acidic hydrolytic enzymes (acid hydrolases) that degrade macromolecules, old organelles and pathogens; they fuse with endocytic vesicles to form phagolysosomes and participate in autophagy.",
-    "The nucleus is bounded by a double membrane (nuclear envelope) with nuclear pores that regulate transport; inside, chromatin (DNA + histone proteins) is organized into euchromatin (active) and heterochromatin (inactive), the nucleolus synthesizes ribosomal RNA, and during cell division chromosomes condense into visible structures composed of DNA and histones."
+    "The eukaryotic cell is a compartmentalised unit in which each organelle performs a specialised function. The cell wall is a rigid, non-living, fully permeable outer covering found in plants (cellulose), fungi (chitin), bacteria (peptidoglycan) and some protists; it gives shape, mechanical strength and protection against osmotic lysis. In plants the wall shows middle lamella (calcium pectate), primary wall and secondary wall, with plasmodesmata forming cytoplasmic bridges between adjacent cells.",
+    "The plasma membrane is a fluid-mosaic phospholipid bilayer (Singer and Nicolson, 1972) with hydrophilic heads facing outward and hydrophobic fatty-acid tails inward. Integral proteins span the bilayer as channels, carriers, pumps and receptors, while peripheral proteins lie on the surface; cholesterol modulates fluidity. The membrane is selectively permeable and shows asymmetry, and transport occurs by passive diffusion, facilitated diffusion, osmosis, active transport (Na+/K+ pump) and bulk transport (endocytosis, exocytosis).",
+    "Mitochondria are double-membraned, semi-autonomous organelles — the 'power houses' of the cell. The smooth outer membrane encloses a folded inner membrane forming cristae that increase surface area; the inner space is filled with matrix containing circular DNA, 70S ribosomes and enzymes of the Krebs cycle. Oxidative phosphorylation occurs on the cristae (F1 particles/oxysomes), and mitochondria divide by fission, showing maternal inheritance of mtDNA.",
+    "Plastids are double-membraned organelles characteristic of plant cells. Chloroplasts contain a stroma with circular DNA, 70S ribosomes and thylakoids stacked as grana, where chlorophyll pigments trap light for the light reactions; the stroma fixes CO2 by the Calvin cycle. Leucoplasts (amyloplasts, elaioplasts, aleuroplasts) store starch, oil and protein, while chromoplasts contain carotenoids giving colour to flowers and fruits.",
+    "The endoplasmic reticulum (ER) is a network of membrane-bound tubules and cisternae continuous with the outer nuclear membrane. Rough ER, studded with ribosomes, synthesises and transports proteins; smooth ER synthesises lipids and steroids, detoxifies drugs and stores Ca2+ in muscle (sarcoplasmic reticulum). The Golgi apparatus (dictyosome in plants) is a stack of flattened cisternae with cis and trans faces that modifies, sorts, packages and secretes proteins, forms lysosomes and synthesises cell-wall polysaccharides.",
+    "Lysosomes are single-membraned vesicles formed from the Golgi containing hydrolytic enzymes (proteases, lipases, nucleases, glycosidases) active at acidic pH; they perform intracellular digestion, autophagy and autolysis and are called 'suicidal bags'. Ribosomes are non-membranous granules of rRNA and protein (70S in prokaryotes, 80S in eukaryotes) with a large and a small subunit; they are the sites of protein synthesis and may be free or attached to the ER.",
+    "The nucleus is a double-membraned, spherical organelle bounded by a nuclear envelope with pores and continuous with the ER. It contains nucleoplasm, chromatin (DNA + histone proteins) and one or more nucleoli that synthesise rRNA and assemble ribosome subunits. Chromosomes become visible during cell division; each is a DNA–protein complex with a centromere, telomeres and arms, and carries genes in a linear sequence — in humans 46 chromosomes (23 pairs).",
+    "Cilia and flagella are hair-like locomotory projections with a core axoneme of nine peripheral doublets and two central microtubules (9+2 arrangement) enclosed by the plasma membrane, anchored to a basal body (9+0). Dynein arms and ATP hydrolysis cause sliding that produces bending movement; cilia are short and numerous (e.g., Paramecium, respiratory tract), flagella are long and few (e.g., sperm, Euglena). Cell inclusions are non-living, metabolically inert stored materials such as starch grains, glycogen, lipid droplets, aleurone grains and crystals (calcium oxalate, cystoliths) suspended in the cytoplasm."
   ],
   "confusion": [
-    "Common mistake: confusing the plasma membrane with the cell wall; fix: remember the cell wall is a rigid polysaccharide layer external to the membrane.",
-    "Common mistake: attributing 80S ribosomes to mitochondria; fix: mitochondria contain 70S ribosomes derived from endosymbiosis.",
-    "Common mistake: describing the Golgi as part of the ER; fix: the Golgi is a distinct organelle that receives vesicles from the ER but is not continuous with it."
+    "Confusing cell wall with cell membrane: the wall is non-living, rigid and fully permeable, while the membrane is living, flexible and selectively permeable. Fix by remembering 'wall = support, membrane = control of entry/exit'.",
+    "Mixing up rough and smooth ER functions: rough ER (with ribosomes) makes proteins, smooth ER makes lipids/steroids and detoxifies. Fix by linking 'rough = ribosomes = protein'.",
+    "Thinking lysosomes are formed by the ER: lysosomes bud from the Golgi apparatus (trans face), though their enzymes are proteins made on rough ER.",
+    "Believing mitochondria and chloroplasts contain 80S ribosomes like the cytoplasm: they contain 70S ribosomes and circular DNA, resembling prokaryotes — evidence for the endosymbiotic theory."
   ],
   "practice": [
     "Draw a fully labelled plant cell (all organelles + wall + chloroplast + large vacuole).",
@@ -451,9 +452,10 @@
     "A typical human cell has ~500 mitochondria, varying by energy demand."
   ],
   "examples": [
-    "Calculate ATP yield from one glucose: glycolysis (2 ATP, 2 NADH), pyruvate oxidation (2 NADH), Krebs cycle (2 GTP, 6 NADH, 2 FADH₂); using P/O ratios (3 for NADH, 2 for FADH₂) gives ≈30‑32 ATP, illustrating the role of the electron transport chain in cristae.",
-    "Identify the plastid that stores starch in potato tubers: it is a leucoplast, specifically an amyloplast, a non‑photosynthetic plastid with densely packed starch granules in the stroma.",
-    "Describe a typical chromosome: DNA wraps around histone octamers forming nucleosomes, which coil into a 30‑nm fiber, then into higher‑order loops attached to a scaffold, resulting in visible chromosomes during mitosis."
+    "A student observes a plant cell under the microscope and sees a rigid outer layer that remains even after the cell is placed in hypotonic solution. Identify the structure and explain why the cell does not burst: the cellulose cell wall is rigid and exerts wall pressure that counteracts turgor pressure, preventing osmotic lysis.",
+    "Compare the fate of a protein destined for secretion: it is synthesised on ribosomes of the rough ER, enters the ER lumen, is transported in vesicles to the cis face of the Golgi, is modified and packaged at the trans face into secretory vesicles, and is released by exocytosis — a pathway that does not involve lysosomes.",
+    "An actively respiring muscle cell shows numerous mitochondria with densely packed cristae. Explain: cristae increase the surface area for the electron transport chain and ATP synthase (oxysomes), meeting the high ATP demand of muscle contraction.",
+    "A sperm cell moves using a single long flagellum while Paramecium moves using many short cilia. Both show the 9+2 axoneme; the difference lies in number and length — flagella are few and long, cilia are many and short, and both are powered by dynein-mediated microtubule sliding using ATP."
   ],
   "practiceQuestions": [
     "Why are mitochondria and chloroplasts called semi-autonomous organelles?",
@@ -463,17 +465,19 @@
     "State the role of the nucleolus."
   ],
   "formulas": [
-    "$Y_{ATP}=2_{\\text{glycolysis}}+2_{\\text{Krebs}}+34_{\\text{ETS}}=38\\text{ (theoretical max)}\\;\\text{actual eukaryotes ~30‑32 ATP}$",
-    "$E = \\frac{RT}{zF}\\ln\\frac{[ion]_{out}}{[ion]_{in}}$ (Nernst equation)",
-    "$\\frac{SA}{V}=\\frac{4\\pi r^{2}}{\\frac{4}{3}\\pi r^{3}}=\\frac{3}{r}$ (surface‑area‑to‑volume ratio for a sphere)",
-    "\\(\\Delta\\Psi_{m}\\approx -150\\text{ mV}\\) (typical mitochondrial membrane potential)"
+    "$\\text{Fluid mosaic model}: \\text{Phospholipid bilayer} + \\text{integral/peripheral proteins} + \\text{cholesterol}$",
+    "$\\text{Axoneme arrangement} = 9 \\text{ doublets} + 2 \\text{ central singlet microtubules } (9+2)$",
+    "$\\text{Basal body arrangement} = 9 \\text{ triplets} + 0 \\text{ central microtubules } (9+0)$",
+    "$\\text{Ribosome}: 70S = 50S + 30S \\text{ (prokaryote/mitochondria/chloroplast)};\\ 80S = 60S + 40S \\text{ (eukaryote)}$",
+    "$\\text{Chromosome number in humans} = 46 = 23 \\text{ pairs } (2n)$"
   ],
   "keyPoints": [
-    "Eukaryotic cells have a rigid cell wall (plants/fungi) external to a fluid‑mosaic plasma membrane.",
-    "Mitochondria possess a double membrane with cristae and a matrix containing DNA and 70S ribosomes for aerobic respiration.",
-    "Plastids (chloroplasts, chromoplasts, leucoplasts) are double‑membrane organelles specialized for photosynthesis and storage.",
-    "The nucleus contains a double membrane, chromatin organized into euchromatin and heterochromatin, and directs protein synthesis via ribosomes.",
-    "Ribosomes are 80S in the cytoplasm and 70S in mitochondria/chloroplasts; lysosomes provide intracellular digestion."
+    "Cell wall is non-living, rigid and fully permeable (cellulose in plants, chitin in fungi); plasma membrane is living and selectively permeable.",
+    "Mitochondria and chloroplasts are semi-autonomous double-membraned organelles with circular DNA and 70S ribosomes.",
+    "Rough ER bears ribosomes and makes proteins; smooth ER makes lipids and detoxifies; Golgi modifies, packages and secretes.",
+    "Lysosomes are single-membraned 'suicidal bags' containing hydrolytic enzymes; ribosomes are non-membranous sites of protein synthesis.",
+    "Nucleus is bounded by a double nuclear envelope with pores and contains chromatin and nucleolus; chromosomes carry genes.",
+    "Cilia and flagella show a 9+2 microtubule axoneme anchored to a 9+0 basal body; cell inclusions are non-living storage materials."
   ],
   "summary": "A detailed examination of the eukaryotic cell shows how each membrane-bound organelle specialises a metabolic function. The fluid-mosaic plasma membrane controls transport; mitochondria and chloroplasts convert energy (and carry their own DNA, evidence of endosymbiosis); RER makes protein while SER makes lipid; the Golgi modifies and packages; lysosomes digest; the nucleus and nucleolus control heredity; and the cytoskeleton (microfilaments, microtubules) maintains shape and drives division. The protein-secretion pathway (ribosome → RER → Golgi → vesicle → membrane) and the plant/animal cell contrast are core NEB written-answer topics.",
   "specialNotes": [
@@ -504,51 +508,67 @@
     "Secretion: Ribosome → RER → Golgi → Vesicle → Membrane."
   ],
   "examNotes": [
-    "Always label diagrams with correct organelle names and indicate membrane orientation (heads outward, tails inward for phospholipids).",
-    "For compare‑contrast questions, use a two‑column table to clearly show similarities and differences between organelles such as mitochondria and chloroplasts.",
-    "Mention specific enzyme groups (e.g., citrate synthase in Krebs, cytochrome c oxidase in ETS) to demonstrate depth of understanding.",
-    "Use precise terminology: ‘cristae’ for inner mitochondrial folds, ‘thylakoids’ for chloroplast membranes, ‘Golgi stacks’ rather than ‘Golgi bodies’."
+    "Always state membrane number (single/double/non-membranous) and presence or absence of DNA/ribosomes for each organelle — a common 1-mark question.",
+    "Draw and label the fluid-mosaic model, mitochondrion and chloroplast; neat labelled diagrams earn full marks in NEB descriptive questions.",
+    "Use correct terminology: cristae, matrix, oxysomes; grana, stroma, thylakoids; cisternae, cis/trans face; axoneme, basal body.",
+    "Distinguish clearly between cell wall (non-living, fully permeable) and cell membrane (living, selectively permeable) in comparison questions.",
+    "For 'semi-autonomous organelles', mention circular DNA, 70S ribosomes and self-duplication; for lysosomes mention acidic pH and hydrolytic enzymes."
   ],
   "mcs": [
     {
-      "question": "Which organelle is the site of the Krebs cycle?",
+      "question": "Which of the following organelles is bounded by a double membrane and contains circular DNA?",
       "options": [
-        "RER",
-        "Mitochondrial matrix",
-        "Golgi",
-        "Lysosome"
+        "Lysosome",
+        "Ribosome",
+        "Mitochondrion",
+        "Golgi apparatus"
       ],
-      "answer": "B"
+      "answer": "C",
+      "explanation": "Mitochondria (and chloroplasts) are double-membraned, semi-autonomous organelles containing circular DNA and 70S ribosomes; lysosomes and Golgi are single-membraned and ribosomes are non-membranous."
     },
     {
-      "question": "The endosymbiotic theory is supported by the fact that mitochondria and chloroplasts have:",
+      "question": "The 9+2 arrangement of microtubules is characteristic of:",
       "options": [
-        "A single membrane",
-        "Their own DNA and 70S ribosomes",
-        "No DNA",
-        "Only microtubules"
+        "Centriole",
+        "Basal body",
+        "Cilium and flagellum",
+        "Nuclear pore"
       ],
-      "answer": "B"
+      "answer": "C",
+      "explanation": "Cilia and flagella have an axoneme of nine peripheral doublets plus two central microtubules (9+2); the basal body and centriole show a 9+0 triplet arrangement."
     },
     {
-      "question": "A cell that secretes large amounts of protein will have abundant:",
+      "question": "Which organelle is known as the 'suicidal bag' of the cell?",
       "options": [
-        "SER",
-        "RER and Golgi",
-        "Lysosomes",
-        "Centrioles"
+        "Peroxisome",
+        "Lysosome",
+        "Ribosome",
+        "Smooth ER"
       ],
-      "answer": "B"
+      "answer": "B",
+      "explanation": "Lysosomes contain hydrolytic enzymes that can digest the cell's own contents during autolysis, hence the name 'suicidal bags'."
     },
     {
-      "question": "The 9+0 microtubule arrangement is found in:",
+      "question": "The main function of the smooth endoplasmic reticulum is:",
       "options": [
-        "Cilia",
-        "Centrioles",
-        "Chloroplasts",
-        "Lysosomes"
+        "Protein synthesis",
+        "Synthesis of lipids and steroids",
+        "Formation of lysosomes",
+        "Storage of starch"
       ],
-      "answer": "B"
+      "answer": "B",
+      "explanation": "Smooth ER lacks ribosomes and is involved in lipid and steroid synthesis, detoxification and Ca2+ storage; protein synthesis occurs on rough ER."
+    },
+    {
+      "question": "Cell wall of fungi is chiefly composed of:",
+      "options": [
+        "Cellulose",
+        "Chitin",
+        "Peptidoglycan",
+        "Lignin"
+      ],
+      "answer": "B",
+      "explanation": "Fungal cell walls are made mainly of chitin; plant walls are cellulose and bacterial walls are peptidoglycan."
     }
   ],
   "importantConcepts": [

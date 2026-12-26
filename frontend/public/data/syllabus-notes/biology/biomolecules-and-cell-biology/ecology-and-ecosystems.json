@@ -5,14 +5,14 @@
   "topicTitle": "Ecology and Ecosystems",
   "relevance": 84,
   "notes": [
-    "An ecosystem comprises all living organisms (the community) interacting with the non‑living (abiotic) components of their environment, such as light, temperature, water, soil, and nutrients.",
-    "A niche describes the functional role of a species, including what it eats, when it is active, how it obtains energy, and the range of environmental conditions it tolerates.",
-    "Biotic factors are the living components (plants, animals, microbes, fungi) while abiotic factors are the physical and chemical elements (sunlight, temperature, water, soil, salinity) that influence organisms.",
-    "Energy flows through ecosystems in one direction, with approximately 10 % of the energy at one trophic level being transferred to the next, known as the 10 % law.",
-    "A food chain is a linear sequence of who eats whom, whereas a food web consists of many interconnected food chains, illustrating the complexity of feeding relationships.",
-    "Ecological pyramids can be of three types—energy, biomass, and number—each depicting different aspects of ecosystem structure and often showing distinct shapes.",
-    "Primary succession occurs on newly formed substrates lacking soil, while secondary succession follows disturbance that leaves soil intact, with both progressing through predictable stages.",
-    "Decomposers (bacteria, fungi) break down dead organic matter, returning nutrients to the soil and completing nutrient cycles such as carbon and nitrogen within the ecosystem."
+    "An ecosystem is a community of living organisms interacting with the non‑living (abiotic) components of their environment such as light, temperature, water, soil and nutrients. The biotic part consists of producers, consumers and decomposers, while the abiotic part provides the physical and chemical conditions for life.",
+    "Energy in an ecosystem is captured by primary producers (plants, algae and some bacteria) through photosynthesis and then transferred through food chains to herbivores, carnivores and finally decomposers. The amount of energy that actually moves from one trophic level to the next is governed by the trophic efficiency, typically around 10 %.",
+    "A food chain is a linear sequence of organisms, whereas a food web is the complex network of interlinked food chains that shows the multiple feeding relationships in a community. Primary producers occupy the first trophic level, primary consumers (herbivores) the second, secondary consumers (carnivores or omnivores) the third and decomposers recycle the dead matter back into the soil.",
+    "Nutrient cycles such as the carbon, nitrogen, water, phosphorus and sulfur cycles describe the continuous movement of these elements through the biotic and abiotic compartments. For example, carbon is fixed by plants, released by respiration, and returned to the soil as organic matter which decomposes to CO₂ and CH₄.",
+    "Ecological succession is the gradual change in species composition of a community over time. Primary succession occurs on lifeless substrates like bare rock, whereas secondary succession follows a disturbance that leaves some living material, such as after a forest fire. The climax community is the stable, mature stage that persists until a new disturbance occurs.",
+    "Human activities—deforestation, pollution, over‑exploitation of resources, climate change and introduction of invasive species—can disturb ecological balances, reduce biodiversity and disrupt nutrient cycles. Sustainable management and conservation strategies are essential to maintain ecosystem services.",
+    "Biodiversity encompasses the variety of life at three levels: species diversity (richness and evenness), genetic diversity within species and ecosystem diversity. High biodiversity enhances ecosystem resilience, productivity and stability.",
+    "Conservation measures such as the creation of protected areas, restoration ecology, sustainable harvesting, and ecological education help preserve habitats, maintain species populations and ensure the continuity of ecosystem functions."
   ],
   "importantConcepts": [
     "Food webs: interconnected feeding relationships between producers, consumers, and decomposers",
@@ -27,11 +27,11 @@
     "Keystone species have disproportionately large effects on ecosystem structure."
   ],
   "keyPoints": [
-    "An ecosystem = community + abiotic environment.",
-    "Niche defines functional role, not just physical location.",
-    "Energy transfer efficiency between trophic levels is roughly 10 %.",
-    "Food webs illustrate multiple, intersecting feeding relationships.",
-    "Carrying capacity (K) limits the maximum population size of a species in a given environment."
+    "Energy flows from primary producers to consumers and decomposers, with only ~10 % efficiency per trophic step.",
+    "Food webs illustrate the complex feeding relationships among organisms in a community.",
+    "Nutrient cycles recycle essential elements, linking biotic and abiotic components of ecosystems.",
+    "Ecological succession explains how communities change in response to disturbances.",
+    "Human activities can alter ecosystem structure; conservation measures mitigate these impacts."
   ],
   "specialNotes": [
     "A keystone predator (e.g., sea otters) maintains balanced predator-prey dynamics.",
@@ -44,11 +44,11 @@
     "Keystone species = has large impact relative to abundance."
   ],
   "examNotes": [
-    "Always define niche as the organism’s role (diet, activity pattern, environmental tolerance) rather than its habitat.",
-    "Apply the 10 % rule correctly: energy at the next trophic level = 0.10 × energy at the current level.",
-    "When drawing food webs, include all possible feeding links; a missing link can cause loss of marks.",
-    "Use the logistic growth equation dN/dt = rN(1 – N/K) for questions on population regulation near carrying capacity.",
-    "Remember that energy pyramids are never inverted, whereas biomass and number pyramids may be inverted in certain ecosystems."
+    "Focus on the definition of key terms such as ecosystem, community, niche, trophic level and climax community.",
+    "Practice drawing food chains and food webs, noting the direction of energy flow and trophic levels.",
+    "Memorize the main steps of the nitrogen cycle (ammonification, nitrification, assimilation, denitrification).",
+    "Understand the difference between primary and secondary succession and the factors driving each.",
+    "Recall the typical trophic efficiency (~10 %) and its implication for energy availability at higher trophic levels."
   ],
   "practiceQuestions": [
     "What is a food web, and why does an ecosystem with more interconnections survive the loss of one species better than a simple food chain?",
@@ -57,37 +57,54 @@
   ],
   "mcs": [
     {
-      "question": "Which of the following statements about ecological pyramids is correct?",
+      "question": "Which process transfers energy from plants to herbivores in an ecosystem?",
       "options": [
-        "Energy pyramids are always upright.",
-        "Biomass pyramids can be inverted in aquatic ecosystems.",
-        "Number pyramids never change with season.",
-        "All pyramids show the same trophic structure."
+        "Nitrification",
+        "Fermentation",
+        "Photosynthesis",
+        "Translocation"
       ],
-      "answer": "B",
-      "explanation": "Biomass pyramids represent standing crop and can be inverted when primary producers have low biomass but high turnover (e.g., phytoplankton), unlike energy pyramids which are always upright due to the 10% law."
+      "answer": "C",
+      "explanation": "Energy is captured by plants through photosynthesis and then transferred to herbivores via food chains."
+    },
+    {
+      "question": "In the nitrogen cycle, which step converts ammonium (NH₄⁺) to nitrite (NO₂⁻)?",
+      "options": [
+        "Denitrification",
+        "Assimilation",
+        "Nitrification",
+        "Ammonification"
+      ],
+      "answer": "C",
+      "explanation": "Nitrification is the biological oxidation of ammonium to nitrite and then to nitrate."
+    },
+    {
+      "question": "What is the approximate trophic efficiency of an ecosystem?",
+      "options": [
+        "90 %",
+        "50 %",
+        "10 %",
+        "1 %"
+      ],
+      "answer": "C",
+      "explanation": "Only about 10 % of the energy from one trophic level is transferred to the next; the rest is lost as heat."
     }
   ],
   "confusion": [
-    "Confusing niche with habitat – niche = functional role, habitat = physical environment.",
-    "Assuming 100 % energy transfer – only ~10 % is passed to the next trophic level; the rest is lost as heat.",
-    "Treating a food chain and food web as the same – a chain is linear, a web shows multiple intersecting chains.",
-    "Omitting decomposers from nutrient cycle descriptions – decomposers recycle organic matter back into inorganic forms."
+    "Mistaking ‘biome’ for ‘ecosystem’. A biome is a large ecological unit (e.g., rainforest), whereas an ecosystem is the community of organisms + environment within a biome.",
+    "Assuming 100 % energy transfer between trophic levels. In reality, only about 10 % of energy is passed on, the rest lost as heat.",
+    "Confusing ‘primary succession’ with ‘secondary succession’. Primary succession starts on lifeless substrates; secondary follows a disturbance that leaves some life behind."
   ],
-  "examples": [
-    "If a grassland produces 12,000 kcal of energy, a primary consumer receives 10 % (1,200 kcal) and a secondary consumer receives 10 % of that (120 kcal), illustrating the 10 % energy transfer rule.",
-    "A species that obtains 25 % of the energy from its prey is placed at trophic level 2 (primary consumer) because TL = log₂(0.25) ≈ –2, indicating it is one level above the producer.",
-    "Using logistic growth dN/dt = 0.4N(1 – N/500) with current N = 300, the population is expected to increase toward the carrying capacity K = 500, giving a growth rate of 0.4 × 300 × (1 – 300/500) = 96 individuals per time unit."
-  ],
+  "examples": [],
   "universalFacts": [
     "A population is the members of one species in a place. A community is the populations living together. An ecosystem adds the physical surroundings.",
     "A niche is the role: what the organism eats, when it is active, and which conditions it tolerates. Two species do not keep identical niches for long."
   ],
   "formulas": [
-    "$E_{n+1}=0.10\\,E_{n}$",
-    "$TL=\\log_{2}\\left(\\frac{E_{\\text{level}}}{E_{\\text{producer}}}\\right)$",
-    "$\\frac{dN}{dt}=rN\\left(1-\\frac{N}{K}\\right)$",
-    "$O=1-\\sum_{i}p_{i}q_{i}$"
+    "$Energy_{in\text{ producer}} = Solar_{energy} \times Efficiency$",
+    "$Trophic\text{ efficiency} = \\frac{Energy_{next\text{ trophic level}}}{Energy_{previous\text{ trophic level}}} \\times 100$",
+    "$C_{soil} + CO_{2} \\\\xrightarrow{photosynthesis} C_{plant}$",
+    "$N_{soil} + NH_{4}^{+} \\\\xrightarrow{nitrification} NO_{3}^{-}$"
   ],
   "practice": [
     "Give the character and one example.",

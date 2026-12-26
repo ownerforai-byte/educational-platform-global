@@ -5,14 +5,16 @@
   "topicTitle": "Cell Structure and Organelles",
   "relevance": 95,
   "notes": [
-    "Cell theory states that all living organisms are composed of one or more cells, the cell is the basic unit of structure and function, and all cells arise from pre‑existing cells; this foundation distinguishes prokaryotic cells, which lack a true nucleus and membrane‑bound organelles, from eukaryotic cells that possess a defined nucleus and extensive membrane‑bound organelles.",
-    "Plasma membrane is a fluid mosaic bilayer of phospholipids with embedded proteins; it provides selective permeability, regulates substance exchange, and functions in cell signaling and adhesion, with transport mechanisms including passive diffusion, facilitated diffusion, active transport, and endocytosis.",
-    "In plant cells the cell wall lies external to the plasma membrane, is primarily composed of cellulose microfibrils, and confers structural support and protection, whereas animal cells lack a cell wall and rely solely on the plasma membrane for shape and protection.",
-    "Eukaryotic cells contain a variety of membrane‑bound organelles such as the nucleus, mitochondria, chloroplasts (in plants and algae), endoplasmic reticulum (rough and smooth), Golgi apparatus, lysosomes, peroxisomes, and the central vacuole, each specialized for distinct metabolic processes.",
-    "Mitochondria are double‑membrane organelles that generate most of the cell’s ATP through oxidative phosphorylation; they house their own circular DNA and 70S ribosomes, enabling semi‑autonomous protein synthesis.",
-    "Chloroplasts are the site of photosynthesis in photosynthetic eukaryotes; they contain an inner and outer membrane, a stack of thylakoids (grana), and their own DNA, allowing synthesis of carbohydrates from light energy.",
-    "The cytoskeleton, composed of microfilaments (actin), intermediate filaments, and microtubules, maintains cell shape, facilitates intracellular transport, and is essential for mitosis and cytokinesis.",
-    "Cell junctions such as tight junctions, gap junctions, and desmosomes enable coordinated communication and structural integrity among neighboring cells, particularly in epithelial and cardiac tissues."
+    "Cell theory underpins all biological sciences, asserting that all living organisms are composed of cells, that the cell is the fundamental unit of structure and function, and that new cells arise from pre‑existing cells through cell division. This principle differentiates prokaryotic from eukaryotic cells; prokaryotes lack a true nucleus and membrane‑bound organelles, whereas eukaryotes possess a defined nucleus and a diverse set of organelles such as mitochondria, chloroplasts, and the endoplasmic reticulum.",
+    "The plasma membrane, a fluid‑mosaic model composed of a phospholipid bilayer with embedded proteins, regulates selective permeability, signal transduction, and intercellular communication. Its asymmetrical lipid distribution and the presence of cholesterol confer fluidity and mechanical stability.",
+    "The cytoplasm, a gel‑like matrix of cytosol and inclusions, hosts most metabolic reactions and provides a medium for organelle mobility and cytoskeletal interactions.",
+    "The nucleus, bounded by a double‑membrane nuclear envelope punctuated by nuclear pores, houses the cell’s genetic material and is the site of transcription and pre‑mRNA processing. The nucleolus within the nucleus is the ribosomal RNA factory.",
+    "Mitochondria, the powerhouse of the cell, possess an outer membrane and an inner membrane folded into cristae; they generate ATP via oxidative phosphorylation, hosting their own 16S rRNA and 13 protein‑coding genes.",
+    "Chloroplasts, exclusive to autotrophic eukaryotes, contain thylakoid membranes where light‑dependent reactions of photosynthesis occur; the stroma hosts the Calvin cycle enzymes and contains its own circular DNA.",
+    "The endoplasmic reticulum is divided into rough (ribosome‑laden) and smooth types; rough ER is involved in co‑translational protein synthesis and folding, while smooth ER participates in lipid synthesis, detoxification, and calcium storage.",
+    "The Golgi apparatus, a stack of cisternae, modifies, sorts, and packages proteins and lipids into vesicles for secretion or delivery to other organelles; it also functions in lysosome formation.",
+    "The cytoskeleton, comprising microfilaments, intermediate filaments, and microtubules, provides structural support, facilitates intracellular transport, and is essential during cell division for mitotic spindle formation.",
+    "Organelles such as lysosomes, peroxisomes, and vacuoles contribute to degradation, detoxification, and storage, respectively, highlighting the compartmentalization that increases metabolic efficiency and protects the cell from harmful by‑products."
   ],
   "importantConcepts": [
     "Cell membrane: selectively permeable phospholipid bilayer",
@@ -32,12 +34,12 @@
     "Ribosomes are the sites of protein synthesis, translating mRNA into polypeptide chains."
   ],
   "keyPoints": [
-    "Prokaryotic cells lack a nucleus and membrane‑bound organelles, while eukaryotic cells have both.",
-    "The plasma membrane is a selectively permeable fluid mosaic bilayer that regulates transport and cell communication.",
-    "Plant cells possess a cellulose cell wall outside the plasma membrane; animal cells do not.",
-    "Mitochondria and chloroplasts are semi‑autonomous organelles with their own DNA and ribosomes.",
-    "The cytoskeleton provides structural support and drives cell movement and division.",
-    "Cell junctions facilitate intercellular communication and tissue organization."
+    "Cell theory distinguishes prokaryotic and eukaryotic architecture",
+    "Plasma membrane operates via selective permeability and fluid mosaic model",
+    "Organelles are membrane‑bound and perform specialized biochemical functions",
+    "The nucleus contains genetic material and regulates gene expression",
+    "Mitochondria and chloroplasts are autonomous organelles with own genomes",
+    "Cytoskeleton underpins cell shape, motility, and division"
   ],
   "specialNotes": [
     "The cell membrane is fluid mosaic model – a dynamic arrangement of lipids and proteins.",
@@ -51,11 +53,11 @@
     "Chloroplasts are only in plant cells and algae."
   ],
   "examNotes": [
-    "Emphasize the distinction between the plasma membrane (selective barrier) and the cell wall (structural support) in plant cells.",
-    "Recall that mitochondria contain their own circular DNA and 70S ribosomes, a key point often tested.",
-    "Use diagrams to label the double‑membrane structure of mitochondria and the thylakoid stacks of chloroplasts for full credit.",
-    "Mention that the central vacuole occupies up to 90 % of plant cell volume, a frequent board‑exam concept.",
-    "Link organelle functions to metabolic pathways (e.g., respiration in mitochondria, photosynthesis in chloroplasts) to demonstrate understanding."
+    "Review the structural differences between prokaryotic and eukaryotic cells and list the organelles unique to eukaryotes.",
+    "Practice derivation of diffusion flux using $J = -P (C_1 - C_2)$ and interpret the sign convention.",
+    "Be prepared to draw and label a typical eukaryotic cell, indicating the inner and outer membranes of mitochondria and the thylakoid system of chloroplasts.",
+    "Understand the roles of the Golgi apparatus and endoplasmic reticulum in protein processing and trafficking.",
+    "Memorize the key functions of the cytoskeleton components and their roles during mitosis."
   ],
   "practiceQuestions": [
     "Which organelle produces most of a cell's ATP, and on which membrane does the enzyme ATP synthase sit?",
@@ -65,68 +67,60 @@
   ],
   "mcs": [
     {
-      "question": "Which organelle produces ATP?",
+      "question": "Which of the following organelles contains its own genetic material and is involved in protein synthesis?",
       "options": [
-        "Nucleus",
         "Mitochondria",
-        "Ribosome",
-        "Cell membrane"
-      ],
-      "answer": "B",
-      "explanation": "Mitochondria are known as the powerhouses of the cell because they generate ATP through oxidative phosphorylation."
-    },
-    {
-      "question": "What is the function of the rough endoplasmic reticulum?",
-      "options": [
-        "Protein folding",
-        "Energy production",
-        "DNA replication",
-        "Carbohydrate storage"
+        "Lysosome",
+        "Peroxisome",
+        "Golgi apparatus"
       ],
       "answer": "A",
-      "explanation": "The rough ER has ribosomes attached and is responsible for synthesizing and transporting proteins."
+      "explanation": "Mitochondria possess a circular genome and contain ribosomes for translation of a subset of proteins."
     },
     {
-      "question": "Why do mitochondria have their own DNA?",
+      "question": "In the fluid‑mosaic model of the plasma membrane, what role does cholesterol play?",
       "options": [
-        "To replicate independently",
-        "To store energy",
-        "To protect the cell",
-        "To communicate with the nucleus"
+        "It forms the hydrophobic core of the bilayer",
+        "It provides sites for protein anchoring",
+        "It regulates membrane fluidity and stability",
+        "It is involved in signal transduction"
       ],
-      "answer": "A",
-      "explanation": "Mitochondrial DNA is circular and similar to bacterial DNA, supporting the endosymbiotic theory where mitochondria originated from free-living bacteria."
+      "answer": "C",
+      "explanation": "Cholesterol intercalates between phospholipids, maintaining fluidity across temperature ranges."
     },
     {
-      "question": "What is the difference between prokaryotic and eukaryotic cells?",
+      "question": "During oxidative phosphorylation, which membrane of the mitochondrion is the site of the electron transport chain?",
       "options": [
-        "Size only",
-        "Presence of nucleus",
-        "Number of organelles",
-        "Ability to move"
+        "Outer membrane",
+        "Inner membrane",
+        "Cristae",
+        "Matrix"
       ],
       "answer": "B",
-      "explanation": "Eukaryotic cells have a true nucleus enclosed by a nuclear membrane, while prokaryotic cells lack this compartment."
+      "explanation": "The electron transport chain and ATP synthase are embedded in the inner membrane, especially within the cristae folds."
     }
   ],
   "confusion": [
-    "Mistake: Assuming all organelles are membrane‑bound; correction: the nucleoid in prokaryotes is not membrane‑bound, and some organelles like ribosomes are non‑membranous.",
-    "Mistake: Confusing the functions of mitochondria (energy production) and chloroplasts (photosynthesis); fix by memorizing their specific roles and locations.",
-    "Mistake: Treating the cell wall as part of the plasma membrane; correction: the cell wall is external to the plasma membrane and is rigid, while the plasma membrane is flexible and selective."
+    "Mistake: Assuming the plasma membrane is a rigid barrier. Fix: Emphasize the fluid mosaic model and dynamic protein movement.",
+    "Mistake: Confusing the outer and inner mitochondrial membranes. Fix: Highlight that ATP synthesis occurs at the inner membrane and the outer membrane is porous to ions and small molecules.",
+    "Mistake: Believing chloroplasts lack a genetic system. Fix: Point out the presence of a circular DNA encoding essential photosynthetic proteins.",
+    "Mistake: Overlooking the role of ribosomes in rough ER. Fix: Stress that ribosomes attach to rough ER for co‑translational protein synthesis."
   ],
   "examples": [
-    "Calculate the SA:V ratio for a spherical cell with radius 2 µm: SA:V = 3/2 = 1.5 µm⁻¹, indicating a high surface area relative to volume suitable for efficient exchange.",
-    "Compare the number of membrane‑bound organelles in a typical plant cell (≈10) versus a prokaryotic cell (0), highlighting the structural complexity of eukaryotes.",
-    "Determine the approximate volume of a rectangular plant cell measuring 20 µm × 10 µm × 5 µm: V = 20×10×5 = 1000 µm³, which helps estimate metabolic demand and organelle density."
+    "Example 1 – Diffusion of oxygen into a cell: Given a concentration gradient of 0.2 mol/m³ across the plasma membrane and a permeability coefficient of 1.5×10⁻⁵ m/s, calculate the flux J. Solution: $J = -P (C_1 - C_2) = -(1.5×10⁻⁵)(0.2) = -3.0×10⁻⁶$ mol/(m²·s). The negative sign indicates net movement into the cell.",
+    "Example 2 – Mitochondrial ATP yield: If each NADH oxidized yields 2.5 ATP and each FADH₂ yields 1.5 ATP during oxidative phosphorylation, calculate the total ATP from oxidizing 10 NADH and 5 FADH₂. Total ATP = $(10×2.5)+(5×1.5)=25+7.5=32.5$ ATP molecules.",
+    "Example 3 – Light‑dependent reaction in chloroplasts: In a 1‑L aqueous solution, 5 µmol of photons reach the thylakoid membrane in 1 minute. Assuming each photon generates one molecule of water split (2 H₂O → 4 H⁺ + 4 e⁻ + O₂), estimate the number of water molecules split per second. Solution: 5 µmol photons/min = 5×10⁻⁶ mol/min = 8.33×10⁻⁸ mol/s. Thus, 8.33×10⁻⁸ × 6.022×10²³ ≈ 5.0×10¹⁶ water molecules split per second."
   ],
   "universalFacts": [
     "Cell theory: living things are made of cells, the cell is the unit of structure and function, and cells arise from cells.",
     "A prokaryotic cell has a nucleoid, 70S ribosomes and no mitochondria. A eukaryotic cell has a nucleus and membrane-bound organelles."
   ],
   "formulas": [
-    "$\\text{Surface area to volume ratio (SA:V) for a sphere} = \\frac{3}{r}$",
-    "$V = \\frac{4}{3}\\pi r^{3}$ (volume of a sphere)",
-    "$\\text{Cellular respiration yield: } \\text{1 glucose} \\rightarrow 36\\text{ ATP (aerobic)}$"
+    "$J = -P (C_1 - C_2)$ (diffusion flux across a membrane)",
+    "$V = \frac{V_{max}[S]}{K_m + [S]}$ (Michaelis–Menten enzyme kinetics)",
+    "$π = iCRT$ (osmotic pressure of a solution)",
+    "$A = 4πr^2$ (surface area of a spherical organelle)",
+    "$V = \frac{4}{3}πr^3$ (volume of a spherical organelle)"
   ],
   "practice": [
     "Give the character and one example.",

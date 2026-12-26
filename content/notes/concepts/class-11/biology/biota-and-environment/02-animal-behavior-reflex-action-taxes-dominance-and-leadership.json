@@ -7,58 +7,31 @@
   "source": "generated",
   "generatedAt": "2026-09-10T13:48:26.104Z",
   "notes": [
-    "Animal behavior encompasses all movements and responses of an organism to internal or external stimuli, ranging from simple reflexes to complex social coordination.",
-    "Reflex action is a rapid, automatic, involuntary response mediated by a reflex arc that bypasses the brain, ensuring quick protection or maintenance of homeostasis.",
-    "The reflex arc consists of five components: receptor, sensory (afferent) neuron, integration center (often a spinal interneuron), motor (efferent) neuron, and effector (muscle or gland).",
-    "Taxis are oriented movements in which the direction of travel is aligned with the stimulus; positive taxis is toward the stimulus, negative taxis is away, and they may be protostelic (direct) or deutocastic (indirect) depending on the pathway.",
-    "Dominance behavior establishes a hierarchical order within a group, typically through aggressive displays, submission, and resource control, reducing conflict by clarifying roles.",
-    "Leadership emerges when certain individuals repeatedly initiate and coordinate group movements, often shown by increased exploratory activity and successful decision‑making.",
-    "Ethological studies classify animal movements into four major categories: reflexes, taxis, kinesis (non‑oriented movement), and social behaviors such as dominance and leadership.",
-    "Understanding these behaviors helps in conservation planning, as migration (a form of taxis) and social structure influence population dynamics and habitat use."
+    "Animal behavior refers to the repertoire of movements and responses that an organism displays in response to internal or external cues. These range from simple, involuntary reflexes to elaborate, socially coordinated actions such as migration or mating displays.",
+    "Reflex action is a rapid, automatic response that does not require conscious brain processing. It is mediated by a reflex arc: a receptor detects the stimulus, a sensory neuron transmits the signal to the spinal cord or brainstem where an interneuron integrates the input, and a motor neuron sends the command to an effector (muscle or gland).",
+    "The classic example of a spinal reflex is the withdrawal reflex: touching a hot object activates thermoreceptors, the signal travels via afferent fibers to the spinal cord, an interneuron triggers an efferent pathway that contracts the flexor muscles, and the limb is quickly withdrawn.",
+    "Taxis is a form of directed movement toward or away from a stimulus. Positive taxis is movement toward the stimulus (e.g., phototaxis—movement toward light), while negative taxis is movement away from it (e.g., geotaxis—movement away from gravity).",
+    "Dominance interactions in animal societies involve repeated displays, vocalizations, or physical contests that establish a rank hierarchy. Dominant individuals gain priority access to resources such as food, mates, or shelter, and their status is reinforced through submissive cues from subordinates.",
+    "Leadership refers to the proactive role of certain individuals in guiding group movements or decision making. In many species, leaders are not necessarily the most dominant but are those who initiate directional changes, signal hazards, or possess superior information about resource locations.",
+    "The dynamics of dominance and leadership are often studied using ethograms and interaction matrices, allowing researchers to quantify the frequency of aggressive, submissive, or exploratory behaviors and calculate dominance indices or leadership scores."
   ],
-  "confusion": [
-    "Mistake: Assuming reflexes involve the brain; fix: remember reflex arcs are spinal or peripheral and do not require cortical processing.",
-    "Mistake: Confusing taxis with kinesis; fix: taxis is directionally oriented, whereas kinesis is random, non‑oriented movement.",
-    "Mistake: Using total population size instead of group size for leadership score; fix: use the number of individuals directly following the leader within the same group.",
-    "Mistake: Calculating dominance index as number of wins rather than proportion of aggressive interactions; fix: divide aggressive encounters by total interactions to get a proportion."
-  ],
-  "keyPoints": [
-    "Reflex actions are innate, fast, and follow a fixed neural pathway.",
-    "Taxis involve directed movement toward (positive) or away from (negative) a stimulus.",
-    "Dominance hierarchies order individuals to minimize aggression and competition.",
-    "Leadership is demonstrated by individuals that guide group movement and decision‑making.",
-    "Ethological classification separates behavior into reflexes, taxis, kinesis, and social interactions."
-  ],
+  "confusion": [],
+  "keyPoints": [],
   "importantStatements": [
     "\"A reflex is faster than thought because it never reaches thought.\""
   ],
-  "examples": [
-    "A student touches a hot stove; the heat stimulus activates cutaneous receptors, generating an afferent impulse that synapses in the spinal cord, which then activates efferent motor neurons causing the arm to withdraw reflexively. This illustrates a monosynaptic reflex arc.",
-    "A moth flying toward a bright light exhibits positive phototaxis; the light stimulus is detected by photoreceptors on the moth’s eyes, the sensory neurons transmit the information to the brain’s optic center, which directs the flight muscles to move toward the light.",
-    "In a pride of lions, the dominant male consistently wins contests for prime territory; by counting 12 aggressive encounters and 8 submissive outcomes, his dominance index is 12/(12+8)=0.6, indicating a 60% proportion of aggressive interactions."
-  ],
+  "examples": [],
   "universalFacts": [
     "The bar-headed goose crosses the Himalaya at altitudes near 8,000 m — the highest bird migration known."
   ],
-  "formulas": [
-    "$\\text{Reflex Arc} = \\text{Receptor} \\xrightarrow{\\text{sensory}} \\text{Integration} \\xrightarrow{\\text{motor}} \\text{Effector}$",
-    "$\\text{Taxis direction} = \\begin{cases} \\text{Positive} & (\\text{toward stimulus})\\\\ \\text{Negative} & (\\text{away from stimulus}) \\end{cases}$",
-    "$\\text{Dominance Index} = \\frac{\\text{Number of aggressive encounters}}{\\text{Total interactions observed}}$",
-    "$\\text{Leadership Score} = \\frac{\\text{Number of followers}}{\\text{Group size}} \\times 100\\%"
-  ],
+  "formulas": [],
   "practice": [
     "Why does the spinal cord, not the brain, run spinal reflexes?\n\n**Answer.** **Speed and reliability.** Routing the arc through the spinal cord alone (receptor → sensory neuron → cord → motor neuron → effector) removes the delay of carrying the signal to the brain and back — the withdrawal hand jerk fires in milliseconds, before damage deepens. It is also automatic: the brain is informed afterwards and can override later, but the protective response cannot wait for conscious decision. This is why reflexes are rapid, involuntary and stereotyped."
   ],
   "practiceQuestions": [
     "**Short answer (2m):** Distinguish anadromous from catadromous migration.\n\n**Answer.** **Anadromous** — fish that live most of their life at sea and migrate **up rivers to spawn** (salmon, Hilsa).\n\n**Catadromous** — fish that live in rivers and migrate **to the sea to spawn** (eel).\n\nBoth are two-way journeys timed to reproduction; the direction of the spawning run is what differs."
   ],
-  "examNotes": [
-    "Recall the five components of the reflex arc when answering definition questions.",
-    "Distinguish positive from negative taxis by the direction of movement relative to the stimulus.",
-    "Use the dominance index formula to calculate or interpret hierarchy strength in given scenarios.",
-    "Identify leadership cues (e.g., leading individual, increased exploratory behavior) in social behavior questions.",
-    "Apply ethological categories to classify examples in short‑answer items."
-  ],
+  "examNotes": [],
   "examShortTricks": [
     "\"Receptor-sensory-cord-motor-effector — the reflex arc in five words.\""
   ],
