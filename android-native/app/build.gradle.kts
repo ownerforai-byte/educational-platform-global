@@ -53,12 +53,26 @@ val devWebRoot: String? = run {
         ?: "http://localhost:5173"
 }
 
-// Mirror published files under their URL paths. Never package private backend data.
+val notesCdnBaseUrl: String = run {
+    val propsFile = rootProject.file("local.properties")
+    val fromFile = if (propsFile.exists()) {
+        Properties().apply { propsFile.inputStream().use { load(it) } }.getProperty("rn.notesCdnBaseUrl")
+    } else {
+        null
+    }
+    (fromFile ?: System.getenv("NOTES_CDN_BASE_URL"))
+        ?.trim()
+        ?.trimEnd('/')
+        ?.takeIf { it.isNotEmpty() }
+        ?: "https://notes.harindrasah.com.np"
+}
+
+// Mirror published UI assets only. Study notes, PDFs, materials, resources,
+// and note images are delivered via Cloudflare R2 + CDN (NOTES_CDN_BASE_URL).
 val bundledLibrary = tasks.register<Sync>("bundleLocalStudyLibrary") {
     into(layout.buildDirectory.dir("generated/studyAssets"))
     from(rootProject.file("../frontend/public")) {
-        include("avatars/**", "brand/**", "community/**", "css/**", "docs/**",
-            "materials/**", "pdfs/**", "resources/**")
+        include("avatars/**", "brand/**", "community/**", "css/**")
         exclude("**/*.md", "**/*.csv")
         into("site")
     }
@@ -79,9 +93,10 @@ android {
         applicationId = "com.ravikisan.platform"
         minSdk = 24
         targetSdk = 36
-        versionCode = 90
-        versionName = "1.0.031"
+        versionCode = 91
+        versionName = "1.0.032"
         buildConfigField("String", "API_BASE", "\"https://harindrasah.com.np\"")
+        buildConfigField("String", "NOTES_CDN_BASE_URL", "\"$notesCdnBaseUrl\"")
         resourceConfigurations += listOf("en", "ne")
     }
 

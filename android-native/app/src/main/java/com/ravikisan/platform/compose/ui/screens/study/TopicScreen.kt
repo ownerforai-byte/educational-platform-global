@@ -317,15 +317,37 @@ fun TopicScreen(
                     when (tab.id) {
                         "notes" -> {
                             val context = androidx.compose.ui.platform.LocalContext.current
-                            val bundledNote = remember(context, classSlug, subjectSlug, unitId, topicSlug) {
-                                com.ravikisan.platform.compose.ui.screens.notes.bundledTopicNote(context, classSlug, subjectSlug, unitId, topicSlug)
+                            var bundledNote by remember(context, classSlug, subjectSlug, unitId, topicSlug) {
+                                mutableStateOf(
+                                    com.ravikisan.platform.compose.ui.screens.notes.bundledTopicNote(
+                                        context, classSlug, subjectSlug, unitId, topicSlug,
+                                    ),
+                                )
                             }
-                            val nebNote = remember(context, classSlug, subjectSlug, unitId, topicSlug) {
+                            var nebNote by remember(context, classSlug, subjectSlug, unitId, topicSlug) {
+                                mutableStateOf(
+                                    if (classSlug.removeSuffix("-notes") == "class-11") {
+                                        com.ravikisan.platform.compose.ui.screens.neb.nebClass11Topic(
+                                            context, subjectSlug, unitId, topicSlug,
+                                        )
+                                    } else null,
+                                )
+                            }
+                            LaunchedEffect(context, classSlug, subjectSlug, unitId, topicSlug) {
+                                val res = com.ravikisan.platform.compose.ui.screens.notes.loadTopicNoteResult(
+                                    context, classSlug, subjectSlug, unitId, topicSlug,
+                                )
+                                if (res is com.ravikisan.platform.compose.ui.screens.notes.TopicLoadResult.Loaded) {
+                                    bundledNote = res.note
+                                }
                                 if (classSlug.removeSuffix("-notes") == "class-11") {
-                                    com.ravikisan.platform.compose.ui.screens.neb.nebClass11Topic(
+                                    val nRes = com.ravikisan.platform.compose.ui.screens.neb.loadNebClass11TopicRemote(
                                         context, subjectSlug, unitId, topicSlug,
                                     )
-                                } else null
+                                    if (nRes is com.ravikisan.platform.compose.ui.screens.neb.NebTopicLoadResult.Loaded) {
+                                        nebNote = nRes.topic
+                                    }
+                                }
                             }
                             DetailsTab(
                                 state = state,

@@ -141,10 +141,17 @@ const nextConfig = {
   },
   outputFileTracingRoot: path.resolve(__dirname, ".."),
 
-  // Ensure serverless/Vercel/Cloudflare bundles the content/ directory
-  // so server-side reads (theorems.ts, legend.ts, etc.) don't 404 at runtime.
+  // Raw study notes and note images are delivered from Cloudflare R2 + CDN;
+  // only ship required static well-known metadata in the server trace.
   outputFileTracingIncludes: {
-    "**/*": ["./content/**/*", "./.well-known/assetlinks.json"],
+    "**/*": ["./.well-known/assetlinks.json"],
+  },
+  outputFileTracingExcludes: {
+    "**/*": [
+      "./content/notes/**/*",
+      "./public/data/syllabus-notes/**/*",
+      "./public/docs/figures/**/*",
+    ],
   },
   reactStrictMode: true,
   compiler: {

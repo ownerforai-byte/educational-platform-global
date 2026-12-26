@@ -102,10 +102,15 @@ fun ChapterDetailScreen(
     val unit = state.units.firstOrNull { it.id == unitId }
         ?: state.units.firstOrNull { it.slug == unitId }
 
-    // The bundled note corpus is the offline source of truth: all notes ship in
-    // assets/notes, so an empty or unavailable units API must not hide them.
+    // Notes come from NotesRepository (Cloudflare R2 + CDN with SWR + offline cache).
     val context = androidx.compose.ui.platform.LocalContext.current
-    val noteIndex = remember { com.ravikisan.platform.compose.ui.screens.notes.loadNoteIndex(context) }
+    var noteIndex by remember { mutableStateOf(com.ravikisan.platform.compose.ui.screens.notes.loadNoteIndex(context)) }
+    LaunchedEffect(context) {
+        val loaded = com.ravikisan.platform.compose.ui.screens.notes.loadNoteIndexSwr(context) { updated ->
+            noteIndex = updated
+        }
+        if (loaded.classes.isNotEmpty()) noteIndex = loaded
+    }
     val classDir = classSlug.removeSuffix("-notes")
     val bundledTopics = remember(noteIndex, classDir, subjectSlug, unitId, unit?.slug) {
         val subject = noteIndex.classes.firstOrNull { it.slug == classDir }
@@ -123,20 +128,20 @@ fun ChapterDetailScreen(
     var openedTopic by rememberSaveable(unitId) { mutableStateOf<String?>(null) }
     // Selected Documents/Post section tab (persisted per chapter).
     var selectedSectionId by rememberSaveable(unitId) { mutableStateOf("resources") }
-    val subjectShard = remember(noteIndex, classDir, subjectSlug) {
-        noteIndex.classes.firstOrNull { it.slug == classDir }
-            ?.subjects?.firstOrNull { it.slug == subjectSlug }
-            ?.shard.orEmpty()
+    var openedNote by remember(openedTopic, classDir, subjectSlug, unitId) {
+        mutableStateOf<com.ravikisan.platform.compose.ui.screens.notes.TopicNote?>(null)
     }
-    val openedNote = if (openedTopic != null && subjectShard.isNotBlank()) {
-        val shard = remember(openedTopic, subjectShard) {
-            com.ravikisan.platform.compose.ui.screens.notes.loadNoteShard(context, subjectShard)
-        }
-        shard.notes.firstOrNull { it.topicSlug == openedTopic || it.id.endsWith("/${openedTopic}") }
-    } else null
-    if (openedNote != null) {
+    LaunchedEffect(openedTopic, classDir, subjectSlug, unitId) {
+        val slug = openedTopic ?: run { openedNote = null; return@LaunchedEffect }
+        val res = com.ravikisan.platform.compose.ui.screens.notes.loadTopicNoteResult(
+            context, classDir, subjectSlug, unitId, slug,
+        )
+        openedNote = (res as? com.ravikisan.platform.compose.ui.screens.notes.TopicLoadResult.Loaded)?.note
+    }
+    val currentOpenedNote = openedNote
+    if (currentOpenedNote != null) {
         com.ravikisan.platform.compose.ui.screens.notes.NoteReader(
-            note = openedNote,
+            note = currentOpenedNote,
             unitGuide = null,
             onBack = { openedTopic = null },
             onNavigatePath = onNavigatePath,

@@ -2,7 +2,11 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { nebTopicHref, type NebPriorityEntry } from "@/lib/core/neb-class-11";
+import type { NebPriorityEntry } from "@/lib/core/neb-class-11";
+
+function nebTopicHref(subject: string, unitId: string, topicSlug: string): string {
+  return `/topics/class-11/${encodeURIComponent(subject)}/${encodeURIComponent(unitId)}/${encodeURIComponent(topicSlug)}`;
+}
 import { ArrowRight, ListOrdered, Search, Sparkles, Target } from "lucide-react";
 
 export interface NebSubjectIndexData {

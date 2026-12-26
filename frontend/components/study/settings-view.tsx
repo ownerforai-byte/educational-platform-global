@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   AlertTriangle,
@@ -43,6 +43,7 @@ import { toast } from "sonner";
 import { DEPLOY_VERSION } from "@/lib/deploy-version";
 import { useSession } from "@/features/auth/hooks/use-session";
 import { Footer } from "@/components/layout/footer";
+import { formatNotesBytes, notesRepository, type NotesCacheStats } from "@/lib/notes-repository";
 
 /**
  * /settings — grouped like the reference Settings list: each group is a card
@@ -141,6 +142,34 @@ export function SettingsView() {
   const { goals, save, guest, adoptGuest, dropGuest, dismissGuest } = useStudyGoals();
   const { user } = useSession();
   const [query, setQuery] = useState("");
+  const [notesStats, setNotesStats] = useState<NotesCacheStats | null>(null);
+  const [clearingNotes, setClearingNotes] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    void notesRepository
+      .getCacheStats()
+      .then((s) => {
+        if (active) setNotesStats(s);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const handleClearCachedNotes = async () => {
+    setClearingNotes(true);
+    try {
+      await notesRepository.clearCachedNotes();
+      setNotesStats({ chapterCount: 0, chapterBytes: 0, mediaCount: 0, mediaBytes: 0, totalBytes: 0 });
+      toast.success("Cached notes cleared");
+    } catch {
+      toast.error("Could not clear cached notes");
+    } finally {
+      setClearingNotes(false);
+    }
+  };
   const prefs = goals.preferences;
   const setPrefs = (patch: Partial<StudyPreferences>) =>
     save({ ...goals, preferences: { ...prefs, ...patch } });
@@ -250,9 +279,28 @@ export function SettingsView() {
           </GroupCard>
         )}
 
-        {showSection("storage data downloads cache") && (
+        {showSection("storage data downloads cache notes offline") && (
           <GroupCard icon={Smartphone} tint="bg-emerald-500/10 text-emerald-600 dark:text-emerald-400" label="Storage & Data">
             <RowLink icon={Download} tint="bg-emerald-500/10 text-emerald-600 dark:text-emerald-400" label="Downloads" subtitle="Offline chapters saved on device" href="/downloads" />
+            <Row
+              icon={Trash2}
+              tint="bg-rose-500/10 text-rose-600 dark:text-rose-400"
+              label="Clear cached notes"
+              subtitle={
+                notesStats
+                  ? `${notesStats.chapterCount} chapter${notesStats.chapterCount === 1 ? "" : "s"} · ${formatNotesBytes(notesStats.totalBytes)} cached`
+                  : "Remove offline study chapters and diagrams"
+              }
+            >
+              <button
+                type="button"
+                disabled={clearingNotes}
+                onClick={() => void handleClearCachedNotes()}
+                className="rounded-md px-2.5 py-1 text-[11px] font-semibold text-rose-600 hover:bg-rose-500/10 disabled:opacity-50"
+              >
+                {clearingNotes ? "Clearing…" : "Clear"}
+              </button>
+            </Row>
             <Row icon={Info} tint="bg-amber-500/10 text-amber-600 dark:text-amber-400" label="Browser Cache" subtitle="Clear temporary study cache">
               <button
                 type="button"
@@ -291,9 +339,9 @@ export function SettingsView() {
               </span>
               <div className="min-w-0 flex-1">
                 <p className="text-xs font-bold">Get Sparks</p>
-                <p className="text-[11px] text-white/85">Watch a short ad → +5 sparks</p>
+                <p className="text-[11px] text-white/85">Watch a short ad → +1 spark</p>
               </div>
-              <span className="rounded-full bg-white/20 px-3 py-1 text-[11px] font-bold">+5 sparks</span>
+              <span className="rounded-full bg-white/20 px-3 py-1 text-[11px] font-bold">+1 spark</span>
             </Link>
           </>
         )}

@@ -1,8 +1,14 @@
 package com.ravikisan.platform.compose.ui.screens.neb
 
 import android.content.Context
+import com.ravikisan.platform.compose.data.repository.NotesChapterResult
+import com.ravikisan.platform.compose.data.repository.NotesManifestDto
+import com.ravikisan.platform.compose.data.repository.NotesRepository
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.jsonObject
 
 /**
  * Offline reader for the canonical NEB Class 11 topic corpus.
@@ -253,27 +259,107 @@ data class NebImprovements(
     val authoredNotesMerged: Int = 0,
 )
 
-fun loadNebClass11Index(context: Context): NebClass11Index = try {
-    context.assets.open("neb/class-11-index.json").bufferedReader().use { reader ->
-        nebJson.decodeFromString<NebClass11Index>(reader.readText())
+private fun manifestToNebIndex(manifest: NotesManifestDto?): NebClass11Index {
+    val plans = manifest?.nebClass11Plans.orEmpty()
+    if (plans.isEmpty()) return NebClass11Index()
+    return NebClass11Index(
+        classSlug = "class-11-notes",
+        subjects = plans.map { p ->
+            NebSubjectPlan(
+                slug = p.slug,
+                name = p.name,
+                paperPattern = p.paperPattern,
+                cognitiveDistribution = p.cognitiveDistribution,
+                remarks = p.remarks,
+                totalUnits = p.totalUnits,
+                totalTopics = p.totalTopics,
+                priorityByTier = NebTierCounts(
+                    high = p.priorityByTier.high,
+                    medium = p.priorityByTier.medium,
+                    low = p.priorityByTier.low,
+                ),
+                priorityOrder = p.priorityOrder.map { e ->
+                    NebPriorityEntry(
+                        rank = e.rank,
+                        subject = e.subject,
+                        unitId = e.unitId,
+                        unitTitle = e.unitTitle,
+                        topicSlug = e.topicSlug,
+                        topicTitle = e.topicTitle,
+                        priorityScore = e.priorityScore,
+                        tier = e.tier,
+                        askingPattern = e.askingPattern,
+                        questionNumbers = e.questionNumbers,
+                    )
+                },
+                shard = "neb/class-11/${p.slug}",
+            )
+        },
+    )
+}
+
+fun loadNebClass11Index(context: Context): NebClass11Index =
+    manifestToNebIndex(NotesRepository.getInstance(context).getCachedManifestSync())
+
+suspend fun loadNebClass11IndexSwr(
+    context: Context,
+    onUpdated: ((NebClass11Index) -> Unit)? = null,
+): NebClass11Index {
+    val dto = NotesRepository.getInstance(context).getManifestSwr { fresh ->
+        onUpdated?.invoke(manifestToNebIndex(fresh))
     }
-} catch (_: Exception) {
-    NebClass11Index()
+    return manifestToNebIndex(dto)
 }
 
 fun loadNebClass11Shard(context: Context, subject: String): NebClass11Shard {
     if (subject.isBlank()) return NebClass11Shard()
-    val path = "neb/class-11/$subject.json"
-    shardCache[path]?.let { return it }
-    val loaded = try {
-        context.assets.open(path).bufferedReader().use { reader ->
-            nebJson.decodeFromString<NebClass11Shard>(reader.readText())
-        }
-    } catch (_: Exception) {
-        NebClass11Shard()
+    val repo = NotesRepository.getInstance(context)
+    val manifest = repo.getCachedManifestSync() ?: return NebClass11Shard()
+    val chapters = manifest.chapters.filter { it.grade == 11 && it.subject == subject && !it.nebPath.isNullOrBlank() }
+    val topics = chapters.flatMap { ch ->
+        val raw = repo.getCachedChapterJsonSync("${ch.id}/neb")
+        if (raw.isBlank()) emptyList()
+        else runCatching {
+            val obj = nebJson.parseToJsonElement(raw).jsonObject
+            (obj["topics"] as? JsonArray)?.mapNotNull { el ->
+                runCatching { nebJson.decodeFromString<NebClass11Topic>(el.toString()) }.getOrNull()
+            }.orEmpty()
+        }.getOrDefault(emptyList())
     }
-    shardCache[path] = loaded
-    return loaded
+    return NebClass11Shard(subject = subject, topics = topics)
+}
+
+sealed interface NebTopicLoadResult {
+    data class Loaded(val topic: NebClass11Topic) : NebTopicLoadResult
+    data class OfflineUncached(val title: String) : NebTopicLoadResult
+    data object Missing : NebTopicLoadResult
+}
+
+suspend fun loadNebClass11TopicRemote(
+    context: Context,
+    subject: String,
+    unitId: String,
+    topicSlug: String,
+): NebTopicLoadResult {
+    val res = NotesRepository.getInstance(context).getChapter(
+        classSlugOrDir = "class-11",
+        subjectSlug = subject,
+        unitSlug = unitId,
+        nebSheet = true,
+    )
+    return when (res) {
+        is NotesChapterResult.OfflineUncached -> NebTopicLoadResult.OfflineUncached(res.title)
+        is NotesChapterResult.Failure -> NebTopicLoadResult.Missing
+        is NotesChapterResult.Success -> {
+            val topic = runCatching {
+                val obj = nebJson.parseToJsonElement(res.json).jsonObject
+                (obj["topics"] as? JsonArray)?.mapNotNull { el ->
+                    runCatching { nebJson.decodeFromString<NebClass11Topic>(el.toString()) }.getOrNull()
+                }?.firstOrNull { it.topicSlug == topicSlug }
+            }.getOrNull()
+            if (topic != null) NebTopicLoadResult.Loaded(topic) else NebTopicLoadResult.Missing
+        }
+    }
 }
 
 fun nebClass11Topic(
@@ -282,8 +368,17 @@ fun nebClass11Topic(
     unitId: String,
     topicSlug: String,
 ): NebClass11Topic? {
-    val shard = loadNebClass11Shard(context, subject)
-    return shard.topics.firstOrNull { it.unitId == unitId && it.topicSlug == topicSlug }
+    val repo = NotesRepository.getInstance(context)
+    val entry = repo.resolveChapterEntry(repo.getCachedManifestSync(), "class-11", subject, unitId)
+    val key = "${entry?.id ?: "class-11/$subject/$unitId"}/neb"
+    val raw = repo.getCachedChapterJsonSync(key)
+    if (raw.isBlank()) return null
+    return runCatching {
+        val obj = nebJson.parseToJsonElement(raw).jsonObject
+        (obj["topics"] as? JsonArray)?.mapNotNull { el ->
+            runCatching { nebJson.decodeFromString<NebClass11Topic>(el.toString()) }.getOrNull()
+        }?.firstOrNull { it.topicSlug == topicSlug }
+    }.getOrNull()
 }
 
 fun NebClass11Index.nebPriorityNeighbors(

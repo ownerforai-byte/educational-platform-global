@@ -14,7 +14,7 @@ import okhttp3.ResponseBody.Companion.toResponseBody
 import java.io.IOException
 
 private val slug = Regex("[A-Za-z0-9_-]+")
-private val directories = setOf("materials", "resources", "pdfs", "docs", "avatars", "brand", "community", "css")
+private val directories = setOf("avatars", "brand", "community", "css")
 
 internal fun installedSitePath(path: String): String? {
     val parts = path.removePrefix("/").split('/')

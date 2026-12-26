@@ -13,6 +13,7 @@ import com.ravikisan.platform.compose.data.fcm.FcmRegistrar
 import com.ravikisan.platform.compose.data.notifications.NotificationPrefs
 import com.ravikisan.platform.compose.data.notifications.StudyReminderScheduler
 import com.ravikisan.platform.compose.data.session.SessionStore
+import com.ravikisan.platform.compose.data.repository.ClusterECreditsRepository
 import com.ravikisan.platform.compose.ui.components.shell.SensoryPreferences
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -59,6 +60,9 @@ data class SettingsUiState(
     val vibrationEnabled: Boolean = true,
     val soundEnabled: Boolean = true,
     val smoothnessEnabled: Boolean = true,
+    // Persistent offline study notes cache stats (Cloudflare R2 CDN repository).
+    val notesCacheChapters: Int = 0,
+    val notesCacheBytes: Long = 0L,
 )
 
 @HiltViewModel
@@ -66,8 +70,12 @@ class SettingsViewModel @Inject constructor(
     private val session: SessionStore,
     private val authRepository: AuthRepository,
     private val fcmRegistrar: FcmRegistrar,
+    private val creditsRepository: ClusterECreditsRepository,
     @ApplicationContext private val context: Context,
 ) : ViewModel() {
+
+    /** Credit one wallet spark for a watched rewarded ad (1 ad = 1 spark). */
+    suspend fun grantAdReward(): Int = creditsRepository.grantAdReward()
 
     private val _state = MutableStateFlow(SettingsUiState())
     val state: StateFlow<SettingsUiState> = _state.asStateFlow()
@@ -91,6 +99,9 @@ class SettingsViewModel @Inject constructor(
     }
 
     private fun loadAllPreferences() {
+        val notesStats = com.ravikisan.platform.compose.data.repository.NotesRepository
+            .getInstance(context)
+            .getCacheStats()
         _state.update {
             it.copy(
                 themeMode = themePreference.getThemeMode(),
@@ -108,7 +119,21 @@ class SettingsViewModel @Inject constructor(
                 notifyStudyAwareness = notificationPrefs.studyAwareness,
                 notifyStreakAlerts = notificationPrefs.streakAlerts,
                 reminderHour = notificationPrefs.dailyReminderHour,
+                notesCacheChapters = notesStats.chapterCount,
+                notesCacheBytes = notesStats.totalBytes,
             )
+        }
+    }
+
+    fun clearCachedNotes() {
+        viewModelScope.launch {
+            withContext(Dispatchers.IO) {
+                com.ravikisan.platform.compose.data.repository.NotesRepository
+                    .getInstance(context)
+                    .clearCachedNotes()
+            }
+            _state.update { it.copy(notesCacheChapters = 0, notesCacheBytes = 0L, message = "Cached notes cleared") }
+            _events.trySend("Cached notes cleared")
         }
     }
 

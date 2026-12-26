@@ -1,6 +1,6 @@
 # REFERENCE_FILE — Code Symbol & Cross-Reference Catalog
 
-Generated from `graphify-out/graph.json` (41043 symbols, 106543 links).
+Generated from `graphify-out/graph.json` (41149 symbols, 106468 links).
 Regenerate: `node scripts/build-reference.mjs --files <path1>,<path2>`
 Rule: update this file after every audit/edit (see AGENTS.md "Reference File Rule").
 
@@ -11,58 +11,46 @@ Find where any symbol is defined: `symbol → file:L#`. Sorted alphabetically.
 
 | Symbol | Kind | Defined at |
 |---|---|---|
-| `CommentItemRow()` | function | `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L885` |
-| `CommentsBottomSheet()` | function | `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L714` |
-| `CommunityPostSkeletonList()` | function | `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L1450` |
-| `CommunityScreen.kt` | file | `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L1` |
-| `CommunityScreen()` | function | `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L122` |
-| `FeedActionPill()` | function | `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L1425` |
-| `isPublicResourcesAdUnlocked()` | function | `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/PublicAdQaSection.kt:L49` |
-| `loadPublicQaDoc()` | function | `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/PublicAdQaSection.kt:L61` |
-| `markPublicResourcesAdUnlocked()` | function | `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/PublicAdQaSection.kt:L54` |
-| `NewCommunityPostDialog()` | function | `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L592` |
-| `PostCard()` | function | `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L1229` |
-| `PostsBoard()` | function | `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L339` |
-| `PublicAdQaSection.kt` | file | `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/PublicAdQaSection.kt:L1` |
-| `PublicAdQaSection()` | function | `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/PublicAdQaSection.kt:L100` |
-| `PublicQaItem` | class | `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/PublicAdQaSection.kt:L32` |
-| `rememberShimmerBrush()` | function | `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L1446` |
-| `ResourceEntry` | class | `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L985` |
-| `ResourcesTab()` | function | `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L995` |
-| `sanitizePostBody()` | function | `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L1496` |
-| `StudyGroupsView()` | function | `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L1530` |
 
 ---
 
 ## 📁 Per-File Symbol Layout (start–end lines)
 
-### `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt` — 14 symbols
+### `scripts/export-notes.mjs` — 0 symbols
 | Symbol | Kind | Lines |
 |---|---|---|
-| `CommunityScreen.kt` | file | L1–L121 |
-| `CommunityScreen()` | function | L122–L338 |
-| `PostsBoard()` | function | L339–L591 |
-| `NewCommunityPostDialog()` | function | L592–L713 |
-| `CommentsBottomSheet()` | function | L714–L884 |
-| `CommentItemRow()` | function | L885–L984 |
-| `ResourceEntry` | class | L985–L994 |
-| `ResourcesTab()` | function | L995–L1228 |
-| `PostCard()` | function | L1229–L1424 |
-| `FeedActionPill()` | function | L1425–L1445 |
-| `rememberShimmerBrush()` | function | L1446–L1449 |
-| `CommunityPostSkeletonList()` | function | L1450–L1495 |
-| `sanitizePostBody()` | function | L1496–L1529 |
-| `StudyGroupsView()` | function | L1530–L1725 |
 
-### `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/PublicAdQaSection.kt` — 6 symbols
+### `scripts/upload-notes-r2.mjs` — 0 symbols
 | Symbol | Kind | Lines |
 |---|---|---|
-| `PublicAdQaSection.kt` | file | L1–L31 |
-| `PublicQaItem` | class | L32–L48 |
-| `isPublicResourcesAdUnlocked()` | function | L49–L53 |
-| `markPublicResourcesAdUnlocked()` | function | L54–L60 |
-| `loadPublicQaDoc()` | function | L61–L99 |
-| `PublicAdQaSection()` | function | L100–L279 |
+
+### `packages/shared/src/constants/notes-cdn.ts` — 0 symbols
+| Symbol | Kind | Lines |
+|---|---|---|
+
+### `packages/shared/src/notes/schema.ts` — 0 symbols
+| Symbol | Kind | Lines |
+|---|---|---|
+
+### `packages/shared/src/notes/storage.ts` — 0 symbols
+| Symbol | Kind | Lines |
+|---|---|---|
+
+### `packages/shared/src/notes/repository.ts` — 0 symbols
+| Symbol | Kind | Lines |
+|---|---|---|
+
+### `frontend/lib/notes-repository.ts` — 0 symbols
+| Symbol | Kind | Lines |
+|---|---|---|
+
+### `frontend/components/content/neb-class-11-doc-loader.tsx` — 0 symbols
+| Symbol | Kind | Lines |
+|---|---|---|
+
+### `android-native/app/src/main/java/com/ravikisan/platform/compose/data/repository/NotesRepository.kt` — 0 symbols
+| Symbol | Kind | Lines |
+|---|---|---|
 
 ---
 
@@ -70,33 +58,14 @@ Find where any symbol is defined: `symbol → file:L#`. Sorted alphabetically.
 For each symbol: definition → all places that reference/call/import it.
 Format: `symbol (file:L#)` → `file:L# (relation)`, ...
 
-- `CommunityScreen.kt` (`android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L1`) → `android-native/app/src/main/java/com/ravikisan/platform/compose/navigation/RnNavHost.kt:L62` (imports), `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L122` (contains), `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L1229` (contains), `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L1425` (contains), `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L1446` (contains), `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L1450` (contains), `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L1496` (contains), `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L1530` (contains), `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L339` (contains), `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L592` (contains), `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L714` (contains), `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L885` (contains), `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L985` (contains), `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L995` (contains)
-- `CommunityScreen()` (`android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L122`) → `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L122` (references), `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L147` (calls), `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L186` (calls), `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L201` (calls), `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L283` (calls), `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L290` (calls), `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L122` (contains), `android-native/app/src/main/java/com/ravikisan/platform/compose/navigation/RnNavHost.kt:L1852` (calls), `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L133` (calls), `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L159` (calls), `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L211` (calls), `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L265` (calls), `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L272` (calls), `docs/guides/android-native-STATUS.md:L1471` (references), `REFERENCE_FILE.md:L160` (references), `REFERENCE_FILE.md:L328` (references), `REFERENCE_FILE.md:L52` (references)
-- `PostsBoard()` (`android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L339`) → `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L339` (references), `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L290` (calls), `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L477` (calls), `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L511` (calls), `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L547` (calls), `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L581` (calls), `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L339` (contains), `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L381` (calls), `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L383` (calls), `REFERENCE_FILE.md:L161` (references), `REFERENCE_FILE.md:L329` (references), `REFERENCE_FILE.md:L100` (references)
-- `NewCommunityPostDialog()` (`android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L592`) → `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L592` (references), `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L547` (calls), `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L592` (contains), `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L626` (calls), `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L643` (calls), `REFERENCE_FILE.md:L162` (references), `REFERENCE_FILE.md:L330` (references), `REFERENCE_FILE.md:L88` (references)
-- `CommentsBottomSheet()` (`android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L714`) → `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L714` (references), `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L808` (calls), `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L581` (calls), `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L714` (contains), `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L753` (calls), `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L789` (calls), `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L842` (calls), `REFERENCE_FILE.md:L163` (references), `REFERENCE_FILE.md:L331` (references), `REFERENCE_FILE.md:L49` (references)
-- `CommentItemRow()` (`android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L885`) → `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L885` (references), `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L808` (calls), `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L885` (contains), `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L907` (calls), `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L945` (calls), `REFERENCE_FILE.md:L164` (references), `REFERENCE_FILE.md:L332` (references), `REFERENCE_FILE.md:L48` (references)
-- `ResourceEntry` (`android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L985`) → `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L1071` (calls), `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L989` (references), `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L990` (references), `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L985` (contains), `REFERENCE_FILE.md:L165` (references), `REFERENCE_FILE.md:L333` (references), `REFERENCE_FILE.md:L107` (references)
-- `ResourcesTab()` (`android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L995`) → `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L995` (references), `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L283` (calls), `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L1071` (calls), `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L995` (contains), `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L1004` (calls), `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L1005` (calls), `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L1032` (calls), `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L1062` (calls), `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L1152` (calls)
-- `PostCard()` (`android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L1229`) → `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L1229` (references), `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L1242` (calls), `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L1392` (calls), `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L511` (calls), `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L1229` (contains), `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L1285` (calls), `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L1381` (calls), `REFERENCE_FILE.md:L167` (references), `REFERENCE_FILE.md:L335` (references), `REFERENCE_FILE.md:L99` (references)
-- `FeedActionPill()` (`android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L1425`) → `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L1425` (references), `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L1392` (calls), `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L1425` (contains), `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L1442` (calls), `REFERENCE_FILE.md:L168` (references), `REFERENCE_FILE.md:L336` (references), `REFERENCE_FILE.md:L71` (references)
-- `rememberShimmerBrush()` (`android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L1446`) → `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L1446` (references), `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L1452` (calls), `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L1446` (contains), `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L1447` (calls), `REFERENCE_FILE.md:L169` (references), `REFERENCE_FILE.md:L337` (references), `REFERENCE_FILE.md:L105` (references)
-- `CommunityPostSkeletonList()` (`android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L1450`) → `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L1450` (references), `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L1452` (calls), `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L477` (calls), `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L1450` (contains), `REFERENCE_FILE.md:L170` (references), `REFERENCE_FILE.md:L338` (references), `REFERENCE_FILE.md:L50` (references)
-- `sanitizePostBody()` (`android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L1496`) → `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L1242` (calls), `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L1496` (contains), `REFERENCE_FILE.md:L171` (references), `REFERENCE_FILE.md:L339` (references), `REFERENCE_FILE.md:L110` (references)
-- `StudyGroupsView()` (`android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L1530`) → `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L1530` (references), `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L147` (calls), `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L1530` (contains), `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L1553` (calls), `REFERENCE_FILE.md:L172` (references), `REFERENCE_FILE.md:L340` (references), `REFERENCE_FILE.md:L121` (references)
-- `PublicAdQaSection.kt` (`android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/PublicAdQaSection.kt:L1`) → `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/PublicAdQaSection.kt:L100` (contains), `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/PublicAdQaSection.kt:L32` (contains), `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/PublicAdQaSection.kt:L49` (contains), `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/PublicAdQaSection.kt:L54` (contains), `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/PublicAdQaSection.kt:L61` (contains)
-- `PublicQaItem` (`android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/PublicAdQaSection.kt:L32`) → `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/PublicAdQaSection.kt:L83` (calls), `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/PublicAdQaSection.kt:L100` (references), `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/PublicAdQaSection.kt:L32` (contains)
-- `isPublicResourcesAdUnlocked()` (`android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/PublicAdQaSection.kt:L49`) → `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/PublicAdQaSection.kt:L49` (references), `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/PublicAdQaSection.kt:L49` (contains), `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L1004` (calls)
-- `markPublicResourcesAdUnlocked()` (`android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/PublicAdQaSection.kt:L54`) → `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/PublicAdQaSection.kt:L54` (references), `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/PublicAdQaSection.kt:L54` (contains), `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L1032` (calls)
-- `loadPublicQaDoc()` (`android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/PublicAdQaSection.kt:L61`) → `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/PublicAdQaSection.kt:L83` (calls), `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/PublicAdQaSection.kt:L61` (references), `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/PublicAdQaSection.kt:L61` (contains), `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L1005` (calls)
-- `PublicAdQaSection()` (`android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/PublicAdQaSection.kt:L100`) → `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/PublicAdQaSection.kt:L100` (references), `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/PublicAdQaSection.kt:L100` (contains), `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/CommunityScreen.kt:L1152` (calls), `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/PublicAdQaSection.kt:L122` (calls), `android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/social/PublicAdQaSection.kt:L139` (calls)
+(no cross-references found in the graph for these files)
 
 ---
 
 ## Summary
 
-- Files cataloged: 2
-- Unique symbols: 20
-- Quick lookup: 20 symbols indexed above.
+- Files cataloged: 9
+- Unique symbols: 0
+- Quick lookup: 0 symbols indexed above.
 - Source: `graphify-out/graph.json` (rebuild with `graphify update .`)
 

@@ -38,6 +38,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -121,7 +122,11 @@ fun NebClass11TopicsScreen(
     onOpenTopic: (subject: String, unitId: String, topicSlug: String) -> Unit = { _, _, _ -> },
     context: Context = LocalContext.current,
 ) {
-    val index = remember(context) { loadNebClass11Index(context) }
+    var index by remember(context) { mutableStateOf(loadNebClass11Index(context)) }
+    LaunchedEffect(context) {
+        val loaded = loadNebClass11IndexSwr(context) { updated -> index = updated }
+        if (loaded.subjects.isNotEmpty()) index = loaded
+    }
     var activeSubject by remember { mutableStateOf(index.subjects.firstOrNull()?.slug ?: "physics") }
     var nebOrder by remember { mutableStateOf(true) }
     var tierFilter by remember { mutableStateOf("all") }
@@ -150,7 +155,7 @@ fun NebClass11TopicsScreen(
                 modifier = Modifier.fillMaxSize().padding(padding).padding(24.dp),
                 verticalArrangement = Arrangement.Center,
             ) {
-                Text("NEB Class 11 topic notes are not bundled in this build.")
+                Text("Connect to the internet once to load NEB Class 11 notes — cached chapters stay available offline.")
             }
             return@Scaffold
         }
@@ -353,10 +358,21 @@ fun NebClass11TopicContentScreen(
     onOpenTopic: (subject: String, unitId: String, topicSlug: String) -> Unit = { _, _, _ -> },
     context: Context = LocalContext.current,
 ) {
-    val topic = remember(context, subject, unitId, topicSlug) {
-        nebClass11Topic(context, subject, unitId, topicSlug)
+    var retryTick by remember { mutableStateOf(0) }
+    var topicResult by remember(context, subject, unitId, topicSlug) {
+        mutableStateOf<NebTopicLoadResult?>(
+            nebClass11Topic(context, subject, unitId, topicSlug)?.let { NebTopicLoadResult.Loaded(it) },
+        )
     }
-    val index = remember(context) { loadNebClass11Index(context) }
+    var index by remember(context) { mutableStateOf(loadNebClass11Index(context)) }
+    LaunchedEffect(context, subject, unitId, topicSlug, retryTick) {
+        if (index.subjects.isEmpty()) {
+            val loadedIdx = loadNebClass11IndexSwr(context) { updated -> index = updated }
+            if (loadedIdx.subjects.isNotEmpty()) index = loadedIdx
+        }
+        topicResult = loadNebClass11TopicRemote(context, subject, unitId, topicSlug)
+    }
+    val topic = (topicResult as? NebTopicLoadResult.Loaded)?.topic
     val (previous, next) = remember(index, subject, unitId, topicSlug) {
         index.nebPriorityNeighbors(subject, unitId, topicSlug)
     }
@@ -384,8 +400,27 @@ fun NebClass11TopicContentScreen(
             Column(
                 modifier = Modifier.fillMaxSize().padding(padding).padding(24.dp),
                 verticalArrangement = Arrangement.Center,
+                horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                Text("This NEB topic is not bundled in this build.")
+                when (val r = topicResult) {
+                    is NebTopicLoadResult.OfflineUncached -> {
+                        Text("Chapter not available offline", fontWeight = FontWeight.Bold)
+                        Spacer(Modifier.height(8.dp))
+                        Text(
+                            "\"${r.title}\" isn't saved on this device yet. Connect to the internet once to open it — after that, it stays available offline.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                        Spacer(Modifier.height(12.dp))
+                        androidx.compose.material3.Button(onClick = { retryTick += 1 }) { Text("Retry") }
+                    }
+                    is NebTopicLoadResult.Missing -> {
+                        Text("This NEB topic could not be loaded right now.")
+                        Spacer(Modifier.height(12.dp))
+                        androidx.compose.material3.Button(onClick = { retryTick += 1 }) { Text("Retry") }
+                    }
+                    else -> androidx.compose.material3.CircularProgressIndicator()
+                }
             }
             return@Scaffold
         }

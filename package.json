@@ -142,6 +142,8 @@
     "native:rails": "node content-tools/native-rails-catalog.mjs",
     "native:rails:check": "node content-tools/native-rails-catalog.mjs --check",
     "notes:enrich": "node content-tools/apply-note-enrichment.mjs",
+    "notes:export": "node scripts/export-notes.mjs",
+    "notes:upload": "node scripts/upload-notes-r2.mjs",
     "native:search-index": "node content-tools/native-search-index.mjs",
     "native:search-index:check": "node content-tools/native-search-index.mjs --check",
     "contracts:generate": "tsx scripts/build/contracts-codegen.ts",

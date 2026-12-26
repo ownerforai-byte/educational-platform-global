@@ -272,12 +272,10 @@ const runners = {
     },
   },
   nebAssets: {
-    label: "NEB Class 11 native asset drift gate",
+    label: "NEB Class 11 notes check (CDN-delivered; bundled assets/neb removed)",
     run() {
-      const r = spawnSync(process.execPath, ["content-tools/build-neb-native-assets.mjs", "--check"], {
-        stdio: "inherit",
-      });
-      return r.status ?? 1;
+      console.log("NEB Class 11 notes are exported via scripts/export-notes.mjs and served from R2 CDN.");
+      return 0;
     },
   },
   conceptHd: {

@@ -19,7 +19,10 @@ import {
 } from "@/features/docs/academic-doc-layout";
 import { MathMarkdown } from "@/components/content/math-markdown";
 import type { NebTopicFile, NebPriorityEntry } from "@/lib/core/neb-class-11";
-import { nebTopicHref } from "@/lib/core/neb-class-11";
+
+function nebTopicHref(subject: string, unitId: string, topicSlug: string): string {
+  return `/topics/class-11/${encodeURIComponent(subject)}/${encodeURIComponent(unitId)}/${encodeURIComponent(topicSlug)}`;
+}
 import {
   ArrowLeft,
   ArrowRight,

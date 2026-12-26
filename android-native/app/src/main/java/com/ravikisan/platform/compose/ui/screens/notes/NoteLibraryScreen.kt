@@ -20,6 +20,8 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -29,7 +31,9 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -63,10 +67,31 @@ fun NoteLibraryScreen(
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
-    val index = remember { loadNoteIndex(context) }
+    var index by remember { mutableStateOf(loadNoteIndex(context)) }
+    var manifestLoading by remember { mutableStateOf(index.classes.isEmpty()) }
+    var retryTick by remember { mutableIntStateOf(0) }
+
+    LaunchedEffect(context, retryTick) {
+        if (index.classes.isEmpty()) manifestLoading = true
+        val loaded = loadNoteIndexSwr(context) { updated ->
+            index = updated
+        }
+        if (loaded.classes.isNotEmpty()) index = loaded
+        manifestLoading = false
+    }
+
+    if (manifestLoading && index.classes.isEmpty()) {
+        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+            Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                CircularProgressIndicator()
+                Text("Loading study notes catalog…", style = MaterialTheme.typography.bodySmall)
+            }
+        }
+        return
+    }
 
     if (index.classes.isEmpty()) {
-        MissingLibrary()
+        MissingLibrary(onRetry = { retryTick += 1 })
         return
     }
 
@@ -75,33 +100,76 @@ fun NoteLibraryScreen(
     var query by rememberSaveable { mutableStateOf("") }
     var openTopic by rememberSaveable { mutableStateOf<String?>(null) }
     var openUnit by rememberSaveable { mutableStateOf<String?>(null) }
+    var topicState by remember { mutableStateOf<TopicLoadResult?>(null) }
+    var topicLoading by remember { mutableStateOf(false) }
 
     val activeClass = index.classes.firstOrNull { it.slug == classSlug } ?: index.classes.first()
     val activeSubject = activeClass.subjects.firstOrNull { it.slug == subjectSlug }
         ?: activeClass.subjects.firstOrNull()
 
-    // One shard read per opened note; the loader caches, so switching back and
-    // forth inside a subject costs nothing.
-    val opened = remember(openTopic) {
-        val topicId = openTopic ?: return@remember null
-        val shardPath = openTopicShard(index, topicId) ?: return@remember null
-        val shard = loadNoteShard(context, shardPath)
-        val note = shard.notes.firstOrNull { it.id == topicId } ?: return@remember null
-        note to shard.unitGuides.firstOrNull { it.slug == note.unitSlug }
-    }
-
-    BackHandler(enabled = opened != null || openUnit != null) {
-        if (opened != null) openTopic = null else openUnit = null
-    }
-
-    if (opened != null) {
-        NoteReader(
-            note = opened.first,
-            unitGuide = opened.second,
-            onBack = { openTopic = null },
-            onNavigatePath = onNavigatePath,
-            modifier = modifier,
+    LaunchedEffect(openTopic, retryTick) {
+        val topicId = openTopic
+        if (topicId == null) {
+            topicState = null
+            topicLoading = false
+            return@LaunchedEffect
+        }
+        val parts = topicId.split("/")
+        if (parts.size < 4) {
+            topicState = TopicLoadResult.Missing
+            topicLoading = false
+            return@LaunchedEffect
+        }
+        topicLoading = true
+        topicState = loadTopicNoteResult(
+            context = context,
+            classSlug = parts[0],
+            subjectSlug = parts[1],
+            unitId = parts[2],
+            topicSlug = parts[3],
         )
+        topicLoading = false
+    }
+
+    BackHandler(enabled = openTopic != null || openUnit != null) {
+        if (openTopic != null) openTopic = null else openUnit = null
+    }
+
+    if (openTopic != null) {
+        when (val result = topicState) {
+            is TopicLoadResult.Loaded -> {
+                NoteReader(
+                    note = result.note,
+                    unitGuide = result.unitGuide,
+                    onBack = { openTopic = null },
+                    onNavigatePath = onNavigatePath,
+                    modifier = modifier,
+                )
+            }
+            is TopicLoadResult.OfflineUncached -> {
+                OfflineUncachedChapterView(
+                    title = result.chapterTitle,
+                    onBack = { openTopic = null },
+                    onRetry = { retryTick += 1 },
+                )
+            }
+            is TopicLoadResult.Missing -> {
+                Box(Modifier.fillMaxSize().padding(24.dp), contentAlignment = Alignment.Center) {
+                    Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Text("Could not load this chapter right now.", style = MaterialTheme.typography.bodyMedium)
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Button(onClick = { retryTick += 1 }) { Text("Retry") }
+                            Button(onClick = { openTopic = null }) { Text("Back") }
+                        }
+                    }
+                }
+            }
+            null -> {
+                Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                    CircularProgressIndicator()
+                }
+            }
+        }
         return
     }
 
@@ -131,13 +199,55 @@ private fun openTopicShard(index: NoteIndex, topicId: String): String? {
 }
 
 @Composable
-private fun MissingLibrary() {
-    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-        Text(
-            "The note library did not ship with this build.",
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
+private fun MissingLibrary(onRetry: () -> Unit = {}) {
+    Box(Modifier.fillMaxSize().padding(24.dp), contentAlignment = Alignment.Center) {
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            Text(
+                "You're offline and the notes catalog isn't cached yet.",
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onSurface,
+            )
+            Text(
+                "Connect to the internet once to browse and download chapters for offline study.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Button(onClick = onRetry) { Text("Retry") }
+        }
+    }
+}
+
+@Composable
+private fun OfflineUncachedChapterView(
+    title: String,
+    onBack: () -> Unit,
+    onRetry: () -> Unit,
+) {
+    Box(Modifier.fillMaxSize().padding(24.dp), contentAlignment = Alignment.Center) {
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            Text(
+                "Chapter not available offline",
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onSurface,
+            )
+            Text(
+                "\"$title\" hasn't been saved on this device yet. Connect to the internet once to open it — after that, it stays available offline.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Button(onClick = onRetry) { Text("Retry") }
+                Button(onClick = onBack) { Text("Back") }
+            }
+        }
     }
 }
 

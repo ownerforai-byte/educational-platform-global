@@ -184,41 +184,32 @@ object InstantSearchEngine {
             }
         }
 
-        // Index chapter notes from assets/notes/index.json
+        // Index chapter notes from the cached CDN notes manifest (zero asset bundle bloat)
         runCatching {
-            val notesRaw = context.assets.open("notes/index.json").bufferedReader().use { it.readText() }
-            val notesRoot = Json.parseToJsonElement(notesRaw) as? JsonObject
-            val noteClasses = notesRoot?.get("classes") as? JsonArray ?: return@runCatching
-            for (cElem in noteClasses) {
-                val cObj = cElem as? JsonObject ?: continue
-                val cSlug = cObj.str("slug")
-                val cLabel = cObj.str("label").ifBlank { cSlug.replace("-", " ") }
-                val subjs = cObj["subjects"] as? JsonArray ?: continue
-                for (sElem in subjs) {
-                    val sObj = sElem as? JsonObject ?: continue
-                    val sSlug = sObj.str("slug")
-                    val sLabel = sObj.str("label")
-                    val nUnits = sObj["units"] as? JsonArray ?: continue
-                    nUnits.forEachIndexed { idx, nuElem ->
-                        val nuObj = nuElem as? JsonObject ?: return@forEachIndexed
-                        val uId = nuObj.str("id").ifBlank { "unit-${idx + 1}" }
-                        val uTitle = nuObj.str("title")
-                        if (uTitle.isBlank()) return@forEachIndexed
-                        out += InstantSearchHit(
-                            id = "n:$cSlug:$sSlug:$uId",
-                            title = "$uTitle — Study Notes",
-                            breadcrumb = "$cLabel · $sLabel · Notes",
-                            kind = InstantItemKind.NOTE,
-                            classSlug = cSlug,
-                            subjectSlug = sSlug,
-                            unitSlug = uId,
-                            titleLower = uTitle.lowercase(),
-                            haystackLower = "$uTitle $sLabel $cLabel notes".lowercase(),
-                            snippet = "Chapter notes and key summaries for $uTitle ($sLabel).",
-                            badge = "$cLabel · $sLabel",
-                        )
-                    }
-                }
+            val manifest = com.ravikisan.platform.compose.data.repository.NotesRepository
+                .getInstance(context)
+                .getCachedManifestSync() ?: return@runCatching
+            for (ch in manifest.chapters) {
+                val cSlug = "class-${ch.grade}"
+                val cLabel = "Class ${ch.grade}"
+                val sSlug = ch.subject
+                val sLabel = sSlug.replace("-", " ").replaceFirstChar { it.uppercase() }
+                val uId = ch.chapterSlug
+                val uTitle = ch.title
+                if (uTitle.isBlank()) continue
+                out += InstantSearchHit(
+                    id = "n:$cSlug:$sSlug:$uId",
+                    title = "$uTitle — Study Notes",
+                    breadcrumb = "$cLabel · $sLabel · Notes",
+                    kind = InstantItemKind.NOTE,
+                    classSlug = cSlug,
+                    subjectSlug = sSlug,
+                    unitSlug = uId,
+                    titleLower = uTitle.lowercase(),
+                    haystackLower = "$uTitle $sLabel $cLabel notes".lowercase(),
+                    snippet = "Chapter notes and key summaries for $uTitle ($sLabel).",
+                    badge = "$cLabel · $sLabel",
+                )
             }
         }
 

@@ -72,9 +72,13 @@ The frontend is the Next.js app in `frontend/` (`features/` + `lib/core|state|st
 
 ## Live Reload & Build Rules (MANDATORY)
 
+- **ALWAYS build on GitHub Actions — NEVER run heavy production builds locally on this device/disk.**
+  - Do NOT run local Android builds (`./gradlew assembleRelease`, `./gradlew bundleRelease`, `./gradlew assembleDebug`) or full local production web builds (`next build`). They exhaust local disk and CPU.
+  - ALWAYS commit and push changes to `main` (or PR) and run/watch production builds on GitHub Actions (`.github/workflows/android-build.yml`, `.github/workflows/ci.yml`, `.github/workflows/upgrade-and-test.yml`).
+  - Keep local execution limited to lightweight scripts, targeted unit tests, and dev servers.
 - **Never rebuild or reinstall the APK/AAB just to preview UI changes.**
 - **Live reload for HTML, CSS, and JS inside WebView:** Dev server runs on port 5173 (`npx vite --port 5173` / `npm run dev:frontend`) with `adb reverse tcp:5173 tcp:5173`. Debug builds load `http://localhost:5173` via `BuildConfig.DEBUG` switch. Release builds keep loading local bundled assets.
-- **Incremental updates for native Android changes:** Rely on Live Edit / Apply Changes (`Ctrl + F10`). Run full Gradle assemble/install ONLY when changing `build.gradle`, `AndroidManifest.xml`, native initialization, `@JavascriptInterface` bridges, or building release bundles.
+- **Incremental updates for native Android changes:** Rely on Live Edit / Apply Changes (`Ctrl + F10`). Trigger release builds via GitHub Actions `Android Build` (`.github/workflows/android-build.yml`) when changing `build.gradle`, `AndroidManifest.xml`, native initialization, `@JavascriptInterface` bridges, or building release bundles.
 
 ## Reference File Rule (update after every audit/edit)
 

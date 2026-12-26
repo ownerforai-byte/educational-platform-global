@@ -143,6 +143,25 @@ export async function hasTopicManifestNotes(
   classSlug: string,
 ): Promise<boolean> {
   const manifest = await getTopicManifest(subjectSlug);
+  // When raw bundled syllabus-notes are removed from the app build and served
+  // via Cloudflare R2 CDN, avoid false-alarming "Coming Soon" on every topic.
+  if (manifest.length === 0) {
+    const supplementary = await getSupplementaryManifest();
+    if (supplementary.length === 0) return true;
+    const classDir = classDirOfTrack(classSlug);
+    const hit = supplementary.some((item) => {
+      const parsed = parseContentPath(item.path);
+      if (!parsed || parsed.classDir !== classDir || parsed.unitSlug !== unitId) return false;
+      const filename = item.path.split(/[\\/]/).at(-1);
+      const data = item.data as { topicSlug?: unknown } | undefined;
+      return noteMatchesTopic(
+        typeof data?.topicSlug === "string" ? data.topicSlug : undefined,
+        filename,
+        topicSlug,
+      );
+    });
+    return hit || !existsSync(join(DATA_ROOTS[0] ?? "", "syllabus-notes", subjectSlug));
+  }
   const wantedUnit = resolveUnitSlug(unitId);
   const matches = manifest.filter(
     (m) =>

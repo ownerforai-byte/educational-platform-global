@@ -1,6 +1,7 @@
 import { randomBytes } from "node:crypto";
 import { type NextRequest, NextResponse } from "next/server";
 import { PUBLIC_SUPABASE_URL } from "@/lib/supabase/public-config";
+import { NOTES_CDN_BASE_URL } from "@rn/shared/constants";
 import { isAiSearchCrawler, isBlockedAutomatedClient } from "@rn/shared/utils";
 
 // Depends on @rn/shared (packages/shared); keep a frontend touch when shared or root .well-known changes so Vercel builds run.
@@ -97,6 +98,12 @@ function buildContentSecurityPolicy(nonce: string) {
   const scriptSrc = `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'`;
 
   const apiOrigin = process.env.NEXT_PUBLIC_API_URL || "https://us-central1-rn01-af00b.cloudfunctions.net";
+  let notesCdnOrigin = NOTES_CDN_BASE_URL;
+  try {
+    notesCdnOrigin = new URL(NOTES_CDN_BASE_URL).origin;
+  } catch {
+    notesCdnOrigin = NOTES_CDN_BASE_URL;
+  }
   const firebaseAuthDomain = process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN?.trim().replace(/\/+$/, "");
   const firebaseAuthOrigin = firebaseAuthDomain
     ? `https://${firebaseAuthDomain.replace(/^https?:\/\//, "")}`
@@ -110,14 +117,14 @@ function buildContentSecurityPolicy(nonce: string) {
       // makes the stylesheet load reject with a raw Event, surfacing as the
       // "[object Event]" unhandled rejection in devtools.
       "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-      "img-src 'self' data: https:",
+      "img-src 'self' data: blob: https:",
       "font-src 'self' data: https://fonts.gstatic.com",
       // Firebase Auth REST/token exchange (identitytoolkit / securetoken),
       // Google Sign-In (accounts.google.com + OAuth token endpoints), FCM /
       // installations, phone-auth reCAPTCHA (google.com / gstatic / recaptcha)
       // and Facebook Login — all allow-listed so auth works on both the apex
       // and www origins.
-      `connect-src 'self' ${apiOrigin} https://us-central1-rn01-af00b.cloudfunctions.net ${SUPABASE_ORIGIN} https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://fcm.googleapis.com https://firebaseinstallations.googleapis.com https://firebase.googleapis.com https://*.googleapis.com https://www.googleapis.com https://accounts.google.com https://*.firebaseapp.com https://*.gstatic.com https://www.google.com https://recaptcha.google.com https://recaptcha.net https://www.facebook.com https://graph.facebook.com wss: ws:`,
+      `connect-src 'self' ${notesCdnOrigin} ${apiOrigin} https://us-central1-rn01-af00b.cloudfunctions.net ${SUPABASE_ORIGIN} https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://fcm.googleapis.com https://firebaseinstallations.googleapis.com https://firebase.googleapis.com https://*.googleapis.com https://www.googleapis.com https://accounts.google.com https://*.firebaseapp.com https://*.gstatic.com https://www.google.com https://recaptcha.google.com https://recaptcha.net https://www.facebook.com https://graph.facebook.com wss: ws:`,
       // In-app embeds + auth: the Firebase auth handler (firebaseapp.com),
       // Google Sign-In (accounts.google.com), phone-auth reCAPTCHA, Facebook
       // Login, our own PDFs under /pdfs + /materials, PDF resources on Supabase

@@ -342,6 +342,67 @@ private class NativeAuthBridge(
 }
 
 /**
+ * JS bridge (`window.RnNotesCache`) giving the embedded WebView direct access
+ * to Android's persistent `filesDir/notes_cache` store via [NotesRepository].
+ */
+private class NativeNotesCacheBridge(
+    appContext: android.content.Context,
+) {
+    private val repo = com.ravikisan.platform.compose.data.repository.NotesRepository.getInstance(appContext)
+
+    @JavascriptInterface
+    fun getManifestJson(): String = repo.getCachedManifestJsonSync()
+
+    @JavascriptInterface
+    fun getManifestEtag(): String = repo.getCachedManifestEtagSync()
+
+    @JavascriptInterface
+    fun saveManifestJson(json: String, etag: String): Boolean =
+        repo.saveManifestRawSync(json, etag)
+
+    @JavascriptInterface
+    fun getChapterJson(chapterId: String): String = repo.getCachedChapterJsonSync(chapterId)
+
+    @JavascriptInterface
+    fun getChapterVersion(chapterId: String): String = repo.getCachedChapterVersionSync(chapterId)
+
+    @JavascriptInterface
+    fun saveChapterJson(chapterId: String, version: String, json: String): Boolean =
+        repo.saveChapterRawSync(chapterId, version, json)
+
+    @JavascriptInterface
+    fun getMediaBase64(mediaPath: String): String {
+        val bytes = repo.getCachedMediaBytesSync(mediaPath) ?: return ""
+        return android.util.Base64.encodeToString(bytes, android.util.Base64.NO_WRAP)
+    }
+
+    @JavascriptInterface
+    fun saveMediaBase64(mediaPath: String, contentType: String, base64: String): Boolean =
+        runCatching {
+            val bytes = android.util.Base64.decode(base64, android.util.Base64.DEFAULT)
+            repo.saveMediaBytesSync(mediaPath, contentType, bytes)
+        }.getOrDefault(false)
+
+    @JavascriptInterface
+    fun listMediaMetaJson(): String = repo.listMediaMetaJsonSync()
+
+    @JavascriptInterface
+    fun deleteMedia(mediaPath: String): Boolean = repo.deleteMediaSync(mediaPath)
+
+    @JavascriptInterface
+    fun getStatsJson(): String {
+        val s = repo.getCacheStats()
+        return """{"chapterCount":${s.chapterCount},"chapterBytes":${s.chapterBytes},"mediaCount":${s.mediaCount},"mediaBytes":${s.mediaBytes},"totalBytes":${s.totalBytes}}"""
+    }
+
+    @JavascriptInterface
+    fun clearAll(): Boolean {
+        repo.clearCachedNotes()
+        return true
+    }
+}
+
+/**
  * JS bridge (`window.RnCeeAds`) that fires the CEE set AdMob schedule inside
  * WebView CEE Model Questions pages (`/exams/cee/<subject>/model-questions`):
  *  - Milestones on 1-based questions: 11, 21, 31, 41, 51, 61, 71, 81, 91, 99
@@ -802,6 +863,10 @@ private fun WebsiteWebView(
                 addJavascriptInterface(
                     NativeCeeAdBridge(ctx, scope),
                     "RnCeeAds",
+                )
+                addJavascriptInterface(
+                    NativeNotesCacheBridge(ctx.applicationContext),
+                    "RnNotesCache",
                 )
                 setBackgroundColor(surfaceBgColor)
                 setLayerType(android.view.View.LAYER_TYPE_HARDWARE, null)

@@ -726,6 +726,23 @@ fun SettingsScreen(
                 SettingsLink(Icons.Filled.Menu, RnAccent.emerald, "Downloads", "Offline chapters saved on device") {
                     onNavigatePath("/downloads")
                 }
+                val notesCacheLabel = remember(state.notesCacheChapters, state.notesCacheBytes) {
+                    val size = when {
+                        state.notesCacheBytes >= 1024L * 1024L -> String.format(java.util.Locale.US, "%.1f MB", state.notesCacheBytes / (1024f * 1024f))
+                        state.notesCacheBytes >= 1024L -> "${state.notesCacheBytes / 1024L} KB"
+                        else -> "0 KB"
+                    }
+                    "${state.notesCacheChapters} chapter${if (state.notesCacheChapters == 1) "" else "s"} · $size cached"
+                }
+                SettingsRow(Icons.Filled.Trash2, RnAccent.rose, "Clear cached notes", notesCacheLabel) {
+                    Text(
+                        "Clear",
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.SemiBold,
+                        color = RnAccent.rose,
+                        modifier = Modifier.clickable { viewModel.clearCachedNotes() },
+                    )
+                }
                 var cacheBytes by remember {
                     mutableStateOf(
                         runCatching {
@@ -839,7 +856,7 @@ fun SettingsScreen(
                     }
                 }
                 item(key = "get_sparks") {
-                    com.ravikisan.platform.compose.ui.screens.GetSparksBanner(onClick = { onNavigatePath("/credits") })
+                    com.ravikisan.platform.compose.ui.screens.GetSparksBanner(onClick = { onNavigatePath("/credits") }, onGranted = { viewModel.grantAdReward() })
                 }
             }
 

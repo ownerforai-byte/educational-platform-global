@@ -28,6 +28,7 @@ import {
 } from "lucide-react";
 import { loadData } from "@/lib/data-loader";
 import { classDirOfTrack, parseContentPath } from "@/lib/content/paths";
+import { notesRepository, NotesOfflineUncachedError } from "@/lib/notes-repository";
 import { MathMarkdown } from "@/components/content/math-markdown";
 import { NoteBlocks } from "@/components/content/rich-note";
 import { EntranceQuiz } from "@/components/content/entrance-quiz";
@@ -528,6 +529,8 @@ export function TopicVerticalNotes({
   const [supplementary, setSupplementary] = useState<RichTopicConcept | null>(null);
   const [loading, setLoading] = useState(true);
   const [noteLoadFailed, setNoteLoadFailed] = useState(false);
+  const [offlineUncached, setOfflineUncached] = useState(false);
+  const [retryKey, setRetryKey] = useState(0);
   const [bankVersion, setBankVersion] = useState(0);
   const [mcqAnswers, setMcqAnswers] = useState<Record<number, number>>({});
   const [selfCheckAnswers, setSelfCheckAnswers] = useState<Record<number, number>>({});
@@ -548,103 +551,58 @@ export function TopicVerticalNotes({
     setSources([]);
     setSupplementary(null);
     setNoteLoadFailed(false);
+    setOfflineUncached(false);
     setMcqAnswers({});
     setSelfCheckAnswers({});
 
     const classDir = classDirOfTrack(classSlug);
 
     /**
-     * One built manifest entry → its note body.
-     *
-     * The gated endpoint is authoritative for members, but the same payload is
-     * already shipped publicly under `public/data/syllabus-notes` (byte-checked
-     * by `content:build --check`). When the endpoint is unavailable the shipped
-     * copy is used so the page renders instead of going blank.
+     * Primary source: Cloudflare R2 + CDN chapter JSON cached persistently
+     * in IndexedDB / Android filesDir via `notesRepository` (SWR + offline).
      */
-    const loadManifestNote = async (meta: ManifestItem): Promise<RichTopicConcept | null> => {
-      try {
-        return await fetchTopicNoteBody({
-          kind: kindForSource(meta.source),
-          classSlug,
-          subjectSlug,
-          unitSlug: unitId,
-          filename: meta.filename,
-        });
-      } catch {
-        try {
-          return await loadData<RichTopicConcept>(
-            `syllabus-notes/${subjectSlug}/${meta.unitSlug}/${meta.filename}`,
-          );
-        } catch {
-          return null;
-        }
-      }
-    };
-
-    loadData<ManifestItem[]>(`syllabus-notes/${subjectSlug}/_manifest.json`)
-      .then(async (manifest) => {
+    notesRepository
+      .getChapterByCoords(classSlug, subjectSlug, unitId)
+      .then((res) => {
         if (cancelled) return;
-
-        // 1. Class-correct source first: `content/manifest.json` embeds the
-        //    payload and its path names the real class dir + filename, so a
-        //    class-12 page reads its own file rather than a class-11 copy.
-        let supplementaryManifest: Array<{ path: string; data: RichTopicConcept }> = [];
-        try {
-          supplementaryManifest = await loadData<Array<{ path: string; data: RichTopicConcept }>>(
-            "content/manifest.json",
-          );
-        } catch {
-          // Corpus unavailable — fall through to the flat manifest below.
-        }
-        if (cancelled) return;
-
-        // Rank corpus candidates exactly like the flat branch: match quality
-        // first, then content richness (total note characters — a 7-block
-        // deep-dive beats a 14-line stub list that history happened to place
-        // earlier in the corpus), then original corpus order.
-        const corpusCandidates = supplementaryManifest
-          .map((item, index) => {
-            const parsed = parseContentPath(item.path);
-            if (!parsed || parsed.classDir !== classDir || parsed.unitSlug !== unitId) return null;
-            if (!isContentUnlockKind(parsed.kind)) return null;
-            const filename = filenameFromContentPath(item.path);
-            const topicSlugOfItem =
-              typeof item.data?.topicSlug === "string" ? item.data.topicSlug : undefined;
-            if (!noteMatchesTopic(topicSlugOfItem, filename, topicSlug)) return null;
-            const noteChars = Array.isArray(item.data?.notes)
-              ? item.data.notes.reduce((sum, n) => sum + (typeof n === "string" ? n.length : 0), 0)
+        const topics = res.data.topics ?? [];
+        const candidates = topics
+          .map((t, index) => {
+            const tSlug = typeof t.topicSlug === "string" ? t.topicSlug : undefined;
+            const filename = typeof t.slug === "string" ? `${t.slug}.json` : undefined;
+            if (!noteMatchesTopic(tSlug, filename, topicSlug)) return null;
+            const noteChars = Array.isArray(t.notes)
+              ? t.notes.reduce<number>(
+                  (sum, n) => sum + (typeof n === "string" ? n.length : 0),
+                  0,
+                )
               : 0;
-            return { topicSlug: topicSlugOfItem, filename, noteChars, index, item, kind: parsed.kind };
+            return { topicSlug: tSlug, filename, noteChars, index, data: t as unknown as RichTopicConcept };
           })
           .filter((c): c is NonNullable<typeof c> => c !== null);
-        const best = pickCanonicalNoteEntry(corpusCandidates, topicSlug);
-        const match = best?.item;
 
-        if (match && best) {
-          const parsed = parseContentPath(match.path);
-          const filename = filenameFromContentPath(match.path);
-          let body: RichTopicConcept | null = null;
-          if (filename && parsed && isContentUnlockKind(best.kind)) {
-            try {
-              body = await fetchTopicNoteBody({
-                kind: best.kind,
-                classSlug,
-                subjectSlug: parsed.subjectSlug ?? subjectSlug,
-                unitSlug: unitId,
-                filename,
-              });
-            } catch {
-              body = null;
-            }
-          }
+        const best = pickCanonicalNoteEntry(candidates, topicSlug);
+        if (best) {
+          setSupplementary(best.data);
+          setLoading(false);
+          return;
+        }
+        // Fallback: if this chapter has no exact match, keep a clean miss state.
+        setNoteLoadFailed(true);
+        setLoading(false);
+      })
+      .catch(async (err: unknown) => {
+        if (cancelled) return;
+        if (err instanceof NotesOfflineUncachedError) {
+          setOfflineUncached(true);
+          setNoteLoadFailed(true);
+          setLoading(false);
+          return;
+        }
+        // Secondary fallback: legacy public/data manifest (if still available in dev)
+        try {
+          const manifest = await loadData<ManifestItem[]>(`syllabus-notes/${subjectSlug}/_manifest.json`);
           if (cancelled) return;
-          if (body) setSupplementary(body);
-          else setSupplementary(match.data);
-        } else {
-          // 2. Fallback: the flat subject manifest — notes filed under shared
-          //    or legacy unit folders (and near-miss slugs) still surface
-          //    here; the shipped public copy is the load fallback in
-          //    `loadManifestNote`, so cross-class entries render too.
           const wantedUnit = resolveUnitSlug(unitId);
           const relevant = manifest.filter(
             (item) =>
@@ -652,10 +610,6 @@ export function TopicVerticalNotes({
               noteMatchesTopic(item.topicSlug, item.filename, topicSlug),
           );
           if (relevant.length > 0) {
-            // Rank candidates by match quality (exact slug beats a prefix-matched
-            // legacy stub) before duplicateType, then load in that order until one
-            // resolves — a 4-block stub must never outrank the detailed note it
-            // duplicates just because it appears first in the manifest.
             const ranked = relevant
               .map((meta, index) => ({ meta, index }))
               .sort((a, b) => {
@@ -668,36 +622,49 @@ export function TopicVerticalNotes({
                 return a.index - b.index;
               })
               .map((r) => r.meta);
-            let canonical: { meta: ManifestItem; data: RichTopicConcept } | null = null;
             for (const meta of ranked) {
-              const data = await loadManifestNote(meta);
+              let data: RichTopicConcept | null = null;
+              try {
+                data = await fetchTopicNoteBody({
+                  kind: kindForSource(meta.source),
+                  classSlug,
+                  subjectSlug,
+                  unitSlug: unitId,
+                  filename: meta.filename,
+                });
+              } catch {
+                try {
+                  data = await loadData<RichTopicConcept>(
+                    `syllabus-notes/${subjectSlug}/${meta.unitSlug}/${meta.filename}`,
+                  );
+                } catch {
+                  data = null;
+                }
+              }
               if (cancelled) return;
               if (data) {
-                canonical = { meta, data };
-                break;
+                setSources([{ meta, data }]);
+                setLoading(false);
+                return;
               }
             }
-            setSources(canonical ? [canonical] : []);
-            if (!canonical) setNoteLoadFailed(true);
-          } else {
-            // Neither source carries a note for this topic.
-            setNoteLoadFailed(true);
           }
+        } catch {
+          // ignore legacy fallback miss
         }
-
-        if (!cancelled) setLoading(false);
-      })
-      .catch(() => {
         if (!cancelled) {
           setNoteLoadFailed(true);
           setLoading(false);
         }
       });
 
+    void classDir;
+    void parseContentPath;
+
     return () => {
       cancelled = true;
     };
-  }, [subjectSlug, unitId, topicSlug]);
+  }, [classSlug, subjectSlug, unitId, topicSlug, retryKey]);
 
   const highYield = useMemo(() => {
     void bankVersion;
@@ -978,7 +945,28 @@ export function TopicVerticalNotes({
           </p>
         )}
 
-        {noteLoadFailed && !activeData && (
+        {offlineUncached && !activeData && (
+          <div
+            role="status"
+            className="mb-4 rounded-xl border border-amber-500/40 bg-amber-500/10 p-4 text-center space-y-2"
+          >
+            <p className="text-sm font-bold text-amber-900 dark:text-amber-200">
+              You&apos;re offline — this chapter isn&apos;t cached yet
+            </p>
+            <p className="text-xs leading-relaxed text-amber-800/90 dark:text-amber-100/80">
+              Connect to the internet once to open this chapter. Once opened, it stays saved on your device for offline reading.
+            </p>
+            <button
+              type="button"
+              onClick={() => setRetryKey((k) => k + 1)}
+              className="mt-1 inline-flex items-center gap-1.5 rounded-lg bg-amber-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-amber-700"
+            >
+              Retry
+            </button>
+          </div>
+        )}
+
+        {!offlineUncached && noteLoadFailed && !activeData && (
           <p role="status" className="mb-3 text-sm leading-relaxed text-amber-900">
             This topic&apos;s document body could not be loaded. Refresh the page to retry; diagrams and checks below may still work.
           </p>

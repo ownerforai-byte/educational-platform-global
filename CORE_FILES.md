@@ -257,6 +257,10 @@ Whenever you need to know how the platform works and where things route, refer O
 | `backend/src/lib/logger.ts`, `backend/src/lib/metrics.ts`, `backend/src/telemetry.ts` | pino logs, Prometheus `/metrics`, opt-in OpenTelemetry. |
 | `frontend/providers/analytics-provider.tsx` | Opt-in PostHog via same-origin `/ingest` rewrite. |
 | `infra/cloudflare/main.tf`, `scripts/deploy/r2-sync.mjs` | Cloudflare WAF / edge rate limit / cache rules / R2 bucket; R2 CDN upload. |
+| `packages/shared/src/constants/notes-cdn.ts`, `packages/shared/src/notes/{schema,storage,repository,index}.ts` | Single `NOTES_CDN_BASE_URL` constant and shared SWR + offline `notesRepository` (IndexedDB on web, Android JS bridge adapter, 50 MB WebP media LRU cap, atomic schema-validated writes). |
+| `frontend/lib/notes-repository.ts`, `frontend/components/content/neb-class-11-doc-loader.tsx` | Web singleton `notesRepository` + React hooks (`useNotesManifest`, `useChapterNote`, `useNebChapter`, `useNoteMediaUrl`) and lazy NEB Class 11 document loader. |
+| `scripts/export-notes.mjs`, `scripts/upload-notes-r2.mjs`, `README-notes.md` | Exports Class 6–12 notes into hashed per-chapter minified JSON + compressed WebP media (`dist-notes/`) and diff-uploads immutable assets then `manifest.json` last to Cloudflare R2. |
+| `android-native/app/src/main/java/com/ravikisan/platform/compose/data/repository/NotesRepository.kt` | Android native persistent SWR + offline notes repository (`filesDir/notes_cache`), atomic `.tmp` + rename writes, manifest ETag revalidation, 50 MB `.webp` media LRU cap, exposed to WebView via `window.RnNotesCache`. |
 
 ---
 

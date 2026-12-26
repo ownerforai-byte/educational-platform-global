@@ -37,6 +37,11 @@ variable "r2_custom_domain" {
   type        = string
   default     = ""
 }
+variable "notes_cdn_domain" {
+  description = "Dedicated custom CDN hostname serving exported study notes from R2 (matches NOTES_CDN_BASE_URL)"
+  type        = string
+  default     = "notes.harindrasah.com.np"
+}
 
 # ── WAF: custom rules (managed OWASP/Cloudflare rulesets are enabled in the
 #    dashboard on the free plan; these complement them) ─────────────────────
@@ -133,6 +138,26 @@ resource "cloudflare_ruleset" "cache" {
       edge_ttl {
         mode    = "respect_origin"
         default = 3600
+      }
+      serve_stale {
+        disable_stale_while_updating = false
+      }
+    }
+  }
+
+  # Single Cloudflare Cache Rule matching NOTES_CDN_BASE_URL/*
+  rules {
+    description = "Study notes R2 CDN (NOTES_CDN_BASE_URL/*) — respect origin Cache-Control"
+    expression  = "(http.host eq \"${var.notes_cdn_domain}\")"
+    action      = "set_cache_settings"
+    enabled     = true
+    action_parameters {
+      cache = true
+      edge_ttl {
+        mode = "respect_origin"
+      }
+      browser_ttl {
+        mode = "respect_origin"
       }
       serve_stale {
         disable_stale_while_updating = false

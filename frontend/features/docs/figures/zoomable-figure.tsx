@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import type { ComponentType } from "react";
+import { useNoteMediaUrl } from "@/lib/notes-repository";
 
 /**
  * ZoomableFigure — owner request 2026-11-21: diagrams must be zoomable.
@@ -27,6 +28,7 @@ export function ZoomableFigure({
   alt: string;
 }) {
   const [open, setOpen] = useState(false);
+  const { url: resolvedSrc, loading: mediaLoading } = useNoteMediaUrl(Component ? undefined : src);
 
   const close = useCallback(() => setOpen(false), []);
 
@@ -56,16 +58,23 @@ export function ZoomableFigure({
         >
           {Component ? (
             <Component className="mx-auto w-full max-w-[640px] text-foreground print:text-black" />
-          ) : (
-            // Static generated artwork from /public — next/image adds nothing
-            // here (single fixed-size plate) and breaks the lightbox sizing.
+          ) : resolvedSrc ? (
+            // Resolved via notesRepository (cached compressed WebP blob or CDN URL).
             // eslint-disable-next-line @next/next/no-img-element
             <img
-              src={src}
+              src={resolvedSrc}
               alt={alt}
               loading="lazy"
               className="mx-auto w-full max-w-[860px] rounded-lg bg-white"
             />
+          ) : mediaLoading ? (
+            <div className="mx-auto flex h-40 w-full max-w-[860px] items-center justify-center rounded-lg bg-muted/40 text-xs text-muted-foreground">
+              Loading diagram...
+            </div>
+          ) : (
+            <div className="mx-auto flex h-32 w-full max-w-[860px] items-center justify-center rounded-lg border border-dashed border-border/70 bg-muted/20 px-4 text-center text-xs text-muted-foreground">
+              Diagram unavailable offline — connect once to cache this illustration.
+            </div>
           )}
           <span className="pointer-events-none absolute right-2 top-2 hidden items-center gap-1 rounded-full bg-primary/90 px-2.5 py-1 text-[10px] font-bold text-primary-foreground shadow-sm group-hover:inline-flex print:hidden">
             ⤢ Zoom
@@ -103,14 +112,14 @@ export function ZoomableFigure({
           >
             {Component ? (
               <Component className="mx-auto h-auto w-full max-w-[1400px] min-w-[720px] text-foreground" />
-            ) : (
+            ) : resolvedSrc ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img
-                src={src}
+                src={resolvedSrc}
                 alt={alt}
                 className="mx-auto max-h-[70vh] w-auto max-w-full rounded-lg bg-white"
               />
-            )}
+            ) : null}
             <p className="mt-4 border-t border-border/60 pt-3 text-center text-sm leading-relaxed text-muted-foreground">
               {caption}
             </p>

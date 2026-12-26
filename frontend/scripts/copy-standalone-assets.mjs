@@ -51,7 +51,14 @@ for (const target of targets) {
   }
   if (fs.existsSync(srcPublic)) {
     const destPublic = path.join(target, "public");
-    fs.cpSync(srcPublic, destPublic, { recursive: true, force: true });
-    console.log(`[copy-standalone-assets] Copied public -> ${destPublic}`);
+    // Exclude raw study notes and note plate images: delivered via Cloudflare R2 + CDN.
+    const shouldCopy = (src) => {
+      const rel = path.relative(srcPublic, src).replace(/\\/g, "/");
+      if (rel === "data/syllabus-notes" || rel.startsWith("data/syllabus-notes/")) return false;
+      if (rel === "docs/figures" || rel.startsWith("docs/figures/")) return false;
+      return true;
+    };
+    fs.cpSync(srcPublic, destPublic, { recursive: true, force: true, filter: shouldCopy });
+    console.log(`[copy-standalone-assets] Copied public (excluding CDN-offloaded notes/figures) -> ${destPublic}`);
   }
 }
